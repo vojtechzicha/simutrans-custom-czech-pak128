@@ -1,0 +1,440 @@
+"""Signed-distance renderer for station tiles in the pak128 projection.
+
+gen_platforms.py ray-marches a heightfield, which cannot draw anything that
+overhangs (a roof over the track, a canopy over a bay). Here a scene is a list
+of solids, each a signed-distance function in the tile frame, so vaults,
+canopies on columns and glass walls are one expression each.
+
+Tile frame (as in gen_platforms.py):
+    a  along the track / road, 0 = north (N-S) or west (E-W) tile edge, 1 = the other
+    c  across it, 0 = far tile edge, 0.5 = track axis, 1 = near edge
+    z  height above the tile ground in screen px (4 px = 1 m, as the vehicles)
+
+A scene is written for the platform on the far side (small c). Layout bit 8
+(platform on the near side) mirrors c -> 1 - c, bit 1 turns the scene to an
+east-west track; the end bits 2 / 4 are passed to the scene so it can close
+the hall or canopy there. Distances are in world px: one tile side is TW px,
+one screen px of height ZW px.
+
+Each solid belongs to a part:
+    back   drawn before the vehicles of the tile (far side, ground level)
+    front  drawn over them (near side, roofs over the track)
+The back image holds the back solids alone; the front image holds the pixels
+where a front solid is the first surface hit with every solid present, so a
+front roof never shows through a back wall.
+
+Glass is a material with alpha: the ray goes on through it and the colours
+behind are blended in; where nothing of the tile lies behind, the pixel keeps
+its alpha, which makeobj stores as a semi-transparent pixel (32 steps, colour
+reduced to 3-4-3 bits), so trains show through glass roofs.
+
+Lighting is pak128's: sun from the south 60 degrees up, flat tops x1.0, south
+faces x0.835, east faces x0.61 (gen_platforms.LIGHT / AMB / DIF).
+"""
+from __future__ import annotations
+
+import numpy as np
+
+TILE = 128
+SS = 3
+KEY = (231, 255, 255)
+TW = 90.5                   # tile side in world px
+ZW = 1 / 0.866              # screen px of height -> world px
+PXM = 4.0                   # screen px per metre of height
+LIGHT = np.array([0.0, 0.5, 0.866])
+AMB, DIF = 0.61, 0.45
+ZMAX = 120.0                # highest point a scene may reach, screen px
+
+SPECIALS = {
+    0x244B67, 0x395E7C, 0x4C7191, 0x6084A7, 0x7497BD, 0x88ABD3, 0x9CBEE9, 0xB0D2FF,
+    0x7B5803, 0x8E6F04, 0xA18605, 0xB49D07, 0xC6B408, 0xD9CB0A, 0xECE20B, 0xFFF90D,
+    0x57656F, 0x7F9BF1, 0xFFFF53, 0xFF211D, 0x01DD01, 0x6B6B6B, 0x9B9B9B, 0xB3B3B3,
+    0xC9C9C9, 0xDFDFDF, 0xE3E3FF, 0xC1B1D1, 0x4D4D4D, 0xFF017F, 0x0101FF, 0xE7FFFF,
+}
+LIT = {0x4D4D4D, 0x57656F, 0xFFFF53, 0xFF211D, 0x01DD01, 0xE3E3FF, 0x7F9BF1}  # specials a material may ask for
+
+
+# ----------------------------------------------------------------- coordinates
+def W(a=None, c=None, z=None):
+    """Tile units / screen px -> world px."""
+    out = []
+    if a is not None:
+        out.append(a * TW)
+    if c is not None:
+        out.append(c * TW)
+    if z is not None:
+        out.append(z * ZW)
+    return out[0] if len(out) == 1 else tuple(out)
+
+
+def m2z(metres):
+    """Height in metres -> screen px."""
+    return metres * PXM
+
+
+# ----------------------------------------------------------------- SDF primitives
+# Every primitive takes world-px arrays (x along a, y along c, z up) and returns
+# the signed distance (negative inside).
+
+def sd_box(p, lo, hi, r=0.0):
+    """Axis-aligned box between corners lo and hi (tile frame: (a, c, z) in tile
+    units / screen px), edges rounded by r world px."""
+    x, y, z = p
+    lo = (lo[0] * TW, lo[1] * TW, lo[2] * ZW)
+    hi = (hi[0] * TW, hi[1] * TW, hi[2] * ZW)
+    cx, cy, cz = [(l + h) / 2 for l, h in zip(lo, hi)]
+    hx, hy, hz = [(h - l) / 2 - r for l, h in zip(lo, hi)]
+    qx, qy, qz = np.abs(x - cx) - hx, np.abs(y - cy) - hy, np.abs(z - cz) - hz
+    outside = np.sqrt(np.maximum(qx, 0) ** 2 + np.maximum(qy, 0) ** 2 + np.maximum(qz, 0) ** 2)
+    inside = np.minimum(np.maximum(qx, np.maximum(qy, qz)), 0)
+    return outside + inside - r
+
+
+def sd_cyl_z(p, a, c, r, z0, z1):
+    """Vertical cylinder (a column) at (a, c), radius r tile units, from z0 to z1 px."""
+    x, y, z = p
+    d = np.hypot(x - a * TW, y - c * TW) - r * TW
+    zc, zh = (z0 + z1) / 2 * ZW, (z1 - z0) / 2 * ZW
+    dz = np.abs(z - zc) - zh
+    return np.minimum(np.maximum(d, dz), 0) + np.hypot(np.maximum(d, 0), np.maximum(dz, 0))
+
+
+def sd_cyl_a(p, c, z, r, a0, a1, rz=None):
+    """Cylinder along a (a vault) with axis at (c, z), radius r tile units across
+    and rz px up (an ellipse; default the same size), from a0 to a1."""
+    x, y, zz = p
+    ry = r * TW
+    rzw = (rz if rz is not None else r * TW / ZW) * ZW
+    # scaled ellipse distance (exact enough for near-circles)
+    k = np.hypot((y - c * TW) / ry, (zz - z * ZW) / rzw)
+    d = (k - 1) * min(ry, rzw)
+    ac, ah = (a0 + a1) / 2 * TW, (a1 - a0) / 2 * TW
+    da = np.abs(x - ac) - ah
+    return np.minimum(np.maximum(d, da), 0) + np.hypot(np.maximum(d, 0), np.maximum(da, 0))
+
+
+def sd_shell(d, t):
+    """Turn a solid into a shell of thickness t world px (its surface layer)."""
+    return np.abs(d + t / 2) - t / 2
+
+
+def sd_halfspace_z(p, z0, above=True):
+    """Everything above (or below) height z0 px."""
+    return (z0 * ZW - p[2]) if above else (p[2] - z0 * ZW)
+
+
+def sd_slab(p, lo, hi, z_lo_fn, thick):
+    """A sloped or curved roof slab over the box [lo, hi] in (a, c): its lower
+    surface at z_lo_fn(a, c) px, thickness thick px."""
+    x, y, z = p
+    a, c = x / TW, y / TW
+    zl = z_lo_fn(a, c) * ZW
+    dz = np.maximum(zl - z, z - zl - thick * ZW)
+    da = np.maximum(lo[0] * TW - x, x - hi[0] * TW)
+    dc = np.maximum(lo[1] * TW - y, y - hi[1] * TW)
+    # the slope makes dz an over-estimate; scale it down for safe marching
+    return np.maximum(np.maximum(da, dc), dz * 0.5)
+
+
+def inter(*ds):
+    out = ds[0]
+    for d in ds[1:]:
+        out = np.maximum(out, d)
+    return out
+
+
+def sub(d, cut):
+    return np.maximum(d, -cut)
+
+
+# ----------------------------------------------------------------- scene objects
+class Solid:
+    """fn(p) -> distance; mat(ctx) -> rgb array (or None to use colour); part
+    'back' | 'front'; glass: alpha 0..1 (0 = opaque)."""
+
+    def __init__(self, fn, color=(160, 160, 160), part="back", glass=0.0, mat=None, snow=True, lit=None):
+        self.fn, self.color, self.part, self.glass, self.mat = fn, color, part, glass, mat
+        self.snow = snow
+        self.lit = lit          # an always-lit / night-lit special RGB, used as is
+
+
+class Ctx:
+    """What a material sees at the hit points: tile-frame a, c (canonical, i.e.
+    already mirrored for near platforms), z (px), normal n (real frame), noise."""
+
+    def __init__(self, a, c, z, n, n1, n2):
+        self.a, self.c, self.z, self.n, self.n1, self.n2 = a, c, z, n, n1, n2
+
+
+class Tile:
+    def __init__(self, layout):
+        self.orient = layout & 1
+        self.end_a1 = bool(layout & 2)
+        self.end_a0 = bool(layout & 4)
+        self.near = bool(layout & 8)
+        self.layout = layout
+
+    def canon(self, u, v):
+        """Real tile coords (u east, v south) -> canonical (a, c)."""
+        a, c = (v, u) if self.orient == 0 else (u, v)
+        if self.near:
+            c = 1 - c
+        return a, c
+
+
+# ----------------------------------------------------------------- marching
+def _rays():
+    n = TILE * SS
+    j, i = np.mgrid[0:n, 0:n]
+    sx = (i + 0.5) / SS
+    sy = (j + 0.5) / SS
+    return sx.ravel(), sy.ravel()
+
+
+SX, SY = _rays()
+RAY_LEN = np.sqrt(2 * (TW / 64) ** 2 + ZW ** 2)    # world px of ray per screen px of z
+
+
+def point(tile, sx, sy, z):
+    X = (sx - 64.0) / 64.0
+    Yz = (sy - 64.5 + z) / 32.0
+    u, v = (Yz + X) / 2, (Yz - X) / 2
+    a, c = tile.canon(u, v)
+    inside = (u >= 0) & (u < 1) & (v >= 0) & (v < 1)
+    return u, v, a, c, inside
+
+
+def field(solids, tile, u, v, z):
+    """(distance, index of nearest solid) at real coords, clipped to the tile."""
+    a, c = tile.canon(u, v)
+    p = (a * TW, c * TW, z * ZW)
+    best = np.full(np.shape(u), 1e9)
+    idx = np.full(np.shape(u), -1, np.int16)
+    for k, s in enumerate(solids):
+        d = s.fn(p)
+        better = d < best
+        best = np.where(better, d, best)
+        idx = np.where(better, k, idx)
+    # the tile's own footprint only: distance to leaving the unit square in u, v
+    du = np.maximum(-u, u - 1) * TW
+    dv = np.maximum(-v, v - 1) * TW
+    clip = np.maximum(du, dv)
+    best = np.maximum(best, clip)
+    return best, idx
+
+
+def march(solids, tile, active, zmax=ZMAX, eps=0.15, max_steps=400, z_start=None):
+    """Sphere-trace every ray of `active` down from zmax. Returns hit mask, z of
+    the hit, solid index."""
+    n = SX.size
+    z = np.full(n, zmax, float) if z_start is None else z_start.copy()
+    hit = np.zeros(n, bool)
+    sidx = np.full(n, -1, np.int16)
+    live = active.copy()
+    for _ in range(max_steps):
+        if not live.any():
+            break
+        ii = np.nonzero(live)[0]
+        X = (SX[ii] - 64.0) / 64.0
+        Yz = (SY[ii] - 64.5 + z[ii]) / 32.0
+        u, v = (Yz + X) / 2, (Yz - X) / 2
+        d, k = field(solids, tile, u, v, z[ii])
+        got = d < eps
+        hit[ii[got]] = True
+        sidx[ii[got]] = k[got]
+        step = np.maximum(d, eps * 0.5) / RAY_LEN
+        z[ii] -= np.where(got, 0, step)
+        dead = got | (z[ii] < -2)
+        live[ii[dead]] = False
+    return hit, z, sidx
+
+
+def normals(solids, tile, u, v, z, h=0.35):
+    """Gradient of the field in real world px (u -> x east, v -> y south, z up)."""
+    def f(du, dv, dz):
+        return field(solids, tile, u + du / TW, v + dv / TW, z + dz / ZW)[0]
+    gx = f(h, 0, 0) - f(-h, 0, 0)
+    gy = f(0, h, 0) - f(0, -h, 0)
+    gz = f(0, 0, h) - f(0, 0, -h)
+    n = np.stack([gx, gy, gz], -1)
+    return n / np.maximum(np.linalg.norm(n, axis=-1, keepdims=True), 1e-9)
+
+
+def lightness(n):
+    return AMB + DIF * np.clip(n @ LIGHT, 0, 1)
+
+
+def noise(seed):
+    r = np.random.default_rng(seed).random((TILE, TILE))
+    return r.repeat(SS, 0).repeat(SS, 1).ravel()
+
+
+def snow_rgb(n1):
+    s = 247 + (n1 > 0.5) * 6 - (n1 < 0.06) * 8
+    return np.stack([s, s, s + 0.0], -1)
+
+
+def shade_hits(solids, tile, idx_rays, z, sidx, snow, n1, n2):
+    """RGB, alpha and lit-flag for the hit rays idx_rays."""
+    X = (SX[idx_rays] - 64.0) / 64.0
+    Yz = (SY[idx_rays] - 64.5 + z) / 32.0
+    u, v = (Yz + X) / 2, (Yz - X) / 2
+    nrm = normals(solids, tile, u, v, z)
+    a, c = tile.canon(u, v)
+    col = np.zeros((idx_rays.size, 3))
+    alpha = np.ones(idx_rays.size)
+    litmask = np.zeros(idx_rays.size, bool)
+    for k, s in enumerate(solids):
+        sel = sidx == k
+        if not sel.any():
+            continue
+        if s.lit is not None:
+            col[sel] = s.lit
+            litmask[sel] = True
+            continue
+        ctx = Ctx(a[sel], c[sel], z[sel], nrm[sel], n1[idx_rays][sel], n2[idx_rays][sel])
+        base = np.broadcast_to(np.array(s.mat(ctx) if s.mat else s.color, float), (sel.sum(), 3)).copy()
+        if snow and s.snow and s.glass == 0:
+            up = nrm[sel][:, 2] > 0.75
+            base = np.where(up[:, None], snow_rgb(n1[idx_rays][sel]), base)
+        col[sel] = base * lightness(nrm[sel])[:, None]
+        alpha[sel] = 1.0 - s.glass
+    return col, alpha, litmask
+
+
+def exit_solid(solid, tile, rays, z, step=0.25, max_steps=200):
+    """March the rays on from z until they leave `solid` (its field > 0), so a
+    glass pane is counted once however obliquely it is hit."""
+    z = z.copy()
+    live = np.ones(rays.size, bool)
+    for _ in range(max_steps):
+        if not live.any():
+            break
+        ii = np.nonzero(live)[0]
+        X = (SX[rays[ii]] - 64.0) / 64.0
+        Yz = (SY[rays[ii]] - 64.5 + z[ii]) / 32.0
+        u, v = (Yz + X) / 2, (Yz - X) / 2
+        a, c = tile.canon(u, v)
+        d = solid.fn((a * TW, c * TW, z[ii] * ZW))
+        out = d > 0.05
+        live[ii[out]] = False
+        z[ii[~out]] -= step
+    return z - step
+
+
+def render(solids, tile, part, snow=False, seed=7):
+    """One image of the given part ('back' | 'front'): (RGBA float, lit mask).
+
+    back: the back solids alone. front: every solid takes part in occlusion;
+    a pixel belongs to the front image when its first hit is a front solid.
+    Through front glass the ray goes on; the next front surface adds its colour,
+    a back surface ends the ray (what lies behind it, including the vehicle on
+    the tile, shows through the remaining alpha in the game)."""
+    n1, n2 = noise(seed), noise(seed + 1)
+    scene = [s for s in solids if s.part == "back"] if part == "back" else list(solids)
+    if not scene or (part == "front" and not any(s.part == "front" for s in scene)):
+        return None
+    active = np.ones(SX.size, bool)
+    acc = np.zeros((SX.size, 3))
+    trans = np.ones(SX.size)
+    covered = np.zeros(SX.size, bool)
+    litpx = np.zeros(SX.size, bool)
+    z_start = np.full(SX.size, ZMAX)
+    for layer in range(6):
+        hit, z, sidx = march(scene, tile, active, z_start=z_start)
+        ii = np.nonzero(hit)[0]
+        if ii.size == 0:
+            break
+        z_i, s_i = z[ii], sidx[ii]
+        if part == "front":
+            is_front = np.array([scene[k].part == "front" for k in s_i], bool)
+            ii, z_i, s_i = ii[is_front], z_i[is_front], s_i[is_front]
+            if ii.size == 0:
+                break
+        col, alpha, lit = shade_hits(scene, tile, ii, z_i, s_i, snow, n1, n2)
+        acc[ii] += trans[ii, None] * alpha[:, None] * col
+        litpx[ii] |= lit & (trans[ii] > 0.99)
+        covered[ii] = True
+        trans[ii] *= (1 - alpha)
+        # rays through glass go on from where they leave that pane
+        through = alpha < 0.999
+        active = np.zeros(SX.size, bool)
+        z_start = np.full(SX.size, ZMAX)
+        for k in np.unique(s_i[through]):
+            sel = through & (s_i == k)
+            rays = ii[sel]
+            z_start[rays] = exit_solid(scene[k], tile, rays, z_i[sel])
+            active[rays] = True
+    opacity = 1 - trans
+    rgb = np.where(opacity[:, None] > 0, acc / np.maximum(opacity, 1e-6)[:, None], 0)
+    out = np.zeros((TILE * SS * TILE * SS, 4))
+    out[:, :3] = rgb
+    out[:, 3] = np.where(covered, opacity, 0)
+    return downsample(out, litpx)
+
+
+def downsample(out, litpx):
+    n = TILE
+    o = out.reshape(n, SS, n, SS, 4)
+    al = o[..., 3]
+    cnt = (al > 0).sum(axis=(1, 3))
+    cov = cnt * 2 >= SS * SS
+    w = al
+    tot = (o[..., :3] * w[..., None]).sum(axis=(1, 3))
+    wsum = w.sum(axis=(1, 3))
+    rgb = np.where(wsum[..., None] > 0, tot / np.maximum(wsum, 1e-6)[..., None], 0)
+    alpha = np.where(cnt > 0, wsum / np.maximum(cnt, 1), 0)
+    lit = litpx.reshape(n, SS, n, SS).sum(axis=(1, 3)) * 2 >= SS * SS
+    img = np.zeros((n, n, 4))
+    img[..., :3] = rgb
+    img[..., 3] = np.where(cov, alpha, 0)
+    return img, lit
+
+
+def to_image(res, lit_snap=True):
+    """(img float RGBA, lit mask) -> PIL RGBA: opaque pixels exact RGB, special
+    colours nudged off unless the pixel is a lit special; alpha quantised to
+    makeobj's 32 steps; fully clear pixels transparent."""
+    from PIL import Image
+    img, lit = res
+    a = img[..., 3]
+    q = np.clip(np.rint(img[..., :3]), 0, 255).astype(np.int32)
+    val = (q[..., 0] << 16) | (q[..., 1] << 8) | q[..., 2]
+    bad = np.isin(val, list(SPECIALS)) & ~(lit & np.isin(val, list(LIT)))
+    q[..., 2] = np.where(bad, np.where(q[..., 2] > 0, q[..., 2] - 1, 1), q[..., 2])
+    alpha = np.where(a >= 0.97, 255, np.round(a * 31) * 8)
+    alpha = np.where(a < 0.04, 0, alpha)
+    out = np.zeros((TILE, TILE, 4), np.uint8)
+    out[..., :3] = q
+    out[..., 3] = alpha
+    out[out[..., 3] == 0] = (*KEY, 0)
+    return Image.fromarray(out, "RGBA")
+
+
+def sd_capsule(p, p0, p1, r):
+    """Segment from p0 to p1 ((a, c, z) in tile units / screen px), radius r world px."""
+    x, y, z = p
+    ax, ay, az = p0[0] * TW, p0[1] * TW, p0[2] * ZW
+    bx, by, bz = p1[0] * TW, p1[1] * TW, p1[2] * ZW
+    px, py, pz = x - ax, y - ay, z - az
+    dx, dy, dz = bx - ax, by - ay, bz - az
+    h = np.clip((px * dx + py * dy + pz * dz) / (dx * dx + dy * dy + dz * dz), 0, 1)
+    return np.sqrt((px - dx * h) ** 2 + (py - dy * h) ** 2 + (pz - dz * h) ** 2) - r
+
+
+def sd_profile(p, a0, a1, c0, c1, z_fn, thick):
+    """A roof shell over a0..a1 x c0..c1 whose underside follows z_fn(c) (px)
+    across the track and is the same along it: the exact 2-D distance to the
+    curve is replaced by the vertical one scaled by the slope, which is safe
+    for marching."""
+    x, y, z = p
+    a, c = x / TW, y / TW
+    cc = np.clip(c, c0, c1)
+    zl = z_fn(cc) * ZW
+    eps = 1e-3
+    slope = (z_fn(np.clip(cc + eps, c0, c1)) - z_fn(np.clip(cc - eps, c0, c1))) * ZW / (2 * eps * TW)
+    k = np.sqrt(1 + slope ** 2)
+    dz = np.maximum(zl - z, z - zl - thick * ZW) / k
+    da = np.maximum(a0 * TW - x, x - a1 * TW)
+    dc = np.maximum(c0 * TW - y, y - c1 * TW)
+    return np.maximum(np.maximum(da, dc), dz)

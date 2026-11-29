@@ -1,0 +1,65 @@
+# Prague metro stations that show above ground, as rail stops on the metro's
+# track (the metro runs on ordinary track in this pakset). One object per
+# station; a hall spans two tracks and is drawn half per track tile.
+#
+# Side-platform halls (Střížkov, ...): build the first track's stop, then the
+# second track's stop on the tile beside it on the first track's NEAR side
+# (east of a north-south track, south of an east-west one); the engine gives
+# it the other side, so the two platforms face away from each other and the
+# roof halves meet over the middle. Built the other way round, the halves
+# come out back to back.
+#
+# Island-platform halls (Luka, Depo Hostivař): the other way round. Build the
+# second track's stop on the first track's FAR side (west of a north-south
+# track, north of an east-west one), so the two platforms meet between the
+# tracks. Checked both ways in the fork's harness with a 5-car 81-71M.
+#
+# Sprites are generated: python tools/gen_stops.py station-rail/praha-metro
+#                        [--only SPRITE] [--preview DIR]
+
+group: StationsPraha
+
+preview_vehicle: {sheet: ../../vehicle-rail/dpp/81_71m/sprites/sedocervena.png, row: 0, yoff: 4}
+
+objects:
+  - id: Metro-Strizkov
+    sprite: strizkov
+    generate: {model: strizkov}
+    name_en: "Metro station Střížkov (glass hall, side platforms)"
+    name_cs: "Stanice metra Střížkov (skleněná hala, boční nástupiště)"
+    fields: {level: 8, enables_pax: 1, intro_year: 2008}
+
+  - id: Metro-RajskaZahrada
+    sprite: rajska_zahrada
+    generate: {model: rajska_zahrada}
+    name_en: "Metro station Rajská zahrada (blue glass vault, side platforms)"
+    name_cs: "Stanice metra Rajská zahrada (modrá skleněná klenba, boční nástupiště)"
+    fields: {level: 8, enables_pax: 1, intro_year: 1998}
+
+  - id: Metro-NemocniceMotol
+    sprite: nemocnice_motol
+    generate: {model: nemocnice_motol}
+    name_en: "Metro station Nemocnice Motol (glass vault, side platforms)"
+    name_cs: "Stanice metra Nemocnice Motol (skleněná klenba, boční nástupiště)"
+    fields: {level: 8, enables_pax: 1, intro_year: 2015}
+
+  - id: Metro-CernyMost
+    sprite: cerny_most
+    generate: {model: cerny_most}
+    name_en: "Metro station Černý Most (closed hall, side platforms)"
+    name_cs: "Stanice metra Černý Most (uzavřená hala, boční nástupiště)"
+    fields: {level: 8, enables_pax: 1, intro_year: 1998}
+
+  - id: Metro-Luka
+    sprite: luka
+    generate: {model: luka}
+    name_en: "Metro station Luka (low hall, island platform)"
+    name_cs: "Stanice metra Luka (nízká hala, ostrovní nástupiště)"
+    fields: {level: 8, enables_pax: 1, intro_year: 1994}
+
+  - id: Metro-DepoHostivar
+    sprite: depo_hostivar
+    generate: {model: depo_hostivar}
+    name_en: "Metro station Depo Hostivař (depot hall, island platform)"
+    name_cs: "Stanice metra Depo Hostivař (hala depa, ostrovní nástupiště)"
+    fields: {level: 8, enables_pax: 1, intro_year: 2006}

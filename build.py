@@ -323,7 +323,7 @@ STATION_LAYOUTS = 16
 STATION_SEASONS = 2
 STATION_CURSOR = (8, 0)
 STATION_ICON = (8, 1)
-MODE_WAYTYPES = {"rail": "track", "road": "road"}
+MODE_WAYTYPES = {"rail": "track", "road": "road", "tram": "tram_track"}
 TRANSPARENT_RGB = (231, 255, 255)
 
 
