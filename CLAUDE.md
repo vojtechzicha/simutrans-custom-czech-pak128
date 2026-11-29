@@ -526,6 +526,23 @@ Reference photos and the researched geometry are in the model docstrings. Tram s
 
 `VZ-Stations-road.pak` holds three road stops where buses wait out their layover beside the road: `BusLayover-DeadEnd` (`layover=3`, 4 layouts in stock terminal order, two bays at ±0.25 tile and a paved turning area), `BusLayover-OneSide` (`layover=1`, 4 layouts: N-S bays east, E-W bays north, N-S bays west, E-W bays south, two bays at 0.275 / 0.415) and `BusLayover-BothSides` (`layover=2`, 2 layouts, bays at ±0.40). An object sets `layouts:` in station.yaml when it has fewer than 16. The `layover` key exists only in the simutrans-122.0 fork, so the set is `makeobj: fork`; installed since 2026-10-10 with fork exe d2dd317. The engine parks buses at these bay centres (map frame, tile units from the road centre line; native asphalt ±0.335, lanes ±0.135), so keep `tools/gen_layover.py` and the engine in step. Regenerate with `python tools/gen_layover.py station-road/odstavne-stani`.
 
+### Bus stations (`station-road/autobusova-nadrazi/`)
+
+`VZ-BusStations-road.pak` builds a bus station from 1×1 lane tiles with stand bays: a loading bus stands in a bay off its lane, so the others drive past it. The `standbay` key exists only in the simutrans-122.0 fork (engine session simutrans-122-0-82, 2026-11-29), on top of `layover=2`:
+- `*-Stands` (`standbay=1`): stand bays on both kerbs, 2 layouts.
+- `*-StandWait` (`standbay=2`): a stand bay on the island kerb and a plain waiting bay (Hold only, not a stand) on the other. It has 4 layouts by stand side (0 east, 1 north, 2 west, 3 south, the BusLayover-OneSide order), and placing it again turns it round.
+- `*-Island` and `*-Building` are station extensions: the other half of an island (lawn behind), and the station building behind half an island.
+
+Each tile draws half an island along each stand edge. Two neighbouring lanes therefore share one island, and a row of tiles makes one continuous roof. Canopy parts on the near (east or south) edge go into the front image. The engine parks a loading bus 0.36 from the lane centre and a waiting one at 0.40, and `tools/gen_busstation.py` draws the kerbs there, so keep the two in step.
+
+Two styles:
+- `ICOM1`: ICOM transport's stations at Pelhřimov and Humpolec. Terracotta roof tops on blue steel (aerials), grey pavers with a red band, the white gabled ICOM building. Chosen over blue tops on 2026-11-29; `--roof blue --preview DIR` renders those for comparison.
+- `Obecne`: a nondescript Czech station.
+
+Pelhřimov is two lanes of 7 tiles: lane A `ICOM1-Stands`, lane B `ICOM1-StandWait` layout 2, with `ICOM1-Island` and the building west of lane A.
+
+The set has `install: false` (built into `dist/hold/`) until the exe that knows `standbay` is on every PC. An older exe reads these as plain layover tiles. Regenerate with `python tools/gen_busstation.py station-road/autobusova-nadrazi [--only SPRITE] [--preview DIR]`.
+
 ## Industries (`industry.yaml`)
 
 City consumer industries live under `industry-<location>/<set>/industry.yaml` (e.g. `industry-city/supermarkety/`) and are grouped by `group:` like stations: `group: Supermarkets` in `industry-city/` builds `dist/VZ-Supermarkets-city.pak`. Object `name=` is `VZ-<group>-<id>` (e.g. `VZ-Supermarkets-Kaufland`); `name_en` / `name_cs` are the display names and the optional `details_en` / `details_cs` become the `factory_<name>_details` text of the info window's Details tab.
