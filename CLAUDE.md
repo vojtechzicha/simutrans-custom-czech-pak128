@@ -537,6 +537,13 @@ Every sprite has sun shadows (`core.sun_shadow`: a ray towards the pak128 sun fr
 - The railing between the tracks is drawn by the far-platform tile only, so it isn't doubled.
 - The other Prague tram stops researched on 2026-11-29 have standard shelters. Nádraží Zahradní Město's look is the railway deck above it, which is the game's rail bridge.
 
+`station-rail/praha-nadrazi/` (also `VZ-StationsPraha-rail.pak`, `tools/stoprender/rail.py`) holds Prague railway stations with distinctive platform roofs:
+- **Platform canopies**: Masarykovo, hl.n. platforms 5-7 (`HlnVault`) and the 2008 extensions (`HlnButterfly`), Zahradní Město, Holešovice, Smíchov, Výstaviště, and the 2020s SŽ canopy in the trims of Vysočany, Radotín and Eden. Each keeps its column row on the platform-side tile edge (`c = 0`), so two tracks sharing an island make one whole island canopy. Build the second track on the first one's far side (west or north). An outward platform becomes a side platform.
+- **Structures over every track**, drawn in real tile coordinates (`rail.real`: `Solid(mirror=tile.near)` undoes the platform mirror):
+  - The Fanta train shed of hl.n. is three objects per 3-track nave, placed per track from west to east (north to south): `FantaLeft`, `FantaCrown`, `FantaRight`. The owner agreed to this multi-object split on 2026-11-29. The roof is dark sheet only at the eaves and along the crown, glazed between, so trains show.
+  - The Bubny slab (`Bubny`), one object for every track. Its skylights sit at real `c` 0.71, where the camera looks through a slab at 31 px onto the track.
+- **Left out**: the Rajská zahrada rail halt's footbridges span several tracks. The standard-shelter stations (Hostivař, Uhříněves, Kyje, Podbaba, Kačerov, Zličín, Ruzyně, Dejvice) have nothing to model.
+
 ### Bus layover bays (`station-road/odstavne-stani/`)
 
 `VZ-Stations-road.pak` holds three road stops where buses wait out their layover beside the road: `BusLayover-DeadEnd` (`layover=3`, 4 layouts in stock terminal order, two bays at ±0.25 tile and a paved turning area), `BusLayover-OneSide` (`layover=1`, 4 layouts: N-S bays east, E-W bays north, N-S bays west, E-W bays south, two bays at 0.275 / 0.415) and `BusLayover-BothSides` (`layover=2`, 2 layouts, bays at ±0.40). An object sets `layouts:` in station.yaml when it has fewer than 16. The `layover` key exists only in the simutrans-122.0 fork, so the set is `makeobj: fork`; installed since 2026-10-10 with fork exe d2dd317. The engine parks buses at these bay centres (map frame, tile units from the road centre line; native asphalt ±0.335, lanes ±0.135), so keep `tools/gen_layover.py` and the engine in step. Regenerate with `python tools/gen_layover.py station-road/odstavne-stani`.

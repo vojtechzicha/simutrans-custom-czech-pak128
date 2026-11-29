@@ -1,0 +1,119 @@
+# Prague railway stations with distinctive platform roofs (tools/stoprender/rail.py).
+#
+# Platform canopies: every tile carries half a platform and the canopy over
+# it, with the column row on the platform-side tile edge. Two tracks that
+# share an island make one island with a whole canopy: build the second
+# track's stop on the first one's FAR side (west or north). A track whose
+# platform faces outward gets a side platform with the columns at its back.
+#
+# The Fanta train shed of Praha hl.n. spans three tracks per nave and is
+# three objects, placed per track from west to east (north to south on an
+# east-west station): FantaLeft, FantaCrown, FantaRight; the second nave
+# repeats them on the next three tracks. The Bubny slab is one object for
+# every track. Both keep their shape whichever side the platform is on.
+#
+# Sprites are generated: python tools/gen_stops.py station-rail/praha-nadrazi
+#                        [--only SPRITE] [--preview DIR]
+
+group: StationsPraha
+
+preview_vehicle: {sheet: ../../vehicle-rail/ceske-drahy/471/sprites/pidsedocervena.png, row: 0, yoff: 4}
+
+objects:
+  - id: Rail-FantaLeft
+    sprite: fanta_left
+    generate: {model: rail_fanta_left}
+    name_en: "Praha hl.n. Fanta train shed, west / north springing"
+    name_cs: "Praha hl.n. Fantova hala, západní / severní patka"
+    fields: {level: 8, enables_pax: 1, intro_year: 1906}
+
+  - id: Rail-FantaCrown
+    sprite: fanta_crown
+    generate: {model: rail_fanta_crown}
+    name_en: "Praha hl.n. Fanta train shed, crown"
+    name_cs: "Praha hl.n. Fantova hala, vrchol"
+    fields: {level: 8, enables_pax: 1, intro_year: 1906}
+
+  - id: Rail-FantaRight
+    sprite: fanta_right
+    generate: {model: rail_fanta_right}
+    name_en: "Praha hl.n. Fanta train shed, east / south springing"
+    name_cs: "Praha hl.n. Fantova hala, východní / jižní patka"
+    fields: {level: 8, enables_pax: 1, intro_year: 1906}
+
+  - id: Rail-HlnVault
+    sprite: hln_vault
+    generate: {model: rail_hln_vault}
+    name_en: "Praha hl.n. platform vault (platforms 5-7)"
+    name_cs: "Praha hl.n. klenbové zastřešení (nástupiště 5-7)"
+    fields: {level: 8, enables_pax: 1, intro_year: 1994}
+
+  - id: Rail-HlnButterfly
+    sprite: hln_butterfly
+    generate: {model: rail_hln_butterfly}
+    name_en: "Praha hl.n. butterfly canopy"
+    name_cs: "Praha hl.n. motýlkové zastřešení"
+    fields: {level: 8, enables_pax: 1, intro_year: 2009}
+
+  - id: Rail-Masarykovo
+    sprite: masarykovo
+    generate: {model: rail_masarykovo}
+    name_en: "Masarykovo nádraží platform canopy"
+    name_cs: "Masarykovo nádraží, přístřešek nástupiště"
+    fields: {level: 8, enables_pax: 1, intro_year: 1862}
+
+  - id: Rail-Bubny
+    sprite: bubny
+    generate: {model: rail_bubny}
+    name_en: "Praha-Bubny concrete slab with skylights"
+    name_cs: "Praha-Bubny, betonová deska se světlíky"
+    fields: {level: 8, enables_pax: 1, intro_year: 2025}
+
+  - id: Rail-ZahradniMesto
+    sprite: zahradni_mesto
+    generate: {model: rail_zahradni_mesto}
+    name_en: "Praha-Zahradní Město canopy (lime soffit, truss)"
+    name_cs: "Praha-Zahradní Město, přístřešek (zelený podhled, příhradovina)"
+    fields: {level: 8, enables_pax: 1, intro_year: 2021}
+
+  - id: Rail-Holesovice
+    sprite: holesovice
+    generate: {model: rail_holesovice}
+    name_en: "Praha-Holešovice canopy (blue columns)"
+    name_cs: "Praha-Holešovice, přístřešek (modré sloupy)"
+    fields: {level: 8, enables_pax: 1, intro_year: 1985}
+
+  - id: Rail-Smichov
+    sprite: smichov
+    generate: {model: rail_smichov}
+    name_en: "Praha-Smíchov canopy (2026)"
+    name_cs: "Praha-Smíchov, přístřešek (2026)"
+    fields: {level: 8, enables_pax: 1, intro_year: 2026}
+
+  - id: Rail-Vystaviste
+    sprite: vystaviste
+    generate: {model: rail_vystaviste}
+    name_en: "Praha-Výstaviště canopy (beige fascia, glass screens)"
+    name_cs: "Praha-Výstaviště, přístřešek (béžová atika, skleněné stěny)"
+    fields: {level: 8, enables_pax: 1, intro_year: 2025}
+
+  - id: Rail-Vysocany
+    sprite: vysocany
+    generate: {model: rail_vysocany}
+    name_en: "Praha-Vysočany canopy (white, turquoise glass)"
+    name_cs: "Praha-Vysočany, přístřešek (bílý, tyrkysové sklo)"
+    fields: {level: 8, enables_pax: 1, intro_year: 2023}
+
+  - id: Rail-Radotin
+    sprite: radotin
+    generate: {model: rail_radotin}
+    name_en: "Praha-Radotín canopy (white, navy band)"
+    name_cs: "Praha-Radotín, přístřešek (bílý, modrý pás)"
+    fields: {level: 8, enables_pax: 1, intro_year: 2023}
+
+  - id: Rail-Eden
+    sprite: eden
+    generate: {model: rail_eden}
+    name_en: "Praha-Eden canopy (light grey)"
+    name_cs: "Praha-Eden, přístřešek (světle šedý)"
+    fields: {level: 8, enables_pax: 1, intro_year: 2020}

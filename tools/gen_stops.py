@@ -34,8 +34,9 @@ import core  # noqa: E402
 import metro  # noqa: E402
 import bus  # noqa: E402
 import tram  # noqa: E402
+import rail  # noqa: E402
 
-MODELS = {**metro.MODELS, **bus.MODELS, **tram.MODELS}
+MODELS = {**metro.MODELS, **bus.MODELS, **tram.MODELS, **rail.MODELS}
 TILE = core.TILE
 KEY = core.KEY
 
