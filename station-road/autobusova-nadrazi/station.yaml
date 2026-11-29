@@ -15,7 +15,8 @@
 # 2026-11-29): the engine parks a loading bus at +-0.36 tile from the lane
 # centre line, a waiting bus at 0.40, and tools/gen_busstation.py draws the
 # kerbs there. A stock or older fork exe reads these as plain both-sides
-# layover tiles, so the pak is installed only with an exe that knows the key.
+# layover tiles (installed 2026-11-29 for the Mac app at fork e68afcf; Windows
+# reads them as layover tiles until steam-fork.sh update).
 #
 # ICOM1 is the look of ICOM transport's stations at Pelhřimov and Humpolec
 # (terracotta roof tops on blue steel, the white ICOM building); General is a
@@ -25,7 +26,6 @@
 
 group: BusStations
 makeobj: fork
-install: false              # until the exe that knows `standbay` is on every PC (engine session)
 
 objects:
   # --- ICOM1: Pelhřimov, Humpolec ---

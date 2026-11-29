@@ -556,7 +556,7 @@ Two styles:
 
 Pelhřimov is two lanes of 7 tiles: lane A `ICOM1-Stands` (buses enter from the south), lane B `ICOM1-StandWait` layout 2, one-way southbound (one-way signs on the plain road at its ends, since a stand tile holds only one sign) so no bus loads in its lane. `ICOM1-Building` stands west of lane A by stands 15/14, 15 tiles in all (timetable session, 2026-11-29). Lane A's own edge draws half the west island; `ICOM1-Island` tiles west of it would make it full width, left out for the least space.
 
-The set has `install: false` (built into `dist/hold/`) until the exe that knows `standbay` is on every PC. An older exe reads these as plain layover tiles. Regenerate with `python tools/gen_busstation.py station-road/autobusova-nadrazi [--only SPRITE] [--preview DIR]`.
+Installed since 2026-11-29 for the Mac app (fork e68afcf); an older exe (the Windows PCs until `steam-fork.sh update`) reads these as plain layover tiles. Regenerate with `python tools/gen_busstation.py station-road/autobusova-nadrazi [--only SPRITE] [--preview DIR]`.
 
 ## Industries (`industry.yaml`)
 
