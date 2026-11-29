@@ -1,0 +1,64 @@
+# Prague tram stops with roofs of their own, as tram stops (waytype
+# tram_track): the Barrandov line's stops (Hlubočepy - Sídliště Barrandov,
+# Patrik Kotas, 2003), each in its own colour with its own steel-and-glass
+# roof, and Vltavská under the magistrála. Side platforms: build the first track's
+# stop, then the second track's on the tile beside it on the first track's
+# NEAR side (east of a north-south track, south of an east-west one), so the
+# platforms face away from each other and the arches meet over the middle.
+#
+# Sprites are generated: python tools/gen_stops.py station-tram/praha-barrandov
+#                        [--only SPRITE] [--preview DIR]
+
+group: StationsPraha
+
+preview_vehicle: {sheet: ../../vehicle-tram/dpp/15t/sprites/dppstribrnocervena.png, row: 0, yoff: 0}
+
+objects:
+  - id: Tram-Hlubocepy
+    sprite: hlubocepy
+    generate: {model: tram_hlubocepy}
+    name_en: "Tram stop Hlubočepy (white hoop arches, viaduct)"
+    name_cs: "Tramvajová zastávka Hlubočepy (bílé obruče, viadukt)"
+    fields: {level: 4, enables_pax: 1, intro_year: 2003}
+
+  - id: Tram-Geologicka
+    sprite: geologicka
+    generate: {model: tram_geologicka}
+    name_en: "Tram stop Geologická (yellow pavilions)"
+    name_cs: "Tramvajová zastávka Geologická (žluté pavilony)"
+    fields: {level: 4, enables_pax: 1, intro_year: 2003}
+
+  - id: Tram-KBarrandovu
+    sprite: k_barrandovu
+    generate: {model: tram_k_barrandovu}
+    name_en: "Tram stop K Barrandovu (blue arches, cutting)"
+    name_cs: "Tramvajová zastávka K Barrandovu (modré oblouky, zářez)"
+    fields: {level: 4, enables_pax: 1, intro_year: 2003}
+
+  - id: Tram-ChaplinovoNamesti
+    sprite: chaplinovo
+    generate: {model: tram_chaplinovo}
+    name_en: "Tram stop Chaplinovo náměstí (red shelters and arches)"
+    name_cs: "Tramvajová zastávka Chaplinovo náměstí (červené přístřešky a oblouky)"
+    fields: {level: 4, enables_pax: 1, intro_year: 2003}
+
+  - id: Tram-PoliklinikaBarrandov
+    sprite: poliklinika_barrandov
+    generate: {model: tram_poliklinika_barrandov}
+    name_en: "Tram stop Poliklinika Barrandov (green pavilions)"
+    name_cs: "Tramvajová zastávka Poliklinika Barrandov (zelené pavilony)"
+    fields: {level: 4, enables_pax: 1, intro_year: 2003}
+
+  - id: Tram-SidlisteBarrandov
+    sprite: sidliste_barrandov
+    generate: {model: tram_sidliste_barrandov}
+    name_en: "Tram stop Sídliště Barrandov (white tube shelters, lattice arches)"
+    name_cs: "Tramvajová zastávka Sídliště Barrandov (bílé tubusové přístřešky, příhradové oblouky)"
+    fields: {level: 4, enables_pax: 1, intro_year: 2003}
+
+  - id: Tram-Vltavska
+    sprite: vltavska
+    generate: {model: tram_vltavska}
+    name_en: "Tram stop Vltavská (flat roofs on petrol-blue Y columns)"
+    name_cs: "Tramvajová zastávka Vltavská (ploché střechy na petrolejových sloupech tvaru Y)"
+    fields: {level: 4, enables_pax: 1, intro_year: 1985}

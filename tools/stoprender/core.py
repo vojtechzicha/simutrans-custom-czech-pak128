@@ -152,10 +152,30 @@ class Solid:
     """fn(p) -> distance; mat(ctx) -> rgb array (or None to use colour); part
     'back' | 'front'; glass: alpha 0..1 (0 = opaque)."""
 
-    def __init__(self, fn, color=(160, 160, 160), part="back", glass=0.0, mat=None, snow=True, lit=None):
+    def __init__(self, fn, color=(160, 160, 160), part="back", glass=0.0, mat=None, snow=True, lit=None,
+                 mirror=False):
         self.fn, self.color, self.part, self.glass, self.mat = fn, color, part, glass, mat
         self.snow = snow
         self.lit = lit          # an always-lit / night-lit special RGB, used as is
+        self.mirror = mirror    # drawn mirrored across the axis, c -> 1 - c (the other kerb)
+
+    def dist(self, p):
+        if self.mirror:
+            x, y, z = p
+            return self.fn((x, TW - y, z))
+        return self.fn(p)
+
+
+def mirrored(solids, part="front"):
+    """The same solids on the other side of the axis (the other kerb of a
+    both-sides stop), as `part`; road markings and anything else at ground
+    level that was back stays back."""
+    out = []
+    for s in solids:
+        m = Solid(s.fn, s.color, s.part if s.part == "back" and getattr(s, "ground", False) else part,
+                  s.glass, s.mat, s.snow, s.lit, mirror=not s.mirror)
+        out.append(m)
+    return out
 
 
 class Ctx:
@@ -211,7 +231,7 @@ def field(solids, tile, u, v, z):
     best = np.full(np.shape(u), 1e9)
     idx = np.full(np.shape(u), -1, np.int16)
     for k, s in enumerate(solids):
-        d = s.fn(p)
+        d = s.dist(p)
         better = d < best
         best = np.where(better, d, best)
         idx = np.where(better, k, idx)
@@ -274,7 +294,62 @@ def snow_rgb(n1):
     return np.stack([s, s, s + 0.0], -1)
 
 
-def shade_hits(solids, tile, idx_rays, z, sidx, snow, n1, n2):
+SHADOW = 0.30           # how much a full shadow darkens a sunlit surface
+
+
+def shadow_field(casters, tile, u, v, z):
+    """Distance to the nearest caster with the station taken as continuous
+    along the way (a wraps round), so a roof on the next tile shades this one;
+    nothing exists beyond the tile across the way."""
+    a, c = tile.canon(u, v)
+    a = np.mod(a, 1.0)
+    p = (a * TW, c * TW, z * ZW)
+    best = np.full(np.shape(u), 1e9)
+    idx = np.full(np.shape(u), -1, np.int16)
+    for k, s in enumerate(casters):
+        d = s.dist(p)
+        better = d < best
+        best = np.where(better, d, best)
+        idx = np.where(better, k, idx)
+    dc = np.maximum(-c, c - 1) * TW
+    return np.maximum(best, dc), idx
+
+
+def sun_shadow(casters, tile, u, v, z, nrm, max_steps=90):
+    """Factor (<= 1) for every point: a ray towards the pak128 sun (from the
+    south, 60 degrees up); glass casts a lighter shadow."""
+    out = np.ones(np.shape(u))
+    if not casters:
+        return out
+    facing = (nrm @ LIGHT) > 0.02
+    ii = np.nonzero(facing)[0]
+    if ii.size == 0:
+        return out
+    lu = u[ii].copy()
+    lv = v[ii] + nrm[ii, 1] * 0.8 / TW + 0.5 * 1.2 / TW
+    lz = z[ii] + nrm[ii, 2] * 0.8 / ZW + 0.866 * 1.2 / ZW
+    lu = lu + nrm[ii, 0] * 0.8 / TW
+    live = np.ones(ii.size, bool)
+    hitk = np.full(ii.size, -1, np.int16)
+    for _ in range(max_steps):
+        if not live.any():
+            break
+        jj = np.nonzero(live)[0]
+        d, k = shadow_field(casters, tile, lu[jj], lv[jj], lz[jj])
+        got = d < 0.2
+        hitk[jj[got]] = k[got]
+        t = np.maximum(d, 0.3)
+        lv[jj] += 0.5 * t / TW
+        lz[jj] += 0.866 * t / ZW
+        gone = got | (lz[jj] > ZMAX) | (lv[jj] > 3)
+        live[jj[gone]] = False
+    shaded = hitk >= 0
+    strength = np.array([SHADOW * (1 - casters[k].glass * 0.85) if k >= 0 else 0.0 for k in hitk])
+    out[ii] = np.where(shaded, 1 - strength, 1.0)
+    return out
+
+
+def shade_hits(solids, tile, idx_rays, z, sidx, snow, n1, n2, casters=None):
     """RGB, alpha and lit-flag for the hit rays idx_rays."""
     X = (SX[idx_rays] - 64.0) / 64.0
     Yz = (SY[idx_rays] - 64.5 + z) / 32.0
@@ -292,13 +367,17 @@ def shade_hits(solids, tile, idx_rays, z, sidx, snow, n1, n2):
             col[sel] = s.lit
             litmask[sel] = True
             continue
-        ctx = Ctx(a[sel], c[sel], z[sel], nrm[sel], n1[idx_rays][sel], n2[idx_rays][sel])
+        cs = (1 - c[sel]) if s.mirror else c[sel]
+        ctx = Ctx(a[sel], cs, z[sel], nrm[sel], n1[idx_rays][sel], n2[idx_rays][sel])
         base = np.broadcast_to(np.array(s.mat(ctx) if s.mat else s.color, float), (sel.sum(), 3)).copy()
         if snow and s.snow and s.glass == 0:
             up = nrm[sel][:, 2] > 0.75
             base = np.where(up[:, None], snow_rgb(n1[idx_rays][sel]), base)
         col[sel] = base * lightness(nrm[sel])[:, None]
         alpha[sel] = 1.0 - s.glass
+    if casters:
+        sh = sun_shadow(casters, tile, u, v, z, nrm)
+        col = np.where(litmask[:, None], col, col * sh[:, None])
     return col, alpha, litmask
 
 
@@ -315,7 +394,7 @@ def exit_solid(solid, tile, rays, z, step=0.25, max_steps=200):
         Yz = (SY[rays[ii]] - 64.5 + z[ii]) / 32.0
         u, v = (Yz + X) / 2, (Yz - X) / 2
         a, c = tile.canon(u, v)
-        d = solid.fn((a * TW, c * TW, z[ii] * ZW))
+        d = solid.dist((a * TW, c * TW, z[ii] * ZW))
         out = d > 0.05
         live[ii[out]] = False
         z[ii[~out]] -= step
@@ -332,6 +411,7 @@ def render(solids, tile, part, snow=False, seed=7):
     the tile, shows through the remaining alpha in the game)."""
     n1, n2 = noise(seed), noise(seed + 1)
     scene = [s for s in solids if s.part == "back"] if part == "back" else list(solids)
+    casters = [s for s in solids if not getattr(s, "ground", False)]
     if not scene or (part == "front" and not any(s.part == "front" for s in scene)):
         return None
     active = np.ones(SX.size, bool)
@@ -351,7 +431,7 @@ def render(solids, tile, part, snow=False, seed=7):
             ii, z_i, s_i = ii[is_front], z_i[is_front], s_i[is_front]
             if ii.size == 0:
                 break
-        col, alpha, lit = shade_hits(scene, tile, ii, z_i, s_i, snow, n1, n2)
+        col, alpha, lit = shade_hits(scene, tile, ii, z_i, s_i, snow, n1, n2, casters=casters)
         acc[ii] += trans[ii, None] * alpha[:, None] * col
         litpx[ii] |= lit & (trans[ii] > 0.99)
         covered[ii] = True
@@ -391,12 +471,30 @@ def downsample(out, litpx):
     return img, lit
 
 
+def edge_darken(img, step=26.0, factor=0.86):
+    """pak128 pixel-art edges: an opaque pixel next to a clearly brighter one
+    (a material or face boundary inside the image) is darkened a step, as in
+    tools/railrender/style.polish's `edges`. Outer silhouettes are left alone,
+    so tiles still join without seams."""
+    out = img.copy()
+    opaque = img[..., 3] >= 0.97
+    L = img[..., :3] @ np.array([0.299, 0.587, 0.114])
+    fac = np.ones(L.shape)
+    for dy, dx in ((-1, 0), (0, -1), (1, 0), (0, 1)):
+        nb = np.roll(np.roll(L, dy, 0), dx, 1)
+        nbo = np.roll(np.roll(opaque, dy, 0), dx, 1)
+        fac = np.where(opaque & nbo & ((nb - L) > step), factor, fac)
+    out[..., :3] = img[..., :3] * fac[..., None]
+    return out
+
+
 def to_image(res, lit_snap=True):
     """(img float RGBA, lit mask) -> PIL RGBA: opaque pixels exact RGB, special
     colours nudged off unless the pixel is a lit special; alpha quantised to
     makeobj's 32 steps; fully clear pixels transparent."""
     from PIL import Image
     img, lit = res
+    img = edge_darken(img)
     a = img[..., 3]
     q = np.clip(np.rint(img[..., :3]), 0, 255).astype(np.int32)
     val = (q[..., 0] << 16) | (q[..., 1] << 8) | q[..., 2]
@@ -418,7 +516,7 @@ def sd_capsule(p, p0, p1, r):
     bx, by, bz = p1[0] * TW, p1[1] * TW, p1[2] * ZW
     px, py, pz = x - ax, y - ay, z - az
     dx, dy, dz = bx - ax, by - ay, bz - az
-    h = np.clip((px * dx + py * dy + pz * dz) / (dx * dx + dy * dy + dz * dz), 0, 1)
+    h = np.clip((px * dx + py * dy + pz * dz) / max(dx * dx + dy * dy + dz * dz, 1e-9), 0, 1)
     return np.sqrt((px - dx * h) ** 2 + (py - dy * h) ** 2 + (pz - dz * h) ** 2) - r
 
 

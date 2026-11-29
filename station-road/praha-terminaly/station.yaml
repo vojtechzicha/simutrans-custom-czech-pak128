@@ -1,0 +1,105 @@
+# Prague bus terminals with a stand canopy of their own, as road stops.
+# Na Knížecí, whose islands serve a lane on either side, is one object with
+# stands on both kerbs. Each other terminal has two objects, one per kerb,
+# like the pak128.cs road stops:
+# _L draws the stand on the far side of the road (west of a north-south road,
+# north of an east-west one), _P on the near side. They are 8-layout stops,
+# so the engine never turns the side; pick the object for the kerb you want.
+# Every canopy stays over the platform, short of the bus lane, so a bus at
+# the stand always shows.
+#
+# Sprites are generated: python tools/gen_stops.py station-road/praha-terminaly
+#                        [--only SPRITE] [--preview DIR]
+
+group: StationsPraha
+
+preview_vehicle: {sheet: ../../vehicle-bus/dpp/sor_nb_12/sprites/pidsedocervena.png, row: 0, yoff: 0}
+
+objects:
+  - id: Bus-Letnany-L
+    sprite: letnany-l
+    layouts: 8
+    generate: {model: bus_letnany, side: L}
+    name_en: "Bus terminal Letňany (glass roof on red steel, silver tube cage; far kerb)"
+    name_cs: "Autobusový terminál Letňany (skleněná střecha na červené oceli, klec ze stříbrných trubek; vzdálená strana)"
+    fields: {level: 4, enables_pax: 1, intro_year: 2008}
+
+  - id: Bus-Letnany-P
+    sprite: letnany-p
+    layouts: 8
+    generate: {model: bus_letnany, side: P}
+    name_en: "Bus terminal Letňany (glass roof on red steel, silver tube cage; near kerb)"
+    name_cs: "Autobusový terminál Letňany (skleněná střecha na červené oceli, klec ze stříbrných trubek; bližší strana)"
+    fields: {level: 4, enables_pax: 1, intro_year: 2008}
+
+  - id: Bus-Opatov-L
+    sprite: opatov-l
+    layouts: 8
+    generate: {model: bus_opatov, side: L}
+    name_en: "Bus terminal Opatov (flat roof with yellow fascia and pylons; far kerb)"
+    name_cs: "Autobusový terminál Opatov (plochá střecha se žlutou atikou a pylony; vzdálená strana)"
+    fields: {level: 4, enables_pax: 1, intro_year: 1980}
+
+  - id: Bus-Opatov-P
+    sprite: opatov-p
+    layouts: 8
+    generate: {model: bus_opatov, side: P}
+    name_en: "Bus terminal Opatov (flat roof with yellow fascia and pylons; near kerb)"
+    name_cs: "Autobusový terminál Opatov (plochá střecha se žlutou atikou a pylony; bližší strana)"
+    fields: {level: 4, enables_pax: 1, intro_year: 1980}
+
+  - id: Bus-NaKnizeci
+    sprite: na_knizeci
+    layouts: 8
+    generate: {model: bus_na_knizeci_both}
+    name_en: "Bus terminal Na Knížecí (red steel canopy; both kerbs)"
+    name_cs: "Autobusový terminál Na Knížecí (červený ocelový přístřešek; obě strany)"
+    fields: {level: 4, enables_pax: 1, intro_year: 1985}
+
+  - id: Bus-Skalka-L
+    sprite: skalka-l
+    layouts: 8
+    generate: {model: bus_skalka, side: L}
+    name_en: "Bus terminal Skalka (timber pergola with barrel strips; far kerb)"
+    name_cs: "Autobusový terminál Skalka (dřevěná pergola s klenbovými pásy; vzdálená strana)"
+    fields: {level: 4, enables_pax: 1, intro_year: 1990}
+
+  - id: Bus-Skalka-P
+    sprite: skalka-p
+    layouts: 8
+    generate: {model: bus_skalka, side: P}
+    name_en: "Bus terminal Skalka (timber pergola with barrel strips; near kerb)"
+    name_cs: "Autobusový terminál Skalka (dřevěná pergola s klenbovými pásy; bližší strana)"
+    fields: {level: 4, enables_pax: 1, intro_year: 1990}
+
+  - id: Bus-Veleslavin-L
+    sprite: veleslavin-l
+    layouts: 8
+    generate: {model: bus_veleslavin, side: L}
+    name_en: "Bus terminal Nádraží Veleslavín (glass lean-to, gabion wall; far kerb)"
+    name_cs: "Autobusový terminál Nádraží Veleslavín (skleněný pultový přístřešek, gabionová zeď; vzdálená strana)"
+    fields: {level: 4, enables_pax: 1, intro_year: 2015}
+
+  - id: Bus-Veleslavin-P
+    sprite: veleslavin-p
+    layouts: 8
+    generate: {model: bus_veleslavin, side: P}
+    name_en: "Bus terminal Nádraží Veleslavín (glass lean-to, gabion wall; near kerb)"
+    name_cs: "Autobusový terminál Nádraží Veleslavín (skleněný pultový přístřešek, gabionová zeď; bližší strana)"
+    fields: {level: 4, enables_pax: 1, intro_year: 2015}
+
+  - id: Bus-DepoHostivar-L
+    sprite: depo_hostivar-l
+    layouts: 8
+    generate: {model: bus_depo_hostivar, side: L}
+    name_en: "Bus terminal Depo Hostivař (glass roof on cantilever beams; far kerb)"
+    name_cs: "Autobusový terminál Depo Hostivař (skleněná střecha na konzolových nosnících; vzdálená strana)"
+    fields: {level: 4, enables_pax: 1, intro_year: 2006}
+
+  - id: Bus-DepoHostivar-P
+    sprite: depo_hostivar-p
+    layouts: 8
+    generate: {model: bus_depo_hostivar, side: P}
+    name_en: "Bus terminal Depo Hostivař (glass roof on cantilever beams; near kerb)"
+    name_cs: "Autobusový terminál Depo Hostivař (skleněná střecha na konzolových nosnících; bližší strana)"
+    fields: {level: 4, enables_pax: 1, intro_year: 2006}

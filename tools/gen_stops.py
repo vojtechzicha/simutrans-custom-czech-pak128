@@ -32,15 +32,17 @@ sys.path.insert(0, str(HERE / "stoprender"))
 import gen_platforms as gp  # noqa: E402
 import core  # noqa: E402
 import metro  # noqa: E402
+import bus  # noqa: E402
+import tram  # noqa: E402
 
-MODELS = {**metro.MODELS}
+MODELS = {**metro.MODELS, **bus.MODELS, **tram.MODELS}
 TILE = core.TILE
 KEY = core.KEY
 
 
-def layer_images(model, layout, snow):
+def layer_images(model, layout, snow, params=None):
     t = core.Tile(layout)
-    solids = model(t)
+    solids = model(t, **(params or {}))
     back = core.render(solids, t, "back", snow=snow, seed=11 + layout)
     front = core.render(solids, t, "front", snow=snow, seed=31 + layout)
     return (core.to_image(back) if back else None), (core.to_image(front) if front else None)
@@ -54,33 +56,45 @@ def check_headroom(img, name, layout):
         raise SystemExit(f"{name}: layout {layout} reaches the top of its cell")
 
 
-def build_sheet(model, name):
+def build_sheet(model, name, layouts=16, side=None, params=None):
+    """The station sheet. With layouts=8 the object has no side bit of its own
+    (the engine drops bit 8): side 'L' draws every layout with the platform on
+    the far side, 'P' on the near side, as the pak128.cs road stops _L / _P.
+    The cache is keyed by the full 4-bit layout either way."""
     sheet = Image.new("RGBA", (TILE * 8, TILE * 9), (*KEY, 0))
     cache = {}
     for season in (0, 1):
-        for layout in range(16):
-            back, front = layer_images(model, layout, season == 1)
+        for layout in range(layouts):
+            full = layout
+            if layouts == 8:
+                full = (layout & 7) | (8 if side == "P" else 0)
+            back, front = layer_images(model, full, season == 1, params)
             check_headroom(back, name, layout)
             check_headroom(front, name, layout)
-            cache[(season, layout)] = (back, front)
+            cache[(season, full)] = (back, front)
             for kind, img in (("back", back), ("front", front)):
                 if img is None:
                     continue
                 r, c = gp.sheet_cell(kind, season, layout)
                 sheet.paste(img, (c * TILE, r * TILE))
-    back, front = cache[(0, 0)]
+    first = min(k[1] for k in cache)
+    back, front = cache[(0, first)]
     cur = Image.new("RGBA", (TILE, TILE), (*KEY, 0))
     for img in (back, front):
         if img is not None:
             cur.alpha_composite(img)
     sheet.paste(cur, (0, 8 * TILE))
-    sheet.paste(icon(cache[(0, 8)]), (TILE, 8 * TILE))
+    icon_layout = 8 if (0, 8) in cache else first
+    sheet.paste(icon(cache[(0, icon_layout)], getattr(model, "road", False)), (TILE, 8 * TILE))
     return sheet, cache
 
 
-def icon(layers):
-    t, m = gp.track_image(0)
-    base = Image.fromarray(np.dstack([np.clip(t, 0, 255), m * 255]).astype(np.uint8), "RGBA")
+def icon(layers, road=False):
+    if road:
+        base = road_tile(0)
+    else:
+        t, m = gp.track_image(0)
+        base = Image.fromarray(np.dstack([np.clip(t, 0, 255), m * 255]).astype(np.uint8), "RGBA")
     for img in layers:
         if img is not None:
             base.alpha_composite(img)
@@ -115,6 +129,27 @@ def ground_tile(track_orient):
         t, m = gp.track_image(track_orient)
         g.alpha_composite(Image.fromarray(np.dstack([np.clip(t, 0, 255), m * 255]).astype(np.uint8), "RGBA"))
     return g
+
+
+def road_tile(orient):
+    """A plain asphalt road tile (pak128.cs city road: asphalt +-0.335 tile
+    across the centre line, lane centres +-0.135), for previews and icons."""
+    arr = np.zeros((TILE, TILE, 4), np.uint8)
+    jj, ii = np.mgrid[0:TILE, 0:TILE]
+    X = (ii + 0.5 - 64.0) / 64.0
+    Y = (jj + 0.5 - 64.5) / 32.0
+    u, v = (Y + X) / 2, (Y - X) / 2
+    c = u if orient == 0 else v
+    a = v if orient == 0 else u
+    inside = (u >= 0) & (u < 1) & (v >= 0) & (v < 1)
+    n = np.random.default_rng(2).random((TILE, TILE))
+    asph = inside & (np.abs(c - 0.5) < 0.335)
+    side = inside & ~asph
+    arr[side] = np.stack([150 + n[side] * 10, 148 + n[side] * 10, 140 + n[side] * 10, np.full(side.sum(), 255)], -1).astype(np.uint8)
+    arr[asph] = np.stack([92 + n[asph] * 8, 92 + n[asph] * 8, 96 + n[asph] * 8, np.full(asph.sum(), 255)], -1).astype(np.uint8)
+    dash = inside & (np.abs(c - 0.5) < 0.006) & (np.mod(a, 0.25) < 0.12)
+    arr[dash] = (220, 220, 214, 255)
+    return Image.fromarray(arr, "RGBA")
 
 
 def vehicle_cell(spec, direction):
@@ -174,6 +209,41 @@ def preview(model, cache, vspec, snow=False):
     return canvas
 
 
+def preview_road(model, cache, vspec, side, snow=False):
+    """A straight road of three stop tiles in each orientation with a bus in
+    the stand lane in the middle tile (right-hand traffic: the far kerb is
+    served southbound / westbound, the near one northbound / eastbound)."""
+    W, H = TILE * 6, TILE * 3
+    canvas = Image.new("RGBA", (W, H), (60, 60, 60, 255))
+    near = side == "P"
+    for orient, ox in ((0, 0), (1, W // 2)):
+        tiles = []
+        for s in range(3):
+            x, y = (0, s) if orient == 0 else (s, 0)
+            layout = orient | (8 if near else 0)
+            if s == 0:
+                layout |= 4
+            if s == 2:
+                layout |= 2
+            tiles.append((x, y, layout, s))
+        tiles.sort(key=lambda q: (q[0] + q[1], q[1]))
+        vdir = {(0, False): "s", (1, False): "w", (0, True): "n", (1, True): "e"}[(orient, near)]
+        veh = vehicle_cell(vspec, vdir)
+        for x, y, layout, s in tiles:
+            sx = ox + 64 + (x - y) * 64 + (128 if orient == 0 else 0)
+            sy = 32 + (x + y) * 32
+            back, front = cache[(1 if snow else 0, layout)]
+            cell = road_tile(orient)
+            if back is not None:
+                cell.alpha_composite(back)
+            if veh is not None and s == 1:
+                cell.alpha_composite(veh)
+            if front is not None:
+                cell.alpha_composite(front)
+            canvas.alpha_composite(cell, (sx, sy))
+    return canvas
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("station_dir", type=Path)
@@ -192,13 +262,17 @@ def main():
         if "model" not in gen or (a.only and name not in a.only):
             continue
         model = MODELS[gen["model"]]
-        sheet, cache = build_sheet(model, name)
+        params = {k: v for k, v in gen.items() if k not in ("model", "side")}
+        sheet, cache = build_sheet(model, name, obj.get("layouts", 16), gen.get("side"), params)
         sheet.save(out / f"{name}.png", optimize=True)
         print(f"wrote {out / (name + '.png')}")
         if a.preview:
             a.preview.mkdir(parents=True, exist_ok=True)
             for snow in (False, True):
-                pv = preview(model, cache, vspec, snow)
+                if getattr(model, "road", False):
+                    pv = preview_road(model, cache, vspec, gen.get("side", "L"), snow)
+                else:
+                    pv = preview(model, cache, vspec, snow)
                 pv.save(a.preview / f"{name}{'-snow' if snow else ''}.png")
     return 0
 

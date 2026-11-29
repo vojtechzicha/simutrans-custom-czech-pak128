@@ -520,7 +520,22 @@ Stops with roofs, halls or canopies over the track or road are drawn by `tools/s
 - side platforms: Střížkov, Rajská zahrada, Nemocnice Motol (timber side wall, owner's correction) and Černý Most;
 - island: Luka and Depo Hostivař.
 
-Reference photos and the researched geometry are in the model docstrings. Tram stops go under `station-tram/` (`waytype=tram_track`).
+Reference photos and the researched geometry are in the model docstrings.
+
+Every sprite has sun shadows (`core.sun_shadow`: a ray towards the pak128 sun from each hit, roofs shade platforms and lanes, glass a little; along the way the structure counts as continuous, so the next tile's roof shades this one). It also has `core.edge_darken`, the pak128 edge step at face and material boundaries inside an image, but no outer outline, which would show as seams between tiles.
+
+`station-road/praha-terminaly/` (→ `VZ-StationsPraha-road.pak`, `tools/stoprender/bus.py`) holds six Prague bus terminal canopies: Letňany, Opatov, Na Knížecí, Skalka, Nádraží Veleslavín and Depo Hostivař.
+- They are 8-layout road stops, so the engine never turns their side. As with the pak128.cs stops, `-L` draws the far kerb (north or west of the road) and `-P` the near one (`generate: {side: P}` mirrors the model).
+- Na Knížecí, whose islands serve a lane either side, is one object with both kerbs (`core.mirrored`; ground-level solids with `ground = True` stay in the back image).
+- Every canopy ends over the platform (`bus.EDGE` 0.142), short of the bus lane.
+- On the kerb in front of it stands the PID označník at the real sign's height (13.6 px). It is drawn in the colours of pak128.cs's `Zast._BUS_TSK_(novy_IS)` and must never run into a roof (owner, 2026-11-29).
+- Each stand also has a bench and a bin, and the yellow V 11a zigzag spans the stand lane from the kerb to the centre line.
+
+`station-tram/` (`waytype=tram_track`) has `praha-barrandov/` (→ `VZ-StationsPraha-tram.pak`, `tools/stoprender/tram.py`): the Barrandov line's stops, each in its own colour, plus Vltavská.
+- The Barrandov stops are Hlubočepy, Geologická, K Barrandovu, Chaplinovo náměstí, Poliklinika Barrandov and Sídliště Barrandov.
+- Side platforms, built like the side-platform metro halls. Arches span both tracks, half per tile, and their globe lamps use the always-lit 0xFFFF53.
+- The railing between the tracks is drawn by the far-platform tile only, so it isn't doubled.
+- The other Prague tram stops researched on 2026-11-29 have standard shelters. Nádraží Zahradní Město's look is the railway deck above it, which is the game's rail bridge.
 
 ### Bus layover bays (`station-road/odstavne-stani/`)
 
