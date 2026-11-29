@@ -12,10 +12,12 @@ station is built from 1x1 tiles that join into long roofed islands:
                 bay on the other (layover=2, standbay=2; 4 layouts by stand
                 side: 0 east, 1 north, 2 west, 3 south, the BusLayover-OneSide
                 order, so layout L-1 is layout L turned clockwise)
-    island      station extension: the other half of an island and its canopy
-                along the east edge (layout 0), lawn behind; 4 layouts
-    building    station extension: the station building behind half an island
-                (layout 0: island along the east edge); 4 layouts
+    island      station extension: the other half of an island and its canopy,
+                lawn behind; 4 layouts, the island on the side of the stop
+                (0 north, 1 west, 2 south, 3 east, as tool_station_building_aux
+                picks them)
+    building    station extension: the station building behind half an island;
+                4 layouts as island
 
 The fork's engine parks buses at fixed bay centres (map frame, tile units from
 the lane centre line), so the kerbs below are shared with the engine
@@ -32,7 +34,7 @@ everything else is the back image.
 
 Styles: ``icom1`` (Pelhrimov and Humpolec, ICOM transport: terracotta roof
 tops on blue steel, grey pavers with a red band, the white ICOM building) and
-``obecne`` (a nondescript Czech bus station: grey sheet roof on grey steel,
+``general`` (a nondescript Czech bus station: grey sheet roof on grey steel,
 concrete slabs, a plain flat-roofed waiting room). ``--roof blue`` renders the
 icom1 roof tops blue instead, for comparison (written only with --preview).
 
@@ -87,7 +89,7 @@ STYLES = {
         under=(112, 128, 148), pave=(150, 150, 146), pave_joint=(126, 126, 122), band=(168, 80, 66),
         kerb=(190, 188, 182), box=(30, 74, 150), panel=(232, 232, 228), bench=(124, 86, 58),
         bin=(170, 168, 162)),
-    "obecne": dict(
+    "general": dict(
         roof=(124, 128, 132), roof_rib=(104, 108, 112), trim=(84, 88, 92), steel=(96, 100, 104),
         under=(140, 142, 144), pave=(172, 170, 162), pave_joint=(140, 138, 130), band=None,
         kerb=(196, 194, 188), box=(236, 236, 232), panel=(52, 52, 56), bench=(116, 110, 100),
@@ -179,12 +181,12 @@ def snowy(ctx, col, soft, paint):
 
 def paving(ctx, sel, st, band=True):
     """Island paving: small grey blocks (icom1, with a red band along the middle)
-    or square concrete slabs (obecne)."""
+    or square concrete slabs (general)."""
     x, y = ctx.x[sel], ctx.y[sel]
     n1 = ctx.n1[sel]
     col = noisy(st["pave"], n1, 8)
     if st["band"] is not None:
-        pa = 0.022
+        pa = 1 / 45                 # periods divide the tile, so rows of tiles join seamlessly
         row = np.floor(x / pa).astype(int)
         j = grid_lines(y + (row % 2) * pa / 2, pa, 0.0035) | grid_lines(x, pa, 0.0035)
         col[j] = rgb(st["pave_joint"])
@@ -221,7 +223,7 @@ def roof_mat(st, edge_x):
         n = len(ctx.x)
         col = noisy(st["roof"], ctx.n1, 6)
         top = ctx.face == L_TOP
-        rib = top & grid_lines(ctx.y, 0.03, 0.009)
+        rib = top & grid_lines(ctx.y, 1 / 32, 0.009)
         col[rib] = noisy(st["roof_rib"], ctx.n1[rib], 4)
         trim = top & (np.abs(ctx.x - edge_x) < 0.012)
         col[trim] = noisy(st["trim"], ctx.n1[trim], 4)
@@ -256,7 +258,8 @@ def half_island(st, side, roof=True, signs=False, props=True):
     out.append(Box(rx0, rx1, 0.0, 1.0, ROOF_Z0, ROOF_Z1, roof_mat(st, edge)))
     if signs:
         # a stand-sign box hung from the beam at mid tile, across the island
-        bx0, bx1 = (0.5 + ROOF_IN + 0.006, 0.5 + ISLAND + 0.004) if side > 0 else (0.5 - ISLAND - 0.004, 0.5 - ROOF_IN - 0.006)
+        # over the island, clear of a bus in the bay (bus side at STAND + BUS_HALF = 0.425)
+        bx0, bx1 = (0.5 + ISLAND + 0.004, 0.5 + 0.484) if side > 0 else (0.5 - 0.484, 0.5 - ISLAND - 0.004)
         out.append(Box(bx0, bx1, 0.497, 0.503, ROOF_Z0 - 4.5, ROOF_Z0 - 1.0, sign_box_mat(st, bx0, bx1)))
     if props:
         px = (mid - 0.03) if side > 0 else (mid + 0.03)
@@ -431,11 +434,18 @@ def plain_building(st):
 # --- scenes ------------------------------------------------------------------------------------------------
 
 class Obj:
-    def __init__(self, layouts, boxes, ground, front_ok=True):
+    def __init__(self, layouts, boxes, ground, front_ok=True, rot=0):
         self.layouts = layouts
         self.boxes = boxes
         self.ground = ground
         self.front_ok = front_ok    # vehicles stand on the tile: near canopy goes to the front image
+        self.rot = rot              # engine layout L is gen_shops layout (L + rot) % 4 of the local scene
+
+
+# A station extension's layout is the side its stop is on (tool_station_building_aux:
+# 0 north, 1 west, 2 south, 3 east). The local scenes have the island along the east
+# edge, which gen_shops layout g turns to east, north, west, south for g = 0..3.
+EXT_ROT = 1
 
 
 def make_object(kind, st):
@@ -450,11 +460,12 @@ def make_object(kind, st):
     if kind == "island":
         boxes = half_island(st, +1, signs=False)
         boxes += gs.bush(0.30, 0.25, seed=3) + gs.bush(0.22, 0.72, seed=5)
-        return Obj(4, boxes, LawnGround(st, paths=[(0.86, 0.94, 0.0, 1.0)]), front_ok=False)
+        return Obj(4, boxes, LawnGround(st, paths=[(0.86, 0.94, 0.0, 1.0)]), front_ok=False, rot=EXT_ROT)
     if kind == "building":
         boxes = half_island(st, +1, signs=False, props=False)
         boxes += icom_building(st) if st.get("building") == "icom" else plain_building(st)
-        return Obj(4, boxes, LawnGround(st, paths=[(0.80, 0.94, 0.0, 1.0), (0.0, 0.10, 0.0, 1.0)]), front_ok=False)
+        return Obj(4, boxes, LawnGround(st, paths=[(0.80, 0.94, 0.0, 1.0), (0.0, 0.10, 0.0, 1.0)]),
+                   front_ok=False, rot=EXT_ROT)
     raise SystemExit(f"unknown kind {kind}")
 
 
@@ -465,6 +476,7 @@ def is_front(b):
 
 def render(obj, layout, snow, seed=5):
     """(back, front) 128x128 images of one layout; front None when empty."""
+    layout = (layout + obj.rot) % 4
     world, _ = gs.world_boxes(obj.boxes, (1, 1), layout)
     front_k = [k for k, b in enumerate(world) if obj.front_ok and is_front(b)]
     back_boxes = [b for k, b in enumerate(obj.boxes) if k not in front_k]

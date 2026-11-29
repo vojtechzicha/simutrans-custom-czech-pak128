@@ -18,7 +18,7 @@
 # layover tiles, so the pak is installed only with an exe that knows the key.
 #
 # ICOM1 is the look of ICOM transport's stations at Pelhřimov and Humpolec
-# (terracotta roof tops on blue steel, the white ICOM building); Obecne is a
+# (terracotta roof tops on blue steel, the white ICOM building); General is a
 # nondescript Czech bus station.
 #
 # Sprites are generated: python tools/gen_busstation.py station-road/autobusova-nadrazi
@@ -61,35 +61,35 @@ objects:
     name_cs: "Budova autobusového nádraží (ICOM)"
     fields: {type: extension, level: 3, enables_pax: 1, enables_post: 0, enables_ware: 0, intro_year: 1975}
 
-  # --- Obecne: a nondescript Czech bus station ---
-  - id: Obecne-Stands
-    sprite: obecne-stands
+  # --- General: a nondescript Czech bus station ---
+  - id: General-Stands
+    sprite: general-stands
     layouts: 2
-    generate: {kind: stands, style: obecne}
+    generate: {kind: stands, style: general}
     name_en: "Bus station stands, both sides"
     name_cs: "Stanoviště autobusového nádraží, oboustranná"
     fields: {layover: 2, standbay: 1, level: 2, enables_pax: 1, enables_post: 0, enables_ware: 0, intro_year: 1965}
 
-  - id: Obecne-StandWait
-    sprite: obecne-standwait
+  - id: General-StandWait
+    sprite: general-standwait
     layouts: 4
-    generate: {kind: standwait, style: obecne}
+    generate: {kind: standwait, style: general}
     name_en: "Bus station stand and waiting bay"
     name_cs: "Stanoviště a odstavné stání autobusového nádraží"
     fields: {layover: 2, standbay: 2, level: 2, enables_pax: 1, enables_post: 0, enables_ware: 0, intro_year: 1965}
 
-  - id: Obecne-Island
-    sprite: obecne-island
+  - id: General-Island
+    sprite: general-island
     layouts: 4
-    generate: {kind: island, style: obecne}
+    generate: {kind: island, style: general}
     name_en: "Bus station island"
     name_cs: "Ostrůvek autobusového nádraží"
     fields: {type: extension, level: 1, enables_pax: 1, enables_post: 0, enables_ware: 0, intro_year: 1965}
 
-  - id: Obecne-Building
-    sprite: obecne-building
+  - id: General-Building
+    sprite: general-building
     layouts: 4
-    generate: {kind: building, style: obecne}
+    generate: {kind: building, style: general}
     name_en: "Bus station building"
     name_cs: "Budova autobusového nádraží"
     fields: {type: extension, level: 3, enables_pax: 1, enables_post: 0, enables_ware: 0, intro_year: 1965}

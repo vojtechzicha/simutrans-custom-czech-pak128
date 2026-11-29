@@ -537,7 +537,7 @@ Each tile draws half an island along each stand edge. Two neighbouring lanes the
 
 Two styles:
 - `ICOM1`: ICOM transport's stations at Pelhřimov and Humpolec. Terracotta roof tops on blue steel (aerials), grey pavers with a red band, the white gabled ICOM building. Chosen over blue tops on 2026-11-29; `--roof blue --preview DIR` renders those for comparison.
-- `Obecne`: a nondescript Czech station.
+- `General`: a nondescript Czech station.
 
 Pelhřimov is two lanes of 7 tiles: lane A `ICOM1-Stands`, lane B `ICOM1-StandWait` layout 2, with `ICOM1-Island` and the building west of lane A.
 
