@@ -614,7 +614,7 @@ The D1/D3 sheets are generated from the extracted pak128.cs art in `signal-rail/
 
 ## Patched upstream paks (`legacy/`)
 
-An upstream add-on with an art bug is fixed in place rather than ported, when saves use its objects: the pak keeps its name and object names. `python tools/pak_erase.py <in.pak> <out.pak> <building> <tile> <back|front> X0 Y0 X1 Y1 [--colour RRGGBB]` erases pixels from one building image and re-encodes it as makeobj does (it first checks that it re-encodes every image of that pak byte for byte). `legacy/few-bus-stops/` holds VTPsim's `FewBusStops1.pak` (the TSK 1970 stop): the original, the patched copy to install and the command, since 2026-11-29. Install such a pak by copying it over the one in `PAK_TARGET_DIR`; build.py doesn't touch non-VZ files.
+An upstream add-on with an art bug is fixed in place rather than ported, when saves use its objects: the pak keeps its name and object names. `python tools/pak_erase.py <in.pak> <out.pak> <building> <tile> <back|front> X0 Y0 X1 Y1 [--colour RRGGBB]` erases pixels from one building image and re-encodes it as makeobj does (it first checks that it re-encodes every image of that pak byte for byte). `legacy/few-bus-stops/` holds VTPsim's `FewBusStops1.pak` (the TSK 1970 stop): the original, the patched copy to install and the command, since 2026-11-29. `legacy/pak128cs-road-stops/` holds the pakset's own `infrastructure.road_stops.pak`, patched on 2026-11-30: the same `#DEFFFF` disc removed from the modern TSK shelter `_P` (layouts 3 and 7). Install such a pak by copying it over the one in `PAK_TARGET_DIR`; build.py doesn't touch non-VZ files.
 
 ## Localization
 
