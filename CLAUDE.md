@@ -558,6 +558,8 @@ Every sprite has sun shadows (`core.sun_shadow`: a ray towards the pak128 sun fr
 
 Each tile draws half an island along each stand edge. Two neighbouring lanes therefore share one island, and a row of tiles makes one continuous roof. Canopy parts on the near (east or south) edge go into the front image. The engine parks a loading bus 0.36 from the lane centre and a waiting one at 0.40, and `tools/gen_busstation.py` draws the kerbs there, so keep the two in step.
 
+Like the Prague stops, the tiles are drawn taller than the vehicles (`stretch: 1.8` in station.yaml, the owner's pick of 2026-11-30): every height is multiplied, the plan is not, the kerb is drawn 3.5 px and the canopy underside about 29 px up. The higher roof helps: at true height it covered the bus in the stand bay under it down to the wheels, while at 1.8 its image falls on the driving lane beside the island, so no rooflights are needed (fork harness, all 21 stands of the `standbays_pulse` layout taken). `--stretch S --out DIR` renders another factor without touching `sprites/`.
+
 Two styles:
 - `ICOM1`: ICOM transport's stations at Pelhřimov and Humpolec. Terracotta roof tops on blue steel (aerials), grey pavers with a red band, the white gabled ICOM building. Chosen over blue tops on 2026-11-29; `--roof blue --preview DIR` renders those for comparison.
 - `General`: a nondescript Czech station.

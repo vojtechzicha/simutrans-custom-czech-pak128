@@ -41,8 +41,15 @@ icom1 roof tops blue instead, for comparison (written only with --preview).
 The renderer is tools/gen_shops.py's box ray caster (lighting, decals, rotation
 of the layouts, special colours). Needs numpy and Pillow.
 
+Heights are drawn ``stretch`` (station.yaml) times taller than the model's
+4 px/m, like the pak128.cs station art (about 1.8x the vehicles); plan
+positions stay, so the kerbs keep the engine's bays. Raised that much, the
+island roof's image falls on the driving lane beside the island, not on the
+bus in the stand bay under it (checked in the fork harness, 2026-11-30).
+
 Usage:
     python tools/gen_busstation.py station-road/autobusova-nadrazi [--only SPRITE] [--preview DIR]
+                                   [--stretch S --out DIR]
 """
 
 from __future__ import annotations
@@ -71,7 +78,9 @@ ISLAND = 0.44               # island kerb on a stand bay side: half an island 0.
 WAIT_KERB = 0.476           # kerb on a waiting bay side, lawn beyond it
 
 # --- drawing -----------------------------------------------------------------------------------------
-KERB_H = 1.5                # island and kerb height, screen px
+KERB_H = 1.5                # island and kerb height, model px (drawn KERB_PX when stretched)
+BENCH_H = 1.6
+KERB_PX, BENCH_PX = 3.5, 4.5  # as drawn at a stretch: the stock platform edge is about 4 px, benches 5
 ROOF_IN = 0.40              # canopy edge over the bay (canopy 0.40..0.60 across the island centre)
 ROOF_Z0, ROOF_Z1 = 16.0, 17.5
 COLS = (1 / 6, 1 / 2, 5 / 6)  # columns along the tile; spacing 1/3, so rows of tiles keep it
@@ -264,7 +273,7 @@ def half_island(st, side, roof=True, signs=False, props=True):
     if props:
         px = (mid - 0.03) if side > 0 else (mid + 0.03)
         bench = plain(st["bench"], 6)
-        out.append(Box(px - 0.008, px + 0.008, 0.29, 0.38, KERB_H, KERB_H + 1.6, bench))
+        out.append(Box(px - 0.008, px + 0.008, 0.29, 0.38, KERB_H, KERB_H + BENCH_H, bench))
         out.append(Box(px - 0.007, px + 0.007, 0.70, 0.714, KERB_H, KERB_H + 3.0, plain(st["bin"], 5), shape="ellipsoid"))
     return out
 
@@ -474,13 +483,39 @@ def is_front(b):
     return b.z1 > KERB_H + 0.5 and (b.x0 >= 0.5 + ROOF_IN - 1e-6 or b.y0 >= 0.5 + ROOF_IN - 1e-6)
 
 
+STRETCH = [1.0]             # heights drawn this many times the model's (set by --stretch)
+
+
+def model_z(m, s):
+    """Material wrapper: the material still sees model heights."""
+    def f(ctx):
+        z = ctx.z
+        ctx.z = z / s
+        try:
+            return m(ctx)
+        finally:
+            ctx.z = z
+    return f
+
+
+def stretched(boxes):
+    """The boxes drawn STRETCH times taller, like the pak128.cs station art
+    (about 1.8x the vehicles' 4 px/m)."""
+    s = STRETCH[0]
+    if s == 1.0:
+        return boxes
+    return [Box(b.x0, b.x1, b.y0, b.y1, b.z0 * s, b.z1 * s, model_z(b.mat, s),
+                {f: [Sign(g.bitmap, g.at, g.top * s) for g in lst] for f, lst in b.signs.items()},
+                b.roof, b.shape) for b in boxes]
+
+
 def render(obj, layout, snow, seed=5):
     """(back, front) 128x128 images of one layout; front None when empty."""
     layout = (layout + obj.rot) % 4
     world, _ = gs.world_boxes(obj.boxes, (1, 1), layout)
     front_k = [k for k, b in enumerate(world) if obj.front_ok and is_front(b)]
-    back_boxes = [b for k, b in enumerate(obj.boxes) if k not in front_k]
-    front_boxes = [b for k, b in enumerate(obj.boxes) if k in front_k]
+    back_boxes = stretched([b for k, b in enumerate(obj.boxes) if k not in front_k])
+    front_boxes = stretched([b for k, b in enumerate(obj.boxes) if k in front_k])
     back = layer(back_boxes, obj.ground, layout, snow, seed, ground_on=True)
     front = layer(front_boxes, obj.ground, layout, snow, seed, ground_on=False) if front_boxes else None
     return back, front
@@ -578,9 +613,17 @@ def main():
     ap.add_argument("--only", action="append", help="render only these sprite names")
     ap.add_argument("--preview", type=Path, help="also write every layout of each sprite here")
     ap.add_argument("--roof", choices=["blue"], help="icom1 roof tops in blue (preview only, sprites untouched)")
+    ap.add_argument("--stretch", type=float, help="draw heights this many times taller "
+                    "instead of the yaml's stretch (try with --out)")
+    ap.add_argument("--out", type=Path, help="write the sheets here instead of sprites/")
     args = ap.parse_args()
     spec = yaml.safe_load((args.station_dir / "station.yaml").read_text(encoding="utf-8"))
-    out_dir = args.station_dir / "sprites"
+    s = args.stretch or float(spec.get("stretch", 1.0))
+    if s != 1.0:
+        global KERB_H, BENCH_H
+        STRETCH[0] = s
+        KERB_H, BENCH_H = KERB_PX / s, BENCH_PX / s
+    out_dir = args.out or args.station_dir / "sprites"
     out_dir.mkdir(exist_ok=True)
     for o in spec["objects"]:
         gen = o.get("generate") or {}

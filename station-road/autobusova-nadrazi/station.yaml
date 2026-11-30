@@ -26,6 +26,9 @@
 
 group: BusStations
 makeobj: fork
+stretch: 1.8
+# stretch: heights drawn this many times the vehicles' 4 px/m, like the
+# pak128.cs station art and the Prague stops (owner's pick, 2026-11-30)
 
 objects:
   # --- ICOM1: Pelhřimov, Humpolec ---
