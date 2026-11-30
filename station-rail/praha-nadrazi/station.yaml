@@ -16,27 +16,31 @@
 #                        [--only SPRITE] [--preview DIR]
 
 group: StationsPraha
+stretch: 1.8
+# stretch: structures are drawn this many times taller than the vehicles' 4 px/m
+# (core.STRETCH), as the pak128.cs canopies, shelters and signs are; an
+# object's generate.stretch overrides it where a taller hall would leave its cell.
 
 preview_vehicle: {sheet: ../../vehicle-rail/ceske-drahy/471/sprites/pidsedocervena.png, row: 0, yoff: 4}
 
 objects:
   - id: Rail-FantaLeft
     sprite: fanta_left
-    generate: {model: rail_fanta_left}
+    generate: {model: rail_fanta_left, stretch: 1.5}
     name_en: "Praha hl.n. Fanta train shed, west / north springing"
     name_cs: "Praha hl.n. Fantova hala, západní / severní patka"
     fields: {level: 8, enables_pax: 1, intro_year: 1906}
 
   - id: Rail-FantaCrown
     sprite: fanta_crown
-    generate: {model: rail_fanta_crown}
+    generate: {model: rail_fanta_crown, stretch: 1.5}
     name_en: "Praha hl.n. Fanta train shed, crown"
     name_cs: "Praha hl.n. Fantova hala, vrchol"
     fields: {level: 8, enables_pax: 1, intro_year: 1906}
 
   - id: Rail-FantaRight
     sprite: fanta_right
-    generate: {model: rail_fanta_right}
+    generate: {model: rail_fanta_right, stretch: 1.5}
     name_en: "Praha hl.n. Fanta train shed, east / south springing"
     name_cs: "Praha hl.n. Fantova hala, východní / jižní patka"
     fields: {level: 8, enables_pax: 1, intro_year: 1906}

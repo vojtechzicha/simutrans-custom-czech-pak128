@@ -67,6 +67,29 @@ def W(a=None, c=None, z=None):
     return out[0] if len(out) == 1 else tuple(out)
 
 
+# Height exaggeration of the structures (owner, 2026-11-30: true-to-scale
+# roofs looked small next to the pak128.cs art, whose canopies, shelters and
+# signs are drawn about 1.6-2x the vehicles' 4 px/m). Everything above
+# STRETCH[0] screen px (0: platforms and kerbs too, as thick as the native ones) is drawn STRETCH[1] times
+# taller; models keep their measured heights. Solid.dist maps the true z
+# back to model z, which only shrinks distances, so marching stays safe.
+STRETCH = [0.0, 1.0]
+
+
+def model_z(z):
+    """True screen-px height -> model height."""
+    z0, s = STRETCH
+    if s == 1.0:
+        return z
+    return np.where(z > z0, z0 + (z - z0) / s, z)
+
+
+def true_z(z):
+    """Model height -> true screen-px height."""
+    z0, s = STRETCH
+    return z0 + (z - z0) * s if z > z0 else z
+
+
 def m2z(metres):
     """Height in metres -> screen px."""
     return metres * PXM
@@ -160,10 +183,12 @@ class Solid:
         self.mirror = mirror    # drawn mirrored across the axis, c -> 1 - c (the other kerb)
 
     def dist(self, p):
+        x, y, z = p
+        if STRETCH[1] != 1.0:
+            z = model_z(z / ZW) * ZW
         if self.mirror:
-            x, y, z = p
-            return self.fn((x, TW - y, z))
-        return self.fn(p)
+            y = TW - y
+        return self.fn((x, y, z))
 
 
 def mirrored(solids, part="front"):
@@ -368,7 +393,7 @@ def shade_hits(solids, tile, idx_rays, z, sidx, snow, n1, n2, casters=None):
             litmask[sel] = True
             continue
         cs = (1 - c[sel]) if s.mirror else c[sel]
-        ctx = Ctx(a[sel], cs, z[sel], nrm[sel], n1[idx_rays][sel], n2[idx_rays][sel])
+        ctx = Ctx(a[sel], cs, model_z(z[sel]), nrm[sel], n1[idx_rays][sel], n2[idx_rays][sel])
         base = np.broadcast_to(np.array(s.mat(ctx) if s.mat else s.color, float), (sel.sum(), 3)).copy()
         if snow and s.snow and s.glass == 0:
             up = nrm[sel][:, 2] > 0.75
@@ -401,7 +426,52 @@ def exit_solid(solid, tile, rays, z, step=0.25, max_steps=200):
     return z - step
 
 
-def render(solids, tile, part, snow=False, seed=7):
+def true_zv(z):
+    z0, s = STRETCH
+    return np.where(z > z0, z0 + (z - z0) * s, z)
+
+
+GLAZING = (188, 206, 214)
+
+
+def rooflights(solids, tile, zmin=20.0, lo=0.2, hi=0.47, glass=0.6):
+    """Glaze every solid less clear than `glass` (except those marked
+    `nocut`, the signs) where, seen from the game's camera, it lies
+    over a vehicle standing on this or a neighbouring track: a point at real
+    c and true height Z covers the ground at c - Z / 64, and a vehicle body
+    (centre line c = 0.5 of each track tile, height 3..17 px) shows at
+    w = c - Z / 64 in lo..hi, every whole tile (a bus in the near lane or a
+    tram on its lower body: the model's own lo, hi). Only above zmin (true px), so
+    walls and anything at the vehicles' height stay as drawn. The band follows
+    the stretch, so a taller roof gets its rooflight further towards the
+    viewer, like the hand-placed ones of the 1:1 halls."""
+    s_ = STRETCH[1]
+    g = np.hypot(1 / TW, s_ / (64 * ZW))       # |grad w| per world px
+    mid, half = (lo + hi) / 2, (hi - lo) / 2
+
+    def band(p, flip):
+        x, y, z = p
+        c = (1 - y / TW) if flip else y / TW
+        Z = true_zv(z / ZW)
+        w = c - Z / 64
+        dw = np.abs(np.mod(w - mid + 0.5, 1.0) - 0.5) - half
+        return np.maximum(dw / g, (zmin - Z) * ZW / s_)
+    out = []
+    for s in solids:
+        if s.glass >= glass or s.lit is not None or getattr(s, "ground", False) or getattr(s, "nocut", False):
+            out.append(s)
+            continue
+        flip = bool(tile.near) != bool(s.mirror)
+        fn = s.fn
+        opaque = Solid(lambda p, fn=fn, flip=flip: np.maximum(fn(p), -band(p, flip)), s.color, s.part, s.glass, s.mat,
+                       s.snow, None, s.mirror)
+        glazed = Solid(lambda p, fn=fn, flip=flip: np.maximum(fn(p), band(p, flip)), GLAZING, s.part, glass,
+                       None, False, None, s.mirror)
+        out += [opaque, glazed]
+    return out
+
+
+def render(solids, tile, part, snow=False, seed=7, glaze=None):
     """One image of the given part ('back' | 'front'): (RGBA float, lit mask).
 
     back: the back solids alone. front: every solid takes part in occlusion;
@@ -410,8 +480,10 @@ def render(solids, tile, part, snow=False, seed=7):
     a back surface ends the ray (what lies behind it, including the vehicle on
     the tile, shows through the remaining alpha in the game)."""
     n1, n2 = noise(seed), noise(seed + 1)
-    scene = [s for s in solids if s.part == "back"] if part == "back" else list(solids)
     casters = [s for s in solids if not getattr(s, "ground", False)]
+    if glaze is not None:
+        solids = rooflights(solids, tile, **glaze)
+    scene = [s for s in solids if s.part == "back"] if part == "back" else list(solids)
     if not scene or (part == "front" and not any(s.part == "front" for s in scene)):
         return None
     active = np.ones(SX.size, bool)

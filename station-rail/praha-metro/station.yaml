@@ -18,20 +18,24 @@
 #                        [--only SPRITE] [--preview DIR]
 
 group: StationsPraha
+stretch: 1.8
+# stretch: structures are drawn this many times taller than the vehicles' 4 px/m
+# (core.STRETCH), as the pak128.cs canopies, shelters and signs are; an
+# object's generate.stretch overrides it where a taller hall would leave its cell.
 
 preview_vehicle: {sheet: ../../vehicle-rail/dpp/81_71m/sprites/sedocervena.png, row: 0, yoff: 4}
 
 objects:
   - id: Metro-Strizkov
     sprite: strizkov
-    generate: {model: strizkov}
+    generate: {model: strizkov, stretch: 1.5}
     name_en: "Metro station Střížkov (glass hall, side platforms)"
     name_cs: "Stanice metra Střížkov (skleněná hala, boční nástupiště)"
     fields: {level: 8, enables_pax: 1, intro_year: 2008}
 
   - id: Metro-RajskaZahrada
     sprite: rajska_zahrada
-    generate: {model: rajska_zahrada}
+    generate: {model: rajska_zahrada, stretch: 1.2}
     name_en: "Metro station Rajská zahrada (blue glass vault, side platforms)"
     name_cs: "Stanice metra Rajská zahrada (modrá skleněná klenba, boční nástupiště)"
     fields: {level: 8, enables_pax: 1, intro_year: 1998}
@@ -45,7 +49,7 @@ objects:
 
   - id: Metro-CernyMost
     sprite: cerny_most
-    generate: {model: cerny_most}
+    generate: {model: cerny_most, stretch: 1.5}
     name_en: "Metro station Černý Most (closed hall, side platforms)"
     name_cs: "Stanice metra Černý Most (uzavřená hala, boční nástupiště)"
     fields: {level: 8, enables_pax: 1, intro_year: 1998}
@@ -59,7 +63,7 @@ objects:
 
   - id: Metro-DepoHostivar
     sprite: depo_hostivar
-    generate: {model: depo_hostivar}
+    generate: {model: depo_hostivar, stretch: 1.7}
     name_en: "Metro station Depo Hostivař (depot hall, island platform)"
     name_cs: "Stanice metra Depo Hostivař (hala depa, ostrovní nástupiště)"
     fields: {level: 8, enables_pax: 1, intro_year: 2006}

@@ -430,3 +430,9 @@ MODELS = {
 for _k in ("rail_masarykovo", "rail_hln_vault", "rail_hln_butterfly", "rail_zahradni_mesto", "rail_holesovice",
            "rail_smichov", "rail_vysocany", "rail_radotin", "rail_eden"):
     MODELS[_k].island = True
+
+for _k in ("rail_masarykovo", "rail_hln_vault", "rail_hln_butterfly", "rail_zahradni_mesto", "rail_holesovice",
+           "rail_smichov", "rail_vystaviste", "rail_vysocany", "rail_radotin", "rail_eden"):
+    MODELS[_k].rooflights = {}  # glazed where the stretched canopy falls over a train (core.rooflights)
+for _k in ("rail_bubny", "rail_fanta_left", "rail_fanta_crown", "rail_fanta_right"):
+    MODELS[_k].rooflights = {}  # glazed where the stretched roof falls over a train (core.rooflights)

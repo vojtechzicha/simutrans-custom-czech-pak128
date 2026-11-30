@@ -117,7 +117,7 @@ def sign(tile, a=0.25, c=0.32):
     a0, a1 = ends(tile, 0.04)
     if not (a0 <= a <= a1):
         return []
-    ha, hc = 0.02, 0.01
+    ha, hc = 0.03, 0.015          # wider than the real sign, like the native one
 
     def pole(ctx):
         out = np.tile(np.array(hexrgb(0xD7262E), float), (ctx.z.size, 1))
@@ -127,9 +127,12 @@ def sign(tile, a=0.25, c=0.32):
     def head(ctx):
         rim = (ctx.z < 10.4) | (ctx.z > 12.6)
         return np.where(rim[:, None], np.array((240, 240, 240), float), np.array(hexrgb(0x1F4FA0), float))
-    return [Solid(lambda p: sd_box(p, (a - ha, c - hc, PLAT_Z), (a + ha, c + hc, 9.9)), mat=pole, part=sp, snow=False),
-            Solid(lambda p: sd_box(p, (a - ha - 0.003, c - hc - 0.002, 9.9), (a + ha + 0.003, c + hc + 0.002, 13.1)),
-                  mat=head, part=sp, snow=False)]
+    S = [Solid(lambda p: sd_box(p, (a - ha, c - hc, PLAT_Z), (a + ha, c + hc, 9.9)), mat=pole, part=sp, snow=False),
+         Solid(lambda p: sd_box(p, (a - ha - 0.003, c - hc - 0.002, 9.9), (a + ha + 0.003, c + hc + 0.002, 13.1)),
+               mat=head, part=sp, snow=False)]
+    for s in S:
+        s.nocut = True
+    return S
 
 
 def glass_wall(tile, color, frame, c=0.05, z1=11.0, step=1 / 12, glass=0.55):
@@ -352,3 +355,7 @@ MODELS = {
     "tram_geologicka": geologicka,
     "tram_poliklinika_barrandov": poliklinika_barrandov,
 }
+
+for _m in MODELS.values():
+    # glazed where the stretched roofs fall over a tram (core.rooflights)
+    _m.rooflights = {"lo": 0.26, "hi": 0.47, "zmin": 16.0}

@@ -109,7 +109,7 @@ def oznacnik(tile, a, c=SIGN_C):
     front of the canopy edge, 13.6 px (3.4 m) tall, the height of the real
     sign, so it never runs into a roof."""
     sp = side(tile)
-    ha, hc = 0.024, 0.011
+    ha, hc = 0.034, 0.016          # wider than the real sign, like the native one
 
     def pole(ctx):
         z = ctx.z
@@ -126,6 +126,8 @@ def oznacnik(tile, a, c=SIGN_C):
         return np.where((bus & ~rim)[:, None], np.array((240, 240, 240), float), out)
     S.append(Solid(lambda p: sd_box(p, (a - ha - 0.003, c - hc - 0.002, 10.4), (a + ha + 0.003, c + hc + 0.002, 13.6)),
                    mat=head, part=sp, snow=False))
+    for s in S:
+        s.nocut = True          # never glazed (core.rooflights)
     return S
 
 
@@ -420,6 +422,8 @@ def na_knizeci_both(tile):
 
 for _m in (letnany, opatov, na_knizeci, na_knizeci_both, skalka, veleslavin, depo_hostivar):
     _m.road = True
+    # glazed where the stretched canopy falls over a bus in the near lane (core.rooflights)
+    _m.rooflights = {"lo": 0.38, "hi": 0.66, "zmin": 14.0}
 
 MODELS = {
     "bus_letnany": letnany,

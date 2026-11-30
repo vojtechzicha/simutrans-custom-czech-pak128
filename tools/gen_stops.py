@@ -44,8 +44,9 @@ KEY = core.KEY
 def layer_images(model, layout, snow, params=None):
     t = core.Tile(layout)
     solids = model(t, **(params or {}))
-    back = core.render(solids, t, "back", snow=snow, seed=11 + layout)
-    front = core.render(solids, t, "front", snow=snow, seed=31 + layout)
+    glaze = getattr(model, "rooflights", None)
+    back = core.render(solids, t, "back", snow=snow, seed=11 + layout, glaze=glaze)
+    front = core.render(solids, t, "front", snow=snow, seed=31 + layout, glaze=glaze)
     return (core.to_image(back) if back else None), (core.to_image(front) if front else None)
 
 
@@ -250,10 +251,13 @@ def main():
     ap.add_argument("station_dir", type=Path)
     ap.add_argument("--only", action="append")
     ap.add_argument("--preview", type=Path)
+    ap.add_argument("--stretch", type=float, help="height exaggeration (default: the yaml's `stretch`, else 1)")
+    ap.add_argument("--out", type=Path, help="write the sheets here instead of sprites/")
     a = ap.parse_args()
     spec = yaml.safe_load((a.station_dir / "station.yaml").read_text(encoding="utf-8"))
-    out = a.station_dir / "sprites"
-    out.mkdir(exist_ok=True)
+    core.STRETCH[1] = a.stretch if a.stretch else float(spec.get("stretch", 1.0))
+    out = a.out or a.station_dir / "sprites"
+    out.mkdir(parents=True, exist_ok=True)
     vspec = spec.get("preview_vehicle")
     if vspec:
         vspec = dict(vspec, sheet=str((a.station_dir / vspec["sheet"]).resolve()))
@@ -263,7 +267,8 @@ def main():
         if "model" not in gen or (a.only and name not in a.only):
             continue
         model = MODELS[gen["model"]]
-        params = {k: v for k, v in gen.items() if k not in ("model", "side")}
+        params = {k: v for k, v in gen.items() if k not in ("model", "side", "stretch")}
+        core.STRETCH[1] = a.stretch or float(gen.get("stretch", spec.get("stretch", 1.0)))
         sheet, cache = build_sheet(model, name, obj.get("layouts", 16), gen.get("side"), params)
         sheet.save(out / f"{name}.png", optimize=True)
         print(f"wrote {out / (name + '.png')}")

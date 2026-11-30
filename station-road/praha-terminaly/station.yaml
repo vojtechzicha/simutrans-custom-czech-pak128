@@ -12,6 +12,10 @@
 #                        [--only SPRITE] [--preview DIR]
 
 group: StationsPraha
+stretch: 1.8
+# stretch: structures are drawn this many times taller than the vehicles' 4 px/m
+# (core.STRETCH), as the pak128.cs canopies, shelters and signs are; an
+# object's generate.stretch overrides it where a taller hall would leave its cell.
 
 preview_vehicle: {sheet: ../../vehicle-bus/dpp/sor_nb_12/sprites/pidsedocervena.png, row: 0, yoff: 0}
 

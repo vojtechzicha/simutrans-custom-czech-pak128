@@ -491,6 +491,11 @@ def depo_hostivar(tile, o=DEPO):
 
 depo_hostivar.island = True
 
+# stretched halls: glaze the roofs where they fall over a train (core.rooflights);
+# the other halls' own openings still do at their stretch
+for _m in (cerny_most, luka, depo_hostivar):
+    _m.rooflights = {}
+
 
 MODELS = {
     "strizkov": strizkov,
