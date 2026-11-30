@@ -197,7 +197,50 @@ class Vdv(M.Livery):
         return None
 
 
-for _lv in (Idol, Ideska, Busem, DukZelena, Vdv):
+class Icom(M.Livery):
+    """ICOM transport white-blue ('ICOM, bílo-modrá', Pelhřimov, Jihlava,
+    Humpolec): white body and roof, the black glazing band, a navy band along
+    the lower side that wraps round the front and rear bumpers, the navy
+    'ICOM' and the white-on-blue 'transport' on the white panel over the rear
+    axle, and under the windscreen a navy strip with the white ICOM and a
+    blue 'transport' box; green LED displays. Setra S 415 LE business
+    7J0 8185 (2022; photos seznam-autobusu 398428, vhdfoto 23602). The thin
+    light-blue line over the navy band is narrower than a pixel row and left
+    out; at this size the lettering is two rows of navy strokes and a blue box; the rear was not photographed (navy bumper, as the front)."""
+    slug = "icom"
+    sticker = False
+    NAVY = (0x1E, 0x3C, 0x8C)
+    LIGHT = (0x3A, 0x6C, 0xC4)                          # the "transport" box
+    bumper = NAVY
+    led = (0x62, 0xD6, 0x4A)                            # green LED display (SetraFace)
+    # as seen, front end on the left: the navy 'ICOM', then the 'transport' box
+    LOGO = ["nnnnnnnn.llllllll",
+            "n.n.n.nn.llllllll"]
+
+    def side(self, bus, x, k, right):
+        if k <= 2:
+            return self.NAVY
+        x0 = bus.axles[1] + 0.25
+        return _decal(bus, x, k, right, x0, sill(bus, x) - 1, self.LOGO,
+                      {"n": self.NAVY, "l": self.LIGHT})
+
+    def front(self, bus, v, k):
+        if k == 1 and abs(v) < 0.30:
+            return None                                  # the plate
+        return self.NAVY if k <= 2 else None
+
+    def rear(self, bus, v, k):
+        return self.NAVY if k <= 2 else None
+
+    def screen_band(self, v):
+        if -0.62 <= v < -0.10:
+            return WHITE
+        if 0.02 <= v < 0.50:
+            return self.LIGHT
+        return self.NAVY
+
+
+for _lv in (Idol, Ideska, Busem, DukZelena, Vdv, Icom):
     M.LIVERIES[_lv.slug] = _lv
 
 
@@ -378,6 +421,7 @@ LIVERY = {
     "dukzelena": ("DÚK green", "DÚK, zelená"),
     "svetlezelena": ("light green", "světle zelená"),
     "vdv": ("VDV white, green chevrons", "VDV, bílá se zelenými šipkami"),
+    "icom": ("ICOM white-blue", "ICOM, bílo-modrá"),
 }
 
 
@@ -493,6 +537,15 @@ FAMILIES = {
         "Iveco Crossway LE LINE 14,5M, three axles. On PID line 401 2026: ČSAD AUTOBUSY\n"
         "České Budějovice 18151-18153 and ABOUT ME 18154, the VDV white with green\n"
         "chevrons (photo seznam-autobusu 451432)."),
+    "vdv/setra_s_415_le_business": fam(VDV, CM.SetraS415LE, "Setra_S_415_LE_business",
+        "Setra S 415 LE business", BUS,
+        [("icom", "ICOM transport")],
+        fields(680000, 90, 100, 11, 260, 8, 2014, run=27, fixed=139),
+        "Setra S 415 LE business. ICOM transport's long-distance line 350410 Pelhřimov -\n"
+        "Praha, Roztyly (timetable session simutrans-timetable-ee, 2026-11-30): register\n"
+        "2026-11-23, 32 at the Pelhřimov garage, all in 'ICOM, bílo-modrá' (photos of\n"
+        "7J0 8185: seznam-autobusu 398428, vhdfoto 23602). Stats as the IREDO / DÚK\n"
+        "S 415 LE business, so it can replace the white stand-in."),
     # ------------------------------------------------------------ DÚK
     "duk/vectio_u_le": fam(DUK, VectioULE, "Vectio_U_LE", "Otokar Vectio U LE", MIDI,
         [("dukzelena", "DSÚK")],

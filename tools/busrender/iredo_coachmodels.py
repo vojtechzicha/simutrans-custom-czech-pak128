@@ -137,7 +137,7 @@ class SetraFace:
         if k == top - 2:
             if av > self.W2 - 0.07:
                 return BLACK
-            return LED if av < 0.95 else BLACK
+            return getattr(self.lv, "led", LED) if av < 0.95 else BLACK
         if k >= 5:
             if av > self.W2 - 0.07:
                 return BLACK
@@ -145,7 +145,9 @@ class SetraFace:
         if k == 4:
             if av > self.W2 - 0.45:
                 return Sh(M.MARKER)                     # indicators over the lamps
-            return BLACK                                  # black lower windscreen band
+            band = getattr(self.lv, "screen_band", None)  # a livery's strip under the windscreen
+            c = band(v) if band else None
+            return Sh(c) if c else BLACK                  # black lower windscreen band
         if k == 3:
             if av > self.W2 - 0.45:
                 return HEAD
