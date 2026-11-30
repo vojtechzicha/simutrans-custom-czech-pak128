@@ -435,4 +435,4 @@ for _k in ("rail_masarykovo", "rail_hln_vault", "rail_hln_butterfly", "rail_zahr
            "rail_smichov", "rail_vystaviste", "rail_vysocany", "rail_radotin", "rail_eden"):
     MODELS[_k].rooflights = {}  # glazed where the stretched canopy falls over a train (core.rooflights)
 for _k in ("rail_bubny", "rail_fanta_left", "rail_fanta_crown", "rail_fanta_right"):
-    MODELS[_k].rooflights = {}  # glazed where the stretched roof falls over a train (core.rooflights)
+    MODELS[_k].rooflights = {"min_area": 0.01}  # glazed where the stretched roof or wall falls over a train

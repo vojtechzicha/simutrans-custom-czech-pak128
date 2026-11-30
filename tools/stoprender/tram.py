@@ -358,4 +358,4 @@ MODELS = {
 
 for _m in MODELS.values():
     # glazed where the stretched roofs fall over a tram (core.rooflights)
-    _m.rooflights = {"lo": 0.26, "hi": 0.47, "zmin": 16.0}
+    _m.rooflights = {"lo": 0.28, "hi": 0.45, "zmin": 16.0}

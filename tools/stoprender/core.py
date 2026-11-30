@@ -434,17 +434,34 @@ def true_zv(z):
 GLAZING = (188, 206, 214)
 
 
-def rooflights(solids, tile, zmin=20.0, lo=0.2, hi=0.47, glass=0.6):
+_FP = None
+
+
+def footprint(s):
+    """Share of the tile's ground plan a solid covers at any height: roofs and
+    slabs are broad, arches, ribs, trusses, columns, fascias and walls thin."""
+    global _FP
+    if _FP is None:
+        g = (np.arange(32) + 0.5) / 32
+        a, c, z = np.meshgrid(g, g, np.arange(0.0, ZMAX, 1.5), indexing="ij")
+        _FP = (a * TW, c * TW, z * ZW)
+    d = s.dist(_FP)
+    return float((d.min(axis=2) < 0).mean())
+
+
+def rooflights(solids, tile, zmin=20.0, lo=0.26, hi=0.44, glass=0.6, min_area=0.05):
     """Glaze every solid less clear than `glass` (except those marked
     `nocut`, the signs) where, seen from the game's camera, it lies
     over a vehicle standing on this or a neighbouring track: a point at real
     c and true height Z covers the ground at c - Z / 64, and a vehicle body
-    (centre line c = 0.5 of each track tile, height 3..17 px) shows at
+    (centre line c = 0.5 of each track tile, its window band 4..15 px) shows at
     w = c - Z / 64 in lo..hi, every whole tile (a bus in the near lane or a
     tram on its lower body: the model's own lo, hi). Only above zmin (true px), so
     walls and anything at the vehicles' height stay as drawn. The band follows
     the stretch, so a taller roof gets its rooflight further towards the
-    viewer, like the hand-placed ones of the 1:1 halls."""
+    viewer, like the hand-placed ones of the 1:1 halls. Only broad solids
+    (footprint >= min_area of the tile) are glazed, so arches, ribs and
+    walls keep their colour."""
     s_ = STRETCH[1]
     g = np.hypot(1 / TW, s_ / (64 * ZW))       # |grad w| per world px
     mid, half = (lo + hi) / 2, (hi - lo) / 2
@@ -458,7 +475,8 @@ def rooflights(solids, tile, zmin=20.0, lo=0.2, hi=0.47, glass=0.6):
         return np.maximum(dw / g, (zmin - Z) * ZW / s_)
     out = []
     for s in solids:
-        if s.glass >= glass or s.lit is not None or getattr(s, "ground", False) or getattr(s, "nocut", False):
+        if (s.glass >= glass or s.lit is not None or getattr(s, "ground", False) or getattr(s, "nocut", False)
+                or footprint(s) < min_area):
             out.append(s)
             continue
         flip = bool(tile.near) != bool(s.mirror)

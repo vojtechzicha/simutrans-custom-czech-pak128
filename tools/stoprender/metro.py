@@ -494,7 +494,7 @@ depo_hostivar.island = True
 # stretched halls: glaze the roofs where they fall over a train (core.rooflights);
 # the other halls' own openings still do at their stretch
 for _m in (cerny_most, luka, depo_hostivar):
-    _m.rooflights = {}
+    _m.rooflights = {"min_area": 0.01}     # the walls too, which hide the near track
 
 
 MODELS = {

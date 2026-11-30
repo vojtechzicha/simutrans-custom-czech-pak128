@@ -99,7 +99,7 @@ def every(tile, step, offset=0.0):
 PID_RED = hexrgb(0xD7262E)
 PID_BLUE = hexrgb(0x1F4FA0)
 EDGE = 0.142          # outer edge of every canopy: over the platform, short of the kerb
-SIGN_C = 0.157        # the označník stands on the kerb, in front of the canopy
+SIGN_C = 0.159        # the označník stands on the kerb, in front of the canopy (head clear of EDGE)
 
 
 def oznacnik(tile, a, c=SIGN_C):
@@ -109,7 +109,7 @@ def oznacnik(tile, a, c=SIGN_C):
     front of the canopy edge, 13.6 px (3.4 m) tall, the height of the real
     sign, so it never runs into a roof."""
     sp = side(tile)
-    ha, hc = 0.034, 0.016          # wider than the real sign, like the native one
+    ha, hc = 0.034, 0.013          # wider than the real sign, like the native one; head stays clear of EDGE
 
     def pole(ctx):
         z = ctx.z
@@ -423,7 +423,7 @@ def na_knizeci_both(tile):
 for _m in (letnany, opatov, na_knizeci, na_knizeci_both, skalka, veleslavin, depo_hostivar):
     _m.road = True
     # glazed where the stretched canopy falls over a bus in the near lane (core.rooflights)
-    _m.rooflights = {"lo": 0.38, "hi": 0.66, "zmin": 14.0}
+    _m.rooflights = {"lo": 0.42, "hi": 0.6, "zmin": 14.0}
 
 MODELS = {
     "bus_letnany": letnany,
