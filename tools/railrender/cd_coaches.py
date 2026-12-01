@@ -26,6 +26,7 @@ REPO = os.path.dirname(os.path.dirname(HERE))
 FAM_DIR = os.path.join(REPO, "vehicle-rail", "ceske-drahy")
 
 import cdcoach  # noqa: E402
+import czr_glass  # noqa: E402
 import railkit as R  # noqa: E402
 from render import T  # noqa: E402
 
@@ -312,7 +313,8 @@ def czr_rows(fam):
             for i in np.where(yel)[0]:
                 y, x = divmod(i, 1024)
                 lifted[y, x] = lifted[min(y + 1, 127), x]
-        rows.append([lifted[:, c * 128:(c + 1) * 128] for c in range(8)])
+        # passenger glass in the lit-window special (czr_glass.py)
+        rows.append(czr_glass.light_row([lifted[:, c * 128:(c + 1) * 128] for c in range(8)]))
     return rows
 
 
