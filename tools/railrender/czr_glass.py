@@ -85,3 +85,92 @@ def light(tile, col):
 
 def light_row(row):
     return [light(t, c) for c, t in enumerate(row)]
+
+
+# ------------------------------------------------------------------ ÖBB railjet
+# The CZR ÖBB railjet frames its window band in red, not black, and only the
+# Bmpvz / Ampz have 4A4A4A panes: the Bmpz, ARbmpz and Afmpz glass is a dark
+# red-tinted grey (311919, 212129, 292931 ...). All cars share one drawing, so
+# the band is a strip of the perpendicular coordinate d per view, measured on
+# the 4A4A4A panes of a reference car (`strips`). Along each d line, runs of dark
+# low-chroma pixels at least `OBB_MIN_RUN` steps long are glass; red paint, the
+# pink "railjet" logo of the ARbmpz and the cab door break or never start a run.
+# Pane and pillar greys change from view to view (in the n view the Bmpz panes
+# are a 191919..211019 dither between 101010 pillars), so a pillar is a dark pixel
+# (<= OBB_PILLAR_MAX) at least OBB_PILLAR_STEP darker than the brightest pixel
+# within two steps of it along the line; it stays as drawn.
+OBB_PILLAR_MAX = 0x2A   # pillars are at most this light ...
+OBB_PILLAR_STEP = 6     # ... and this much darker than the panes beside them
+OBB_GLASS_MAX = 0x68    # brighter than this is paint, not glass
+OBB_CHROMA = 0x1A       # max - min channel of glass pixels
+OBB_MIN_RUN = 5
+
+
+def _d(xs, ys, col):
+    ax, ay = AXIS[col]
+    return ys if ay == 0 else (2 * ys - xs if ay > 0 else 2 * ys + xs)
+
+
+def strips(row, min_count=5):
+    """{col: (dlo, dhi)} of the window band, from a car with 4A4A4A panes."""
+    out = {}
+    for col in AXIS:
+        ys, xs = np.nonzero((row[col] == [0x4A, 0x4A, 0x4A]).all(2))
+        d = _d(xs, ys, col)
+        vals, counts = np.unique(d, return_counts=True)
+        cnt = dict(zip(vals.tolist(), counts.tolist()))
+        lo = hi = max(cnt, key=cnt.get)
+        while cnt.get(lo - 1, 0) >= min_count:
+            lo -= 1
+        while cnt.get(hi + 1, 0) >= min_count:
+            hi += 1
+        out[col] = (lo, hi)
+    return out
+
+
+def light_strip(tile, col, strip):
+    out = tile.copy()
+    if col not in AXIS:
+        return out
+    h, w = tile.shape[:2]
+    body = (tile != np.array(T, np.uint8)).any(2)
+    ys, xs = np.nonzero(body)
+    if not len(xs):
+        return out
+    ax, ay = AXIS[col]
+    proj = xs * ax + ys * ay
+    lo, hi = proj.min(), proj.max()
+    margin = END * (hi - lo)
+    t = tile.astype(int)
+    lum = t.mean(2)
+    glass = body & (t.max(2) - t.min(2) <= OBB_CHROMA) & (lum <= OBB_GLASS_MAX)
+    for d in range(strip[0], strip[1] + 1):
+        # the pixels of line d in order along the car
+        if ay == 0:
+            pts = [(x, d) for x in range(w)]
+        else:
+            pts = [(x, (d + x) // 2 if ay > 0 else (d - x) // 2) for x in range(w)
+                   if (d + x) % 2 == 0]
+        pts = [(x, y) for x, y in pts if 0 <= y < h]
+        run = []
+        for x, y in pts + [(None, None)]:
+            if x is not None and glass[y, x]:
+                run.append((x, y))
+                continue
+            if len(run) >= OBB_MIN_RUN:
+                ls = [lum[ry, rx] for rx, ry in run]
+                for k, (rx, ry) in enumerate(run):
+                    p = rx * ax + ry * ay
+                    if not lo + margin < p < hi - margin:
+                        continue
+                    near = max(ls[max(0, k - 2):k + 3])
+                    if ls[k] <= OBB_PILLAR_MAX and ls[k] <= near - OBB_PILLAR_STEP:
+                        continue
+                    out[ry, rx] = REFL if lum[ry, rx] >= REFL_MIN else PANE
+            run = []
+    return out
+
+
+def light_row_strips(row, strips_):
+    return [light_strip(t, c, strips_.get(c)) if c in strips_ else t.copy()
+            for c, t in enumerate(row)]

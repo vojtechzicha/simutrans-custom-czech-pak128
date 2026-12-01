@@ -33,6 +33,7 @@ if HERE not in sys.path:
     sys.path.insert(0, HERE)
 REPO = os.path.dirname(os.path.dirname(HERE))
 
+import czr_glass  # noqa: E402
 import railkit as R  # noqa: E402
 from render import T  # noqa: E402
 
@@ -85,6 +86,9 @@ def turned(row):
 
 def rows():
     s = source_rows()
+    # passenger glass in the lit-window specials (czr_glass.py), before turning
+    band = czr_glass.strips(s[BMPVZ])
+    s = [czr_glass.light_row_strips(r, band) for r in s]
     direct = [s[BMPVZ], s[BMPZ], s[ARBMPZ], s[AMPZ], turned(s[AFMPZ])]
     return direct + [turned(r) for r in direct[:4]] + [s[AFMPZ]]
 
