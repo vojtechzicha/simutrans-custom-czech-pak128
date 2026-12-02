@@ -5,9 +5,10 @@ Walks every ``vehicle-*/.../family.yaml`` under the project root, groups them by
 (agency, mode), and emits one ``.pak`` per group into ``dist/`` — e.g.
 ``dist/VZ-CeskeDrahy-rail.pak`` contains every family and livery for ČD's rail
 fleet. Station sets (``station-*/.../station.yaml``), industry sets
-(``industry-*/.../industry.yaml``) and signal sets (``signal-*/.../signal.yaml``)
-are grouped the same way by their ``group`` field, e.g.
-``dist/VZ-Stations-rail.pak``, ``dist/VZ-Supermarkets-city.pak``.
+(``industry-*/.../industry.yaml``), signal sets (``signal-*/.../signal.yaml``)
+and building sets (``building-*/.../building.yaml``) are grouped the same way
+by their ``group`` field, e.g. ``dist/VZ-Stations-rail.pak``,
+``dist/VZ-Supermarkets-city.pak``.
 A set with ``install: false`` builds into ``dist/hold/`` instead, which the
 install step never reads; a set with ``makeobj: fork`` is compiled with
 ``MAKEOBJ_FORK_PATH`` (the fork's makeobj, which knows keys the stock one drops).
@@ -91,8 +92,8 @@ def basename_for(family: dict, livery: dict) -> str:
 
 
 SOURCE_ROOTS = {"family.yaml": "vehicle-", "station.yaml": "station-", "industry.yaml": "industry-",
-                "signal.yaml": "signal-"}
-SET_YAMLS = ("station.yaml", "industry.yaml", "signal.yaml")
+                "signal.yaml": "signal-", "building.yaml": "building-"}
+SET_YAMLS = ("station.yaml", "industry.yaml", "signal.yaml", "building.yaml")
 
 
 def mode_for(source_yaml: Path) -> str:
@@ -572,6 +573,57 @@ def stage_industry_set(industry_yaml: Path, out_dir: Path,
     return ok, fail
 
 
+# Building sets (building-<location>/.../building.yaml): 1x1 city buildings
+# drawn by tools/gen_buildings.py, four layouts by two seasons, one image per
+# row: row = season * 4 + layout, column 0. Layout 0 faces south, 1 east, 2
+# north, 3 west. The set's `defaults` (type, level, needs_ground, climates, ...)
+# come first, then the object's `fields`; a season whose rows are empty is left
+# out (the engine then shows season 0).
+BUILDING_LAYOUTS = 4
+BUILDING_SEASONS = 2
+
+
+def emit_building_dat(spec: dict, obj: dict, cells: set[tuple[int, int]]) -> str:
+    bn = station_basename(spec, obj)
+    credit = obj.get("copyright", spec.get("copyright"))
+    fields = dict(spec.get("defaults", {}))
+    fields.update(obj.get("fields", {}))
+    lines = [
+        "obj=building",
+        f"name={bn}",
+        f"copyright={credit + ', ' if credit else ''}vojtechzicha",
+        f"dims=1,1,{BUILDING_LAYOUTS}",
+    ]
+    lines += [f"{k}={v}" for k, v in fields.items()]
+    lines.append("")
+    for season in range(BUILDING_SEASONS):
+        for layout in range(BUILDING_LAYOUTS):
+            row = season * BUILDING_LAYOUTS + layout
+            if (row, 0) in cells:
+                lines.append(f"backimage[{layout}][0][0][0][0][{season}]={bn}.{row}.0")
+    return "\n".join(lines) + "\n"
+
+
+def stage_building_set(building_yaml: Path, out_dir: Path,
+                       tab_lines: dict[str, list[str]]) -> tuple[int, int]:
+    """Write the .dat/.png of every object of one building.yaml into out_dir."""
+    spec = yaml.safe_load(building_yaml.read_text(encoding="utf-8"))
+    ok = fail = 0
+    for obj in spec["objects"]:
+        bn = station_basename(spec, obj)
+        png_src = building_yaml.parent / "sprites" / f"{obj['sprite']}.png"
+        if not png_src.exists():
+            print(f"  [skip] {bn}: missing sprite {png_src}", file=sys.stderr)
+            fail += 1
+            continue
+        shutil.copy2(png_src, out_dir / f"{bn}.png")
+        (out_dir / f"{bn}.dat").write_text(emit_building_dat(spec, obj, nonempty_cells(png_src)), encoding="utf-8")
+        for lang in TAB_LANGS:
+            tab_lines[lang].extend(emit_station_tab_entries(spec, obj, lang))
+        ok += 1
+    return ok, fail
+
+
 # Languages emitted for each agency-mode pak. Filenames are <lang>.<pak_bn>.tab
 # (e.g. cz.VZ-CeskeDrahy-rail.tab) — Simutrans's translator::load_files_from_folder
 # only matches a DOT-separated language prefix/suffix, not the underscore form
@@ -618,6 +670,8 @@ def build_pak(agency: str, mode: str, family_yamls: list[Path]) -> tuple[int, in
                 s_ok, s_fail = stage_station_set(fy, mode, out_dir, tab_lines)
             elif fy.name == "signal.yaml":
                 s_ok, s_fail = stage_signal_set(fy, mode, out_dir, tab_lines)
+            elif fy.name == "building.yaml":
+                s_ok, s_fail = stage_building_set(fy, out_dir, tab_lines)
             else:
                 s_ok, s_fail = stage_industry_set(fy, out_dir, tab_lines)
             ok += s_ok
@@ -734,7 +788,8 @@ def select_target_groups(target: Path | None, all_groups: dict[tuple[str, str], 
         if selected:
             return selected
 
-    print(f"no family.yaml, station.yaml, industry.yaml or signal.yaml found at or under {target}", file=sys.stderr)
+    print(f"no family.yaml, station.yaml, industry.yaml, signal.yaml or building.yaml found at or under {target}",
+          file=sys.stderr)
     return {}
 
 

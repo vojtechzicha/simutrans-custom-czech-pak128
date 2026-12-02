@@ -1,0 +1,35 @@
+# Village halls (obecní úřad) for the fork's villages (simutrans-122.0,
+# documentation/fork-regions-plan.md section 4): building type villagehall,
+# which only the fork makeobj knows. The game picks among the halls of the year
+# at random, seeded by the hall's position. Sheets come from
+# tools/gen_buildings.py.
+group: VillageHalls
+makeobj: fork
+stretch: 1.4
+defaults: {type: villagehall, level: 1, needs_ground: 1}
+objects:
+  - id: Stary
+    sprite: stary
+    generate: {model: stary}
+    fields: {intro_year: 1800}
+    name_en: "Village hall"
+    name_cs: "Obecní úřad"
+  - id: Venkovsky
+    sprite: venkovsky
+    generate: {native: obytny}
+    copyright: Cvejnas
+    fields: {intro_year: 1800}
+    name_en: "Village hall"
+    name_cs: "Obecní úřad"
+  - id: Povalecny
+    sprite: povalecny
+    generate: {model: povalecny}
+    fields: {intro_year: 1950}
+    name_en: "Village hall"
+    name_cs: "Obecní úřad"
+  - id: Renovovany
+    sprite: renovovany
+    generate: {model: renovovany}
+    fields: {intro_year: 1995}
+    name_en: "Village hall"
+    name_cs: "Obecní úřad"
