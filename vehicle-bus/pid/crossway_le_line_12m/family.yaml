@@ -16,7 +16,12 @@ display:
 # Iveco Crossway LE LINE 12M low-entry interurban, the biggest PID regional
 # type: 425 buses (2014-2026) in PID 2021 grey-red (pidsedocervena). One (Martin
 # Uher bus, 2015) in the old PID red-blue-white (pidcervenomodrobila). The
-# 2025-26 deliveries with the facelift front are drawn the same.
+# 2025-26 deliveries with the facelift front are drawn the same. COMETT PLUS
+# (Tábor; seznam-autobusu 2026-12-06): 7501-7506, 7513, 7526-7529 at Milevsko /
+# Mladá Vožice and 7522 at Tábor in the grey-red (7528 photographed 2024, 2026),
+# on PID Příbramsko and Benešovsko lines; its white IDESKA-sticker cars run for
+# BusLine jižní Čechy outside PID. The battery LE LINE 12M ELEC is
+# crossway_le_line_12m_elec.
 # Sprite: original box-model render (vojtechzicha): CrosswayLELine of
 # iredo_models.py painted in the PID liveries of tools/busrender/pid.py.
 # Regenerate with tools/busrender/pid.py (family.yaml: --yaml).
@@ -50,8 +55,8 @@ vehicles:
 
 liveries:
   - color: pidsedocervena
-    name_en: "PID grey-red · Arriva Střední Čechy, Arriva City, ČSAD Střední Čechy, Arriva autobusy, ČSAD Polkost, OAD Kolín, Martin Uher, Transdev Střední Čechy, ZDAR and others"
-    name_cs: "PID šedo-červená · Arriva Střední Čechy, Arriva City, ČSAD Střední Čechy, Arriva autobusy, ČSAD Polkost, OAD Kolín, Martin Uher, Transdev Střední Čechy, ZDAR and others"
+    name_en: "PID grey-red · Arriva Střední Čechy, Arriva City, ČSAD Střední Čechy, Arriva autobusy, ČSAD Polkost, OAD Kolín, Martin Uher, Transdev Střední Čechy, ZDAR, COMETT PLUS and others"
+    name_cs: "PID šedo-červená · Arriva Střední Čechy, Arriva City, ČSAD Střední Čechy, Arriva autobusy, ČSAD Polkost, OAD Kolín, Martin Uher, Transdev Střední Čechy, ZDAR, COMETT PLUS a další"
   - color: pidcervenomodrobila
     name_en: "PID red-blue-white · Martin Uher bus"
     name_cs: "PID červeno-modro-bílá · Martin Uher bus"

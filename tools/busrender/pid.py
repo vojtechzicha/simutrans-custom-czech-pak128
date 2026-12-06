@@ -201,6 +201,50 @@ PCrosswayLine13 = body("PCrosswayLine13", M.CrosswayLine13)
 PCrosswayLELineHybrid = body("PCrosswayLELineHybrid", M.CrosswayLELine, AC=(2.5, 8.6))
 
 
+class PidFace2024(O.CrosswayFace2024):
+    """the 2024 Crossway face with the livery's front decal (the PID red block
+    on the vehicle's left from the black band down through the bumper); the
+    LED lamps, the chrome IVECO letters and the plate stay on top of it"""
+
+    def front_face(self, v, av, k, d):
+        if k == 2 and d is None:
+            d = self.lv.front(self, v, 3)     # no headlamp gap at row 2 on this face
+        if d is not None and k <= 3:
+            lamp = k == 3 and av > self.W2 - 0.42
+            letters = k == 2 and av < 0.62
+            plate = k == 1 and av < 0.28
+            if not (lamp or letters or plate):
+                return Sh(d)
+        return super().front_face(v, av, k, d)
+
+
+class _CrosswayLELineElec(O.Regio, PidFace2024, M.CrosswayLELine):
+    """Iveco Crossway LE LINE 12M ELEC (2024): the LE LINE 12M body with the
+    2024 face, doors 1-2-0, no engine grille, the battery fairing along the
+    whole roof (nearly full width, from behind the front cap to the rear end)
+    and the taller battery box on it over the rear 2.2 m. The PID red columns
+    run across the roof and the fairing; the rear box stays grey. After the
+    COMETT PLUS cars 7507-7512 (photos seznam-autobusu 406239-409573, vhdfoto
+    33517-40925, pid.cz and busportal.cz 21173)."""
+    DOORS = ((0.32, 1.10, "le"), (5.10, 6.30, "le"))
+    ENGINE_GRILLE = False
+    AC = (0.9, 11.8)
+    AC_H = 0.24
+    POD_W2 = 1.15
+    REAR_AC = (9.6, 11.8, 0.48)
+
+    def low(self):
+        return dict(super().low(), AC_H=0.24, POD_W2=1.15, REAR_AC=(9.6, 11.8, 0.48))
+
+    def ac(self, face, u, v, z):
+        if hasattr(self.lv, "column") and self.lv.column(self, self.X(u)):
+            return PID_RED if face == "+z" else Sh(tuple(c * 0.93 for c in PID_RED))
+        return super().ac(face, u, v, z)
+
+
+PCrosswayLELineElec = body("PCrosswayLELineElec", _CrosswayLELineElec)
+
+
 class _CrosswayLELine13(M.CrosswayLELine):
     """Iveco Crossway LE LINE 12M stretched to the 13M: tag axle, the middle door
     further back"""
@@ -591,8 +635,8 @@ BUS, MIDI = T.BUS, T.MIDI
 SMOKE = "Diesel_small"
 
 
-def A(ops):
-    return ("pidsedocervena", f"PID grey-red · {ops}", f"PID šedo-červená · {ops}")
+def A(ops, ops_cs=None):
+    return ("pidsedocervena", f"PID grey-red · {ops}", f"PID šedo-červená · {ops_cs or ops}")
 
 
 def B(ops):
@@ -664,12 +708,36 @@ FAMILIES = dict([
     fam("crossway_le_line_12m", "Crossway_LE_Line_12M", "Iveco Crossway LE LINE 12M", BUS,
         f_(640000, 92, 100, 11, 26, 131, 2014, 8, "diesel", 243, 54, smoke=SMOKE),
         [(A("Arriva Střední Čechy, Arriva City, ČSAD Střední Čechy, Arriva autobusy, ČSAD Polkost, "
-            "OAD Kolín, Martin Uher, Transdev Střední Čechy, ZDAR and others"), "pid-a"),
+            "OAD Kolín, Martin Uher, Transdev Střední Čechy, ZDAR, COMETT PLUS and others",
+            "Arriva Střední Čechy, Arriva City, ČSAD Střední Čechy, Arriva autobusy, ČSAD Polkost, "
+            "OAD Kolín, Martin Uher, Transdev Střední Čechy, ZDAR, COMETT PLUS a další"), "pid-a"),
          (B("Martin Uher bus"), "pid-b")],
         PCrosswayLELine,
         "Iveco Crossway LE LINE 12M low-entry interurban, the biggest PID regional type: 425"
         " buses (2014-2026) in " + GR + " One (Martin Uher bus, 2015) in " + RBW +
-        " The 2025-26 deliveries with the facelift front are drawn the same."),
+        " The 2025-26 deliveries with the facelift front are drawn the same. COMETT PLUS"
+        " (Tábor; seznam-autobusu 2026-12-06): 7501-7506, 7513, 7526-7529 at Milevsko /"
+        " Mladá Vožice and 7522 at Tábor in the grey-red (7528 photographed 2024, 2026),"
+        " on PID Příbramsko and Benešovsko lines; its white IDESKA-sticker cars run for"
+        " BusLine jižní Čechy outside PID. The battery LE LINE 12M ELEC is"
+        " crossway_le_line_12m_elec."),
+    fam("crossway_le_line_12m_elec", "Crossway_LE_Line_12M_ELEC", "Iveco Crossway LE LINE 12M ELEC",
+        T.EBUS,
+        f_(1000000, 92, 100, 14, 20, 150, 2024, 8, "battery", 290, 54),
+        [(A("COMETT PLUS"), "pid-a")],
+        PCrosswayLELineElec,
+        "Iveco Crossway LE LINE 12M ELEC battery-electric low-entry interurban (290 kW"
+        " central motor, 466 kWh in packs on the roof and in the rear; busportal.cz"
+        " 19952, 20386), doors 1-2-0, 100 km/h (the rear speed disc): COMETT PLUS,"
+        " Tábor garage, 7507-7512 since 12/2024 and 7514 since 10/2026, PID lines 453"
+        " and 455 Tábor - Mladá Vožice - Vlašim / Benešov, all in " + GR + " Checked"
+        " on photos of 7507, 7511 and 7512 (seznam-autobusu, vhdfoto, pid.cz,"
+        " zdopravy.cz). Weight 14 t for the battery (the diesel's 11 t plus the"
+        " packs, as the repo's 12 m e-buses).",
+        sprite="original box-model render (vojtechzicha): CrosswayLELine of"
+        " iredo_models.py with the 2024 face of odis.CrosswayFace2024, the battery"
+        " fairing and rear box drawn in tools/busrender/pid.py (_CrosswayLELineElec),"
+        " painted in the PID liveries of tools/busrender/pid.py."),
     fam("crossway_le_line_14_5m", "Crossway_LE_Line_14_5M", "Iveco Crossway LE LINE 14,5M", BUS,
         f_(720000, 110, 100, 14, 29, 147, 2018, 10, "diesel", 265, 54, smoke=SMOKE),
         [(A("Arriva Střední Čechy, ČSAD Střední Čechy, OAD Kolín, Transdev Střední Čechy, Arriva autobusy"),

@@ -1,0 +1,60 @@
+agency: PID
+type: "Crossway_LE_Line_12M_ELEC"
+# Sprites carry their own lane placement (body footprint on the median of
+# native pak128.cs 12 m buses), so no extra shift.
+image_offset: [0, 0]
+# Windows light up at night only while passengers are aboard.
+windows_lit_when_loaded: true
+copyright: vojtechzicha
+
+display:
+  agency_en: "PID"
+  agency_cs: "PID"
+  family_en: "Iveco Crossway LE LINE 12M ELEC"
+  family_cs: "Iveco Crossway LE LINE 12M ELEC"
+
+# Iveco Crossway LE LINE 12M ELEC battery-electric low-entry interurban (290 kW
+# central motor, 466 kWh in packs on the roof and in the rear; busportal.cz
+# 19952, 20386), doors 1-2-0, 100 km/h (the rear speed disc): COMETT PLUS, Tábor
+# garage, 7507-7512 since 12/2024 and 7514 since 10/2026, PID lines 453 and 455
+# Tábor - Mladá Vožice - Vlašim / Benešov, all in PID 2021 grey-red
+# (pidsedocervena). Checked on photos of 7507, 7511 and 7512 (seznam-autobusu,
+# vhdfoto, pid.cz, zdopravy.cz). Weight 14 t for the battery (the diesel's 11 t
+# plus the packs, as the repo's 12 m e-buses).
+# Sprite: original box-model render (vojtechzicha): CrosswayLELine of
+# iredo_models.py with the 2024 face of odis.CrosswayFace2024, the
+# battery fairing and rear box drawn in tools/busrender/pid.py
+# (_CrosswayLELineElec), painted in the PID liveries of
+# tools/busrender/pid.py.
+# Regenerate with tools/busrender/pid.py (family.yaml: --yaml).
+
+vehicles:
+  - id: "Crossway_LE_Line_12M_ELEC"
+    display_id: "Crossway LE LINE 12M ELEC"
+    role_en: "electric bus"
+    role_cs: "elektrobus"
+    row: 0
+    prev: []
+    next: []
+    fields:
+      cost: 1000000
+      payload: 92
+      speed: 100
+      weight: 14
+      runningcost: 20
+      fixed_cost: 150
+      intro_year: 2024
+      intro_month: 1
+      retire_year: 2060
+      retire_month: 12
+      waytype: road
+      freight: Passagiere
+      length: 8
+      engine_type: battery
+      power: 290
+      gear: 54
+
+liveries:
+  - color: pidsedocervena
+    name_en: "PID grey-red · COMETT PLUS"
+    name_cs: "PID šedo-červená · COMETT PLUS"
