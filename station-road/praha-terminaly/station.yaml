@@ -26,7 +26,7 @@ objects:
     generate: {model: bus_letnany, side: L}
     name_en: "Bus terminal Letňany (glass roof on red steel, silver tube cage; far kerb)"
     name_cs: "Autobusový terminál Letňany (skleněná střecha na červené oceli, klec ze stříbrných trubek; vzdálená strana)"
-    card: {name: "Letňany", place: "Praha", Side: "Left side"}
+    card: {name: "Letňany", place: "Praha", Side: "Left side", section: "Bus stations"}
     fields: {level: 4, enables_pax: 1, intro_year: 2008}
 
   - id: Bus-Letnany-P
@@ -35,7 +35,7 @@ objects:
     generate: {model: bus_letnany, side: P}
     name_en: "Bus terminal Letňany (glass roof on red steel, silver tube cage; near kerb)"
     name_cs: "Autobusový terminál Letňany (skleněná střecha na červené oceli, klec ze stříbrných trubek; bližší strana)"
-    card: {name: "Letňany", place: "Praha", Side: "Right side"}
+    card: {name: "Letňany", place: "Praha", Side: "Right side", section: "Bus stations"}
     fields: {level: 4, enables_pax: 1, intro_year: 2008}
 
   - id: Bus-Opatov-L
@@ -44,7 +44,7 @@ objects:
     generate: {model: bus_opatov, side: L}
     name_en: "Bus terminal Opatov (flat roof with yellow fascia and pylons; far kerb)"
     name_cs: "Autobusový terminál Opatov (plochá střecha se žlutou atikou a pylony; vzdálená strana)"
-    card: {name: "Opatov", place: "Praha", Side: "Left side"}
+    card: {name: "Opatov", place: "Praha", Side: "Left side", section: "Bus stations"}
     fields: {level: 4, enables_pax: 1, intro_year: 1980}
 
   - id: Bus-Opatov-P
@@ -53,7 +53,7 @@ objects:
     generate: {model: bus_opatov, side: P}
     name_en: "Bus terminal Opatov (flat roof with yellow fascia and pylons; near kerb)"
     name_cs: "Autobusový terminál Opatov (plochá střecha se žlutou atikou a pylony; bližší strana)"
-    card: {name: "Opatov", place: "Praha", Side: "Right side"}
+    card: {name: "Opatov", place: "Praha", Side: "Right side", section: "Bus stations"}
     fields: {level: 4, enables_pax: 1, intro_year: 1980}
 
   - id: Bus-NaKnizeci
@@ -62,7 +62,7 @@ objects:
     generate: {model: bus_na_knizeci_both}
     name_en: "Bus terminal Na Knížecí (red steel canopy; both kerbs)"
     name_cs: "Autobusový terminál Na Knížecí (červený ocelový přístřešek; obě strany)"
-    card: {name: "Na Knížecí", place: "Praha"}
+    card: {name: "Na Knížecí", place: "Praha", section: "Bus stations"}
     fields: {level: 4, enables_pax: 1, intro_year: 1985}
 
   - id: Bus-Skalka-L
@@ -71,7 +71,7 @@ objects:
     generate: {model: bus_skalka, side: L}
     name_en: "Bus terminal Skalka (timber pergola with barrel strips; far kerb)"
     name_cs: "Autobusový terminál Skalka (dřevěná pergola s klenbovými pásy; vzdálená strana)"
-    card: {name: "Skalka", place: "Praha", Side: "Left side"}
+    card: {name: "Skalka", place: "Praha", Side: "Left side", section: "Bus stations"}
     fields: {level: 4, enables_pax: 1, intro_year: 1990}
 
   - id: Bus-Skalka-P
@@ -80,7 +80,7 @@ objects:
     generate: {model: bus_skalka, side: P}
     name_en: "Bus terminal Skalka (timber pergola with barrel strips; near kerb)"
     name_cs: "Autobusový terminál Skalka (dřevěná pergola s klenbovými pásy; bližší strana)"
-    card: {name: "Skalka", place: "Praha", Side: "Right side"}
+    card: {name: "Skalka", place: "Praha", Side: "Right side", section: "Bus stations"}
     fields: {level: 4, enables_pax: 1, intro_year: 1990}
 
   - id: Bus-Veleslavin-L
@@ -89,7 +89,7 @@ objects:
     generate: {model: bus_veleslavin, side: L}
     name_en: "Bus terminal Nádraží Veleslavín (glass lean-to, gabion wall; far kerb)"
     name_cs: "Autobusový terminál Nádraží Veleslavín (skleněný pultový přístřešek, gabionová zeď; vzdálená strana)"
-    card: {name: "Nádraží Veleslavín", place: "Praha", Side: "Left side"}
+    card: {name: "Nádraží Veleslavín", place: "Praha", Side: "Left side", section: "Bus stations"}
     fields: {level: 4, enables_pax: 1, intro_year: 2015}
 
   - id: Bus-Veleslavin-P
@@ -98,7 +98,7 @@ objects:
     generate: {model: bus_veleslavin, side: P}
     name_en: "Bus terminal Nádraží Veleslavín (glass lean-to, gabion wall; near kerb)"
     name_cs: "Autobusový terminál Nádraží Veleslavín (skleněný pultový přístřešek, gabionová zeď; bližší strana)"
-    card: {name: "Nádraží Veleslavín", place: "Praha", Side: "Right side"}
+    card: {name: "Nádraží Veleslavín", place: "Praha", Side: "Right side", section: "Bus stations"}
     fields: {level: 4, enables_pax: 1, intro_year: 2015}
 
   - id: Bus-DepoHostivar-L
@@ -107,7 +107,7 @@ objects:
     generate: {model: bus_depo_hostivar, side: L}
     name_en: "Bus terminal Depo Hostivař (glass roof on cantilever beams; far kerb)"
     name_cs: "Autobusový terminál Depo Hostivař (skleněná střecha na konzolových nosnících; vzdálená strana)"
-    card: {name: "Depo Hostivař", place: "Praha", Side: "Left side"}
+    card: {name: "Depo Hostivař", place: "Praha", Side: "Left side", section: "Bus stations"}
     fields: {level: 4, enables_pax: 1, intro_year: 2006}
 
   - id: Bus-DepoHostivar-P
@@ -116,5 +116,5 @@ objects:
     generate: {model: bus_depo_hostivar, side: P}
     name_en: "Bus terminal Depo Hostivař (glass roof on cantilever beams; near kerb)"
     name_cs: "Autobusový terminál Depo Hostivař (skleněná střecha na konzolových nosnících; bližší strana)"
-    card: {name: "Depo Hostivař", place: "Praha", Side: "Right side"}
+    card: {name: "Depo Hostivař", place: "Praha", Side: "Right side", section: "Bus stations"}
     fields: {level: 4, enables_pax: 1, intro_year: 2006}

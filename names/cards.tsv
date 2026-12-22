@@ -453,9 +453,9 @@ Rail_080_Tracks	Track 80 km/h		Drawing=Drawing A
 Rail_080_Tunnel	Track 80 km/h		Drawing=Drawing A
 Rail_80B_Elevated	Track 80 km/h		Drawing=Drawing B
 Rail_80_Elevated	Track 80 km/h		Drawing=Drawing A
-ModernBusTerminal	Bus terminal hall		Era=Modern
-OldBusTerminal	Bus terminal hall		Era=Old times
-bus_terminus	Glazed bus terminal	
+ModernBusTerminal	Bus terminal hall		Era=Modern	section=Bus stations
+OldBusTerminal	Bus terminal hall		Era=Old times	section=Bus stations
+bus_terminus	Glazed bus terminal		section=Bus stations
 CarDepot	Car garage	
 roaddepot_1850	Road depot		Era=1850
 roaddepot_1930	Road depot		Era=1930

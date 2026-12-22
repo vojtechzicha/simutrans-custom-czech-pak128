@@ -798,7 +798,7 @@ def select_target_groups(target: Path | None, all_groups: dict[tuple[str, str], 
 # names/texts.tsv  object, English, Czech: names of other authors' objects that have none
 # names/words.tsv  English, Czech: card names, switches and values
 # names/cards.tsv  object, card, place, switch=value …: cards of other authors' objects
-# `card:` of a station or signal object: {name, place, <switch>: <value>, …}
+# `card:` of a station or signal object: {name, place, section, <Switch>: <value>, …}
 NAMES = ROOT / "names"
 NAMES_TAB = "VZ-Names"
 CARDS_DIRNAME = "build"
@@ -825,12 +825,15 @@ def vz_cards() -> tuple[list[list[str]], list[str]]:
             card = dict(obj.get("card") or {})
             if card:
                 name, place = card.pop("name"), card.pop("place", "")
+                section = card.pop("section", None)          # moves the object to that section
                 switches = [f"{k}={v}" for k, v in card.items()]
                 rows.append([f"VZ-{spec['group']}-{obj['id']}", name, place] + switches)
                 kind = (mode_for(source), source.name, dict(obj.get("fields") or {}).get("type"))
                 twin = seen.setdefault((kind, name, tuple(sorted(switches))), rows[-1][0])
                 if twin != rows[-1][0]:
                     errors.append(f"{rows[-1][0]}: same card and switches as {twin}")
+                if section:
+                    rows[-1].append(f"section={section}")
     return sorted(rows), errors
 
 
@@ -843,7 +846,7 @@ def check_cards(rows: list[list[str]], words: dict[str, str]) -> list[str]:
         if obj in seen:
             errors.append(f"{obj}: two card lines")
         seen.add(obj)
-        used = [card] + [w for s in switches for w in s.split("=", 1)]
+        used = [card] + [w for s in switches if not s.startswith("section=") for w in s.split("=", 1)]
         errors += [f"{obj}: no Czech for {w!r} in names/words.tsv" for w in used
                    if w not in words and not re.fullmatch(r"\d+( km/h)?", w)]
         errors += [f"{obj}: {s!r} is not switch=value" for s in switches if "=" not in s]

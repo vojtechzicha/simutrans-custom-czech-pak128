@@ -38,7 +38,7 @@ objects:
     generate: {kind: stands, style: icom1}
     name_en: "Bus station stands, both sides (ICOM)"
     name_cs: "Stanoviště autobusového nádraží, oboustranná (ICOM)"
-    card: {name: "Bus stands on both sides", Look: "ICOM"}
+    card: {name: "Bus stands on both sides", Look: "ICOM", section: "Bus stations"}
     fields: {layover: 2, standbay: 1, level: 2, enables_pax: 1, enables_post: 0, enables_ware: 0, intro_year: 1975}
 
   - id: ICOM1-StandWait
@@ -47,7 +47,7 @@ objects:
     generate: {kind: standwait, style: icom1}
     name_en: "Bus station stand and waiting bay (ICOM)"
     name_cs: "Stanoviště a odstavné stání autobusového nádraží (ICOM)"
-    card: {name: "Bus stand and waiting bay", Look: "ICOM"}
+    card: {name: "Bus stand and waiting bay", Look: "ICOM", section: "Bus stations"}
     fields: {layover: 2, standbay: 2, level: 2, enables_pax: 1, enables_post: 0, enables_ware: 0, intro_year: 1975}
 
   - id: ICOM1-Island
@@ -56,7 +56,7 @@ objects:
     generate: {kind: island, style: icom1}
     name_en: "Bus station island (ICOM)"
     name_cs: "Ostrůvek autobusového nádraží (ICOM)"
-    card: {name: "Bus station island", Look: "ICOM"}
+    card: {name: "Bus station island", Look: "ICOM", section: "Bus stations"}
     fields: {type: extension, level: 1, enables_pax: 1, enables_post: 0, enables_ware: 0, intro_year: 1975}
 
   - id: ICOM1-Building
@@ -65,7 +65,7 @@ objects:
     generate: {kind: building, style: icom1}
     name_en: "Bus station building (ICOM)"
     name_cs: "Budova autobusového nádraží (ICOM)"
-    card: {name: "Bus station building", Look: "ICOM"}
+    card: {name: "Bus station building", Look: "ICOM", section: "Bus stations"}
     fields: {type: extension, level: 3, enables_pax: 1, enables_post: 0, enables_ware: 0, intro_year: 1975}
 
   # --- General: a nondescript Czech bus station ---
@@ -75,7 +75,7 @@ objects:
     generate: {kind: stands, style: general}
     name_en: "Bus station stands, both sides"
     name_cs: "Stanoviště autobusového nádraží, oboustranná"
-    card: {name: "Bus stands on both sides", Look: "Neutral"}
+    card: {name: "Bus stands on both sides", Look: "Neutral", section: "Bus stations"}
     fields: {layover: 2, standbay: 1, level: 2, enables_pax: 1, enables_post: 0, enables_ware: 0, intro_year: 1965}
 
   - id: General-StandWait
@@ -84,7 +84,7 @@ objects:
     generate: {kind: standwait, style: general}
     name_en: "Bus station stand and waiting bay"
     name_cs: "Stanoviště a odstavné stání autobusového nádraží"
-    card: {name: "Bus stand and waiting bay", Look: "Neutral"}
+    card: {name: "Bus stand and waiting bay", Look: "Neutral", section: "Bus stations"}
     fields: {layover: 2, standbay: 2, level: 2, enables_pax: 1, enables_post: 0, enables_ware: 0, intro_year: 1965}
 
   - id: General-Island
@@ -93,7 +93,7 @@ objects:
     generate: {kind: island, style: general}
     name_en: "Bus station island"
     name_cs: "Ostrůvek autobusového nádraží"
-    card: {name: "Bus station island", Look: "Neutral"}
+    card: {name: "Bus station island", Look: "Neutral", section: "Bus stations"}
     fields: {type: extension, level: 1, enables_pax: 1, enables_post: 0, enables_ware: 0, intro_year: 1965}
 
   - id: General-Building
@@ -102,5 +102,5 @@ objects:
     generate: {kind: building, style: general}
     name_en: "Bus station building"
     name_cs: "Budova autobusového nádraží"
-    card: {name: "Bus station building", Look: "Neutral"}
+    card: {name: "Bus station building", Look: "Neutral", section: "Bus stations"}
     fields: {type: extension, level: 3, enables_pax: 1, enables_post: 0, enables_ware: 0, intro_year: 1965}
