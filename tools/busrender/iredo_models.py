@@ -898,6 +898,7 @@ class CrosswayLELine(CrosswayFace, RegioBus):
     BAND = ((0.0, 12.0, 6, 11),)
     AC = (2.4, 5.9)
     FIG_DX = 0.55
+    LAMP_W = 0.30                  # width of the tail-lamp column (m); at 0.22 the 10,8M / 12,8M lost it between two pixels
     LOW_TOP = 12                   # low shape: wall top row (12 = 3.16 m as measured, 11 = 2.92 m like the SOR CN)
 
     def low(self):
@@ -925,7 +926,7 @@ class CrosswayLELine(CrosswayFace, RegioBus):
         if k >= top:
             return Sh(self.lv.roof)
         g0, g1 = self.REAR_GLASS
-        edge = av > self.W2 - 0.22
+        edge = av > self.W2 - self.LAMP_W
         if k > g1:
             return TAIL if edge else Sh(self.lv.body)       # high brake lamps over the window
         if g0 <= k and not edge:
