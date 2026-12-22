@@ -25,6 +25,8 @@ import os
 import sys
 from concurrent.futures import ProcessPoolExecutor
 
+import numpy as np
+
 HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.dirname(os.path.dirname(HERE))
 sys.path.insert(0, HERE)
@@ -33,6 +35,12 @@ import iredo_coachmodels as CM                                          # noqa: 
 import odis as O                                                        # noqa: E402
 import pid as P                                                         # noqa: E402
 import regions as R                                                     # noqa: E402
+import odis_town as T                                                   # noqa: E402
+import khk_town as K                                                    # noqa: E402
+import khk_small as KS                                                  # noqa: E402
+import sor_town as ST                                                   # noqa: E402
+import praha_man as PM                                                  # noqa: E402
+import praha_busair as BA                                               # noqa: E402
 from iredo_models import BLACK                                          # noqa: E402
 from rj_vrender import Sh                                               # noqa: E402
 from rj_buses import row_for                                            # noqa: E402
@@ -466,6 +474,425 @@ JSorBNG105 = body("JSorBNG105", SorBNG105)
 JSorBN95 = body("JSorBN95", M.SorBN95)
 
 
+# ---------------------------------------------------------------- new coach bodies
+class InterlinkFace:
+    """Scania Interlink LD front: the tall windscreen with the display behind
+    its top, the body-colour panel with the SCANIA letters between the lamps,
+    the livery's bumper"""
+
+    def front_face(self, v, av, k, d):
+        top = self.R_TOP
+        if k >= top:
+            return Sh(self.lv.roof)
+        if k == top - 1:
+            return M.LED if av < 0.95 else BLACK
+        if k >= 5:
+            if av > self.W2 - 0.07:
+                return BLACK
+            return M.SCREEN_HI if k == top - 2 else M.SCREEN
+        if k == 4:
+            return BLACK
+        if k == 3 and av > self.W2 - 0.45:
+            return M.HEAD
+        if k == 2 and av < 0.45:
+            return Sh(M.CHROME)                           # the SCANIA letters
+        if k in (2, 3):
+            return Sh(self.lv.body) if av < 0.85 else Sh(d if d is not None else self.lv.body)
+        if k == 1 and av < 0.28:
+            return M.PLATE
+        return Sh(self.lv.bumper or self.lv.seam)
+
+
+class ScaniaInterlink147(InterlinkFace, CM.CoachBus):
+    """Scania Interlink LD 14,7M: high floor, three axles (tag axle), doors
+    1-2-0 with the double middle door ahead of the drive axle, high window line,
+    the A/C over the rear third (photos of 1BJ 0981)"""
+    real_len = 14.7
+    axles = (2.75, 10.05, 11.45)
+    R_TOP = 13
+    R_BAND0 = 7
+    BAND = ((0.0, 14.7, 7, 13),)
+    DOORS = ((0.30, 1.25, "hf"), (7.60, 8.80, "hf"))
+    WRAP_K0 = 6
+    REAR_GLASS = (8, 11)
+    AC = (8.6, 11.8)
+    AC_H = 0.20
+    HATCHES = (3.6, 13.0)
+    GLASS_HI_ROWS = 2
+
+    def pillars(self, right):
+        if right:
+            return (2.45, 4.10, 5.75, 7.40, 10.20, 11.80, 13.30)
+        return (2.45, 4.10, 5.75, 7.40, 9.05, 10.70, 12.30, 13.60)
+
+    def markers(self):
+        return (1.9, 4.6, 7.2, 9.0, self.real_len - 0.45)
+
+    def seams(self, right):
+        return (4.4, 6.0) if right else (4.4, 6.0, 7.6, 9.0)
+
+
+class LionsRegioL(BA.LionsRegio):
+    """MAN Lion's Regio L (ÜL 364): the 12.25 m Regio of praha_busair.py stretched
+    to 13.9 m with a tag axle, doors 1-2-0, the black dome over the cab running
+    back over the front of the roof, wheel covers in body colour"""
+    real_len = 13.9
+    axles = (2.78, 9.35, 10.80)
+    BAND = ((0.0, 13.9, 7, 12),)
+    DOORS = ((0.30, 1.25, "hf"), (6.95, 8.15, "hf"))
+    AC = (2.2, 5.2)
+    AC_H = 0.20
+    HATCHES = (6.8, 11.0)
+    HUB_COVER = True
+
+    def pillars(self, right):
+        if right:
+            return (3.60, 5.70, 9.60, 11.60)
+        return (3.60, 5.70, 7.80, 9.90, 11.90)
+
+    def seams(self, right):
+        return (4.40, 5.90, 12.2) if right else (4.40, 5.90, 7.40, 12.2)
+
+    def roof(self, u, v):
+        return BLACK if self.X(u) < 1.05 else super().roof(u, v)
+
+
+class TourbusBlue(Paint):
+    """Tourbus metallic light blue: body, roof and bumpers. MAN Lion's Regio L
+    1BT 5781, 1BT 3762."""
+    slug = "tourbusmodra"
+    body = (0x4F, 0xA3, 0xC6)
+    roof = (0x62, 0xB2, 0xD2)
+    ac = (0x62, 0xB2, 0xD2)
+    seam = (0x3E, 0x86, 0xA6)
+
+
+class ZnojmoStripe(Paint):
+    """MHD Znojmo red with the white stripe: red roof edge and lower body, a
+    white band under the black glazing, the white rear panel over red. Isuzu
+    NOVO Citi Life 5K1 3463, Conecto LF II 5K1 2682 (the SOR BN 8,5 by the
+    register's words)."""
+    slug = "znojmocervena-pruh"
+    body = ZnojmoRed.body
+    roof = ZnojmoRed.roof
+    seam = ZnojmoRed.seam
+
+    def side(self, bus, x, k, right):
+        return WHITE if k == sill(bus, x) - 1 else None
+
+    def front(self, bus, v, k):
+        return WHITE if k == 3 else None
+
+    def rear(self, bus, v, k):
+        return WHITE if bus.SKIRT + 1 < k < bus.REAR_GLASS[0] - 1 else None
+
+
+for _lv in (TourbusBlue, ZnojmoStripe):
+    M.LIVERIES[_lv.slug] = _lv
+
+JInterlink = body("JInterlink", ScaniaInterlink147)
+JRegioL = body("JRegioL", LionsRegioL)
+JSorBN85 = body("JSorBN85", M.SorBN85)
+JSorCNG12 = body("JSorCNG12", O.OSorCNG12)
+
+
+# ---------------------------------------------------------------- MAN (praha_man.py)
+class JmkMan:
+    """mixin for the new-generation MAN bodies in the IDS JMK scheme ("J"): the
+    white cab pillars, the white line under the black face over the grey bumper,
+    the white rear over grey, the red strip along the roof edge and a light
+    roof (photos of 7J3 4351)"""
+
+    def c(self, pal, face):
+        return super().c(PM.AC_J if pal is PM.AC_B else pal, face)   # the hybrid module
+
+    def front(self, face, v, h, pv, ph):
+        c = super().front(face, v, h, pv, ph)
+        if self.SKIRT <= h < self.SKIRT + ph or c == self.c(PM.GREY, face):
+            return self.c(PM.WHITE if h >= 0.72 else PM.GREY_J, face)
+        return c
+
+    def rear(self, face, v, h, pv, ph):
+        c = super().rear(face, v, h, pv, ph)
+        if h >= self.H - ph:
+            return self.c(PM.RED_J, face)
+        if self.SKIRT <= h < self.SKIRT + ph:
+            return self.c(PM.GREY_J_SK, face)
+        if c == self.c(PM.GREY, face):
+            return self.c(PM.WHITE if h >= 0.72 else PM.GREY_J, face)
+        return c
+
+    def front_corner(self, face, u, h, pu, ph, right):
+        if h >= self.band_top(u, right):
+            return self.c(PM.RED_J, face)
+        return super().front_corner(face, u, h, pu, ph, right) if h >= 0.86 else None
+
+    def rear_corner(self, face, u, h, pu, ph, right):
+        if h >= self.band_top(u, right):
+            return self.c(PM.RED_J, face)
+        return super().rear_corner(face, u, h, pu, ph, right) if h >= 0.86 else None
+
+
+class JIntercityLE(JmkMan, PM.IntercityLE):
+    """MAN Lion's Intercity LE 12 (LEÜ 330 / 360)"""
+
+
+class JIntercityLEHybrid(JmkMan, PM.IntercityLE):
+    """the EfficientHybrid: the ultracapacitor module behind the A/C"""
+
+    def extra_parts(self):
+        return [dict(kind="hybrid", u0=7.45, u1=9.55, inset=0.45, h0=0.0, h1=0.35)]
+
+
+class JLionsCityLE(PM.OldGen):
+    """MAN EL 293 Lion's City LE: the old-generation Lion's City body with two
+    double doors (2-2-0) and the A/C over the front half (photos of 6J9 5212)"""
+    doors_r = [(0.25, 1.50), (5.55, 6.85)]
+    posts_r = [2.90, 4.25, 8.10, 9.65, 10.95]
+    ac = (2.00, 5.00)
+    hatches = [(6.30, 6.85), (9.40, 9.95)]
+
+
+class WhiteMan(PM.Hybrid):
+    """the Lion's City 12C EfficientHybrid all white with green displays (3BS 6247)"""
+    reds = []
+    disp = PM.LIME
+
+    def c(self, pal, face):
+        white = {id(p) for p in (PM.GREY, PM.GREY_SK, PM.RED_A, PM.RED_A_SK, PM.AC_A)}
+        return super().c(PM.WHITE if id(pal) in white else pal, face)
+
+
+class CitaroO530(PM.OldGen):
+    """Mercedes-Benz Citaro O 530 (first generation, facelift) on the
+    old-generation box: 11.95 m, wheelbase 5.85 m, doors 2-2-2, the deep
+    windscreen with the display behind it, a white front with the star and the
+    lamps low at its corners, the engine tower at the rear left, plain white
+    (2B5 6700)"""
+    L = 11.95
+    axles = [2.70, 8.55]
+    doors_r = [(0.25, 1.50), (5.40, 6.70), (9.20, 10.45)]
+    ac = (3.20, 5.60)
+    disp = PM.LIME
+
+    def c(self, pal, face):
+        white = {id(p): PM.WHITE for p in (PM.GREY, PM.GREY_SK, PM.RED_J, PM.GREY_J, PM.GREY_J_SK, PM.ROOF_J)}
+        return super().c(white.get(id(pal), pal), face)
+
+    def front(self, face, v, h, pv, ph):
+        W = self.W
+        c = super().front(face, v, h, pv, ph)
+        if 0.52 <= h < 0.52 + ph and 0.60 <= v < W - 0.60:
+            return self.c(PM.WHITE, face)                  # no grille strip
+        if 0.80 <= h < 0.80 + ph and abs(v - W / 2) < 0.16:
+            return PM.rgb(PM.SEAM)                         # the star
+        return c
+
+
+MAN_GREY = dict(grey_top=0.95)      # the grey lower body two rows deep
+
+
+def man_rows(cls, livery="J", variant=None):
+    def build():
+        row = PM.build_row(cls, livery, variant, label=cls.__name__)
+        return [[np.array(t)[:, :, :3].copy() for t in row]]
+    return build
+
+
+# ---------------------------------------------------------------- repainted sheets
+L12 = [[11.5, 12.0, 12.5]]
+GREEN_DISP = (0xF0A018, 0xF7A21B, 0xECEEE4)
+LAMP_GLASS = set(T.CW_ALLOW)         # specials Lubak91's Citywide uses for lamp glass
+
+
+def z_light(displays):
+    """light neutrals (the white body) and small orange marks; the 3ČSAD green as
+    a zone of its own, so that it is not shaded as dark white; the sheet's
+    display colours are no paint"""
+    def zone(c):
+        if T.hexc(c) in T.H.SPECIAL or T.hexc(c) in displays:
+            return None
+        if T.neutral(c, 0xB0, tol=18) or T.hexc(c) == 0xF55F1B:
+            return "white"
+        if c[1] > c[0] + 0x30 and c[1] > c[2] + 0x20:
+            return "green"
+        return None
+    return zone
+
+
+def chain(*fs):
+    """decals() applied one after the other"""
+    def draw(o, paint, geo, d, r):
+        for f in fs:
+            o = f(o, paint, geo, d, r)
+        return o
+    return draw
+
+
+def area(colour, z0, z1, faces=("right", "left", "front", "rear"), f0=0.0, f1=1.0, s=None):
+    """decals(): `colour` on the painted pixels of `faces` between the heights z0..z1
+    (m), on the sides between the body fractions f0..f1; shaded like the white
+    it replaces"""
+    ids = {K.FACE_ID[f] for f in faces}
+    sides = {K.FACE_ID["right"], K.FACE_ID["left"]}
+
+    def draw(o, paint, geo, d, r):
+        o = o.copy()
+        for y, x in zip(*np.where(paint)):
+            f = int(geo["face"][y, x])
+            if f not in ids or not z0 <= float(geo["z"][y, x]) < z1:
+                continue
+            if f in sides and not f0 <= float(geo["frac"][y, x]) < f1:
+                continue
+            k = max(0.55, min(1.12, T.lum(o[y, x]) / T.lum(WHITE)))
+            o[y, x] = T.scaled(colour, k)
+        return o
+    return draw
+
+
+def under_windows(colours, f0=0.0, f1=1.0):
+    """decals(): one row per colour right under the window band of both sides"""
+    def draw(o, paint, geo, d, r):
+        if d not in T.SIDE:
+            return o
+        panel = T.lower_panel(o, paint, geo, d)
+        o = o.copy()
+        for x, (y, face, f) in panel.items():
+            if face in (4, 5) and f0 <= f < f1:
+                for i, c in enumerate(colours):
+                    T.put(o, paint, x, y + i, c)
+        return o
+    return draw
+
+
+def fill(colour, lo=0x78, zmin=0.75):
+    """decals(): the light neutral pixels the zone map left out (soft edges of
+    Lubak91's sheets, light pixels over the wheel arches) in `colour`; below zmin
+    only the wheels are light, they stay"""
+    def draw(o, paint, geo, d, r):
+        o = o.copy()
+        for y, x in zip(*np.where(~T.is_bg(o))):
+            c = tuple(int(v) for v in o[y, x])
+            if T.hexc(c) in T.H.SPECIAL - LAMP_GLASS or not T.neutral(c, lo, tol=32):
+                continue
+            if geo["face"][y, x] != 1 and float(geo["z"][y, x]) < zmin:
+                if T.hexc(c) in LAMP_GLASS:
+                    o[y, x] = (c[0], c[1], c[2] - 1)         # the plain colour next to the special
+                continue
+            o[y, x] = T.scaled(colour, max(0.60, min(1.08, T.lum(c) / 226.0)))
+        return o
+    return draw
+
+
+def bonnet(colour):
+    """decals(): a van front that sticks out of the fitted box counts as roof
+    (top_mask); its lower half goes back to `colour`"""
+    def draw(o, paint, geo, d, r):
+        o = o.copy()
+        ys = np.where((~T.is_bg(o)).any(axis=1))[0]
+        mid = (ys.min() + ys.max()) / 2 if len(ys) else 0
+        for y, x in zip(*np.where(paint)):
+            if d in T.SIDE and not geo["face"][:, x].any() and y > mid - 4:
+                o[y, x] = colour
+        return o
+    return draw
+
+
+def green_red_displays(o, paint, geo, d, r):
+    """VTPsim's Conecto has its displays in the tail-lamp red: green, except the
+    lamps low on the body"""
+    o = o.copy()
+    for y, x in zip(*np.where((o == np.array((0xFF, 0x21, 0x1D))).all(axis=2))):
+        if float(geo["z"][y, x]) > 2.0:
+            o[y, x] = LEDG
+    return o
+
+
+def sheet(src, side, roof, decals=None, Ls=L12, pods=None, pod_cols=None, displays=GREEN_DISP):
+    """a repo sheet repainted: its white (and green) body in `side`, its roof in
+    `roof`, then the decals; its `displays` colours turn green"""
+    def build():
+        rows = src() if callable(src) else T.load_rows(src)
+        return T.repaint(rows, z_light(displays), {"white": (side, roof), "green": (side, roof)}, Ls, decals, pods, pod_cols,
+                         T.disp(LEDG, frm=displays))
+    return build
+
+
+CONECTO = "vehicle-bus/mhd-kolin/conecto_lf/sprites/bila.png"
+CITYWIDE_LF = "vehicle-bus/mhd-frydek-mistek/scania_citywide_lf_12m_cng/sprites/3csadbilozelena.png"
+ZRED, ZROOF = ZnojmoRed.body, ZnojmoRed.roof
+WHITE_POD = ((0xEC, 0xEC, 0xEA), (0xF4, 0xF4, 0xF2))
+
+
+def citywide_suburban():
+    rows, _ = T.port_native("CZ-ODIS-ScaniaCitywideLE128M_Suburban-Green", L12[0], LEDG, T.CSAD_GREEN)
+    return O.strip_marks(rows, L12)
+
+
+class RZnojmo(KS.RLivery):
+    """the ZnojmoStripe paint on VTPsim's NovoCiti (khk_small.repaint): the black
+    glasshouse up to the red roof edge, the white band under it, two rows deep
+    behind the rear wheel, the red lower body, the white mask line over the red
+    bumper, the white rear panel"""
+    body = WHITE
+    roof = ZROOF
+    pod = (0xEC, 0xEC, 0xEA)
+    sticker = False
+
+    def side(self, px):
+        if px.rk < 1:
+            return ZRED if int(round(px.h * px.H)) == 0 else BLACK
+        return WHITE if px.rk == 1 or (px.u > 0.90 and px.rk <= 2) else ZRED
+
+    def front(self, px):
+        return ZRED if px.h >= 0.80 or px.h < 0.08 else None
+
+    def rear(self, px):
+        return ZRED if px.h >= 0.80 or px.h < 0.08 else None
+
+
+def novociti():
+    tiles = KS.repaint(KS.load_row(KS.NOVO_BASE), KS.NOVO_SPEC, RZnojmo(), sticker=False)
+    out = []
+    for t in tiles:
+        t = t.copy()
+        for frm in GREEN_DISP:
+            t[(t == np.array((frm >> 16, frm >> 8 & 255, frm & 255))).all(axis=2)] = LEDG
+        out.append(t)
+    return [out]
+
+
+def town_rows(spec, palette):
+    """a sor_town.py body in a palette of this module (JMK_TOWNS)"""
+    def build():
+        ST.TOWNS.setdefault("jmk_" + palette, JMK_TOWNS[palette])
+        return T.town_rows(spec, "jmk_" + palette)()
+    return build
+
+
+def tisnov_lines(v, p, u, right):
+    """the light blue line over the dark blue one under the windows, from behind
+    the front axle to the rear corner"""
+    if u < v.M(3.6) or u > v.U[-1] - 0.35:
+        return None
+    return {0: Tisnov.LIGHT, 1: Tisnov.DARK}.get(ST.lower_row(v, p))
+
+
+JMK_TOWNS = {
+    "tisnov": dict(body=WHITE, roof=(0xEE, 0xEE, 0xEC), lower=WHITE, disp=LEDG, decal=tisnov_lines,
+                   front=dict(bumper=WHITE, mask=WHITE), rear=dict(bumper=WHITE, panel=WHITE, upper=WHITE)),
+    "bila": dict(body=WHITE, roof=(0xEE, 0xEE, 0xEC), lower=WHITE, disp=LEDG,
+                 front=dict(bumper=WHITE, mask=WHITE), rear=dict(bumper=WHITE, panel=WHITE, upper=WHITE)),
+    # BORS on the SOR NSG 12: the amber body and roof over the blue lower body
+    # and bumpers, as on the operator's other buses (no photo of 2BU 5300)
+    "bors": dict(body=BorsJmk.AMBER, roof=BorsJmk.AMBER, pod=BorsJmk.AMBER, lower=BorsJmk.AMBER,
+                 skirt=(0.50, BorsJmk.BLUE), disp=LEDG,
+                 front=dict(bumper=BorsJmk.BLUE, chin=BorsJmk.AMBER, mask=BLACK, corner=BorsJmk.AMBER,
+                            trim=BorsJmk.AMBER),
+                 rear=dict(bumper=BorsJmk.BLUE, panel=BorsJmk.AMBER, upper=BLACK)),
+}
+
+
 # ====================================================================== families
 JMK = ("IDSJMK", "IDS JMK", "IDS JMK", "vehicle-bus/idsjmk")
 ZNOJMO = ("MHDZnojmo", "MHD Znojmo", "MHD Znojmo", "vehicle-bus/mhd-znojmo")
@@ -484,7 +911,9 @@ LIVERY = {
     "sebusfialovobila": ("sebusfialovobila", "SEBUS violet-white", "SEBUS fialovo-bílá"),
     "bdszlutomodra": ("bdszlutomodra", "BDS yellow-blue", "BDS žluto-modrá"),
     "zelena": ("zelena", "green", "zelená"),
+    "tourbusmodra": ("tourbusmodra", "metallic blue", "modrá metalíza"),
     "znojmocervena": ("znojmocervena-sor", "Znojmo red", "Znojmo červená"),
+    "znojmocervenobila": ("znojmocervena-pruh", "Znojmo red with a white stripe", "Znojmo červená s bílým pruhem"),
     "vydosbilomodra": ("vydosbilomodra", "VYDOSbus white-blue", "VYDOSbus bílo-modrá"),
 }
 
@@ -493,6 +922,7 @@ def fam(region, type_, name, like, liveries, note, model=None, rows=None, intro=
         copyright="vojtechzicha", sprite=None, **over):
     """like: the family (under vehicle-bus/) of the same type whose figures this one
     takes, so that swapping one for the other changes no capacity or speed;
+    liveries: [(yaml colour, operators[, LIVERY entry if not the colour's own])];
     over: single fields that differ; rows: {colour: function returning the rows}
     for sheets that are not a box model of `model`"""
     if intro:
@@ -542,9 +972,11 @@ FAMILIES = {
         "7J2 7480), white with small operator lettering, which is left out.", JCrosswayLECity13, speed=85),
     "idsjmk/crossway_line_12m": fam(JMK, "Crossway_Line_12M", "Iveco Crossway LINE 12M",
         "pid/crossway_line_12m",
-        [("borszlutomodra", "BORS Břeclav"), ("kyjovbilomodra", "ČSAD Kyjov Bus")],
-        "Iveco Crossway LINE 12M high-floor interurban: 5 of BORS Břeclav in yellow-blue, 3 of\n"
-        "ČSAD Kyjov Bus in white-blue (9B2 0462).", JCrossway),
+        [("borszlutomodra", "BORS Břeclav"), ("kyjovbilomodra", "ČSAD Kyjov Bus"),
+         ("tisnovbilomodra", "ČSAD Tišnov")],
+        "Iveco Crossway LINE 12M high-floor interurban: 5 of BORS Břeclav in yellow-blue, 4 of\n"
+        "ČSAD Kyjov Bus in white-blue (9B2 0461, 9B2 0462), ČSAD Tišnov 2BB 6476 in\n"
+        "white-blue.", JCrossway),
     "idsjmk/crossway_line_13m": fam(JMK, "Crossway_Line_13M", "Iveco Crossway LINE 13M",
         "pid/crossway_line_13m", [("psotabilozluta", "ZDS Psota")],
         "Iveco Crossway LINE 13M high-floor interurban, tag axle: one of ZDS Psota on line 817\n"
@@ -607,6 +1039,123 @@ FAMILIES = {
         "SOR CG 12, the high-floor C 12 on CNG (engine_type diesel, no smoke) with the tall\n"
         "tank hump over the front half: ČSAD Tišnov 1BA 9463 in white-blue.", JSorCG12, intro=2011,
         weight=12, power=228, cost=640000, smoke=None),
+    "idsjmk/sor_cng_12": fam(JMK, "SOR_CNG_12", "SOR CNG 12", "odis/sor_cng_12",
+        [("tisnovbilomodra", "ČSAD Tišnov")],
+        "SOR CNG 12 low-entry interurban on CNG (engine_type diesel, no smoke): ČSAD Tišnov\n"
+        "1BA 9460 in white-blue.", JSorCNG12),
+    "idsjmk/sor_nsg_12": fam(JMK, "SOR_NSG_12", "SOR NSG 12", "mdpo/sor_nsg_12",
+        [("borszlutomodra", "BORS Břeclav")],
+        "SOR NSG 12 low-floor city bus on CNG: BORS Břeclav 2BU 5300 on the Břeclav town lines\n"
+        "(register 2026-12-22, no photo seen; the paint as on the operator's other buses).",
+        rows={"borszlutomodra": town_rows("FM_NSG12", "bors")},
+        sprite="original box-model render (vojtechzicha): the SOR NS 12 body of dpmhk.py\n"
+               "painted by sor_town.py in a palette of tools/busrender/idsjmk.py."),
+    # ------------------------------------------------------------ MAN
+    "idsjmk/lions_intercity_le_12": fam(JMK, "Lions_Intercity_LE_12", "MAN Lion's Intercity LE 12",
+        "praha/lions_intercity_le_12", [("idsjmk", "BDS-BUS")],
+        "MAN Lion's Intercity LE 12 (LEÜ 330 and 360): 9 of BDS-BUS in the IDS JMK scheme\n"
+        "(7J3 4351), with only a red strip along the roof edge.",
+        rows={"idsjmk": man_rows(JIntercityLE, variant=MAN_GREY)},
+        sprite="original box-model render (vojtechzicha): JIntercityLE of\n"
+               "tools/busrender/idsjmk.py on the praha_man.py body."),
+    "idsjmk/lions_intercity_le_12_hybrid": fam(JMK, "Lions_Intercity_LE_12_Hybrid",
+        "MAN Lion's Intercity LE 12 EfficientHybrid", "praha/lions_intercity_le_12",
+        [("idsjmk", "ČSAD Tišnov")],
+        "MAN Lion's Intercity LE 12 EfficientHybrid (LEÜ 360): 6 of ČSAD Tišnov (2BZ 0350 -\n"
+        "0354) in the IDS JMK scheme.",
+        rows={"idsjmk": man_rows(JIntercityLEHybrid, variant=MAN_GREY)},
+        sprite="original box-model render (vojtechzicha): JIntercityLEHybrid of\n"
+               "tools/busrender/idsjmk.py on the praha_man.py body."),
+    "idsjmk/lions_city_le_el293": fam(JMK, "Lions_City_LE_EL293", "MAN Lion's City LE (EL 293)",
+        "brno/lions_city_nl283", [("idsjmk", "BDS-BUS")],
+        "MAN EL 293 Lion's City LE low-entry, doors 2-2-0: 4 of BDS-BUS (6J9 5212 - 5215) in\n"
+        "the IDS JMK scheme.",
+        rows={"idsjmk": man_rows(JLionsCityLE, variant=MAN_GREY)},
+        sprite="original box-model render (vojtechzicha): JLionsCityLE of\n"
+               "tools/busrender/idsjmk.py on the praha_man.py old-generation body."),
+    "idsjmk/lions_city_12c_hybrid": fam(JMK, "Lions_City_12C_Hybrid",
+        "MAN Lion's City 12C EfficientHybrid", "praha/lions_city_12c_hybrid", [("bila", "ČAD Blansko")],
+        "MAN Lion's City 12C EfficientHybrid (NL 330): 2 of ČAD Blansko (3BS 6247, 3BS 6257) on\n"
+        "lines 222 / 223, white.",
+        rows={"bila": man_rows(WhiteMan, "A", PM.V12)},
+        sprite="original box-model render (vojtechzicha): the praha_man.py Hybrid body in\n"
+               "white (WhiteMan of tools/busrender/idsjmk.py)."),
+    "idsjmk/lions_regio_l": fam(JMK, "Lions_Regio_L", "MAN Lion's Regio L", "iredo/setra_s_419_ul",
+        [("tourbusmodra", "Tourbus")],
+        "MAN Lion's Regio L (ÜL 364), high-floor regional coach, 13.9 m, tag axle, doors 1-2-0: 3\n"
+        "of Tourbus (1BT 5781, 1BT 3762, 1BT 5780) in metallic light blue.", JRegioL, intro=2005,
+        payload=90),
+    # ------------------------------------------------------------ Scania
+    "idsjmk/citywide_lf_12m_cng": fam(JMK, "Citywide_LF_12M_CNG", "Scania Citywide LF 12M CNG",
+        "mhd-havirov/scania_citywide_lf_12m_cng", [("borszlutomodra", "BORS Břeclav")],
+        "Scania Citywide LF 12M CNG low-floor city bus: BORS Břeclav (1BM 7603, 1BM 7604 and\n"
+        "others), the Břeclav town lines 561-569: amber with the blue line under the windows,\n"
+        "the blue bumper and the blue rear sweep.",
+        rows={"borszlutomodra": sheet(CITYWIDE_LF, BorsJmk.AMBER, BorsJmk.AMBER,
+              chain(fill(BorsJmk.AMBER), area(BorsJmk.BLUE, 0.96, 1.21, ("right", "left")),
+                    area(BorsJmk.BLUE, 0.0, 0.80, ("front",)), area(BorsJmk.BLUE, 1.20, 1.45, ("rear",))),
+              pods=[[(0.12, 0.56, 0.34, 0.95)]], pod_cols=(BorsJmk.AMBER, BorsJmk.AMBER),
+              displays=GREEN_DISP + (0xFFFFFF,))},
+        copyright="Lubak91",
+        sprite="the Frýdek-Místek Citywide LF 12M CNG sheet repainted by\n"
+               "tools/busrender/idsjmk.py (odis_town.repaint)."),
+    "idsjmk/citywide_suburban_le_12_6m_cng": fam(JMK, "Citywide_Suburban_LE_12_6M_CNG",
+        "Scania Citywide Suburban LE 12,6M CNG", "odis/scania_citywide_suburban_le_12_6m_cng",
+        [("psotabilozluta", "ZDS Psota")],
+        "Scania Citywide Suburban LE 12,6M CNG: ZDS Psota 131 (2BD 4750) on line 108, white-\n"
+        "yellow.",
+        rows={"psotabilozluta": sheet(citywide_suburban, WHITE, (0xF4, 0xF4, 0xF2),
+              chain(under_windows([Psota.YELLOW]), area(Psota.YELLOW, 0.0, 0.80)),
+              pods=[[(0.14, 0.50, 0.26, 0.90)]], pod_cols=WHITE_POD)},
+        copyright="VTPsim",
+        sprite="VTPsim's pak128.cs Citywide LE suburban (frozen in tools/busrender/src/odis/)\n"
+               "ported by odis_town.port_native, repainted by tools/busrender/idsjmk.py."),
+    "idsjmk/interlink_ld_14_7m": fam(JMK, "Interlink_LD_14_7M", "Scania Interlink LD 14,7M",
+        "pid/crossway_le_line_14_5m", [("borszlutomodra", "Tourbus")],
+        "Scania Interlink LD 14,7M high-floor interurban, three axles, doors 1-2-0: 2 of Tourbus\n"
+        "(1BJ 0981, 1BJ 0982, ex BORS Břeclav) on line 107, still in the BORS yellow-blue.",
+        JInterlink, intro=2016, payload=105),
+    # ------------------------------------------------------------ others
+    "idsjmk/rosero_first": fam(JMK, "Rosero_First", "Rošero First FCLEI", "jikord/rosero_first",
+        [("idsjmk", "BDS-BUS")],
+        "ROŠERO-P First FCLEI low-entry midibus on the Iveco Daily: 4 of BDS-BUS in the IDS JMK\n"
+        "scheme (7J1 5573).", role=MIDI,
+        rows={"idsjmk": sheet("vehicle-bus/praha/rosero_first/sprites/bila.png", WHITE, JMK_RED,
+              chain(bonnet(WHITE), area(JMK_GREY, 0.0, 0.85)), Ls=[[7.0, 7.5, 8.0]],
+              pods=[[(0.20, 0.45, 0.24, 0.75)]], pod_cols=WHITE_POD)},
+        copyright="VTPsim",
+        sprite="VTPsim's Rošero First (the white Prague sheet) repainted by\n"
+               "tools/busrender/idsjmk.py (odis_town.repaint)."),
+    "idsjmk/urbanway_12m_cng": fam(JMK, "Urbanway_12M_CNG", "Iveco Urbanway 12M CNG",
+        "mhd-karvina/urbanway_12m_cng", [("tisnovbilomodra", "ČSAD Tišnov")],
+        "Iveco Urbanway 12M CNG low-floor city bus: ČSAD Tišnov 1BA 9470 on line 304, white-blue\n"
+        "(register; the paint as on the operator's other buses).",
+        rows={"tisnovbilomodra": town_rows("UW12_CNG", "tisnov")},
+        sprite="original box-model render (vojtechzicha): the Urbanway body of dpmhk.py painted\n"
+               "by sor_town.py in a palette of tools/busrender/idsjmk.py."),
+    "idsjmk/citelis_12m": fam(JMK, "Citelis_12M", "Irisbus Citelis 12M", "mdpo/citelis_12m",
+        [("bila", "ČAD Blansko")],
+        "Irisbus Citelis 12M low-floor city bus: 2 of ČAD Blansko on lines 221 / 223, white.",
+        rows={"bila": town_rows("CIT12", "bila")},
+        sprite="original box-model render (vojtechzicha): the Citelis body of dpmhk.py painted by\n"
+               "sor_town.py in a palette of tools/busrender/idsjmk.py."),
+    "idsjmk/citaro_o530": fam(JMK, "Citaro_O530", "Mercedes-Benz Citaro O 530", "mhd-kolin/conecto_lf",
+        [("bila", "ČSAD Kyjov Bus")],
+        "Mercedes-Benz Citaro O 530 low-floor city bus: ČSAD Kyjov Bus 2B5 6700 on the Kyjov town\n"
+        "line 672, white (register 2026; older photos show the Kyjov town band).",
+        rows={"bila": man_rows(CitaroO530)}, intro=2005,
+        sprite="original box-model render (vojtechzicha): CitaroO530 of tools/busrender/idsjmk.py\n"
+               "on the praha_man.py old-generation box."),
+    "idsjmk/conecto_lf": fam(JMK, "Conecto_LF", "Mercedes-Benz Conecto LF", "mhd-kolin/conecto_lf",
+        [("kyjovbilomodra", "ČSAD Kyjov Bus")],
+        "Mercedes-Benz Conecto LF low-floor city bus, doors 2-2-2: ČSAD Kyjov Bus 5B8 7727 on the\n"
+        "Kyjov town line 673, white with the blue 'Městská doprava Kyjov' band.",
+        rows={"kyjovbilomodra": sheet(CONECTO, WHITE, (0xF4, 0xF4, 0xF2),
+              chain(green_red_displays, area(Kyjov.VIOLET, 0.88, 1.13, ("right", "left"), 0.02, 0.45),
+                    area(Kyjov.VIOLET, 0.95, 1.20, ("front", "rear"))))},
+        copyright="VTPsim",
+        sprite="VTPsim's Conecto LF (the white Kolín sheet) with the band drawn by\n"
+               "tools/busrender/idsjmk.py."),
     # ------------------------------------------------------------ MHD Vyškov
     "mhd-vyskov/crossway_le_line_12m": fam(VYSKOV, "Crossway_LE_Line_12M", "Iveco Crossway LE LINE 12M",
         "pid/crossway_le_line_12m", [("vydosbilomodra", "ČD Bus")],
@@ -620,6 +1169,30 @@ FAMILIES = {
     "mhd-znojmo/sor_bn_9_5": fam(ZNOJMO, "SOR_BN_9_5", "SOR BN 9,5", "praha/sor_bn_9_5",
         [("znojmocervena", "ZDS Psota")],
         "SOR BN 9,5 low-entry city bus: ZDS Psota 1BS 6521, red; line 825 in 2026.", JSorBN95),
+    "mhd-znojmo/sor_bn_8_5": fam(ZNOJMO, "SOR_BN_8_5", "SOR BN 8,5", "iredo/sor_bn_8_5",
+        [("znojmocervena", "AKV bus", "znojmocervenobila")],
+        "SOR BN 8,5 low-entry midibus: 4K5 8356, red with the white stripe (register\n"
+        "2026-12-22, no photo seen; the stripe as on the Isuzu and Conecto).", JSorBN85),
+    "mhd-znojmo/conecto_lf": fam(ZNOJMO, "Conecto_LF", "Mercedes-Benz Conecto LF II", "mhd-kolin/conecto_lf",
+        [("znojmocervena", "AKV bus", "znojmocervenobila")],
+        "Mercedes-Benz Conecto LF II low-floor city bus, doors 2-2-2: AKV bus on the MHD Znojmo\n"
+        "lines 801 / 803 / 804 (5K1 2682): red roof and lower body, the white band under the\n"
+        "windows, the white nose with the red grille, the white rear panel.",
+        rows={"znojmocervena": sheet(CONECTO, WHITE, ZROOF,
+              chain(green_red_displays, area(ZRED, 0.0, 0.92, ("right", "left")),
+                    area(ZRED, 0.0, 0.55, ("rear",)), area(ZRED, 0.85, 1.10, ("front",))))},
+        copyright="VTPsim",
+        sprite="VTPsim's Conecto LF (the white Kolín sheet) repainted by\n"
+               "tools/busrender/idsjmk.py (odis_town.repaint)."),
+    "mhd-znojmo/novociti_life": fam(ZNOJMO, "NovoCiti_Life", "Isuzu NOVO Citi Life", "mhd-kolin/novociti_life",
+        [("znojmocervena", "AKV bus", "znojmocervenobila")],
+        "Isuzu NOVO Citi Life low-floor midibus: AKV bus on the MHD Znojmo lines 801 - 809\n"
+        "(5K1 3463): the black glasshouse between the red roof edge and the white band, red lower\n"
+        "body, the white rear panel, the white A/C unit.", role=MIDI,
+        rows={"znojmocervena": novociti},
+        copyright="VTPsim",
+        sprite="VTPsim's NovoCiti Life (the DPMP sheet) repainted by khk_small.repaint in\n"
+               "tools/busrender/idsjmk.py."),
 }
 
 
@@ -680,8 +1253,8 @@ def yaml_text(key, f):
     ]
     lines += [f"      {k}: {v}" for k, v in family_fields(f).items()]
     lines += ["", "liveries:"]
-    for slug, ops in f["liveries"]:
-        _, len_, lcs = LIVERY[slug]
+    for slug, ops, *entry in f["liveries"]:
+        _, len_, lcs = LIVERY[entry[0] if entry else slug]
         lines += [f"  - color: {slug}", f'    name_en: "{len_} · {ops}"', f'    name_cs: "{lcs} · {ops}"']
     return "\n".join(lines) + "\n"
 
@@ -692,8 +1265,9 @@ def make(key):
     d = os.path.join(REPO, f["region"][3], key.split("/")[-1], "sprites")
     os.makedirs(d, exist_ok=True)
     rows_all = []
-    for slug, _ in f["liveries"]:
-        rows = f["rows"][slug]() if slug in f["rows"] else [row_for(f["model"], LIVERY[slug][0])]
+    for slug, _, *entry in f["liveries"]:
+        rows = (f["rows"][slug]() if slug in f["rows"] else
+                [row_for(f["model"], LIVERY[entry[0] if entry else slug][0])])
         save_rows(rows, os.path.join(d, f"{slug}.png"))
         rows_all += rows
     return key, rows_all
@@ -720,7 +1294,7 @@ def main(argv):
                 with open(os.path.join(REPO, f["region"][3], key.split("/")[-1], "family.yaml"), "w",
                           encoding="utf-8", newline="\n") as fh:
                     fh.write(yaml_text(key, f))
-            print("wrote", key, [s for s, _ in f["liveries"]])
+            print("wrote", key, [lv[0] for lv in f["liveries"]])
             if prev:
                 preview(rows, os.path.join(prev, f"{key.replace('/', '-')}.png"), z=4)
 

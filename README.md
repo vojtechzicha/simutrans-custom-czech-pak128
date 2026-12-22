@@ -284,6 +284,18 @@ ComfortJet coaches are CZR art ported 1:1.
 - **Brno city lines, other operators (`VZ-Brno-bus.pak`)** — BDS-BUS on lines 48
   and 74: MAN NL 283 Lion's City, Iveco Crossway LE City 12M and SOR CN 12 in
   the IDS JMK scheme, Iveco Urbanway 12M in white.
+- **Jihomoravský kraj (`VZ-IDSJMK-bus.pak`)** — the regional buses of IDS JMK (December
+  2026) of BDS-BUS, ČSAD Tišnov, ČSAD Hodonín, ČSAD Kyjov Bus, ČSAD Ústí nad Orlicí, ZDS
+  Psota, BORS Břeclav, ADOSA, Tourbus and others, in the IDS JMK white-grey with the red
+  roof and in the operators' own paints: Iveco Crossway LE LINE 10,8M / 12M / 12M NP / 12M
+  Hybrid / 14,5M, LE CITY 13M, LINE 12M / 13M and PRO 12M; Setra S 415 / S 418 LE business,
+  S 515 LE and hybrid; SOR CN 9,5 / 10,5 / 12 / 12,3, CNG 12, ICN 12, C 9,5 / 10,5 / 12, CG 12
+  and NSG 12; MAN Lion's Intercity LE 12 and EfficientHybrid, Lion's City LE (EL 293), Lion's
+  City 12C EfficientHybrid and Lion's Regio L; Scania Citywide LF 12M CNG, Citywide Suburban
+  LE 12,6M CNG and Interlink LD 14,7M; Rošero First, Urbanway 12M CNG, Citelis 12M, Conecto LF
+  and Citaro O 530. **MHD Znojmo** (`VZ-MHDZnojmo-bus.pak`): Conecto LF II, NOVO Citi Life, SOR
+  BNG 10,5, BN 9,5 and BN 8,5 in the town's red. **MHD Vyškov** (`VZ-MHDVyskov-bus.pak`): the
+  VYDOSbus Crossway LE LINE 12M.
 - **Other city (MHD) fleets** — the active September 2026 rosters of 16 more
   towns, imported from the older pak128_czr sets and completed. Placeholder and
   wrong-livery art was repainted, missing types were drawn from the closest body,
