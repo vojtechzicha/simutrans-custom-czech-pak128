@@ -1,0 +1,55 @@
+# Brno tram stops with a look of their own (tools/stoprender/brno.py): side
+# platforms, built like the Barrandov stops: the second track's stop on the first
+# one's near side (east or south). Výstaviště-Tower is one tile of the
+# Výstaviště platforms, with the dispatcher's cabin; use it once.
+#
+# stretch: heights drawn this many times the vehicles' 4 px/m, like the Prague
+# stops and the pak128.cs station art; a building sets its own.
+#
+# Intro years: as generally given for Brno hl.n. (1905), Zvonařka (1988, 2021), Jírova
+# (1998), Nemocnice Bohunice (2022), Židlochovice (2019) and the country stations
+# (the opening of their line); the others are estimates.
+#
+# Sprites are generated: python tools/gen_stops.py station-tram/brno-zastavky
+#                        [--only SPRITE] [--preview DIR]
+
+group: StationsBrno
+stretch: 1.8
+
+preview_vehicle: {sheet: ../../vehicle-tram/dpmb/45t/sprites/dpmbbilocervena.png, row: 0, yoff: 4}
+
+objects:
+  - id: Tram-NemocniceBohunice
+    sprite: bohunice
+    generate: {model: brno_bohunice}
+    name_en: "Nemocnice Bohunice (white steel, teal glass)"
+    name_cs: "Nemocnice Bohunice (bílá ocel, zelené sklo)"
+    fields: {level: 4, enables_pax: 1, intro_year: 2022}
+
+  - id: Tram-Jirova
+    sprite: jirova
+    generate: {model: brno_jirova, stretch: 1.6}
+    name_en: "Jírova (underground station)"
+    name_cs: "Jírova (podzemní stanice)"
+    fields: {level: 4, enables_pax: 1, intro_year: 1998}
+
+  - id: Tram-StranskaSkala
+    sprite: stranska_skala
+    generate: {model: brno_stranska_skala}
+    name_en: "Stránská skála (curved timber shelter)"
+    name_cs: "Stránská skála (oblouková dřevěná čekárna)"
+    fields: {level: 3, enables_pax: 1, intro_year: 1950}
+
+  - id: Tram-Vystaviste
+    sprite: vystaviste
+    generate: {model: brno_vystaviste}
+    name_en: "Výstaviště - hlavní vstup"
+    name_cs: "Výstaviště - hlavní vstup"
+    fields: {level: 3, enables_pax: 1, intro_year: 1956}
+
+  - id: Tram-Vystaviste-Tower
+    sprite: vystaviste_tower
+    generate: {model: brno_vystaviste_tower, stretch: 1.6}
+    name_en: "Výstaviště - hlavní vstup, dispatcher's cabin"
+    name_cs: "Výstaviště - hlavní vstup, dispečerská věž"
+    fields: {level: 3, enables_pax: 1, intro_year: 1956}

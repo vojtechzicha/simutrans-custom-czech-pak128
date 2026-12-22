@@ -1,0 +1,83 @@
+# Bus stations of Jihomoravský kraj with a roof of their own
+# (tools/stoprender/brno.py). As the Prague terminals, -L draws the stands on the
+# far kerb (north or west of the road), -P on the near one.
+#
+# stretch: heights drawn this many times the vehicles' 4 px/m, like the Prague
+# stops and the pak128.cs station art; a building sets its own.
+#
+# Intro years: as generally given for Brno hl.n. (1905), Zvonařka (1988, 2021), Jírova
+# (1998), Nemocnice Bohunice (2022), Židlochovice (2019) and the country stations
+# (the opening of their line); the others are estimates.
+#
+# Sprites are generated: python tools/gen_stops.py station-road/jmk-terminaly
+#                        [--only SPRITE] [--preview DIR]
+
+group: StationsJMK
+stretch: 1.8
+
+preview_vehicle: {sheet: ../../vehicle-bus/idsjmk/crossway_le_line_12m/sprites/idsjmk.png, row: 0, yoff: 0}
+
+objects:
+  - id: Bus-Hodonin-L
+    sprite: hodonin-l
+    layouts: 8
+    generate: {model: jmk_hodonin_bus, side: L}
+    name_en: "Hodonín bus station (turquoise steel), far kerb"
+    name_cs: "Hodonín, autobusové nádraží (tyrkysová ocel), vzdálenější hrana"
+    fields: {level: 3, enables_pax: 1, intro_year: 1985}
+
+  - id: Bus-Hodonin-P
+    sprite: hodonin-p
+    layouts: 8
+    generate: {model: jmk_hodonin_bus, side: P}
+    name_en: "Hodonín bus station (turquoise steel), near kerb"
+    name_cs: "Hodonín, autobusové nádraží (tyrkysová ocel), bližší hrana"
+    fields: {level: 3, enables_pax: 1, intro_year: 1985}
+
+  - id: Bus-Kyjov-L
+    sprite: kyjov-l
+    layouts: 8
+    generate: {model: jmk_kyjov_bus, side: L}
+    name_en: "Kyjov bus station (blue lattice roof), far kerb"
+    name_cs: "Kyjov, autobusové nádraží (modrá příhradová střecha), vzdálenější hrana"
+    fields: {level: 3, enables_pax: 1, intro_year: 1990}
+
+  - id: Bus-Kyjov-P
+    sprite: kyjov-p
+    layouts: 8
+    generate: {model: jmk_kyjov_bus, side: P}
+    name_en: "Kyjov bus station (blue lattice roof), near kerb"
+    name_cs: "Kyjov, autobusové nádraží (modrá příhradová střecha), bližší hrana"
+    fields: {level: 3, enables_pax: 1, intro_year: 1990}
+
+  - id: Bus-Breclav-L
+    sprite: breclav-l
+    layouts: 8
+    generate: {model: jmk_breclav_bus, side: L}
+    name_en: "Břeclav bus station (glass roof), far kerb"
+    name_cs: "Břeclav, autobusové nádraží (skleněná střecha), vzdálenější hrana"
+    fields: {level: 3, enables_pax: 1, intro_year: 2010}
+
+  - id: Bus-Breclav-P
+    sprite: breclav-p
+    layouts: 8
+    generate: {model: jmk_breclav_bus, side: P}
+    name_en: "Břeclav bus station (glass roof), near kerb"
+    name_cs: "Břeclav, autobusové nádraží (skleněná střecha), bližší hrana"
+    fields: {level: 3, enables_pax: 1, intro_year: 2010}
+
+  - id: Bus-Znojmo-L
+    sprite: znojmo-l
+    layouts: 8
+    generate: {model: jmk_znojmo_bus, side: L}
+    name_en: "Znojmo bus station (white sheet roof), far kerb"
+    name_cs: "Znojmo, autobusové nádraží (bílá plechová střecha), vzdálenější hrana"
+    fields: {level: 3, enables_pax: 1, intro_year: 2009}
+
+  - id: Bus-Znojmo-P
+    sprite: znojmo-p
+    layouts: 8
+    generate: {model: jmk_znojmo_bus, side: P}
+    name_en: "Znojmo bus station (white sheet roof), near kerb"
+    name_cs: "Znojmo, autobusové nádraží (bílá plechová střecha), bližší hrana"
+    fields: {level: 3, enables_pax: 1, intro_year: 2009}

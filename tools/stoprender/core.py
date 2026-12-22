@@ -33,10 +33,12 @@ faces x0.835, east faces x0.61 (gen_platforms.LIGHT / AMB / DIF).
 """
 from __future__ import annotations
 
+import os
+
 import numpy as np
 
 TILE = 128
-SS = 3
+SS = 2 if os.environ.get("STOPRENDER_DRAFT") else 3    # samples per pixel edge; a draft is for looking only
 KEY = (231, 255, 255)
 TW = 90.5                   # tile side in world px
 ZW = 1 / 0.866              # screen px of height -> world px

@@ -12,6 +12,11 @@
 # repeats them on the next three tracks. The Bubny slab is one object for
 # every track. Both keep their shape whichever side the platform is on.
 #
+# Every station has an uncovered platform too (…-Open), on the same slab: build
+# the roof over a part of the platform and carry on with the open one; the two
+# join without a seam. Rail-Hln-Open continues the Fanta shed, the vaults and
+# the butterflies of Praha hl.n.
+#
 # Sprites are generated: python tools/gen_stops.py station-rail/praha-nadrazi
 #                        [--only SPRITE] [--preview DIR]
 
@@ -121,3 +126,75 @@ objects:
     name_en: "Praha-Eden canopy (light grey)"
     name_cs: "Praha-Eden, přístřešek (světle šedý)"
     fields: {level: 8, enables_pax: 1, intro_year: 2020}
+
+  # --- the uncovered parts of the same platforms (owner, 2026-12-22): roofs end
+  # after a part of the platform, these carry it on
+  - id: Rail-Hln-Open
+    sprite: hln_open
+    generate: {model: rail_hln_open}
+    name_en: "Praha hl.n. platform, uncovered"
+    name_cs: "Praha hl.n., nekryté nástupiště"
+    fields: {level: 6, enables_pax: 1, intro_year: 1871}
+
+  - id: Rail-Masarykovo-Open
+    sprite: masarykovo_open
+    generate: {model: rail_masarykovo_open}
+    name_en: "Masarykovo nádraží platform, uncovered"
+    name_cs: "Masarykovo nádraží, nekryté nástupiště"
+    fields: {level: 6, enables_pax: 1, intro_year: 1862}
+
+  - id: Rail-Bubny-Open
+    sprite: bubny_open
+    generate: {model: rail_bubny_open}
+    name_en: "Praha-Bubny platform, uncovered"
+    name_cs: "Praha-Bubny, nekryté nástupiště"
+    fields: {level: 6, enables_pax: 1, intro_year: 2025}
+
+  - id: Rail-ZahradniMesto-Open
+    sprite: zahradni_mesto_open
+    generate: {model: rail_zahradni_mesto_open}
+    name_en: "Praha-Zahradní Město platform, uncovered"
+    name_cs: "Praha-Zahradní Město, nekryté nástupiště"
+    fields: {level: 6, enables_pax: 1, intro_year: 2021}
+
+  - id: Rail-Holesovice-Open
+    sprite: holesovice_open
+    generate: {model: rail_holesovice_open}
+    name_en: "Praha-Holešovice platform, uncovered"
+    name_cs: "Praha-Holešovice, nekryté nástupiště"
+    fields: {level: 6, enables_pax: 1, intro_year: 1985}
+
+  - id: Rail-Smichov-Open
+    sprite: smichov_open
+    generate: {model: rail_smichov_open}
+    name_en: "Praha-Smíchov platform, uncovered"
+    name_cs: "Praha-Smíchov, nekryté nástupiště"
+    fields: {level: 6, enables_pax: 1, intro_year: 2026}
+
+  - id: Rail-Vystaviste-Open
+    sprite: vystaviste_open
+    generate: {model: rail_vystaviste_open}
+    name_en: "Praha-Výstaviště platform, uncovered"
+    name_cs: "Praha-Výstaviště, nekryté nástupiště"
+    fields: {level: 6, enables_pax: 1, intro_year: 2025}
+
+  - id: Rail-Vysocany-Open
+    sprite: vysocany_open
+    generate: {model: rail_vysocany_open}
+    name_en: "Praha-Vysočany platform, uncovered"
+    name_cs: "Praha-Vysočany, nekryté nástupiště"
+    fields: {level: 6, enables_pax: 1, intro_year: 2023}
+
+  - id: Rail-Radotin-Open
+    sprite: radotin_open
+    generate: {model: rail_radotin_open}
+    name_en: "Praha-Radotín platform, uncovered"
+    name_cs: "Praha-Radotín, nekryté nástupiště"
+    fields: {level: 6, enables_pax: 1, intro_year: 2023}
+
+  - id: Rail-Eden-Open
+    sprite: eden_open
+    generate: {model: rail_eden_open}
+    name_en: "Praha-Eden platform, uncovered"
+    name_cs: "Praha-Eden, nekryté nástupiště"
+    fields: {level: 6, enables_pax: 1, intro_year: 2020}

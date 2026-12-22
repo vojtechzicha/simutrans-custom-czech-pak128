@@ -13,13 +13,19 @@ tiles in both orientations, with a vehicle (``preview_vehicle`` in the yaml:
 sheet, row, y offset) standing between the back and front images, the way the
 game draws it.
 
+Objects with ``generate: {building: NAME}`` are station buildings
+(tools/buildingrender/stations.py), 1x1 extensions with four layouts.
+
 Usage:
-    python tools/gen_stops.py station-rail/praha-metro [--only SPRITE] [--preview DIR]
+    python tools/gen_stops.py station-rail/praha-metro [--only SPRITE] [--preview DIR] [--jobs N]
+    STOPRENDER_DRAFT=1 python tools/gen_stops.py ... --out DIR --preview DIR     (quick look)
 """
 from __future__ import annotations
 
 import argparse
+import os
 import sys
+from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
 
 import numpy as np
@@ -35,10 +41,18 @@ import metro  # noqa: E402
 import bus  # noqa: E402
 import tram  # noqa: E402
 import rail  # noqa: E402
+import brno  # noqa: E402
+sys.path.insert(0, str(HERE / "buildingrender"))
+import village  # noqa: E402
+import stations  # noqa: E402
 
-MODELS = {**metro.MODELS, **bus.MODELS, **tram.MODELS, **rail.MODELS}
+MODELS = {**metro.MODELS, **bus.MODELS, **tram.MODELS, **rail.MODELS, **brno.MODELS}
 TILE = core.TILE
 KEY = core.KEY
+
+
+DRAFT = bool(os.environ.get("STOPRENDER_DRAFT"))   # summer only, coarser: for previews, never for sprites/
+SEASONS = (0,) if DRAFT else (0, 1)
 
 
 def layer_images(model, layout, snow, params=None):
@@ -65,7 +79,7 @@ def build_sheet(model, name, layouts=16, side=None, params=None):
     The cache is keyed by the full 4-bit layout either way."""
     sheet = Image.new("RGBA", (TILE * 8, TILE * 9), (*KEY, 0))
     cache = {}
-    for season in (0, 1):
+    for season in SEASONS:
         for layout in range(layouts):
             full = layout
             if layouts == 8:
@@ -91,8 +105,10 @@ def build_sheet(model, name, layouts=16, side=None, params=None):
     return sheet, cache
 
 
-def icon(layers, road=False):
-    if road:
+def icon(layers, road=False, ground=True):
+    if not ground:
+        base = Image.new("RGBA", (TILE, TILE), (0, 0, 0, 0))
+    elif road:
         base = road_tile(0)
     else:
         t, m = gp.track_image(0)
@@ -112,6 +128,37 @@ def icon(layers, road=False):
     out = Image.new("RGBA", (TILE, TILE), (*KEY, 0))
     out.paste(ic.convert("RGB"), (0, 0))
     return out
+
+
+# ----------------------------------------------------------------- station buildings
+def building_sheet(model, name):
+    """A station building: a 1x1 extension with four layouts on the station
+    sheet's back images (columns 0-3). The engine turns an extension towards the
+    stop beside it: layout 0 has the stop to its north, 1 west, 2 south, 3 east
+    (simtool.cc tool_station_building_aux), so the street front looks south, east,
+    north and west, as buildingrender's Rot turns it."""
+    sheet = Image.new("RGBA", (TILE * 8, TILE * 9), (*KEY, 0))
+    views = {}
+    for season in SEASONS:
+        for layout in range(4):
+            solids = model(village.Rot(layout), season == 1)
+            img = core.to_image(core.render(solids, core.Tile(1), "back", snow=season == 1, seed=11 + layout))
+            check_headroom(img, name, layout)
+            views[(season, layout)] = img
+            r, c = gp.sheet_cell("back", season, layout)
+            sheet.paste(img, (c * TILE, r * TILE))
+    sheet.paste(views[(0, 0)], (0, 8 * TILE))
+    sheet.paste(icon((views[(0, 0)],), ground=False), (TILE, 8 * TILE))
+    return sheet, views
+
+
+def building_preview(views):
+    canvas = Image.new("RGBA", (TILE * 4, TILE * 2), (60, 60, 60, 255))
+    for (season, layout), img in views.items():
+        cell = ground_tile(None)
+        cell.alpha_composite(img)
+        canvas.alpha_composite(cell, (layout * TILE, season * TILE))
+    return canvas
 
 
 # ----------------------------------------------------------------- preview
@@ -252,35 +299,53 @@ def main():
     ap.add_argument("--only", action="append")
     ap.add_argument("--preview", type=Path)
     ap.add_argument("--stretch", type=float, help="height exaggeration (default: the yaml's `stretch`, else 1)")
+    ap.add_argument("--jobs", type=int, default=max(1, (os.cpu_count() or 4) // 2), help="objects rendered at once")
     ap.add_argument("--out", type=Path, help="write the sheets here instead of sprites/")
     a = ap.parse_args()
     spec = yaml.safe_load((a.station_dir / "station.yaml").read_text(encoding="utf-8"))
     core.STRETCH[1] = a.stretch if a.stretch else float(spec.get("stretch", 1.0))
+    if DRAFT and not a.out:
+        raise SystemExit("STOPRENDER_DRAFT renders are for looking: give --out")
     out = a.out or a.station_dir / "sprites"
     out.mkdir(parents=True, exist_ok=True)
     vspec = spec.get("preview_vehicle")
     if vspec:
         vspec = dict(vspec, sheet=str((a.station_dir / vspec["sheet"]).resolve()))
-    for obj in spec["objects"]:
-        gen = obj.get("generate") or {}
-        name = obj["sprite"]
-        if "model" not in gen or (a.only and name not in a.only):
-            continue
-        model = MODELS[gen["model"]]
-        params = {k: v for k, v in gen.items() if k not in ("model", "side", "stretch")}
-        core.STRETCH[1] = a.stretch or float(gen.get("stretch", spec.get("stretch", 1.0)))
-        sheet, cache = build_sheet(model, name, obj.get("layouts", 16), gen.get("side"), params)
-        sheet.save(out / f"{name}.png", optimize=True)
-        print(f"wrote {out / (name + '.png')}")
-        if a.preview:
-            a.preview.mkdir(parents=True, exist_ok=True)
-            for snow in (False, True):
-                if getattr(model, "road", False):
-                    pv = preview_road(model, cache, vspec, gen.get("side", "L"), snow)
-                else:
-                    pv = preview(model, cache, vspec, snow)
-                pv.save(a.preview / f"{name}{'-snow' if snow else ''}.png")
+    jobs = [(obj, spec, vspec, out, a.preview, a.stretch) for obj in spec["objects"]
+            if ({"model", "building"} & set(obj.get("generate") or {})) and (not a.only or obj["sprite"] in a.only)]
+    # one process per object: a sheet is 32-64 ray-marched images
+    with ProcessPoolExecutor(max(1, min(a.jobs, len(jobs) or 1))) as ex:
+        for done in ex.map(make, jobs):
+            print(f"wrote {done}", flush=True)
     return 0
+
+
+def make(job):
+    """render one object: its sheet, and its previews if asked"""
+    obj, spec, vspec, out, prev, stretch = job
+    gen = obj["generate"]
+    name = obj["sprite"]
+    core.STRETCH[1] = stretch or float(gen.get("stretch", spec.get("stretch", 1.0)))
+    if "building" in gen:
+        sheet, views = building_sheet(stations.MODELS[gen["building"]], name)
+        sheet.save(out / f"{name}.png", optimize=True)
+        if prev:
+            prev.mkdir(parents=True, exist_ok=True)
+            building_preview(views).save(prev / f"{name}.png")
+        return out / f"{name}.png"
+    model = MODELS[gen["model"]]
+    params = {k: v for k, v in gen.items() if k not in ("model", "side", "stretch")}
+    sheet, cache = build_sheet(model, name, obj.get("layouts", 16), gen.get("side"), params)
+    sheet.save(out / f"{name}.png", optimize=True)
+    if prev:
+        prev.mkdir(parents=True, exist_ok=True)
+        for snow in (False, True)[:len(SEASONS)]:
+            if getattr(model, "road", False):
+                pv = preview_road(model, cache, vspec, gen.get("side", "L"), snow)
+            else:
+                pv = preview(model, cache, vspec, snow)
+            pv.save(prev / f"{name}{'-snow' if snow else ''}.png")
+    return out / f"{name}.png"
 
 
 if __name__ == "__main__":

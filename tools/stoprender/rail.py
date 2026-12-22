@@ -23,6 +23,13 @@ FantaCrown, FantaRight. A nave over three tracks is Left + Crown + Right; the
 second nave follows on the next three tracks. Its roof is glazed between a
 crown strip and the springings, so the trains show.
 
+Uncovered platforms (`*_open`, owner 2026-12-22: a station with a roof over
+every platform tile is wrong): real roofs end after a part of the platform. Each
+station has its bare platform too, the same slab with lamps, the name board, a
+bench and a bin, which joins the covered tiles without a seam. Any neighbouring
+oriented stop tile counts for the end bits (hausbauer.cc), so neither object
+draws an end where the two meet.
+
 Colours and forms from the research notes of 2026-11-29 (Commons
 photographs, Czech Wikipedia, archiweb, SŽ).
 """
@@ -38,7 +45,9 @@ PLAT_Z = 2.2          # 55 cm platform, px
 CAN_C = 0.31          # canopies end here, short of the train (c >= 0.42)
 
 
-def platform(tile, base=(184, 182, 176), tactile=True):
+def platform(tile, base=(184, 182, 176), tactile=True, line=None):
+    """the 55 cm platform on the far side; line: colour of the safety line in
+    place of the white one with the tactile strip"""
     a0, a1 = ends(tile, 0.04)
     c_edge = 0.5 - EDGE
 
@@ -48,8 +57,8 @@ def platform(tile, base=(184, 182, 176), tactile=True):
         out = np.where(j[:, None], out - 12, out)
         band = ctx.c > c_edge - 0.024
         out = np.where(band[:, None], noisy((206, 206, 200), ctx, 4), out)
-        line = (ctx.c > c_edge - 0.034) & (ctx.c < c_edge - 0.027)
-        out = np.where(line[:, None], np.array((236, 236, 232), float), out)
+        wl = (ctx.c > c_edge - 0.034) & (ctx.c < c_edge - 0.027)
+        out = np.where(wl[:, None], np.array((236, 236, 232) if line is None else line, float), out)
         if tactile:
             t = (ctx.c > c_edge - 0.06) & (ctx.c < c_edge - 0.048)
             out = np.where(t[:, None], np.array((222, 214, 178), float), out)
@@ -410,6 +419,93 @@ def fanta(piece, o=FANTA):
     return model
 
 
+# ----------------------------------------------------------------- uncovered platforms
+LED = (0xE3, 0xE3, 0xFF)       # always-lit specials for the lamp heads: white LED,
+SODIUM = (0xFF, 0xFF, 0x53)    # the old yellow lamps
+SIGN_BLUE = hexrgb(0x1F3F94)   # the railway station name boards
+
+
+def lamps(tile, post, head=LED, kind="led", at=(0.25,), h=27.0 / 1.8):
+    """Platform lamps on the platform-side tile edge (c = 0, split between two
+    tiles of an island like the canopy columns). kind: 'led' a flat head on a
+    short arm over the platform, 'cobra' a curved arm, 'mushroom' a round cap
+    on the post, 'globe' a ball."""
+    sp = side(tile)
+    a0, a1 = ends(tile, 0.04)
+    S = []
+    for al in at:
+        if not a0 <= al <= a1:
+            continue
+        S.append(Solid(lambda p, al=al: sd_cyl_z(p, al, 0.0, 0.010, PLAT_Z, h), post, part=sp, snow=False))
+        if kind == "mushroom":
+            S.append(Solid(lambda p, al=al: sd_cyl_z(p, al, 0.0, 0.050, h, h + 0.8), post, part=sp))
+            S.append(Solid(lambda p, al=al: sd_cyl_z(p, al, 0.0, 0.032, h - 0.7, h), head, part=sp, lit=head))
+        elif kind == "globe":
+            S.append(Solid(lambda p, al=al: sd_capsule(p, (al, 0.0, h + 0.9), (al, 0.0, h + 0.9), 1.6), head, part=sp, lit=head))
+        else:
+            rise = 1.0 if kind == "cobra" else 0.0
+            S.append(Solid(lambda p, al=al: sd_capsule(p, (al, 0.0, h - 0.2), (al, 0.09, h + rise), 0.5), post, part=sp,
+                           snow=False))
+            S.append(Solid(lambda p, al=al: sd_box(p, (al - 0.014, 0.05, h + rise - 0.55), (al + 0.014, 0.125, h + rise)), head,
+                           part=sp, lit=head))
+            S.append(Solid(lambda p, al=al: sd_box(p, (al - 0.016, 0.045, h + rise), (al + 0.016, 0.13, h + rise + 0.45)), post,
+                           part=sp))
+    return S
+
+
+def name_board(tile, colour=SIGN_BLUE, text=(240, 240, 240), a=0.62, w=0.12, z=(7.0, 9.4), post=(120, 124, 130)):
+    """The station name board on two posts, facing the track: a white line of
+    letters on the board"""
+    sp = side(tile)
+    a0, a1 = ends(tile, 0.04)
+    if not (a0 <= a - w and a + w <= a1):
+        return []
+
+    def mat(ctx):
+        zm = (z[0] + z[1]) / 2
+        letters = (np.abs(ctx.z - zm) < 0.45) & (np.abs(ctx.a - a) < w * 0.8) & (np.mod(ctx.a, 0.022) < 0.015)
+        return np.where(letters[:, None], np.array(text, float), np.array(colour, float))
+    S = [Solid(lambda p: sd_box(p, (a - w, 0.012, z[0]), (a + w, 0.026, z[1])), mat=mat, part=sp, snow=False)]
+    for ap in (a - w * 0.7, a + w * 0.7):
+        S.append(Solid(lambda p, ap=ap: sd_box(p, (ap - 0.005, 0.014, PLAT_Z), (ap + 0.005, 0.024, z[0])), post, part=sp, snow=False))
+    return S
+
+
+def platform_furniture(tile, bench=(120, 96, 70), bin_col=(90, 94, 98), a=0.40):
+    sp = side(tile)
+    a0, a1 = ends(tile, 0.04)
+    S = []
+    if a0 <= a - 0.07 and a + 0.07 <= a1:
+        S.append(Solid(lambda p: sd_box(p, (a - 0.07, 0.03, PLAT_Z + 1.1), (a + 0.07, 0.075, PLAT_Z + 1.7)), bench, part=sp))
+        S.append(Solid(lambda p: sd_box(p, (a - 0.07, 0.03, PLAT_Z + 1.7), (a + 0.07, 0.038, PLAT_Z + 3.0)), bench, part=sp))
+        S.append(Solid(lambda p: sd_cyl_z(p, a + 0.105, 0.05, 0.012, PLAT_Z, PLAT_Z + 2.2), bin_col, part=sp))
+    return S
+
+
+def open_platform(base=(184, 182, 176), tactile=True, post=(150, 154, 158), kind="led", head=LED, sign=SIGN_BLUE,
+                  text=(240, 240, 240), bench=(120, 96, 70), fence=None, line=None):
+    """The part of a platform beyond its roof: the same slab as the covered
+    object of the station (so the two join without a seam), a lamp, the name
+    board, a bench and a bin. fence: colour of a railing along the back."""
+    def model(tile):
+        S = [platform(tile, base=base, tactile=tactile, line=line)]
+        S += lamps(tile, post, head, kind)
+        if tile.end_a0 or tile.end_a1:      # the name stands at the platform's ends, not on every tile
+            S += name_board(tile, sign, text)
+        S += platform_furniture(tile, bench)
+        if fence:
+            sp = side(tile)
+            a0, a1 = ends(tile, 0.04)
+            for z in (4.0, 5.6):
+                S.append(Solid(lambda p, z=z: sd_box(p, (a0, 0.004, z - 0.3), (a1, 0.012, z + 0.3)), fence, part=sp, snow=False))
+            for ar in every(tile, 1 / 8):
+                S.append(Solid(lambda p, ar=ar: sd_box(p, (ar - 0.005, 0.002, PLAT_Z), (ar + 0.005, 0.014, 5.9)), fence, part=sp,
+                               snow=False))
+        return S
+    model.island = True
+    return model
+
+
 MODELS = {
     "rail_masarykovo": masarykovo,
     "rail_hln_vault": hln_vault,
@@ -425,6 +521,18 @@ MODELS = {
     "rail_fanta_left": fanta(0),
     "rail_fanta_crown": fanta(1),
     "rail_fanta_right": fanta(2),
+    # the uncovered parts of the same platforms
+    "rail_hln_open": open_platform(post=(74, 71, 67)),
+    "rail_masarykovo_open": open_platform(base=(170, 166, 158), tactile=False, post=hexrgb(0x2E4D3C), kind="globe",
+                                          head=SODIUM, bench=hexrgb(0x5B4535)),
+    "rail_bubny_open": open_platform(base=(176, 174, 170), post=hexrgb(0xBDB9B2)),
+    "rail_zahradni_mesto_open": open_platform(post=hexrgb(0x3A3D40), bench=hexrgb(0xB7C73F)),
+    "rail_holesovice_open": open_platform(post=hexrgb(0x2F5C99), kind="cobra", head=SODIUM),
+    "rail_smichov_open": open_platform(post=hexrgb(0x2B2D30)),
+    "rail_vystaviste_open": open_platform(post=hexrgb(0x2B2E31), bench=hexrgb(0xCFC6B4)),
+    "rail_vysocany_open": open_platform(post=(236, 236, 234)),
+    "rail_radotin_open": open_platform(post=(236, 236, 234), sign=hexrgb(0x1F3A7A)),
+    "rail_eden_open": open_platform(post=hexrgb(0xCDD0D2)),
 }
 
 for _k in ("rail_masarykovo", "rail_hln_vault", "rail_hln_butterfly", "rail_zahradni_mesto", "rail_holesovice",

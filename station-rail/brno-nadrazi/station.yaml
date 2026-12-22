@@ -1,0 +1,87 @@
+# Brno railway stations (tools/stoprender/brno.py, tools/buildingrender/stations.py).
+#
+# Platforms: every station has a covered and an uncovered object (…-Open) on the
+# same slab. Build the roof over the middle of the platform and carry on with
+# the open one: they join without a seam in any order. Island canopies have their
+# columns on the platform-side tile edge, so two tracks that share an island make
+# it whole: build the second track's stop on the first one's FAR side (west or
+# north).
+#
+# Buildings are 1x1 extensions beside the outer platform; the engine turns them
+# towards it. Brno hl.n. is built of pieces in a row along the track: Wing as
+# often as needed, Hall once, Wing again.
+#
+# stretch: heights drawn this many times the vehicles' 4 px/m, like the Prague
+# stops and the pak128.cs station art; a building sets its own.
+#
+# Intro years: as generally given for Brno hl.n. (1905), Zvonařka (1988, 2021), Jírova
+# (1998), Nemocnice Bohunice (2022), Židlochovice (2019) and the country stations
+# (the opening of their line); the others are estimates.
+#
+# Sprites are generated: python tools/gen_stops.py station-rail/brno-nadrazi
+#                        [--only SPRITE] [--preview DIR]
+
+group: StationsBrno
+stretch: 1.8
+
+preview_vehicle: {sheet: ../../vehicle-rail/ceske-drahy/530/sprites/jihomoravskykraj.png, row: 0, yoff: 4}
+
+objects:
+  - id: Rail-Hln
+    sprite: hln
+    generate: {model: brno_hln_canopy}
+    name_en: "Brno hl.n. platform canopy (green steel)"
+    name_cs: "Brno hl.n., zastřešení nástupiště (zelená ocel)"
+    fields: {level: 8, enables_pax: 1, intro_year: 1904}
+
+  - id: Rail-Hln-Open
+    sprite: hln_open
+    generate: {model: brno_hln_open}
+    name_en: "Brno hl.n. platform, uncovered"
+    name_cs: "Brno hl.n., nekryté nástupiště"
+    fields: {level: 6, enables_pax: 1, intro_year: 1904}
+
+  - id: Rail-Zidenice
+    sprite: zidenice
+    generate: {model: brno_zidenice_canopy}
+    name_en: "Brno-Židenice platform canopy (blue steel)"
+    name_cs: "Brno-Židenice, zastřešení nástupiště (modrá ocel)"
+    fields: {level: 8, enables_pax: 1, intro_year: 1958}
+
+  - id: Rail-Zidenice-Open
+    sprite: zidenice_open
+    generate: {model: brno_zidenice_open}
+    name_en: "Brno-Židenice platform, uncovered"
+    name_cs: "Brno-Židenice, nekryté nástupiště"
+    fields: {level: 6, enables_pax: 1, intro_year: 1958}
+
+  - id: Rail-KralovoPole-Open
+    sprite: kralovo_pole_open
+    generate: {model: brno_kralovo_pole_open}
+    name_en: "Brno-Královo Pole platform (concrete slabs)"
+    name_cs: "Brno-Královo Pole, nástupiště (betonové desky)"
+    fields: {level: 6, enables_pax: 1, intro_year: 1953}
+
+  - id: Building-Hln-Hall
+    sprite: b_hln_hall
+    layouts: 4
+    generate: {building: brno_hln_hall, stretch: 1.0}
+    name_en: "Brno hl.n. building, entrance hall with the clock tower"
+    name_cs: "Brno hl.n., budova, vstupní hala s hodinovou věží"
+    fields: {type: extension, level: 16, enables_pax: 1, intro_year: 1905}
+
+  - id: Building-Hln-Wing
+    sprite: b_hln_wing
+    layouts: 4
+    generate: {building: brno_hln_wing, stretch: 1.0}
+    name_en: "Brno hl.n. building, wing"
+    name_cs: "Brno hl.n., budova, křídlo"
+    fields: {type: extension, level: 8, enables_pax: 1, intro_year: 1849}
+
+  - id: Building-KralovoPole
+    sprite: b_kralovo_pole
+    layouts: 4
+    generate: {building: brno_kralovo_pole, stretch: 1.4}
+    name_en: "Brno-Královo Pole station building"
+    name_cs: "Brno-Královo Pole, nádražní budova"
+    fields: {type: extension, level: 8, enables_pax: 1, intro_year: 1980}

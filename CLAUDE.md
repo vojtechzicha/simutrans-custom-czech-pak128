@@ -556,6 +556,23 @@ Every sprite has sun shadows (`core.sun_shadow`: a ray towards the pak128 sun fr
   - The Bubny slab (`Bubny`), one object for every track. Its round skylights sit at real `c` 0.71, placed for the 1:1 slab at 31 px. Since the stretch, the glazed rooflight band is what shows the trains.
 - **Left out**: the Rajská zahrada rail halt's footbridges span several tracks. The standard-shelter stations (Hostivař, Uhříněves, Kyje, Podbaba, Kačerov, Zličín, Ruzyně, Dejvice) have nothing to model.
 
+### Uncovered platforms (owner, 2026-12-22)
+
+A station whose every platform tile has a roof is wrong: real roofs end after a part of the platform. Every railway station object with a canopy therefore has a `…-Open` partner on the same slab (`rail.open_platform`): lamps on the platform-side tile edge, a bench and a bin on every tile, and the name board only on the tile where the platform ends. Build the roof over a part and carry on with the open one. The engine counts any oriented stop as a neighbour, so the two join without a seam and neither draws an end there. `Rail-Hln-Open` continues the Fanta shed, the vaults and the butterflies of Praha hl.n. A new station with a canopy gets both objects. The metro halls have none: their platforms are roofed end to end.
+
+### Brno and Jihomoravský kraj (`station-*/brno-*`, `station-*/jmk-*`)
+
+`group: StationsBrno` (`-rail`, `-road`, `-tram`) and `group: StationsJMK` (`-rail`, `-road`), made on 2026-12-22 after Wikimedia Commons photographs named in the docstrings. Models are in `tools/stoprender/brno.py`.
+
+- **Platforms**: `v_canopy` is the ČSD V-shaped canopy in three outfits (Brno hl.n. green, Brno-Židenice and Břeclav blue), each with its open partner; Brno-Královo Pole and Židlochovice are open platforms only.
+- **Tram stops**, side platforms like Barrandov: Nemocnice Bohunice, Jírova, Stránská skála, Výstaviště. `Vystaviste-Tower` is one tile of the Výstaviště platforms with the dispatcher's cabin; use it once.
+- **Bus stations**: ÚAN Zvonařka (since 2021, and `-1988` in its first colours) has stands on both kerbs under the car-park deck; lanes side by side make the hall. Its glazed band covers both lanes (`lo` 0.06, `hi` 0.60). Hodonín, Kyjov, Břeclav and Znojmo are `-L` / `-P` objects like the Prague terminals.
+- **Station buildings** (`generate: {building: NAME}`, models in `tools/buildingrender/stations.py` on the helpers of `village.py`): 1×1 extensions (`type: extension`, `layouts: 4`), which the engine turns towards the stop beside them; layout 0 has its street front to the south and the platform to the north. Long buildings are pieces in a row along the track: Brno hl.n. and Břeclav are Wing + Hall + Wing, `Zvonarka-Front` repeats. The others are single: Brno-Královo Pole, Znojmo, Kyjov, Lednice, Boskovice, Židlochovice. A building sets its own `stretch`, because a wall can stand at most 64 px above the back corner of its tile. Something as tall as the hl.n. clock tower fits only at 1.0.
+
+`gen_stops.py` renders the objects of a set in parallel (`--jobs`). `STOPRENDER_DRAFT=1 … --out DIR --preview DIR` gives a quick coarse look and refuses to write into `sprites/`.
+
+**Seeing a stop in the game** takes a second with the fork's harness. Make a scratch work dir with links to the game's `config`, `text`, `font`, `themes` and to the installed `pak128.cs`, a copy of `../simutrans-122.0/tests/simuconf.tab`, and the freshly built paks in `addons/pak128.cs/`. Then run `../simutrans-122.0/build/default/sim -use_workdir -singleuser -objects pak128.cs/ -nosound -nomidi -addons -forktest SCRIPT` with `SDL_VIDEODRIVER=dummy`. The script uses `newworld`, `track`, `stations NAME X0 X1 Y`, `station NAME X Y` (extensions too), `run 400` (or the buildings show as building sites) and `snap X Y 2 FILE.bmp`.
+
 ### Bus layover bays (`station-road/odstavne-stani/`)
 
 `VZ-Stations-road.pak` holds three road stops where buses wait out their layover beside the road: `BusLayover-DeadEnd` (`layover=3`, 4 layouts in stock terminal order, two bays at ±0.25 tile and a paved turning area), `BusLayover-OneSide` (`layover=1`, 4 layouts: N-S bays east, E-W bays north, N-S bays west, E-W bays south, two bays at 0.275 / 0.415) and `BusLayover-BothSides` (`layover=2`, 2 layouts, bays at ±0.40). An object sets `layouts:` in station.yaml when it has fewer than 16. The `layover` key exists only in the simutrans-122.0 fork, so the set is `makeobj: fork`; installed since 2026-10-10 with fork exe d2dd317. The engine parks buses at these bay centres (map frame, tile units from the road centre line; native asphalt ±0.335, lanes ±0.135), so keep `tools/gen_layover.py` and the engine in step. Regenerate with `python tools/gen_layover.py station-road/odstavne-stani`.
