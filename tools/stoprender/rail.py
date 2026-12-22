@@ -86,6 +86,70 @@ def every(tile, step, offset=0.0, gap=0.04):
     return out
 
 
+YELLOW = (228, 188, 62)      # the guiding line of the platforms rebuilt since about 2010
+
+
+def benches(tile, seat, legs=(52, 56, 60), at=(0.12, 0.86), c=0.05, w=0.055, back=True):
+    """benches under a roof, along the middle of the island"""
+    sp = side(tile)
+    a0, a1 = ends(tile, 0.04)
+    S = []
+    for a in at:
+        if not (a0 <= a - w and a + w <= a1):
+            continue
+        S.append(Solid(lambda p, a=a: sd_box(p, (a - w, c - 0.018, PLAT_Z + 1.2), (a + w, c + 0.022, PLAT_Z + 1.8)), seat, part=sp))
+        if back:
+            S.append(Solid(lambda p, a=a: sd_box(p, (a - w, c - 0.020, PLAT_Z + 1.8), (a + w, c - 0.012, PLAT_Z + 3.3)), seat, part=sp))
+        for al in (a - w * 0.8, a + w * 0.8):
+            S.append(Solid(lambda p, al=al: sd_box(p, (al - 0.004, c - 0.012, PLAT_Z), (al + 0.004, c + 0.016, PLAT_Z + 1.2)), legs,
+                           part=sp, snow=False))
+    return S
+
+
+def stairs(tile, panel, rail_col, a=(0.32, 0.68), cw=0.105, z1=6.2, glass=0.0, step=0.06, wall=None, wall_z=3.6):
+    """the way down to the subway in the middle of the island: a dark hole
+    inside a balustrade of `panel` between posts and a top rail of `rail_col`;
+    wall: a solid parapet of that colour below the panels, up to wall_z"""
+    sp = side(tile)
+    a0, a1 = ends(tile, 0.04)
+    b0, b1 = a
+    if not (a0 <= b0 and b1 <= a1):
+        return []
+
+    def shell(p, z0, z, t=0.006):
+        return np.maximum(sd_box(p, (b0, -0.02, z0), (b1, cw, z)), -sd_box(p, (b0 + t, -0.05, z0 - 1), (b1 - t, cw - t, z + 1)))
+    S = [Solid(lambda p: sd_box(p, (b0, -0.01, PLAT_Z), (b1, cw, PLAT_Z + 0.25)), (46, 46, 50), part=sp, snow=False)]
+    zp = PLAT_Z
+    if wall is not None:
+        S.append(Solid(lambda p: shell(p, PLAT_Z, wall_z, 0.012), wall, part=sp))
+        zp = wall_z
+    if panel is not None:
+        S.append(Solid(lambda p: shell(p, zp, z1 - 0.5), panel, part=sp, glass=glass, snow=False))
+    S.append(Solid(lambda p: shell(p, z1 - 0.5, z1 + 0.3, 0.010), rail_col, part=sp, snow=False))
+    n = max(1, int(round((b1 - b0) / step)))
+    for k in range(n + 1):
+        ak = b0 + (b1 - b0) * k / n
+        S.append(Solid(lambda p, ak=ak: sd_box(p, (ak - 0.004, cw - 0.008, zp), (ak + 0.004, cw + 0.002, z1)), rail_col, part=sp, snow=False))
+    return S
+
+
+def edge_sign(tile, at, w=0.075, z=(10.9, 13.0), c=None, col=(31, 63, 148), text=(240, 240, 240)):
+    """a station name board hung at the roof's edge over the platform"""
+    sp = side(tile)
+    a0, a1 = ends(tile, 0.04)
+    c = CAN_C - 0.016 if c is None else c
+    S = []
+    for a in at:
+        if not (a0 <= a - w and a + w <= a1):
+            continue
+
+        def mat(ctx, a=a):
+            on = (np.abs(ctx.z - (z[0] + z[1]) / 2) < 0.5) & (np.abs(ctx.a - a) < w * 0.82) & (np.mod(ctx.a, 0.02) < 0.014)
+            return np.where(on[:, None], np.array(text, float), np.array(col, float))
+        S.append(Solid(lambda p, a=a: sd_box(p, (a - w, c - 0.006, z[0]), (a + w, c + 0.006, z[1])), mat=mat, part=sp, snow=False))
+    return S
+
+
 # ----------------------------------------------------------------- generic flat canopy
 def flat_canopy(tile, z=15.0, thick=1.4, soffit=(200, 200, 198), top=(176, 176, 172), fascia=None,
                 fascia_h=1.4, col=(60, 62, 66), col_c=0.0, col_r=0.012, col_square=False, step=1 / 4,
@@ -101,6 +165,9 @@ def flat_canopy(tile, z=15.0, thick=1.4, soffit=(200, 200, 198), top=(176, 176, 
         up = ctx.n[:, 2] > 0.7
         down = ctx.n[:, 2] < -0.7
         out = np.where(up[:, None], noisy(top, ctx, 5), noisy(fascia if fascia else soffit, ctx, 4))
+        # the cut faces towards the next tile are the roof going on, not its edge
+        cut = (ctx.c < 0.006) | ((ctx.a < 0.006) & (a0 < 0.001)) | ((ctx.a > 0.994) & (a1 > 0.999))
+        out = np.where((cut & ~down)[:, None], noisy(top, ctx, 5) * 1.12, out)
         return np.where(down[:, None], noisy(soffit, ctx, 4), out)
 
     def slab(p):
@@ -130,46 +197,30 @@ def flat_canopy(tile, z=15.0, thick=1.4, soffit=(200, 200, 198), top=(176, 176, 
 
 # ----------------------------------------------------------------- Masarykovo
 def masarykovo(tile):
-    """Masarykovo nádraží (1862 roofs): a row of green cast-iron columns along
-    the island with ornamental curved brackets, carrying a low-pitched roof
-    with a dark timber-boarded soffit, its ridge over the columns, and a
-    timber valance along the eaves."""
-    green, timber, roof, valance = hexrgb(0x2E4D3C), hexrgb(0x4A3A30), (120, 122, 124), hexrgb(0x5B4535)
-    sp = side(tile)
-    a0, a1 = ends(tile, 0.04)
-    S = [platform(tile, base=(170, 166, 158), tactile=False)]
+    """Masarykovo nádraží: the V-shaped canopies on one row of riveted dark
+    green columns with curved brackets, dark sheet, over worn asphalt (photos
+    of April 2022, vlakemjednoduse.cz)."""
+    from brno import v_canopy          # brno.py imports this module
+    green = hexrgb(0x33473B)
+    return v_canopy(green, green, (84, 88, 84), (112, 106, 98), MAS_BASE, tactile=False, riveted=True)(tile)
 
-    def rz(c):
-        return 17.5 - 3.0 * np.clip(c / CAN_C, 0, 1)
 
-    def roof_mat(ctx):
-        up = ctx.n[:, 2] > 0.5
-        out = np.where(up[:, None], noisy(roof, ctx, 6), noisy(timber, ctx, 6))
-        seam = up & (np.mod(ctx.a, 0.03) < 0.005)
-        return np.where(seam[:, None], out - 16, out)
-    S.append(Solid(lambda p: sd_profile(p, a0, a1, -0.01, CAN_C, rz, 1.1), mat=roof_mat, part=sp))
-    S.append(Solid(lambda p: sd_box(p, (a0, CAN_C - 0.008, 13.2), (a1, CAN_C + 0.002, 14.6)), valance, part=sp))
-    for ar in every(tile, 1 / 4, 1 / 8):
-        S.append(Solid(lambda p, ar=ar: sd_cyl_z(p, ar, 0.0, 0.012, PLAT_Z, 17.3), green, part=sp))
-        S.append(Solid(lambda p, ar=ar: sd_cyl_z(p, ar, 0.0, 0.019, PLAT_Z, PLAT_Z + 1.2), green, part=sp))
-        S.append(Solid(lambda p, ar=ar: sd_cyl_z(p, ar, 0.0, 0.018, 15.8, 16.6), green, part=sp))   # capital
-        # curved brackets out to the roof, both along the platform and across it
-        for p0, p1 in (((ar, 0.0, 12.5), (ar, 0.12, 16.6)), ((ar, 0.0, 13.5), (ar - 0.07, 0.0, 16.8)),
-                       ((ar, 0.0, 13.5), (ar + 0.07, 0.0, 16.8))):
-            S.append(Solid(lambda p, p0=p0, p1=p1: sd_capsule(p, p0, p1, 0.45), green, part=sp))
-    return S
+MAS_BASE = (170, 166, 158)
 
 
 # ----------------------------------------------------------------- Praha hl.n. platforms 5-7 and extensions
 def hln_vault(tile):
     """Praha hl.n. platforms 5-7 (1994): a shallow segmental barrel vault over
-    each island, echoing the Fanta hall, in translucent white corrugated sheet
-    (tan from above) on curved purlins, carried by two rows of dark steel
-    columns with a lattice edge girder."""
-    dark, sheet_top, sheet_under = hexrgb(0x4A4743), hexrgb(0xC8AE8C), hexrgb(0xE8E6DD)
+    each island, echoing the Fanta hall, in translucent sheet (weathered tan from above) on
+    curved purlins, carried by two rows of dark green-grey steel columns with a
+    lattice edge girder; red brick parapets round the stairs and red boarded
+    lift huts (photos 1. nástupiště 5, podchody; nástupiště 5 and 6, jižní
+    výtah; 7. nástupiště, centrální podchod)."""
+    dark, sheet_top, sheet_under = hexrgb(0x414B4A), (194, 170, 138), hexrgb(0xE8E6DD)
+    brick, hut = (178, 78, 60), (176, 66, 72)
     sp = side(tile)
     a0, a1 = ends(tile, 0.04)
-    S = [platform(tile)]
+    S = [platform(tile, line=YELLOW)]
 
     def vz(c):
         t = np.clip(c / CAN_C, 0, 1)
@@ -187,30 +238,50 @@ def hln_vault(tile):
     S.append(Solid(lambda p: sd_box(p, (a0, CAN_C - 0.012, 13.6), (a1, CAN_C, 15.2)), dark, part=sp))
     for ar in every(tile, 1 / 4, 1 / 8):
         S.append(Solid(lambda p, ar=ar: sd_cyl_z(p, ar, 0.2, 0.009, PLAT_Z, 15.2), dark, part=sp))
+    S += stairs(tile, None, dark, a=(0.30, 0.56), z1=6.0, wall=brick, wall_z=4.4, step=0.065)
+    if tile.end_a0 or tile.end_a1:            # one lift hut at the end of the platform, not on every tile
+        ha = 0.17 if tile.end_a0 else 0.83
+
+        def boards(ctx):
+            out = np.where((np.mod(ctx.z, 1.4) < 0.3)[:, None], np.array((150, 52, 60), float), noisy(hut, ctx, 5))
+            door = (np.abs(ctx.a - ha) < 0.035) & (ctx.z < 8.4) & (ctx.c > 0.095)
+            return np.where(door[:, None], np.array((44, 74, 60), float), out)
+        S.append(Solid(lambda p: sd_box(p, (ha - 0.06, -0.01, PLAT_Z), (ha + 0.06, 0.10, 10.6)), mat=boards, part=sp))
     return S
 
 
 def hln_butterfly(tile):
-    """Praha hl.n., the 2008-09 extensions of platforms 1-4 beyond the hall:
-    butterfly (V-profile) canopies, dark grey, on one central row of slim
-    paired steel columns."""
-    grey = hexrgb(0x3F4448)
+    """Praha hl.n., the platforms beyond the hall: dark steel roofs whose two
+    wings rise outwards from a glazed ridge over the middle of the island, on
+    two rows of paired dark columns (photos of August 2023,
+    vlakemjednoduse.cz)."""
+    dark, sheet, soffit = hexrgb(0x3A3D3F), (104, 104, 100), (150, 136, 108)
     sp = side(tile)
     a0, a1 = ends(tile, 0.04)
-    S = [platform(tile)]
+    S = [platform(tile, line=YELLOW)]
+    cg = 0.115
 
-    def vz(c):
-        return 14.0 + 3.2 * np.clip(c / CAN_C, 0, 1)
+    def glass_z(c):
+        return 16.4 - 1.6 * np.clip(c / cg, 0, 1)
+
+    def wing_z(c):
+        return 13.6 + 2.6 * np.clip((c - cg) / (CAN_C - cg), 0, 1)
 
     def mat(ctx):
         up = ctx.n[:, 2] > 0.3
-        return np.where(up[:, None], noisy((112, 116, 120), ctx, 5), noisy(grey, ctx, 4))
-    S.append(Solid(lambda p: sd_profile(p, a0, a1, -0.01, CAN_C, vz, 0.9), mat=mat, part=sp))
-    S.append(Solid(lambda p: sd_box(p, (a0, CAN_C - 0.008, 16.0), (a1, CAN_C, 18.1)), grey, part=sp))
+        out = np.where(up[:, None], noisy(sheet, ctx, 6), noisy(soffit, ctx, 5))
+        seam = up & (np.mod(ctx.a, 0.05) < 0.006)
+        return np.where(seam[:, None], out - 18, out)
+    S.append(Solid(lambda p: sd_profile(p, a0, a1, -0.01, cg, glass_z, 0.5), (186, 208, 212), part=sp, glass=0.35, snow=False))
+    S.append(Solid(lambda p: sd_profile(p, a0, a1, cg, CAN_C, wing_z, 0.9), mat=mat, part=sp))
+    S.append(Solid(lambda p: sd_box(p, (a0, CAN_C - 0.010, 15.6), (a1, CAN_C, 17.4)), dark, part=sp))
+    S.append(Solid(lambda p: sd_box(p, (a0, cg - 0.008, 13.2), (a1, cg + 0.008, 15.4)), dark, part=sp))
+    for ar in every(tile, 1 / 12):
+        S.append(Solid(lambda p, ar=ar: sd_profile(p, ar - 0.005, ar + 0.005, -0.01, cg, lambda c: glass_z(c) - 0.2, 0.9), dark, part=sp))
     for ar in every(tile, 1 / 4, 1 / 8):
-        for da in (-0.012, 0.012):
-            S.append(Solid(lambda p, ar=ar, da=da: sd_cyl_z(p, ar + da, 0.0, 0.006, PLAT_Z, 14.2), grey, part=sp))
-    return S
+        for da in (-0.014, 0.014):
+            S.append(Solid(lambda p, ar=ar, da=da: sd_box(p, (ar + da - 0.007, 0.160, PLAT_Z), (ar + da + 0.007, 0.180, 14.2)), dark, part=sp))
+    return S + benches(tile, (70, 74, 78), at=(0.25, 0.75))
 
 
 # ----------------------------------------------------------------- 2020s canopies
@@ -226,29 +297,24 @@ def zahradni_mesto(tile, look="stripes"):
     never show that underside, so it is drawn as an upright band.
     look: 'stripes', 'plain' (lime only) or 'patches' (striped sections between
     light grey ones, as on the long real roof)."""
-    S = [platform(tile)]
+    S = [platform(tile, line=YELLOW)]
     S += flat_canopy(tile, z=15.0, thick=0.9, soffit=hexrgb(0xB7C73F), top=(196, 198, 196), col=hexrgb(0x3A3D40),
                      fascia=ZM_RIM, fascia_h=0.9, col_c=0.03, col_square=True, col_r=0.01)
     sp = side(tile)
     a0, a1 = ends(tile, 0.04)
-    top, rim, low = 15.95, 15.2, 12.3
+    low = 12.3
 
-    def band(striped):
-        def mat(ctx):
-            out = noisy(ZM_LIME, ctx, 4)
-            if striped and look != "plain":
-                dark = np.mod(ctx.a * 8 + (ctx.z - low) * 0.16, 1.0) < 0.40
-                out = np.where(dark[:, None], noisy(ZM_GREEN, ctx, 4), out)
-            if striped and look == "patches":
-                grey = np.abs(ctx.a - 0.5) + (ctx.z - low) * 0.012 < 0.20
-                out = np.where(grey[:, None], noisy((168, 170, 170), ctx, 4), out)
-            return np.where((ctx.z > rim)[:, None], noisy(ZM_RIM, ctx, 3), out)
-        return mat
-    for c0, c1 in ((CAN_C - 0.012, CAN_C), (-0.01, 0.010)) if tile.near else ((CAN_C - 0.012, CAN_C),):
-        S.append(Solid(lambda p, c0=c0, c1=c1: sd_box(p, (a0, c0, low), (a1, c1, top)), mat=band(True), part=sp))
-    for end, x0, x1 in ((tile.end_a0, a0, a0 + 0.012), (tile.end_a1, a1 - 0.012, a1)):
-        if end:
-            S.append(Solid(lambda p, x0=x0, x1=x1: sd_box(p, (x0, -0.01, low), (x1, CAN_C, top)), mat=band(False), part=sp))
+    def side_mat(ctx):
+        out = noisy(ZM_LIME, ctx, 4)
+        along = np.abs(ctx.n[:, 0 if tile.orient == 0 else 1]) > 0.5         # the long sides; the ends stay plain
+        if look != "plain":
+            dark = along & (np.mod(ctx.a * 8 + (ctx.z - low) * 0.16, 1.0) < 0.40)
+            out = np.where(dark[:, None], noisy(ZM_GREEN, ctx, 4), out)
+        if look == "patches":
+            grey = along & (np.abs(ctx.a - 0.5) + (ctx.z - low) * 0.012 < 0.20)
+            out = np.where(grey[:, None], noisy((168, 170, 170), ctx, 4), out)
+        return out
+    S += rake(tile, side_mat, ZM_RIM, low=low, top=15.95, split=15.2)
     tz0, tz1, tc = 15.9, 20.0, 0.14
     S.append(Solid(lambda p: sd_box(p, (a0, tc - 0.006, tz1 - 0.5), (a1, tc + 0.006, tz1 + 0.5)), (204, 206, 208), part=sp))
     for ar in every(tile, 1 / 8, gap=0.04):
@@ -260,70 +326,242 @@ def zahradni_mesto(tile, look="stripes"):
     return S
 
 
+HOL_BLUE = hexrgb(0x24508C)
+HOL_BASE = (188, 180, 160)
+
+
 def holesovice(tile):
-    """Praha-Holešovice (1985): long flat canopies of exposed steel beams with
-    a dark mesh soffit on one row of square blue steel columns."""
-    S = [platform(tile)]
-    S += flat_canopy(tile, z=14.5, thick=1.6, soffit=hexrgb(0x4A4D50), top=(150, 152, 154), fascia=(92, 96, 100),
-                     col=hexrgb(0x2F5C99), col_c=0.06, col_square=True, col_r=0.011)
+    """Praha-Holešovice (1985): roofs of exposed beams whose sides rise a
+    little outwards, light panels at their ends, on blue square columns; blue
+    balustrades with milky green glass round the stairs and blue seats
+    (photos of April 2023, vlakemjednoduse.cz)."""
+    beam, top, light = (104, 100, 92), (140, 140, 136), (206, 206, 202)
     sp = side(tile)
+    a0, a1 = ends(tile, 0.04)
+    S = [platform(tile, base=HOL_BASE, line=YELLOW)]
+
+    def zf(c):
+        return 13.6 + 1.9 * np.clip(c / CAN_C, 0, 1)
+
+    def mat(ctx):
+        up = ctx.n[:, 2] > 0.3
+        out = np.where(up[:, None], noisy(top, ctx, 6), noisy((86, 84, 80), ctx, 5))
+        rib = np.mod(ctx.a, 0.04) < 0.012
+        out = np.where((up & rib)[:, None], out - 10, out)
+        return np.where((up & (ctx.c < 0.018))[:, None], np.array(beam, float), out)
+    S.append(Solid(lambda p: sd_profile(p, a0, a1, -0.01, CAN_C, zf, 1.0), mat=mat, part=sp))
+    S.append(Solid(lambda p: sd_box(p, (a0, CAN_C - 0.010, 14.8), (a1, CAN_C, 17.0)), light, part=sp))
+    for flag, x0, x1 in ((tile.end_a0, a0, a0 + 0.012), (tile.end_a1, a1 - 0.012, a1)):
+        if flag:
+            S.append(Solid(lambda p, x0=x0, x1=x1: sd_profile(p, x0, x1, -0.01, CAN_C, lambda c: zf(c) - 0.6, 2.2), light, part=sp))
     for ar in every(tile, 1 / 8):
-        S.append(Solid(lambda p, ar=ar: sd_box(p, (ar - 0.005, -0.01, 13.6), (ar + 0.005, CAN_C, 14.6)), (70, 74, 80), part=sp))
-    return S
+        S.append(Solid(lambda p, ar=ar: sd_profile(p, ar - 0.005, ar + 0.005, -0.01, CAN_C, lambda c: zf(c) - 1.0, 1.0), beam, part=sp))
+    for ar in every(tile, 1 / 4, 1 / 8):
+        S.append(Solid(lambda p, ar=ar: sd_box(p, (ar - 0.013, 0.115, PLAT_Z), (ar + 0.013, 0.141, 14.4)), HOL_BLUE, part=sp))
+    S += stairs(tile, (186, 220, 208), HOL_BLUE, a=(0.32, 0.68))
+    return S + benches(tile, HOL_BLUE, (60, 70, 86), at=(0.12, 0.88), w=0.075)
+
+
+SMI_BASE = (176, 178, 182)
 
 
 def smichov(tile):
-    """Praha-Smíchov (2026): flat canopies with tapered tray edges and a light
-    grey soffit on a central row of dark anthracite round columns."""
-    S = [platform(tile)]
-    S += flat_canopy(tile, z=15.0, thick=1.8, soffit=hexrgb(0xC7CACC), top=(186, 188, 188), col=hexrgb(0x2B2D30),
-                     col_c=0.0, col_r=0.013, taper=0.8)
+    """Praha-Smíchov (2026): long roofs with a dark upper rim over a pale raked
+    underside, on round black columns; dark glass round the stairs, benches of
+    brown slats (photos of October 2026, vlakemjednoduse.cz). The raked
+    underside is drawn as an upright band, as at Zahradní Město."""
+    black, rim, pale = hexrgb(0x26282B), (66, 70, 76), (228, 226, 220)
+    sp = side(tile)
+    a0, a1 = ends(tile, 0.04)
+    S = [platform(tile, base=SMI_BASE, line=YELLOW)]
+    S += flat_canopy(tile, z=15.0, thick=0.9, soffit=pale, top=(160, 162, 164), fascia=rim, fascia_h=0.9, col=black, col_c=0.0,
+                     col_r=0.015, step=1 / 3)
+    S += rake(tile, lambda ctx: noisy(pale, ctx, 3), rim, low=12.9, top=16.1, split=14.8)
+    S += stairs(tile, (74, 86, 96), black, a=(0.36, 0.64), z1=10.6, glass=0.35, step=0.045)
+    return S + benches(tile, (142, 92, 60), black, at=(0.14, 0.86))
+
+
+def rake(tile, mat, rim, low, top, split):
+    """The raked underside of a roof edge drawn upright so that the game shows
+    it: `mat` below `split`, the colour `rim` above, along the track edge, the
+    station's ends and, on a near platform, the back edge too."""
+    sp = side(tile)
+    a0, a1 = ends(tile, 0.04)
+
+    def m(ctx):
+        return np.where((ctx.z > split)[:, None], noisy(rim, ctx, 3), mat(ctx))
+    S = []
+    for c0, c1 in ((CAN_C - 0.012, CAN_C), (-0.01, 0.010)) if tile.near else ((CAN_C - 0.012, CAN_C),):
+        S.append(Solid(lambda p, c0=c0, c1=c1: sd_box(p, (a0, c0, low), (a1, c1, top)), mat=m, part=sp))
+    for end, x0, x1 in ((tile.end_a0, a0, a0 + 0.012), (tile.end_a1, a1 - 0.012, a1)):
+        if end:
+            S.append(Solid(lambda p, x0=x0, x1=x1: sd_box(p, (x0, -0.01, low), (x1, CAN_C, top)), mat=m, part=sp))
     return S
+
+
+SMO_BASE = (152, 150, 144)
+
+
+def smichov_1956(tile):
+    """Praha-Smíchov before the rebuilding of the 2020s: concrete roofs with a
+    raked yellow underside on two rows of thick round columns, cream tiled
+    parapets round the stairs, asphalt (photos of May 2023,
+    vlakemjednoduse.cz)."""
+    conc, yellow, cream = (176, 172, 162), (226, 178, 74), (220, 210, 174)
+    S = [platform(tile, base=SMO_BASE, tactile=False)]
+    S += flat_canopy(tile, z=14.6, thick=1.2, soffit=yellow, top=(158, 154, 146), fascia=conc, fascia_h=1.2, col=(170, 166, 156),
+                     col_c=0.135, col_r=0.018, step=1 / 3)
+    S += rake(tile, lambda ctx: noisy(yellow, ctx, 6), conc, low=11.9, top=16.0, split=14.7)
+
+    def tiled(ctx):
+        out = noisy(cream, ctx, 5)
+        j = (np.mod(ctx.a, 0.022) < 0.004) | (np.mod(ctx.z, 0.8) < 0.2)
+        return np.where(j[:, None], out - 26, out)
+    st = stairs(tile, None, cream, a=(0.36, 0.64), z1=5.4, wall=cream, wall_z=5.0, step=1.0)
+    for q in st[1:2]:
+        q.mat = tiled
+    return S + st
+
+
+VYST_LIGHT = (218, 218, 212)
 
 
 def vystaviste(tile):
-    """Praha-Výstaviště (2025): a flat canopy with a deep boxy fascia in beige
+    """Praha-Výstaviště (2025): a flat canopy with a deep fascia of light grey
     panels on dark steel columns along the back edge, full-height glass
-    screens behind the platform."""
+    screens with a steel handrail behind the platform (photos of August 2025,
+    vlakemjednoduse.cz)."""
     sp = side(tile)
     a0, a1 = ends(tile, 0.04)
-    S = [platform(tile)]
-    S += flat_canopy(tile, z=15.0, thick=1.2, soffit=(196, 192, 184), top=(170, 168, 162), fascia=hexrgb(0xCFC6B4),
-                     fascia_h=3.4, col=hexrgb(0x2B2E31), col_c=0.03, col_r=0.009, col_square=True, step=1 / 4)
+    dark = hexrgb(0x2B2E31)
+
+    def panels(ctx):
+        out = noisy(VYST_LIGHT, ctx, 4)
+        return np.where((np.mod(ctx.a, 1 / 9) < 0.007)[:, None], out - 34, out)
+    S = [platform(tile, base=(180, 182, 184), line=YELLOW)]
+    S += flat_canopy(tile, z=15.0, thick=1.2, soffit=(206, 206, 202), top=(176, 176, 172), fascia=VYST_LIGHT,
+                     fascia_h=3.4, col=dark, col_c=0.03, col_r=0.009, col_square=True, step=1 / 4)
+    S.append(Solid(lambda p: sd_box(p, (a0, CAN_C - 0.006, 12.8), (a1, CAN_C + 0.002, 16.2)), mat=panels, part=sp))
+    if tile.near:
+        S.append(Solid(lambda p: sd_box(p, (a0, -0.012, 13.6), (a1, 0.0, 16.2)), mat=panels, part=sp))
     S.append(Solid(lambda p: sd_box(p, (a0, 0.004, PLAT_Z), (a1, 0.012, 15.0)), (186, 210, 214), part=sp, glass=0.6,
                    snow=False))
-    return S
+    S.append(Solid(lambda p: sd_box(p, (a0, 0.014, PLAT_Z + 4.0), (a1, 0.022, PLAT_Z + 4.7)), (190, 194, 196), part=sp, snow=False))
+    return S + benches(tile, dark, dark, at=(0.38, 0.62), c=0.07)
 
 
-def sz2020(trim):
-    """The 2020s SŽ Prague canopy (Vysočany, Radotín, Eden): a long thin light
-    flat canopy with tapered edges on one central row of square columns,
-    platform only; the trim differs per station."""
-    def model(tile):
-        sp = side(tile)
-        a0, a1 = ends(tile, 0.04)
-        S = [platform(tile)]
-        if trim == "vysocany":
-            S += flat_canopy(tile, z=15.0, thick=1.2, soffit=(240, 240, 238), top=(214, 214, 210), col=(240, 240, 238),
-                             col_c=0.0, col_square=True, col_r=0.012, taper=0.6, fascia_glass=hexrgb(0x4FB3C8))
-            for ar in every(tile, 1 / 10):
-                S.append(Solid(lambda p, ar=ar: sd_box(p, (ar - 0.006, 0.0, 14.7), (ar + 0.006, CAN_C - 0.01, 15.0)),
-                               hexrgb(0x3C3F44), part=sp))
-        elif trim == "radotin":
-            S += flat_canopy(tile, z=15.0, thick=1.4, soffit=(244, 244, 242), top=(214, 214, 210), col=(242, 242, 240),
-                             col_c=0.0, col_square=True, col_r=0.012, taper=0.6, fascia=hexrgb(0x1F3A7A), fascia_h=1.0)
-            S.append(Solid(lambda p: sd_box(p, (max(a0, 0.3), 0.004, PLAT_Z), (min(a1, 0.7), 0.012, 11.0)), (190, 210, 216),
-                           part=sp, glass=0.55, snow=False))
-            S.append(Solid(lambda p: sd_box(p, (max(a0, 0.3), 0.002, 10.4), (min(a1, 0.7), 0.014, 11.2)), (40, 44, 50),
-                           part=sp))
-        else:   # eden
-            S += flat_canopy(tile, z=15.0, thick=1.2, soffit=hexrgb(0xCDD0D2), top=(196, 198, 198), col=hexrgb(0xCDD0D2),
-                             col_c=0.0, col_square=True, col_r=0.013, taper=0.6)
-            if a0 <= 0.5 <= a1:
-                S.append(Solid(lambda p: sd_box(p, (0.42, CAN_C - 0.03, 12.6), (0.58, CAN_C - 0.022, 14.6)), hexrgb(0x1F3A7A),
-                               part=sp))
-        return S
-    return model
+GREY_BASE = (178, 176, 172)
+
+
+def vysocany(tile):
+    """Praha-Vysočany (2023): white gull-wing roofs. A low white spine runs over
+    the middle of the island, sky-blue glass on white beams rises from it on
+    either side, the outer wings are white sheet with a deep edge; two rows of
+    white square columns, black benches (photos of February 2024,
+    vlakemjednoduse.cz)."""
+    white, blue = (238, 240, 238), (74, 172, 210)
+    sp = side(tile)
+    a0, a1 = ends(tile, 0.04)
+    S = [platform(tile, base=GREY_BASE, line=YELLOW)]
+    c1, c2 = 0.045, 0.165
+
+    def zf(c):
+        return 13.0 + 4.0 * np.clip((c - c1) / (CAN_C - c1), 0, 1)
+
+    def wing(ctx):
+        up = ctx.n[:, 2] > 0.3
+        out = np.where(up[:, None], noisy((226, 228, 226), ctx, 4), noisy((112, 116, 120), ctx, 5))
+        return np.where((up & (np.mod(ctx.a, 1 / 8) < 0.006))[:, None], out - 22, out)
+    S.append(Solid(lambda p: sd_box(p, (a0, -0.01, 12.4), (a1, c1, 13.9)), white, part=sp))
+    S.append(Solid(lambda p: sd_profile(p, a0, a1, c1, c2, zf, 0.6), blue, part=sp, glass=0.14, snow=False))
+    S.append(Solid(lambda p: sd_profile(p, a0, a1, c2, CAN_C, zf, 0.9), mat=wing, part=sp))
+    S.append(Solid(lambda p: sd_box(p, (a0, CAN_C - 0.012, 15.9), (a1, CAN_C, 18.4)), white, part=sp))
+    for ar in every(tile, 1 / 8):
+        S.append(Solid(lambda p, ar=ar: sd_profile(p, ar - 0.005, ar + 0.005, c1, c2, lambda c: zf(c) - 0.3, 1.2), white, part=sp))
+    for flag, x0, x1 in ((tile.end_a0, a0, a0 + 0.012), (tile.end_a1, a1 - 0.012, a1)):
+        if flag:            # the white gable that follows the wings
+            S.append(Solid(lambda p, x0=x0, x1=x1: sd_profile(p, x0, x1, -0.01, CAN_C, lambda c: zf(c) - 0.7, 2.1), white, part=sp))
+    for ar in every(tile, 1 / 4, 1 / 8):
+        S.append(Solid(lambda p, ar=ar: sd_box(p, (ar - 0.011, 0.155, PLAT_Z), (ar + 0.011, 0.177, 15.0)), white, part=sp))
+    return S + benches(tile, (42, 46, 50), at=(0.25, 0.5, 0.75))
+
+
+def radotin(tile):
+    """Praha-Radotín (2023): thin white roofs with a pointed edge on two rows of
+    broad white faceted columns, dark steel posts for the displays, the stairs
+    in a dark glazed cage, black benches (photos of May 2023,
+    vlakemjednoduse.cz)."""
+    white, dark = (242, 242, 238), hexrgb(0x2E343C)
+    sp = side(tile)
+    S = [platform(tile, base=GREY_BASE, line=YELLOW)]
+    S += flat_canopy(tile, z=14.6, thick=1.7, soffit=white, top=(222, 222, 218), col=white, col_c=0.150, col_square=True,
+                     col_r=0.019, taper=0.7, step=1 / 3)
+
+    def facet(ctx):
+        out = noisy(white, ctx, 3)
+        return np.where((np.abs(np.mod(ctx.a - 1 / 6 + 0.02, 1 / 3) - 0.02) < 0.003)[:, None], out - 40, out)
+    for q in S[-len(every(tile, 1 / 3, 1 / 6)):]:
+        q.mat = facet
+    S += stairs(tile, (70, 84, 96), dark, a=(0.37, 0.63), z1=11.6, glass=0.35, step=0.045)
+    for ar in every(tile, 1.0, 0.5):
+        S.append(Solid(lambda p, ar=ar: sd_box(p, (ar - 0.010, 0.140, PLAT_Z), (ar + 0.010, 0.160, 14.6)), dark, part=sp))
+    return S + benches(tile, (46, 50, 54), at=(0.08, 0.27, 0.73, 0.92), w=0.045)
+
+
+def eden(tile):
+    """Praha-Eden (2020): light grey roofs whose edge is folded into lighter and
+    darker facets, on broad flat grey pillars, the blue name boards between
+    them (photos of October 2022, vlakemjednoduse.cz)."""
+    light, dark = (226, 228, 228), (112, 118, 128)
+    S = [platform(tile, base=GREY_BASE, line=YELLOW)]
+    S += flat_canopy(tile, z=15.0, thick=0.9, soffit=light, top=(190, 192, 192), fascia=light, fascia_h=0.9, col=(200, 204, 202),
+                     col_c=0.0, col_square=True, col_r=0.010, step=1.0)
+
+    def facets(ctx):
+        u = np.abs(np.mod(ctx.a, 0.5) - 0.25)
+        on = u < 0.125 + (ctx.z - 12.7) * 0.012
+        return np.where(on[:, None], noisy(light, ctx, 3), noisy(dark, ctx, 3))
+    S += rake(tile, facets, light, low=12.7, top=16.1, split=15.2)
+    sp = side(tile)
+    for ar in every(tile, 1 / 2, 0.0, gap=0.06):
+        lo, hi = max(ar - 0.026, 0.0), min(ar + 0.026, 1.0)
+        S.append(Solid(lambda p, lo=lo, hi=hi: sd_box(p, (lo, 0.110, PLAT_Z), (hi, 0.136, 15.0)), (204, 208, 206), part=sp))
+    return S + edge_sign(tile, (0.25, 0.75), z=(10.6, 12.7)) + benches(tile, (176, 180, 182), (120, 124, 128), at=(0.25, 0.75))
+
+
+HOS_RED = hexrgb(0xC4262C)
+
+
+def hostivar(tile):
+    """Praha-Hostivař: V-shaped roofs of ribbed sheet on a bright red steel
+    frame of lattice arms, purlins and columns, red handrails round the stairs
+    (photos of March 2023, vlakemjednoduse.cz)."""
+    sp = side(tile)
+    a0, a1 = ends(tile, 0.04)
+    S = [platform(tile, base=GREY_BASE, line=YELLOW)]
+
+    def vz(c):
+        return 13.0 + 3.4 * np.clip(c / CAN_C, 0, 1)
+
+    def sheet(ctx):
+        up = ctx.n[:, 2] > 0.3
+        out = np.where(up[:, None], noisy((168, 170, 170), ctx, 5), noisy((126, 128, 130), ctx, 5))
+        out = np.where((np.mod(ctx.a, 0.028) < 0.011)[:, None], out - 13, out)
+        return np.where((up & (ctx.c < 0.022))[:, None], np.array(HOS_RED, float), out)
+    S.append(Solid(lambda p: sd_profile(p, a0, a1, -0.01, CAN_C, vz, 0.8), mat=sheet, part=sp))
+    S.append(Solid(lambda p: sd_box(p, (a0, CAN_C - 0.012, 15.6), (a1, CAN_C, 18.0)), HOS_RED, part=sp))
+    for ar in every(tile, 1 / 4, 1 / 8):
+        S.append(Solid(lambda p, ar=ar: sd_box(p, (ar - 0.011, 0.090, PLAT_Z), (ar + 0.011, 0.112, 14.2)), HOS_RED, part=sp))
+        S.append(Solid(lambda p, ar=ar: sd_profile(p, ar - 0.006, ar + 0.006, 0.0, CAN_C, lambda c: vz(c) - 0.7, 0.7), HOS_RED, part=sp))
+        S.append(Solid(lambda p, ar=ar: sd_capsule(p, (ar, 0.10, 11.0), (ar, CAN_C - 0.02, 14.6), 0.45), HOS_RED, part=sp))
+        for da in (-1 / 8, 1 / 8):       # the lattice purlin along the row of columns
+            if a0 <= ar + da <= a1:
+                S.append(Solid(lambda p, ar=ar, da=da: sd_capsule(p, (ar, 0.10, 11.2), (ar + da, 0.10, 14.0), 0.4), HOS_RED, part=sp))
+    S.append(Solid(lambda p: sd_box(p, (a0, 0.094, 10.8), (a1, 0.106, 11.6)), HOS_RED, part=sp))
+    return S + stairs(tile, None, HOS_RED, a=(0.33, 0.67), z1=5.6, wall=(214, 212, 204), wall_z=3.8, step=0.05)
+
+
+VRS_BASE = (184, 184, 180)
 
 
 # ----------------------------------------------------------------- Praha-Bubny slab
@@ -367,7 +605,7 @@ def bubny(tile):
 
 
 # ----------------------------------------------------------------- Fanta train shed
-FANTA = dict(spring=21.0, rise=21.0, steel=hexrgb(0x9EA3A6), sheet=hexrgb(0x55595D), glass=(220, 228, 232))
+FANTA = dict(spring=21.0, rise=21.0, steel=hexrgb(0x9EA3A6), sheet=hexrgb(0xA8AFB3), glass=(220, 228, 232))
 
 
 def fanta(piece, o=FANTA):
@@ -380,7 +618,7 @@ def fanta(piece, o=FANTA):
     with the ironwork band low down."""
     def model(tile):
         a0, a1 = ends(tile, 0.03)
-        S = [platform(tile)]
+        S = [platform(tile, line=YELLOW)]
 
         def zs(c):          # roof underside over the nave, real c -> px
             s = np.clip(piece + c, 0, 3)
@@ -541,33 +779,36 @@ MODELS = {
     "rail_holesovice": holesovice,
     "rail_smichov": smichov,
     "rail_vystaviste": vystaviste,
-    "rail_vysocany": sz2020("vysocany"),
-    "rail_radotin": sz2020("radotin"),
-    "rail_eden": sz2020("eden"),
+    "rail_vysocany": vysocany,
+    "rail_radotin": radotin,
+    "rail_eden": eden,
+    "rail_hostivar": hostivar,
+    "rail_smichov_1956": smichov_1956,
     "rail_bubny": bubny,
     "rail_fanta_left": fanta(0),
     "rail_fanta_crown": fanta(1),
     "rail_fanta_right": fanta(2),
     # the uncovered parts of the same platforms
-    "rail_hln_open": open_platform(post=(74, 71, 67)),
-    "rail_masarykovo_open": open_platform(base=(170, 166, 158), tactile=False, post=hexrgb(0x2E4D3C), kind="globe",
+    "rail_hln_open": open_platform(post=(74, 71, 67), line=YELLOW),
+    "rail_masarykovo_open": open_platform(base=MAS_BASE, tactile=False, post=hexrgb(0x33473B), kind="globe",
                                           head=SODIUM, bench=hexrgb(0x5B4535)),
     "rail_bubny_open": open_platform(base=(176, 174, 170), post=hexrgb(0xBDB9B2)),
-    "rail_zahradni_mesto_open": open_platform(post=hexrgb(0x3A3D40), bench=hexrgb(0xB7C73F)),
-    "rail_holesovice_open": open_platform(post=hexrgb(0x2F5C99), kind="cobra", head=SODIUM),
-    "rail_smichov_open": open_platform(post=hexrgb(0x2B2D30)),
-    "rail_vystaviste_open": open_platform(post=hexrgb(0x2B2E31), bench=hexrgb(0xCFC6B4)),
-    "rail_vysocany_open": open_platform(post=(236, 236, 234)),
-    "rail_radotin_open": open_platform(post=(236, 236, 234), sign=hexrgb(0x1F3A7A)),
-    "rail_eden_open": open_platform(post=hexrgb(0xCDD0D2)),
+    "rail_zahradni_mesto_open": open_platform(post=(176, 180, 184), bench=(142, 92, 60), line=YELLOW),
+    "rail_holesovice_open": open_platform(base=HOL_BASE, post=HOL_BLUE, kind="cobra", head=SODIUM, bench=HOL_BLUE, line=YELLOW),
+    "rail_smichov_open": open_platform(base=SMI_BASE, post=hexrgb(0x2B2D30), bench=(142, 92, 60), line=YELLOW),
+    "rail_smichov_1956_open": open_platform(base=SMO_BASE, tactile=False, post=(150, 152, 150), kind="cobra", head=SODIUM),
+    "rail_vystaviste_open": open_platform(base=(180, 182, 184), post=hexrgb(0x2B2E31), bench=(46, 50, 54), line=YELLOW),
+    "rail_vysocany_open": open_platform(base=GREY_BASE, post=(52, 58, 66), bench=(46, 50, 54), line=YELLOW),
+    "rail_radotin_open": open_platform(base=GREY_BASE, post=(46, 52, 60), bench=(46, 50, 54), sign=hexrgb(0x1F3A7A), line=YELLOW),
+    "rail_eden_open": open_platform(base=GREY_BASE, post=hexrgb(0xCDD0D2), bench=(176, 180, 182), line=YELLOW),
+    "rail_hostivar_open": open_platform(base=GREY_BASE, post=(170, 174, 176), bench=HOS_RED, line=YELLOW),
 }
 
-for _k in ("rail_masarykovo", "rail_hln_vault", "rail_hln_butterfly", "rail_zahradni_mesto", "rail_holesovice",
-           "rail_smichov", "rail_vysocany", "rail_radotin", "rail_eden"):
+CANOPIES = ("rail_masarykovo", "rail_hln_vault", "rail_hln_butterfly", "rail_zahradni_mesto", "rail_holesovice", "rail_smichov",
+            "rail_smichov_1956", "rail_vysocany", "rail_radotin", "rail_eden", "rail_hostivar")
+for _k in CANOPIES:
     MODELS[_k].island = True
-
-for _k in ("rail_masarykovo", "rail_hln_vault", "rail_hln_butterfly", "rail_zahradni_mesto", "rail_holesovice",
-           "rail_smichov", "rail_vystaviste", "rail_vysocany", "rail_radotin", "rail_eden"):
+for _k in CANOPIES + ("rail_vystaviste",):
     MODELS[_k].rooflights = {}  # glazed where the stretched canopy falls over a train (core.rooflights)
 for _k in ("rail_bubny", "rail_fanta_left", "rail_fanta_crown", "rail_fanta_right"):
     MODELS[_k].rooflights = {"min_area": 0.01}  # glazed where the stretched roof or wall falls over a train

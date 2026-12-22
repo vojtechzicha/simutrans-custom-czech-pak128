@@ -562,6 +562,7 @@ Every sprite has sun shadows (`core.sun_shadow`: a ray towards the pak128 sun fr
 - They are 8-layout road stops, so the engine never turns their side. As with the pak128.cs stops, `-L` draws the far kerb (north or west of the road) and `-P` the near one (`generate: {side: P}` mirrors the model).
 - Na Knížecí, whose islands serve a lane either side, is one object with both kerbs (`core.mirrored`; ground-level solids with `ground = True` stay in the back image).
 - Every canopy ends over the platform (`bus.EDGE` 0.142), short of the bus lane.
+- On the near kerb (`-P`) the back walls of Skalka and Nádraží Veleslavín are only a low foot, because the full wall hid the bus (2026-12-22).
 - On the kerb in front of it stands the PID označník at the real sign's height (13.6 px in the model, 24.5 px drawn at the 1.8 stretch, near the native sign's 28 px). It is drawn in the colours of pak128.cs's `Zast._BUS_TSK_(novy_IS)` and must never run into a roof (owner, 2026-11-29).
 - Each stand also has a bench and a bin, and the yellow V 11a zigzag spans the stand lane from the kerb to the centre line.
 
@@ -569,14 +570,17 @@ Every sprite has sun shadows (`core.sun_shadow`: a ray towards the pak128 sun fr
 - The Barrandov stops are Hlubočepy, Geologická, K Barrandovu, Chaplinovo náměstí, Poliklinika Barrandov and Sídliště Barrandov.
 - Side platforms, built like the side-platform metro halls. Arches span both tracks, half per tile, and their globe lamps use the always-lit 0xFFFF53.
 - The railing between the tracks is drawn by the far-platform tile only, so it isn't doubled.
+- K Barrandovu has its white sails on blue lattice masts since 2026-12-22.
 - The other Prague tram stops researched on 2026-11-29 have standard shelters. Nádraží Zahradní Město's look is the railway deck above it, which is the game's rail bridge.
 
-`station-rail/praha-nadrazi/` (also `VZ-StationsPraha-rail.pak`, `tools/stoprender/rail.py`) holds Prague railway stations with distinctive platform roofs:
-- **Platform canopies**: Masarykovo, hl.n. platforms 5-7 (`HlnVault`) and the 2008 extensions (`HlnButterfly`), Zahradní Město, Holešovice, Smíchov, Výstaviště, and the 2020s SŽ canopy in the trims of Vysočany, Radotín and Eden. Each keeps its column row on the platform-side tile edge (`c = 0`), so two tracks sharing an island make one whole island canopy. Build the second track on the first one's far side (west or north). An outward platform becomes a side platform.
+`station-rail/praha-nadrazi/` (also `VZ-StationsPraha-rail.pak`, `tools/stoprender/rail.py`) holds Prague railway stations with distinctive platform roofs. All were checked against photographs on 2026-12-22 (vlakemjednoduse.cz has 20-60 photos of every platform per station; Commons, Czech Wikipedia), and most were redrawn.
+- **Platform canopies**: Masarykovo, hl.n. platforms 5-7 (`HlnVault`) and the extensions beyond the hall (`HlnButterfly`), Zahradní Město, Holešovice, Smíchov (`Smichov` 2026, `Smichov1956` the yellow concrete roofs before), Výstaviště, Vysočany, Radotín, Eden and the red Hostivař. Each keeps its column row on the platform-side tile edge (`c = 0`), so two tracks sharing an island make one whole island canopy. Build the second track on the first one's far side (west or north). An outward platform becomes a side platform.
+- **What the game shows of a canopy** (owner's correction of Zahradní Město, 2026-12-22): the camera looks down, so an underside never shows. A colour or pattern that sits on a raked underside is drawn as an upright band on the roof's edge (`rail.rake`). Under a roof only the lower two fifths of a column at the back and everything near the platform edge can be seen, so balustrades (`rail.stairs`), benches (`rail.benches`) and name boards (`rail.edge_sign`) carry a station's colour. Without them the modern flat roofs all looked alike.
 - **Structures over every track**, drawn in real tile coordinates (`rail.real`: `Solid(mirror=tile.near)` undoes the platform mirror):
-  - The Fanta train shed of hl.n. is three objects per 3-track nave, placed per track from west to east (north to south): `FantaLeft`, `FantaCrown`, `FantaRight`. The owner agreed to this multi-object split on 2026-11-29. The roof is dark sheet only at the eaves and along the crown, glazed between, so trains show.
+  - The Fanta train shed of hl.n. is three objects per 3-track nave, placed per track from west to east (north to south): `FantaLeft`, `FantaCrown`, `FantaRight`. The owner agreed to this multi-object split on 2026-11-29. The roof is light grey sheet only at the eaves and along the crown, glazed between, so trains show.
   - The Bubny slab (`Bubny`), one object for every track. Its round skylights sit at real `c` 0.71, placed for the 1:1 slab at 31 px. Since the stretch, the glazed rooflight band is what shows the trains.
-- **Left out**: the Rajská zahrada rail halt's footbridges span several tracks. The standard-shelter stations (Hostivař, Uhříněves, Kyje, Podbaba, Kačerov, Zličín, Ruzyně, Dejvice) have nothing to model.
+- **Buildings** (`tools/buildingrender/stations_praha.py`): hl.n. as Clock + Wing + Hall + Wing in a row, Masarykovo, Smíchov, Bubny, Radotín, Vršovice, Dejvice.
+- **Left out**: the Rajská zahrada rail halt's footbridges span several tracks. Podbaba, Kačerov, Zličín and Ruzyně have standard shelters.
 
 ### Uncovered platforms (owner, 2026-12-22)
 
@@ -603,6 +607,15 @@ A station whose every platform tile has a roof is wrong: real roofs end after a 
 - **Buildings**: Olomouc hl.n. and Přerov and Šumperk (Wing + Hall + Wing), Zábřeh (Hall with the glass clock tower + Old), Prostějov hl.n. (Hall + Hotel), Štěpánov, Grygov, Hanušovice (Wing + Hall + Wing), Hranice (Hall + Wing, the Hall on the left seen from the street; the street side is an assumption, all photos show the platforms), and the bus station houses of Olomouc and Mohelnice. `flat_roof` lays the grey sheet inside a flat roof's edging; without it the whole roof takes the colour of the `gutter`.
 - **Bus stations** Šumperk, Přerov, Olomouc and Mohelnice (`-L` / `-P`; Mohelnice's planted concrete roof uses the `tint` of `core.rooflights`, so the glazed band keeps the roof's colour), the tram stop Olomouc, Hlavní nádraží.
 - **Left out**: the building of Teplice nad Bečvou (under repair), the Prostějov terminal Újezd (no photo).
+
+### Středočeský kraj (`station-*/stc-*`)
+
+`group: StationsSTC` (`-rail`, `-road`), made on 2026-12-22 at the owner's request from the busiest stops of the kraj in the PID timetable. There are no trams in the kraj. Models are in `tools/stoprender/stc.py` and `tools/buildingrender/stations_stc.py`; `stationkit.py` beside it holds the parts shared with the Prague buildings (`block` a plastered house with its roof, `board`, `letters`, `clock`, `track_roof`).
+
+- **Platforms** with their open partners: Kolín, Kutná Hora hl.n., Nymburk hl.n., Lysá nad Labem, Poděbrady, Český Brod, Říčany, Čelákovice, Beroun, Kralupy nad Vltavou.
+- **Buildings**: Kolín and Beroun (Wing + Hall + Wing), Poděbrady (Hall + Rotunda), Kutná Hora, Nymburk, Lysá, Český Brod, Úvaly, Čelákovice, Karlštejn, Kralupy, Benešov, Čerčany, Příbram, and the bike tower that stands at several stations.
+- **Bus stations** (`-L` / `-P`): Kolín, Příbram, Mělník, Beroun, Benešov (the rust-red roof), Slaný, with the buildings of Příbram and Mělník.
+- **Still wanted, no current photographs found**: the bus stations Kladno (rebuilt after 2012), Mladá Boleslav, Vlašim, Rakovník, Kutná Hora, Čáslav; the station buildings of Kladno, Rakovník and Mladá Boleslav hl.n. (a new one is being built). Benešov, Čerčany, Úvaly, Karlštejn and Příbram have a building but no platform of their own.
 
 ### Bus layover bays (`station-road/odstavne-stani/`)
 

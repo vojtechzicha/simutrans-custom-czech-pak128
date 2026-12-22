@@ -1,0 +1,344 @@
+# Railway stations of the Středočeský kraj (tools/stoprender/stc.py,
+# tools/buildingrender/stations_stc.py): the busiest stations of the kraj in the PID timetable
+# that have a look of their own. Every canopy has its uncovered platform (…-Open): build the roof
+# over a part of the platform and carry on with the open one. Kolín, Poděbrady and Beroun have
+# a second piece of the building beside the hall; the others are shortened to one tile.
+#
+# Photographs: vlakemjednoduse.cz (2020-2026) and Czech Wikipedia, looked at on 2026-12-22.
+# Years of the buildings of Beroun, Benešov, Český Brod, Kralupy, Lysá, Nymburk and Poděbrady and
+# of the platforms of Beroun, Čelákovice, Český Brod, Kralupy and Říčany are Wikipedia's;
+# Příbram and Kutná Hora go by the opening of their lines, all other years are estimates.
+#
+# Left out: Mladá Boleslav hl.n. (new building under way), Kladno, Rakovník and Mělník (no
+# current photo of something of their own). The kraj has no trams.
+#
+# Sprites are generated: python tools/gen_stops.py station-rail/stc-nadrazi
+#                        [--only SPRITE] [--preview DIR]
+
+group: StationsSTC
+stretch: 1.8
+
+preview_vehicle: {sheet: ../../vehicle-rail/ceske-drahy/471/sprites/pidsedocervena.png, row: 0, yoff: 4}
+
+objects:
+  - id: Rail-Kolin
+    sprite: kolin
+    generate: {model: stc_kolin}
+    name_en: "Kolín platform canopy (dark red riveted steel)"
+    name_cs: "Kolín, zastřešení nástupiště (tmavě červená nýtovaná ocel)"
+    card: {name: "Kolín", place: "Středočeský kraj", Roof: "Canopy"}
+    fields: {level: 8, enables_pax: 1, intro_year: 1930}
+
+  - id: Rail-Kolin-Open
+    sprite: kolin_open
+    generate: {model: stc_kolin_open}
+    name_en: "Kolín platform, uncovered"
+    name_cs: "Kolín, nekryté nástupiště"
+    card: {name: "Kolín", place: "Středočeský kraj", Roof: "No roof"}
+    fields: {level: 6, enables_pax: 1, intro_year: 1930}
+
+  - id: Rail-KutnaHora
+    sprite: kutna_hora
+    generate: {model: stc_kutna_hora}
+    name_en: "Kutná Hora hl.n. platform canopy (dark roof, blue columns)"
+    name_cs: "Kutná Hora hl.n., zastřešení nástupiště (tmavá střecha, modré sloupy)"
+    card: {name: "Kutná Hora hl.n.", place: "Středočeský kraj", Roof: "Canopy"}
+    fields: {level: 8, enables_pax: 1, intro_year: 1970}
+
+  - id: Rail-KutnaHora-Open
+    sprite: kutna_hora_open
+    generate: {model: stc_kutna_hora_open}
+    name_en: "Kutná Hora hl.n. platform, uncovered"
+    name_cs: "Kutná Hora hl.n., nekryté nástupiště"
+    card: {name: "Kutná Hora hl.n.", place: "Středočeský kraj", Roof: "No roof"}
+    fields: {level: 6, enables_pax: 1, intro_year: 1970}
+
+  - id: Rail-Nymburk
+    sprite: nymburk
+    generate: {model: stc_nymburk}
+    name_en: "Nymburk hl.n. platform canopy (blue steel, light sheet)"
+    name_cs: "Nymburk hl.n., zastřešení nástupiště (modrá ocel, světlý plech)"
+    card: {name: "Nymburk hl.n.", place: "Středočeský kraj", Roof: "Canopy"}
+    fields: {level: 8, enables_pax: 1, intro_year: 1980}
+
+  - id: Rail-Nymburk-Open
+    sprite: nymburk_open
+    generate: {model: stc_nymburk_open}
+    name_en: "Nymburk hl.n. platform, uncovered"
+    name_cs: "Nymburk hl.n., nekryté nástupiště"
+    card: {name: "Nymburk hl.n.", place: "Středočeský kraj", Roof: "No roof"}
+    fields: {level: 6, enables_pax: 1, intro_year: 1980}
+
+  - id: Rail-Lysa
+    sprite: lysa
+    generate: {model: stc_lysa}
+    name_en: "Lysá nad Labem platform canopy (cream sheet on grey lattice)"
+    name_cs: "Lysá nad Labem, zastřešení nástupiště (krémový plech na šedé příhradovině)"
+    card: {name: "Lysá nad Labem", place: "Středočeský kraj", Roof: "Canopy"}
+    fields: {level: 8, enables_pax: 1, intro_year: 1970}
+
+  - id: Rail-Lysa-Open
+    sprite: lysa_open
+    generate: {model: stc_lysa_open}
+    name_en: "Lysá nad Labem platform, uncovered"
+    name_cs: "Lysá nad Labem, nekryté nástupiště"
+    card: {name: "Lysá nad Labem", place: "Středočeský kraj", Roof: "No roof"}
+    fields: {level: 6, enables_pax: 1, intro_year: 1970}
+
+  - id: Rail-Podebrady
+    sprite: podebrady
+    generate: {model: stc_podebrady}
+    name_en: "Poděbrady platform canopy (green steel, brick parapets)"
+    name_cs: "Poděbrady, zastřešení nástupiště (zelená ocel, cihlová zábradlí)"
+    card: {name: "Poděbrady", place: "Středočeský kraj", Roof: "Canopy"}
+    fields: {level: 8, enables_pax: 1, intro_year: 1970}
+
+  - id: Rail-Podebrady-Open
+    sprite: podebrady_open
+    generate: {model: stc_podebrady_open}
+    name_en: "Poděbrady platform, uncovered"
+    name_cs: "Poděbrady, nekryté nástupiště"
+    card: {name: "Poděbrady", place: "Středočeský kraj", Roof: "No roof"}
+    fields: {level: 6, enables_pax: 1, intro_year: 1970}
+
+  - id: Rail-CeskyBrod
+    sprite: cesky_brod
+    generate: {model: stc_cesky_brod}
+    name_en: "Český Brod platform canopy (blue columns and seats)"
+    name_cs: "Český Brod, zastřešení nástupiště (modré sloupy a sedačky)"
+    card: {name: "Český Brod", place: "Středočeský kraj", Roof: "Canopy"}
+    fields: {level: 8, enables_pax: 1, intro_year: 2015}
+
+  - id: Rail-CeskyBrod-Open
+    sprite: cesky_brod_open
+    generate: {model: stc_cesky_brod_open}
+    name_en: "Český Brod platform, uncovered"
+    name_cs: "Český Brod, nekryté nástupiště"
+    card: {name: "Český Brod", place: "Středočeský kraj", Roof: "No roof"}
+    fields: {level: 6, enables_pax: 1, intro_year: 2015}
+
+  - id: Rail-Ricany
+    sprite: ricany
+    generate: {model: stc_ricany}
+    name_en: "Říčany platform canopy (anthracite steel, graffiti parapets)"
+    name_cs: "Říčany, zastřešení nástupiště (antracitová ocel, graffiti u schodů)"
+    card: {name: "Říčany", place: "Středočeský kraj", Roof: "Canopy"}
+    fields: {level: 8, enables_pax: 1, intro_year: 2007}
+
+  - id: Rail-Ricany-Open
+    sprite: ricany_open
+    generate: {model: stc_ricany_open}
+    name_en: "Říčany platform, uncovered"
+    name_cs: "Říčany, nekryté nástupiště"
+    card: {name: "Říčany", place: "Středočeský kraj", Roof: "No roof"}
+    fields: {level: 6, enables_pax: 1, intro_year: 2007}
+
+  - id: Rail-Celakovice
+    sprite: celakovice
+    generate: {model: stc_celakovice}
+    name_en: "Čelákovice platform canopy (green glass, red and dark columns)"
+    name_cs: "Čelákovice, zastřešení nástupiště (zelené sklo, červené a tmavé sloupy)"
+    card: {name: "Čelákovice", place: "Středočeský kraj", Roof: "Canopy"}
+    fields: {level: 8, enables_pax: 1, intro_year: 2018}
+
+  - id: Rail-Celakovice-Open
+    sprite: celakovice_open
+    generate: {model: stc_celakovice_open}
+    name_en: "Čelákovice platform, uncovered"
+    name_cs: "Čelákovice, nekryté nástupiště"
+    card: {name: "Čelákovice", place: "Středočeský kraj", Roof: "No roof"}
+    fields: {level: 6, enables_pax: 1, intro_year: 2018}
+
+  - id: Rail-Beroun
+    sprite: beroun
+    generate: {model: stc_beroun}
+    name_en: "Beroun platform canopy (bright blue steel)"
+    name_cs: "Beroun, zastřešení nástupiště (sytě modrá ocel)"
+    card: {name: "Beroun", place: "Středočeský kraj", Roof: "Canopy"}
+    fields: {level: 8, enables_pax: 1, intro_year: 2019}
+
+  - id: Rail-Beroun-Open
+    sprite: beroun_open
+    generate: {model: stc_beroun_open}
+    name_en: "Beroun platform, uncovered"
+    name_cs: "Beroun, nekryté nástupiště"
+    card: {name: "Beroun", place: "Středočeský kraj", Roof: "No roof"}
+    fields: {level: 6, enables_pax: 1, intro_year: 2019}
+
+  - id: Rail-Kralupy
+    sprite: kralupy
+    generate: {model: stc_kralupy}
+    name_en: "Kralupy nad Vltavou platform canopy (dark roof, blue columns, marble parapets)"
+    name_cs: "Kralupy nad Vltavou, zastřešení nástupiště (tmavá střecha, modré sloupy, mramorová zábradlí)"
+    card: {name: "Kralupy nad Vltavou", place: "Středočeský kraj", Roof: "Canopy"}
+    fields: {level: 8, enables_pax: 1, intro_year: 1986}
+
+  - id: Rail-Kralupy-Open
+    sprite: kralupy_open
+    generate: {model: stc_kralupy_open}
+    name_en: "Kralupy nad Vltavou platform, uncovered"
+    name_cs: "Kralupy nad Vltavou, nekryté nástupiště"
+    card: {name: "Kralupy nad Vltavou", place: "Středočeský kraj", Roof: "No roof"}
+    fields: {level: 6, enables_pax: 1, intro_year: 1986}
+
+  - id: Building-Kolin-Hall
+    sprite: b_kolin_hall
+    layouts: 4
+    generate: {building: stc_kolin_hall, stretch: 1.2}
+    name_en: "Kolín station building, white hall with three great windows"
+    name_cs: "Kolín, nádražní budova, bílá hala se třemi velkými okny"
+    card: {name: "Kolín", place: "Středočeský kraj", Part: "Entrance hall"}
+    fields: {type: extension, level: 12, enables_pax: 1, intro_year: 1955}
+
+  - id: Building-Kolin-Wing
+    sprite: b_kolin_wing
+    layouts: 4
+    generate: {building: stc_kolin_wing, stretch: 1.2}
+    name_en: "Kolín station building, wing"
+    name_cs: "Kolín, nádražní budova, křídlo"
+    card: {name: "Kolín", place: "Středočeský kraj", Part: "Wing"}
+    fields: {type: extension, level: 6, enables_pax: 1, intro_year: 1955}
+
+  - id: Building-KutnaHora
+    sprite: b_kutna_hora
+    layouts: 4
+    generate: {building: stc_kutna_hora, stretch: 1.2}
+    name_en: "Kutná Hora hl.n. station building, brick and sandstone, red gable"
+    name_cs: "Kutná Hora hl.n., nádražní budova, cihly a pískovec, červený štít"
+    card: {name: "Kutná Hora hl.n.", place: "Středočeský kraj"}
+    fields: {type: extension, level: 8, enables_pax: 1, intro_year: 1869}
+
+  - id: Building-Nymburk
+    sprite: b_nymburk
+    layouts: 4
+    generate: {building: stc_nymburk, stretch: 1.15}
+    name_en: "Nymburk hl.n. station building, yellow, two corner towers"
+    name_cs: "Nymburk hl.n., nádražní budova, žlutá, dvě nárožní věže"
+    card: {name: "Nymburk hl.n.", place: "Středočeský kraj"}
+    fields: {type: extension, level: 10, enables_pax: 1, intro_year: 1870}
+
+  - id: Building-Lysa
+    sprite: b_lysa
+    layouts: 4
+    generate: {building: stc_lysa, stretch: 1.2}
+    name_en: "Lysá nad Labem station building, two gables, verandah"
+    name_cs: "Lysá nad Labem, nádražní budova, dva štíty, veranda"
+    card: {name: "Lysá nad Labem", place: "Středočeský kraj"}
+    fields: {type: extension, level: 8, enables_pax: 1, intro_year: 1873}
+
+  - id: Building-Podebrady-Hall
+    sprite: b_podebrady_hall
+    layouts: 4
+    generate: {building: stc_podebrady_hall, stretch: 1.2}
+    name_en: "Poděbrady station building, functionalist hall with the clock tower"
+    name_cs: "Poděbrady, nádražní budova, funkcionalistická hala s hodinovou věží"
+    card: {name: "Poděbrady", place: "Středočeský kraj", Part: "Entrance hall"}
+    fields: {type: extension, level: 10, enables_pax: 1, intro_year: 1931}
+
+  - id: Building-Podebrady-Rotunda
+    sprite: b_podebrady_rotunda
+    layouts: 4
+    generate: {building: stc_podebrady_rotunda, stretch: 1.2}
+    name_en: "Poděbrady station building, glass rotunda"
+    name_cs: "Poděbrady, nádražní budova, prosklená rotunda"
+    card: {name: "Poděbrady", place: "Středočeský kraj", Part: "Rotunda"}
+    fields: {type: extension, level: 6, enables_pax: 1, intro_year: 1931}
+
+  - id: Building-CeskyBrod
+    sprite: b_cesky_brod
+    layouts: 4
+    generate: {building: stc_cesky_brod, stretch: 1.2}
+    name_en: "Český Brod station building, striped front, orange gables"
+    name_cs: "Český Brod, nádražní budova, pruhované průčelí, oranžové štíty"
+    card: {name: "Český Brod", place: "Středočeský kraj"}
+    fields: {type: extension, level: 10, enables_pax: 1, intro_year: 1929}
+
+  - id: Building-Uvaly
+    sprite: b_uvaly
+    layouts: 4
+    generate: {building: stc_uvaly, stretch: 1.2}
+    name_en: "Úvaly station building, white walls, steep blue-grey roofs"
+    name_cs: "Úvaly, nádražní budova, bílé zdi, strmé modrošedé střechy"
+    card: {name: "Úvaly", place: "Středočeský kraj"}
+    fields: {type: extension, level: 6, enables_pax: 1, intro_year: 1925}
+
+  - id: Building-Celakovice
+    sprite: b_celakovice
+    layouts: 4
+    generate: {building: stc_celakovice, stretch: 1.2}
+    name_en: "Čelákovice station building, red roofs, brown pavilion, olive canopy"
+    name_cs: "Čelákovice, nádražní budova, červené střechy, hnědý pavilon, olivový přístřešek"
+    card: {name: "Čelákovice", place: "Středočeský kraj"}
+    fields: {type: extension, level: 8, enables_pax: 1, intro_year: 2018}
+
+  - id: Building-Beroun-Hall
+    sprite: b_beroun_hall
+    layouts: 4
+    generate: {building: stc_beroun_hall, stretch: 1.2}
+    name_en: "Beroun station building, hall with the stained glass"
+    name_cs: "Beroun, nádražní budova, hala s vitráží"
+    card: {name: "Beroun", place: "Středočeský kraj", Part: "Entrance hall"}
+    fields: {type: extension, level: 12, enables_pax: 1, intro_year: 1975}
+
+  - id: Building-Beroun-Wing
+    sprite: b_beroun_wing
+    layouts: 4
+    generate: {building: stc_beroun_wing, stretch: 1.2}
+    name_en: "Beroun station building, wing"
+    name_cs: "Beroun, nádražní budova, křídlo"
+    card: {name: "Beroun", place: "Středočeský kraj", Part: "Wing"}
+    fields: {type: extension, level: 6, enables_pax: 1, intro_year: 1975}
+
+  - id: Building-Karlstejn
+    sprite: b_karlstejn
+    layouts: 4
+    generate: {building: stc_karlstejn, stretch: 1.2}
+    name_en: "Karlštejn station building, timbered attic, slate roof"
+    name_cs: "Karlštejn, nádražní budova, hrázděné podkroví, břidlicová střecha"
+    card: {name: "Karlštejn", place: "Středočeský kraj"}
+    fields: {type: extension, level: 6, enables_pax: 1, intro_year: 1900}
+
+  - id: Building-Kralupy
+    sprite: b_kralupy
+    layouts: 4
+    generate: {building: stc_kralupy, stretch: 1.2}
+    name_en: "Kralupy nad Vltavou station building, leaning glass front, green roof"
+    name_cs: "Kralupy nad Vltavou, nádražní budova, nakloněné prosklené průčelí, zelená střecha"
+    card: {name: "Kralupy nad Vltavou", place: "Středočeský kraj"}
+    fields: {type: extension, level: 12, enables_pax: 1, intro_year: 1986}
+
+  - id: Building-Benesov
+    sprite: b_benesov
+    layouts: 4
+    generate: {building: stc_benesov, stretch: 1.2}
+    name_en: "Benešov u Prahy station building, yellow with red roofs"
+    name_cs: "Benešov u Prahy, nádražní budova, žlutá s červenými střechami"
+    card: {name: "Benešov u Prahy", place: "Středočeský kraj"}
+    fields: {type: extension, level: 8, enables_pax: 1, intro_year: 1897}
+
+  - id: Building-Cercany
+    sprite: b_cercany
+    layouts: 4
+    generate: {building: stc_cercany, stretch: 1.2}
+    name_en: "Čerčany station building, yellow with green roofs"
+    name_cs: "Čerčany, nádražní budova, žlutá se zelenými střechami"
+    card: {name: "Čerčany", place: "Středočeský kraj"}
+    fields: {type: extension, level: 6, enables_pax: 1, intro_year: 1897}
+
+  - id: Building-Pribram
+    sprite: b_pribram
+    layouts: 4
+    generate: {building: stc_pribram, stretch: 1.2}
+    name_en: "Příbram station building, yellow and red brickwork"
+    name_cs: "Příbram, nádražní budova, žlutá s červenými cihlami"
+    card: {name: "Příbram", place: "Středočeský kraj"}
+    fields: {type: extension, level: 8, enables_pax: 1, intro_year: 1875}
+
+  - id: Building-Biketower
+    sprite: b_biketower
+    layouts: 4
+    generate: {building: stc_biketower, stretch: 1.2}
+    name_en: "Bike tower, glass bicycle garage (Beroun, Lysá, Poděbrady)"
+    name_cs: "Biketower, prosklená cyklověž (Beroun, Lysá, Poděbrady)"
+    card: {name: "Bike tower", place: "Středočeský kraj"}
+    fields: {type: extension, level: 3, enables_pax: 1, intro_year: 2013}

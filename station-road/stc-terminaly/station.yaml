@@ -1,0 +1,142 @@
+# Bus stations of the Středočeský kraj (tools/stoprender/stc.py, tools/buildingrender/
+# stations_stc.py), after photographs of vlakemjednoduse.cz (Kolín, Mělník, Beroun),
+# archiweb.cz (Příbram) and Wikimedia Commons (Benešov, Slaný). -L is the far kerb (north or west of the road), -P the near one.
+# The years of Mělník, Beroun and Slaný are estimates.
+#
+# Not drawn: Kladno (only photographs of 2012, before its rebuilding) and, for want of any,
+# Mladá Boleslav, Vlašim, Rakovník, Kutná Hora, Čáslav.
+#
+# Sprites are generated: python tools/gen_stops.py station-road/stc-terminaly
+#                        [--only SPRITE] [--preview DIR]
+
+group: StationsSTC
+stretch: 1.8
+
+preview_vehicle: {sheet: ../../vehicle-bus/iredo/crossway_le_line_12m/sprites/bilapk.png, row: 0, yoff: 0}
+
+objects:
+  - id: Bus-Kolin-L
+    sprite: kolin_bus-l
+    layouts: 8
+    generate: {model: stc_kolin_bus, side: L}
+    name_en: "Kolín bus station, one great floating roof, left side"
+    name_cs: "Autobusové nádraží Kolín, velká vznášející se střecha, vlevo"
+    card: {name: "Kolín bus station", place: "Středočeský kraj", Side: "Left side", section: "Bus stations"}
+    fields: {level: 4, enables_pax: 1, intro_year: 2014}
+
+  - id: Bus-Kolin-P
+    sprite: kolin_bus-p
+    layouts: 8
+    generate: {model: stc_kolin_bus, side: P}
+    name_en: "Kolín bus station, one great floating roof, right side"
+    name_cs: "Autobusové nádraží Kolín, velká vznášející se střecha, vpravo"
+    card: {name: "Kolín bus station", place: "Středočeský kraj", Side: "Right side", section: "Bus stations"}
+    fields: {level: 4, enables_pax: 1, intro_year: 2014}
+
+  - id: Bus-Pribram-L
+    sprite: pribram_bus-l
+    layouts: 8
+    generate: {model: stc_pribram_bus, side: L}
+    name_en: "Příbram bus station, dark roof, perforated metal edge, left side"
+    name_cs: "Autobusové nádraží Příbram, tmavá střecha, hrana z děrovaného plechu, vlevo"
+    card: {name: "Příbram bus station", place: "Středočeský kraj", Side: "Left side", section: "Bus stations"}
+    fields: {level: 4, enables_pax: 1, intro_year: 2009}
+
+  - id: Bus-Pribram-P
+    sprite: pribram_bus-p
+    layouts: 8
+    generate: {model: stc_pribram_bus, side: P}
+    name_en: "Příbram bus station, dark roof, perforated metal edge, right side"
+    name_cs: "Autobusové nádraží Příbram, tmavá střecha, hrana z děrovaného plechu, vpravo"
+    card: {name: "Příbram bus station", place: "Středočeský kraj", Side: "Right side", section: "Bus stations"}
+    fields: {level: 4, enables_pax: 1, intro_year: 2009}
+
+  - id: Bus-Melnik-L
+    sprite: melnik_bus-l
+    layouts: 8
+    generate: {model: stc_melnik_bus, side: L}
+    name_en: "Mělník bus station, flat dark roofs, red paving, left side"
+    name_cs: "Autobusové nádraží Mělník, ploché tmavé střechy, červená dlažba, vlevo"
+    card: {name: "Mělník bus station", place: "Středočeský kraj", Side: "Left side", section: "Bus stations"}
+    fields: {level: 4, enables_pax: 1, intro_year: 2005}
+
+  - id: Bus-Melnik-P
+    sprite: melnik_bus-p
+    layouts: 8
+    generate: {model: stc_melnik_bus, side: P}
+    name_en: "Mělník bus station, flat dark roofs, red paving, right side"
+    name_cs: "Autobusové nádraží Mělník, ploché tmavé střechy, červená dlažba, vpravo"
+    card: {name: "Mělník bus station", place: "Středočeský kraj", Side: "Right side", section: "Bus stations"}
+    fields: {level: 4, enables_pax: 1, intro_year: 2005}
+
+  - id: Bus-Beroun-L
+    sprite: beroun_bus-l
+    layouts: 8
+    generate: {model: stc_beroun_bus, side: L}
+    name_en: "Beroun bus station, glazed white shelters, left side"
+    name_cs: "Autobusové nádraží Beroun, prosklené bílé přístřešky, vlevo"
+    card: {name: "Beroun bus station", place: "Středočeský kraj", Side: "Left side", section: "Bus stations"}
+    fields: {level: 4, enables_pax: 1, intro_year: 2010}
+
+  - id: Bus-Beroun-P
+    sprite: beroun_bus-p
+    layouts: 8
+    generate: {model: stc_beroun_bus, side: P}
+    name_en: "Beroun bus station, glazed white shelters, right side"
+    name_cs: "Autobusové nádraží Beroun, prosklené bílé přístřešky, vpravo"
+    card: {name: "Beroun bus station", place: "Středočeský kraj", Side: "Right side", section: "Bus stations"}
+    fields: {level: 4, enables_pax: 1, intro_year: 2010}
+
+  - id: Bus-Benesov-L
+    sprite: benesov_bus-l
+    layouts: 8
+    generate: {model: stc_benesov_bus, side: L}
+    name_en: "Benešov bus station, rust-red perforated roof, left side"
+    name_cs: "Autobusové nádraží Benešov, rezavě červená děrovaná střecha, vlevo"
+    card: {name: "Benešov bus station", place: "Středočeský kraj", Side: "Left side", section: "Bus stations"}
+    fields: {level: 4, enables_pax: 1, intro_year: 2021}
+
+  - id: Bus-Benesov-P
+    sprite: benesov_bus-p
+    layouts: 8
+    generate: {model: stc_benesov_bus, side: P}
+    name_en: "Benešov bus station, rust-red perforated roof, right side"
+    name_cs: "Autobusové nádraží Benešov, rezavě červená děrovaná střecha, vpravo"
+    card: {name: "Benešov bus station", place: "Středočeský kraj", Side: "Right side", section: "Bus stations"}
+    fields: {level: 4, enables_pax: 1, intro_year: 2021}
+
+  - id: Bus-Slany-L
+    sprite: slany_bus-l
+    layouts: 8
+    generate: {model: stc_slany_bus, side: L}
+    name_en: "Slaný bus station, vaulted clear shelters, left side"
+    name_cs: "Autobusové nádraží Slaný, průhledné obloučkové přístřešky, vlevo"
+    card: {name: "Slaný bus station", place: "Středočeský kraj", Side: "Left side", section: "Bus stations"}
+    fields: {level: 4, enables_pax: 1, intro_year: 2010}
+
+  - id: Bus-Slany-P
+    sprite: slany_bus-p
+    layouts: 8
+    generate: {model: stc_slany_bus, side: P}
+    name_en: "Slaný bus station, vaulted clear shelters, right side"
+    name_cs: "Autobusové nádraží Slaný, průhledné obloučkové přístřešky, vpravo"
+    card: {name: "Slaný bus station", place: "Středočeský kraj", Side: "Right side", section: "Bus stations"}
+    fields: {level: 4, enables_pax: 1, intro_year: 2010}
+
+  - id: Building-Pribram-Bus
+    sprite: b_pribram_bus_house
+    layouts: 4
+    generate: {building: stc_pribram_bus_house, stretch: 1.0}
+    name_en: "Příbram bus station, glass building with the sign tower"
+    name_cs: "Autobusové nádraží Příbram, prosklená budova s poutačem"
+    card: {name: "Příbram bus station building", place: "Středočeský kraj", section: "Bus stations"}
+    fields: {type: extension, level: 6, enables_pax: 1, intro_year: 2009}
+
+  - id: Building-Melnik-Bus
+    sprite: b_melnik_bus_house
+    layouts: 4
+    generate: {building: stc_melnik_bus_house, stretch: 1.2}
+    name_en: "Mělník bus station, white building with the clock turret"
+    name_cs: "Autobusové nádraží Mělník, bílá budova s hodinovou věžičkou"
+    card: {name: "Mělník bus station building", place: "Středočeský kraj", section: "Bus stations"}
+    fields: {type: extension, level: 6, enables_pax: 1, intro_year: 2005}

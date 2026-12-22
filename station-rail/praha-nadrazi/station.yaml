@@ -17,6 +17,10 @@
 # join without a seam. Rail-Hln-Open continues the Fanta shed, the vaults and
 # the butterflies of Praha hl.n.
 #
+# Station buildings (Building-…, tools/buildingrender/stations_praha.py) are 1x1 extensions that
+# turn their back to the platform beside them. Praha hl.n. is a row along the track:
+# Clock + Wing + Hall + Wing. The canopies were checked against photographs on 2026-12-22.
+#
 # Sprites are generated: python tools/gen_stops.py station-rail/praha-nadrazi
 #                        [--only SPRITE] [--preview DIR]
 
@@ -88,16 +92,16 @@ objects:
   - id: Rail-ZahradniMesto
     sprite: zahradni_mesto
     generate: {model: rail_zahradni_mesto}
-    name_en: "Praha-Zahradní Město canopy (lime soffit, truss)"
-    name_cs: "Praha-Zahradní Město, přístřešek (zelený podhled, příhradovina)"
+    name_en: "Praha-Zahradní Město canopy (green striped edge, truss)"
+    name_cs: "Praha-Zahradní Město, přístřešek (zelený pruhovaný okraj, příhradovina)"
     card: {name: "Praha-Zahradní Město", place: "Praha", Roof: "Canopy"}
     fields: {level: 8, enables_pax: 1, intro_year: 2021}
 
   - id: Rail-Holesovice
     sprite: holesovice
     generate: {model: rail_holesovice}
-    name_en: "Praha-Holešovice canopy (blue columns)"
-    name_cs: "Praha-Holešovice, přístřešek (modré sloupy)"
+    name_en: "Praha-Holešovice canopy (blue columns and railings)"
+    name_cs: "Praha-Holešovice, přístřešek (modré sloupy a zábradlí)"
     card: {name: "Praha-Holešovice", place: "Praha", Roof: "Canopy"}
     fields: {level: 8, enables_pax: 1, intro_year: 1985}
 
@@ -106,38 +110,38 @@ objects:
     generate: {model: rail_smichov}
     name_en: "Praha-Smíchov canopy (2026)"
     name_cs: "Praha-Smíchov, přístřešek (2026)"
-    card: {name: "Praha-Smíchov", place: "Praha", Roof: "Canopy"}
+    card: {name: "Praha-Smíchov", place: "Praha", Roof: "Canopy", Era: "Since 2026"}
     fields: {level: 8, enables_pax: 1, intro_year: 2026}
 
   - id: Rail-Vystaviste
     sprite: vystaviste
     generate: {model: rail_vystaviste}
-    name_en: "Praha-Výstaviště canopy (beige fascia, glass screens)"
-    name_cs: "Praha-Výstaviště, přístřešek (béžová atika, skleněné stěny)"
+    name_en: "Praha-Výstaviště canopy (light grey fascia, glass screens)"
+    name_cs: "Praha-Výstaviště, přístřešek (světle šedá atika, skleněné stěny)"
     card: {name: "Praha-Výstaviště", place: "Praha", Roof: "Canopy"}
     fields: {level: 8, enables_pax: 1, intro_year: 2025}
 
   - id: Rail-Vysocany
     sprite: vysocany
     generate: {model: rail_vysocany}
-    name_en: "Praha-Vysočany canopy (white, turquoise glass)"
-    name_cs: "Praha-Vysočany, přístřešek (bílý, tyrkysové sklo)"
+    name_en: "Praha-Vysočany canopy (white wings, sky-blue glass)"
+    name_cs: "Praha-Vysočany, přístřešek (bílá křídla, modré sklo)"
     card: {name: "Praha-Vysočany", place: "Praha", Roof: "Canopy"}
     fields: {level: 8, enables_pax: 1, intro_year: 2023}
 
   - id: Rail-Radotin
     sprite: radotin
     generate: {model: rail_radotin}
-    name_en: "Praha-Radotín canopy (white, navy band)"
-    name_cs: "Praha-Radotín, přístřešek (bílý, modrý pás)"
+    name_en: "Praha-Radotín canopy (white, broad white columns)"
+    name_cs: "Praha-Radotín, přístřešek (bílý, široké bílé sloupy)"
     card: {name: "Praha-Radotín", place: "Praha", Roof: "Canopy"}
     fields: {level: 8, enables_pax: 1, intro_year: 2023}
 
   - id: Rail-Eden
     sprite: eden
     generate: {model: rail_eden}
-    name_en: "Praha-Eden canopy (light grey)"
-    name_cs: "Praha-Eden, přístřešek (světle šedý)"
+    name_en: "Praha-Eden canopy (light grey, folded edge)"
+    name_cs: "Praha-Eden, přístřešek (světle šedý, skládaná hrana)"
     card: {name: "Praha-Eden", place: "Praha", Roof: "Canopy"}
     fields: {level: 8, enables_pax: 1, intro_year: 2020}
 
@@ -188,7 +192,7 @@ objects:
     generate: {model: rail_smichov_open}
     name_en: "Praha-Smíchov platform, uncovered"
     name_cs: "Praha-Smíchov, nekryté nástupiště"
-    card: {name: "Praha-Smíchov", place: "Praha", Roof: "No roof"}
+    card: {name: "Praha-Smíchov", place: "Praha", Roof: "No roof", Era: "Since 2026"}
     fields: {level: 6, enables_pax: 1, intro_year: 2026}
 
   - id: Rail-Vystaviste-Open
@@ -222,3 +226,116 @@ objects:
     name_cs: "Praha-Eden, nekryté nástupiště"
     card: {name: "Praha-Eden", place: "Praha", Roof: "No roof"}
     fields: {level: 6, enables_pax: 1, intro_year: 2020}
+
+  - id: Rail-Hostivar
+    sprite: hostivar
+    generate: {model: rail_hostivar}
+    name_en: "Praha-Hostivař canopy (bright red steel)"
+    name_cs: "Praha-Hostivař, přístřešek (jasně červená ocel)"
+    card: {name: "Praha-Hostivař", place: "Praha", Roof: "Canopy"}
+    fields: {level: 8, enables_pax: 1, intro_year: 2015}
+
+  - id: Rail-Hostivar-Open
+    sprite: hostivar_open
+    generate: {model: rail_hostivar_open}
+    name_en: "Praha-Hostivař platform, uncovered"
+    name_cs: "Praha-Hostivař, nekryté nástupiště"
+    card: {name: "Praha-Hostivař", place: "Praha", Roof: "No roof"}
+    fields: {level: 6, enables_pax: 1, intro_year: 2015}
+
+  - id: Rail-Smichov1956
+    sprite: smichov_1956
+    generate: {model: rail_smichov_1956}
+    name_en: "Praha-Smíchov canopy of 1956 (concrete, yellow underside)"
+    name_cs: "Praha-Smíchov, přístřešek z roku 1956 (beton, žlutý podhled)"
+    card: {name: "Praha-Smíchov", place: "Praha", Roof: "Canopy", Era: "1956"}
+    fields: {level: 8, enables_pax: 1, intro_year: 1956}
+
+  - id: Rail-Smichov1956-Open
+    sprite: smichov_1956_open
+    generate: {model: rail_smichov_1956_open}
+    name_en: "Praha-Smíchov platform of 1956, uncovered"
+    name_cs: "Praha-Smíchov, nekryté nástupiště z roku 1956"
+    card: {name: "Praha-Smíchov", place: "Praha", Roof: "No roof", Era: "1956"}
+    fields: {level: 6, enables_pax: 1, intro_year: 1956}
+
+  - id: Building-Hln-Hall
+    sprite: b_hln_hall
+    layouts: 4
+    generate: {building: praha_hln_hall, stretch: 1.0}
+    name_en: "Praha hl.n. station building, Fanta's hall with two towers"
+    name_cs: "Praha hl.n., nádražní budova, Fantova hala se dvěma věžemi"
+    card: {name: "Praha hl.n.", place: "Praha", Part: "Entrance hall"}
+    fields: {type: extension, level: 16, enables_pax: 1, intro_year: 1909}
+
+  - id: Building-Hln-Wing
+    sprite: b_hln_wing
+    layouts: 4
+    generate: {building: praha_hln_wing, stretch: 1.0}
+    name_en: "Praha hl.n. station building, arcaded wing"
+    name_cs: "Praha hl.n., nádražní budova, křídlo s arkádami"
+    card: {name: "Praha hl.n.", place: "Praha", Part: "Wing"}
+    fields: {type: extension, level: 6, enables_pax: 1, intro_year: 1909}
+
+  - id: Building-Hln-Clock
+    sprite: b_hln_clock
+    layouts: 4
+    generate: {building: praha_hln_clock, stretch: 1.0}
+    name_en: "Praha hl.n. station building, pavilion with the clock tower"
+    name_cs: "Praha hl.n., nádražní budova, pavilon s hodinovou věží"
+    card: {name: "Praha hl.n.", place: "Praha", Part: "Clock pavilion"}
+    fields: {type: extension, level: 10, enables_pax: 1, intro_year: 1909}
+
+  - id: Building-Masarykovo
+    sprite: b_masarykovo
+    layouts: 4
+    generate: {building: praha_masarykovo, stretch: 1.2}
+    name_en: "Praha Masarykovo n. station building, glazed iron front of the train shed"
+    name_cs: "Praha Masarykovo n., nádražní budova, prosklené železné průčelí haly"
+    card: {name: "Praha Masarykovo n.", place: "Praha"}
+    fields: {type: extension, level: 14, enables_pax: 1, intro_year: 1862}
+
+  - id: Building-Smichov
+    sprite: b_smichov
+    layouts: 4
+    generate: {building: praha_smichov, stretch: 1.2}
+    name_en: "Praha-Smíchov station building, travertine hall"
+    name_cs: "Praha-Smíchov, nádražní budova, travertinová hala"
+    card: {name: "Praha-Smíchov", place: "Praha"}
+    fields: {type: extension, level: 14, enables_pax: 1, intro_year: 1956}
+
+  - id: Building-Bubny
+    sprite: b_bubny
+    layouts: 4
+    generate: {building: praha_bubny, stretch: 1.0}
+    name_en: "Praha-Bubny station building, hall under the concrete deck"
+    name_cs: "Praha-Bubny, nádražní budova, hala pod betonovou deskou"
+    card: {name: "Praha-Bubny", place: "Praha"}
+    fields: {type: extension, level: 12, enables_pax: 1, intro_year: 2025}
+
+  - id: Building-Radotin
+    sprite: b_radotin
+    layouts: 4
+    generate: {building: praha_radotin, stretch: 1.4}
+    name_en: "Praha-Radotín station building, white slab roof, dark glass"
+    name_cs: "Praha-Radotín, nádražní budova, bílá desková střecha, tmavé sklo"
+    card: {name: "Praha-Radotín", place: "Praha"}
+    fields: {type: extension, level: 8, enables_pax: 1, intro_year: 2023}
+
+  - id: Building-Vrsovice
+    sprite: b_vrsovice
+    layouts: 4
+    generate: {building: praha_vrsovice, stretch: 1.2}
+    name_en: "Praha-Vršovice station building, sand-yellow, two gabled pavilions"
+    name_cs: "Praha-Vršovice, nádražní budova, pískově žlutá, dva pavilony se štíty"
+    card: {name: "Praha-Vršovice", place: "Praha"}
+    fields: {type: extension, level: 8, enables_pax: 1, intro_year: 1880}
+
+  - id: Building-Dejvice
+    sprite: b_dejvice
+    layouts: 4
+    generate: {building: praha_dejvice, stretch: 1.2}
+    name_en: "Praha-Dejvice station building, three-storey middle, arcaded wings"
+    name_cs: "Praha-Dejvice, nádražní budova, třípodlažní střed, křídla s arkádami"
+    card: {name: "Praha-Dejvice", place: "Praha"}
+    fields: {type: extension, level: 8, enables_pax: 1, intro_year: 1873}

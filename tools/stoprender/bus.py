@@ -199,7 +199,7 @@ def letnany(tile, o=LETNANY):
 
 
 # ----------------------------------------------------------------- Opatov
-OPATOV = dict(ochre=hexrgb(0xD6C25A), ochre_dark=hexrgb(0xB09A3E), slab=(170, 168, 160), under=(96, 94, 88),
+OPATOV = dict(ochre=hexrgb(0xDFCB82), ochre_dark=hexrgb(0xB8A35C), slab=(170, 168, 160), under=(96, 94, 88),
               pave=(176, 174, 168), glass=(170, 196, 200))
 
 
@@ -313,7 +313,9 @@ def skalka(tile, o=SKALKA):
         row = np.floor(ctx.z / 1.2)
         j = (np.mod(ctx.z, 1.2) < 0.25) | (np.mod(ctx.a + (row % 2) * 0.01, 0.02) < 0.003)
         return np.where(j[:, None], np.array(o["brick_j"], float), out)
-    S.append(Solid(lambda p: sd_box(p, (a0, -0.01, 0), (a1, 0.03, zb + 3)), mat=brick, part=sp))
+    # the vestibule's wall; on the near kerb only its foot, or it would hide the bus
+    wall_z = 4.0 if tile.near else zb + 3
+    S.append(Solid(lambda p: sd_box(p, (a0, -0.01, 0), (a1, 0.03, wall_z)), mat=brick, part=sp))
     for ar in every(tile, 1 / 4, 1 / 8):
         for cc in (0.05, 0.125):
             S.append(Solid(lambda p, ar=ar, cc=cc: sd_box(p, (ar - 0.009, cc - 0.009, PLAT_Z), (ar + 0.009, cc + 0.009, zb)),
@@ -358,7 +360,9 @@ def veleslavin(tile, o=VELESLAVIN):
         out = noisy(o["stone"], ctx, 34)
         cage = (np.mod(ctx.z, 4.0) < 0.35) | (np.mod(ctx.a, 0.06) < 0.004)
         return np.where(cage[:, None], np.array(o["cage"], float), out)
-    S.append(Solid(lambda p: sd_box(p, (a0, -0.01, 0), (a1, 0.035, 21)), mat=gabion, part=sp))
+    # on the near kerb only the foot of the wall, or it would hide the bus
+    wall_z = 4.4 if tile.near else 21
+    S.append(Solid(lambda p: sd_box(p, (a0, -0.01, 0), (a1, 0.035, wall_z)), mat=gabion, part=sp))
 
     def roof_z(c):
         return 16.5 - 3.0 * np.clip((c - 0.035) / (EDGE - 0.035), 0, 1)
@@ -424,6 +428,8 @@ for _m in (letnany, opatov, na_knizeci, na_knizeci_both, skalka, veleslavin, dep
     _m.road = True
     # glazed where the stretched canopy falls over a bus in the near lane (core.rooflights)
     _m.rooflights = {"lo": 0.42, "hi": 0.6, "zmin": 14.0}
+letnany.rooflights = {"lo": 0.42, "hi": 0.6, "zmin": 14.0, "glass": 0.75}
+skalka.rooflights = {"lo": 0.42, "hi": 0.6, "zmin": 14.0, "glass": 0.8}      # two layers of barrel roof
 
 MODELS = {
     "bus_letnany": letnany,

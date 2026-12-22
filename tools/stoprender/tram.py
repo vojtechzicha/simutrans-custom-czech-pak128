@@ -23,7 +23,7 @@ from __future__ import annotations
 
 import numpy as np
 
-from core import Solid, TW, ZW, sd_box, sd_capsule, sd_cyl_z, sd_profile
+from core import Solid, TW, ZW, sd_box, sd_capsule, sd_cyl_z, sd_profile, sd_slab
 from metro import ends, hexrgb, noisy, side
 
 EDGE = 0.115          # platform edge from the track axis
@@ -154,10 +154,38 @@ GLASS = (198, 222, 228)
 
 
 # ----------------------------------------------------------------- K Barrandovu (blue)
+def sails(tile, mast):
+    """A white membrane along the back of the platform, pulled up to a mast in
+    the middle of the tile and down to the ground anchors between the masts."""
+    sp = side(tile)
+    a0, a1 = ends(tile, 0.04)
+    c0, c1 = 0.0, 0.24
+
+    def zf(a, c):
+        wave = 0.5 + 0.5 * np.cos(2 * np.pi * (a - 0.5))
+        return 20.0 + 9.0 * wave ** 1.4 - 5.0 * np.clip(c / c1, 0, 1) * wave - 3.0 * np.clip(1 - c / 0.10, 0, 1) * (1 - wave)
+
+    def cloth(ctx):
+        return np.where((np.mod(ctx.a, 1 / 6) < 0.006)[:, None], noisy((214, 218, 220), ctx, 3), noisy((250, 250, 248), ctx, 3))
+    S = [Solid(lambda p: sd_slab(p, (a0, c0), (a1, c1), zf, 0.8), mat=cloth, part=sp, glass=0.12, snow=False)]
+    if a0 <= 0.5 <= a1:
+        for da in (-0.05, 0.05):
+            S.append(Solid(lambda p, da=da: sd_capsule(p, (0.5 + da, 0.02, 0.0), (0.5, 0.05, 33.0), 0.55), mast, part=sp, snow=False))
+        for k in range(1, 8):
+            t0, t1 = (k - 1) / 8, k / 8
+            s0 = 1 if k % 2 else -1
+            S.append(Solid(lambda p, t0=t0, t1=t1, s0=s0: sd_capsule(
+                p, (0.5 + s0 * 0.05 * (1 - t0), 0.02 + 0.03 * t0, 33 * t0), (0.5 - s0 * 0.05 * (1 - t1), 0.02 + 0.03 * t1, 33 * t1), 0.35),
+                mast, part=sp, snow=False))
+    return S
+
+
 def k_barrandovu(tile):
     """In a cutting: each platform under a sloping glass canopy on curved blue
     I-beam ribs with round holes; big blue perforated arches over the trench
-    with hanging globe lamps."""
+    with hanging globe lamps; over the edges of the cutting white sails between
+    raked blue lattice masts (photo Praha - Tramvajová trať Hlubočepy -
+    Barrandov 0792)."""
     blue, blue_l = hexrgb(0x3E67A0), hexrgb(0x4A76B5)
     sp = side(tile)
     a0, a1 = ends(tile, 0.06)
@@ -175,6 +203,7 @@ def k_barrandovu(tile):
                            blue_l, part=sp))
             S.append(Solid(lambda p, ar=ar: sd_box(p, (ar - 0.005, 0.045, PLAT_Z), (ar + 0.005, 0.06, 17.6)), blue, part=sp))
     S += glass_wall(tile, GLASS, blue, c=0.04, z1=10)
+    S += sails(tile, blue_l)
     S += arches(tile, blue, "box", crown=34.0, foot_c=0.03)
     S += railing(tile, blue)
     S += sign(tile)
@@ -359,3 +388,4 @@ MODELS = {
 for _m in MODELS.values():
     # glazed where the stretched roofs fall over a tram (core.rooflights)
     _m.rooflights = {"lo": 0.28, "hi": 0.45, "zmin": 16.0}
+k_barrandovu.rooflights = {"lo": 0.28, "hi": 0.45, "zmin": 16.0, "glass": 0.85}      # sail and canopy, two layers

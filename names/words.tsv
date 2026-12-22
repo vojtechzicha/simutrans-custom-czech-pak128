@@ -30,6 +30,11 @@ Basic platform	Základní nástupiště
 Bays	Uspořádání
 Bays on both sides	Stání po obou stranách
 Bays on one side	Stání po jedné straně
+Benešov bus station	Autobusové nádraží Benešov
+Benešov u Prahy	Benešov u Prahy
+Beroun	Beroun
+Beroun bus station	Autobusové nádraží Beroun
+Bike tower	Cyklověž (Biketower)
 Block post (hradlo)	Hradlo
 Boards	Návěstní tabule
 Boskovice	Boskovice
@@ -83,6 +88,7 @@ Choose platform	Volba koleje
 City road	Městská silnice
 Classic	Klasická
 Classic catenary	Klasické trakční vedení
+Clock pavilion	Hodinový pavilon
 Coaching inn	Zájezdní hostinec
 Coal station	Překladiště uhlí
 Cobbled road	Silnice z kočičích hlav
@@ -182,12 +188,17 @@ Inner hall	Vnitřek haly
 International mail terminal	Mezinárodní poštovní terminál
 Jírova	Jírova
 K Barrandovu	K Barrandovu
+Karlštejn	Karlštejn
 Karviná city stop	Městská zastávka Karviná
 Kerbside loading bay	Nakládání u chodníku
 Kerbside parking	Parkování u chodníku
 Kolovec stop with a "beran"	Kolovec s beranem
 Kolovec stop, plain	Kolovec bez berana
 Kolovec stop, updated	Inovovaný kolovec, nový IS
+Kolín	Kolín
+Kolín bus station	Autobusové nádraží Kolín
+Kralupy nad Vltavou	Kralupy nad Vltavou
+Kutná Hora hl.n.	Kutná Hora hl.n.
 Kyjov	Kyjov
 Kyjov bus station	Autobusové nádraží Kyjov
 Large	Velká
@@ -221,6 +232,7 @@ Look 5	Vzhled 5
 Lorry loading bay	Nákladová rampa pro nákladní auta
 Lorry stop with canopies	Zastávka nákladních aut s přístřešky
 Low	Nízké
+Lysá nad Labem	Lysá nad Labem
 MLM maglev track	Trať maglevu MLM
 Maglev approach ramp 550 km/h	Nájezd maglevu 550 km/h
 Maglev concrete platform	Betonové nástupiště maglevu
@@ -269,6 +281,8 @@ Motorway 130 km/h	Dálnice 130 km/h
 Motorway 200 km/h	Dálnice 200 km/h
 Motorway end	Konec dálnice
 Motorway start	Začátek dálnice
+Mělník bus station	Autobusové nádraží Mělník
+Mělník bus station building	Budova autobusového nádraží Mělník
 Na Knížecí	Na Knížecí
 Narrow gauge brick platform	Úzkorozchodné cihlové nástupiště
 Narrow gauge bulk loading	Úzkorozchodná nakládka sypkých hmot
@@ -294,6 +308,7 @@ No letter box	Bez schránky
 No pillars	Bez pilířů
 No roof	Bez střechy
 No street signs	Bez směrových tabulí
+Nymburk hl.n.	Nymburk hl.n.
 Nádraží Veleslavín	Nádraží Veleslavín
 ODIS bus stop	Autobusová zastávka ODIS
 ODIS city stop	Městská zastávka ODIS
@@ -340,6 +355,7 @@ Platform display	Nástupištní tabule
 Platform exit signal (P)	Odjezdové návěstidlo (P)
 Platform with a fence	Nástupiště s plotem
 Platform with buildings	Nástupiště s budovami
+Poděbrady	Poděbrady
 Pole	Sloupek
 Policeman at a crossroads	Policista na křižovatce
 Poliklinika Barrandov	Poliklinika Barrandov
@@ -348,10 +364,13 @@ Post only	Jen označník
 Praha Masarykovo n.	Praha Masarykovo n.
 Praha hl.n.	Praha hl.n.
 Praha-Bubny	Praha-Bubny
+Praha-Dejvice	Praha-Dejvice
 Praha-Eden	Praha-Eden
 Praha-Holešovice	Praha-Holešovice
+Praha-Hostivař	Praha-Hostivař
 Praha-Radotín	Praha-Radotín
 Praha-Smíchov	Praha-Smíchov
+Praha-Vršovice	Praha-Vršovice
 Praha-Vysočany	Praha-Vysočany
 Praha-Výstaviště	Praha-Výstaviště
 Praha-Zahradní Město	Praha-Zahradní Město
@@ -359,6 +378,9 @@ Priority signal	Přednostní návěstidlo
 Prostějov hl.n.	Prostějov hl.n.
 Přerov	Přerov
 Přerov bus station	Autobusové nádraží Přerov
+Příbram	Příbram
+Příbram bus station	Autobusové nádraží Příbram
+Příbram bus station building	Budova autobusového nádraží Příbram
 Radar	Radar
 Rail A, wooden sleepers	Kolejnice A, dřevěné pražce
 Rail R65, concrete sleepers	Kolejnice R65, betonové pražce
@@ -392,6 +414,7 @@ Road barrier	Silniční závora
 Road closed	Uzavírka
 Road depot	Silniční depo
 Roof	Zastřešení
+Rotunda	Rotunda
 Roundabout	Kruhový objezd
 Rubber panels	Pryžové panely
 Runway markings and lights	Značení a světla dráhy
@@ -425,9 +448,11 @@ Sign only	Jen značka
 Simple hangar	Základní hangár
 Simple platform	Jednoduché nástupiště
 Since 2021	Od roku 2021
+Since 2026	Od roku 2026
 Size	Velikost
 Skalka	Skalka
 Slabs	Betonové desky
+Slaný bus station	Autobusové nádraží Slaný
 Sloping	Šikmá
 Small	Malá
 Small Czech engine shed	Malé české depo
@@ -566,8 +591,13 @@ Znojmo bus station	Autobusové nádraží Znojmo
 Zábřeh na Moravě	Zábřeh na Moravě
 ÚAN Zvonařka	ÚAN Zvonařka
 ÚAN Zvonařka, stands	ÚAN Zvonařka, stanoviště
+Úvaly	Úvaly
 ČSD	ČSD
+Čelákovice	Čelákovice
+Čerčany	Čerčany
+Český Brod	Český Brod
 Čáslav station building	Nádražní budova Čáslav
+Říčany	Říčany
 Štěpánov	Štěpánov
 Šumperk	Šumperk
 Šumperk bus station	Autobusové nádraží Šumperk
