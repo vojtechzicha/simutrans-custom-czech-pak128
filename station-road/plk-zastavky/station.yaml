@@ -1,4 +1,4 @@
-# Road stops of the Plzeňský kraj: the city stop of Plzeň (PMDP) and its bus stations
+# Road stops of the Plzeňský kraj: the city stop of Plzeň (PMDP), its bus stations and the village stops with the sign of IDPK
 # (tools/stoprender/plk_road.py), after photographs from Wikimedia Commons, 2026-12-22.
 # -L is the far kerb (north or west of the road), -P the near one, -BS has the shelter on the far kerb and the sign alone on the other.
 #
@@ -154,3 +154,300 @@ objects:
     name_cs: "Plzeň, Centrální autobusové nádraží, lomené střechy, vpravo"
     card: {name: "Plzeň central bus station", place: "Plzeň", Side: "Right side", section: "Bus stations"}
     fields: {level: 6, enables_pax: 1, intro_year: 1978}
+
+  - id: Stop-IDPK-Legs-Verge-L
+    sprite: idpk-legs-verge-l
+    layouts: 8
+    generate: {model: idpk_legs_verge, side: L}
+    name_en: "Village stop, Plzeňský kraj, two-legged post in the verge, left side"
+    name_cs: "Zastávka na vsi, Plzeňský kraj, označník na dvou nohách v trávě, vlevo"
+    card: {name: "Village stop, Plzeňský kraj", place: "Plzeňský kraj", Side: "Left side", Shelter: "Post only", Ground: "Verge", Sign post: "Two legs"}
+    fields: {level: 1, enables_pax: 1, intro_year: 2020}
+
+  - id: Stop-IDPK-Legs-Verge-P
+    sprite: idpk-legs-verge-p
+    layouts: 8
+    generate: {model: idpk_legs_verge, side: P}
+    name_en: "Village stop, Plzeňský kraj, two-legged post in the verge, right side"
+    name_cs: "Zastávka na vsi, Plzeňský kraj, označník na dvou nohách v trávě, vpravo"
+    card: {name: "Village stop, Plzeňský kraj", place: "Plzeňský kraj", Side: "Right side", Shelter: "Post only", Ground: "Verge", Sign post: "Two legs"}
+    fields: {level: 1, enables_pax: 1, intro_year: 2020}
+
+  - id: Stop-IDPK-Legs-Verge-BS
+    sprite: idpk-legs-verge-bs
+    layouts: 8
+    generate: {model: idpk_legs_verge_bs, side: L}
+    name_en: "Village stop, Plzeňský kraj, two-legged post in the verge, both sides"
+    name_cs: "Zastávka na vsi, Plzeňský kraj, označník na dvou nohách v trávě, obě strany"
+    card: {name: "Village stop, Plzeňský kraj", place: "Plzeňský kraj", Side: "Both sides", Shelter: "Post only", Ground: "Verge", Sign post: "Two legs"}
+    fields: {level: 1, enables_pax: 1, intro_year: 2020}
+
+  - id: Stop-IDPK-Legs-Paving-L
+    sprite: idpk-legs-paving-l
+    layouts: 8
+    generate: {model: idpk_legs_paving, side: L}
+    name_en: "Village stop, Plzeňský kraj, two-legged post on paving, left side"
+    name_cs: "Zastávka na vsi, Plzeňský kraj, označník na dvou nohách na chodníku, vlevo"
+    card: {name: "Village stop, Plzeňský kraj", place: "Plzeňský kraj", Side: "Left side", Shelter: "Post only", Ground: "Paving", Sign post: "Two legs"}
+    fields: {level: 1, enables_pax: 1, intro_year: 2020}
+
+  - id: Stop-IDPK-Legs-Paving-P
+    sprite: idpk-legs-paving-p
+    layouts: 8
+    generate: {model: idpk_legs_paving, side: P}
+    name_en: "Village stop, Plzeňský kraj, two-legged post on paving, right side"
+    name_cs: "Zastávka na vsi, Plzeňský kraj, označník na dvou nohách na chodníku, vpravo"
+    card: {name: "Village stop, Plzeňský kraj", place: "Plzeňský kraj", Side: "Right side", Shelter: "Post only", Ground: "Paving", Sign post: "Two legs"}
+    fields: {level: 1, enables_pax: 1, intro_year: 2020}
+
+  - id: Stop-IDPK-Legs-Paving-BS
+    sprite: idpk-legs-paving-bs
+    layouts: 8
+    generate: {model: idpk_legs_paving_bs, side: L}
+    name_en: "Village stop, Plzeňský kraj, two-legged post on paving, both sides"
+    name_cs: "Zastávka na vsi, Plzeňský kraj, označník na dvou nohách na chodníku, obě strany"
+    card: {name: "Village stop, Plzeňský kraj", place: "Plzeňský kraj", Side: "Both sides", Shelter: "Post only", Ground: "Paving", Sign post: "Two legs"}
+    fields: {level: 1, enables_pax: 1, intro_year: 2020}
+
+  - id: Stop-IDPK-Tube-Verge-L
+    sprite: idpk-tube-verge-l
+    layouts: 8
+    generate: {model: idpk_tube_verge, side: L}
+    name_en: "Village stop, Plzeňský kraj, post in the verge, left side"
+    name_cs: "Zastávka na vsi, Plzeňský kraj, označník v trávě, vlevo"
+    card: {name: "Village stop, Plzeňský kraj", place: "Plzeňský kraj", Side: "Left side", Shelter: "Post only", Ground: "Verge", Sign post: "One tube"}
+    fields: {level: 1, enables_pax: 1, intro_year: 2020}
+
+  - id: Stop-IDPK-Tube-Verge-P
+    sprite: idpk-tube-verge-p
+    layouts: 8
+    generate: {model: idpk_tube_verge, side: P}
+    name_en: "Village stop, Plzeňský kraj, post in the verge, right side"
+    name_cs: "Zastávka na vsi, Plzeňský kraj, označník v trávě, vpravo"
+    card: {name: "Village stop, Plzeňský kraj", place: "Plzeňský kraj", Side: "Right side", Shelter: "Post only", Ground: "Verge", Sign post: "One tube"}
+    fields: {level: 1, enables_pax: 1, intro_year: 2020}
+
+  - id: Stop-IDPK-Tube-Verge-BS
+    sprite: idpk-tube-verge-bs
+    layouts: 8
+    generate: {model: idpk_tube_verge_bs, side: L}
+    name_en: "Village stop, Plzeňský kraj, post in the verge, both sides"
+    name_cs: "Zastávka na vsi, Plzeňský kraj, označník v trávě, obě strany"
+    card: {name: "Village stop, Plzeňský kraj", place: "Plzeňský kraj", Side: "Both sides", Shelter: "Post only", Ground: "Verge", Sign post: "One tube"}
+    fields: {level: 1, enables_pax: 1, intro_year: 2020}
+
+  - id: Stop-IDPK-Tube-Paving-L
+    sprite: idpk-tube-paving-l
+    layouts: 8
+    generate: {model: idpk_tube_paving, side: L}
+    name_en: "Village stop, Plzeňský kraj, post on paving, left side"
+    name_cs: "Zastávka na vsi, Plzeňský kraj, označník na chodníku, vlevo"
+    card: {name: "Village stop, Plzeňský kraj", place: "Plzeňský kraj", Side: "Left side", Shelter: "Post only", Ground: "Paving", Sign post: "One tube"}
+    fields: {level: 1, enables_pax: 1, intro_year: 2020}
+
+  - id: Stop-IDPK-Tube-Paving-P
+    sprite: idpk-tube-paving-p
+    layouts: 8
+    generate: {model: idpk_tube_paving, side: P}
+    name_en: "Village stop, Plzeňský kraj, post on paving, right side"
+    name_cs: "Zastávka na vsi, Plzeňský kraj, označník na chodníku, vpravo"
+    card: {name: "Village stop, Plzeňský kraj", place: "Plzeňský kraj", Side: "Right side", Shelter: "Post only", Ground: "Paving", Sign post: "One tube"}
+    fields: {level: 1, enables_pax: 1, intro_year: 2020}
+
+  - id: Stop-IDPK-Tube-Paving-BS
+    sprite: idpk-tube-paving-bs
+    layouts: 8
+    generate: {model: idpk_tube_paving_bs, side: L}
+    name_en: "Village stop, Plzeňský kraj, post on paving, both sides"
+    name_cs: "Zastávka na vsi, Plzeňský kraj, označník na chodníku, obě strany"
+    card: {name: "Village stop, Plzeňský kraj", place: "Plzeňský kraj", Side: "Both sides", Shelter: "Post only", Ground: "Paving", Sign post: "One tube"}
+    fields: {level: 1, enables_pax: 1, intro_year: 2020}
+
+  - id: Stop-IDPK-Glass-L
+    sprite: idpk-glass-l
+    layouts: 8
+    generate: {model: idpk_glass, side: L}
+    name_en: "Village stop, Plzeňský kraj, dark green glass shelter, left side"
+    name_cs: "Zastávka na vsi, Plzeňský kraj, tmavě zelený skleněný přístřešek, vlevo"
+    card: {name: "Village stop, Plzeňský kraj", place: "Plzeňský kraj", Side: "Left side", Shelter: "Flat glass"}
+    fields: {level: 3, enables_pax: 1, intro_year: 2005}
+
+  - id: Stop-IDPK-Glass-P
+    sprite: idpk-glass-p
+    layouts: 8
+    generate: {model: idpk_glass, side: P}
+    name_en: "Village stop, Plzeňský kraj, dark green glass shelter, right side"
+    name_cs: "Zastávka na vsi, Plzeňský kraj, tmavě zelený skleněný přístřešek, vpravo"
+    card: {name: "Village stop, Plzeňský kraj", place: "Plzeňský kraj", Side: "Right side", Shelter: "Flat glass"}
+    fields: {level: 3, enables_pax: 1, intro_year: 2005}
+
+  - id: Stop-IDPK-Glass-BS
+    sprite: idpk-glass-bs
+    layouts: 8
+    generate: {model: idpk_glass_bs, side: L}
+    name_en: "Village stop, Plzeňský kraj, dark green glass shelter, both sides"
+    name_cs: "Zastávka na vsi, Plzeňský kraj, tmavě zelený skleněný přístřešek, obě strany"
+    card: {name: "Village stop, Plzeňský kraj", place: "Plzeňský kraj", Side: "Both sides", Shelter: "Flat glass"}
+    fields: {level: 3, enables_pax: 1, intro_year: 2005}
+
+  - id: Stop-IDPK-Plastered-L
+    sprite: idpk-plastered-l
+    layouts: 8
+    generate: {model: idpk_plastered, side: L}
+    name_en: "Village stop, Plzeňský kraj, open plastered shelter, left side"
+    name_cs: "Zastávka na vsi, Plzeňský kraj, otevřený omítnutý přístřešek, vlevo"
+    card: {name: "Village stop, Plzeňský kraj", place: "Plzeňský kraj", Side: "Left side", Shelter: "Open plastered"}
+    fields: {level: 3, enables_pax: 1, intro_year: 1970}
+
+  - id: Stop-IDPK-Plastered-P
+    sprite: idpk-plastered-p
+    layouts: 8
+    generate: {model: idpk_plastered, side: P}
+    name_en: "Village stop, Plzeňský kraj, open plastered shelter, right side"
+    name_cs: "Zastávka na vsi, Plzeňský kraj, otevřený omítnutý přístřešek, vpravo"
+    card: {name: "Village stop, Plzeňský kraj", place: "Plzeňský kraj", Side: "Right side", Shelter: "Open plastered"}
+    fields: {level: 3, enables_pax: 1, intro_year: 1970}
+
+  - id: Stop-IDPK-Plastered-BS
+    sprite: idpk-plastered-bs
+    layouts: 8
+    generate: {model: idpk_plastered_bs, side: L}
+    name_en: "Village stop, Plzeňský kraj, open plastered shelter, both sides"
+    name_cs: "Zastávka na vsi, Plzeňský kraj, otevřený omítnutý přístřešek, obě strany"
+    card: {name: "Village stop, Plzeňský kraj", place: "Plzeňský kraj", Side: "Both sides", Shelter: "Open plastered"}
+    fields: {level: 3, enables_pax: 1, intro_year: 1970}
+
+  - id: Stop-IDPK-Masonry-L
+    sprite: idpk-masonry-l
+    layouts: 8
+    generate: {model: idpk_masonry, side: L}
+    name_en: "Village stop, Plzeňský kraj, plastered hut, left side"
+    name_cs: "Zastávka na vsi, Plzeňský kraj, zděná čekárna, vlevo"
+    card: {name: "Village stop, Plzeňský kraj", place: "Plzeňský kraj", Side: "Left side", Shelter: "Masonry hut"}
+    fields: {level: 3, enables_pax: 1, intro_year: 1975}
+
+  - id: Stop-IDPK-Masonry-P
+    sprite: idpk-masonry-p
+    layouts: 8
+    generate: {model: idpk_masonry, side: P}
+    name_en: "Village stop, Plzeňský kraj, plastered hut, right side"
+    name_cs: "Zastávka na vsi, Plzeňský kraj, zděná čekárna, vpravo"
+    card: {name: "Village stop, Plzeňský kraj", place: "Plzeňský kraj", Side: "Right side", Shelter: "Masonry hut"}
+    fields: {level: 3, enables_pax: 1, intro_year: 1975}
+
+  - id: Stop-IDPK-Masonry-BS
+    sprite: idpk-masonry-bs
+    layouts: 8
+    generate: {model: idpk_masonry_bs, side: L}
+    name_en: "Village stop, Plzeňský kraj, plastered hut, both sides"
+    name_cs: "Zastávka na vsi, Plzeňský kraj, zděná čekárna, obě strany"
+    card: {name: "Village stop, Plzeňský kraj", place: "Plzeňský kraj", Side: "Both sides", Shelter: "Masonry hut"}
+    fields: {level: 3, enables_pax: 1, intro_year: 1975}
+
+  - id: Stop-IDPK-Timber-L
+    sprite: idpk-timber-l
+    layouts: 8
+    generate: {model: idpk_timber, side: L}
+    name_en: "Village stop, Plzeňský kraj, timber cabin, left side"
+    name_cs: "Zastávka na vsi, Plzeňský kraj, dřevěná čekárna, vlevo"
+    card: {name: "Village stop, Plzeňský kraj", place: "Plzeňský kraj", Side: "Left side", Shelter: "Timber cabin"}
+    fields: {level: 3, enables_pax: 1, intro_year: 1970}
+
+  - id: Stop-IDPK-Timber-P
+    sprite: idpk-timber-p
+    layouts: 8
+    generate: {model: idpk_timber, side: P}
+    name_en: "Village stop, Plzeňský kraj, timber cabin, right side"
+    name_cs: "Zastávka na vsi, Plzeňský kraj, dřevěná čekárna, vpravo"
+    card: {name: "Village stop, Plzeňský kraj", place: "Plzeňský kraj", Side: "Right side", Shelter: "Timber cabin"}
+    fields: {level: 3, enables_pax: 1, intro_year: 1970}
+
+  - id: Stop-IDPK-Timber-BS
+    sprite: idpk-timber-bs
+    layouts: 8
+    generate: {model: idpk_timber_bs, side: L}
+    name_en: "Village stop, Plzeňský kraj, timber cabin, both sides"
+    name_cs: "Zastávka na vsi, Plzeňský kraj, dřevěná čekárna, obě strany"
+    card: {name: "Village stop, Plzeňský kraj", place: "Plzeňský kraj", Side: "Both sides", Shelter: "Timber cabin"}
+    fields: {level: 3, enables_pax: 1, intro_year: 1970}
+
+  - id: Stop-IDPK-Curved-L
+    sprite: idpk-curved-l
+    layouts: 8
+    generate: {model: idpk_curved, side: L}
+    name_en: "Village stop, Plzeňský kraj, turquoise shelter with a rounded roof, left side"
+    name_cs: "Zastávka na vsi, Plzeňský kraj, tyrkysový přístřešek se zaoblenou střechou, vlevo"
+    card: {name: "Village stop, Plzeňský kraj", place: "Plzeňský kraj", Side: "Left side", Shelter: "Rounded roof"}
+    fields: {level: 3, enables_pax: 1, intro_year: 2000}
+
+  - id: Stop-IDPK-Curved-P
+    sprite: idpk-curved-p
+    layouts: 8
+    generate: {model: idpk_curved, side: P}
+    name_en: "Village stop, Plzeňský kraj, turquoise shelter with a rounded roof, right side"
+    name_cs: "Zastávka na vsi, Plzeňský kraj, tyrkysový přístřešek se zaoblenou střechou, vpravo"
+    card: {name: "Village stop, Plzeňský kraj", place: "Plzeňský kraj", Side: "Right side", Shelter: "Rounded roof"}
+    fields: {level: 3, enables_pax: 1, intro_year: 2000}
+
+  - id: Stop-IDPK-Curved-BS
+    sprite: idpk-curved-bs
+    layouts: 8
+    generate: {model: idpk_curved_bs, side: L}
+    name_en: "Village stop, Plzeňský kraj, turquoise shelter with a rounded roof, both sides"
+    name_cs: "Zastávka na vsi, Plzeňský kraj, tyrkysový přístřešek se zaoblenou střechou, obě strany"
+    card: {name: "Village stop, Plzeňský kraj", place: "Plzeňský kraj", Side: "Both sides", Shelter: "Rounded roof"}
+    fields: {level: 3, enables_pax: 1, intro_year: 2000}
+
+  - id: Stop-IDPK-Barrels-L
+    sprite: idpk-barrels-l
+    layouts: 8
+    generate: {model: idpk_barrels, side: L}
+    name_en: "Village stop, Plzeňský kraj, shelter with four small arches, left side"
+    name_cs: "Zastávka na vsi, Plzeňský kraj, přístřešek se čtyřmi obloučky, vlevo"
+    card: {name: "Village stop, Plzeňský kraj", place: "Plzeňský kraj", Side: "Left side", Shelter: "Four arches"}
+    fields: {level: 3, enables_pax: 1, intro_year: 2000}
+
+  - id: Stop-IDPK-Barrels-P
+    sprite: idpk-barrels-p
+    layouts: 8
+    generate: {model: idpk_barrels, side: P}
+    name_en: "Village stop, Plzeňský kraj, shelter with four small arches, right side"
+    name_cs: "Zastávka na vsi, Plzeňský kraj, přístřešek se čtyřmi obloučky, vpravo"
+    card: {name: "Village stop, Plzeňský kraj", place: "Plzeňský kraj", Side: "Right side", Shelter: "Four arches"}
+    fields: {level: 3, enables_pax: 1, intro_year: 2000}
+
+  - id: Stop-IDPK-Barrels-BS
+    sprite: idpk-barrels-bs
+    layouts: 8
+    generate: {model: idpk_barrels_bs, side: L}
+    name_en: "Village stop, Plzeňský kraj, shelter with four small arches, both sides"
+    name_cs: "Zastávka na vsi, Plzeňský kraj, přístřešek se čtyřmi obloučky, obě strany"
+    card: {name: "Village stop, Plzeňský kraj", place: "Plzeňský kraj", Side: "Both sides", Shelter: "Four arches"}
+    fields: {level: 3, enables_pax: 1, intro_year: 2000}
+
+  - id: Stop-IDPK-Wing-L
+    sprite: idpk-wing-l
+    layouts: 8
+    generate: {model: idpk_wing, side: L}
+    name_en: "Village stop, Plzeňský kraj, new grey shelter, left side"
+    name_cs: "Zastávka na vsi, Plzeňský kraj, nový šedý přístřešek, vlevo"
+    card: {name: "Village stop, Plzeňský kraj", place: "Plzeňský kraj", Side: "Left side", Shelter: "New, grey"}
+    fields: {level: 3, enables_pax: 1, intro_year: 2025}
+
+  - id: Stop-IDPK-Wing-P
+    sprite: idpk-wing-p
+    layouts: 8
+    generate: {model: idpk_wing, side: P}
+    name_en: "Village stop, Plzeňský kraj, new grey shelter, right side"
+    name_cs: "Zastávka na vsi, Plzeňský kraj, nový šedý přístřešek, vpravo"
+    card: {name: "Village stop, Plzeňský kraj", place: "Plzeňský kraj", Side: "Right side", Shelter: "New, grey"}
+    fields: {level: 3, enables_pax: 1, intro_year: 2025}
+
+  - id: Stop-IDPK-Wing-BS
+    sprite: idpk-wing-bs
+    layouts: 8
+    generate: {model: idpk_wing_bs, side: L}
+    name_en: "Village stop, Plzeňský kraj, new grey shelter, both sides"
+    name_cs: "Zastávka na vsi, Plzeňský kraj, nový šedý přístřešek, obě strany"
+    card: {name: "Village stop, Plzeňský kraj", place: "Plzeňský kraj", Side: "Both sides", Shelter: "New, grey"}
+    fields: {level: 3, enables_pax: 1, intro_year: 2025}

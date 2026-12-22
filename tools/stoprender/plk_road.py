@@ -1,5 +1,6 @@
 """Road stops of the Plzeňský kraj (group StationsPLK, road): the everyday stop of Plzeň's city transport
-(PMDP) and the two bus stations of Plzeň, on the parts of bus.py, pak_road.py and iredo_road.py.
+(PMDP), the village stops with the sign of IDPK and the two bus stations of Plzeň, on the parts of bus.py, pak_road.py and
+iredo_road.py.
 
 After the photographs named per model (Wikimedia Commons), looked at on 2026-12-22. As in bus.py an object
 is drawn for one kerb: L the far one (north or west of the road), P the near one; `_bs` is the city stop
@@ -11,11 +12,11 @@ import numpy as np
 
 import bus
 from bus import EDGE, KERB, SIGN_C, every, setts
-from core import Solid, TW, ZW, sd_box, sd_profile
+from core import Solid, TW, ZW, sd_box, sd_capsule, sd_profile
 from hkk import bar
-from iredo_road import GLASS, box, inside, village
+from iredo_road import GLASS, TUBE, box, inside, masonry, part, plastered, timber, village
 from metro import ends, noisy, side
-from pak_road import INK, PAVE_Z, SIGNW, nocut, road, square
+from pak_road import INK, PAVE_Z, SIGNW, arched_shelter, nocut, road, square
 from zlk_st import clear, number_post
 
 FRAME_GREEN = (58, 122, 74)        # the frame of the timetable case and of the older shelters
@@ -113,6 +114,103 @@ def city_light(tile):
     return _shelter(tile, (62, 66, 70), lambda c: 9.9 + 0 * np.asarray(c), (120, 126, 128), 0.8, 0.58, (92, 96, 98), poster=True)
 
 
+# ----------------------------------------------------------------- the villages: IDPK
+IDPK_BLUE, DARK_GREEN, TURQUOISE = (28, 92, 198), (38, 84, 66), (66, 170, 156)
+
+
+def idpk_head(tile, a, c, z):
+    """the disc of IDPK, blue cap and foot, the small green-blue-yellow mark and thin black words on white; under it the silver
+    plate with the stop's name in black and the green IDPK with the lines, then the timetable case"""
+    r_ = 4.1
+
+    def face(ctx):
+        s, dz = (ctx.a - a) * TW, (ctx.z - z) * ZW
+        out = np.tile(np.array(SIGNW, float), (dz.size, 1))
+        out = np.where(((np.abs(dz) > r_ * 0.56) | (np.hypot(s, dz) > r_ * 0.95))[:, None], np.array(IDPK_BLUE, float), out)
+        mark = (np.abs(dz) < r_ * 0.26) & (s > -r_ * 0.80) & (s < -r_ * 0.40)
+        out = np.where(mark[:, None], np.where((dz > 0)[:, None], np.array((92, 176, 72), float), np.array((58, 140, 214), float)), out)
+        return np.where(((np.abs(dz) < r_ * 0.20) & (s > -r_ * 0.20) & (s < r_ * 0.72))[:, None], np.array((126, 130, 134), float), out)
+
+    def plate(ctx):
+        s = ctx.a - a
+        out = np.tile(np.array((206, 210, 212), float), (s.size, 1))
+        out = np.where(((np.abs(ctx.z - z + 4.45) < 0.24) & (s < 0.010) & (s > -0.032))[:, None], np.array(INK, float), out)
+        return np.where(((np.abs(ctx.z - z + 4.5) < 0.5) & (s > 0.018) & (s < 0.034))[:, None], np.array((62, 160, 96), float), out)
+
+    def case(ctx):
+        out = np.tile(np.array((150, 154, 156), float), (ctx.z.size, 1))
+        pap = (np.abs(ctx.a - a) < 0.026) & (np.mod(ctx.a - a + 0.026, 0.026) < 0.022) & (np.abs(ctx.z - z + 7.4) < 1.3)
+        return np.where(pap[:, None], np.array((236, 238, 236), float), out)
+    return [Solid(lambda p: np.maximum(np.hypot(p[0] - a * TW, p[2] - z * ZW) - r_, np.abs(p[1] - (c + 0.003) * TW) - 0.5), mat=face, **part(tile)),
+            box(tile, (a - 0.038, c - 0.004, z - 5.3), (a + 0.038, c + 0.007, z - 3.7), mat=plate), box(tile, (a - 0.030, c - 0.004, z - 9.1), (a + 0.030, c + 0.007, z - 5.7), mat=case)]
+
+
+def idpk_legs(tile, a=0.18, c=SIGN_C):
+    """The village sign of IDPK on two legs joined by a half circle, the disc filling the arch (photos Rokycany, Dvořákova, zastávka
+    nem. rozc., sloupek (01); Brnířov, zastávka směr Klatovy; Bor, zastávka ZŠ 2)"""
+    a0, a1 = ends(tile, 0.02)
+    if not (a0 <= a - 0.055 and a + 0.055 <= a1):
+        return []
+    r_, zc = 0.050, 12.0
+    S = [box(tile, (a + s * r_ - 0.0045, c - 0.0045, 0), (a + s * r_ + 0.0045, c + 0.0045, zc), TUBE) for s in (-1, 1)]
+    pts = [(a - r_ * np.cos(t), zc + r_ * TW / ZW * np.sin(t)) for t in np.linspace(0, np.pi, 7)]
+    for (xa, za), (xb, zb) in zip(pts, pts[1:]):
+        S.append(Solid(lambda p, q=(xa, za, xb, zb): sd_capsule(p, (q[0], c, q[1]), (q[2], c, q[3]), 0.42), TUBE, **part(tile)))
+    return nocut(S + idpk_head(tile, a, c, zc))
+
+
+def idpk_tube(tile, a=0.18, c=SIGN_C):
+    """The same sign on one tube, as at rebuilt stops (photos Hrádek (RO), zastávka kult.dům; Zruč-Senec, zastávka U Drudíků)"""
+    a0, a1 = ends(tile, 0.02)
+    if not (a0 <= a - 0.045 and a + 0.045 <= a1):
+        return []
+    return nocut([box(tile, (a - 0.0045, c - 0.0055, 0), (a + 0.0045, c + 0.0035, 12.4), TUBE)] + idpk_head(tile, a, c, 12.4))
+
+
+def wing(tile):
+    """The new shelter of 2026: grey flat posts, a roof plane rising to the road with milky striped glass, white rings like paper
+    clips side by side on the glass back (photos Zbůch nám. bus; Hrádek (RO), zastávka kult.dům)"""
+    def rz(c):
+        return 9.0 + 2.6 * np.clip(np.asarray(c) / EDGE, 0, 1)
+
+    def pane(ctx):
+        out = np.tile(np.array((222, 226, 222), float), (ctx.z.size, 1))
+        out = np.where((np.mod(ctx.a, 0.030) < 0.010)[:, None], np.array((196, 204, 202), float), out)
+        rim = (np.abs(ctx.c - 0.012) < 0.008) | (np.abs(ctx.c - EDGE) < 0.009) | (np.mod(ctx.a - 0.360 + 0.005, 0.44 / 3) < 0.010)
+        return np.where(rim[:, None], np.array((112, 118, 122), float), out)
+    S = _shelter(tile, (112, 118, 122), rz, pane, 0.6, 0.62, (76, 72, 70))
+    if S:
+        def clips(ctx):
+            return np.tile(np.array((250, 250, 250), float), (ctx.z.size, 1))
+        S += nocut([box(tile, (a - 0.0035, 0.024, 4.3), (a + 0.0035, 0.028, 7.1), mat=clips) for a in np.arange(0.385, 0.790, 0.0215)])
+    return S
+
+
+def dark_glass(tile):
+    """The commonest shelter of the villages: a dark green steel frame, clear glass, a flat light roof (photo Chotěšov (PJ), zastávka
+    u hřbitova)"""
+    return _shelter(tile, DARK_GREEN, lambda c: 9.8 + 0 * np.asarray(c), (214, 220, 214), 0.8, 0.60, (112, 88, 64))
+
+
+def curved(tile):
+    """Turquoise steel, sides and back of milky ribbed sheet, the roof one sheet bent down at both edges (photo Zruč-Senec, zastávka
+    rozcestí 2)"""
+    def rz(c):
+        t = np.clip((np.asarray(c) - 0.070) / 0.075, -1, 1)
+        return 9.0 + 2.2 * np.sqrt(np.clip(1 - t ** 2 * 0.92, 0, 1))
+
+    def sheet(ctx):
+        out = noisy((190, 214, 206), ctx, 4)
+        out = np.where((np.mod(ctx.a, 0.014) < 0.005)[:, None], out - 14, out)
+        return np.where((np.mod(ctx.a - 0.355, 0.44 / 3) < 0.010)[:, None], np.array(TURQUOISE, float), out)
+    return _shelter(tile, TURQUOISE, rz, sheet, 0.7, 0.42, (118, 84, 60))
+
+
+def barrels(tile):
+    """Plasy: barrel bays side by side on dark green posts, yellowish sheets (photo Plasy, autobusová zastávka)"""
+    return arched_shelter(tile, DARK_GREEN, b0=0.30, bays=4, w=0.135, sheet=(222, 214, 176), poster=False, bench=(136, 98, 66))
+
+
 # ----------------------------------------------------------------- the two bus stations
 def hlavni(tile):
     """Plzeň, Terminál Hlavní nádraží (2017): one broad white roof over the whole island, both halves rising from the gutter in the
@@ -187,9 +285,17 @@ def can(tile):
 
 
 SHELTERS = {"green": green, "steel": steel, "citylight": city_light}
+VILLAGE = {"glass": (idpk_legs, dark_glass, "paving"), "plastered": (idpk_legs, plastered, "verge"), "masonry": (idpk_legs, masonry, "verge"),
+           "timber": (idpk_legs, timber, "verge"), "curved": (idpk_legs, curved, "paving"), "barrels": (idpk_legs, barrels, "paving"),
+           "wing": (idpk_tube, wing, "paving")}
 MODELS = {"plk_hlavni": clear(hlavni, (232, 235, 238)), "plk_can": clear(can, (150, 152, 150))}
 for _x in (False, True):
     _e = "_bs" if _x else ""
     MODELS["plk_city" + _e] = village(pl_post, None, "paving", _x)
     for _n, _f in SHELTERS.items():
         MODELS[f"plk_city_{_n}{_e}"] = village(pl_post, _f, "paving", _x)
+    for _g in ("verge", "paving"):
+        MODELS[f"idpk_legs_{_g}{_e}"] = village(idpk_legs, None, _g, _x)
+        MODELS[f"idpk_tube_{_g}{_e}"] = village(idpk_tube, None, _g, _x)
+    for _n, (_s, _f, _g) in VILLAGE.items():
+        MODELS[f"idpk_{_n}{_e}"] = village(_s, _f, _g, _x)

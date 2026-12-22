@@ -670,6 +670,7 @@ A station whose every platform tile has a roof is wrong: real roofs end after a 
 `group: StationsPLK`, begun on 2026-12-22 from Wikimedia Commons photographs; more follows from the Plzeň timetable session's lists. Models are in `tools/stoprender/plk_road.py`.
 
 - **City stop** (`Stop-PMDP-*`): the PMDP sign on two posts (blue square, name plate with the lines, green-framed timetable case), alone or with the green, steel or dark shelter. It is a `village(...)` of `iredo_road.py`; `_shelter` draws all three from a frame colour and a roof profile.
+- **Village stops** (`Stop-IDPK-*`): the round IDPK sign on two legs joined by an arch or on one tube (`idpk_head`), alone or with seven shelters: dark green glass (the commonest), turquoise with a bent roof, four small barrels, the grey one of 2026 with white rings on the glass, and the plastered, masonry and timber huts of the IREDO set.
 - **Bus stations** (`-L` / `-P`): Hlavní nádraží (the broad white roof of 2017) and the Centrální autobusové nádraží, whose roofs go up and down along the island.
 
 ### Village stops of the IREDO area (`station-road/iredo-zastavky/`)
