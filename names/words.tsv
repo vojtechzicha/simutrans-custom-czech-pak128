@@ -129,6 +129,7 @@ Cream	Krémová
 Customs gate	Celnice
 DPMB stop	Zastávka DPMB
 Dark	Tmavý
+Dark, poster	Tmavý, s plakátem
 Dead end	Koncové
 Delivery bay	Zásobování
 Departure display	Odjezdová tabule
@@ -201,6 +202,7 @@ Gravel road	Štěrková cesta
 Gravel, Sudop edge	Štěrk, hrana Sudop
 Green light	Zelené světlo
 Green name plate	Zelená tabule s názvem
+Green, bent roof	Zelený, ohnutá střecha
 Grey IDS stop	Šedá zastávka IDS
 Grey asphalt	Šedý asfalt
 Grey canopy	Šedý přístřešek
@@ -506,6 +508,9 @@ Platform display	Nástupištní tabule
 Platform exit signal (P)	Odjezdové návěstidlo (P)
 Platform with a fence	Nástupiště s plotem
 Platform with buildings	Nástupiště s budovami
+Plzeň Hlavní nádraží bus terminal	Terminál Plzeň, Hlavní nádraží
+Plzeň central bus station	Plzeň, Centrální autobusové nádraží
+Plzeň city stop	Zastávka MHD Plzeň
 Poděbrady	Poděbrady
 Pole	Sloupek
 Policeman at a crossroads	Policista na křižovatce
@@ -655,6 +660,7 @@ Station car park	Parkoviště u nádraží
 Station control building	Nádražní velín
 Station distant signal	Staniční předvěst
 Station hall with a glazed front	Nádražní hala s proskleným bokem
+Steel, glass roof	Ocelový, skleněná střecha
 Stone station building	Kamenná nádražní budova
 Street front	Průčelí do ulice
 Street lamp Elektrosvit Doutník	Lampa Elektrosvit Doutník

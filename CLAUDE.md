@@ -665,6 +665,13 @@ A station whose every platform tile has a roof is wrong: real roofs end after a 
 - **Bus stations** (`-L` / `-P`): Zlín, Uherské Hradiště, Kroměříž and Rožnov are one model in four outfits (`v_bus`); Uherský Brod, Holešov, Otrokovice. `clear` gives them a wider rooflight band in the roof's own colour (`hi` 0.57), so the bus on the near kerb shows.
 - **Left out**: Zlín střed (no photo of the house, to be pulled down), the bus stations of Vsetín (new since 30 August 2026, no photo), Luhačovice, Valašské Klobouky and Valašské Meziříčí. The street side of Valašské Meziříčí is assumed.
 
+### Plzeňský kraj (`station-road/plk-zastavky/`)
+
+`group: StationsPLK`, begun on 2026-12-22 from Wikimedia Commons photographs; more follows from the Plzeň timetable session's lists. Models are in `tools/stoprender/plk_road.py`.
+
+- **City stop** (`Stop-PMDP-*`): the PMDP sign on two posts (blue square, name plate with the lines, green-framed timetable case), alone or with the green, steel or dark shelter. It is a `village(...)` of `iredo_road.py`; `_shelter` draws all three from a frame colour and a roof profile.
+- **Bus stations** (`-L` / `-P`): Hlavní nádraží (the broad white roof of 2017) and the Centrální autobusové nádraží, whose roofs go up and down along the island.
+
 ### Village stops of the IREDO area (`station-road/iredo-zastavky/`)
 
 `group: StationsIREDO` (`VZ-StationsIREDO-road.pak`), the ordinary stops of the Královéhradecký and Pardubický kraj, made on 2026-12-22 from the Hradec timetable session's list (`stations_regular_bus.md`, 200 stops looked at). `tools/stoprender/iredo_road.py` puts them together from parts, `village(sign, shelter, ground, across)`: the round sign of either kraj (`KHK` with the dark blue name band, `PAK` all white) alone in the verge or on paving, or with one of nine shelters; Hradec Králové's city stop (`DPMHK`); two older tube posts (`Old`). `-BS` has the shelter on the far kerb and only the sign on the other, as most villages do. To add a shelter write one function and one line in `SHELTERS`.

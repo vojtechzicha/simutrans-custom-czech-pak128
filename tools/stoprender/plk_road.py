@@ -1,0 +1,195 @@
+"""Road stops of the Plzeňský kraj (group StationsPLK, road): the everyday stop of Plzeň's city transport
+(PMDP) and the two bus stations of Plzeň, on the parts of bus.py, pak_road.py and iredo_road.py.
+
+After the photographs named per model (Wikimedia Commons), looked at on 2026-12-22. As in bus.py an object
+is drawn for one kerb: L the far one (north or west of the road), P the near one; `_bs` is the city stop
+with the shelter on the far kerb and the sign on the other too.
+"""
+from __future__ import annotations
+
+import numpy as np
+
+import bus
+from bus import EDGE, KERB, SIGN_C, every, setts
+from core import Solid, TW, ZW, sd_box, sd_profile
+from hkk import bar
+from iredo_road import GLASS, box, inside, village
+from metro import ends, noisy, side
+from pak_road import INK, PAVE_Z, SIGNW, nocut, road, square
+from zlk_st import clear, number_post
+
+FRAME_GREEN = (58, 122, 74)        # the frame of the timetable case and of the older shelters
+STEEL = (172, 178, 182)
+
+
+def pl_post(tile, a=0.18, c=SIGN_C - 0.002):
+    """PMDP: two light grey posts with everything on them, the blue square, the white plate with the stop's name over the fields of
+    the lines (the night ones black), the timetable case in its green frame (photos Zastávka Doubravka 1 (Plzeň) 1; Zastávka Na
+    Rychtářce (Plzeň) 1; Plzeň, Na Sudech, autobusová zastávka)"""
+    a0, a1 = ends(tile, 0.02)
+    if not a0 <= a - 0.03 <= a + 0.03 <= a1:
+        return []
+    hw = 0.029
+
+    def sign(ctx):
+        return square(ctx, np.tile(np.array(SIGNW, float), (ctx.z.size, 1)), a, 12.5, 1.5, hw)
+
+    def name(ctx):
+        s, z = ctx.a - a, ctx.z
+        out = np.tile(np.array((244, 244, 240), float), (z.size, 1))
+        out = np.where(((np.abs(z - 9.95) < 0.22) & (np.abs(s) < hw * 0.70) & (np.mod(ctx.a, 0.008) < 0.0055))[:, None], np.array(INK, float), out)
+        field = (np.abs(z - 9.0) < 0.34) & (np.mod(s + hw, hw / 2) > 0.003)
+        return np.where((field & (s > 0))[:, None], np.array(INK, float), out)
+
+    def case(ctx):
+        s, z = ctx.a - a, ctx.z
+        out = np.tile(np.array(FRAME_GREEN, float), (z.size, 1))
+        inner = (np.abs(s) < hw - 0.006) & (z > 4.5) & (z < 7.3)
+        out = np.where(inner[:, None], np.array((236, 238, 232), float), out)
+        out = np.where((inner & (np.mod(z, 0.9) < 0.3))[:, None], np.array((192, 196, 192), float), out)
+        return np.where((z > 7.6)[:, None], np.array((238, 240, 236), float), out)
+    S = [box(tile, (a - hw, c - 0.006, 11.0), (a + hw, c + 0.006, 14.0), mat=sign), box(tile, (a - hw, c - 0.006, 8.5), (a + hw, c + 0.006, 10.5), mat=name),
+         box(tile, (a - hw, c - 0.006, 4.0), (a + hw, c + 0.006, 8.1), mat=case)]
+    for s in (-1, 1):
+        S.append(box(tile, (a + s * 0.013 - 0.0035, c - 0.005, 0), (a + s * 0.013 + 0.0035, c + 0.004, 11.4), (188, 192, 194)))
+    return nocut(S)
+
+
+def _shelter(tile, frame, rz, sheet, thick, glass, bench, poster=False, roof_glass=0.0):
+    """a shelter of posts, a glazed back and one roof profile over it"""
+    b0, b1 = 0.36, 0.80
+    if not inside(tile, b0, b1):
+        return []
+    mat = sheet if callable(sheet) else None
+    S = [Solid(lambda p: sd_profile(p, b0 - 0.012, b1 + 0.012, 0.012, EDGE, rz, thick), None if mat else sheet, mat=mat, part=side(tile), glass=roof_glass) if mat is None
+         else Solid(lambda p: sd_profile(p, b0 - 0.012, b1 + 0.012, 0.012, EDGE, rz, thick), mat=mat, part=side(tile), glass=roof_glass)]
+    top = float(rz(np.array(0.022)))
+    S.append(box(tile, (b0, 0.020, 1.4), (b1, 0.024, top - 0.4), GLASS, glass=glass))
+    for z in (1.4, top - 0.6):
+        S.append(box(tile, (b0, 0.018, z - 0.3), (b1, 0.027, z + 0.3), frame))
+    for a in np.linspace(b0, b1, 4):
+        S += [box(tile, (a - 0.005, 0.016, PAVE_Z), (a + 0.005, 0.028, top), frame),
+              Solid(lambda p, a=a: sd_profile(p, a - 0.004, a + 0.004, 0.016, EDGE - 0.004, lambda c: rz(c) - thick * 0.8, 0.7), frame, **{"part": side(tile), "snow": False})]
+    for a in (b0, b1):
+        S += [box(tile, (a - 0.002, 0.024, 1.4), (a + 0.002, 0.082, top - 0.6), GLASS, glass=glass), box(tile, (a - 0.0045, 0.078, PAVE_Z), (a + 0.0045, 0.088, float(rz(np.array(0.083)))), frame)]
+    S.append(box(tile, (b0 + 0.06, 0.040, 2.6), (b1 - 0.12, 0.068, 3.2), bench))
+    if poster:
+        def ad(ctx):
+            pic = (ctx.z > 2.2) & (ctx.z < 8.4) & (ctx.c > 0.030) & (ctx.c < 0.078) & (np.abs(ctx.n[:, 0]) > 0.6)
+            out = np.where(pic[:, None], np.array((226, 228, 224), float), np.array(frame, float))
+            return np.where((pic & (np.abs(ctx.z - 6.2) < 1.3))[:, None], np.array((66, 132, 178), float), out)
+        S.append(box(tile, (b1 - 0.007, 0.024, 1.4), (b1 + 0.009, 0.084, 9.0), mat=ad))
+    return nocut(S)
+
+
+def green(tile):
+    """The older shelter of Plzeň: a green steel frame, the grey sheet roof bent down at both edges, a green slatted bench (photo
+    Zastávka Na Rychtářce (Plzeň) 1)"""
+    def rz(c):
+        t = np.clip((np.asarray(c) - 0.077) / 0.065, -1, 1)
+        return 9.6 + 1.5 * np.sqrt(np.clip(1 - t ** 4, 0, 1))
+
+    def sheet(ctx):
+        out = noisy((158, 160, 156), ctx, 6)
+        return np.where((np.mod(ctx.a, 0.055) < 0.005)[:, None], out - 22, out)
+    return _shelter(tile, FRAME_GREEN, rz, sheet, 0.8, 0.58, (74, 116, 74))
+
+
+def steel(tile):
+    """The steel shelter with a glass roof printed with white stripes, falling to the back (photo Plzeň, Na Sudech, autobusová
+    zastávka)"""
+    def rz(c):
+        return 9.2 + 1.6 * np.clip(np.asarray(c) / EDGE, 0, 1)
+
+    def pane(ctx):
+        out = np.tile(np.array((206, 218, 220), float), (ctx.z.size, 1))
+        out = np.where((np.mod(ctx.c, 0.022) < 0.011)[:, None], np.array((240, 243, 243), float), out)
+        return np.where((np.abs(np.mod(ctx.a - 0.36, 0.44 / 3) - 0.0) < 0.006)[:, None], np.array(STEEL, float) - 20, out)
+    return _shelter(tile, STEEL, rz, pane, 0.6, 0.66, (150, 154, 156))
+
+
+def city_light(tile):
+    """The dark shelter with a poster case at its end and a flat roof (photo Plzeň, Masarykova)"""
+    return _shelter(tile, (62, 66, 70), lambda c: 9.9 + 0 * np.asarray(c), (120, 126, 128), 0.8, 0.58, (92, 96, 98), poster=True)
+
+
+# ----------------------------------------------------------------- the two bus stations
+def hlavni(tile):
+    """Plzeň, Terminál Hlavní nádraží (2017): one broad white roof over the whole island, both halves rising from the gutter in the
+    middle to a deep white edge, with grey roof windows beside the gutter, on concrete posts that spread upwards; light paving,
+    dark railings at the stairs down (photo Pilseno, fervojstacia aŭtobusa stacio, 1)"""
+    sp = side(tile)
+    a0, a1 = ends(tile, 0.02)
+
+    def rz(c):
+        return 14.0 + 1.9 * np.clip(c / EDGE, 0, 1)
+
+    def sheet(ctx):
+        out = np.where((ctx.n[:, 2] > 0.3)[:, None], noisy((232, 235, 238), ctx, 4), np.array((206, 208, 210), float))
+        out = np.where((np.mod(ctx.a, 0.031) < 0.006)[:, None], out - 11, out)
+        win = (np.abs(np.mod(ctx.a, 0.25) - 0.125) < 0.034) & (ctx.c > 0.022) & (ctx.c < 0.070)
+        out = np.where((win & (ctx.n[:, 2] > 0.3))[:, None], np.array((142, 150, 156), float), out)
+        return np.where((ctx.c < 0.006)[:, None], np.array((120, 126, 122), float), out)
+
+    def fascia(ctx):
+        out = np.tile(np.array((226, 228, 230), float), (ctx.z.size, 1))
+        return np.where((np.mod(ctx.a, 0.125) < 0.005)[:, None], out - 40, out)
+    S = [bus.platform(tile, (196, 194, 188), (226, 224, 218), joints=0.034), setts(tile, color=(112, 112, 114)),
+         Solid(lambda p: sd_profile(p, a0, a1, 0.0, EDGE, rz, 0.8), mat=sheet, part=sp), bar(tile, (a0, EDGE - 0.007, 14.7), (a1, EDGE, 17.2), WHITE_EDGE, snow=True, mat=fascia)]
+    for a in every(tile, 1 / 2, 1 / 4):
+        S.append(bar(tile, (a - 0.014, 0.0, bus.PLAT_Z), (a + 0.014, 0.022, 13.4), (186, 186, 182)))
+        S.append(Solid(lambda p, a=a: sd_profile(p, a - 0.012, a + 0.012, 0.0, 0.070, lambda c: rz(c) - 0.7 - 0.0 * c, 1.2), (186, 186, 182), part=sp))
+    if tile.end_a0:                                      # the railing round the stairs
+        for z in (3.0, 4.9):
+            S.append(bar(tile, (0.04, 0.074, z - 0.25), (0.21, 0.080, z + 0.25), (54, 58, 62)))
+        for a in np.linspace(0.042, 0.208, 5):
+            S.append(bar(tile, (a - 0.003, 0.074, bus.PLAT_Z), (a + 0.003, 0.080, 5.1), (54, 58, 62)))
+    return S + number_post(tile, 0.40, (120, 126, 130)) + bus.furniture(tile, bench=(150, 112, 76))
+
+
+WHITE_EDGE = (230, 232, 234)
+
+
+def can(tile):
+    """Plzeň, Centrální autobusové nádraží (CAN) at Husova: long narrow platforms under grey corrugated roofs that go up and down
+    along the island in shallow gables with a rust-red edge, dark steel beams on broad white concrete posts, dark benches (photos
+    Pilsen bus station; 01. and 02. Cenrální autobusové nádraží Plzeň; Plzeň, CAN (1))"""
+    sp = side(tile)
+    a0, a1 = ends(tile, 0.02)
+    STEP, RISE, Z0 = 0.5, 3.0, 13.0
+
+    def zr(a):
+        return Z0 + RISE * (1 - np.abs(np.mod(a, STEP) - STEP / 2) / (STEP / 2))
+
+    def slab(lo, hi, c0, c1):
+        def fn(p):
+            a, zz = p[0] / TW, p[2] / ZW
+            d = np.maximum(np.maximum(a0 - a, a - a1) * TW, np.maximum(c0 * TW - p[1], p[1] - c1 * TW))
+            z = zr(a)
+            return np.maximum(d, np.maximum(z + lo - zz, zz - (z + hi)) * ZW * 0.85)
+        return fn
+
+    def sheet(ctx):
+        out = noisy((150, 152, 150), ctx, 8)
+        out = np.where((np.mod(ctx.a, 0.025) < 0.009)[:, None], out - 15, out)
+        return np.where((np.abs(np.mod(ctx.a, STEP) - STEP / 2) < 0.009)[:, None], out + 26, out)
+    S = [bus.platform(tile, (158, 154, 148), joints=0.036), Solid(slab(0.0, 0.9, 0.0, EDGE), mat=sheet, part=sp),
+         Solid(slab(-0.5, 1.1, EDGE - 0.006, EDGE), (148, 78, 66), part=sp), Solid(slab(-1.3, 0.0, 0.060, 0.072), (54, 66, 78), part=sp)]
+    for a in every(tile, STEP, 0.0) + ([0.03] if tile.end_a0 else []) + ([0.97] if tile.end_a1 else []):
+        S.append(bar(tile, (max(a - 0.017, a0), 0.052, bus.PLAT_Z), (min(a + 0.017, a1), 0.080, 13.2), (222, 226, 226)))
+    for m in (0.25, 0.75):
+        if a0 <= m - 0.10 and m + 0.10 <= a1:
+            for lo, hi in (((m - 0.09, 0.056, 3.2), (m + 0.09, 0.078, 3.8)), ((m - 0.09, 0.054, 4.8), (m + 0.09, 0.059, 5.8))):
+                S.append(bar(tile, lo, hi, (84, 68, 58)))
+            for s in (-0.08, 0.08):
+                S.append(bar(tile, (m + s - 0.004, 0.056, bus.PLAT_Z), (m + s + 0.004, 0.074, 3.4), (58, 66, 72)))
+    return S + number_post(tile, 0.36, (120, 126, 130))
+
+
+SHELTERS = {"green": green, "steel": steel, "citylight": city_light}
+MODELS = {"plk_hlavni": clear(hlavni, (232, 235, 238)), "plk_can": clear(can, (150, 152, 150))}
+for _x in (False, True):
+    _e = "_bs" if _x else ""
+    MODELS["plk_city" + _e] = village(pl_post, None, "paving", _x)
+    for _n, _f in SHELTERS.items():
+        MODELS[f"plk_city_{_n}{_e}"] = village(pl_post, _f, "paving", _x)

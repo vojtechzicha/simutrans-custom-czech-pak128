@@ -1,0 +1,156 @@
+# Road stops of the Plzeňský kraj: the city stop of Plzeň (PMDP) and its bus stations
+# (tools/stoprender/plk_road.py), after photographs from Wikimedia Commons, 2026-12-22.
+# -L is the far kerb (north or west of the road), -P the near one, -BS has the shelter on the far kerb and the sign alone on the other.
+#
+# Sprites are generated: python tools/gen_stops.py station-road/plk-zastavky
+#                        [--only SPRITE] [--preview DIR]
+
+group: StationsPLK
+stretch: 1.8
+
+preview_vehicle: {sheet: ../../vehicle-bus/pmdp/sor_nb_12/sprites/pmdpcervenobila.png, row: 0, yoff: 0}
+
+objects:
+  - id: Stop-PMDP-Sign-L
+    sprite: pmdp-l
+    layouts: 8
+    generate: {model: plk_city, side: L}
+    name_en: "Plzeň city stop, post, left side"
+    name_cs: "Zastávka MHD Plzeň, označník, vlevo"
+    card: {name: "Plzeň city stop", place: "Plzeň", Side: "Left side", Shelter: "Post only"}
+    fields: {level: 2, enables_pax: 1, intro_year: 2000}
+
+  - id: Stop-PMDP-Sign-P
+    sprite: pmdp-p
+    layouts: 8
+    generate: {model: plk_city, side: P}
+    name_en: "Plzeň city stop, post, right side"
+    name_cs: "Zastávka MHD Plzeň, označník, vpravo"
+    card: {name: "Plzeň city stop", place: "Plzeň", Side: "Right side", Shelter: "Post only"}
+    fields: {level: 2, enables_pax: 1, intro_year: 2000}
+
+  - id: Stop-PMDP-Sign-BS
+    sprite: pmdp-bs
+    layouts: 8
+    generate: {model: plk_city_bs, side: L}
+    name_en: "Plzeň city stop, post, both sides"
+    name_cs: "Zastávka MHD Plzeň, označník, obě strany"
+    card: {name: "Plzeň city stop", place: "Plzeň", Side: "Both sides", Shelter: "Post only"}
+    fields: {level: 2, enables_pax: 1, intro_year: 2000}
+
+  - id: Stop-PMDP-Green-L
+    sprite: pmdp_green-l
+    layouts: 8
+    generate: {model: plk_city_green, side: L}
+    name_en: "Plzeň city stop, green shelter, left side"
+    name_cs: "Zastávka MHD Plzeň, zelený přístřešek, vlevo"
+    card: {name: "Plzeň city stop", place: "Plzeň", Side: "Left side", Shelter: "Green, bent roof"}
+    fields: {level: 4, enables_pax: 1, intro_year: 1995}
+
+  - id: Stop-PMDP-Green-P
+    sprite: pmdp_green-p
+    layouts: 8
+    generate: {model: plk_city_green, side: P}
+    name_en: "Plzeň city stop, green shelter, right side"
+    name_cs: "Zastávka MHD Plzeň, zelený přístřešek, vpravo"
+    card: {name: "Plzeň city stop", place: "Plzeň", Side: "Right side", Shelter: "Green, bent roof"}
+    fields: {level: 4, enables_pax: 1, intro_year: 1995}
+
+  - id: Stop-PMDP-Green-BS
+    sprite: pmdp_green-bs
+    layouts: 8
+    generate: {model: plk_city_green_bs, side: L}
+    name_en: "Plzeň city stop, green shelter, both sides"
+    name_cs: "Zastávka MHD Plzeň, zelený přístřešek, obě strany"
+    card: {name: "Plzeň city stop", place: "Plzeň", Side: "Both sides", Shelter: "Green, bent roof"}
+    fields: {level: 4, enables_pax: 1, intro_year: 1995}
+
+  - id: Stop-PMDP-Steel-L
+    sprite: pmdp_steel-l
+    layouts: 8
+    generate: {model: plk_city_steel, side: L}
+    name_en: "Plzeň city stop, steel shelter with a glass roof, left side"
+    name_cs: "Zastávka MHD Plzeň, ocelový přístřešek se skleněnou střechou, vlevo"
+    card: {name: "Plzeň city stop", place: "Plzeň", Side: "Left side", Shelter: "Steel, glass roof"}
+    fields: {level: 4, enables_pax: 1, intro_year: 2015}
+
+  - id: Stop-PMDP-Steel-P
+    sprite: pmdp_steel-p
+    layouts: 8
+    generate: {model: plk_city_steel, side: P}
+    name_en: "Plzeň city stop, steel shelter with a glass roof, right side"
+    name_cs: "Zastávka MHD Plzeň, ocelový přístřešek se skleněnou střechou, vpravo"
+    card: {name: "Plzeň city stop", place: "Plzeň", Side: "Right side", Shelter: "Steel, glass roof"}
+    fields: {level: 4, enables_pax: 1, intro_year: 2015}
+
+  - id: Stop-PMDP-Steel-BS
+    sprite: pmdp_steel-bs
+    layouts: 8
+    generate: {model: plk_city_steel_bs, side: L}
+    name_en: "Plzeň city stop, steel shelter with a glass roof, both sides"
+    name_cs: "Zastávka MHD Plzeň, ocelový přístřešek se skleněnou střechou, obě strany"
+    card: {name: "Plzeň city stop", place: "Plzeň", Side: "Both sides", Shelter: "Steel, glass roof"}
+    fields: {level: 4, enables_pax: 1, intro_year: 2015}
+
+  - id: Stop-PMDP-CityLight-L
+    sprite: pmdp_citylight-l
+    layouts: 8
+    generate: {model: plk_city_citylight, side: L}
+    name_en: "Plzeň city stop, dark shelter with a poster, left side"
+    name_cs: "Zastávka MHD Plzeň, tmavý přístřešek s plakátem, vlevo"
+    card: {name: "Plzeň city stop", place: "Plzeň", Side: "Left side", Shelter: "Dark, poster"}
+    fields: {level: 4, enables_pax: 1, intro_year: 2010}
+
+  - id: Stop-PMDP-CityLight-P
+    sprite: pmdp_citylight-p
+    layouts: 8
+    generate: {model: plk_city_citylight, side: P}
+    name_en: "Plzeň city stop, dark shelter with a poster, right side"
+    name_cs: "Zastávka MHD Plzeň, tmavý přístřešek s plakátem, vpravo"
+    card: {name: "Plzeň city stop", place: "Plzeň", Side: "Right side", Shelter: "Dark, poster"}
+    fields: {level: 4, enables_pax: 1, intro_year: 2010}
+
+  - id: Stop-PMDP-CityLight-BS
+    sprite: pmdp_citylight-bs
+    layouts: 8
+    generate: {model: plk_city_citylight_bs, side: L}
+    name_en: "Plzeň city stop, dark shelter with a poster, both sides"
+    name_cs: "Zastávka MHD Plzeň, tmavý přístřešek s plakátem, obě strany"
+    card: {name: "Plzeň city stop", place: "Plzeň", Side: "Both sides", Shelter: "Dark, poster"}
+    fields: {level: 4, enables_pax: 1, intro_year: 2010}
+
+  - id: Bus-Plzen-Hlavni-L
+    sprite: hlavni-l
+    layouts: 8
+    generate: {model: plk_hlavni, side: L}
+    name_en: "Plzeň Hlavní nádraží bus terminal, white roof, left side"
+    name_cs: "Terminál Plzeň, Hlavní nádraží, bílá střecha, vlevo"
+    card: {name: "Plzeň Hlavní nádraží bus terminal", place: "Plzeň", Side: "Left side", section: "Bus stations"}
+    fields: {level: 6, enables_pax: 1, intro_year: 2017}
+
+  - id: Bus-Plzen-Hlavni-P
+    sprite: hlavni-p
+    layouts: 8
+    generate: {model: plk_hlavni, side: P}
+    name_en: "Plzeň Hlavní nádraží bus terminal, white roof, right side"
+    name_cs: "Terminál Plzeň, Hlavní nádraží, bílá střecha, vpravo"
+    card: {name: "Plzeň Hlavní nádraží bus terminal", place: "Plzeň", Side: "Right side", section: "Bus stations"}
+    fields: {level: 6, enables_pax: 1, intro_year: 2017}
+
+  - id: Bus-Plzen-CAN-L
+    sprite: can-l
+    layouts: 8
+    generate: {model: plk_can, side: L}
+    name_en: "Plzeň central bus station, gabled roofs, left side"
+    name_cs: "Plzeň, Centrální autobusové nádraží, lomené střechy, vlevo"
+    card: {name: "Plzeň central bus station", place: "Plzeň", Side: "Left side", section: "Bus stations"}
+    fields: {level: 6, enables_pax: 1, intro_year: 1978}
+
+  - id: Bus-Plzen-CAN-P
+    sprite: can-p
+    layouts: 8
+    generate: {model: plk_can, side: P}
+    name_en: "Plzeň central bus station, gabled roofs, right side"
+    name_cs: "Plzeň, Centrální autobusové nádraží, lomené střechy, vpravo"
+    card: {name: "Plzeň central bus station", place: "Plzeň", Side: "Right side", section: "Bus stations"}
+    fields: {level: 6, enables_pax: 1, intro_year: 1978}
