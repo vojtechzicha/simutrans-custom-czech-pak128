@@ -3481,3 +3481,562 @@ rodom_6	Family house 6	Rodinný dům 6
 rodom_7	Family house 7	Rodinný dům 7
 rodom_8	Family house 8	Rodinný dům 8
 rodom_9	Family house 9	Rodinný dům 9
+# City buildings whose English text is a description (a joke, mostly): translated freely
+COM_00_01		Jesle a školka, kde si malé děti hrají a spí, zatímco jsou rodiče v práci. Občas je odtud slyšet křik, většinou je to ale milé a klidné místo plné smíchu a sladkých snů. Děti se tu učí i první písmenka a počty.
+COM_00_02		Přátelská kavárna známá svými půlmetrovými sendviči. Majitel svůj tajný recept nechce prozradit, povídá se ale, že si bylinky pěstuje doma na zahrádce.
+COM_00_03		Hnědý prášek, malá kavárna. Dá se tu posedět venku, poklábosit s přáteli a vychutnat si místní kávu. Jen kdyby výfukové plyny z ulice nebraly lidem chuť.
+COM_00_04		Dodávky přestrojené za obyčejný rozvoz plenek. Tyhle špičkové sledovací vozy projedou i nejpřísnější ostrahou školky.
+COM_00_05		Starou hospodu vlastní syn irských přistěhovalců. Schází se tu místní irská komunita, vypráví příběhy ze staré vlasti a pije nesmírné množství Guinnessu v přesvědčení, že "Guinness ti dělá dobře".
+COM_00_06		Obchod s rádii "Dobrý zvuk". Asi vás nepřekvapí, že prodává hlavně rádia: malá i velká, černá i bílá, stolní i přenosná. Majitel s velkými předními zuby vypadá jako hlodavec, a tak mu nikdo neřekne jinak než radiokřeček.
+COM_00_07		Květinářství "Přirozená krása". Nejlepší místo, kde koupit květináč na okno, sazenice na zahradu nebo kytici pro někoho milého. Slibují, že květiny budou vždy čerstvé a dlouho vydrží. Majitel je pěstuje v patře pod umělým světlem.
+COM_00_08		Vybraná orientální restaurace s výhledem do krásné japonské zahrady. Hosté často postávají na lávce, uchváceni tou nádherou.
+COM_00_09		Krásný malý domek, který připomíná středověkou krčmu. Majitel ho tak zařídil, protože tu (nebo na zahradě) rád sedává s přáteli u studeného piva. Živí se půjčováním koňského povozu okolním firmám.
+COM_00_10		Dům obložený červenými cihlami.
+COM_00_11		V domě je zverimex, který se zaměřuje na roztomilá koťátka a štěňátka. V horním patře bydlí majitel s manželkou, 13 psy a 27 kočkami, kteří si tu celý den pokojně hrají.
+COM_00_12		Dole v domě má Mandy své koloniály. V levé části prodává vše k jídlu a pití, v pravé ostatní zboží. Byt ve druhém patře je tajným doupětem místních hráčů pokeru.
+COM_00_13		Když je hezky, můžete si dát oběd na horní terase tohoto pěkného hostince. Když není, fouká sem vítr z čističky na konci ulice a chuť vás přejde.
+COM_00_14		Potřebujete "zvláštní" dárek pro někoho, koho máte "opravdu" rádi? Tady najdete takové, po kterých vás už "kamarád" nikdy nepozve!
+COM_00_15		Pod pestrými markýzami v přízemí sídlí klenotnictví a pekařství. V horních patrech jsou levné kanceláře odborníků pochybné pověsti.
+COM_00_16		Lékárna "Prášek proti neduhu" prodává všechno možné zdravotnické zboží, od nejrůznějších pilulek a léků až po obvazy a dřevěné nohy.
+COM_00_17		Eugenovy módní oděvy jsou místem, kde se nejnovější móda prodává za rozumné ceny.
+COM_00_18		Chateaux Touche je báječný penzion. V Chazově průvodci romantickými úniky a místy, kde se na vás usměje štěstí, dostal pět hvězdiček.
+COM_00_19		Obchod s oděvy vede bývalý zahradník. Zajímavá otázka: proč si právě tady kupuje obleky tolik tajných agentů? Není to podezřelé?
+COM_00_21		Parkoviště je skrýší gerontokratického gangu. V tomto velmi neobvyklém spolku se sdružují staré dámy, kterým se nelíbí, jak to ve městě vypadá. Scházejí se o půlnoci a zbytek noci burácejí okolními ulicemi na pancéřovaných motorových vozíčcích. Ozbrojeny holemi a berlemi nemilosrdně zmlátí každého opilého výrostka, který je cestou z hospody potká. Díky nim tu skoro nenajdete graffiti.
+COM_00_22		Administrativní budova
+COM_00_60		Výšková budova
+COM_01_01		Prodejna ryb
+COM_01_13		Ryby a tága je nejlepší rybí restaurace s kulečníkem v celém Simulandu. Mnozí rádi jedí venku na horní terase, jiní raději uvnitř, kde mohou sledovat kulečníkový turnaj.
+COM_01_15		Obytný dům s obchody
+COM_01_18		Budova převlečená za kostel kdysi sloužila rituálním obětem. Místní čarodějnice se tu o Halloweenu scházejí dodnes.
+COM_01_19		Za dveřmi tohoto domu objevíte hračky, jaké jste ještě neviděli! Obchod prodává jen ty nejlepší modely vláčků z celého světa a zná ho celé město.
+COM_01_21		Administrativní budova
+COM_01_23		Administrativní budova
+COM_01_28		Vyrábějí se tu vodní čerpadla. Firma je široko daleko známá tím, jak dobře se chová ke svým dělníkům. Platy jsou sice podprůměrné, ale lidé tu přesto pracují rádi.
+COM_01_29		Schody na boku domu vedou k nikomu jinému než k soukromému detektivovi Archibaldu Lillyhammerovi. Možná znáte jeho televizní reklamu: "Najde kohokoli kdekoli (nebo vám vrátí peníze)". Archie už ale neříká, že víc vydělá na lidech, které najde a kteří najít být nechtějí.
+COM_01_35		Místní úřadovna Tajné národní elitní agentury znalostí. Její agenti často odposlouchávají váš telefon nebo se hrabou ve vašich odpadcích a hledají státní tajemství.
+COM_01_36		V budově sídlí několik advokátních kanceláří, reklamní agentura a nejméně tři pojišťovny. Nejznámější je ale velkou vlajkou, která o státních svátcích vlaje na střeše.
+COM_01_47		Výšková budova
+COM_01_52		Kéž by projektanti nebyli takoví nadšenci do zdraví... Nepostavili tu výtahy, takže do každého patra musíte po schodech. Ve dveřních pantech jsou silné pružiny, abyste si zacvičili. A nejhorší je, že v jídelně mají jen proteinové koktejly a tofu burgery.
+COM_01_60		Výšková budova
+COM_03_28		Kanceláře v tomto domě byly tak obrovské a zájem tak malý, že se ředitelé v prázdných prostorách ztráceli. Majitel tedy nechal dům o jednu zeď zmenšit. Nápad přilákal tolik zájemců, že se rozhodl postavit další takový dům. Dávejte pozor, kde se objeví.
+COM_05_01		Nejoblíbenější klub v okolí. Zajímavé je, že podává jen balenou vodu a zdravou výživu. Ještě že hosty víc než jídlo zajímá živá hudba.
+COM_05_02		Tohle je parkoviště. Na co se ptáte? Je na něm snad něco nejasného?
+COM_05_03		Malá čajovna U vroucí konvice je skvělé místo na schůzku. Vůně dobrého čaje, orientální hudba a tlumené světlo tu vytvářejí příjemnou romantickou atmosféru.
+COM_05_04		Malý obchod prodává kola a sportovní potřeby. Než vyrazíte na jakékoli závody, musíte se tu zastavit.
+COM_05_05		Obchod s přezdívkou "Opékárna" prodává a opravuje mikrovlnné trouby a topinkovače. Nic jiného tu nedělají.
+COM_05_06		Butik "Vypadej dobře". Nejlepší místo, kde utratit měsíční plat, abyste vypadali skvěle! Možná ale máte pro své peníze lepší využití. Asi proto se tu prodavačka cítí tak osaměle a kouká do prázdného obchodu.
+COM_05_07		Část chodníku vyhrazená k parkování. Bývá tu plno, protože v rostoucím městě se parkuje čím dál hůř. Radnice uvažuje o parkovacích automatech.
+COM_05_08		Bowlingová herna vypadá jako příjemné místo pro celou rodinu. Ve skutečnosti se tu ale schází nechvalně známá zločinecká organizace.
+COM_05_09		Lékárna, kam si chodíte pro drogy, ale jen pro ty povolené. Aspoň to tvrdí lístek na dveřích.
+COM_05_10		Kasino "Přijď o kalhoty". Nahý tu sice nikdo nepobíhá, ale podle smutných tváří odcházejících hostů poznáte, že jediný šťastný člověk tu bude majitel. Proč sem vlastně vůbec někdo chodí?
+COM_05_11		Stará administrativní budova, kde sociální služby pořádají programy pro městskou mládež. Učí ji správně se rozhodovat, třeba kterou budovu vyhodit do vzduchu nebo které auto ukrást.
+COM_05_12		Budova stojí vysoko nad zemí, aby ji nezatopila povodeň. Jenže v Simutransu povodně nejsou, a tak se dole parkuje.
+COM_05_13		Hotel "Pronajmi si postel". Je levný, a tak bývá většinou plno. Přepych nečekejte, ale aspoň máte pokoj se sprchou a záchodem. (Sprcha ovšem může být rozbitá a záchod špinavý, brrr!)
+COM_05_15		Joeův modelářský obchod je ve městě jedničkou na dálkově řízené modely. Od prodejny aut až po prodejnu letadel (v podobě řídicí věže) tu najdete prvotřídní modely i stavebnice a rady odborníků, co s nimi.
+COM_05_16		Místní mládež se v téhle vodárenské věži často koupe. Jestli ji při tom zastihnete, počkejte s pitím pár hodin, než se voda vymění... nebo aspoň dokud nepřestane být nažloutlá.
+COM_05_17		Kino Movie Drome je oblíbené u mladých, kteří sem chodí na nejnovější filmy. Lístky ať si ale dobře hlídají, uvaděč totiž rád vyhazuje lidi.
+COM_05_18		V budově bez oken je místní kino "Buffalo Bill", nejlepší místo, kde strávit večer. Při filmu ale raději moc nepijte. Záchody jsou víc než špinavé a někteří návštěvníci dokonce riskují a chodí ven. Fuj!
+COM_05_19		Sídlo firmy TechnoTrouba. Školí jedince technikou nepolíbené v tom, jak ovládat dálkový ovladač, zapnout počítač a nastavit hodiny na videu.
+COM_05_20		Budova je plná levných kanceláří. Nenabízí pohodlí, přepych ani reprezentaci. Jestli ale jen potřebujete místo k práci, je to dobrá volba. Najdete tu spoustu přátel a každý pátek večer i nějakou spontánní oslavu.
+COM_05_21		Nehody jsou v Simulandu díky skvěle promyšlené dopravě nesmírně vzácné. Když k nějaké přece jen dojde, je dobré vědět, že vás sanitka za pár minut doveze do téhle špičkové nemocnice.
+COM_05_22		Když nemůžete zaparkovat na ulici, v těchto garážích to určitě půjde. Zaplatíte nehorázné ceny, jeden kredit za hodinu. Ale co jiného můžete dělat? Na výběr nemáte.
+COM_05_23		Původně přízemní budova s otevřeným dvorem získala svůj neobvyklý vzhled, když poptávka po kancelářích v centru přinutila majitele přistavovat.
+COM_05_24		Hotel je velmi čistý, udržovaný a také velmi levný. Zájem je tak velký, že k šesti stovkám kójí o rozměrech 1 x 11 metrů přidali nejen osm vikýřů s výhledem z okna a půlmetrem nad hlavou navíc, ale i čtyři houpací sítě na každé straně pro dobrodruhy, kteří mají rádi život pod širým nebem.
+COM_06_01		V téhle kavárně se rádi scházejí staří pánové. Káva je špatná a jídlo ještě horší, ale oni sem stejně chodí jen mluvit o počasí a o starých zlatých časech.
+COM_06_02		Parkoviště zdarma. Většinou je to dobré místo, kde nechat auto, když jdete do okolních obchodů. Ale pozor, nenechávejte v něm nic cenného!
+COM_06_03		Koncert kapely MHz Megaband pod širým nebem. Zastavte se a poslouchejte. Budete nadšení. Sousedé nadšení nejsou, ani se jim to nelíbí, přímo to nenávidí!
+COM_06_04		V autodílně Veselý Rogr vám za čtvrt hodiny vymění olej a promažou podvozek. Za hodinu tu obslouží přes dvanáct aut po 19,95 kreditu, takže je majitel Roger opravdu, ale opravdu veselý.
+COM_06_05		Zubař MUDr. Al Bolest má svou práci v ordinaci Bílé perličky opravdu rád. A jak říkají Anonymní masochisté odvedle: "Trocha Bolesti vám vykouzlí úsměv."
+COM_06_06		U Žluté taxislužby může řídit taxík každý. Stačí osmihodinový kurz, kde se naučíte vyhýbat prázdným ulicím, nerozumět pokynům v několika jazycích a hlavně vypadat naprosto klidně, i když nemáte ponětí, kam jedete.
+COM_06_07		Na tomhle parkovišti v centru je legrační, že se auta musí na místo dotlačit bokem.
+COM_06_09		Tohle vězení je menší než ostatní. Sem putují slavní lidé, když spáchají zločin. Ale nebojte se, celebrity tu mají velké cely a manželské postele.
+COM_06_10		Co byla policie zprivatizována, objevují se tahle vězení na každém rohu.
+COM_06_12		Autodílnu vlastní místní šéf podsvětí. Hodně aut dovnitř vjede, ale jen pár jich vyjede. Zbytek rozřežou a odvezou za hranice jako použité díly.
+COM_06_13		Ve velkém holičství je pořád plno, atmosféra je tu ale úplně jiná než v těch menších.
+COM_06_14		U Džejsího seženete to nejlepší pro svého koně, postroje i krmení. Vpředu stojí vůz, na kterém před víc než dvěma sty lety přijeli Džejsího předkové.
+COM_06_16		Vodárenskou věž postavilo město. Kvůli větším nádržím ji moc nepotřebovalo, ale městská mládež potřebovala místo pro své podpisy a graffiti. Voda už v ní není a schází se tu místní gang "tekutásmrt".
+COM_06_17		Jak roste město, roste i Burgeroo's. Tohle je "Burgeroo's číslo dvě".
+COM_06_18		Když nahlédnete oknem do téhle budovy, uvidíte jednoho z členů týmu Simutransu při každodenní práci. Hádejte, kdo to je a co dělá...
+COM_06_19		V Pamětní nemocnici Lou Neh Bena si pacienti dovedou najít zábavu. Zrovna včera soutěžili na oddělení C o nejhezčí hrad z bramborové kaše. Sarah málem vyhrála, ale neodolala a nacpala si své dílo do nosu.
+COM_06_20		Sídlo světoznámé cukrárenské firmy Super Sweet, která vyrábí Lamželezo, nejtvrdší bonbon na světě, a Kazozub, nejlepivější karamelu na trhu. Hned vedle je zubař. Vydělává spoustu peněz.
+COM_06_21		Studia kabelové a satelitní televize Domácí nákupní síť. Kdykoli ji zapnete, najdete něco, co prostě musíte mít, co ale nejspíš nikdy nepoužijete, a vždycky za naprosto nejnižší cenu.
+COM_06_22		Další ošuntělá výšková budova s nekonečnými řadami dveří. Každé patří nějaké malé firmičce, která o vlastním sídle nemůže ani snít.
+COM_06_26		Kdysi to byl obytný dům. Životní úroveň ale stoupla a v betonových bytech už nikdo bydlet nechce, tak z nich udělali kanceláře. Pořád mají vlastní kuchyň a koupelnu, takže zaměstnanci ušetří, když si oběd uvaří sami.
+COM_06_27		V betonové budově jsou docela průměrné kanceláře. Pohodlí nečekejte, ale na základní věci, jako je fungující výtah a čisté záchody, se spolehnout můžete. Ach ne, výtah se právě zasekl! A co je to za pach?
+COM_06_30		Mrazírny Jummi Yammi vyrábějí hotová mražená jídla. Většinou je neprodávají lidem přímo, ale vozí je do restaurací po celém městě. Divíte se, proč jídlo všude chutná stejně a proč je ve městě málo koček? Tohle může být odpověď.
+COM_06_31		Potřebujete kancelář, která vaši firmu důstojně zastoupí? Tahle budova je dobrá volba. Za slušnou cenu dostanete automatické skleněné dveře, recepci, výtahy, každodenní úklid i stravování.
+COM_06_32		V barevné budově sídlí městské kongresové centrum a bleší trh. Většinou tu potkáte spoustu psů.
+COM_06_33		Hotel Deluxo, proslulý bazénem na střeše, nabízí pětihvězdičkové ubytování všem, kdo si mohou dovolit žít v přepychu. Pokud na to máte, pobyt si náramně užijete.
+COM_06_34		V hotelu s kongresovým centrem se loni sešla Společnost proti týrání trávníků a příbuzné okrasné zeleně. Hotel si omylem na stejný den objednal sekání trávy. Při následné výtržnosti byl pozemek udupán na kaši. Od té doby tu vyrostl jen tenhle jediný strom.
+COM_06_35		Tuhle budovu jste nejspíš nedávno viděli ve zprávách. Osamělý střelec se tu pokusil zastřelit svého bývalého šéfa a kolegy. Na městské policejní stanici ale naštěstí nosí do práce zbraň skoro každý, takže ho rychle zneškodnili.
+COM_06_36		Historie téhle zvláštní věže je dlouhá (a také zvláštní). Vznikla koncem padesátých let, kdy vláda uvažovala o mezinárodním letišti. Velikášský starosta naštěstí musel kvůli nepokojům odejít a řídicí věž, první stavba letiště, zůstala nedokončená ve výšce devíti pater, bez posledních tří pater a kabiny. Takovou obludu nikdo nechtěl. Nakonec tu hromadu cihel koupily plynárny, dvě patra strhly a z materiálu postavily dvě řady kanceláří. Každou neděli je věž otevřená návštěvníkům, kteří se přijdou podívat na město. Majitelé ostatních domů totiž nemají rádi, když jim lidé chodí po střeše.
+COM_06_37		V budově sídlí několik různých profesí, třeba zubař MUDr. Bolest nebo účetní firma Kličky a spol. Známá je ale hlavně díky ordinaci MUDr. Dre Kuly, proslulého odborníka na krev.
+COM_06_38		Každá kancelář tu má balkon, protože když se dům stavěl, vedla ulicí pod ním trasa slavnostních průvodů. Dnes jsou prázdné balkony oblíbeným odkladištěm holubího trusu.
+COM_06_39		Někdo se nešťastně pokusil tenhle nudný věžák ze šedesátých let vylepšit růžovým nátěrem. Nepomohlo to. Takové domy se tehdy stavěly, aby bylo rychle kde bydlet, a teď jsou z nich levné kanceláře.
+COM_06_40		Černou budovu navrhli studenti architektury z místní školy. Až po dokončení se zjistilo, že student, který měl na starosti záchody, byl šprýmař. Stěny mezi pánskými a dámskými jsou akusticky navržené tak, aby každý zvuk desetkrát zesílily.
+COM_06_41		Trojúhelníkový tvar je aerodynamičtější a omezuje průvan mezi budovami. Inspiroval ho mladý Skot, který se trochu nastydl, když mu vichřice zvedla kilt.
+COM_06_42		Nejvyšší patro patří nejposlouchanějšímu hitovému rádiu ve městě. Zaručuje, že reklamy nezaberou víc než dvacet devět minut z hodiny, že za pět hodin nezahraje stejnou píseň víc než desetkrát a že nebude mluvit do začátku každé písničky. Pokud to nedodrží, vyhrává 51. volající laciný pytel cetek.
+COM_06_43		Majitel se tváří, že tu má hezkou čistou administrativní budovu, ve skutečnosti ale prodává tvory, které mnoho lidí nemá v lásce: hady, žáby, hmyz a to, čím se živí (krysy, pavouky...).
+COM_06_44		V horních dvou patrech jsou nahrávací studia SmaShitz. Svá alba tu nahrává metalová punkrapová skupina Loud Noize. Studia podporují i country zpěváka Clefa Chena ze Singapuru.
+COM_06_45		Sídlo výrobce barev. Kupodivu jediné barvy, které nevyrábí, jsou fialová a žlutá.
+COM_06_46		Drahé a pohodlné kanceláře s vlastní klimatizací a spalovnou odpadu.
+COM_06_47		V budově nejen sídlí oblastní pobočka výrobce slavné stavebnice "LAGO", ona je z ní i postavená. Ano, 50 stavitelů na ní pracovalo 10 000 hodin a spotřebovalo 15 764 992 kostek. Vypadá skvěle a slouží dobře. Jen kdyby ty děti přestaly krást kostky ze základů, než se zřítí.
+COM_06_48		Čokoládovna Hehim. Třináct pater lahodných čokoládových dobrot, na které se sbíhají sliny.
+COM_06_49		Ano, jsou to dvě nespojené budovy. Při stavbě se totiž ukázalo, že přes pozemek kdysi vedla hojně užívaná historická pěšina. Po letech soudních sporů o její význam to stavitelé vzdali a postavili dům kolem ní.
+COM_06_50		Autor téhle věže byl velmi chytrý. Věděl, že v každé kanceláři je pár lidí, které nikdo nemá rád, a tak čtyři z nich dostali vlastní patro. Potíž je v tom, že cestou nahoru musí projet kolem všech ostatních.
+COM_06_52		Díky realitní bublině se domy bourají a znovu stavějí tak rychle, jak se stíhají kupovat a prodávat. Nikdo neví, kdy bublina praskne, a tak všichni vydělávají, dokud nezůstanou bez koruny. Takových budov ještě přibude.
+COM_06_53		V místní herně se uzavírají sázky na to, kdy bude tahle stavba hotová. Hráči ale nevědí, že se majitel herny domluvil se stavaři, aby ji dokončili v den, na který nikdo nevsadil. Nevyhraje nikdo a všechny peníze zůstanou majiteli.
+COM_06_54		Solární panely na střeše pokryjí celou spotřebu elektřiny v budově. Aspoň to sliboval prodejce. Zapomněl jen dodat, že musí být připojené k místní síti, odkud pochází 99 procent proudu.
+COM_06_55		Budova je plná kanceláří a v horních patrech má byty pro ty, kdo dojíždějí z daleka.
+COM_06_56		Obchodní dům a fitness centrum s běžeckou dráhou pod širým nebem v pátém patře. Ve stejném patře je i bar a gril Nebeská těla, kam na oběd rádi chodí obchodníci. Každý box má okno, takže se dá sedět a dívat, jak ti zdravější běhají kolem.
+COM_06_57		Budova odolá každé katastrofě. Kvůli povodním stojí na pilířích a každý z nich je navržený tak, aby vydržel zemětřesení. Pro případ požáru nebo krachu na burze jsou na spodním patře nafukovací vaky, které zachytí lidi skákající shora.
+COM_06_59		Výšková budova ve funkcionalistickém stylu. Všimněte si, že se architekt nebál kombinovat barvy a materiály. Výsledek jeho práce je víc než zajímavý.
+COM_06_60		Balkony byly velkým lákadlem téhle budovy. Než se v nejvyšším patře otevřela škola pro klauny. Kdo teď vyjde na balkon, riskuje zásah plivancem nebo balonkem s vodou.
+COM_07_01		Malé železářství je jedním z těch, které přežily konkurenci velkých hobbymarketů. Zjevně nabízí něco zvláštního. Možná je to ta hezká dívka za pultem, kdo ví?
+COM_07_02		První otáčecí billboard ve světě Simutransu. Sponzoruje ho Burgeroo's, domov slavných "padlých oblouků", a Rozum Chtic Uzlík, proslulý český sexuolog.
+COM_07_03		Do Burgeroo's Junior se chodí objednat jídlo a snědí ho venku. Děti to tu milují, protože je vedoucí nechává kreslit na zdi obrovské hamburgery.
+COM_07_04		Potřebujete traktor nebo sekačku? Nebo díly na opravu té staré? Přijďte k Patrikovi z venkova. A pamatujte, je to ten obchod, před kterým stojí všechny ty traktory!
+COM_07_05		Okresní knihovna nabízí nejen knihy a spoustu studijních materiálů, ale i pět počítačů s internetem pro veřejnost. Často tu potkáte pár nadšenců do Simutransu, kterým doma nefunguje počítač a kteří si jdou pro svou denní dávku.
+COM_07_09		Do útulku si mnoho lidí přichází pro zvířátko. Bohužel ještě víc jich sem nechtěná zvířata odkládá. V okolních městech se naštěstí najdou lidé, kteří těm přebytečným dají hezký domov.
+COM_07_13		Firma se jmenuje "Traktory, to jsme my". Mají je všude, dokonce i na střeše. Prodají se ale hned, jak si je majitel srovná podle svého. Někdo musí kupovat spoustu traktorů!
+COM_07_14		Na farmářském trhu prodávají místní zemědělci úrodu přímo lidem. Oni si přivydělají a lidé mají čerstvé jídlo levněji než v supermarketu.
+COM_07_17		Jak roste město, roste i Burgeroo's. Tohle je "Burgeroo's, gurmánský zážitek". Dole si objednáte běžné hamburgery s hranolky, nahoře podávají steaky s pečenými bramborami.
+COM_07_20		V těchto kancelářích pracuje asi třicet novinářů, kteří pátrají a píší pro list "Simutrans Daily World". Vychází v nákladu 500 000 výtisků v tiskárnách po celé zemi.
+COM_08_01		Přepravovat lidi balonem se hráčům asi nevyplatí, ale prohlédnout si tak město je zábava.
+COM_08_32		Bydlí tu jedna malá rodina, v přízemí. Když se město rozrostlo a skoupilo sedlákovi půdu, koupil si tenhle dům a hospodaří dál uvnitř. Svítí tu silné žárovky napájené ze solárních panelů na střeše. Vzadu v přízemí je i malý trh, kde prodává úrodu přímo lidem.
+COM_08_33		Bazén na střeše a krytý tenis jsou jen část toho, co tenhle pěkný hotel nabízí. Kdo má náladu, může si pod klenbou vstupní haly skočit i bungee jumping.
+COM_08_37		Barevná dvojčata, kanceláře Národního statistického ústavu. Jestli vás statistika nezajímá, možná vás zaujme jejich příběh. Během stavby vyšlo najevo, že inženýři a architekti udělali pár chyb v základních počtech a dům vyšel skoro o třetinu menší. Naštěstí se stavělo z panelů, takže o dva metry vedle postavili další, velmi podobný. Jenže udělali další chybu a na druhou sadu panelů nezbyla krémová barva! Jeden z dělníků chtěl zabránit dalšímu průšvihu a použil červenou. Když stála dvě patra, přijel rozzlobený ředitel ústavu a trval na krémové. Nešťastného dělníka na uklidněnou hned vyhodili. Musíte ale uznat, že teď, když jasná červená za pár let trochu ztmavla, to vypadá docela hezky...
+COM_08_38		Budovu si pro své kanceláře postavila firma SimuElectronics. Vybavila ji vší novou elektronikou, aby to byla nejmodernější administrativní budova na světě. Elektroniku ale bohužel zapomněla obnovovat, a tak je teď celá budova zastaralá.
+COM_08_39		Slavný motocyklový kaskadér chtěl přeskočit z téhle budovy na sousední. Právě když opustil okraj střechy, změnila se budova, na kterou měl dopadnout, ve staveniště a on prorazil zeď té další. Měl štěstí: ze staveniště se mezitím stala nemocnice.
+COM_08_40		Unron Tower je sídlem petrochemického obra Unron. Málokdo ale ví, že tu sídlí i ekologičtí aktivisté Zachraňme moře. Když někde unikne ropa z tankeru, zaměstnanci obou se často perou ve výtazích.
+COM_08_60		Přemýšleli jste někdy, kdo řídí jednosměrná a obousměrná návěstidla na trati? Každé návěstidlo má v téhle budově svého člověka. Když uvidí vlak v traťovém oddílu, rychle mačká tlačítka, aby návěstidla varovala ostatní vlaky.
+COM_09_18		Římský chrám
+COM_10_01		Malý zverimex se snaží konkurovat obchodu s rybičkami, jenže ve vodních rostlinách jsou šneci a rybičky pořád umírají. Přesto se drží, protože kočku si u rybičkářů nekoupíte.
+COM_10_04		V moderním obchodě stojí všechno, co potřebujete, jen 1 kredit. Ale pozor, dostanete jen to, za co jste zaplatili!
+COM_10_11		Pyramida je ukázkou vlivu starověké architektury na moderní stavby. Přemýšlíte, co v ní je? Autoservis a prodejna aut! Proč asi potřebují zrovna takovou budovu?
+COM_10_12		Veřejnoprávní rádio. Vysílá každý den a mladí ho mají rádi, protože hraje moderní hudbu, kterou zná celý svět.
+COM_10_15		Moderní kanceláře patří firmě "Macrohard". Jsou plné programátorů, kteří se ze všech sil snaží vytvořit dokonalý operační systém.
+COM_10_16		Prodejna aut je výjimečná tím, že má předváděcí místnost i v patře. Majitel tak na stejném pozemku nabízí dvakrát tolik aut.
+COM_10_19		Nádherná malba na zdi je součástí programu na zkrášlení města.
+COM_10_21		Městská telefonní společnost tu má základnu svých opravářů. Kdykoli vám přestane fungovat telefon, zavolejte jim. Otázka je, jak jim zavoláte, když vám telefon nefunguje.
+COM_10_25		Lesklá skleněná budova je jednou z prvních, které jsou celé ze skla. Pochází z doby, kdy nikoho nenapadlo, že by se měla mýt, a tak na ní není lávka pro umývače. Ve skutečnosti se tedy zase tolik neleskne.
+COM_11_01		Místní obchod s rybičkami slouží simutranským akvaristům. Tropické ryby i vodní rostliny tu mají v dobré kondici, prodávají nejlepší vybavení a o víkendech pořádají kurzy péče o akvárium. Jediné, co nemají, jsou kočky.
+COM_11_15		Zmrzlinárna, která prodává ledová pokušení z celého světa, včetně mraženého suši a hluboce zmrazených párků na špejli...
+COM_11_29		Sídlo webhostingové firmy Jung-Wung. Jestli potřebujete levný webhosting, ptejte se tady. Někteří stánkaři zjevně povýšili z levného oblečení na levné webové služby. Doufejme, že nebudou tak špatné jako to oblečení.
+COM_11_33		Sídlo projektu SW (Sledování hvězd). Celá budova počítá data z radioteleskopů a družic a hledá sebemenší známku inteligentního života na Zemi. Zatím bez velkého úspěchu. Zdá se, že inteligenci nachází jen mezi hráči Simutransu!
+COM_11_41		Bláznivá zelená výšková budova je nejfuturističtější stavbou na světě. Je to zkouška technologií před stavbou "orbitálního výtahu", kterým se do vesmíru dostane kilogram skoro zadarmo. Materiály i technologie obstály: věž stojí navzdory svému tvaru, který byl moudře zvolen. Kdyby byla z obyčejné oceli nebo betonu, rozpadla by se za pár minut. Cena se ale vyšplhala příliš vysoko a velcí investoři odešli. Budeme si muset pár desítek let počkat, než někdo vymyslí levnější postup. Budova tu přesto zůstane a vědci na ní budou zkoumat, jak hypermateriály stárnou.
+COM_11_42		Základy nové administrativní budovy světové dopravní organizace
+COM_11_45		Nájemníci se už stěhují, budova je ale pořád ve výstavbě. Na jezírku vpředu bude vodopád a za ním restaurace.
+COM_11_46		Fairchildův grandhotel s kasinem je skvělým místem k odpočinku a také k tomu, abyste si ulevili od tíhy přeplněné peněženky. Určitě odtud odejdete s úsměvem na rtech.
+COM_11_48		V městském muzeu vědy s planetáriem najdete spoustu exponátů: měsíční horniny, dinosaury i sbírku strojů od doby kamenné po dobu počítačovou. Nejoblíbenější je ale každý pátek a sobotu večer laserová show s hudbou Pink Floyd.
+COM_11_49		Lidé si ji často pletou s městským odborem vědy, je to ale sídlo výzkumných laboratoří a televizních studií Převratné vynálezy. Bez ustání tu vyvíjejí nové výrobky pro teleshopping, bez kterých prý nemůžete žít a které stojí jen tři snadné splátky po...
+COM_11_50		Mnohonárodní expediční nepolitická meziplanetární asociace pro licencování naturalizovaných bytostí a suši bar popírá existenci čehokoli mimozemského, nic o tom neví a trvá na tom, že je to jen suši restaurace.
+COM_11_53		V budově sídlí advokátní kanceláře a ordinace. Pod ní se ale skrývá tajná základna superhrdiny Špalíka. Otvorem nahoře startuje se svým hoblíkoletem. Už to s ním mnohokrát vyšlo jen o třísku.
+COM_11_54		Ne, to nejsou tmavá skla, ale panely z uhlíkových vláken. Světlo dovnitř pouštějí modré polykarbonátové pásy. Stavba byla velmi drahá, pružné stěny se ale výborně hodí do oblastí se zemětřeseními.
+COM_11_55		Jedinečný vzhled budovy je ochrannou známkou papírny Tree Pulp Paper, málo známého vynálezce čtverečkovaného papíru. Firma si ho ale zapomněla patentovat, a tak musela kvůli autorským právům přebarvit okna na černo.
+COM_11_57		Když jeden jeřáb nestačí, je čas přivézt druhý. Práce jde dvakrát rychleji: jeden zvedá lehký materiál a druhý těžké kusy, jako jsou celé stěny a podlahy.
+COM_11_59		Celoskleněná budova je ve skutečnosti skleník s hydroponickou farmou. Pěstuje se tu spousta bylinek a zeleniny. Nejoblíbenější plodina ale láká zákazníky z celého světa. Kupodivu si všichni říkají "vole" a kvůli zvláštní oční vadě pořád mhouří oči.
+COM_12_01		V tomhle holičství vás dobře ostříhají a dozvíte se všechny novinky.
+IND_00_01		Malá budova na kopci je ideálním místem k dělání hluku. Tohle je Hlukárna, kam si lidé chodí dosyta zahlučet. Ale pozor, platí se při odchodu a nikde není napsáno, kolik to bude stát.
+IND_00_02		Stará budova je pila na uhlí. Už léta tu nevzniklo ani jediné prkno, takže sem raději dřevo ani uhlí nevozte.
+IND_00_05		Malá pekárna. Kdysi jich bylo hodně, dnes je ale levnější supermarkety připravují o živobytí.
+IND_00_06		Budete překvapeni, co se tu vyrábí: květináče! Ano, je to pravda.
+IND_00_10		Majitel pozemku se před časem rozhodl postavit dva sklady. Teď jsou hotové a čekají na zboží.
+IND_00_13		Jerryho autoservis je oblíbená síť opraven.
+IND_00_14		Malý pivovar. S obry, kteří vyvážejí do ciziny, se měřit nemůže, místní hospody ale dávají přednost svému pivu s jeho zvláštní chutí.
+IND_00_15		Tady se vyrábějí malá kolejová vozidla, než je pošlou do vašeho depa.
+IND_00_16		Majitel téhle firmy odmítl mluvit s naším agentem, takže vám Simutrans o budově nemůže nic dalšího sdělit. Je nám to velmi líto! (Ale hlavu vzhůru, Jerryho autoservis si tu nechává vyrábět díly.)
+IND_00_17		Budova vypadá opuštěně, ve skutečnosti ale patří další výnosné firmě. Jen nikdo neví, k čemu je ta obrovská nádrž na střeše.
+IND_00_18		Budova vypadá opuštěně, ve skutečnosti ale patří další výnosné firmě. Jen nikdo neví, k čemu je ta obrovská nádrž na střeše.
+IND_00_20		Továrna vyrábí různé plastové zboží. Nejoblíbenější je typické linoleum se vzorem šedého mramoru. Zájem je samozřejmě velký, takže se firma pořád rozrůstá.
+IND_00_21		Nikdo neví, co se v téhle budově děje. Někteří místní mají podezření, že se tu scházejí zločinci. Kdyby znali pravdu, utekli by hrůzou z města.
+IND_00_22		Továrna si bere zvířata, o která v městském útulku nikdo nestojí, a zkouší na nich výrobky. Když se majitele ptali, jak s tím může žít, odpověděl: "Jak jinak bychom zjistili, že vašim mazlíčkům bude naše krmivo chutnat, kdybychom ho nevyzkoušeli?"
+IND_00_24		Inženýři firmy N-Er-G zkoumají nová paliva a jejich náhrady. Jeden z mladších kvůli sázce vyvinul spolu s dietní sestrou z jídelny jídelníček, po kterém člověk vyrobí obrovské množství zvlášť silného metanu, a také stroj, který plyn zachytí ze vzduchu a vyrobí z něj dost elektřiny pro malý dům.
+IND_00_25		Továrna na žertovné předměty Smích Smíchů spotřebuje spoustu plastu. Vyrábí běžné zboží, jako jsou plastová psí hovínka, falešné zvratky, prdící polštářky a bzučáky do dlaně. Snaží se ale i o novinky, třeba vybuchující záchodové prkénko a okamžitě lepící zubní pastu.
+IND_00_28		Skartovací firma, která levně ničí dokumenty bank, nemocnic a dalších podniků pracujících s osobními údaji klientů. Rozřezaný papír se pak používá jako výplň do beden.
+IND_00_29		Firma v tomhle domě vyrábí nakládanou zeleninu. Tím je řečeno všechno, víc asi vědět nepotřebujete.
+IND_01_01		Nic moc se tu neděje, jen netrpěliví řidiči rozjezdili trávník, jak se tudy vyhýbají zácpám v ulicích. Tak zní jedna verze. Podle druhé je malý objekt ve skutečnosti vchodem do velkého podzemního komplexu, kde probíhá tajný vládní výzkum. A teď jsem to prozradil! Budovu tedy asi brzy strhnou a vchod postaví jinde.
+IND_01_03		Louka s krávami
+IND_01_04		Park
+IND_01_05		Budete překvapeni, co se tu vyrábí: gremlini! Ano, je to pravda.
+IND_01_06		Budete překvapeni, co se tu vyrábí: trpaslíci! Ano, je to pravda.
+IND_01_13		Budova je od nedávna na prodej. Uvidíme, jak dlouho to potrvá, než ji někdo koupí!
+IND_01_15		Nová představa kostela podle nové víry simupresbyteriánů. Víra je ale opravdu nová a vznikla ve starém skladu, takže zatím nemá mnoho stoupenců.
+IND_01_16		Větrný mlýn? Už ne. Teď je to parádní anglická hospoda, přestože tu po světové válce vařili čínští kuchaři čínská jídla.
+IND_01_20		Továrna vyrábí různé plastové zboží. Jako pobočka prosperující firmy se zaměřuje na velmi odlišné výrobky, třeba na průmyslové barvy nebo plexisklo.
+IND_01_29		Starý dům, ve kterém bydlí starý bohatý lakomec. Lepší časy pamatuje už jen auto.
+IND_01_30		Mýdlo potřebuje každý, kdo nechce být jako středověký člověk.
+IND_01_35		V budově jsou malé kanceláře desítek firem. Prostor se tu pronajímá po kójích za velmi nízkou cenu, takže si ho mohou dovolit i malé firmy.
+IND_01_36		Továrna je jedním z největších znečišťovatelů, protože pálí nekvalitní uhlí. Její jméno je synonymem kyselých dešťů a lidé v okolí ji opravdu nenávidí.
+IND_01_37		Továrna je jedním z největších znečišťovatelů, protože pálí nekvalitní uhlí. Její jméno je synonymem kyselých dešťů a lidé v okolí ji opravdu nenávidí.
+IND_02_03		Kukuřičné pole
+IND_02_04		Lesní školka
+IND_05_01		Stará kovárna je pořád vedená jako průmyslový objekt, zavřela ale už před dávnými lety a z jejích zbytků vznikla tahle chata.
+IND_05_04		Nápadný objekt, ve kterém se skladuje plyn pro okolní domácnosti. Pozor, nevstupovat s ohněm!
+IND_05_05		Voda se sem čerpá a chladí těsně nad bod mrazu. Potom putuje do okolních budov, aby je v létě chladila.
+IND_05_06		V budově byste našli dva soustruhy a tlustého starého mistra, který učedníky pořád nutí víc makat.
+IND_05_07		Továrna zpracovává nejtěžší složky ropy. Výsledkem je materiál na nové silnice, asfalt.
+IND_05_08		Továrna zpracovává nejtěžší složky ropy. Výsledkem je materiál na nové silnice, asfalt.
+IND_05_09		Jednoduchý plechový sklad. Když takové stavby delší dobu nikdo nepoužívá, často v nich najdou nechtěné útočiště bezdomovci.
+IND_05_10		Skladový areál řetězce supermarketů. Obvykle je tu všechno, co pak najdete v regálech. Jak vidíte, mají dost peněz i na nějaké stroje.
+IND_05_11		V úhledné cihlové budově se z hlíny stává keramika, která se pak rozváží do okolních měst. Všechno vypadá v pořádku, jen uvnitř není dost místa pro celou výrobu i s kanceláří.
+IND_05_12		Transformační stanice. Vysoké napětí z elektrárny (10 kV) se tu mění na běžný třífázový a jednofázový proud (230 V) pro odběratele.
+IND_05_13		Malý minipivovar vaří velmi silné pivo. Nejen že vás posadí na zadek, ale poslouží i jako skvělý odstraňovač barvy.
+IND_05_14		Továrna vyrábí všechny druhy přesných měřicích přístrojů. Firma má zajímavou historii, ale tohle okno je na tak dlouhý příběh moc malé.
+IND_05_15		Plynárna, nesmírně důležitý průmysl. Neříkejte, že nemáte plynový sporák! Tohle je jen jeden z různých provozů, které se mohou ve městě objevit.
+IND_05_16		Oděvní továrna. V přízemí berou zákazníkům míry na oblek, v horním patře obleky za velmi malý výdělek šijí chudí lidé.
+IND_05_17		Chemička, pyšná držitelka ceny pro nejekologičtější průmysl z roku 1960. Vyrábí hlavně suroviny k dalšímu zpracování.
+IND_05_18		Chemička, pyšná držitelka ceny pro nejekologičtější průmysl z roku 1960. Vyrábí hlavně suroviny k dalšímu zpracování.
+IND_05_19		Velký předmět vypadá jako mimozemská loď, je to ale jen obrovské klubko provázku. K čemu je, nikdo neví, místní však věří, že je v něm namotaná kosmická loď. Ve skutečnosti je uprostřed koule z gumiček... z vesmíru!
+IND_05_20		Majitel téhle firmy odmítl mluvit s naším agentem, takže vám Simutrans o budově nemůže nic dalšího sdělit. Je nám to velmi líto!
+IND_05_21		Jeden z mnoha skladů. Nenechte se zmást komínem na střeše. Každá průmyslová budova ho musí mít, i když ho vůbec nepotřebuje.
+IND_05_22		Malá dílna, kde se za pár korun šijí levné napodobeniny značkových bot. Vypadají jako pravé, ale špatně sedí a rychle se prošlapou. Dejte si tedy pozor na Reebuky.
+IND_05_23		Kovárna už nemá tolik práce jako za starých časů, pořád se ale činí při opravách a obnově starožitného nářadí a kování.
+IND_05_24		Ve staré dílně kdysi vznikala jedna z prvních aut na světě. Dnes je tu garáž, která se zaměřuje na renovaci veteránů.
+IND_05_25		Trojice vysokých zelených nádrží na kapaliny. Hlídač má sice pět obrovských psů, ale každý měsíc stejně kus chybí. Možná proto, že krade sám hlídač? Nebo proto, že je to čistý líh?
+IND_05_26		Jedna z mnoha plynáren. Tahle je moderní, většinu zařízení má pod zemí.
+IND_05_27		Jedna z mnoha plynáren. Tahle je moderní, většinu zařízení má pod povrchem.
+IND_05_28		Další z mnoha plynáren. Tahle je moderní, většinu zařízení má pod povrchem.
+IND_05_29		Společnost Hluboká modrá zaručuje, že její balená voda je čistá a neznečištěná. Slibuje také, že pochází z čistého zdroje. Nezmiňuje se, že je to pramen osm set kilometrů proti proudu od místa, kde vodu nabírá.
+IND_05_30		Továrna na skateboardová kolečka Znudění jezdci je přísně střežená, protože se sem několikrát vloupali znudění skateboardisté pro novou sadu koleček.
+IND_06_01		Místní ústředna telefonní společnosti.
+IND_06_02		Pozemek opevněný ošklivými betonovými zdmi. Jestli stavíte dům, část materiálu určitě pochází odtud.
+IND_06_04		Kdysi tu byla řada garáží, z nichž vznikl Tomův autoservis. Obyvatelé Simutransu věří, že je to hlavní Jerryho konkurent, oni se ale potají domlouvají na cenách.
+IND_06_05		Voda se tu čerpá do velkého ohřívače a potom v zimě vyhřívá okolní budovy.
+IND_06_07		Nádrž musí být vyleštěná přesně tak, aby odrážela teplo zpátky do vzduchu. Pět dní v týdnu ji střeží hlídač, aby nezmatněla. Zajímavé věci se dějí o víkendu, kdy tu není. Ptáky plaší hlučné přístroje a v dešti se otevírá automatický deštník.
+IND_06_08		Podle barvy poznáte, že jsou nádrže z leštěné mědi. Zdá se, že je to jediný kov, který se místní kyselinou nepropálil. Přišlo se na to až po mnoha haváriích, které se tu za ta léta staly. Kdo tu pracuje, musí proto vždy nosit ochranný oblek a boty s měděným plátováním.
+IND_06_09		Dva sklady. Jedna stěna je vlastně dlouhá řada vrat, takže se snadno dostanete ke všemu uvnitř.
+IND_06_10		Sem policie nejspíš brzy vtrhne. Budova se tváří jako sklad supermarketu, ve skutečnosti je to ale tajný sklad stánkařů.
+IND_06_11		Upravuje se tu voda. Část se ošetřuje chlorem, část chloraminem.
+IND_06_12		Úpravna je známá tím, že pitnou vodu upravuje olovem a arsenem. Chodí sem hlavně státní inspektoři.
+IND_06_13		Silo a obytná budova zemědělského výzkumného ústavu
+IND_06_14		Ve spalovně se ničí dokumenty všeho druhu, aby nikdo nezneužil cizí totožnost. Je dražší než obyčejná skartace, ale zákazníci chtějí mít své citlivé údaje v bezpečí.
+IND_06_15		Budova je od nedávna na prodej. Uvidíme, jak dlouho tu bude, než ji někdo koupí!
+IND_06_17		Obchod s autodíly. Ať se na autě rozbije cokoli, tady na to mají díl. Potíž je, že nikdo z nich není mechanik, takže ho neumějí namontovat. Rádi sem chodí domácí kutilové, kteří si auto opravují sami.
+IND_06_18		Skladový areál řetězce supermarketů. Obvykle je tu všechno, co pak najdete v regálech. Jak vidíte, mají dost peněz i na nějaké stroje.
+IND_06_22		Sklad se zvláštním chlazením, ve kterém jídlo zůstane čerstvé, než ho odvezou do továrny na hamburgery Burgeroo's. Firma je sice velmi výdělečná, ale všechny malíře pokojů propustila.
+IND_06_25		Další sklad tekutých chemikálií, nic zvláštního. Občas unikne něco nebezpečného, ale policisté úplatky vítají. Takže ani slovo!
+IND_06_30		Chladicí věž je jedinečná tím, že patří podzemní elektrárně. Lidé se diví, k čemu je elektrárna uprostřed města, když se její proud nikde nespotřebuje. Kdyby jen věděli, že napájí tajné podzemní vládní objekty.
+IND_06_31		Vyrábějí se tu zápalky. Tady končí příběh smrků: léta rostou v lese, pak je porazí a nakonec se z nich stanou malinká dřívka.
+IND_06_32		Advokátní kancelář Smith, Unger a Eppes. Rozšiřuje se, takže brzy uvidíte pobočku S.U.E. i u vás. Soudit se je snadné.
+IND_06_33		Továrna vyrábí něco, k čemu potřebujete kousky dřeva a grafit. Tužky! Nejen běžné žluté a hnědé, ale i s reklamním potiskem.
+IND_06_34		Továrna na lepidla a spony Drženatobě funguje už mnoho let. Málokdo ví, že ji založili manželé, kteří původně hledali nový druh lubrikantu.
+IND_06_35		V nejvyšším patře továrny bydlí její výstřední majitel. Skoro nikdo ho nevídá, celý den totiž počítá a přepočítává hromádky zlatých mincí na jídelním stole. Pokaždé když se splete, nadává si do zrcadla ubohých zlodějů a lhářů.
+IND_06_36		V budově je spousta nejrůznějších věcí, krámů a předmětů všech tvarů a velikostí. Co přesně, se nikdo nedozví, protože majitel se o tom odmítá bavit.
+IND_06_43		Pohřební potřeby Umři správně jen kvetou. Majitel dřív bydlel v nejvyšším patře, ale od té doby, co se přestěhoval do centra, sem každý přímo umírá touhou se nastěhovat.
+IND_06_44		Zvenku to vypadá jako továrna, uvnitř je ale tajná skrýš metalové punkrapové skupiny Loud Noize. "Hrát jsme se nikdy neučili, ale když do těch nástrojů dost mlátíme, nikdo to nepozná... a navíc to přehluší Leifův zpěv."
+IND_06_45		Nejenže každý musí projít bezpečnostní bránou, zaměstnanci navíc každé ráno u hlavních dveří odříkávají celou firemní mantru.
+IND_06_46		Zelenou barvu má biotechnologická laboratoř po úniku nepovedené bakterie, která měla požírat graffiti. Fungovala dobře, dokud jí nedošla barva a neuhynula na vlastním odpadu, který obarvil cihly.
+IND_06_47		V tomhle pěkném domě pracují největší hvězdy televizních zpráv. "Všechny zprávy, které chceme, abyste znali." Mezi pořady tu reportéři často sedí se skelným pohledem a čekají, až jim čtecí zařízení řekne, co mají říct.
+IND_06_53		Výrobce nářadí zásobuje celostátní síť hobbymarketů výhradním zbožím za ceny zaručeně nižší, než kdybyste ho koupili kdekoli jinde. Což samozřejmě nejde.
+IND_06_54		Výrobce nářadí zásobuje druhou celostátní síť hobbymarketů stejným zbožím, jaké má ta první. I ona zaručuje nejnižší ceny. Protože ale žádná nemá přesně stejnou značku, nikdy ještě záruku nemusela splnit.
+IND_06_55		Sodovkárna Bublinka si nechala budovu natřít svou typickou modrou. Jediná potíž je, že za jasného letního dne kolem ní zaměstnanci projedou a pak se sejdou na pláži, kde rozebírají, jak je budova úžasně maskovaná.
+IND_06_56		V budově se nic zajímavého neděje, zvenku na ní ale roste ten nejhouževnatější břečťan, jaký jste kdy viděli. Ještě před třemi lety to byla okrasná rostlina na záhonu, pak rychle pohltila celou stavbu.
+IND_06_57		Pohádky o ježibabách a perníkových chaloupkách zná každý. Ježibaby si založily družstvo a tohle je jejich perníkový mrakodrap v centru, kde míchají své lektvary. MALÉ DĚTI, MĚJTE SE NA POZORU!!!
+IND_06_59		Jen malý jaderný reaktor na výrobu elektřiny pro pár okolních budov. Vedení elektrárny o úniku záření nic neví a říká: "Kdyby se tříhlaví psi v přírodě nevyskytovali, proč by podle starořeckých pramenů hlídali bránu do Hádu?"
+IND_06_60		Spalovny, to jsme my. Máte citlivé dokumenty, které musí do rána bezpodmínečně zmizet? Zavolejte do poledne a ještě ten den si pro ně přijedeme. Nebo si řekněte o naši pohotovostní službu: zaručujeme, že je odvezeme dřív, než dorazí policie, jinak vám zdarma najdeme novou práci.
+IND_07_01		Vypadá jako další telefonní ústředna, je to ale jen vršek podzemní továrny. Majitel ji postavil pod zemí, aby schoval své dělníky Lukaduky. Jsou velmi věrní a pracovití, na slunci ale vybuchují.
+IND_07_02		Výstava průmyslového umění. Právě je tu k vidění perpetuum mobile. A co je na něm uměleckého? Má účinnost jen 92 procent. Pro jeho tvůrce to zřejmě něco znamenalo.
+IND_07_03		Majitel malého obchodu měl velký nápad: prodává jen dřevěné uhlí na grilování. Lidé ho měli za blázna, a pak nevěřili svým očím, když hned první léto vydělal jmění. Potíž byla, že po sezoně začal o peníze přicházet.
+IND_07_09		Malá firma jednoho muže, která se brzy rozroste. Majitel si právě dal do novin inzerát: "Hledám technika na přenosné záchody. Uchazeč se musí ve svém oboru vyznat až po uši."
+IND_08_03		Když se tu stará auta mění ve šrot, zbývá i použitý olej. Stáčejí ho do sudů a spalují v nedaleké továrně.
+IND_08_31		Prohlédnout si tuhle továrnu je sen každého kutila. Kladiva, šroubováky, pily... všechny ty báječné věci pocházejí odtud.
+IND_10_01		Lidé často protestují proti vysílačům mobilních sítí, ale chtějí vždycky volat bez šumu. Vedle tohohle stožáru vám hovor šumět nebude.
+IND_10_02		Kompromis mezi těmi, kdo nemají rádi vysílače, a těmi, kdo chtějí dobrý signál: velké stožáry nahradily malé. Teď není spokojený nikdo.
+IND_10_03		Vrakoviště, kam se vozí rezavět stará auta a stroje. Nakonec se všechno rozřeže a recykluje.
+IND_10_04		Státní inspektoři to tu hlídají jako jestřáb myš. Pokaždé je zaskočí, že je při kontrole čisto. Opravdu podezřele vypadá jen velká káď se zelenou tekutinou, která venku zjevně vře. Kupodivu je to jen limetkové želé, které se vaří na slunci. V sudech je voda a v krabicích prášek na želé.
+IND_10_10		Potřebujete opravit starou sekačku? Tihle lidé to moc neumějí, ale za to, že se na ni podívají, si řeknou pořádnou částku.
+IND_10_12		Tady si někteří lidé nechávají opravovat auta. Pracuje se venku, uvnitř jsou čekárny.
+IND_10_13		Měla to být nejkrásnější budova všech dob, majitelé ale nakonec dali přednost tradičnější stavbě. Nechtějí, aby lidé koukali na budovu, když mají sledovat své linky.
+IND_10_16		Továrna vyrábí oblečení: kalhoty, bundy, ponožky, košile, všechno. V Hongkongu to jde levněji, ale když se lidem ponožky z Hongkongu po dvou týdnech proderou, chtějí domácí kvalitu.
+IND_10_17		Recyklační centrum vzniklo z dotace úřadu pro zachování přírodních zdrojů. Lidé sem mají nosit starý papír a sklo, aby se znovu využily.
+IND_10_18		Další továrna na elektroniku. Přemýšleli jste někdy, odkud se berou levné televizní antény a koaxiální kabely? Tady je odpověď.
+IND_10_19		Továrna vyrábí polovodiče pro vysokofrekvenční přístroje. V době mobilů a bezdrátových sítí je to docela dobrý nápad.
+IND_10_22		Firma vyrábí snad všechny druhy rádií. Pořádně se po tomhle čtvercovém světě rozhlédněte, možná najdete, kde vyrábí i jiné věci! Nápověda: všechny firmy se snaží, aby jejich budovy vypadaly stejně.
+IND_10_23		Majitel téhle firmy odmítl mluvit s naším agentem, takže vám Simutrans o budově nemůže nic dalšího sdělit.
+IND_10_24		Majitel téhle firmy odmítl mluvit s naším agentem, takže vám Simutrans o budově nemůže nic dalšího sdělit.
+IND_10_25		International Industrial Ink Inc. je proslulá kvalitními inkousty všeho druhu ve velkém výběru.
+IND_10_26		Vyrábějí se tu mražené výrobky. Uvnitř je taková zima, že je dům zvenku pokrytý jinovatkou i v největším letním horku.
+IND_11_01		Stavba právě začíná. Kdo ví, co tu bude a kdo to staví?
+IND_11_16		Továrna vyrábí oblečení: kalhoty, bundy, ponožky, košile, všechno. V Číně to jde levněji, ale když se lidem čínské ponožky po dvou týdnech proderou, chtějí domácí kvalitu.
+IND_11_46		Sídlo velké petrochemické firmy. Vedení se každé čtvrtletí schází v nejvyšším patře, aby zjistilo, jestli bude potřeba nacvičovat seskoky se "zlatými padáky".
+IND_11_47		Modelingová agentura Divný záběr. Zaměřuje se na plakáty do čekáren u lékaře, plné ohavných infekcí a nemocí. "Možná to nevypadá okouzlujícím dojmem, ale kolik životů tím zachráníme!"
+IND_11_48		Advokátní kancelář Smith, Unger a Eppes. Rozšiřuje se, takže brzy uvidíte pobočku S.U.E. i u vás.
+IND_11_49		Firma instaluje bezpečnostní systémy a hlídá je 24 hodin denně. V nouzi nejen zavolá policii nebo hasiče, ale má i výnosný vedlejšák: místnímu podsvětí prodává seznamy, kdo není doma.
+IND_11_51		Vědci z téhle laboratoře pracují na cestách ke hvězdám. Na otázku, kdy vyrazí první lidé ze sluneční soustavy, odpověděli: "Jé, my mysleli, že chcete ke hvězdám poslat odpadky... první popelářský vůz je naložený, natankovaný a startuje za 10, 9, 8, 7..."
+IND_11_52		Po letech vyčerpávajícího bádání se technici Nadace náhražek másla konečně rozhodli, že se jejich výrobek bude jmenovat Vemeno. "Když nemůžete mít máslo, proč nevzít rovnou vemeno?" Teď začnou zkoumat, jaký tvar má mít krabička.
+IND_11_57		Krytá farma Rejnok má patro za patrem plné tropických ryb. Jestli máte rybičky z místního zverimexu, nejspíš pocházejí odtud.
+IND_11_58		Obrovský laboratorní komplex vede doktor Molbydenus. Prý je šílený, protože všichni jeho vědci musí nosit žabí zelené pláště a místo pozdravu říkat "kvá". Někteří zaměstnanci si myslí, že je sám výsledkem nepovedeného pokusu s žábami a rentgenem, to je ale jen teorie. Jisté je, že je ošklivý a že tu berete dvakrát tolik co jinde.
+IND_12_16		Hongkongští výrobci textilu vracejí úder! Převzali jednu z našich továren a mají v ní sklad vlastního zboží. Policie sem nejspíš brzy vtrhne.
+RES_00_01		Kemp "Šťastní táborníci" je pro ty, kdo si chtějí užít venku. Je sice ve městě, ale táboráky jsou povolené. Mnozí táborníci si jídlo chytají v městském rybníku.
+RES_00_02		Malý dům na kraji města, ve kterém bydlí starší manželé. V okolí je klid a dobře se tu užívá důchod. Na zahradě pěstují zeleninu, aby ušetřili.
+RES_00_03		Když nemůžete mít chatu v lese, můžete ji mít aspoň ve městě.
+RES_00_04		Malý dům. Lidé z města si někdy takový "druhý domov" kupují, aby si v zeleni odpočinuli od uspěchaného života. A jejich děti tu mají dobré místo na večírky...
+RES_00_06		Majitelky jsme se zeptali na její dům. Odmítla odpovědět, dokud všechny podniky ve městě nevysvětlí, co vlastně dělají.
+RES_00_07		Bývalou hospodu přestavěli a dnes v ní bydlí její starý majitel. Výčep je teď ve sklepě a pořád se tu scházejí staří přátelé. Škoda jen, že stolní fotbálek se rozbil a nikdo ho už neopravil.
+RES_00_08		V malém dřevěném domku bydlí velká rodina továrního dělníka. Žádný přepych, ale láska a péče dokážou člověka potěšit víc než drahý nábytek.
+RES_00_11		Malý park, místo pro setkávání, běhání a pozorování ptáků.
+RES_00_12		Stylový starý dřevěný dům. Dřevo není natřené, takže se nemusí každý rok obnovovat nátěr. Vánoční výzdoba ovšem zabere spoustu času.
+RES_00_13		Podle počtu oken byste řekli, že pod touhle střechou bydlí hodně lidí. Děti ale bohužel dospívají a dům po nich zůstane prázdný. Pokoje se však dají pronajímat studentům a sezonním dělníkům.
+RES_00_14		Další přízemní dům, tentokrát se spoustou oken, takže v pokojích nejsou tmavé kouty. Dodává to energii a klid. Kdo ale nerad myje okna, ať hledá jinde.
+RES_00_15		Vila ve starém stylu, které bílé dřevo dodává na eleganci. Velká půda je rájem hledačů pokladů. Bydlení tu něco stojí, opravy a nátěry jsou drahé. Zato se tu dají pořádat večeře a velké večírky.
+RES_00_16		Velký bazén. Každá čtvrť by měla mít bazén, kde by si děti mohly hrát. Někteří lidé mají dům menší než tenhle bazén. Zkuste se nad tím zamyslet!
+RES_00_17		Činžovní dům se šesti byty. Může být mezistupněm mezi sídlištěm a vlastním domem. Žije se tu ještě klidně, o rodinu ani o auto se bát nemusíte.
+RES_00_18		Činžovní dům vyšší třídy s několika byty. Buď platíte vysoký nájem, nebo si byt koupíte. Patří k němu místo v garáži, které vás ročně přijde na polovinu měsíčního platu...
+RES_00_19		Krásný hrázděný dům je ukázkou staré architektury. Dnes je v něm většinou muzeum nebo dílny, dala by se z něj ale udělat i hospoda s pokoji pro hosty. Takový dům ozdobí každé město.
+RES_00_20		Mládežnická ubytovna pro velké skupiny. Kromě ložnic a koupelen je tu kuchyň a velká jídelna. Návštěvníci odtud vyrážejí na výlety do okolí.
+RES_00_21		Starou továrnu přestavěli na bydlení. Byty mají vysoké stropy, nájem ani koupě nejsou zrovna levné, zato je to paráda. Velká okna lákají ty, kdo mají rádi světlé pokoje.
+RES_00_22		Stará vila místního továrníka, který tu tráví dny se svou ženou. Jediný syn odjel studovat na slavnou univerzitu, aby se stal ekonomem jako otec. Občas se tu hraje poker s dalšími boháči z města.
+RES_00_25		Činžovní dům se třemi patry. Čím víc lidí se stěhuje do města, tím víc je potřeba míst k bydlení, a tak města potřebují vysoké domy. Tady se asi bydlí lépe než jinde.
+RES_00_29		Další způsob, jak dostat hodně lidí pod jednu střechu. Dům je starší, ale v dobrém stavu. Občas uslyšíte plakat děti nebo hrát hlasitou hudbu, to ale k takovému místu patří.
+RES_00_52		Naše paní kolejí. Každý den se tu modlí tisíce hráčů Simutransu: "Ať jsou mé koleje rovné a linky správné. Ať všechny výhybky fungují a nikdy se nezaseknou a ať všechny vlaky najdou cestu."
+RES_00_53		Socha na počest sira Hanse Šmátraly. Stál u stovek případů sexuálního obtěžování a pomohl tak bojovnicím za práva žen vytvořit precedenty, díky kterým prošlo několik zákonů.
+RES_00_60		Naše paní linek. Dvojče Naší paní kolejí je patronkou všech linek, velkých i malých, na kolejích, silnici i na moři. Ať jsou vaše linky plodné a množí se.
+RES_01_01		Smutný tábor je domovem těch, kteří ve společnosti Simutransu neměli štěstí.
+RES_01_02		Pěkný předměstský dům, typický pro malé rodiny s průměrným příjmem. Lidé většinou pracují ve městě a bydlí za ním, kde je větší klid.
+RES_01_03		Tenhle dům je velmi, velmi, velmi pěkný. Na dvorku jsou dvě kočky. Život býval tak těžký, teď je ale všechno snadné.
+RES_01_04		Chata se může hodit jako druhý domov. Už jste někdy ocenili jeho výhody, když se na vás žena opravdu rozzlobila?
+RES_01_05		Dvojdomek obývají dvě rodiny, které se velmi spřátelily. Přes den tu často potkáte muže z červené poloviny, jak navštěvuje ženu ze šedé, zatímco jejich protějšky jsou v práci.
+RES_01_09		Typický sériový domek z předměstí v téhle uvolněnější a méně svázané čtvrti docela vyčnívá.
+RES_01_10		Na cestě po Orientu se pan Jones dozvěděl, že červené dveře přinášejí domu štěstí a blahobyt. Chtěl to zkusit, ale pak se nechal trochu unést.
+RES_01_12		Dělnické ubytovny pro ty, kdo přes týden pracují u velké firmy, většinou v uhelných a rudných dolech. Vybavení je základní, jen postele a dvě koupelny. Skříňky jsou plné nevkusných obrázků. Nebo to vidíte jinak?
+RES_01_13		V takovém rodinném domě se vejde i velká rodina, malá v něm bydlí přepychově. Teď tu žijí jen tři lidé a každý má svůj pokoj, koupelnu i televizi. Dá se ale mluvit o štěstí, když je každý zvlášť?
+RES_01_14		Levný dům pro velkou rodinu. Místa je tu dost i pro pět dětí. Často odtud bývá pořádný hluk.
+RES_01_15		V domě jsou tři dost malé byty, ale ne na každém patře jeden. Každý vede přes celou výšku domu. Představte si, že z kuchyně v přízemí musíte do pokoje pod střechou dvě patra nahoru.
+RES_01_16		Malý park, místo ke klidnému odpočinku v přírodě uprostřed města.
+RES_01_17		Jerryho opravárenská firma roste, a tak se z její starší provozovny staly hezké byty.
+RES_01_18		Ve velkém domě bydlí jedna ze šťastnějších rodin Simutransu. Na ty, kdo takové štěstí neměli, ale nezapomněla. Často je uvidíte pomáhat potřebným.
+RES_01_19		Penzion slouží hlavně pocestným a turistům. Oblíbili si ho i členové spolku ASV. Nejen proto, že se tu nikdo na nic neptá. Když se někdo ztratí, všichni si myslí, že prostě odjel, a to Anonymním sériovým vrahům naprosto vyhovuje.
+RES_01_21		Budova bývala gregoriánskou školou, nedávno ji ale přestavěli na byty. Lidé říkají, že ve zdech je pořád slyšet křik a smích.
+RES_01_22		Dům starého zahradníka. Stěny jsou obrostlé břečťanem, takže vypadá jinak než ostatní a za horkého léta je uvnitř chladněji. Rodina bydlí v přízemí, nahoře má byt pro hosty.
+RES_01_23		V krásném parku jsou k vidění zajímavé části gotické stavby, která tu kdysi stála. Spadla před dávnými staletími, její zbytky se ale nedávno vykopaly. Část skončila v muzeu a část tady.
+RES_01_24		Bývalá administrativní budova továrny. Koncem osmdesátých let ji přestavěli a dnes jsou v ní byty se třemi nebo čtyřmi pokoji. Za domem je malá zahrada, kde se v létě pořádají oslavy.
+RES_01_25		Na půdě žijí tři malé děti. Nikdo o nich neví. Když je někdo doma, jsou tiché jako myšky, a k jídlu si chytají holuby, krysy a občas i veverku.
+RES_01_26		Malé jezírko s oranžovými rybkami je oázou ticha a odpočinku od městského shonu.
+RES_01_27		Soukromý činžovní dům se čtyřmi nebo více patry. Nájem je přijatelný, takže volný byt tu najdete málokdy. Musíte ale podepsat smlouvu s určitou telefonní společností. Pan domácí si tak přivydělá.
+RES_01_28		Dům patří městu a některé byty jsou sociální. Není zrovna čistý ani tichý: psi štěkají, lidé křičí a dveře bouchají. Vysněný dům to není. Ale je levný, že?
+RES_01_29		Hezkou červenou barvu střechy vybral jeden z nejstarších nájemníků. Ostatní netuší, že právě tohle barvivo odráží vlnovou délku světla, kterou UFO používají jako naváděcí maják.
+RES_01_30		Pomník má uctít nějakého mrtvého člověka a organizaci, kterou založil. Někdo bohužel ukradl desku a teď si už nikdo nevzpomene, komu a čemu patřil.
+RES_01_31		Městský dům z počátku 20. století, postavený kolem vnitřního dvora, jak bylo tehdy zvykem. Vpředu jsou větší byty, ty do dvora jsou většinou menší a žily v nich dělnické rodiny.
+RES_01_33		Obytný dům z poloviny 20. století. Nemá už typické vysoké stropy, má ale vnitřní dvůr, kam se bránou dá zajet autem. Původně jezdily náklaďáky s uhlím pro byty, nedávno však do domu zavedli plyn, a tak si na dvoře mohou hrát děti.
+RES_01_34		Obytný dům z poloviny 20. století. Nemá vysoké stropy ani dvůr, takže zabere méně vzácného místa ve městě. To všechno proto, aby byly byty levnější. Tomu se opravdu říká bydlení nižší kategorie.
+RES_01_35		Krátce před tím, než se tenhle poklad zřítil, se našel investor, který ho obnovil. Po rekonstrukci je dům zase elegantní a výzdoba oken je mistrovské dílo. Zaplatí vysoké nájmy tu investici?
+RES_01_37		Nárožní dům stojí na městské pěší zóně. V krásné budově je výborná kavárna a několik prvotřídních bytů.
+RES_01_38		Knihkupectví v přízemí se zaměřuje na těžko dostupné vyprodané knihy, hlavně o okultismu. Majitelův syn se kupodivu narodil se dvěma hrbolky na čele, ze kterých mezitím vyrostly malé růžky. S rudou pletí a hračkovým trojzubcem, který s sebou nosí, těžko hledá kamarády.
+RES_01_39		V přízemí je Trafikant, obchod s dýmkami a doutníky. Znalci tu najdou velký výběr tabáku. Kdo ale zná heslo a má hotovost, smí i do zadní místnosti, kde je to nejlepší konopí ve městě.
+RES_01_41		Obyvatelé tohoto upjatého viktoriánského domu jsou prudérní a odměření. Nikoho by nenapadlo, že se vzadu na dvoře konají ty nejdivočejší večírky ve městě.
+RES_01_45		V přízemí penzionu je klenotnictví a kavárna Pohoda. Kdo bydlí v jižním křídle, bere všechno až moc v pohodě, a kdo v západním, je až moc nóbl.
+RES_01_46		Nejvyšší patro obývá Leif Lypscenker, zpěvák metalové punkrapové skupiny Loud Noize. Ostatním nájemníkům nevadí hlasitá hudba, večírky do rána, drogy ani ženy, které tu celou noc chodí sem a tam. Nekompromisní jsou ale pokaždé, když se Leif ze svého tichého bytu pokusí vetřít na jejich večírek.
+RES_01_49		Budova málem lehla popelem, když si jeden z nájemníků objednal korespondenční kurz polykání mečů a ohně. Novináři pak řekl: "Moje ubohá matka už tak dlouho ležela v kyslíkovém stanu a já ji chtěl jen rozveselit. V učebnici o kyslíkových stanech nic nebylo."
+RES_01_50		Velký a levný hotel.
+RES_01_60		Naše paní fóra: Ať jsou všechny tvé příspěvky čteny, ať každá odpověď poradí a pomůže a ať si nikdy nevysloužíš "přečti si návod".
+RES_02_03		Srub stával hluboko v lese, dokud ho majitel nenechal přestěhovat do města i s těmi dvěma stromy. Na otázku, proč si prostě nekoupil nový dům, odpověděl: "S těmi novotami, jako je vodovod a elektřina, bych si nevěděl rady. A kdyby Pánbůh chtěl, aby člověk potřebu vykonával doma, nevynalezl by kadibudku."
+RES_02_04		Takové malé domky stojí často na předměstí. Zahrady jsou prosté, ale moc hezké, a často si v nich hrají děti. Boháči tu nebydlí, ale lidé jsou šťastní. I malý dům může být hradem.
+RES_02_05		Když se manželé Kegalovi nemohli shodnout, jakou barvou dům natřít, pohádali se tak, že se rozvedli. Při dělení majetku byli oba stejně tvrdohlaví a ani jeden se nechtěl odstěhovat. Soudce tedy nechal dům rozříznout napůl. On má teď svůj červený a ona svůj šedý... na jednom pozemku.
+RES_02_09		Dům vypadá obyčejně, hlavní vchod má ale na druhé straně. Tohle je jen dvorek. Kdysi tu bydlel filozof jménem Thomas, neměl na něj ale peníze. Pak se nastěhoval jeho přítel James Jefferson, který tu má kancelář a připravuje se na obhajobu svých klientů u soudu.
+RES_02_10		Dům býval kanceláří filozofa jménem Thomas, ten ho ale nedokázal zaplatit. Teď se sem nastěhoval jeho přítel James Jefferson. Má tu kancelář, kde studuje případy, než jde klienty hájit k soudu.
+RES_02_12		Dům postavil Bob, při návrhu garáže ale zapomněl, co vlastně dělá. Když vyjdete po schodech a projdete dveřmi, spadnete půl metru na betonovou podlahu.
+RES_02_13		V domě bývalo místní divadlo. Když se ale poblíž otevřelo kino, návštěvníků ubylo tolik, že muselo zavřít. Teď jsou tu tři byty a bydlí se v nich dost legračně, protože vnitřek se skoro nezměnil. Představte si, že máte obývák na bývalém jevišti.
+RES_02_14		Pán, který tu bydlí, má vzadu dílnu, kde celý den buduje... svou sbírku pornografie.
+RES_02_15		Dům nabízí obyvatelům spoustu místa. Postavili ho jako jeden byt, později z něj ale udělali velký byt pro majitele a malý k pronajmutí.
+RES_02_16		Tematický hotel. Hosté tu předstírají, že jsou v alpském středisku.
+RES_02_17		Dům vypadá dost velký i pro několik rodin, patří ale jen jednomu manželskému páru s celou armádou dětí.
+RES_02_18		Rodina, která tu bydlí, je velmi bohatá a velmi výstřední. Venku ji vídají málokdy, a to jen v noci.
+RES_02_19		V téhle budově často pobývá Steven Queen, když píše některý ze svých slavných hororů o duších, epidemiích a politicích.
+RES_02_20		Pamatujete si na starou paní, která bydlela v krabici a měla tolik dětí, že si s nimi nevěděla rady? Děti jí odebrala sociálka a poslala je do tohoto pěstounského domova, kde se o ně za slušné peníze od státu stará manželský pár. A chudák stará paní žije na ulici a před sebou tlačí nákupní vozík se vším, co má.
+RES_02_21		Když se sem Joe Smith nastěhoval, myslel si, že v domě straší. Objevovali se a mizeli tu podivní lidé. Po chvíli pátrání zjistil, že jeho dům spojuje s místní vědeckou laboratoří červí díra.
+RES_02_22		V domě bydlí jen jedna stará žena. Někteří říkají, že je čarodějnice, jiní, že je z vesmíru. Pravda je, že je už deset let mrtvá a všichni se bojí to jít zjistit.
+RES_02_27		Budova patří místní univerzitě a vlastně se v ní nebydlí. Technici a fyzici tu zkoušejí pokusy, kterým nechtějí vystavit ostatní studenty. Do nejvyššího patra se nikdo nedostane od chvíle, kdy ho pokus s červí dírou přesunul na druhý konec města.
+RES_02_38		Příjemný klidný park, kde uniknete všem starostem.
+RES_02_39		V tomhle parku buďte opatrní. V poslední době tu někoho několikrát přepadli. Oběti říkají, že lupič chce jen ušní maz a tvrdí, že brzy dokáže, že je to nejlepší náhradní palivo od dob oleje z hranolek.
+RES_03_05		Čtyři malé domky si postavili čtyři bratři, kteří si chtěli zůstat nablízku. Jejich ženy se ale navzájem nesnášely, a tak se museli kvůli klidu rozstěhovat do různých měst.
+RES_03_09		Lidé ve čtyřech domcích jsou na sebe moc milí. Rádi bydlí blízko sousedů, všichni se ale bojí dne, kdy se sem nastěhuje někdo méně snášenlivý.
+RES_03_10		Dům, kde se rády scházejí všechny děti z okolí. Pořád je tu co dělat a maminka pořád peče něco dobrého.
+RES_03_13		Po dlouhém týdnu tvrdé práce tráví pan Hertz sobotní odpoledne nejraději v houpací síti mezi dvěma stromy za domem.
+RES_03_14		Když kolem roku 1900 vzkvétalo uhlí, stavěly se takové domy po stovkách uprostřed hustě zastavěného Porúří v Německu. Dnes se o ty kolonie pečuje jako o kulturní dědictví kraje. Horníci a oceláři tu bydlí v útulných domcích jeden vedle druhého a dobře spolu vycházejí. Muž chodí na těžkou šichtu a žena se stará o dům a zahradu. Takový dům v zeleni je pro ně za jejich dřinu zaslouženou odměnou.
+RES_03_15		Dům místního matematika a jeho velké rodiny. Zdá se, že matematika vynáší nejvíc, když ji používáte v bance.
+RES_03_16		Bydlí tu slavný konstruktér vlaků. Horní patro má plné modelů a kolejiště, které obsluhuje celé miniaturní město. Stálo majlant, teď ale jen chytá prach. Objevil totiž Simutrans...
+RES_03_22		Muž, který tu bydlí, má ve sklepě tajnou laboratoř, kde vyvíjí nové čisté palivo. Nikdo neví, odkud bere suroviny, tráví ale hodně času v parku za rohem a pokaždé se vrací s novou zásobou.
+RES_03_27		Bytový dům patří místnímu politikovi. Když nájemníci nevolí správně, často zjistí, že se jim zvýšil nájem.
+RES_03_31		Obyvatelé jsou trochu rozladění. Den po nastěhování do nového domu zjistili, že instalatér špatně připojil odpady a všechny záchody přetekly. Než je opraví, musí všichni chodit na malou žlutou budku venku.
+RES_03_33		Sochy slavných lidí tu staví místní historický spolek. Chodí se na ně dívat hlavně holubi.
+RES_03_34		Činžovní dům ze 70. let
+RES_03_38		V parku řádil exhibicionista. Procházel se v dlouhém kabátě a odhaloval se před kolemjdoucími ženami. Tedy dokud ho neuviděla místní vášnivá zahradnice Gladys Hudsuckerová. Teď jsou devět měsíců svoji a na veřejnosti už se neodhaluje.
+RES_03_39		Sochu nechal postavit místní historický spolek jako připomínku hrdiny, který zachránil Simutrans před nájezdy veverek, krys a šakalů. Kašnu postavil Spolek snílků a je plná mincí.
+RES_05_01		V obytném přívěsu bydlí starší manželé v důchodu. Většinu času prospí, dívají se na televizi nebo hrají karty. Nic tu není doopravdy čisté ani nové. Na podzim života si určitě jde vybrat lepší místo.
+RES_05_02		Malý dům pro jednoho (a auto). Než najdete partnera pro život, úplně stačí, zvlášť když pomyslíte na uklízení.
+RES_05_03		Ubytovny. Některé místní firmy je pořídily svým dělníkům. Přes týden tu bydlí a na víkend jezdí domů k rodinám.
+RES_05_04		Někdo si stavbou tohohle domu splnil sen. Na malého Indianu Jonese už ale nic nezbylo.
+RES_05_05		Běžný rodinný dům s malou zahradou pro milovníky květin. Znáte svého souseda i to, kolik má zvířat. A sekat trávu je ta nejlepší věc na světě.
+RES_05_06		Spíš kasárny než dům. Pokud ale máte doma malou "armádu", je to v pořádku. Děti mají jen jednu velkou ložnici, to jim ale nevadí. Důležitější je hlídat děti z domu naproti.
+RES_05_07		Dvojitý mobilní dům je dobrá volba pro rodiny, které se chtějí stěhovat i s domem.
+RES_05_09		Dům pro větší rodiny, postavený jako obvykle jen do přízemí. Půda je levná, takže je snazší stavět do šířky než do výšky.
+RES_05_11		Malý rybník je součástí projektu, díky kterému mohou lidé ve městě rybařit a odpočívat. Je to oáza v městském shonu. Můžete tu jen tak ležet, nebo chytat ryby.
+RES_05_12		Dům s vestavěnou garáží. Všechno pod jednou střechou, to je velmi praktické. Když se rodina nečekaně rozroste, garáž ustoupí další ložnici.
+RES_05_13		Ubytovna místní firmy. Kdo do ní přijede na víc než jeden den, může tu bydlet zdarma. Je to levnější než hotel a hosté mají i společnost.
+RES_05_14		Větší rodinný dům, kam se vejde i pár dětí. Byt pod střechou je teď pronajatý, takže přináší něco navíc. Až kluk povyroste, tatínek koupí koš a před garáží si spolu zahrají.
+RES_05_15		Tady bydlí tesařka Candace. Dům navrhla a postavila s pomocí svých sester, pokrývačky Roxy a sklenářky Windy.
+RES_05_16		Velká vila nabízí opravdu přepychové bydlení. Obývacího prostoru je tu dost, na zahradě se dají pořádat večírky, co víc si přát? Cože, někoho na úklid? To už si musíte poradit sami!
+RES_05_17		Obyčejný činžák pro čtyři rodiny. V tomhle starém cihlovém domě se topí uhlím, které si lidé nosí do bytu ze sklepa. Léto je tu proto vždycky vítané.
+RES_05_18		Větší činžovní dům. V moderním domě je několik bytů, každý má dvě ložnice, obývací pokoj, koupelnu a kuchyň.
+RES_05_19		Zvenku vypadá velmi spartánsky a účelně, uvnitř je ale tolik přepychu a techniky, že by se i milionáři sbíhaly sliny.
+RES_05_20		Úplně nový dům s byty v osobním vlastnictví. Ty pod střechou mají dvě podlaží. Chce to dobrý příjem, bydlí se tu ale příjemně.
+RES_05_21		Činžovní dům patří městu. Některé byty jsou sociální, pro chudé rodiny, a většinu nákladů hradí město. Není zrovna čistý ani tichý: psi štěkají, lidé křičí a dveře bouchají. Vysněný domov to není.
+RES_05_22		Ubytovna velké firmy s několika malými byty, dvěma společenskými místnostmi a televizní místností. Kdo sem přijede z ciziny nebo z jiného města pracovat na rok a déle, bydlí tu zdarma.
+RES_05_24		Simustay Grand je tak oblíbený, že si pokoj musíte zamluvit někdy i rok předem. Služby jsou vybrané a pokoje nesmírně přepychové.
+RES_05_25		Podle červené střechy a zelených stěn poznáte jeden z mnoha hotelů oblíbené sítě Simustay. Od malých penzionů až po luxusní pětihvězdičkové hotely si tu vybere každý.
+RES_05_27		Znáte Perníkovou chaloupku? Tohle je dům sestřenice té paní. Ano, bydlí tu Dortíčková žena. Samozřejmě ne sama: v dalších pokojích jsou její přátelé Talíř, Lžíce, Kráva, Měsíc, Mariina ovečka a její medvěd.
+RES_05_28		Projekt levného nájemního bydlení vznikl před víc než třiceti lety. Na domě už je věk trochu vidět, starší obyvatelé se ale starají, aby se udržoval.
+RES_05_30		Dům tu kupodivu stál desítky let, aniž by si ho někdo všiml. Až minulý týden se při náhodném průzkumu zjistilo, že tu kdysi bydlel William "Wimpy" Wipchester, zakladatel rychlého občerstvení Bugerboos a otec "zlatého W".
+RES_06_01		Takový dům najdete hlavně v chudých částech města. Skromně tu bydlí lidé s velmi malým nebo žádným příjmem. Stačí jim televize.
+RES_06_02		Malý dům vypadá podobně jako činžák, ve kterém majitelé kdysi bydleli. Se sousedy nikdy nevycházeli, a tak teď žádné nemají.
+RES_06_03		Typický dům milovníka aut. Jeho miláček má stejně místa jako on sám. Je tu i velká terasa, kde můžete celý rok sedět a dívat se na kolemjdoucí (když se zrovna neprojíždíte se svým miláčkem).
+RES_06_04		Malý dům s malou garáží na malé auto.
+RES_06_05		Dva malé dřevěné řadové domky. Hodí se jen pro osamělé (s dětmi i bez).
+RES_06_06		V domě jsou dva malé byty a ke každému patří část dvorku. Problém nastane, když si rodina vlevo pořídí psa a rodina vpravo kočku. Zajímavé je, že naopak může být všechno v pořádku.
+RES_06_07		Když nemůžete mít chatu v lese, pořád můžete mít chatu.
+RES_06_08		Dům je pěkným místem pro průměrnou rodinu. Má vlastní zahradu, kde si můžete lehnout, užívat volna nebo si hrát. V patře je dost místa na věci i klid na práci.
+RES_06_09		Někdo si chtěl postavit velmi hezký dům. Zjevně ale přecenil své síly. Staveniště je tu už pěkně dlouho, dělníci odešli a dům stojí opuštěný. Uvidíme, jestli ho někdo dokončí.
+RES_06_10		Vypadá to jako obyčejný rodinný dům, je to ale jen nejvyšší ze sto padesáti dvou podlaží přísně tajného vládního objektu. Hluboko v útrobách země je laboratoř tak tajná, že o ní ví jen hrstka lidí. Kdybych vám řekl víc, musel bych vás zabít.
+RES_06_11		Umělé jezírko s fontánou je velmi klidné místo. V létě tu lidé sedí na trávě, čtou si, užívají si sluníčka a poslouchají šumění vody. Je tu tak dobře, že město konečně povolilo chodit po trávníku!
+RES_06_12		Jednoduchý rodinný dům se vším, co potřebujete.
+RES_06_13		Letní sídlo. Koupil ho na kraji města jeden boháč, aby měl kam utéct ze svého bytu. Kdysi stálo v polích, teď je obklopené dalšími domy. Pořád je tu ale větší klid než v činžáku.
+RES_06_14		Malý bytový dům je dílem architekta, který byl při kreslení velmi unavený.
+RES_06_15		Budoucí domov lorda Johna Snobbsburyho, tedy jeden z jeho malých domů. Lord vynalezl "Snobbsburyho opalovač ušních a nosních chloupků", který je lidem trvale vypálí.
+RES_06_16		Nějaká firma chtěla vydělat na domě s byty k pronájmu. Zjevně ale zkrachovala dřív, než přivítala prvního nájemníka. Staveniště bylo chvíli opuštěné, teď se ale někdo rozhodl dům dokončit.
+RES_06_17		Činžovní dům s několika byty je postavený z přírodního kamene, aby se ušetřilo za topení. Kdo tu chce bydlet, měl by mít vztah k přírodě. A kdo chce úplně zapadnout, ať místo auta jezdí na kole.
+RES_06_18		Rodiny, které si nemohou dovolit vlastní dům, často bydlí tady, v dvojdomcích. Pozor na souseda!
+RES_06_19		Jeden z menších a romantičtějších penzionů sítě Simustay. Právě má zvláštní nabídku pro rozvádějící se páry: dva pokoje za cenu jednoho. Každý v jiném patře.
+RES_06_21		Když si majitel činžáku poslechl písničku "Yellow Submarine", rozhodl se natřít dům nažluto. Námitky obyvatel odmítl a udělal to. Žlutá nakonec není tak špatná, jen mýt zažloutlá okna bylo utrpení.
+RES_06_22		Plochá červená střecha byla kdysi antukovým tenisovým kurtem. S tenisem tu museli skončit, když jeden míček spadl dolů do provozu. Trefil do hlavy cyklistického kurýra a ten narazil do taxíku. Taxikář strhl volant proti školnímu autobusu, a když ten prudce zabrzdil, narazilo do něj zezadu policejní auto...
+RES_06_30		Obchod má výstižné jméno, říká se mu prostě "Obchod". Koupíte tu skoro cokoli na světě, a když to nemají, seženou a objednají vám to bez příplatku.
+RES_06_31		Velká okna ve spodních patrech patří kupodivu luxusnímu bytu. Navrhli ho pro výstředního milionáře, který se bál výšek.
+RES_06_32		V budově sídlí národní olympijský plavecký tým Simutransu. Ve sklepě je bazén a vodotěsné počítače, na kterých běží zkušební verze Simutransu pro více hráčů.
+RES_06_33		Zdejší obyvatelé často sedávají na balkonech a dívají se na západ slunce. Všichni až na George Watsona. George věří, že ho unesli mimozemšťané, a zamyká se dlouho před setměním.
+RES_06_34		Ve velké budově žijí stovky lidí. Patří jedné z obyvatelek, nikdo ale přesně neví které. Otázka je, jestli je to pro ni dobře, nebo špatně.
+RES_06_35		Úsporný věžák s levnými byty bez jakéhokoli pohodlí. Někdo si pořídil levnou klimatizaci. Starý dům není moc čistý, chudí lidé ale jinde bydlet nemohou.
+RES_06_36		Spodní patro budovy je vlastně akvárium: osm nádrží po sto deseti litrech a v nich pět světélkujících teter, dvě neonky a tři černé neonky, tři tetry černé, dvě doma odchované živorodky a jedna paví očka, čtyři přísavníčci, pět pancéřníčků, krunýřovec, samička bojovnice a rajovec. K tomu spousta odolných vodních rostlin.
+RES_06_37		Dům je sice skvěle navržený i postavený, nejpozoruhodnější je ale strom před ním. Museli se mu dokonce přizpůsobit, protože je to historická památka. Právě na něm před skoro padesáti lety nějaký kluk vzduchovkou sestřelil posledního lelka modrobřichého, který je od té doby oficiálně vyhynulý.
+RES_06_38		Velké prostorné byty, kuchyně pro labužníky a všude moderní technika by obvykle znamenaly luxusní adresu. Když ale zkrachovala přestavba centra, musely se byty levně pronajmout, aby se do nich vůbec někdo nastěhoval.
+RES_06_40		Za fádní šedou fasádou se skrývá pestrý a barevný vnitřek. Každý centimetr každé chodby, schodiště i výtahu pokrývá třicet let graffiti a podpisů gangů.
+RES_06_42		Levné nájemní bydlení. Kdo si nemůže dovolit žít tady, nemůže si dovolit žít nikde. Domácí vezme nájem i v naturáliích. Tak si pospěšte, dům se rychle plní dealery a prostitutkami.
+RES_06_43		Levandulové sklo v oknech jasně prozrazuje, jací lidé tu bydlí. A to nemluvíme o čerstvých fialkách ve vestibulu a fialových maceškách u vchodu. Ano, je to komuna milovníků fialové! Až je s podivem, kolik lidí je do ní zamilovaných.
+RES_06_44		Nádherně upravený pozemek kolem budovy je dílem dlouholeté obyvatelky Gladys Hudsuckerové. Své tajemství nechce prozradit, říká jen: "Všechno je v hnoji." Ostatní tvrdí, že je v něm až po uši ona sama.
+RES_06_48		V krásném červeném domě bydlí hlavně mladé rodiny. Děti si rády hrají na dvoře a lezou po stromech.
+RES_06_52		Neobvyklý je nejen štít na střeše, ale i to, že je z vlnitého plechu. Budovu si totiž nechala postavit rodina, která žila v lese v chatrči o jedné místnosti, než vyhrála v loterii. Chtěla, aby jí luxusní byt připomínal domov.
+RES_06_53		Budova měla původně plochou střechu, majitelé ale museli přidat štít poté, co několik žáků z nedaleké letecké školy havarovalo, když se chtělo zblízka podívat na nahé slunící se dámy, které se tu jednou týdně scházely.
+RES_06_54		Dům s původně levnými byty si velmi oblíbili bohatí a slavní. Je totiž hned vedle centra. Dnes tu bydlí hlavně milenky a milenci sportovců, popových hvězd a filmových herců.
+RES_06_55		Bývalý domovník měl ve zvyku chodit nájemníkům do bytu, když nebyli doma. Někdy jim vyjedl ledničku nebo si vyčistil zuby cizím kartáčkem. Když ho ale našli, jak spí na gauči slečny Jonesové v jejím květovaném prádle, měli toho dost. Z představy slečny Jonesové v tom prádle měli všichni ještě týdny noční můry.
+RES_06_56		Dům patří družstvu obyvatel. Když se někdo odstěhuje, musí nového zájemce jednomyslně schválit všichni ostatní. To by ještě šlo, jenže Bruce Pimpernickle ze sedmého patra trvá na tom, aby každý nováček uměl zpaměti jeho padesátistránkovou báseň "Chvála Bruceovi".
+RES_06_57		Na první pohled je na střeše několik velkých klimatizací, takže by v domě mělo být příjemně chladno. Žije tu ale veganská komunita a stroje na střeše jsou čerpadla hydroponických zahrad, které jsou v každém bytě. Chladno tu tedy vůbec není.
+RES_06_60		Když věžák postavili, získal velmi slavnou cenu za pohodlné bydlení. To už je ale minulost. Pořád vypadá docela hezky, uvnitř je však věk znát. Rozvržení bytů ani vybavení ani po částečné rekonstrukci neodpovídají dnešním nárokům. Ve srovnání s jinými nudnými paneláky se tu ale pořád bydlí docela dobře. A poslední čtyři roky má ještě jednu zvláštnost: právě tady se skrýval slavný zločinec Kajínek, když utekl z nejstřeženější věznice v zemi.
+RES_07_01		Každé město potřebuje kemp pro karavany, kde bydlí občané, kteří se nechtějí vázat na jedno místo.
+RES_07_02		Velmi malý dům. Bydlíte ale ve svém, a to je určitě dobře! I takový domek může být hezkým a teplým domovem.
+RES_07_03		V malém domě bydlí manželé v důchodu. U jezírka s koi kapry mají stinný strom, pod kterým odpočívají a pozorují ryby.
+RES_07_04		Malý dům s malou garáží na malé auto. Moc promyšlené to není. Kdo může jezdit do práce motokárou?
+RES_07_05		Starý pán, který tu bydlí, je radioamatér. Krátí si čas povídáním s lidmi, které nikdy nepotkal, z míst, která nikdy neviděl. Kdysi to znělo jako smutný a osamělý život, teď s internetem ale hlas toho druhého ani neslyšíme.
+RES_07_06		Slyšeli jste to? Jonesovi mají nové auto. Zbrusu nového Musimítanu od firmy Richubitchi v oblíbené travní zelené. Teď musím to své vyměnit za něco lepšího, co mi bude stát před domem.
+RES_07_07		Rodiče dvojčat se rozhodli, že pozemek mezi syny spravedlivě rozdělí. Každý z bratrů si postavil malý domek s postelí, stolem, skříní a mikrovlnkou. Třetí domek postavili společně pro koupelnu a kuchyň.
+RES_07_08		Majitel mobilního domu musel pro své nové auto postavit garáž. Tedy, nové auto je ve skutečnosti veterán z roku 1935, který leží rozebraný na podlaze. Ale aspoň už není v obýváku.
+RES_07_09		Ano, je to nový Většínežtvůj od firmy Richubitchi. Vlastně jsem ho nepotřeboval, nemohl jsem ale dovolit, aby Jonesovi měli lepší auto než já.
+RES_07_10		Děti, které tu bydlí, jsou typičtí puberťáci. Celý den, když jsou rodiče v práci, hulí a hrají videohry. Zásoby před jejich návratem pečlivě schovají, protože když je rodiče najdou, většinou všechno vykouří sami.
+RES_07_12		Pán, který tu bydlí, si pěstuje vlastní zeleninu. Je to skvělý televizní kuchař a rád se při vaření natáčí na kameru. Záznamy ale nemůže nikomu ukázat, protože se před kamerou vždycky tak rozpálí, že se zeleninou provádí nepřístojnosti.
+RES_07_13		Tady bydlí nejhledanější zločinec Simutransu. Ví, že ho nechytí, protože si dává velký pozor, aby ho nikdo nepoznal. My ale víme, kdo to je.
+RES_07_14		Postavit dva domy k sobě vyjde levněji než každý zvlášť. Když ale zjistíte, že soused amatérsky hraje na trumpetu, pochopíte, že se to nevyplatilo...
+RES_07_15		Dům slavné genetičky, jejího manžela a jejich čtyř naklonovaných psů.
+RES_07_16		Splněný sen: vlastní dům s vlastním bazénem a vlastní zahradou. Jaká krása, neplatit žádný nájem. Starosti vám dělají jen volby. Když vyhrají socialisté, budete ze svého majetku platit daně.
+RES_07_17		V takovém domě bydlí každý člen Jerryho rodiny. Spojuje vzhled starého kamene s moderní plechovou střechou.
+RES_07_18		Velmi typická rodina: otec pracuje v místním supermarketu, maminka je doma a stará se o děti a domácnost. Děti jsou ale ve skutečnosti tajní agenti v přestrojení. Ani rodiče nevědí, že místo do školy chodí každý den bojovat s mezinárodním terorismem.
+RES_07_21		V bytovém domě žije mnoho lidí. Všichni jezdí autem jako Smart.
+RES_08_10		Kdo postavil tenhle dům, byl přesvědčený, že každý domov má mít vpředu verandu, kde se přátelé a rodina baví, odpočívají a dělají si vlastní zmrzlinu.
+RES_08_11		Japonská zahrada uspořádaná podle principů jin a jang.
+RES_08_12		Dům slavného znalce bojovnic Johna B. Splendense. Většinu času tráví v Asii, kde rozšiřuje svou sbírku, a tak prodal auto. Když je ve městě, často ho uvidíte na kole.
+RES_08_13		Lloyd Greggory Sniffington kdysi napsal: "Dům postavený na základech vydrží déle než dům postavený na tvarohu." Stavitel tohohle domu se rozhodl dokázat, že se mýlí. Keře a tráva zakrývají tvaroh, který dům drží na zemi. Potíž je, že se na něj sice lidé chodí dívat, ale nikdo ho nechce koupit.
+RES_08_14		Dům ženy, od které se manžel odstěhoval. Jeho motto znělo "tráva je na druhé straně zelenější", její zní "tráva je dobrá taková, jaká je".
+RES_08_15		Dům býval sídlem pěstitele banánů v tropech, pak ho ale rozebrali a znovu postavili tady. Banánovou plantáž vystřídala dobytčí farma.
+RES_08_17		Dům vypadá, jako by byl ze skály, je ale z obyčejného betonu s drahým kamenným obkladem. Říká se, že tu kdysi sídlila KGB. Nikdo to sice nedokáže, každý se mu ale raději vyhne.
+RES_08_18		Muž, který tu bydlí, je velmi zapomnětlivý. Klíče si v autě zabouchne tak často, že u místního zámečníka platí paušál.
+RES_08_21		V domě jsou tři malé byty a spousta místa na parkování. Pro osamělého člověka docela dobrá volba.
+RES_08_31		Kdysi tu bydlela bohatá vdova. V závěti určila, že se za její jmění má koupit celý dům a připadnout jejím kočkám. Teď mu nikdo neřekne jinak než kočičí dům.
+RES_08_32		Tuhle budovu slovy popsat nelze, a tak vám své myšlenky vysílám telepaticky. Zavřete oči, uvolněte mysl a brzy uvidíte a ucítíte, jak je ta budova úžasná. Ne, říkal jsem zavřít oči... nekoukat, jinak to nebude fungovat.
+RES_08_36		Pořadník na byt v téhle budově je tak dlouhý, že do něj rodiče zapisují děti hned po narození... Když budou mít štěstí, nastěhují se ještě před důchodem.
+RES_08_43		S vysokou anténou a satelitem na střeše je tu ráj milovníků médií. Všude vedou optické kabely a internet je jeden z nejrychlejších ve městě. Každý surfař by tu chtěl bydlet. V tomhle domě pro seniory se ale za technický úspěch považuje i nastavit hodiny na videu.
+RES_09_35		Výtah v domě je trvale mimo provoz. Proto tu nepotkáte staré lidi.
+RES_10_01		Park možná vypadá velmi obyčejně, je to ale umělecké dílo ověnčené cenami. Autor byl za svůj mimořádný návrh odměněn vyhnanstvím ze Simutransu.
+RES_10_02		Hezký malý dům, jaké vídáte, když jedete předměstím. V garáži auto třeba je, ale kolem domu nikdy nikoho nepotkáte.
+RES_10_03		Zvláštní druh moderní architektury. Někdo zapomněl dát dopředu okna, takže byste řekli, že je to sklad. Květinová zahrada vzadu ale vypráví něco jiného.
+RES_10_05		Dřevěné řadové domky jsou jedinou možností pro chudé lidi, kteří nechtějí bydlet v karavanu.
+RES_10_08		Středně velký dům pro malou rodinu se zvířátkem. Cihly vás ochrání před vlky, kteří foukají a funí. Je tu i terasa, jako stvořená pro pár židlí.
+RES_10_09		Dům z přírodního kamene je pokusem o úspornou stavbu. V horku má kámen držet uvnitř chlad a v zimě teplo. Za ušetřené peníze si můžete pořídit třeba vířivku.
+RES_10_10		V domě s dřevěným obložením bydlí bývalý tajný agent. Vydává se za zahradníka a krejčího.
+RES_10_12		Když lidé před domem vidí sportovní auto, myslí si, že tu bydlí mladý úspěšný člověk. Ve skutečnosti patří padesátiletému muži s krizí středního věku, který se odstěhoval, když děti odešly na vysokou. Jeho žena teď žije v jiném domě sama.
+RES_10_13		Dům koupil Jerryho autoservis, aby v něm ubytoval turisty, než jim opraví auto. Za noc si ale účtuje příliš, a tak je pořád prázdný. Tedy na papíře. Ve skutečnosti je skoro každou noc obsazený, protože sem Jerryho dělníci potají chodí na schůzky.
+RES_10_15		V malém bytovém domě žijí dvě rodiny. Vycházejí spolu dobře.
+RES_10_16		Opravdu přepychový dům. Čtyřčlenná rodina se psem tu má spoustu místa. Manžel je rozhlasový psycholog a manželka moderuje zprávy v kabelové televizi. Dům ale patří staršímu synovi, který vymyslel, jak vyrobit střešní tašky v barvě "modrého písku", jaké tu vidíte.
+RES_10_17		Designový dům patří velmi úspěšnému agentovi umělců. Kvůli klientům tolik létá po zemi, že tu za poslední rok strávil jedinou noc. A to ještě přišel pozdě.
+RES_10_18		Výsledek moderní architektury. Už žádné klasické tvary. V domě jsou dva byty a nahoře ateliér. Velkými okny jde dovnitř hodně světla a ateliér je na večírky jako stvořený.
+RES_10_19		Jestli si vaše žena přeje hodně místa a velký balkon nebo terasu, tohle je řešení. Na úklid tak velkého domu ale budete potřebovat celou četu (dobře vychované děti možná pomohou).
+RES_10_22		Bydlí tu doktor Slim Hopkins, který lidem v Simutransu prodává knihy a jídla na hubnutí. Podle jeho diety se má jíst víc cholesterolu a tuků. Jeho výzkum kupodivu zaplatil výrobce oblíbeného léku na cholesterol.
+RES_10_24		Sídlo slavné herečky Imy Starrové. Hrála v několika výchovných filmech, například "Byla jsem náctiletá závislačka" a "Mami, proč mi roste bříško?". Teď žije v ústraní a dům, který sdílí s třinácti kočkami, nikdy neopouští.
+RES_10_25		Další ukázka toho, jak přibývá obyvatel. Architektura vypadá na konec sedmdesátých let. Hezké to není, ale zjevně praktické.
+RES_10_26		Soukromý činžovní dům. Nájem je dost vysoký a navíc musíte podepsat smlouvu na zvláštní kabelovou televizi. Pan domácí si tak přivydělá.
+RES_10_29		"Užívat si bydlení" bylo téma architektonické soutěže a tenhle dům získal cenu. Je na hony vzdálený běžným stavbám, a tak přilákal lidi, kteří nesnášejí normální bydlení. Na zemětřesení nikdo nepomyslel...
+RES_10_30		I tenhle dům je docela nový. Rychlý internet, podlahové topení a moderní kuchyně jsou jen některé z jeho výhod. Zvenku moc hezky nevypadá, ale koho to zajímá, bydlí se přece uvnitř!
+RES_11_03		Díky krásně upravené předzahrádce získal tenhle dům cenu za zahradu měsíce už víc než patnáctkrát.
+RES_11_04		Pana Beana často uvidíte, jak pod javorem před domem leští auto. Někdy i několikrát denně.
+RES_11_05		Dva malé dřevěné řadové domky. Jsou velmi levné, od nehody s růžovou barvou v nich ale nikdo bydlet nechce. A ne, Barbie s Kenem tu nebydleli.
+RES_11_06		Juan si koupil tuhle chatu, protože v lese žádnou koupit nemohl, brzy ale zjistil, že v ní straší. Teď spí v práci, protože duch s ním chce celou noc hrát karty.
+RES_11_09		Na rozdíl od většiny z nás pan Smith nenechává auto před domem proto, že by měl v garáži nepořádek. V garáži má totiž modelové kolejiště od stěny ke stěně, jen s úzkou uličkou uprostřed, s vesničkami, mosty a tunely. Od té doby, co na internetu objevil Simutrans, je v ní ale ticho a tma.
+RES_11_10		Tady bydlí trávníkový blázen. To je ten soused, který má vždycky nejhezčí a nejrovnější trávník. Kvůli němu vypadá ten váš hrozně a musíte sekat dřív, než je potřeba, protože on musí sekat první. V sobotu začíná rád brzy ráno... Právě když usínáte po pátečním večírku. Chtělo by to přetáhnout ho lopatou.
+RES_11_12		Domy jsou skvělé pro rodiny s dětmi, protože je tu spousta místa na hraní. Ven ale děti nikdy nesmějí, protože v keřích kolem hřiště žije roj zabijáckých včel.
+RES_11_13		Kameny na domě jsou ve skutečnosti z plastu. Kdo si nemůže dovolit pravý kámen, musí se spokojit s umělým. Stromy venku jsou ale opravdové.
+RES_11_15		Tady bydlí bratranec slavného krále ze čtvrtého kolena. Králem se asi nikdy nestane, a tak smaží hranolky.
+RES_11_17		Skupina městských domků stojí tam, kde býval malý park. V parku žila rodina veverek. Když byla stavba hotová, veverky se nastěhovaly na půdu a od té doby se tu vede neustálá válka.
+RES_11_18		Když John a Jane vyhráli milion kreditů v nové televizní soutěži "Propoj ten výrobní řetězec", byl to dům přesně pro ně. Je plný nejnovějších počítačů. Potíže začaly, když bývalý moderátor pořadu přišel o práci a požádal, jestli by nemohl bydlet nad garáží...
+RES_11_19		Když Tomáš uviděl reklamu na nové domy se střechou až k zemi, pořídil si jeden s vysokou střechou, krbem a novými okny v průčelí. Navrhl mu ho Patrick.
+RES_11_22		Bydlí tu duch slavného mořského biologa Hersima Transiana. Jako první objevil v oceánu Simutransu hejno ryb, utonul však, když ho létající ryba srazila přes palubu. Domů se vrátil jen jeho duch. Celé dny teď straší děti a celé noci kvůli němu štěkají psi z okolí.
+RES_11_24		Činžovní dům
+RES_11_25		Ve velkém domě je v prvních dvou podlažích soukromá střední škola a nahoře a v podkroví ložnice. Dopravnímu inženýrství se tu vyučilo několik nejdůležitějších lidí Simutransu.
+RES_11_29		Někteří říkají, že dům navrhlo miminko, možná ale jen závidí, jak se tu bydlí. Rychlý internet, centrální vysavač a moderní kuchyně jsou jen některé z výhod.
+RES_11_31		Lidé, kteří tu bydlí, drží pevně při sobě. Děti si hrají společně a dospělí se každý týden scházejí pod stromy na grilování.
+RES_11_33		Novátorský dům má na střeše solární kolektor, který pokryje celé topení i chlazení, a přesahující střechy pomáhají chladit. Bydlení je tu proto velmi úsporné.
+RES_11_40		Skvělé místo pro mladé lidi, kteří začínají samostatně žít. Ceny jsou rozumné a všechny byty zařízené. Mnoho obyvatel města tu někdy bydlelo.
+RES_11_41		"Kdybyste bydleli tady, už byste byli doma." Tímhle heslem lákali nájemníky, kteří by jinak dojížděli z předměstí. Od té doby, co se v mrazáku jednoho z nich našly rozporcované lidské ostatky, zní nové heslo: "Proč se tlačit na předměstí jako dobytek, když můžete bydlet tady?"
+RES_11_45		Horní dvě patra zabírá luxusní byt s velkou otevřenou terasou, která se skvěle hodí k pořádání večírků.
+RES_11_46		Architektonický zázrak vypadá spíš jako umělecké dílo než jako bytový dům. Nájemníci tu bydlí rádi, protože mít adresu v tak slavné budově je prestižní.
+RES_11_47		Lidé, kteří tu bydlí, jsou tak všední, že o nich není co říct. Všichni pracují od devíti do pěti, jezdí do práce stejným autobusem a mají stejné záliby, třeba čtení a televizi. A i když spolu bydlí několik let, nepoznal by nikdo z nich druhého, ani kdyby na tom závisel jeho život.
+RES_11_50		Když Trikkyho budovu postavili, proslavila se novátorským návrhem a pokrokovou stavební technikou. Všechno ale zastínil spor s archeology z univerzity, podle kterých stála na starověkém pohřebišti. Po dvou letech zdržení a prodražení výkop odhalil jen tři víčka od lahví, starý zubní kartáček a padesát sedm centů v drobných.
+RES_11_58		Celá horní dvě patra jsou tajnou skrýší Lewse Crewwa, úhlavního nepřítele superhrdiny Špalíka. Cvičí tu své zlé pomocníky. Ostatním nájemníkům hluk nevadí. Pár stížností ale přišlo po týdnu výcviku se smradlavými bombami.
+RES_11_59		Úplně nová budova zatím nemá žádné nájemníky, protože v inzerátu v novinách je špatné telefonní číslo. Lidé tam volají celý den, ale ozve se jen záznamník: "Dobrý den, dovolali jste se na linku Žhavé kočky..."
+RES_11_60		Moderní věžák natřeli docela slušivou růžovou. Moc hezké. Takové drahé domy se všude v zemi stávají novou "in" adresou pro moderní smetánku. Dotaz: "in" adresou, cože?
+RES_12_03		Dům má jedinečnou modulovou konstrukci, která se snadno rozšíří. Když je potřeba víc místa, stačí letecky přivézt nový pokoj a nasunout ho na středový sloup. A když je místa moc, dá se pár pokojů i prodat.
+RES_12_04		Dům velkého filozofa Thomase Madisona. Rád sedí u stolu a přemýšlí o důležitých otázkách života v Simutransu. Jeho poslední práce se jmenuje "Víc než cestující: pravda o Simutransu".
+RES_12_09		Dům má tvar písmene C. C jako cvok, jakým byl jeden z jeho obyvatel. Chodit pokaždé tak daleko z jednoho konce na druhý jeho rozumu neprospělo.
+RES_12_10		Judy a Doug si koupili dokonalý domov. Tolik místa je pro mladý pár příjemné a vejdou se sem i jejich budoucí děti.
+RES_12_12		Tady bydlí přítel souseda bratrance slavného krále ze čtvrtého kolena. Nic slavnějšího o něm říct nejde.
+RES_12_14		Obytná budova (Propermike)
+RES_12_15		V téhle továrně se už před velmi dlouhou dobou přestaly vyrábět tužky. Tehdy ji přestavěli na levné byty. Průmyslový vzhled už ale domu zůstane asi navždy.
+RES_12_21		V téhle továrně se už před velmi dlouhou dobou přestaly vyrábět tužky. Dům přestavěli na levné byty. Průmyslový vzhled mu ale zůstane asi navždy.
+RES_12_22		Dům vznikl v době, kdy město rychle rostlo. Že byla hlavně nouze o byty, je na něm dost vidět. Proto je tak ošklivý.
+RES_12_25		Pozoruje vás černovlasá dívka se smaragdovýma očima. Podívejte se do oken ve čtvrtém patře. Právě mrkla.
+RES_13_16		Bazén
+RES_13_20		Velmi podezřelý dům. Hodně lidí do něj vešlo, ale nikdo nevyšel...
+RES_13_21		V domě bydlí stará ošklivá čarodějnice s mrzutým černým kocourem.
+RES_13_24		Dům z padesátých let, zvenku vypadá stejně jako uvnitř.
+RES_13_25		Na malém trávníku před domem rostou žluté a červené květiny, které jsou zdarma. Můžete si jednu utrhnout a dát ji někomu, koho máte rádi. Pečuje o ně jeden dobrý člověk, který tu bydlí. Nezapomeňte mu poděkovat.
+RES_13_31		Vrchol nevkusu, klasický panelák. Rychlá výstavba bytů si vybírá svou daň. Depresivnější a ošklivější domy než tyhle šedé králíkárny pro lidi se hledají těžko.
+RES_13_46		Dům na půl cesty pro bývalé narkomany. Milují ho, protože divoký vzhled jim nahradí všechny halucinace a další už nepotřebují.
+RES_13_60		Budova "Není snadné být zelený", věnovaná žabákovi Kermitovi, láká milovníky zelené zblízka i zdaleka. Podívejte se na různé odstíny fasády a tlumeně zelený interiér a hned pochopíte proč.
+RES_14_13		Dvojdům, nic zvláštního, cihly ho ale dělají hezčím než jeho betonové bratry.
+RES_14_14		Tenhle obytný dům není tak ošklivý jako ostatní. Staré dobré cihly nikdy nejsou tak ošklivé jako beton, i když se jinak liší jen materiálem.
+RES_14_16		Další variace na betonovou kostku.
+RES_14_17		Dům tu stojí odedávna. Musíte mít docela štěstí, abyste venku zahlédli řezbáře, který v něm bydlí. Celý den sedí na dvorku a vyřezává lžíce, talíře, sochy, zkrátka co ho zrovna baví. Místní říkají, že jim jeho práce na cestách připomínají domov.
+RES_14_18		V domě se bydlí mnohem pohodlněji, než byste na první pohled řekli.
+RES_14_21		Je tu spousta hezčích domů, tak proč vás zajímá zrovna tenhle?
+RES_15_14		Ten zelený okraj je ošklivý, že?
+RES_15_17		Vila Summerfield
+RES_15_22		V domě bydlí zaměstnanci nedaleké automobilky. Je úplně nový a nájmy jsou přijatelné, protože na ně automobilka přispívá.
+RES_15_31		Prostě dům
+RES_16_14		Rodinný dům s krbem. Kdo by takový nechtěl?
+RES_16_20		Nejlepší dílo architekta Ravena. Další domy už nepostavil, protože ho prohlásili za blázna, když začal tvrdit, že podle svých vizí přestaví celý svět Simutransu.
+RES_17_16		Ubytovna pro ženy

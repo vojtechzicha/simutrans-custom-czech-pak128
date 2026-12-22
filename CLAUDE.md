@@ -692,6 +692,8 @@ Sources:
 - `names/cards.tsv`: the cards of other authors' objects. `names/texts.tsv`: their names, only where the pakset's own `en.tab` / `cz.tab` has none (an empty field = the pakset's text stays).
 - `names/words.tsv`: English → Czech for every card name, switch and value. The build fails on a word that is missing here. These words share the game's one text table, so never use one the game already has for something else (`None`, `Post`, `Goods`, `General`, `Origin`); say `No roof`, `Grey pole`, `For freight`.
 
+Since 2026-12-22 every object the player can meet has a text in both languages (4,036 had none in one or both): vehicles follow the pattern of the pakset's own texts, wagons name the category they carry (read from the pak), `RES_LL_NN` buildings have only level and number. The game reads `*.VZ-Names.tab` after `cz.tab` / `en.tab` and the later text wins, so an entry here also replaces a pakset text, such as the Czech names `cz.tab` cuts at 60 characters. No `%` in a text: the game may take it for a format code.
+
 Names state the version: "Označník TSK, starý přístřešek, vlevo". `Side` is `Left side`, `Right side` or `Both sides`; use the existing switch words before inventing one. Object names never change, saves use them. An object nobody can identify gets no name and goes on a list instead of a guess.
 
 ## Patched upstream paks (`legacy/`)
