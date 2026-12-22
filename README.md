@@ -308,6 +308,9 @@ ComfortJet coaches are CZR art ported 1:1.
   Suburban LE 15M, SOR CNG 12,3, SOR CN 12 in the pink of Olympia Olomouc, Irisbus Crossway
   12M, Beulas Aura, Karosa C 955 Récréo and an Erduman Iveco Daily. **MHD Zábřeh**
   (`VZ-MHDZabreh-bus.pak`): Crossway LE CITY 10,8M.
+- **DSZO Zlín - Otrokovice (`VZ-DSZO-trolleybus.pak`, `VZ-DSZO-bus.pak`)** — the whole fleet of
+  December 2026 in the yellow-blue: Škoda 24Tr, 25Tr, 26Tr, 27Tr, 30Tr, 32Tr, 33Tr and 35Tr; SOR
+  NS 12, Iveco Urbanway 12M / 18M, Irisbus Citelis 10,5M / 18M, Crossway LE LINE 12M, Rošero First XL.
 - **FlixBus (`VZ-FlixBus-bus.pak`)** — Mercedes-Benz Tourismo RHD M/2.
 - **ČD Bus (`VZ-CDBus-bus.pak`)** — buses that replace trains, white with the light-blue
   ribbon: Irisbus Crossway LE 12M and 12,8M, SOR C 12.

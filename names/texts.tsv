@@ -717,3 +717,2767 @@ river_20	River 20 km/h	Řeka 20 km/h
 river_30	River 30 km/h	Řeka 30 km/h
 river_0a	Unnavigable river	Nesplavná řeka
 river_0b	Unnavigable river, drawing B	Nesplavná řeka, kresba B
+# Vehicles. English and Czech follow the pattern of the pakset's own texts; a text that cz.tab cuts
+# at 60 characters is given whole. Wagons name the category they carry.
+1Benst134		RVg-Bennhardt B-134 "Pixie"
+1Benst135t		Bennhardt B-135 "Gremlin"
+1Benst138		Bennhardt B-138 "Apple Pie"
+1Benst162t		Bennhardt B-162 "Jet"
+1Benst238		RVg-Bennhardt B-238 "Frog"
+1Dampflokomotive		RVg 0-4-0T
+2000_Class		Řada 2000 (Austrálie)
+2000_Class_Car		Řada 2000 (vůz)
+2000_Class_Tail		Řada 2000 (zadní vůz s kabinou)
+20ft_Container_Trailer-128set		Kontejnerový návěs 20' na kusové zboží
+2Diesellokomotive		H-Trans BR 218
+306_0	ČSD 306.0 (tender)	ČSD 306.0 (tendr)
+3Bens186t		Bennhardt B-186 "Lemon"
+3Dampflokomotive		RVg 0-3-0 "Chippy"
+40ft_Container_Trailer		Kontejnerový návěs 40' na kusové zboží
+620_Railcar_Addon		Řada 620 (Austrálie)
+720_Railcar_Addon		Řada 720 (Austrálie)
+AEC_Aclo_Regent_III		AEC Aclo Regent III
+AVIA A75+kontejner na uran	Avia A75 with a uranium container	Avia A75 s kontejnerem na uran
+Airport_express_shuttle		Letištní expresní autobus
+Arriva_183	Arriva 183 "Taurus" (multi-system electric locomotive)	Arriva 183 "Taurus" (elektrická vícesystémová lokomotiva)
+Autotransportwagen		Napik-Canonball, vůz na auta
+BB-TS_Milk_Mack_Trailer		Návěs na mléko BB-TS
+BR-373_Back		BR-373 (zadní vůz)
+BR-373_BackCar		BR-373 (poslední vůz)
+BR-373_Car		BR-373 (vůz)
+BR-373_Eurostar		BR-373 "Eurostar"
+BR-373_FrontCar		BR-373 (první vůz)
+Big_Bretterwagen		RVg, velký vůz na prkna
+Big_Erztruck		MHz, velký nákladní vůz na rudu
+Black_Osprey		Black Osprey (ocel)
+Black_Osprey_(goods)		Black Osprey (kusové zboží)
+Black_Osprey_(grain)		Black Osprey (obilí)
+Bretterwagen		BB, vůz na prkna
+British_Premier		British Premier
+Budd_Coach		Budd RPO (osobní vůz)
+Budd_Lounge		Budd RPO (restaurační vůz)
+Budd_Observation		Budd (vyhlídkový vůz)
+Budd_RPO		Budd RPO (poštovní vůz)
+Bulk_Trailer_1st	Road train trailer, first (bulk goods)	Přívěs silničního vlaku, první (sypké zboží)
+Bulk_Trailer_2nd	Road train trailer, second (bulk goods)	Přívěs silničního vlaku, druhý (sypké zboží)
+Bulk_Truck_0		Nákladní vůz na sypké zboží Shorty-Volvo 800
+Bulk_Truck_2		Nákladní vůz na sypké zboží VSYS-Tatra 801
+Bulk_Truck_3		Nákladní vůz na sypké zboží VSYS-Tatra 815
+Bulk_Truck_4		Nákladní vůz na sypké zboží AvG-Volvo
+Bulk_trailer_0		Návěs na sypké zboží Shorty
+CB_ALBATROS		RVg Škoda 498 "Albatros"
+CB_DB-130_8		Canonball & H-Trans BRAW61000 "Taiga Drum"
+CDC_Habbillns	ČD Cargo Habbillns sliding-wall wagon (piece goods)	ČD Cargo Habbillns, vůz s posuvnými stěnami (kusové zboží)
+CDC_Habbillnss	ČD Cargo Habbillnss sliding-wall wagon (piece goods)	ČD Cargo Habbillnss, vůz s posuvnými stěnami (kusové zboží)
+CDC_Rils	ČD Cargo Rils flat wagon with tarpaulin (piece goods)	ČD Cargo Rils, plošinový vůz se shrnovací plachtou (kusové zboží)
+CD_100_Kapesni_Bobina	ČD 100 "Kapesní Bobina" (electric locomotive 1.5 kV DC)	
+CD_110_Zehlicka	ČD 110 "Žehlička" (electric locomotive 3 kV DC)	
+CD_121_Kostitras	ČD 121 "Kostitřas" (electric locomotive 3 kV DC)	
+CD_122_Uhelka	ČD 122 "Uhelka" (electric locomotive 3 kV DC)	
+CD_123_Trojka	ČD 123 "Trojka" (electric locomotive 3 kV DC)	
+CD_124	ČD 124 (electric locomotive 3 kV DC)	
+CD_130_Hrbata	ČD 130 "Hrbatá" (electric locomotive 3 kV DC)	
+CD_140_Bobina	ČD 140 "Bobina" (electric locomotive 3 kV DC)	
+CD_141_Bobina	ČD 141 "Bobina" (electric locomotive 3 kV DC)	
+CD_150.2_Banan	ČD 150.2 "Banán" (electric locomotive 3 kV DC)	
+CD_150.2_Banan_(balkan)	ČD 150.2 "Banán" Balkán livery (electric locomotive 3 kV DC)	
+CD_150_Banan	ČD 150 "Banán" (electric locomotive 3 kV DC)	
+CD_150_Banan_balkan	ČD 150 "Banán" Balkán livery (electric locomotive 3 kV DC)	ČD 150 "Banán" balkán (elektrická lokomotiva =3kV)
+CD_180_Sestikolak	ČD 180 "Šestikolák" (electric locomotive 3 kV DC)	
+CD_181_Sestikolak	ČD 181 "Šestikolák" (electric locomotive 3 kV DC)	
+CD_182_Sestikolak	ČD 182 "Šestikolák" (electric locomotive 3 kV DC)	
+CD_230_Laminatka	ČD 230 "Laminátka" (electric locomotive 25 kV 50 Hz)	
+CD_240_Laminatka	ČD 240 "Laminátka" (electric locomotive 25 kV 50 Hz)	
+CD_263_Princezna	ČD 263 "Princezna" (electric locomotive 25 kV 50 Hz)	
+CD_340_Modra_Laminatka	ČD 340 "Modrá Laminátka" (dual-system electric locomotive 3 kV DC + 25 kV 50 Hz)	ČD 340 "Modrá Laminátka" (elektrická dvousystémová lokomotiva =3kV + ~25kV/50Hz)
+CD_363_Eso	ČD 363 "Eso" (dual-system electric locomotive 3 kV DC + 25 kV 50 Hz)	ČD 363 "Eso" (elektrická dvousystémová lokomotiva =3kV + ~25kV/50Hz)
+CD_363_Eso_(balkan)	ČD 363 "Eso" Balkán livery (dual-system electric locomotive 3 kV DC + 25 kV 50 Hz)	ČD 363 "Eso" balkán (elektrická dvousystémová lokomotiva =3kV + ~25kV/50Hz)
+CD_372_Bastard	ČD 372 "Bastard" (dual-system electric locomotive 3 kV DC + 25 kV 50 Hz)	ČD 372 "Bastard" (elektrická dvousystémová lokomotiva =3kV + ~25kV/50Hz)
+CD_705_9	ČD 705.9 (narrow-gauge diesel locomotive)	ČD 705.9 (úzkorozchodná motorová lokomotiva)
+CD_708_Mala_krava	ČD 708 "Malá Kráva" (diesel locomotive)	
+CD_709	ČD 709 (diesel locomotive)	
+CD_715_Rakusanka	ČD 715 "Rakušanka" (diesel locomotive)	
+CD_720_Hektor	ČD 720 "Hektor" (diesel locomotive)	
+CD_721_Velky_Hektor	ČD 721 "Velký Hektor" (diesel locomotive)	
+CD_731_Spagetka	ČD 731 "Špagetka" (diesel locomotive)	
+CD_735_Pielstick	ČD 735 "Pielstick" (diesel locomotive)	
+CD_736_Papouch	ČD 736 "Papouch" (diesel locomotive)	
+CD_740_Bangaldeska	ČD 740 "Bangladéška" (diesel locomotive)	
+CD_742_Kocour__	ČD 742 "Kocour" (diesel locomotive)	
+CD_743_Tranzistor	ČD 743 "Tranzistor" (diesel locomotive)	
+CD_749_Zamracena	ČD 749 "Zamračená" (diesel locomotive)	
+CD_751_Bardotka	ČD 751 "Bardotka" (diesel locomotive)	
+CD_752_Berta	ČD 752 "Berta" (diesel locomotive)	
+CD_752_Brejlovec	ČD 752 "Brejlovec" (diesel locomotive)	
+CD_753_Brejlovec	ČD 753 "Brejlovec" (diesel locomotive)	
+CD_755_Brejlovec	ČD 755 "Brejlovec" (diesel locomotive)	
+CD_770_Cmelak	ČD 770 "Čmelák" (diesel locomotive)	ČD 770 "Čmelák" (motorová lokomotiva)
+CD_Cargo_122_Uhelka	ČD Cargo 122 "Uhelka" (electric locomotive 3 kV DC)	
+CD_Cargo_123_Trojka	ČD Cargo 123 "Trojka" (electric locomotive 3 kV DC)	
+CD_Cargo_130_Hrbata	ČD Cargo 130 "Hrbatá" (electric locomotive 3 kV DC)	
+CD_Cargo_163_Pershing	ČD Cargo 163 "Pershing" (electric locomotive 3 kV DC)	ČD Cargo 163 "Pershing" (elektrická lokomotiva =3kV)
+CD_Cargo_210_Jezevec	ČD Cargo 210 "Jezevec" (electric locomotive 25 kV 50 Hz)	
+CD_Cargo_240_Laminatka	ČD Cargo 240 "Laminátka" (electric locomotive 25 kV 50 Hz)	
+CD_Cargo_363.5_Eso	ČD Cargo 363.5 "Eso" (dual-system electric locomotive 3 kV DC + 25 kV 50 Hz)	ČD Cargo 363.5 "Eso" (elektrická dvousystémová lokomotiva =3kV + ~25kV/50Hz)
+CD_Cargo_363_Eso	ČD Cargo 363 "Eso" (dual-system electric locomotive 3 kV DC + 25 kV 50 Hz)	ČD Cargo 363 "Eso" (elektrická dvousystémová lokomotiva =3kV + ~25kV/50Hz)
+CD_Cargo_372_Bastard	ČD Cargo 372 "Bastard" (dual-system electric locomotive 3 kV DC + 25 kV 50 Hz)	ČD Cargo 372 "Bastard" (elektrická dvousystémová lokomotiva =3kV + ~25kV/50Hz)
+CD_Cargo_704_019-9	ČD Cargo 704 019-9 (diesel locomotive)	ČD Cargo 704 019-9 (motorová lokomotiva)
+CD_Cargo_742_Kocour__	ČD Cargo 742 "Kocour" (diesel locomotive)	
+CD_Cargo_749_Zamracena	ČD Cargo 749 "Zamračená" (diesel locomotive)	
+CD_Cargo_752_Berta	ČD Cargo 752 "Berta" (diesel locomotive)	
+CD_Cargo_753_Brejlovec_	ČD Cargo 753 "Brejlovec" (diesel locomotive)	
+CD_Cargo_781_Sergej	ČD Cargo 781 "Sergej" (diesel locomotive)	ČD Cargo 781 "Sergej" (motorová lokomotiva)
+CD_Habbillns	ČD Habbillns sliding-wall wagon (piece goods)	ČD Habbillns, vůz s posuvnými stěnami (kusové zboží)
+CD_Uacs_II_cement	ČD Uacs II silo wagon (cement)	ČD Uacs II, silový vůz (cement)
+CD_Uacs_II_cement_dvojice_vozu	ČD Uacs II silo wagon (cement, pair)	ČD Uacs II, silový vůz (cement, dvojice)
+CD_Uacs_cement	ČD Uacs silo wagon (cement)	ČD Uacs, silový vůz (cement)
+CD_Uacs_cement_dvojice_vozu	ČD Uacs silo wagon (cement, pair)	ČD Uacs, silový vůz (cement, dvojice)
+CD_Zacns	ČD Zacns tank wagon (oil and petrol)	ČD Zacns, cisternový vůz (tekuté chemikálie)
+CKD_749		CKD 749
+CKD_750		CKD 750
+CKD_A219_0001 	ČKD A219.0001 (battery locomotive)	ČKD A219.0001 (akumulátorová lokomotiva)
+CPH_Motorcar		CPH (motorový vůz, Austrálie)
+CSD 060 (vlozeny vuz - 2. trida)	ČSD 060 (trailer car - 2nd class)	ČSD 060 (vložený vůz - 2. třída)
+CSD 063 (vlozeny vuz - 2. trida)	ČSD 063 (trailer car - 2nd class)	ČSD 063 (vložený vůz - 2. třída)
+CSD 460 Tornado (elektricky vuz - 2. trida/sluzebni) 1/2	ČSD 460 Tornado (motor car - 2nd class and guard) 1/2	ČSD 460 Tornado (elektrický vůz - 2. třída/služební) 1/2
+CSD 460 Tornado (elektricky vuz - 2. trida/sluzebni) 2/2	ČSD 460 Tornado (motor car - 2nd class and guard) 2/2	ČSD 460 Tornado (elektrický vůz - 2. třída/služební) 2/2
+CSD 460 Tornado (zadni elektricky vuz - 2. trida/sluzebni) 1/2	ČSD 460 Tornado (rear motor car - 2nd class and guard) 1/2	ČSD 460 Tornado (zadní elektrický vůz - 2. třída/služební) 1/2
+CSD 460 Tornado (zadni elektricky vuz - 2. trida/sluzebni) 2/2	ČSD 460 Tornado (rear motor car - 2nd class and guard) 2/2	ČSD 460 Tornado (zadní elektrický vůz - 2. třída/služební) 2/2
+CSD 560 Tornado (elektricky vuz - 2. trida/sluzebni) 1/2	ČSD 560 Tornado (motor car - 2nd class and guard) 1/2	ČSD 560 Tornado (elektrický vůz - 2. třída/služební) 1/2
+CSD 560 Tornado (elektricky vuz - 2. trida/sluzebni) 2/2	ČSD 560 Tornado (motor car - 2nd class and guard) 2/2	ČSD 560 Tornado (elektrický vůz - 2. třída/služební) 2/2
+CSD 560 Tornado (zadni elektricky vuz - 2. trida/sluzebni) 1/2	ČSD 560 Tornado (rear motor car - 2nd class and guard) 1/2	ČSD 560 Tornado (zadní elektrický vůz - 2. třída/služební) 1/2
+CSD 560 Tornado (zadni elektricky vuz - 2. trida/sluzebni) 2/2	ČSD 560 Tornado (rear motor car - 2nd class and guard) 2/2	ČSD 560 Tornado (zadní elektrický vůz - 2. třída/služební) 2/2
+CSD Bam-e (N 488.0) (vlozeny vuz - 2. trida)	ČSD Bam-e (N 488.0) (trailer car - 2nd class)	ČSD Bam-e (N 488.0) (vložený vůz - 2. třída)
+CSD EM 488.0 Tornado (elektricky vuz - 2. trida/sluzebni) 1/2	ČSD EM 488.0 Tornado (motor car - 2nd class and guard) 1/2	ČSD EM 488.0 Tornado (elektrický vůz - 2. třída/služební) 1/2
+CSD EM 488.0 Tornado (elektricky vuz - 2. trida/sluzebni) 2/2	ČSD EM 488.0 Tornado (motor car - 2nd class and guard) 2/2	ČSD EM 488.0 Tornado (elektrický vůz - 2. třída/služební) 2/2
+CSD EM 488.0 Tornado (zadni elektricky vuz - 2. trida/sluzebni) 1/2	ČSD EM 488.0 Tornado (rear motor car - 2nd class and guard) 1/2	ČSD EM 488.0 Tornado (zadní elektrický vůz - 2. třída/služební) 1/2
+CSD EM 488.0 Tornado (zadni elektricky vuz - 2. trida/sluzebni) 2/2	ČSD EM 488.0 Tornado (rear motor car - 2nd class and guard) 2/2	ČSD EM 488.0 Tornado (zadní elektrický vůz - 2. třída/služební) 2/2
+CSD M296.1 "Hydra" (motorovy vuz - 2. trida/sluzebni) 1/2	ČSD M296.1 "Hydra" (railcar - 2nd class and guard) 1/2	ČSD M296.1 "Hydra" (motorový vůz - 2. třída/služební) 1/2
+CSD M296.1 "Hydra" (motorovy vuz - 2. trida/sluzebni) 2/2	ČSD M296.1 "Hydra" (railcar - 2nd class and guard) 2/2	ČSD M296.1 "Hydra" (motorový vůz - 2. třída/služební) 2/2
+CSD M296.1 "Hydra" (zadni motorovy vuz - 2. trida/sluzebni) 1/2	ČSD M296.1 "Hydra" (rear railcar - 2nd class and guard) 1/2	ČSD M296.1 "Hydra" (zadní motorový vůz - 2. třída/služební) 1/2
+CSD M296.1 "Hydra" (zadni motorovy vuz - 2. trida/sluzebni) 2/2	ČSD M296.1 "Hydra" (rear railcar - 2nd class and guard) 2/2	ČSD M296.1 "Hydra" (zadní motorový vůz - 2. třída/služební) 2/2
+CSD N 488.0 (vlozeny vuz - 2. trida)	ČSD N 488.0 (trailer car - 2nd class)	ČSD N 488.0 (vložený vůz - 2. třída)
+CSD SM 488.0 Tornado (elektricky vuz - 2. trida/sluzebni) 1/2	ČSD SM 488.0 Tornado (motor car - 2nd class and guard) 1/2	ČSD SM 488.0 Tornado (elektrický vůz - 2. třída/služební) 1/2
+CSD SM 488.0 Tornado (elektricky vuz - 2. trida/sluzebni) 2/2	ČSD SM 488.0 Tornado (motor car - 2nd class and guard) 2/2	ČSD SM 488.0 Tornado (elektrický vůz - 2. třída/služební) 2/2
+CSD SM 488.0 Tornado (zadni elektricky vuz - 2. trida/sluzebni) 1/2	ČSD SM 488.0 Tornado (rear motor car - 2nd class and guard) 1/2	ČSD SM 488.0 Tornado (zadní elektrický vůz - 2. třída/služební) 1/2
+CSD SM 488.0 Tornado (zadni elektricky vuz - 2. trida/sluzebni) 2/2	ČSD SM 488.0 Tornado (rear motor car - 2nd class and guard) 2/2	ČSD SM 488.0 Tornado (zadní elektrický vůz - 2. třída/služební) 2/2
+CSD_051	ČSD 051 "Žabotlam" (trailer car)	
+CSD_052	ČSD 052 "Lochneska" (trailer car)	
+CSD_451_2	ČSD 451 "Žabotlam" (rear motor car 3 kV DC)	
+CSD_451_Zabotlam	ČSD 451 "Žabotlam" (front motor car 3 kV DC)	
+CSD_452_2	ČSD 452 "Lochneska" (rear motor car 3 kV DC)	
+CSD_452_Lochneska	ČSD 452 "Lochneska" (front motor car 3 kV DC)	
+CSD_Aalm-d_prototyp	ČSD Aalm-d prototype (1st class)	
+CSD_BFalm-1	ČSD BFalm (2nd class and guard) 1/2	
+CSD_BFalm-2	ČSD BFalm (2nd class and guard) 2/2	
+CSD_Balm-d	ČSD Balm-d (2nd class)	
+CSD_Balm-d_prototyp	ČSD Balm-d prototype (2nd class)	
+CSD_Balm-k	ČSD Balm-k (2nd class)	
+CSD_Blm	ČSD Blm (2nd class)	
+CSD_Blm-1	ČSD Blm (2nd class with luggage compartment) 1/2	
+CSD_Blm-2	ČSD Blm (2nd class with luggage compartment) 2/2	
+CSD_EM_475.1_Zabotlam	ČSD EM 475.1 "Žabotlam" (front motor car 3 kV DC)	
+CSD_EM_475.1_zadni	ČSD EM 475.1 "Žabotlam" (rear motor car 3 kV DC)	
+CSD_EM_475.2_Lochneska	ČSD EM 475.2 "Lochneska" (front motor car 3 kV DC)	
+CSD_EM_475.2_zadni	ČSD EM 475.2 "Lochneska" (rear motor car 3 kV DC)	
+CSD_ES_499.0_Gorila	ČSD ES 499.0 "Gorila" (dual-system electric locomotive 3 kV DC + 25 kV 50 Hz)	ČSD ES 499.0 "Gorila" (elektrická dvousystémová lokomotiva =3kV + ~25kV/50Hz)
+CSD_ES_499.1_Eso	ČSD ES 499.1 "Eso" (dual-system electric locomotive 3 kV DC + 25 kV 50 Hz)	ČSD ES 499.1 "Eso" (elektrická dvousystémová lokomotiva =3kV + ~25kV/50Hz)
+CSD_ES_499.2_Bastard	ČSD ES 499.2 "Bastard" (dual-system electric locomotive 3 kV DC + 25 kV 50 Hz)	ČSD ES 499.2 "Bastard" (elektrická dvousystémová lokomotiva =3kV + ~25kV/50Hz)
+CSD_E_422.0_Kapesni_Bobina	ČSD E 422.0 "Kapesní Bobina" (electric locomotive 1.5 kV DC)	
+CSD_E_424.0	ČSD E 424.0 (electric locomotive 1.5 kV DC)	
+CSD_E_426.0_Zehlicka	ČSD E 426.0 "Žehlicka" (electric locomotive 1.5 kV DC)	
+CSD_E_458.0_Zehlicka	ČSD E 458.0 "Žehlička" (electric locomotive 3 kV DC)	
+CSD_E_458.1_Tyristorka	ČSD E 458.1 "Tyristorka" (electric locomotive 3 kV DC)	
+CSD_E_469.1_Kostitras	ČSD E 469.1 "Kostitřas" (electric locomotive 3 kV DC)	
+CSD_E_469.2_Uhelka	ČSD E 469.2 "Uhelka" (electric locomotive 3 kV DC)	
+CSD_E_469.3	ČSD E 469.3 (electric locomotive 3 kV DC)	
+CSD_E_469.3_Trojka	ČSD E 469.3 "Trojka" (electric locomotive 3 kV DC)	
+CSD_E_469.5_Stare_Dvojce_1	ČSD E 469.5 "Dvojička" (electric locomotive 3 kV DC) 1	
+CSD_E_469.5_Stare_Dvojce_2	ČSD E 469.5 "Dvojička (electric locomotive 3 kV DC) 2	
+CSD_E_479.0_Hrbata	ČSD E 479.0 "Hrbatá" (electric locomotive 3 kV DC)	
+CSD_E_479.1_Dvojce_1	ČSD E 479.1 "Dvojče" (electric locomotive 3 kV DC) 1	
+CSD_E_479.1_Dvojce_2	ČSD E 479.1 "Dvojče" (electric locomotive 3 kV DC) 2	
+CSD_E_499.0_Bobina	ČSD E 499.0 "Bobina" (electric locomotive 3 kV DC)	
+CSD_E_499.1_Bobina	ČSD E 499.1 "Bobina" (electric locomotive 3 kV DC)	
+CSD_E_499.2_Banan	ČSD E 499.2 "Banán" (electric locomotive 3 kV DC)	
+CSD_E_499.3_Pershing	ČSD E 499.3 "Pershing" (electric locomotive 3 kV DC)	
+CSD_E_669.0_Sestikolak	ČSD E 669.0 "Šestikolák" (electric locomotive 3 kV DC)	
+CSD_E_669.1_Sestikolak	ČSD E 669.1 "Šestikolák" (electric locomotive 3 kV DC)	
+CSD_E_669.2_Sestikolak	ČSD E 669.2 "Šestikolák" (electric locomotive 3 kV DC)	
+CSD_E_669.3_Sestikolak	ČSD E 669.3 "Rakana" (electric locomotive 3 kV DC)	
+CSD_La	ČSD La refrigerator wagon (refrigerated goods)	ČSD La, chladicí vůz (chlazené zboží)
+CSD_M152_0	ČSD M152.0 (railcar - 2nd class)	
+CSD_M240_0	ČSD M240.0 "Singrovka" (railcar - 2nd class)	
+CSD_M240_0-1	ČSD M240.0 "Singrovka" (railcar - 2nd class and guard) 1/2	ČSD M240.0 "Singrovka" (motorový vůz - 2. třída/služební) 1/2
+CSD_M240_0-2	ČSD M240.0 "Singrovka" (railcar - 2nd class and guard) 2/2	ČSD M240.0 "Singrovka" (motorový vůz - 2. třída/služební) 2/2
+CSD_M262_0-1	ČSD M262.0 "Ponorka" (railcar - 2nd class and guard) 1/2	
+CSD_M262_0-2	ČSD M262.0 "Ponorka" (railcar - 2nd class and guard) 2/2	
+CSD_M262_1-1	ČSD M262.1 "Loďák" (railcar - 2nd class and guard) 1/2	
+CSD_M262_1-2	ČSD M262.1 "Loďák" (railcar - 2nd class and guard) 2/2	
+CSD_M283_1_prototyp	ČSD M283.1 prototype "Krokodýl" (railcar - 2nd class)	
+CSD_M283_1_prototyp-1	ČSD M283.1 prototype "Krokodýl" (railcar - 2nd class and guard) 1/2	ČSD M283.1 prototyp "Krokodýl" (motorový vůz - 2. třída/služební) 1/2
+CSD_M283_1_prototyp-2	ČSD M283.1 prototype "Krokodýl" (railcar - 2nd class and guard) 2/2	ČSD M283.1 prototyp "Krokodýl" (motorový vůz - 2. třída/služební) 2/2
+CSD_M283_1_prototyp_otoc	ČSD M283.1 prototype "Krokodýl" (rear railcar - 2nd class)	ČSD M283.1 prototyp "Krokodýl" (zadní motorový vůz - 2. třída)
+CSD_M283_1_prototyp_otoc-1	ČSD M283.1 prototype "Krokodýl" (rear railcar - 2nd class and guard) 1/2	ČSD M283.1 prototyp "Krokodýl" (zadní motorový vůz - 2. třída/služební) 1/2
+CSD_M283_1_prototyp_otoc-2	ČSD M283.1 prototype "Krokodýl" (rear railcar - 2nd class and guard) 2/2	ČSD M283.1 prototyp "Krokodýl" (zadní motorový vůz - 2. třída/služební) 2/2
+CSD_M286_0	ČSD M286.0 "Krokodýl" (railcar - 2nd class)	
+CSD_M286_0-1	ČSD M286.0 "Krokodýl" (railcar - 2nd class and guard) 1/2	
+CSD_M286_0-2	ČSD M286.0 "Krokodýl" (railcar - 2nd class and guard) 2/2	
+CSD_M286_0_otoc	ČSD M286.0 "Krokodýl" (rear railcar - 2nd class)	
+CSD_M286_0_otoc-1	ČSD M286.0 "Krokodýl" (rear railcar - 2nd class and guard) 1/2	ČSD M286.0 "Krokodýl" (zadní motorový vůz - 2. třída/služební) 1/2
+CSD_M286_0_otoc-2	ČSD M286.0 "Krokodýl" (rear railcar - 2nd class and guard) 2/2	ČSD M286.0 "Krokodýl" (zadní motorový vůz - 2. třída/služební) 2/2
+CSD_M286_1	ČSD M286.1 "Krokodýl" (railcar - 2nd class)	
+CSD_M286_1-1	ČSD M286.1 "Krokodýl" (railcar - 2nd class and guard) 1/2	
+CSD_M286_1-2	ČSD M286.1 "Krokodýl" (railcar - 2nd class and guard) 2/2	
+CSD_M286_1_otoc	ČSD M286.1 "Krokodýl" (rear railcar - 2nd class)	
+CSD_M286_1_otoc-1	ČSD M286.1 "Krokodýl" (rear railcar - 2nd class and guard) 1/2	ČSD M286.1 "Krokodýl" (zadní motorový vůz - 2. třída/služební) 1/2
+CSD_M286_1_otoc-2	ČSD M286.1 "Krokodýl" (rear railcar - 2nd class and guard) 2/2	ČSD M286.1 "Krokodýl" (zadní motorový vůz - 2. třída/služební) 2/2
+CSD_M475_0	ČSD M475.0 "Chrochtadlo" (railcar - 2nd class)	
+CSD_M475_0-1	ČSD M475.0 "Chrochtadlo" (railcar - 2nd class and guard) 1/2	ČSD M475.0 "Chrochtadlo" (motorový vůz - 2. třída/služební) 1/2
+CSD_M475_0-2	ČSD M475.0 "Chrochtadlo" (railcar - 2nd class and guard) 2/2	ČSD M475.0 "Chrochtadlo" (motorový vůz - 2. třída/služební) 2/2
+CSD_M_120.0_Autobus	ČSD M 120.0 "Autobus" railcar	
+CSD_M_295.0a_Hargita	ČSD M 295.0 "Hargita" (front car of the diesel unit)	
+CSD_M_295.0b_Hargita	ČSD M 295.0 "Hargita" (rear car of the diesel unit)	
+CSD_M_295.0c	ČSD M 295.0 "Hargita" (middle car of the diesel unit)	
+CSD_N_475.1	ČSD N 475.1 "Žabotlam" (trailer car)	
+CSD_N_475.2	ČSD N 475.2 "Lochneska" (trailer car)	
+CSD_R_(tendr)	ČSD R (fuel oil tank wagon)	
+CSD_Raj_cement	ČSD Raj silo wagon (cement)	ČSD Raj, silový vůz (cement)
+CSD_Raj_cement_dvojice_vozu	ČSD Raj silo wagon (cement, pair)	ČSD Raj, silový vůz (cement, dvojice)
+CSD_S_479.0	ČSD S 479.0 (electric locomotive 25 kV 50 Hz)	
+CSD_S_489.0_Laminatka	ČSD S 489.0 "Laminátka" (electric locomotive 25 kV 50 Hz)	
+CSD_S_499.02_Plechac	ČSD S 499.02 "Plecháč" (electric locomotive 25 kV 50 Hz)	
+CSD_S_499.0_Laminatka	ČSD S 499.0 "Laminátka" (electric locomotive 25 kV 50 Hz)	
+CSD_S_499.2_Princezna	ČSD S 499.2 "Princezna" (electric locomotive 25 kV 50 Hz)	
+CSD_S_699.0_Velka_Laminatka	ČSD S 699.0 "Velká Laminátka" (electric locomotive 25 kV 50 Hz)	ČSD S 699.0 "Velká Laminátka" (elektrická lokomotiva ~25kV/50Hz)
+CSD_T200.2	ČSD T 200.2 (diesel locomotive)	ČSD T 200.2 (motorová lokomotiva)
+CSD_T444_1	ČSD T 444.1 "Karkulka" (diesel locomotive)	ČSD T 444.1 "Karkulka" (motorová lokomotiva)
+CSD_TL659.001_Turbinka	ČSD TL 659.001 "Turbínka" (gas turbine locomotive)	
+CSD_TL659.002_Turbinka	ČSD TL 659.002 "Turbínka" (gas turbine locomotive)	
+CSD_TU38	ČSD TU 38.0 (narrow-gauge diesel locomotive)	ČSD TU 38.0 (úzkorozchodná motorová lokomotiva)
+CSD_TU47	ČSD TU 47.0 (narrow-gauge diesel locomotive)	ČSD TU 47.0 (úzkorozchodná motorová lokomotiva)
+CSD_T_426.0_Rakusanka	ČSD T 426.0 "Rakušanka" (diesel locomotive)	
+CSD_T_435.0_Hektor	ČSD T 435.0 "Hektor" (diesel locomotive)	
+CSD_T_448.0_Bangaldeska	ČSD T 448.0 "Bangladéška" (diesel locomotive)	
+CSD_T_458.1_Velky_Hektor	ČSD T 458.1 "Velký Hektor" (diesel locomotive)	
+CSD_T_466.0_Pielstick	ČSD T 466.0 "Pielstick" (diesel locomotive)	
+CSD_T_466.2_Kocour__	ČSD T 466.2 "Kocour" (diesel locomotive)	
+CSD_T_478.1_Bardotka	ČSD T 478.1 "Bardotka" (diesel locomotive)	
+CSD_T_478.1_Brejlovec	ČSD T 478.1 "Brejlovec" (diesel locomotive)	
+CSD_T_478.2_Berta	ČSD T 478.2 "Berta" (diesel locomotive)	
+CSD_T_478.2_Brejlovec	ČSD T 478.2 "Brejlovec" (diesel locomotive)	
+CSD_T_478.3_Brejlovec	ČSD T 478.3 "Brejlovec" (diesel locomotive)	
+CSD_T_499.0_Kyklop	ČSD T 499.0 "Kyklop" (diesel locomotive)	
+CSD_T_669.0_Cmelak	ČSD T 669.0 "Čmelák" (diesel locomotive)	ČSD T 669.0 "Čmelák" (motorová lokomotiva)
+CSD_T_678.0_Pomeranc	ČSD T 678.0 "Pomeranč" (diesel locomotive)	
+CSD_T_679.0_Pomeranc	ČSD T 679.0 "Pomeranč" (diesel locomotive)	
+CSD_T_679.1_Sergej	ČSD T 679.1 "Sergej" (diesel locomotive)	
+CSD_T_679.2_Ragulin	ČSD T 679.2 "Ragulin" (diesel locomotive)	
+CSD_T_698.0_Kokakola_1	ČSD T 698.0 "Kokakola" (diesel locomotive) 1	
+CSD_T_698.0_Kokakola_2	ČSD T 698.0 "Kokakola" (diesel locomotive) 2	
+CSD_Uaai_839_1	ČSD Uaai 839 heavy-load wagon, front half	ČSD Uaai 839, vůz na těžké náklady, přední část
+CSD_Uaai_839_2	ČSD Uaai 839 heavy-load wagon, rear half	ČSD Uaai 839, vůz na těžké náklady, zadní část
+CSD_Uaai_839_betonove_mostni_pontony	ČSD Uaai 839, load: concrete bridge pontoons	ČSD Uaai 839, náklad: betonové mostní pontony
+CSD_Uaai_839_ocelova_mostni_konstrukce	ČSD Uaai 839, load: steel bridge structure	ČSD Uaai 839, náklad: ocelová mostní konstrukce
+CSD_Uaaikks_betonove_panely	ČSD Uaaikks well wagon (concrete panels)	ČSD Uaaikks, hlubinový vůz (betonové panely)
+CSD_Uaaikks_ocelove_prefabrikaty	ČSD Uaaikks well wagon (steel prefabricates)	ČSD Uaaikks, hlubinový vůz (ocelové prefabrikáty)
+CSD_Zaes	ČSD Zaes tank wagon (oil and petrol)	ČSD Zaes, cisternový vůz (tekuté chemikálie)
+CSD_Zaes_dvojice_vozu	ČSD Zaes tank wagon (oil and petrol, pair)	ČSD Zaes, cisternový vůz (tekuté chemikálie, dvojice)
+CST_Interliner_E55		CST Interliner E55
+CST_Interliner_E55_Rear		CST Interliner E55 (přívěs)
+CST_Interliner_S45		CST Interliner S45
+CST_Interliner_S55		CST Interliner S55
+CST_Interliner_S55_Rear		CST Interliner S55 (přívěs)
+CST_Stateliner	CST Stateliner	CST Stateliner
+CST_Urban_City_DD	CST Urban City double-decker	CST Urban City, patrový autobus
+CZ-ODIS-Irisbus_Citelis12-Green	ODIS Irisbus Citelis 12M (green), older set	ODIS Irisbus Citelis 12M (zelená), starší sada
+CZ-ODIS-Irisbus_Citelis12-GreenGlobus	ODIS Irisbus Citelis 12M (green, Globus advert), older set	ODIS Irisbus Citelis 12M (zelená, reklama Globus), starší sada
+CZ-ODIS-IvecoCrosswayLE_CITY12MNP-Green	ODIS Iveco Crossway LE CITY 12M NP (green), older set	ODIS Iveco Crossway LE CITY 12M NP (zelená), starší sada
+CZ-ODIS-IvecoCrosswayLE_CITY12MNP-GreenWhite	ODIS Iveco Crossway LE CITY 12M NP (green-white), older set	ODIS Iveco Crossway LE CITY 12M NP (zeleno-bílá), starší sada
+CZ-ODIS-IvecoStratos_LF38-Green	ODIS Iveco Stratos LF 38 (green), older set	ODIS Iveco Stratos LF 38 (zelená), starší sada
+CZ-ODIS-SOR_BN95-Green	ODIS SOR BN 9,5 (green), older set	ODIS SOR BN 9,5 (zelená), starší sada
+CZ-ODIS-SOR_BNG12-Green	ODIS SOR BNG 12 (green), older set	ODIS SOR BNG 12 (zelená), starší sada
+CZ-ODIS-SOR_CNG12-Green	ODIS SOR CNG 12 (green), older set	ODIS SOR CNG 12 (zelená), starší sada
+CZ-ODIS-SOR_NB12-Green	ODIS SOR NB 12 (green), older set	ODIS SOR NB 12 (zelená), starší sada
+CZ-ODIS-ScaniaCitywideLE128M_Suburban-Green	ODIS Scania Citywide LE 12,8M Suburban (green), older set	ODIS Scania Citywide LE 12,8M Suburban (zelená), starší sada
+CZ-ODIS-ScaniaCitywideLE137M_Green	ODIS Scania Citywide LE 13,7M (green), older set	ODIS Scania Citywide LE 13,7M (zelená), starší sada
+CZ-ODIS-ScaniaCitywideLE137M_Suburban-Green	ODIS Scania Citywide LE 13,7M Suburban (green), older set	ODIS Scania Citywide LE 13,7M Suburban (zelená), starší sada
+CZ-ODIS-ScaniaCitywideLE137M_White	ODIS Scania Citywide LE 13,7M (white), older set	ODIS Scania Citywide LE 13,7M (bílá), starší sada
+CZ-ODIS-ScaniaCitywideLE15M_Suburban-Green	ODIS Scania Citywide LE 15M Suburban (green), older set	ODIS Scania Citywide LE 15M Suburban (zelená), starší sada
+CZ-ODIS-ScaniaCitywideLE15M_Suburban-GreenWhite	ODIS Scania Citywide LE 15M Suburban (green-white), older set	ODIS Scania Citywide LE 15M Suburban (zeleno-bílá), starší sada
+CZ-PID-Paint_PID_Old-SOR_NB_18[1]	PID SOR NB 18 front section (PID red-blue-white), older set	PID SOR NB 18 přední díl (PID červeno-modro-bílá), starší sada
+CZ-PID-Paint_PID_Old-SOR_NB_18[2]	PID SOR NB 18 rear section (PID red-blue-white), older set	PID SOR NB 18 zadní díl (PID červeno-modro-bílá), starší sada
+CZR-DUK-IVECO_Urbanway_12M-Chomutov	DÚK Iveco Urbanway 12M (Chomutov), older set	DÚK Iveco Urbanway 12M (Chomutov), starší sada
+CZR-DUK-SetraS415LEbusiness-WhiteGray	DÚK Setra S 415 LE business (white-grey), older set	DÚK Setra S 415 LE business (bílo-šedá), starší sada
+CZR-DUK-Skoda_26TR-Chomutov	DÚK Škoda 26Tr (Chomutov), older set	DÚK Škoda 26Tr (Chomutov), starší sada
+CZR-DUK-Skoda_27TR-A-Chomutov	DÚK Škoda 27Tr front section (Chomutov), older set	DÚK Škoda 27Tr přední díl (Chomutov), starší sada
+CZR-DUK-Skoda_27TR-B-Chomutov	DÚK Škoda 27Tr rear section (Chomutov), older set	DÚK Škoda 27Tr zadní díl (Chomutov), starší sada
+CZR-DUK-Solaris_Urbino-12-Chomutov	DÚK Solaris Urbino 12 (Chomutov), older set	DÚK Solaris Urbino 12 (Chomutov), starší sada
+CZR-DUK-Solaris_Urbino-18-Chomutov	DÚK Solaris Urbino 18 front section (Chomutov), older set	DÚK Solaris Urbino 18 přední díl (Chomutov), starší sada
+CZR-DUK-Solaris_Urbino-18-Chomutov-B	DÚK Solaris Urbino 18 rear section (Chomutov), older set	DÚK Solaris Urbino 18 zadní díl (Chomutov), starší sada
+CZR-Flixbus-ScaniaIrizar_15M	FlixBus Scania Irizar 15M, older set	FlixBus Scania Irizar 15M, starší sada
+CZR-IDPK-Iveco-Crossway-Line108M	IDPK Iveco Crossway LINE 10,8M, older set	IDPK Iveco Crossway LINE 10,8M, starší sada
+CZR-IDPK-SetraS415LEbusiness	IDPK Setra S 415 LE business, older set	IDPK Setra S 415 LE business, starší sada
+CZR-IDSJMK-IVECO_Crossway_LE_12M	IDS JMK Iveco Crossway LE 12M, older set	IDS JMK Iveco Crossway LE 12M, starší sada
+CZR-IDSJMK-MAN_NL283_Lion_City	IDS JMK MAN NL 283 Lion's City, older set	IDS JMK MAN NL 283 Lion's City, starší sada
+CZR-IDSOK-IVECO_Urbanway_12M-White	IDSOK Iveco Urbanway 12M (white), older set	IDSOK Iveco Urbanway 12M (bílá), starší sada
+CZR-IDSOK-IVECO_crossway_LE_LINE_12M	IDSOK Iveco Crossway LE LINE 12M, older set	IDSOK Iveco Crossway LE LINE 12M, starší sada
+CZR-IDSOK-SOR_CNG_12-White	IDSOK SOR CNG 12 (white), older set	IDSOK SOR CNG 12 (bílá), starší sada
+CZR-IDZK-IVECO_Crossway_LE_LINE_145M	IDZK Iveco Crossway LE LINE 14,5M, older set	IDZK Iveco Crossway LE LINE 14,5M, starší sada
+CZR-IDZK-IvecoCrossway_LE_LINE_12M-Krodos	IDZK Iveco Crossway LE LINE 12M (KRODOS), older set	IDZK Iveco Crossway LE LINE 12M (KRODOS), starší sada
+CZR-IDZK-IvecoCrossway_LE_LINE_12M-Red	IDZK Iveco Crossway LE LINE 12M (red), older set	IDZK Iveco Crossway LE LINE 12M (červená), starší sada
+CZR-IDZK-IvecoCrossway_LE_LINE_12M-White	IDZK Iveco Crossway LE LINE 12M (white), older set	IDZK Iveco Crossway LE LINE 12M (bílá), starší sada
+CZR-IDZK-IvecoCrossway_LE_LINE_12M-ZGroup	IDZK Iveco Crossway LE LINE 12M (Z-Group), older set	IDZK Iveco Crossway LE LINE 12M (Z-Group), starší sada
+CZR-IDZK-SOR_CNG_12-Red	IDZK SOR CNG 12 (red), older set	IDZK SOR CNG 12 (červená), starší sada
+CZR-IDZK-SOR_CNG_12-White	IDZK SOR CNG 12 (white), older set	IDZK SOR CNG 12 (bílá), starší sada
+CZR-IREDO-SOR_CN_12-White	IREDO SOR CN 12 (white), older set	IREDO SOR CN 12 (bílá), starší sada
+CZR-PID-Paint_PID-IVECO_Crossway_LE_LINE_145M	PID Iveco Crossway LE LINE 14,5M (PID grey-red), older set	PID Iveco Crossway LE LINE 14,5M (PID šedo-červená), starší sada
+CZR-PID-Paint_PID-IVECO_crossway_LE_LINE_12M	PID Iveco Crossway LE LINE 12M (PID grey-red), older set	PID Iveco Crossway LE LINE 12M (PID šedo-červená), starší sada
+CZR-PID-Paint_PID-MAN_Lion's_City_G[1]	PID MAN Lion's City G front section (PID grey-red), older set	PID MAN Lion's City G přední díl (PID šedo-červená), starší sada
+CZR-PID-Paint_PID-MAN_Lion's_City_G[2]	PID MAN Lion's City G rear section (PID grey-red), older set	PID MAN Lion's City G zadní díl (PID šedo-červená), starší sada
+CZR-PID-Paint_PID-SOR_CN_12	PID SOR CN 12 (PID grey-red), older set	PID SOR CN 12 (PID šedo-červená), starší sada
+CZR-PID-Paint_PID_Old-IVECO_Crossway_LE_LINE_145M	PID Iveco Crossway LE LINE 14,5M (PID red-blue-white), older set	PID Iveco Crossway LE LINE 14,5M (PID červeno-modro-bílá), starší sada
+CZR-PID-Paint_PID_Old-IVECO_crossway_LE_LINE_12M	PID Iveco Crossway LE LINE 12M (PID red-blue-white), older set	PID Iveco Crossway LE LINE 12M (PID červeno-modro-bílá), starší sada
+CZR-PID-Paint_PID_Old-MAN_Lion's_City_G[1]	PID MAN Lion's City G front section (PID red-blue-white), older set	PID MAN Lion's City G přední díl (PID červeno-modro-bílá), starší sada
+CZR-PID-Paint_PID_Old-MAN_Lion's_City_G[2]	PID MAN Lion's City G rear section (PID red-blue-white), older set	PID MAN Lion's City G zadní díl (PID červeno-modro-bílá), starší sada
+CZR-PID-Paint_PID_Old-SOR_CN_10.5	PID SOR CN 10,5 (PID red-blue-white), older set	PID SOR CN 10,5 (PID červeno-modro-bílá), starší sada
+CZR-PID-Paint_PID_Old-SOR_CN_9.5	PID SOR CN 9,5 (PID red-blue-white), older set	PID SOR CN 9,5 (PID červeno-modro-bílá), starší sada
+CZR-PID-Paint_PID_Old-Setra_S419UL	PID Setra S 419 UL (PID red-blue-white), older set	PID Setra S 419 UL (PID červeno-modro-bílá), starší sada
+CZR-PID-Paint_RedArriva-IVECO_crossway_12M	PID Iveco Crossway 12M (Arriva red), older set	PID Iveco Crossway 12M (Arriva červená), starší sada
+CZR-PID-Paint_White-IVECO_crossway_LE_LINE_12M	PID Iveco Crossway LE LINE 12M (white), older set	PID Iveco Crossway LE LINE 12M (bílá), starší sada
+CZR-PID-Paint_WhiteBlue-IVECO_crossway_LE_LINE_12M	PID Iveco Crossway LE LINE 12M (white-blue), older set	PID Iveco Crossway LE LINE 12M (bílo-modrá), starší sada
+CZR-PID_Paint_PID_Old-Solaris_Urbino_18-A	PID Solaris Urbino 18 front section (PID red-blue-white), older set	PID Solaris Urbino 18 přední díl (PID červeno-modro-bílá), starší sada
+CZR-PID_Paint_PID_Old-Solaris_Urbino_18-B	PID Solaris Urbino 18 rear section (PID red-blue-white), older set	PID Solaris Urbino 18 zadní díl (PID červeno-modro-bílá), starší sada
+CZR-Vsetin-SOR_NB_12	Vsetín SOR NB 12, older set	Vsetín SOR NB 12, starší sada
+Car_Trailer_1st	Road train trailer, first (cars)	Přívěs silničního vlaku, první (auta)
+Car_Trailer_2nd	Road train trailer, second (cars)	Přívěs silničního vlaku, druhý (auta)
+Car_Tramsport_Trailer_0		Návěs na auta TS
+Car_Transporter_0		Nákladní vůz na auta TS
+Car_Transporter_1		Nákladní vůz na auta RVg
+Car_Waggon_1		RVg, vůz na auta
+Car_Waggon_2		RVg, velký vůz na auta
+Cement_Carrier_Fast		Rychlý vůz na cement
+Cement_Truck_0		Nákladní vůz na cement PMNV
+Cement_Waggon_0		BB-PMNV, vůz na cement, starší
+Cement_Waggon_1		BB-PMNV, vůz na cement
+Cement_trailer_0		Návěs na cement PMNV
+Cementwagen		SergeS, cisternový vůz na cement
+Concept_1_car	Concept 1, car	Concept 1, vůz
+Concept_1_front	Concept 1, front car	Concept 1, čelní vůz
+Concept_1_rear	Concept 1, rear car	Concept 1, zadní vůz
+Concrete_Truck_0		Autodomíchávač S.Kroytor
+Concrete_Truck_1		Nákladní vůz na beton VSYS-Tatra 815
+Concretewagen		PMNV 12, vůz na beton
+Concretewagen_1		PMNV 16, vůz na beton
+Cooling_Truck_0		Chladicí nákladní vůz PMNV žlutý
+Cooling_Truck_1		Chladicí nákladní vůz PMNV šedý
+Cooling_Truck_2		Chladicí nákladní vůz S.Kroytor GAZ-4
+Cooling_trailer_0		Chladicí návěs PMNV
+Cooling_wagon_0		Canonball, chladicí vůz, starší
+Cooling_wagon_1		Chladicí kontejnerový vůz
+Cooling_wagon_2		Canonball, chladicí vůz
+DAF_XF_Euro6_	DAF XF Euro 6 tractor unit	Tahač DAF XF Euro 6
+DB_101_070	DB 101 070, advert livery (electric locomotive 15 kV 16.7 Hz)	DB 101 070, reklamní nátěr (elektrická lokomotiva ~15kV/16,7Hz)
+DB_101_red	DB 101, red (electric locomotive 15 kV 16.7 Hz)	DB 101, červená (elektrická lokomotiva ~15kV/16,7Hz)
+DB_103	DB 103 (express electric locomotive 15 kV 16.7 Hz)	
+DB_180	DB 180 (dual-system electric locomotive)	DB 180 (elektrická dvousystémová lokomotiva)
+DB_182	DB 182 "Taurus" (dual-system electric locomotive)	DB 182 "Taurus" (elektrická dvousystémová lokomotiva)
+DB_ADm101		Haru ADm101
+DB_Apmz121		Haru Apmz121
+DB_BR103_1		Haru BR-103
+DB_Bm235		Haru Bm235
+DR_120	DR 120 "Sergej" (diesel freight locomotive)	
+DR_130	DR 130 "Ragulin" (diesel freight locomotive)	
+DR_230	DR 230 (dual-system electric locomotive)	DR 230 (elektrická dvousystémová lokomotiva)
+EMD-FT_(A)		EMD-FT
+EMD-FT_(B)		EMD-FT (střední lokomotiva)
+EMD-FT_(C)		EMD-FT (zadní vůz s kabinou)
+EMD_E5A_Silver_Meteor		EMD E5A - Silver Meteor
+EMD_E5B_Silver_Comet		EMD E5B - Silver Comet
+E_423		Sindor E-432 "Top class"
+Eaglescliffe_Hall		Eaglescliffe Hall (sypké zboží)
+Eaglescliffe_Hall_(lumber)		Eaglescliffe Hall (dřevo)
+Ecs 1	Prague metro Ečs, car 1	Pražské metro Ečs, vůz 1
+Ecs 2	Prague metro Ečs, car 2	Pražské metro Ečs, vůz 2
+Ecs 3	Prague metro Ečs, car 3	Pražské metro Ečs, vůz 3
+Ecs 4	Prague metro Ečs, car 4	Pražské metro Ečs, vůz 4
+Ecs 5	Prague metro Ečs, car 5	Pražské metro Ečs, vůz 5
+Edmund_Fitzgerald		Edmund Fitzgerald (ocel)
+Edmund_Fitzgerald_(wood)		Edmund Fitzgerald (dřevo)
+Evil-Jitluen_67_Minibus		Minibus Evil-Jitluen 67
+Evil_DF-11		Evil DF-11
+Evil_P-100_(carriage)		RVg P-100 (vůz)
+Evil_P-100_(front_engine)		RVg P-100
+Evil_P-100_(mail)		Evil P-100 (poštovní vůz)
+Evil_P-100_(rear_engine)		RVg P-100 (zadní vůz)
+Express_tender		Expresní tendr
+Ferry_Mail_Extension_(small)		Poštovní přístavek přívozu (malý)
+Ferry_yeu_128set		Přívoz Oggia
+Fiber_Trailer_1st	Road train trailer, first (farm products)	Přívěs silničního vlaku, první (sypké potraviny)
+Fiber_Trailer_2nd	Road train trailer, second (farm products)	Přívěs silničního vlaku, druhý (sypké potraviny)
+Fishing_Boat_1		MHz, rybářský trauler
+Fluid_Truck_0		Cisterna Karl-Nissan Diesel 1800
+Fluid_Truck_1		Cisterna Karl-Nissan Diesel 1100
+Fluid_Truck_2		Cisterna S.Kroytor ZUK-20
+Fluid_Truck_3		Cisterna Magirus z roku 1923
+Fluid_trailer_0		Návěs na ropu AJ
+Fluid_trailer_1		Návěs na ropu AJ-PMNV
+Flxible_Twin_FT2-40		Flxible Twin FT2-40
+Freya	Freya	Freya
+Goods_Truck_0		Nákladní vůz Karl-Mitsubishi Fuso Super
+Goods_Truck_1		Nákladní vůz Karl-Mitsubishi Fuso Hyper
+Goods_Truck_2		Nákladní vůz na kusové zboží PMNV
+Goods_Truck_3		Nákladní vůz na kusové zboží PMNV lehký
+Goods_Truck_4		Nákladní vůz PMNV Turbo
+Goods_Truck_5		Nákladní vůz na kusové zboží S.Kroytor GAZ-4
+Goods_trailer_0		Přívěs Mitsubishi Fuso Super
+Goods_trailer_1		Přívěs Mitsubishi Fuso Super, druhá verze
+Goods_trailer_2		Návěs na kusové zboží PMNV
+Goods_trailer_3		Návěs na kusové zboží PMNV zesílený
+Goods_waggon_0		Canonball, krytý vůz
+Goods_waggon_1		Canonball, vůz na kusové zboží
+Goods_waggon_2		PMNV, vůz na kusové zboží
+Goods_waggon_3		Kontejnerový vůz na kusové zboží
+Goods_waggon_4		HS, kontejnerový vůz na kusové zboží
+Goods_waggon_5		RVg, krytý vůz
+Grain_Truck_1		Nákladní vůz na obilí VSYS-Tatra 815
+Grain_trailer_0		Návěs na obilí PMNV Classic
+Gripsholm	Gripsholm	Gripsholm
+HStart_Ampz	MÁV-START Ampz (1st class)	MÁV-START Ampz (1. třída)
+HStart_Bmz	MÁV-START Bmz (2nd class)	MÁV-START Bmz (2. třída)
+HStart_WRmz	MÁV-START WRmz (restaurant car)	MÁV-START WRmz (restaurační vůz)
+Haru-373		Haru 373
+Haru-373_car		Haru 373 (vůz)
+Haru-373_tail		Haru 373 (zadní vůz)
+Haru-ACE1_Head		Haru ACE (přední hnací vůz)
+Haru-ACE1_Tail		Haru ACE (zadní vůz)
+Haru-ACE1_Waggon1		Haru ACE (vůz)
+Haru-ACE1_Waggon2		Haru ACE (barový vůz)
+Haru-ACE1_Waggon3		Haru ACE (poštovní vůz)
+Haru-BR182_Taurus		OeBB Reihe 1016 "Taurus"
+Haru-IC3		Haru IC-3 (přední hnací vůz)
+Haru-IC3_car		Haru IC-3 (vůz)
+Haru-IC3_tail		Haru IC-3 (zadní hnací vůz)
+Haru-PMNV_F7-Coach		Haru-PMNV F7 (osobní vůz)
+Haru-PMNV_F7-Mail_Car		Haru-PMNV F7 (poštovní vůz)
+Haru-PlanV		Haru Plan V.
+Haru-PlanV(rear)		Haru Plan V. (zadní vůz)
+Haru-TEM2		Haru TEM-2
+Haru-X2000		Haru X2000 (přední hnací vůz)
+Haru-X2000_mid		Haru X2000 (vůz)
+Haru-X2000_rear		Haru X2000 (zadní hnací vůz)
+Haru_2C1_Cheetah		Haru 2C1 "Cheetah"
+Haru_2D1_Buffalo		Haru 2D1 Buffalo
+Haru_Boeing747-200	Haru Boeing 747-200	Haru Boeing 747-200
+Haru_Boeing747-200F (CARGO)	Haru Boeing 747-200F (freighter)	Haru Boeing 747-200F (náklad)
+Haru_Boeing747-200F (MAIL)	Haru Boeing 747-200F (mail)	Haru Boeing 747-200F (pošta)
+Haru_Boeing747-400	Haru Boeing 747-400	Haru Boeing 747-400
+Haru_C44-9W		Haru C44-9W - Dash
+Haru_DF4		Haru DF4
+Haru_E3_KOMACHI		Haru E3 "Komachi"
+Haru_E3_KOMACHI_(Trailer)		Haru E3 "Komachi" (vložený vůz)
+Haru_E3_KOMACHI_(mid)		Haru E3 "Komachi" (střední vůz)
+Haru_E3_KOMACHI_(rear)		Haru E3 "Komachi" (zadní vůz)
+Haru_F7A		Haru F7 A
+Haru_F7B		Haru F7 B
+Haru_HST		Haru HST
+Haru_HST_mid		Haru HST (vůz)
+Haru_HST_rear		Haru HST (zadní hnací vůz)
+Haru_Spike-PSE_Head1		Haru Spike PSE (přední hnací vůz)
+Haru_Spike-PSE_Head2		Haru Spike PSE (první vložený vůz)
+Haru_Spike-PSE_Tail1		Haru Spike PSE (zadní vůz)
+Haru_Spike-PSE_Tail2		Haru Spike PSE (poslední vložený vůz)
+Haru_Spike-PSE_Waggon		Haru Spike PSE (vůz)
+Haru_Tender		Tendr Haru
+Haru_VT98		Haru VT98 (lokomotiva)
+Haru_VT98_car		Haru VT98 (vůz)
+Holzwagen		Vůz na klády
+Holzwagen_0		RVg, dvojitý vůz na dřevo
+Holzwagen_1		RVg, vůz na klády
+IVECO_Magelys_PRO_12.2M	Iveco Magelys PRO 12.2M	Iveco Magelys PRO 12,2M
+Icarus 416	Ikarus 416	Ikarus 416
+Icarus 435p	Ikarus 435 (front section)	Ikarus 435 (přední díl)
+Icarus 435z	Ikarus 435 (rear section)	Ikarus 435 (zadní díl)
+Ikarus 396	Ikarus 396	Ikarus 396
+Irisbus_Cristalis_ETB12	Irisbus Cristalis ETB 12 trolleybus	Trolejbus Irisbus Cristalis ETB 12
+Irisbus_Cristalis_ETB18_front	Irisbus Cristalis ETB 18 trolleybus (front section)	Trolejbus Irisbus Cristalis ETB 18 (přední díl)
+Irisbus_Cristalis_ETB18_rear	Irisbus Cristalis ETB 18 trolleybus (rear section)	Trolejbus Irisbus Cristalis ETB 18 (zadní díl)
+Irisbus_Magelys_HD	Irisbus Magelys HD	Irisbus Magelys HD
+Irisbus_Magelys_HDH	Irisbus Magelys HDH	Irisbus Magelys HDH
+Irisbus_Midway_9.7M	Irisbus Midway 9.7M	Irisbus Midway 9,7M
+Irisbus_Midys_9.7M	Irisbus Midys 9.7M	Irisbus Midys 9,7M
+JNR_C11		Nabe-JNR SL C11
+JNR_C62		Nabe-JNR SL C62
+JNR_D51		Nabe-JNR SL D51
+JNR_DD51		Haru DD51
+JNR_tender_S		Tendr JNR
+JR_700_Series_Shinkansen_Hikari_Rail_Star_(PC)		JR Šinkansen řady 700 "Hikari Rail Star"
+JR_700_Shinkansen_HRS_(Middle_Section)_PC		JR Šinkansen řady 700 HRS (střední vůz)
+JR_700_Shinkansen_HRS_(Pantograph_I)_PC		JR Šinkansen řady 700 HRS (vůz se sběračem I)
+JR_700_Shinkansen_HRS_(Pantograph_II)_PC		JR Šinkansen řady 700 HRS (vůz se sběračem II)
+JR_700_Shinkansen_HRS_(Tailcar)_PC		JR Šinkansen řady 700 HRS (zadní vůz)
+Jelcz_043_cabrio	Jelcz 043 Cabrio, open-top sightseeing bus	
+Jelcz_P_01	Jelcz P 01 bus trailer	
+Kord_TT_bulk		Kord TT (sypké zboží)
+Kord_TT_grain		Kord TT (obilí)
+LKAB_IORE_Back		LKAB IORE (zadní lokomotiva)
+LKAB_IORE_Front		LKAB IORE (přední lokomotiva)
+Laurin_125_benzin	Laurin & Klement (Škoda) 125 light truck (petrol barrels)	Lehký náklaďák Laurin a Klement (Škoda) 125 (sudy s benzínem)
+Laurin_125_beton	Laurin & Klement (Škoda) 125 light truck (concrete rings)	Lehký náklaďák Laurin a Klement (Škoda) 125 (betonové skruže)
+Laurin_125_cement	Laurin & Klement (Škoda) 125 light truck (bagged cement)	Lehký náklaďák Laurin a Klement (Škoda) 125 (pytlovaný cement)
+Laurin_125_drevo	Laurin & Klement (Škoda) 125 light truck (flatbed, laths)	Lehký náklaďák Laurin a Klement (Škoda) 125 (valník s dřevěnými latěmi)
+Laurin_125_maso	Laurin & Klement (Škoda) 125 light truck (butcher's van)	Lehký náklaďák Laurin a Klement (Škoda) 125 (řeznická dodávka)
+Laurin_125_mleko	Laurin & Klement (Škoda) 125 light truck (dairy van)	Lehký náklaďák Laurin a Klement (Škoda) 125 (mlékárenská dodávka)
+Laurin_125_obili	Laurin & Klement (Škoda) 125 light truck (grain)	
+Laurin_125_ocel	Laurin & Klement (Škoda) 125 light truck (steel parts)	
+Laurin_125_sypke_zbozi	Laurin & Klement (Škoda) 125 light truck (coal)	
+Laurin_125_zbozi	Laurin & Klement (Škoda) 125 light truck (palletised goods)	Lehký náklaďák Laurin a Klement (Škoda) 125 (paletované zboží)
+Laurin_505_benzin	Škoda model 505 light truck (petrol barrels)	
+Laurin_505_beton	Škoda model 505 light truck (concrete rings)	
+Laurin_505_cement	Škoda model 505 light truck (bagged cement)	
+Laurin_505_drevo	Škoda model 505 light truck (laths)	
+Laurin_505_maso	Škoda model 505 light truck (butcher's van)	
+Laurin_505_mleko	Škoda model 505 light truck (dairy van)	
+Laurin_505_obili	Škoda model 505 light truck (grain)	
+Laurin_505_ocel	Škoda model 505 light truck (steel parts)	
+Laurin_505_sypke_zbozi	Škoda model 505 light truck (coal)	
+Laurin_505_zbozi	Škoda model 505 light truck (palletised goods)	
+Liaz_110.010_mleko	Liaz 110.010 truck (milk tanker)	
+Liaz_110.010_ropa	Liaz 110.010 truck (oil tanker)	
+Liaz_110.073_beton	Liaz 110.073 truck (flatbed, concrete rings)	
+Liaz_110.073_cement	Liaz 110.073 truck (flatbed, palletised cement)	Náklaďák Liaz 110.073 (valník na přepravu paletovaného cementu)
+Liaz_110.073_zbozi	Liaz 110.073 truck (flatbed, palletised goods)	Náklaďák Liaz 110.073 (valník na přepravu paletovaného zboží)
+Liaz_111.800_drevo	Liaz 111.800 tractor unit (loading crane, timber)	
+Liaz_150.261_uhli	Liaz 151.261 truck (tipper, bulk goods)	
+Liaz_151.261_obili	Liaz 151.261 truck (tipper, farm produce)	
+Liaz_18.29_SB_agro	Liaz 18.29 SB truck (tipper, farm produce)	
+Liaz_18.29_SB_uhli	Liaz 18.29 SB truck (tipper, bulk goods)	
+Liaz_18.33_XB_ADR_ropa	Liaz 18.33 XB ADR truck (oil tanker)	
+Liaz_18.33_XB_mleko	Liaz 18.33 XB truck (milk tanker)	
+Liaz_19.40_Skoda_Xena	Škoda Xena (Liaz 19.40) tractor unit	
+Liaz_250.261_uhli	Liaz 251.261 truck (tipper, bulk goods)	
+Liaz_251.261_obili	Liaz 251.261 truck (tipper, farm produce)	
+Liner_Mail_Extension_(large)		Poštovní přístavek parníku (velký)
+Loď třídy Olympic	Olympic-class liner	Loď třídy Olympic
+MA461_waggon		RVg-DB MA-461 (vůz)
+MAV_1047	MÁV 1047 "Taurus" (dual-system electric locomotive)	MÁV 1047 "Taurus" (elektrická dvousystémová lokomotiva)
+MAV_M61	MAV M61 "Nohabka" (diesel locomotive)	
+MAV_M62	MAV M62 "Sergej" (diesel freight locomotive)	
+MHz-C11C_Bulk_Barge		MHz C11C, člun na sypké zboží
+MHz-C11C_Wood_Barge		MHz C11C, člun na dřevo
+MHz-C273U_Cement_Barge		MHz C273U, člun na cement
+MHz-C35_Goods_Barge		MHz C35, člun na kusové zboží
+MHz-C3P_Post_Barge		MHz C3P, poštovní člun
+MHz-CC47_Container_Barge		MHz CC47, kontejnerový člun (kusové zboží)
+MHz-MT7_Milk_Barge		Haru MT7, člun na mléko
+MHz-OT5_Oil_Barge		MHz OT5, člun na ropu
+MHz-P11C_Bulk_Boat		MHz P11C, loď na sypké zboží
+MHz-P11C_Wood_Boat		MHz P11C, loď na dřevo
+MHz-R2A_Push-Tug		MHz R2A, tlačný remorkér
+MHz_Grain_Trailer_0		Traktorový přívěs na obilí MHz
+MHz_Long_Wood_Trailer		Dlouhý návěs na dřevo MHz
+MHz_Tractor		Traktor MHz
+MHz_Tractor_2		Traktor MHz-JD
+MS_sprinter_mail		Poštovní dodávka MS-Sprinter
+MTAB_Dm3		MTAB Dm3 (střední lokomotiva)
+MTAB_Dm_Back		MTAB Dm (zadní vůz)
+MTAB_Dm_Front		MTAB Dm
+MV_Balmoral		MV Balmoral
+MV_Fedra		MV Fedra (sypké zboží)
+MV_Lake_Illawarra		MV Lake Illawarra (sypké zboží)
+MV_Lake_Illawarra_(grain)		MV Lake Illawarra (obilí)
+Mack_Truck_Cooling_Trailer		Chladicí návěs za tahač Mack
+Mack_Truck_Goods_Trailer		Návěs na kusové zboží za tahač Mack
+Mack_Truck_Post_Trailer		Poštovní návěs PMNV za tahač Mack
+Mail_Truck_2		Poštovní dodávka MHz Windstar
+Man TGA XXL	MAN TGA XXL tractor unit	Tahač MAN TGA XXL
+Man_Lions_City	MAN Lion's City	MAN Lion's City
+Man_Lions_City_G_back	MAN Lion's City G (rear section)	MAN Lion's City G (zadní díl)
+Man_Lions_City_G_front	MAN Lion's City G (front section)	MAN Lion's City G (přední díl)
+Marks-Deltic		MJHN Deltic
+Marks_Passagierwagen		MJHN, expresní osobní vůz
+Marks_Postwagen		MJHN, expresní poštovní vůz
+Mercedes Benz Actros	Mercedes-Benz Actros tractor unit (yellow)	Tahač Mercedes-Benz Actros (žlutý)
+Mercedes Benz Actros (bily, Pilsner Urquell)	Mercedes-Benz Actros tractor unit (white, Pilsner Urquell)	Tahač Mercedes-Benz Actros (bílý, Pilsner Urquell)
+Mercedes_Benz_Actros	Mercedes-Benz Actros tractor unit (yellow)	
+Mercedes_Benz_Actros_(bily,_Pilsner_Urquell)	Mercedes-Benz Actros tractor unit (white, Pilsner Urquell)	Tahač Mercedes-Benz Actros (bílý, Pilsner Urquell)
+Milk_Truck_0		Cisterna na mléko PMNV
+Milk_Truck_1		Nákladní vůz na mléko S.Kroytor-ZIL
+Milk_Truck_2		Nákladní vůz na mléko Magirus
+New_Zealand_Star		New Zealand Star (chlazené zboží)
+Nordic_Heron		Nordic Heron (tanker)
+Nordic_Heron_(liquid_food)		Nordic Heron (tekuté potraviny)
+Nororn	Nororn (refrigerated goods)	Nororn (chlazené zboží)
+NovaBus_RTS-06_WFD		Colonel's NovaBus RTS-06 WFD
+OBB_1016	ÖBB 1016 "Taurus" (electric locomotive 15 kV 16.7 Hz)	ÖBB 1016 "Taurus" (elektrická lokomotiva ~15kV/16,7Hz)
+OKD_Doprava_753_Brejlovec	OKD Doprava 753 "Brejlovec" (diesel locomotive)	OKD Doprava 753 "Brejlovec" (motorová lokomotiva)
+Oil_Trailer_1st	Road train trailer, first (oil)	Přívěs silničního vlaku, první (ropa)
+Oil_Trailer_2nd	Road train trailer, second (oil)	Přívěs silničního vlaku, druhý (ropa)
+Owari_Maru		Owari Maru (sypké zboží)
+PMNV-PB1970		PMNV PB-1970
+PMNV-TC-112-Hyper_Car		PMNV TC-112 HyperCar
+PMNV-TC-1_Turbo_Car		PMNV TC-1 TurboCar
+PMNV-TC-2_Turbo_Set		PMNV TC-2 TurboSet
+PMNV-TC-2_Turbo_Set_b		PMNV TC-2 TurboSet (vůz)
+PMNV-TC-2_Turbo_Set_c		PMNV TC-2 TurboSet (zadní vůz)
+PMNV-TC-5P_Mail_Man		PMNV TC-5P "Mailman"
+PMNV_50_Mack		PMNV Mack z 50. let
+PMNV_Canonball_Car_Trailer		Návěs na auta PMNV-Canonball Mack
+PMNV_Cement_Trailer_Slow		Návěs na cement PMNV CT-2
+PMNV_Cement_Truck_P		Nákladní vůz na cement PMNV CTr-2
+PMNV_Concrete_Truck		Nákladní vůz na beton PMNV Mack
+PMNV_Cruiser		Cruiser
+PMNV_Cruiser_Mini		Cruiser Mini
+PMNV_Fabric_Trailer_0		Návěs na látky PMNV zavřený
+PMNV_Grain_Truck_0		Nákladní vůz na obilí PMNV Classic
+PMNV_Hydrogen_Cruiser		PMNV Hydrogen Cruiser
+PMNV_MHz_Truck_0		PMNV-MHz Cabover 145
+PMNV_Mack_Bulk_Trailer_0		Návěs na sypké zboží PMNV Mack 22
+PMNV_Mack_Cement_Trailer_L		Návěs na cement PMNV Mack "L"
+PMNV_Mack_Cement_Trailer_S		Návěs na cement PMNV Mack "S"
+PMNV_Mack_Concrete_Trailer_O		Návěs na beton PMNV-Mack
+PMNV_Mack_Goods_Trailer_O		Návěs na kusové zboží PMNV-Mack
+PMNV_Mack_Grain_Trailer_0		Návěs na obilí PMNV Mack
+PMNV_Mack_Grain_Trailer_O		Návěs na obilí PMNV-Mack
+PMNV_Mack_Log_Trailer_L		Návěs na dřevo PMNV Mack "L"
+PMNV_Mack_Log_Trailer_M		Návěs na dřevo PMNV Mack "M"
+PMNV_Mack_Log_Trailer_S		Návěs na dřevo PMNV Mack "S"
+PMNV_Mack_Milk_Trailer_O		Návěs na mléko PMNV-Mack
+PMNV_Mack_Oil_Trailer_L		Návěs na ropu PMNV Mack "L"
+PMNV_Mack_Oil_Trailer_S		Návěs na ropu PMNV Mack "S"
+PMNV_Mack_Planck_Trailer_0		Návěs na prkna PMNV Mack
+PMNV_Mack_Post_Trailer_O		Poštovní návěs PMNV-Mack
+PMNV_Mack_Steel_Trailer_L		Návěs na ocel Mack "L"
+PMNV_Mack_Steel_Trailer_S		Návěs na ocel Mack "S"
+PMNV_Mack_cooled_Trailer_O		Chladicí návěs PMNV-Mack
+PMNV_Mail_Truck_1		Poštovní nákladní vůz PMNV 60
+PMNV_Mail_Truck_2		Poštovní nákladní vůz PMNV 77
+PMNV_Milk_Trailer_0		Návěs na mléko PMNV
+PMNV_Open_Goods_Trailer_L		Návěs na kusové zboží PMNV Mack "O-L"
+PMNV_Open_Goods_Trailer_S		Návěs na kusové zboží PMNV Mack "O-S"
+PMNV_Plank_Trailer_0		Návěs na prkna PMNV
+PMNV_Post_Trailer_0		Poštovní návěs PMNV
+PMNV_Steel_Trailer_0		Návěs na ocel PMNV
+PMNV_TC-119-Snake		PMNV TC-119 Snake (vůz A)
+PMNV_TC-119-Snake_b		PMNV TC-119 Snake (vůz B)
+PMNV_TC-44-Hydrogen_Car		PMNV TC-44 H2 (vůz A)
+PMNV_TC-44-Hydrogen_Car_b		PMNV TC-44 H2 (vůz B)
+PMNV_TC-7_Astro_Trolley		PMNV TC-7 Astro Trolley
+PPS_Vltava	Paddle steamer Vltava	Kolesový parník Vltava
+Passagierwagen		Canonball BTx 060 (osobní vůz, 2. třída)
+Passanger_waggon_0		Nabe-JNR OHA 31 (ocelový osobní vůz)
+Passanger_waggon_1		Haru OHAFU 50 (osobní vůz, 2. třída)
+Passanger_waggon_2		Nabe-JNR ORO 40 (osobní vůz, 2. třída)
+Passanger_waggon_3		RA BTx 050 (osobní vůz, 2. třída)
+Passanger_waggon_MAITE39		Nabe-JNR MAITE 39 (osobní vůz, 1. třída)
+Patagonia		Patagonia (kusové zboží)
+Patagonia_(farm_products)		Patagonia (obilí)
+Pegaso-Seida_5020_InterCity		Pegaso-Seida 5020 Intercity
+Pegaso-Seida_5020_Urban		Pegaso-Seida 5020 Urban
+Pegaso_6038_InterCity		Pegaso 6038 Intercity
+Pegaso_6038_Urban		Pegaso 6038 Urban
+Pioneer_Zephyr		Pioneer Zephyr
+Pioneer_Zephyr_Car		Pioneer Zephyr (vůz)
+Pioneer_Zephyr_Tail		Pioneer Zephyr (zadní vůz)
+Planck_Truck_0		Nákladní vůz na prkna PMNV-Canonball
+Plank_Truck_2		Nákladní vůz na prkna VSYS-Tatra 815
+Plank_waggon_0		RVg, malý vůz na dřevo a prkna
+Plank_waggon_1		Vůz na prkna
+Post_Barge		MHz, poštovní člun
+Post_waggon_0		PV 80 (poštovní vůz)
+Postwagen		Canonball (poštovní vůz)
+Praga TOT	Praga TOT	Praga TOT
+Praga_Bus		Autobus Praga z roku 1919
+Praga_N_Cistern		Sindor-Praga N, cisterna
+Praga_N_benzin	Praga N truck (petrol barrels)	
+Praga_N_beton	Praga N truck (concrete rings)	
+Praga_N_bulk		Sindor-Praga N (sypké zboží)
+Praga_N_drevo	Praga N truck (laths)	
+Praga_N_maso	Praga N truck (butcher's van)	
+Praga_N_milk		Sindor-Praga N (mléko)
+Praga_N_mleko	Praga N truck (dairy van)	
+Praga_N_obili	Praga N truck (farm produce)	
+Praga_N_ocel	Praga N truck (steel)	
+Praga_N_sypke_zbozi	Praga N truck (bulk goods)	
+Praga_N_zbozi	Praga N truck (palletised goods)	
+Praga_RN_benzin	Praga RN "Erena" light truck (petrol barrels)	
+Praga_RN_beton	Praga RN "Erena" light truck (concrete rings)	
+Praga_RN_cement	Praga RN "Erena" light truck (bagged cement)	
+Praga_RN_drevo	Praga RN "Erena" light truck (timber)	
+Praga_RN_maso	Praga RN "Erena" light truck (butcher's van)	
+Praga_RN_mleko	Praga RN "Erena" light truck (milk)	
+Praga_RN_obili	Praga RN "Erena" light truck (grain)	
+Praga_RN_ocel	Praga RN "Erena" light truck (steel parts)	
+Praga_RN_sypke_zbozi	Praga RN "Erena" light truck (coal)	
+Praga_RN_zbozi	Praga RN "Erena" light truck (palletised goods)	
+Praga_S5T_benzin	Praga S5T truck (petrol barrels)	
+Praga_S5T_maso	Praga S5T truck (butcher's van)	
+Praga_S5T_mleko	Praga S5T truck (dairy van)	
+Praga_S5T_obili	Praga S5T truck (grain)	
+Praga_S5T_sypke_zbozi	Praga S5T truck (coal)	
+Praga_S5T_zbozi	Praga S5T truck (palletised goods)	
+Praga_TOT_128		Praga TOT
+Praga_v3s_benzin	Praga V3S light truck (petrol barrels)	
+Praga_v3s_beton	Praga V3S light truck (concrete rings)	
+Praga_v3s_cement	Praga V3S light truck (bagged cement)	
+Praga_v3s_drevo	Praga V3S light truck (logging truck)	
+Praga_v3s_obili	Praga V3S light truck (grain)	
+Praga_v3s_ocel	Praga V3S light truck (steel parts)	
+Praga_v3s_sypke_zbozi	Praga V3S light truck (coal)	
+Praga_v3s_zbozi	Praga V3S light truck (palletised goods)	
+Pálavan	Pálavan	Pálavan
+Pálavan vagón	Pálavan (car)	Pálavan (vůz)
+Queen_Elisabeth_2		Queen Elizabeth 2
+RMS_Baltic		RMS Baltic
+RVg-0-4-4-0		RVg 0-4-4-0 - Eight Wheeler
+RVg-1-4-1		RVg 1-4-1 Bully
+RVg-1-5-0-Goliath		RVg 1-5-0 Goliath
+RVg-2-3-0		RVg 2-3-0
+RVg-2-3-1		RVg 2-3-1 Slim Line
+RVg-2-4-0		RVg 2-4-0 Runner
+RVg-2-5-1		RVg 2-5-1 "Muscle Arm"
+RVg-B_101		RVg B22, autobus Regal
+RVg-B_107		RVg B149 - Red Dwarf
+RVg-D22-Rola		RVg D22 "Rola"
+RVg-D23-Camel		RVg D23 "Camel"
+RVg-D41-Tubus		RVg D41 "Tubus"
+RVg-DB_MA461		RVg-DB MA-461
+RVg-DB_MA461_Tail		RVg-DB MA-461 (zadní vůz)
+RVg-E17-Spring		RVg E17 "Spring"
+RVg-Express_Tender		Expresní tendr RVg
+RVg-Goods_waggon		RVg, uzavřený vůz
+RVg-Heavy-Tender		Těžký tendr RVg
+RVg-KS_4510-33		RVg-KS 33
+RVg-KS_4510-45		RVg-KS 45
+RVg-KS_4510-69		RVg-KS 69
+RVg-KS_9020-31		RVg-KS 9020-31
+RVg-KS_9020-58		RVg-KS 9020-58
+RVg-KS_9020-92		RVg-KS 9020-92
+RVg-LK_Cement_Truck		Nákladní vůz na cement RVg-LK V44
+RVg-LK_Cooling_Truck		Chladicí nákladní vůz RVg-LK V44
+RVg-LK_Goods_Truck		Nákladní vůz na kusové zboží RVg-LK
+RVg-LK_Grain_Truck		Nákladní vůz na obilí RVg-LK V41
+RVg-LK_Plank_Truck		Nákladní vůz na prkna RVg-LK V37
+RVg-LK_Steel_Truck		Nákladní vůz na ocel RVg-LK V38
+RVg-Oil-Tender		Olejový tendr RVg
+RVg-Pioneer_Alladin		RVg Pioneer Alladin
+RVg-Pioneer_Alladin_rear		RVg Pioneer Alladin (zadní vůz)
+RVg-Pioneer_Alladin_supply		RVg Pioneer Alladin (energetický vůz)
+RVg-Pioneer_Alladin_waggon		RVg Pioneer Alladin (vůz)
+RVg-RHF401		RVg-RHF 401 "Crocodile"
+RVg-S004-Little_Boy		RVg S004 "Little Boy"
+RVg-S033-Red_Dwarf		RVg S033 "Red Dwarf"
+RVg-S127-Blue_Cow		RVg S127 "Blue Cow"
+RVg-Sail_Goods_Ship_0		RVg, obchodní plachetnice
+RVg-Sail_Passanger_Ship_0		RVg, osobní plachetnice
+RVg-Steam_Goods_Ship_0		RVg, nákladní parník
+RVg-Steam_Passanger_Ship_0		RVg, osobní parník
+RVg-Tender		Tendr RVg
+RVg_0-1-4-0		RVg 0-1-4-0
+RVg_1064_White_Bulk		RVg-White 1064 (sypké zboží)
+RVg_1064_White_Cement		RVg-White 1064 (cement)
+RVg_1064_White_Cooled		RVg-White 1064 (chlazené zboží)
+RVg_1064_White_Fluid		RVg-White 1064 (cisterna)
+RVg_1064_White_Goods		RVg-White 1064 (kusové zboží)
+RVg_1945_box_car		RVg, krytý vůz (1945/23)
+RVg_1951_box_car		RVg, krytý vůz (1951/24)
+RVg_1955_box_car		RVg, krytý vůz (1955/24)
+RVg_1962_box_car		RVg, krytý vůz (1962/24)
+RVg_1969_box_car		RVg, krytý vůz (1969/25)
+RVg_1976_box_car		RVg, krytý vůz (1976/26)
+RVg_1983_box_car		RVg, krytý vůz (1983/26)
+RVg_1989_container_car		RVg, kontejnerový vůz (1989/27)
+RVg_1994_container_car		RVg, kontejnerový vůz (1994/27)
+RVg_2000_container_car		RVg, kontejnerový vůz (2000/27)
+RVg_2006_container_car		RVg, kontejnerový vůz (2006/27)
+RVg_2011_container_car		RVg, kontejnerový vůz (2011/27)
+RVg_Bulk_Waggon_00		RVg, vůz na sypké zboží (1850/20)
+RVg_Bulk_Waggon_01		RVg, vůz na sypké zboží (1932/23)
+RVg_Bulk_Waggon_02		RVg, vůz na sypké zboží (1945/25)
+RVg_Bulk_Waggon_03		RVg, vůz na sypké zboží (1962/28)
+RVg_Bulk_Waggon_04		RVg, vůz na sypké zboží (1978/30)
+RVg_Bulk_Waggon_05		RVg, vůz na sypké zboží (1995/32)
+RVg_Bulk_Waggon_06		RVg, vůz na sypké zboží (2019/35)
+RVg_Cementwagen		RVg, vůz na cement
+RVg_Cooling_car		RVg, chladicí vůz
+RVg_Daylight		RVg Daylight (lokomotiva)
+RVg_Daylight_dome		RVg Daylight (jídelní vůz)
+RVg_Daylight_end		RVg Daylight (zadní vůz)
+RVg_Daylight_post		RVg Daylight (poštovní vůz)
+RVg_Daylight_tender		RVg Daylight (tendr)
+RVg_Daylight_waggon		RVg Daylight (vůz)
+RVg_Flying_Berliner_(front)		RVg "Flying Berliner" (přední vůz)
+RVg_Flying_Berliner_(tail)		RVg "Flying Berliner" (zadní vůz)
+RVg_Hiawatha		RVg Hiawatha Express (lokomotiva)
+RVg_Hiawatha_dome		RVg Hiawatha Express (jídelní vůz)
+RVg_Hiawatha_end		RVg Hiawatha Express (zadní vůz)
+RVg_Hiawatha_post		RVg Hiawatha Express (poštovní vůz)
+RVg_Hiawatha_tender		Rvg Hiawatha Express (tendr)
+RVg_Hiawatha_waggon		RVg Hiawatha Express (vůz)
+RVg_M1		Rvg M1 (přední hnací vůz)
+RVg_M1_tail		RVg M1 (zadní hnací vůz)
+RVg_M1_waggon		RVg M1 (vůz)
+RVg_O-2-4-0		RVg 2-4-0 "Express"
+RVg_Passanger_Trailer		Osobní přívěs RVg-KS
+RVg_Post_Trailer		Poštovní přívěs RVg-KS
+RVg_Post_Truck_0		Poštovní nákladní vůz RVg-KS 4051
+RVg_Post_Truck_1		Poštovní nákladní vůz RVg-KS 9051
+RVg_R-100_(carriage)		RVg R-100 (vůz)
+RVg_R-100_(front_engine)		RVg R-100 (přední hnací vůz)
+RVg_R-100_(mail)		RVg R-100 (poštovní vůz)
+RVg_R-100_(rear_engine)		RVg R-100 (zadní hnací vůz)
+RVg_Spike_Duplex		RVg Spike Duplex (přední hnací vůz)
+RVg_Spike_Duplex_tail		RVg Spike Duplex (zadní hnací vůz)
+RVg_Spike_Duplex_waggon		RVg Spike Duplex (vůz)
+RVg_Thunder_2		RVg Thunder II
+RVg_Thunder_2_Back		RVg Thunder II (zadní vůz)
+RVg_Thunder_2_post		RVg Thunder II (poštovní vůz)
+RVg_Thunder_2_wagon		RVg Thunder II (vůz)
+RVg_Tigress		RVg Tigress
+RVg_Tigress_Back		RVg Tigress (zadní vůz)
+RVg_Tigress_post		RVg Tigress (poštovní vůz)
+RVg_Tigress_wagon		RVg Tigress (vůz)
+RVg_Type_S_Bulk		RVg Typ S (sypké zboží)
+RVg_Type_S_Cement		RVg Typ S (cement)
+RVg_Type_S_Cistern		RVg Typ S (cisterna)
+RVg_Type_S_Post		RVg Typ S (pošta)
+RVg_Type_S_Van		RVg Typ S, dodávka
+RX_1064		Autobus RX 1064
+Renfe6000_Post		RENFE řada 6000 (poštovní vůz)
+Renfe6000_Psg		RENFE řada 6000 (osobní vůz)
+Renfe_250_(German)		RENFE řada 250 "Němka"
+Renfe_252_Altaria		RENFE řada 252 "Altaria"
+Renfe_269_Altaria		RENFE řada 269 "Japonka"
+Renfe_270		RENFE řada 270
+Renfe_274_(Bathtube)		RENFE řada 274 "Vana"
+Renfe_276_(French)		RENFE řada 276 "Francouzka"
+Renfe_279_(Benemerita)		RENFE řada 279 "Benemérita"
+Renfe_310_(Coastguard)		RENFE řada 310 "Pobřežní stráž"
+Renfe_319_(Yankie)		RENFE řada 319 "Yankee"
+Renfe_333_(Rambo)		RENFE řada 333 "Rambo"
+Renfe_340_(Egg)		RENFE řada 340 "Vejce"
+Renfe_438_Back		RENFE řada 438 (zadní vůz s kabinou)
+Renfe_438_Front		RENFE řada 438
+Renfe_440		RENFE řada 440
+Renfe_440_Back		RENFE řada 440 (zadní vůz s kabinou)
+Renfe_440_Car		RENFE řada 440 (vůz)
+Renfe_447		RENFE řada 447
+Renfe_447_Back		RENFE řada 447 (zadní vůz s kabinou)
+Renfe_447_Car		RENFE řada 447 (vůz)
+Renfe_Series_10200_(Player_Colors)		RENFE řada 10200
+Renfe_Series_301_(Player_Colors)		RENFE řada 301
+Renfe_Series_311_(Player_Colors)		RENFE řada 311
+Renfe_Series_314_(Player_Colors)		RENFE řada 314
+Renfe_Series_316_(Player_Colors)		RENFE řada 316 "Marilyn"
+Renfe_Series_318_(Player_Colors)		RENFE řada 318
+Renfe_Series_319.300_(Player_Colors)		RENFE řada 319.300
+Renfe_Series_334_(Player_Colors)		RENFE řada 334
+Renfe_Series_350_Talgo_(Player_Colors)		RENFE řada 350 Talgo
+Renfe_Series_350_Talgo_Car_(Player_Colors)		RENFE Talgo-II (vůz)
+Renfe_Series_350_Talgo_Mail_Car_(Player_Colors)		RENFE Talgo-II (poštovní vůz)
+Renfe_Series_350_Talgo_Restaurant_Car_(Player_Colors)		RENFE Talgo-II (restaurační vůz)
+Renfe_Tgpps_Grain_Hopper		RENFE TGPPS, výsypný vůz na obilí
+Renfe_Uagp_Grain_Hopper		RENFE UAGP, výsypný vůz na obilí
+Renfe_Z-2000_Car		RENFE Z-2000 (vůz)
+Renfe_Z-2000_Mail_Car		RENFE Z-2000 (poštovní vůz)
+Rigoletto	Rigoletto (car carrier)	Rigoletto (loď na auta)
+Roadtrain_Tractor_1	Road train tractor unit 1	Tahač silničního vlaku 1
+Roadtrain_Tractor_2	Road train tractor unit 2	Tahač silničního vlaku 2
+Rudý Blesk	Rudý blesk (Red Flash)	Rudý blesk
+SAC-Aerospatiale_Concorde_128_set		SAC-Aerospatiale Concorde
+SAC-Airbus_A300-600C_128_set		SAC-Airbus A300-600C (chlazené zboží)
+SAC-Airbus_A300-600F_128_set		SAC-Airbus A300-600F (náklad)
+SAC-Airbus_A300-600P_128_set		SAC-Airbus A300-600P (pošta)
+SAC-Airbus_A300-600ST_128_set		Airbus A300-600ST "Beluga"
+SAC-Airbus_A300-B4_128_set		SAC-Airbus A300-B4
+SAC-Airbus_A310-200C_128_set		SAC-Airbus A310-200C (chlazené zboží)
+SAC-Airbus_A310-200F_128_set		SAC-Airbus A310-200F (náklad)
+SAC-Airbus_A310-200P_128_set		SAC-Airbus A310-200P (pošta)
+SAC-Airbus_A310-200_128_set		SAC-Airbus A310 200
+SAC-Airbus_A318-100_128_set		Airbus A318-100
+SAC-Airbus_A319-100_128_set		Airbus A319-100
+SAC-Airbus_A320-200_128_set		SAC-Airbus A320-200
+SAC-Airbus_A321-200_128_set		Airbus A321-200
+SAC-Airbus_A330-200_128_set		SAC-Airbus A330-200
+SAC-Airbus_A330-200f_cooled_128_set		Airbus A330-200F (chlazené zboží)
+SAC-Airbus_A330-200f_goods_128_set		Airbus A330-200F (náklad)
+SAC-Airbus_A330-200f_mail_128_set		Airbus A330-200F (pošta)
+SAC-Airbus_A330-300_128_set		Airbus A330-300
+SAC-Airbus_A340-200_128_set		Airbus A340-200
+SAC-Airbus_A340-300_128_set		SAC-Airbus A340-300
+SAC-Airbus_A340-500_128_set		Airbus A340-500
+SAC-Airbus_A340-600_128_set		Airbus A340-600
+SAC-Airbus_A350-1000_128_set		Airbus A350-1000
+SAC-Airbus_A350-800_128_set		Airbus A350-800
+SAC-Airbus_A350-900_128_set		Airbus A350-900
+SAC-Airbus_A350-900f_cooled_128_set		Airbus A350-900F (chlazené zboží)
+SAC-Airbus_A350-900f_goods_128_set		Airbus A350-900F (náklad)
+SAC-Airbus_A350-900f_mail_128_set		Airbus A350-900F (pošta)
+SAC-Airbus_A380-800C_128_set		Airbus A380-800C (chlazené zboží)
+SAC-Airbus_A380-800F_128_set		Airbus A380-800F (náklad)
+SAC-Airbus_A380-800P_128_set		Airbus A380-800P (pošta)
+SAC-Airbus_A380-800_128_set		Airbus A380-800
+SAC-Airbus_A380-900_128_set		Airbus A380-900
+SAC-BAC_1-11		BAC One-Eleven
+SAC-Boeing_707-020_128_set		Boeing 707-020
+SAC-Boeing_707-120_128_set		Boeing 707-120
+SAC-Boeing_707-320_128_set		Boeing 707-320
+SAC-Boeing_727-100_128_set		Boeing 727-100
+SAC-Boeing_727-200_128_set		Boeing 727-200
+SAC-Boeing_737-100_128_set		Boeing 737-100
+SAC-Boeing_737-200_128_set		Boeing 737-200
+SAC-Boeing_737-300_128_set		Boeing 737-300
+SAC-Boeing_737-400_128_set		Boeing 737-400
+SAC-Boeing_737-500_128_set		Boeing 737-500
+SAC-Boeing_737-600_128_set		Boeing 737-600
+SAC-Boeing_737-700_128_set		Boeing 737-700
+SAC-Boeing_737-800_128_set		Boeing 737-800
+SAC-Boeing_737-900_128_set		Boeing 737-900
+SAC-Boeing_747-200C_128_set		Boeing 747-200F (chlazené zboží)
+SAC-Boeing_747-200F_128_set		Boeing 747-200F (náklad)
+SAC-Boeing_747-200P_128_set		Boeing 747-200P (pošta)
+SAC-Boeing_747-200_128_set		Boeing 747-200
+SAC-Boeing_747-300_128_set		Boeing 747-300
+SAC-Boeing_747-400F_Cooled_128_set		Boeing 747-400F (chlazené zboží)
+SAC-Boeing_747-400F_Goods_128_set		Boeing 747-400F (náklad)
+SAC-Boeing_747-400F_Mail_128_set		Boeing 747-400F (pošta)
+SAC-Boeing_747-400_128_set		Boeing 747-400
+SAC-Boeing_747-8F_Cooled_128_set		Boeing 747-8F (chlazené zboží)
+SAC-Boeing_747-8F_Goods_128_set		Boeing 747-8F (náklad)
+SAC-Boeing_747-8F_Mail_128_set		Boeing 747-8F (pošta)
+SAC-Boeing_747-8I_128_set		Boeing 747-8I
+SAC-Boeing_757-200_128_set		Boeing 757-200
+SAC-Boeing_757-200f_cooled_128_set		Boeing 757-200F (chlazené zboží)
+SAC-Boeing_757-200f_goods_128_set		Boeing 757-200F (náklad)
+SAC-Boeing_757-200f_mail_128_set		Boeing 757-200F (pošta)
+SAC-Boeing_757-300_128_set		Boeing 757-300
+SAC-Boeing_767-200_128_set		Boeing 767-200
+SAC-Boeing_767-300F_cooled_128_set		Boeing 767-300F (chlazené zboží)
+SAC-Boeing_767-300F_goods_128_set		Boeing 767-300F (náklad)
+SAC-Boeing_767-300F_mail_128_set		Boeing 767-300F (pošta)
+SAC-Boeing_767-300_128_set		Boeing 767-300
+SAC-Boeing_767-400_128_set		Boeing 767-400
+SAC-Boeing_777-200F_cooled_128_set		Boeing 777-200F (chlazené zboží)
+SAC-Boeing_777-200F_goods_128_set		Boeing 777-200F (náklad)
+SAC-Boeing_777-200F_mail_128_set		Boeing 777-200F (pošta)
+SAC-Boeing_777-200_128_set		Boeing 777-200
+SAC-Boeing_777-300_128_set		Boeing 777-300
+SAC-Boeing_B-377_Stratoliner		Boeing 377 Stratoliner
+SAC-Bombardier_CRJ-200		Bombardier CRJ-200
+SAC-Bombardier_CRJ-900		Bombardier CRJ-900
+SAC-De_Havilland_Comet_128_set		De Havilland Comet
+SAC-Douglas_DC-3_128_set		Douglas DC-3
+SAC-Douglas_DC-5_128_set		Douglas DC-5
+SAC-Douglas_DC-6_128_set		Douglas DC-6
+SAC-Douglas_DC-8-30_128_set		Douglas DC-8-30
+SAC-Douglas_DC-8-50_Mail_128_set		Douglas DC-8-50 (pošta)
+SAC-Douglas_DC-8-60_128_set		Douglas DC-8-60
+SAC-Douglas_DC-9-10_128_set		Douglas DC-9-10
+SAC-Douglas_DC-9-30LWF_Mail_128_set		Douglas DC-9-30LWF (pošta)
+SAC-Douglas_DC-9-30_128_set		Douglas DC-9-30
+SAC-Douglas_DC-9-50_128_set		Douglas DC-9-50
+SAC-Embraer_E-170		Embraer E-170
+SAC-Embraer_E-190		Embraer E-190
+SAC-Fokker_F-27_128_set		Fokker F-27
+SAC-Fokker_F-27_Mail_128_set		Fokker F-27 (pošta)
+SAC-Handley_Page_W8B_128_set		Handley Page W8B
+SAC-Ilyushin_IL-76_Candid_128_set		Ilyushin IL-76 "Candid"
+SAC-Junkers_Ju-52_128_set		Junkers Ju-52
+SAC-Junkers_Ju-52_Mail_128_set		Junkers Ju-52 (pošta)
+SAC-Lockheed_C-130C_Hercules_128_set		Lockheed C-130C Hercules (chlazené zboží)
+SAC-Lockheed_C-130F_Hercules_128_set		Lockheed C-130F Hercules (náklad)
+SAC-Lockheed_C-130J_Super_Hercules_(cooled)_128_set		Lockheed C-130J Súper Hercules (chlazené zboží)
+SAC-Lockheed_C-130J_Super_Hercules_(goods)_128_set		Lockheed C-130J Súper Hercules (náklad)
+SAC-Lockheed_Constellation_128_set		Lockheed Constellation
+SAC-McDonnell_Douglas_DC-10F_(cooled_goods)_128_set		McDonnell Douglas DC-10F (chlazené zboží)
+SAC-McDonnell_Douglas_DC-10F_(goods)_128_set		McDonnell Douglas DC-10F (náklad)
+SAC-McDonnell_Douglas_DC-10F_(mail)_128_set		McDonnell Douglas DC-10F (pošta)
+SAC-McDonnell_Douglas_DC-10_128_set		McDonnell Douglas DC-10
+SAC-McDonnell_Douglas_MD-11F_(cooled_goods)_128_set		McDonnell Douglas MD-11F (chlazené zboží)
+SAC-McDonnell_Douglas_MD-11F_(goods)_128_set		McDonnell Douglas MD-11F (náklad)
+SAC-McDonnell_Douglas_MD-11F_(mail)_128_set		McDonnell Douglas MD-11F (pošta)
+SAC-McDonnell_Douglas_MD-11_128_set		McDonnell Douglas MD-11
+SAC-McDonnell_Douglas_MD-80_128_set		McDonnell Douglas MD-80
+SAC-McDonnell_Douglas_MD-90_128_set		McDonnell Douglas MD-90
+SAC-Rohrbach_Rocco_128_set		Rohrbach Rocco
+SBB_Re4_4_II		Haru-SBB Re 4/4 II
+SBB_Re6_6		Haru-SBB Re 6/6 - "Gotthardlok"
+SD_114.5	SD 114.5 (electric locomotive 3 kV DC)	SD 114.5 (elektrická lokomotiva =3kV)
+SD_130_Hrbata	SD 130 "Hrbatá" (electric locomotive 3 kV DC)	SD 130 "Hrbatá" (elektrická lokomotiva =3kV)
+SD_184	SD 184 (electric locomotive 3 kV DC)	SD 184 (elektrická lokomotiva =3kV)
+SK_Mail_Truck_1		Poštovní nákladní vůz S.Kroytor
+SMC_Early_Grain_Hopper		SMC, krátký výsypný vůz na obilí
+SMC_H-38_City_Bus		Minibus SMC H-38
+SMC_H-98_City_Bus		Městský autobus SMC H-98
+SMC_HDL-1400		SMC HDL-1400
+SMC_HDL-1600		SMC HDL-1600
+SMC_HDL-1800		SMC HDL-1800
+SMC_HDL-2000		SMC HDL-2000
+SMC_HDL-2500		SMC HDL-2500
+SMC_HDL-3000		SMC HDL-3000
+SMC_HDL-4000		SMC HDL-4000
+SMC_Long_Grain_Hopper		SMC, dlouhý výsypný vůz na obilí
+SMC_Medium_Grain_Car		SMC, vůz na obilí v pytlích
+SMC_RT-100_Ugly_Duck		SMC RT-100 "Ugly Duck"
+SMC_RT-101_(car)		SMC RT-101 (vůz)
+SMC_RT-102_(mail_car)		SMC RT-102 (poštovní vůz)
+SMC_RT-120_Mighty_Duck		SMC RT-120 "Mighty Duck"
+SMC_RT-121_(car)		SMC RT-121 (vůz)
+SMC_RT-122_(mail_car)		SMC RT-121 (poštovní vůz)
+SMC_RT-350_Donald_Duck		SMC RT-350 "Donald Duck"
+SMC_RT-351_(car)		SMC RT-351 (vůz)
+SMC_RT-352_(mail_car)		SMC RT-352 (poštovní vůz)
+SMC_RT-600_Super_Duck		SMC RT-600 "Super Duck"
+SMC_RT-601_(single_deck_car)		SMC RT-601 (vůz)
+SMC_RT-602_(mail_car)		SMC RT-602 (poštovní vůz)
+SMC_RT-605_(double_deck_car)		SMC RT-605 (patrový vůz)
+SMC_RT-900_Dry_Duck		SMC RT-900 "Dry Duck"
+SMC_RT-901_(car)		SMC RT-901 (vůz)
+SMC_RT-902_(mail_car)		SMC RT-902 (poštovní vůz)
+SMC_RT-909_(back_engine)		SMC RT-909 (zadní vůz s kabinou)
+SMC_Short_Grain_Car		SMC, krátký vůz na obilí v pytlích
+SMC_XT-1000_Proto_Duck		SMC XT-1000 "ProtoDuck"
+SMC_XT-1001_(passenger_car)		SMC XT-1001 (vůz)
+SMC_XT-1002_(mail_car)		SMC XT-1002 (poštovní vůz)
+SMC_XT-1009_(back_engine)		SMC XT-1009 (zadní vůz s kabinou)
+SMC_XT-300_Toasted_Duck		SMC XT-300 "Toasted Duck"
+SMC_XT-301_(car)		SMC XT-301 (vůz)
+SMC_XT-302_(mail_car)		SMC XT-302 (poštovní vůz)
+SMC_XT-309_(back_engine)		SMC XT-309 (zadní vůz s kabinou)
+SMC_XT-500_Hot_Duck		SMC XT-500 "Hot Duck"
+SMC_XT-501_(car)		SMC XT-501 (vůz)
+SMC_XT-502_(mail_car)		SMC XT-502 (poštovní vůz)
+SMC_XT-509_(back_engine)		SMC XT-509 (zadní vůz s kabinou)
+SMC_XT-700_Fast_Duck		SMC XT-700 "Fast Duck"
+SMC_XT-701_(passenger_car)		SMC XT-701 (vůz)
+SMC_XT-702_(mail_car)		SMC XT-702 (poštovní vůz)
+SMC_XT-709_(back_engine)		SMC XT-709 (zadní vůz s kabinou)
+SNFOS_Aero_car	SNFOS Aero, car	SNFOS Aero, vůz
+SNFOS_Aero_front	SNFOS Aero, front car	SNFOS Aero, čelní vůz
+SNFOS_Aero_mails	SNFOS Aero, mail car	SNFOS Aero, poštovní vůz
+SNFOS_Aero_rear	SNFOS Aero, rear car	SNFOS Aero, zadní vůz
+SNFOS_Eole_bar	SNFOS Éole, bar car	SNFOS Éole, barový vůz
+SNFOS_Eole_car	SNFOS Éole, car	SNFOS Éole, vůz
+SNFOS_Eole_car_duplex	SNFOS Éole, double-deck car	SNFOS Éole, patrový vůz
+SNFOS_Eole_front	SNFOS Éole, front car	SNFOS Éole, čelní vůz
+SNFOS_Eole_front_duplex	SNFOS Éole, double-deck front car	SNFOS Éole, patrový čelní vůz
+SNFOS_Eole_mails	SNFOS Éole, mail car	SNFOS Éole, poštovní vůz
+SNFOS_Eole_mails_duplex	SNFOS Éole, double-deck mail car	SNFOS Éole, patrový poštovní vůz
+SNFOS_Eole_rear	SNFOS Éole, rear car	SNFOS Éole, zadní vůz
+SNFOS_Eole_rear_duplex	SNFOS Éole, double-deck rear car	SNFOS Éole, patrový zadní vůz
+SNFOS_Ultima_bar1	SNFOS Ultima, bar car 1	SNFOS Ultima, barový vůz 1
+SNFOS_Ultima_bar2	SNFOS Ultima, bar car 2	SNFOS Ultima, barový vůz 2
+SNFOS_Ultima_car1	SNFOS Ultima, car 1	SNFOS Ultima, vůz 1
+SNFOS_Ultima_car2	SNFOS Ultima, car 2	SNFOS Ultima, vůz 2
+SNFOS_Ultima_front	SNFOS Ultima, front car	SNFOS Ultima, čelní vůz
+SNFOS_Ultima_rear	SNFOS Ultima, rear car	SNFOS Ultima, zadní vůz
+SNFOS_Zephir_bar	SNFOS Zéphir, bar car	SNFOS Zéphir, barový vůz
+SNFOS_Zephir_car	SNFOS Zéphir, car	SNFOS Zéphir, vůz
+SNFOS_Zephir_front	SNFOS Zéphir, front car	SNFOS Zéphir, čelní vůz
+SNFOS_Zephir_mails	SNFOS Zéphir, mail car	SNFOS Zéphir, poštovní vůz
+SNFOS_Zephir_rear	SNFOS Zéphir, rear car	SNFOS Zéphir, zadní vůz
+SNFOS_betacirrus_bulk_car	SNFOS Betacirrus, goods car (bulk goods)	SNFOS Betacirrus, nákladní vůz (sypké zboží)
+SNFOS_betacirrus_cars_car	SNFOS Betacirrus, goods car (cars)	SNFOS Betacirrus, nákladní vůz (auta)
+SNFOS_betacirrus_category_07_car	SNFOS Betacirrus, goods car (piece goods)	SNFOS Betacirrus, nákladní vůz (kusové zboží)
+SNFOS_betacirrus_cement_car	SNFOS Betacirrus, goods car (cement)	SNFOS Betacirrus, nákladní vůz (cement)
+SNFOS_betacirrus_concrete_car	SNFOS Betacirrus, goods car (concrete)	SNFOS Betacirrus, nákladní vůz (beton)
+SNFOS_betacirrus_cooling_car	SNFOS Betacirrus, goods car (refrigerated goods)	SNFOS Betacirrus, nákladní vůz (chlazené zboží)
+SNFOS_betacirrus_goods_car	SNFOS Betacirrus, goods car (piece goods)	SNFOS Betacirrus, nákladní vůz (kusové zboží)
+SNFOS_betacirrus_magnetic_amplifier	SNFOS Betacirrus, magnetic amplifier	SNFOS Betacirrus, magnetický zesilovač
+SNFOS_betacirrus_milk_car	SNFOS Betacirrus, goods car (liquid foods)	SNFOS Betacirrus, nákladní vůz (tekuté potraviny)
+SNFOS_betacirrus_oil_car	SNFOS Betacirrus, goods car (oil and petrol)	SNFOS Betacirrus, nákladní vůz (tekuté chemikálie)
+SNFOS_betacirrus_passengers_car	SNFOS Betacirrus, passenger car	SNFOS Betacirrus, osobní vůz
+SNFOS_betacirrus_steel_car	SNFOS Betacirrus, goods car (steel)	SNFOS Betacirrus, nákladní vůz (ocel)
+SNFOS_betacirrus_uranium_car	SNFOS Betacirrus, goods car (uranium)	SNFOS Betacirrus, nákladní vůz (uran)
+SNFOS_betacirrus_wood_car	SNFOS Betacirrus, goods car (timber)	SNFOS Betacirrus, nákladní vůz (dřevo)
+SNFOS_cirrus_Nuclear_Fusion_Engine	SNFOS Cirrus, nuclear fusion engine	SNFOS Cirrus, hnací vůz s fúzním reaktorem
+SNFOS_cirrus_bulk_car	SNFOS Cirrus, goods car (bulk goods)	SNFOS Cirrus, nákladní vůz (sypké zboží)
+SNFOS_cirrus_cars_car	SNFOS Cirrus, goods car (cars)	SNFOS Cirrus, nákladní vůz (auta)
+SNFOS_cirrus_category_07_car	SNFOS Cirrus, goods car (piece goods)	SNFOS Cirrus, nákladní vůz (kusové zboží)
+SNFOS_cirrus_cement_car	SNFOS Cirrus, goods car (cement)	SNFOS Cirrus, nákladní vůz (cement)
+SNFOS_cirrus_concrete_car	SNFOS Cirrus, goods car (concrete)	SNFOS Cirrus, nákladní vůz (beton)
+SNFOS_cirrus_cooling_car	SNFOS Cirrus, goods car (refrigerated goods)	SNFOS Cirrus, nákladní vůz (chlazené zboží)
+SNFOS_cirrus_cooling_car_mk2	SNFOS Cirrus, goods car (refrigerated goods), version 2	SNFOS Cirrus, nákladní vůz (chlazené zboží), verze 2
+SNFOS_cirrus_duplex_passangers_car	SNFOS Cirrus, double-deck passenger car	SNFOS Cirrus, patrový osobní vůz
+SNFOS_cirrus_goods_car	SNFOS Cirrus, goods car (piece goods)	SNFOS Cirrus, nákladní vůz (kusové zboží)
+SNFOS_cirrus_goods_car_mk2	SNFOS Cirrus, goods car (piece goods), version 2	SNFOS Cirrus, nákladní vůz (kusové zboží), verze 2
+SNFOS_cirrus_mail_car	SNFOS Cirrus, mail car	SNFOS Cirrus, poštovní vůz
+SNFOS_cirrus_mails_rear	SNFOS Cirrus, rear mail car	SNFOS Cirrus, zadní poštovní vůz
+SNFOS_cirrus_milk_car	SNFOS Cirrus, goods car (liquid foods)	SNFOS Cirrus, nákladní vůz (tekuté potraviny)
+SNFOS_cirrus_milk_car_mk2	SNFOS Cirrus, goods car (liquid foods), version 2	SNFOS Cirrus, nákladní vůz (tekuté potraviny), verze 2
+SNFOS_cirrus_oil_car	SNFOS Cirrus, goods car (oil and petrol)	SNFOS Cirrus, nákladní vůz (tekuté chemikálie)
+SNFOS_cirrus_passengers_car	SNFOS Cirrus, passenger car	SNFOS Cirrus, osobní vůz
+SNFOS_cirrus_passengers_front	SNFOS Cirrus, front passenger car	SNFOS Cirrus, čelní osobní vůz
+SNFOS_cirrus_passengers_rear	SNFOS Cirrus, rear passenger car	SNFOS Cirrus, zadní osobní vůz
+SNFOS_cirrus_steel_car	SNFOS Cirrus, goods car (steel)	SNFOS Cirrus, nákladní vůz (ocel)
+SNFOS_cirrus_turbojet_engine	SNFOS Cirrus, turbojet engine	SNFOS Cirrus, proudový hnací vůz
+SNFOS_cirrus_uranium_car	SNFOS Cirrus, goods car (uranium)	SNFOS Cirrus, nákladní vůz (uran)
+SNFOS_cirrus_wood_car	SNFOS Cirrus, goods car (timber)	SNFOS Cirrus, nákladní vůz (dřevo)
+S_Kroytor_Gaz-2		Gaz-2
+S_Kroytor_Gaz-3		Gaz-3
+S_Kroytor_Gaz-4		Gaz-4
+S_Kroytor_Ikarus-260		Ikarus-260
+S_Kroytor_Ikarus-260(l)		Ikarus 260, dálkový
+S_Kroytor_Ikarus-280		Ikarus 280
+S_Kroytor_Ikarus-280_ext		Ikarus 280 (zadní díl)
+S_Kroytor_LiAZ-5256		LIAZ 5256
+S_Kroytor_LiAZ-677		LIAZ 677
+S_Kroytor_Mercedes_Citaro		Mercedes Citaro
+S_Kroytor_PAZ-672		PAZ 672
+S_Kroytor_PAZ-772		PAZ 772
+S_Kroytor_Traveler		Traveler
+Sagawa(new)_Trailer_1st	Sagawa road train trailer, first, new livery (refrigerated goods)	Přívěs silničního vlaku Sagawa, první, nový nátěr (chlazené zboží)
+Sagawa(new)_Trailer_2nd	Sagawa road train trailer, second, new livery (refrigerated goods)	Přívěs silničního vlaku Sagawa, druhý, nový nátěr (chlazené zboží)
+Sagawa(old)_Trailer_1st	Sagawa road train trailer, first, old livery (refrigerated goods)	Přívěs silničního vlaku Sagawa, první, starý nátěr (chlazené zboží)
+Sagawa(old)_Trailer_2nd	Sagawa road train trailer, second, old livery (refrigerated goods)	Přívěs silničního vlaku Sagawa, druhý, starý nátěr (chlazené zboží)
+Sail_Post_Ship_0		Poštovní plachetnice
+Sentinel_Cement_Lorry		Parní nákladní vůz Sindor-Sentinel (cement)
+Sentinel_Cement_Trailer		Přívěs Sentinel (cement)
+Sentinel_Goods_Lorry		Parní nákladní vůz Sindor-Sentinel (kusové zboží)
+Sentinel_Goods_Trailer		Přívěs Sentinel (kusové zboží)
+Sentinel_Wood_Lorry		Parní nákladní vůz Sindor-Sentinel (dřevo)
+Sentinel_Wood_Trailer		Přívěs Sentinel (dřevo)
+Siemens Vectron AC	Siemens Vectron AC (electric locomotive)	Siemens Vectron AC (elektrická lokomotiva)
+Silver_City_Comet		Silver City Comet
+Silver_City_Comet_Car		Silver City Comet (vůz)
+Silver_City_Comet_Post_Car		Silver City Comet (poštovní vůz)
+Skoda_109E		Sindor-Škoda 109E
+Skoda_706_R_benzin	Škoda 706 R "Barča" truck (petrol barrels)	Náklaďák Škoda 706 R "Barča" (sudy s benzínem)
+Skoda_706_R_beton	Škoda 706 R "Barča" truck (concrete rings)	Náklaďák Škoda 706 R "Barča" (betonové skruže)
+Skoda_706_R_cement	Škoda 706 R "Barča" truck (bagged cement)	Náklaďák Škoda 706 R "Barča" (pytlovaný cement)
+Skoda_706_R_drevo	Škoda 706 R "Barča" truck (timber)	Náklaďák Škoda 706 R "Barča" (dřevo)
+Skoda_706_R_maso	Škoda 706 R "Barča" truck (butcher's van)	Náklaďák Škoda 706 R "Barča" (řeznický vůz)
+Skoda_706_R_mleko	Škoda 706 R "Barča" truck (milk)	Náklaďák Škoda 706 R "Barča" (mléko)
+Skoda_706_R_obili	Škoda 706 R "Barča" truck (grain)	Náklaďák Škoda 706 R "Barča" (obilí)
+Skoda_706_R_ocel	Škoda 706 R "Barča" truck (steel parts)	Náklaďák Škoda 706 R "Barča" (ocelové díly)
+Skoda_706_R_sypke_zbozi	Škoda 706 R "Barča" truck (coal)	Náklaďák Škoda 706 R "Barča" (uhlí)
+Skoda_706_R_zbozi	Škoda 706 R "Barča" truck (palletised goods)	Náklaďák Škoda 706 R "Barča" (paletované zboží)
+Skoda_706_benzin	Škoda 706 truck (petrol barrels)	
+Skoda_706_beton	Škoda 706 truck (concrete rings)	
+Skoda_706_cement	Škoda 706 truck (bagged cement)	
+Skoda_706_drevo	Škoda 706 truck (timber)	
+Skoda_706_grain		Sindor-Škoda 706 (obilí)
+Skoda_706_maso	Škoda 706 truck (butcher's van)	
+Skoda_706_mleko	Škoda 706 truck (milk)	
+Skoda_706_obili	Škoda 706 truck (grain)	
+Skoda_706_ocel	Škoda 706 truck (steel parts)	
+Skoda_706_sypke_zbozi	Škoda 706 truck (coal)	
+Skoda_706_trailer_grain		Sindor-Škoda 706, přívěs na obilí
+Skoda_706_zbozi	Škoda 706 truck (palletised goods)	
+Skoda_Sentinel_benzin	Škoda Sentinel steam lorry (petrol barrels)	
+Skoda_Sentinel_beton	Škoda Sentinel steam lorry (concrete rings)	
+Skoda_Sentinel_cement	Škoda Sentinel steam lorry (bagged cement)	
+Skoda_Sentinel_drevo	Škoda Sentinel steam lorry (laths)	
+Skoda_Sentinel_maso	Škoda Sentinel steam lorry (butcher's van)	
+Skoda_Sentinel_mleko	Škoda Sentinel steam lorry (dairy van)	
+Skoda_Sentinel_obili	Škoda Sentinel steam lorry (grain)	
+Skoda_Sentinel_ocel	Škoda Sentinel steam lorry (steel parts)	
+Skoda_Sentinel_sypke_zbozi	Škoda Sentinel steam lorry (coal)	
+Skoda_Sentinel_zbozi	Škoda Sentinel steam lorry (palletised goods)	
+Stahlwagen		Canonball, plošinový vůz na ocel
+Stahlwagen_0		Canonball, vůz na ocel
+Stahlwagen_1		RVg, vůz na ocel
+Stahlwagen_2		RVg, vůz na ocelové svitky
+Stahlwagen_3		RVg, vůz na ocelové plechy
+Steel_Trailer_1st	Road train trailer, first (steel)	Přívěs silničního vlaku, první (ocel)
+Steel_Trailer_2nd	Road train trailer, second (steel)	Přívěs silničního vlaku, druhý (ocel)
+Steel_Truck_0		Nákladní vůz na ocel PMNV
+Stoyko_Peev		Stojko Peev
+TATRA 111 (Preprava cementu)	Tatra 111 heavy truck (cement)	Těžký náklaďák Tatra 111 (přepravník cementu)
+TATRA 111 (beton)	Tatra 111 heavy truck (flatbed, concrete rings)	Těžký náklaďák Tatra 111 (valník s betonovými skružemi)
+TATRA 111 (drevo)	Tatra 111 heavy truck (timber, with stanchions)	Těžký náklaďák Tatra 111 (přepravník dřeva s klanicemi)
+TATRA 111 (obili)	Tatra 111 heavy truck (flatbed, grain)	Těžký náklaďák Tatra 111 (valník na převoz obilí)
+TATRA 111 (sypke zbozi)	Tatra 111 heavy truck (flatbed, bulk goods)	Těžký náklaďák Tatra 111 (valník na sypké zboží)
+TATRA 111 (zbozi)	Tatra 111 heavy truck (flatbed, palletised goods)	Těžký náklaďák Tatra 111 (valník na paletované zboží)
+TATRA 138 (Drevarska nastavba)	Tatra 138 heavy truck (timber body)	Těžký náklaďák Tatra 138 (dřevařská nástavba)
+TATRA 138 (Preprava cementu)	Tatra 138 heavy truck (cement)	Těžký náklaďák Tatra 138 (přeprava cementu)
+TATRA 138 (Prepravnik betonovych panelu)	Tatra 138 heavy truck (concrete panels)	Těžký náklaďák Tatra 138 (přepravník betonových panelů)
+TATRA 138 (Prepravnik ocelovych profilu)	Tatra 138 heavy truck (steel profiles)	Těžký náklaďák Tatra 138 (přepravník ocelových profilů)
+TATRA 138 (Valnik s plachtou)	Tatra 138 heavy truck (covered flatbed, palletised goods)	Těžký náklaďák Tatra 138 (valník s plachtou na paletované zboží)
+TATRA 138 (cisterna na mleko)	Tatra 138 heavy truck (milk tanker)	Těžký náklaďák Tatra 138 (cisterna na mléko)
+TATRA 138 (cisterna na ropu)	Tatra 138 heavy truck (oil tanker)	Těžký náklaďák Tatra 138 (cisterna na ropné produkty)
+TATRA 138 S1 (jednostranny sklapec, sypke zbozi)	Tatra 138 S1 heavy truck (side tipper)	Těžký náklaďák Tatra 138 S1 (jednostranný sklápěč)
+TATRA 138 S3 (tristranny sklapec, obili)	Tatra 138 S3 heavy truck (three-way tipper, farm produce)	Těžký náklaďák Tatra 138 S3 (třístranný sklápěč pro zemědělské produkty)
+TATRA 138 S3 (tristranny sklapec, sypke zbozi)	Tatra 138 S3 heavy truck (three-way tipper)	Těžký náklaďák Tatra 138 S3 (třístranný sklápěč)
+TATRA 141	Tatra 141 heavy tractor unit	Těžký tahač Tatra 141
+TATRA 147 DC (dampr)	Tatra 147 DC heavy truck (heavy dumper)	Těžký náklaďák Tatra 147 DC (těžký sklápěč)
+TATRA 148 (Drevarska nastavba)	Tatra 148 heavy truck (timber body)	Těžký náklaďák Tatra 148 (dřevařská nástavba)
+TATRA 148 (Preprava cementu)	Tatra 148 heavy truck (cement)	Těžký náklaďák Tatra 148 (přepravník cementu)
+TATRA 148 (Prepravnik betonovych panelu)	Tatra 148 heavy truck (concrete panels)	Těžký náklaďák Tatra 148 (přepravník betonových panelů)
+TATRA 148 (Prepravnik ocelovych profilu)	Tatra 148 heavy truck (steel profiles)	Těžký náklaďák Tatra 148 (přepravník ocelových profilů)
+TATRA 148 (Valnik s plachtou)	Tatra 148 heavy truck (covered flatbed, palletised goods)	Těžký náklaďák Tatra 148 (valník s plachtou na paletované zboží)
+TATRA 148 (cisterna na mleko)	Tatra 148 heavy truck (milk tanker)	Těžký náklaďák Tatra 148 (cisterna na mléko)
+TATRA 148 (cisterna na ropu)	Tatra 148 heavy truck (oil tanker)	Těžký náklaďák Tatra 148 (cisterna na ropné produkty)
+TATRA 148 S1 (jednostranny sklapec, sypke zbozi)	Tatra 148 S1 heavy truck (side tipper)	Těžký náklaďák Tatra 148 S1 (jednostranný sklápěč)
+TATRA 148 S3 (tristranny sklapec, obili)	Tatra 148 S3 heavy truck (three-way tipper, farm produce)	Těžký náklaďák Tatra 148 S3 (třístranný sklápěč pro zemědělské produkty)
+TATRA 148 S3 (tristranny sklapec, sypke zbozi)	Tatra 148 S3 heavy truck (three-way tipper)	Těžký náklaďák Tatra 148 S3 (třístranný sklápěč)
+TATRA 148 TP	Tatra 148 TP heavy tractor unit	Tězký tahač Tatra 148 TP
+TATRA 400 T	Tatra 400 T trolleybus	Trolejbus Tatra 400 T
+TATRA 401 T	Tatra 401 T trolleybus	Trolejbus Tatra 401 T
+TATRA 500 HB	Tatra 500 HB mountain bus	Horský bus Tatra 500 HB
+TATRA 813 8x8 Kolos (beton)	Tatra 813 8x8 Kolos heavy truck (concrete pipes)	Těžký náklaďák Tatra 813 8x8 Kolos (betonové potrubí)
+TATRA 813 8x8 Kolos (obili)	Tatra 813 8x8 Kolos heavy truck (farm produce)	Těžký náklaďák Tatra 813 8x8 Kolos (zemědělský náklaďák)
+TATRA 813 8x8 Kolos (pytlovany cement)	Tatra 813 8x8 Kolos heavy truck (bagged cement)	Těžký náklaďák Tatra 813 8x8 Kolos (pytlovaný cement)
+TATRA 813 8x8 Kolos (zbozi)	Tatra 813 8x8 Kolos heavy truck (palletised goods)	Těžký náklaďák Tatra 813 8x8 Kolos (paletované zboží)
+TATRA 813 S1 8x8	Tatra 813 8x8 S1 heavy truck (side tipper)	Těžký náklaďák Tatra 813 8x8 S1 (jednostranný sklápěč)
+TATRA 813 TP 6x6	Tatra 813 TP 6x6 heavy tractor unit	Těžký tahač Tatra 813 TP 6x6
+TATRA 815 (manipulační ruka, beton)	Tatra 815 6x6 heavy truck (valník s manipulační rukou, concrete)	Těžký náklaďák Tatra 815 6x6 (valník s manipulační rukou, beton)
+TATRA 815 (manipulační ruka, pytlovany cement)	Tatra 815 heavy truck (flatbed with a loading crane, bagged cement)	Těžký náklaďák Tatra 815 (valník s manipulační rukou na pytlovaný cement)
+TATRA 815 260N51	Tatra 815 260N51 tractor unit	Tahač Tatra 815 260N51
+TATRA 815 AM369 (autodomichavac)	Tatra 815 6x6 AM369 heavy truck (concrete mixer)	Těžký náklaďák Tatra 815 6x6 AM369 (automíchačka betonu)
+TATRA 815 Agro S	Tatra 815 6x6 Agro S heavy truck (farm body)	Těžký náklaďák Tatra 815 6x6 Agro S (zemědělská nástavba)
+TATRA 815 Bus	Tatra 815 mountain bus	Horský bus Tatra 815
+TATRA 815 CA-18 (cisterna)	Tatra 815 6x6 CA-18 heavy truck (oil tanker)	Těžký náklaďák Tatra 815 6x6 CA-18 (automobilová cisterna - ropné produkty)
+TATRA 815 Lesovuz	Tatra 815 6x6 logging truck	Těžký náklaďák Tatra 815 6x6 Lesovůz (přeprava dřeva)
+TATRA 815 Multilift 8x8+kontejner na uran	Tatra 815 Multilift 8x8 heavy truck (uranium container)	Těžký náklaďák Tatra 815 Multilift 8x8 (kontejner na uran)
+TATRA 815 Multilift 8x8+kontejner na zbozi	Tatra 815 Multilift 8x8 heavy truck (container, palletised goods)	Těžký náklaďák Tatra 815 Multilift 8x8 (kontejner na paletované zboží)
+TATRA 815 S1	Tatra 815 S1 heavy truck (side tipper)	Těžký náklaďák Tatra 815 S1 (jednostranný sklápěč)
+TATRA 815 S3	Tatra 815 S3 heavy truck (three-way tipper)	Těžký náklaďák Tatra 815 S3 (třístranný sklápěč)
+TATRA 815 TP 6x6	Tatra 815 TP 6x6 heavy tractor unit	Těžký tahač Tatra 815 TP 6x6
+TATRA 815 Terrno 8x8 S1	Tatra 815 8x8 Terrno S1 heavy truck (side tipper)	Těžký náklaďák Tatra 815 8x8 Terrno S1 (jednostranný sklápěč)
+TATRA 815 Terrno AM 7 FHC 6x6 (autodomichavac)	Tatra 815 Terrno 6x6 Am 7 FHC heavy truck (concrete mixer)	Těžký náklaďák Tatra 815 Terrno 6x6 Am 7 FHC (automíchačka betonu)
+TATRA 815 Terrno AM 9 FHC 8x8 (autodomichavac)	Tatra 815 Terrno 8x8 AM 9 FHC heavy truck (concrete mixer)	Těžký náklaďák Tatra 815 Terrno 8x8 AM 9 FHC (automíchačka betonu)
+TATRA 815 Terrno S3 6x6	Tatra 815 6x6 Terrno S3 heavy truck (three-way tipper)	Těžký náklaďák Tatra 815 6x6 Terrno S3 (třístranný sklápěč)
+TATRA 815 VVN 8x8 (obili)	Tatra 815 VVN 8x8 heavy truck (grain)	Těžký náklaďák Tatra 815 VVN 8x8 (obilí)
+TATRA 816 G3 8x8 TTT	Tatra 816 G3 8x8 TTT (concrete)	Tatra 816 G3 8x8 TTT (beton)
+TATRA 86 T	Tatra 86 T trolleybus	Trolejbus Tatra 86 T
+TATRA_111_(Preprava_cementu)	Tatra 111 heavy truck (cement)	
+TATRA_111_(beton)	Tatra 111 heavy truck (flatbed, concrete rings)	
+TATRA_111_(drevo)	Tatra 111 heavy truck (timber, with stanchions)	
+TATRA_111_(obili)	Tatra 111 heavy truck (flatbed, grain)	
+TATRA_111_(sypke_zbozi)	Tatra 111 heavy truck (flatbed, bulk goods)	
+TATRA_111_(zbozi)	Tatra 111 heavy truck (flatbed, palletised goods)	
+TATRA_138_(Drevarska_nastavba)	Tatra 138 heavy truck (timber body)	
+TATRA_138_(Preprava_cementu)	Tatra 138 heavy truck (cement)	
+TATRA_138_(Prepravnik_betonovych_panelu)	Tatra 138 heavy truck (concrete panels)	
+TATRA_138_(Prepravnik_ocelovych_profilu)	Tatra 138 heavy truck (steel profiles)	
+TATRA_138_(Valnik_s_plachtou)	Tatra 138 heavy truck (covered flatbed, palletised goods)	Těžký náklaďák Tatra 138 (valník s plachtou na paletované zboží)
+TATRA_138_(cisterna_na_mleko)	Tatra 138 heavy truck (milk tanker)	
+TATRA_138_(cisterna_na_ropu)	Tatra 138 heavy truck (oil tanker)	
+TATRA_138_S1_(jednostranny_sklapec,_sypke_zbozi)	Tatra 138 S1 heavy truck (side tipper)	
+TATRA_138_S3_(tristranny_sklapec,_obili)	Tatra 138 S3 heavy truck (three-way tipper, farm produce)	Těžký náklaďák Tatra 138 S3 (třístranný sklápěč pro zemědělské produkty)
+TATRA_138_S3_(tristranny_sklapec,_sypke_zbozi)	Tatra 138 S3 heavy truck (three-way tipper)	
+TATRA_141	Tatra 141 heavy tractor unit	
+TATRA_147_DC_(dampr)	Tatra 147 DC heavy truck (heavy dumper)	
+TATRA_148_(Drevarska_nastavba)	Tatra 148 heavy truck (timber body)	
+TATRA_148_(Preprava_cementu)	Tatra 148 heavy truck (cement)	
+TATRA_148_(Prepravnik_betonovych_panelu)	Tatra 148 heavy truck (concrete panels)	
+TATRA_148_(Prepravnik_ocelovych_profilu)	Tatra 148 heavy truck (steel profiles)	
+TATRA_148_(Valnik_s_plachtou)	Tatra 148 heavy truck (covered flatbed, palletised goods)	Těžký náklaďák Tatra 148 (valník s plachtou na paletované zboží)
+TATRA_148_(cisterna_na_mleko)	Tatra 148 heavy truck (milk tanker)	
+TATRA_148_(cisterna_na_ropu)	Tatra 148 heavy truck (oil tanker)	
+TATRA_148_S1_(jednostranny_sklapec,_sypke_zbozi)	Tatra 148 S1 heavy truck (side tipper)	
+TATRA_148_S3_(tristranny_sklapec,_obili)	Tatra 148 S3 heavy truck (three-way tipper, farm produce)	Těžký náklaďák Tatra 148 S3 (třístranný sklápěč pro zemědělské produkty)
+TATRA_148_S3_(tristranny_sklapec,_sypke_zbozi)	Tatra 148 S3 heavy truck (three-way tipper)	
+TATRA_148_TP	Tatra 148 TP heavy tractor unit	
+TATRA_163_Jamal	Tatra 163 Jamal heavy truck	
+TATRA_400_T_128		Trolejbus Tatra 400 T
+TATRA_401_T_128		Trolejbus Tatra 401 T
+TATRA_500_HB	Tatra 500 HB mountain bus	
+TATRA_813_8x8_Kolos_(beton)	Tatra 813 8x8 Kolos heavy truck (concrete pipes)	
+TATRA_813_8x8_Kolos_(obili)	Tatra 813 8x8 Kolos heavy truck (farm produce)	
+TATRA_813_8x8_Kolos_(pytlovany_cement)	Tatra 813 8x8 Kolos heavy truck (bagged cement)	
+TATRA_813_8x8_Kolos_(zbozi)	Tatra 813 8x8 Kolos heavy truck (palletised goods)	
+TATRA_813_S1_8x8	Tatra 813 8x8 S1 heavy truck (side tipper)	
+TATRA_813_TP_6x6	Tatra 813 TP 6x6 heavy tractor unit	
+TATRA_815_(manipulacni_ruka,_beton)	Tatra 815 6x6 heavy truck (flatbed with a loading crane, concrete)	Těžký náklaďák Tatra 815 6x6 (valník s manipulační rukou, beton)
+TATRA_815_(manipulacni_ruka,_pytlovany_cement)	Tatra 815 heavy truck (flatbed with a loading crane, bagged cement)	Těžký náklaďák Tatra 815 (valník s manipulační rukou na pytlovaný cement)
+TATRA_815_260N51	Tatra 815 260N51 tractor unit	
+TATRA_815_AM369_(autodomichavac)	Tatra 815 6x6 AM369 heavy truck (concrete mixer)	
+TATRA_815_Agro_S	Tatra 815 6x6 Agro S heavy truck (farm body)	
+TATRA_815_Bus	Tatra 815 mountain bus	
+TATRA_815_CA-18_(cisterna)	Tatra 815 6x6 CA-18 heavy truck (oil tanker)	Těžký náklaďák Tatra 815 6x6 CA-18 (automobilová cisterna - ropné produkty)
+TATRA_815_Lesovuz	Tatra 815 6x6 logging truck	
+TATRA_815_Multilift_8x8+kontejner_na_zbozi	Tatra 815 Multilift 8x8 heavy truck (container, palletised goods)	Těžký náklaďák Tatra 815 Multilift 8x8 (kontejner na paletované zboží)
+TATRA_815_S1	Tatra 815 S1 heavy truck (side tipper)	
+TATRA_815_S3	Tatra 815 S3 heavy truck (three-way tipper)	
+TATRA_815_TP_6x6	Tatra 815 TP 6x6 heavy tractor unit	
+TATRA_815_Terrno_8x8_S1	Tatra 815 8x8 Terrno S1 heavy truck (side tipper)	Těžký náklaďák Tatra 815 8x8 Terrno S1 (jednostranný sklápěč)
+TATRA_815_Terrno_AM_7_FHC_6x6_(autodomichavac)	Tatra 815 Terrno 6x6 Am 7 FHC heavy truck (concrete mixer)	Těžký náklaďák Tatra 815 Terrno 6x6 Am 7 FHC (automíchačka betonu)
+TATRA_815_Terrno_AM_9_FHC_8x8_(autodomichavac)	Tatra 815 Terrno 8x8 AM 9 FHC heavy truck (concrete mixer)	Těžký náklaďák Tatra 815 Terrno 8x8 AM 9 FHC (automíchačka betonu)
+TATRA_815_Terrno_S3_6x6	Tatra 815 6x6 Terrno S3 heavy truck (three-way tipper)	
+TATRA_815_VVN_8x8_(obili)	Tatra 815 VVN 8x8 heavy truck (grain)	Těžký náklaďák Tatra 815 VVN 8x8 (obilí)
+TATRA_86_T_128		Trolejbus Tatra 86 T
+TEDOM C12 G	TEDOM C 12 G	TEDOM C 12 G
+TGV_4400		TGV 4400
+TGV_4400_Back		TGV 4400 (zadní vůz)
+TGV_4400_Car		TGV 4400 (vůz)
+TGV_Atlantique		TGV Atlantique
+TGV_Atlantique_(Back)		TGV Atlantique (zadní vůz)
+TGV_Atlantique_(Car)		TGV Atlantique (vůz)
+TGV_Post		TGV La Poste
+TGV_Post_Back		TGV La Poste (zadní vůz)
+TGV_Post_Car_A		TGV La Poste (vůz A)
+TGV_Post_Car_B		TGV La Poste (vůz B)
+TMB_Class_100		Metro Barcelona (TMB), řada 100
+TMB_Class_1000		Metro Barcelona (TMB), řada 1000
+TMB_Class_2000		Metro Barcelona (TMB), řada 2000
+TMB_Class_2000_Car		Metro Barcelona (TMB), řada 2000 (vůz)
+TMB_Class_200A		Metro Barcelona (TMB), řada 200A
+TMB_Class_200B		Metro Barcelona (TMB), řada 200B
+TMB_Class_200B_Car		Metro Barcelona (TMB), řada 200B (vůz)
+TMB_Class_300		Metro Barcelona (TMB), řada 300
+TMB_Class_3000		Metro Barcelona (TMB), řada 3000
+TMB_Class_3000_Back		Metro Barcelona (TMB), řada 3000 (zadní vůz)
+TMB_Class_3000_Car		Metro Barcelona (TMB), řada 3000 (vůz)
+TMB_Class_300_Car		Metro Barcelona (TMB), řada 300 (vůz)
+TMB_Class_400		Metro Barcelona (TMB), řada 400
+TMB_Class_400_Car		Metro Barcelona (TMB), řada 400 (vůz)
+TMB_Class_500		Metro Barcelona (TMB), řada 500
+TMB_Class_500_Car		Metro Barcelona (TMB), řada 500 (vůz)
+TMB_Class_6000		Metro Barcelona (TMB), řada 6000
+TMB_Class_6000_Back		Metro Barcelona (TMB), řada 6000 (zadní vůz)
+TMB_Class_6000_Car		Metro Barcelona (TMB), řada 6000 (vůz)
+TMB_Class_6000_Powered_Car		Metro Barcelona (TMB), řada 6000 (hnací vůz)
+TS_Mack_Bulk_Trailer_0		Lehký návěs na sypké zboží TS
+TalgoExpressCar		Talgo Express (vůz)
+TalgoExpressMail		Talgo Express (poštovní vůz)
+TalgoExpressRestaurant		Talgo Express (restaurační vůz)
+TalgoRegionalCar		Talgo Regional (vůz)
+TalgoRegionalMail		Talgo Regional (poštovní vůz)
+Tatra Pheonix 	Tatra Phoenix	Tatra Phoenix
+Tatra_23_benzin	Tatra 23 truck (petrol barrels)	
+Tatra_23_beton	Tatra 23 truck (concrete rings)	
+Tatra_23_cement	Tatra 23 truck (bagged cement)	
+Tatra_23_drevo	Tatra 23 truck (logging truck)	
+Tatra_23_maso	Tatra 23 truck (butcher's van)	
+Tatra_23_mleko	Tatra 23 truck (dairy van)	
+Tatra_23_obili	Tatra 23 truck (grain)	
+Tatra_23_ocel	Tatra 23 truck (steel parts)	
+Tatra_23_sypke_zbozi	Tatra 23 truck (coal)	
+Tatra_23_zbozi	Tatra 23 truck (palletised goods)	
+Tatra_24-58_benzin	Tatra 24/58 truck (petrol barrels)	
+Tatra_24-58_beton	Tatra 24/58 truck (concrete rings)	
+Tatra_24-58_cement	Tatra 24/58 truck (bagged cement)	
+Tatra_24-58_drevo	Tatra 24/58 truck (logging truck)	
+Tatra_24-58_maso	Tatra 24/58 truck (butcher's van)	
+Tatra_24-58_mleko	Tatra 24/58 truck (dairy van)	
+Tatra_24-58_obili	Tatra 24/58 truck (grain)	
+Tatra_24-58_ocel	Tatra 24/58 truck (steel parts)	
+Tatra_24-58_sypke_zbozi	Tatra 24/58 truck (coal)	
+Tatra_24-58_zbozi	Tatra 24/58 truck (removal van body)	
+Tatra_24-67_benzin	Tatra 24/67 truck (petrol barrels)	
+Tatra_24-67_beton	Tatra 24/67 truck (concrete rings)	
+Tatra_24-67_cement	Tatra 24/67 truck (bagged cement)	
+Tatra_24-67_drevo	Tatra 24/67 truck (logging truck)	
+Tatra_24-67_maso	Tatra 24/67 truck (butcher's van)	
+Tatra_24-67_mleko	Tatra 24/67 truck (dairy van)	
+Tatra_24-67_obili	Tatra 24/67 truck (grain)	
+Tatra_24-67_ocel	Tatra 24/67 truck (steel parts)	
+Tatra_24-67_sypke_zbozi	Tatra 24/67 truck (coal)	
+Tatra_24-67_zbozi	Tatra 24/67 truck (removal van body)	
+Tatra_24_benzin	Tatra 24 truck (petrol barrels)	
+Tatra_24_beton	Tatra 24 truck (concrete rings)	
+Tatra_24_cement	Tatra 24 truck (bagged cement)	
+Tatra_24_drevo	Tatra 24 truck (logging truck)	
+Tatra_24_maso	Tatra 24 truck (butcher's van)	
+Tatra_24_mleko	Tatra 24 truck (dairy van)	
+Tatra_24_obili	Tatra 24 truck (grain)	
+Tatra_24_ocel	Tatra 24 truck (steel parts)	
+Tatra_24_sypke_zbozi	Tatra 24 truck (coal)	
+Tatra_24_zbozi	Tatra 24 truck (removal van body)	
+Tatra_Phoenix 	Tatra Phoenix	Tatra Phoenix
+Tatra_Typ_R_beton	NW Typ R truck (concrete)	
+Tatra_Typ_R_cement	NW Typ R truck (bagged cement)	Nesselsdorfer Wagenbau-Fabriks-Gesellschaft Typ R (balený cement)
+Tatra_Typ_R_drevo	NW Typ R truck (firewood)	Nesselsdorfer Wagenbau-Fabriks-Gesellschaft Typ R (palivové dřevo)
+Tatra_Typ_R_maso	NW Typ R truck (butcher's van)	Nesselsdorfer Wagenbau-Fabriks-Gesellschaft Typ R (řeznický vůz)
+Tatra_Typ_R_mleko	NW Typ R truck (dairy van)	Nesselsdorfer Wagenbau-Fabriks-Gesellschaft Typ R (mlékárenský vůz)
+Tatra_Typ_R_obili	NW Typ R truck (hay wagon)	Nesselsdorfer Wagenbau-Fabriks-Gesellschaft Typ R (senný vůz)
+Tatra_Typ_R_ocel	NW Typ R truck (steel parts)	Nesselsdorfer Wagenbau-Fabriks-Gesellschaft Typ R (ocelové součásti)
+Tatra_Typ_R_palety	NW Typ R truck (palletised goods)	Nesselsdorfer Wagenbau-Fabriks-Gesellschaft Typ R (paletové zboží)
+Tatra_Typ_R_ropa	NW Typ R truck (paraffin)	
+Tatra_Typ_R_sypke	NW Typ R truck (coal)	
+Thunder_(front_engine)		BB Thunder
+Thunder_(mail)		BB Thunder (poštovní vůz)
+Thunder_(rear_engine)		BB Thunder (zadní vůz)
+Thunder_(waggon)		BB Thunder (vůz)
+TransRapid_TR-08PC_car	Transrapid TR-08, player colours, car	Transrapid TR-08, v barvách hráče, vůz
+TransRapid_TR-08PC_front	Transrapid TR-08, player colours, front car	Transrapid TR-08, v barvách hráče, čelní vůz
+TransRapid_TR-08PC_rear	Transrapid TR-08, player colours, rear car	Transrapid TR-08, v barvách hráče, zadní vůz
+TransRapid_TR-08_car	Transrapid TR-08, car	Transrapid TR-08, vůz
+TransRapid_TR-08_front	Transrapid TR-08, front car	Transrapid TR-08, čelní vůz
+TransRapid_TR-08_rear	Transrapid TR-08, rear car	Transrapid TR-08, zadní vůz
+Twin_Coach_40		Twin Coach 40
+U_57_0	ČSD U 57.0 (narrow-gauge steam locomotive)	ČSD U 57.0 (úzkorozchodná parní lokomotiva)
+Unipetrol doprava 753 Brejlovec	Unipetrol doprava 753 "Brejlovec" (diesel locomotive)	Unipetrol doprava 753 "Brejlovec" (motorová lokomotiva)
+Unipetrol_doprava_753_Brejlovec	Unipetrol doprava 753 "Brejlovec" (diesel locomotive)	Unipetrol doprava 753 "Brejlovec" (motorová lokomotiva)
+UranTrans	Flat wagon with uranium container	Plošinový vůz s kontejnerem na uran
+VIAMONT_704_401-9_dalkove_ovladani	Viamont 704 401-9, remote control (diesel locomotive)	Viamont 704 401-9, dálkové ovládání (motorová lokomotiva)
+VSYS_Car_Trailer_0		Těžký návěs VSYS (auta a stroje)
+VSYS_Concrete_Trailer_0		Návěs na betonové výrobky VSYS
+VSYS_Post_Bus_Trailer_0		Poštovní přívěs VSYS
+VSYS_Post_Bus_Trailer_1		Těžký poštovní přívěs VSYS
+VSYS_Post_Bus_Trailer_2		Lehký poštovní přívěs VSYS
+VSYS_Steel_Trailer_0		Těžký návěs na ocel VSYS
+VSYS_Tatra_138		VSYS Tatra 138
+VSYS_Tatra_138_Grain		VSYS Tatra 138 (obilí)
+VSYS_Tatra_813_Clossus		VSYS Tatra 813 "Kolos"
+VT105_Addon		VT-105
+VT105_Car_Addon		VT-105 (vůz)
+VT105_Tail_Addon		VT-105 (zadní vůz)
+Veveri_ship_128set		Veveří
+Viamont 130 Hrbata	Viamont 130 "Hrbatá" (electric locomotive 3 kV DC)	Viamont 130 "Hrbatá" (elektrická lokomotiva =3kV)
+Viamont_010-1	Viamont 010 (front driving trailer - 2nd class with bicycle space) 1/2	Viamont 010 (přední řídící vůz - 2. třída s přepravou jízdních kol) 1/2
+Viamont_010-2	Viamont 010 (front driving trailer - 2nd class with bicycle space) 2/2	Viamont 010 (přední řídící vůz - 2. třída s přepravou jízdních kol) 2/2
+Viamont_010-3	Viamont 010 (2nd class with luggage compartment) 1/2	
+Viamont_010-4	Viamont 010 (2nd class with luggage compartment) 2/2	
+Viamont_010_r	Viamont 010 (front driving trailer - 2nd class)	
+Viamont_010_v	Viamont 010 (2nd class)	
+Viamont_130_Hrbata	Viamont 130 "Hrbatá" (electric locomotive 3 kV DC)	Viamont 130 "Hrbatá" (elektrická lokomotiva =3kV)
+Viamont_753_Brejlovec	Viamont 753 "Brejlovec" (diesel locomotive)	Viamont 753 "Brejlovec" (motorová lokomotiva)
+Viamont_810	Viamont 810 (railcar - 2nd class)	
+Vitus-AVECO_Eurocargo_Bretter		Vitus-Aveco Eurocargo (prkna)
+Vitus-AVECO_Eurocargo_bulk_transporter		Vitus-Aveco Eurocargo (sypké zboží)
+Vitus-AVECO_Eurocargo_freezing		Vitus-Aveco Eurocargo (chlazené zboží)
+Vitus-AVECO_Eurocargo_tanker		Vitus-Aveco Eurocargo (cisterna)
+Vitus-AVECO_Eurocargo_transporter		Vitus-Aveco Eurocargo (kusové zboží)
+Willamette_Chief		Willamette Chief
+Willamette_Chief_(farm_goods)		Willamette Chief (obilí)
+Willamette_Chief_(goods)		Willamette Chief (kusové zboží)
+Wood_Trailer_0		Návěs na dřevo VSYS
+Wood_Trailer_1st	Road train trailer, first (timber)	Přívěs silničního vlaku, první (dřevo)
+Wood_Trailer_2nd	Road train trailer, second (timber)	Přívěs silničního vlaku, druhý (dřevo)
+Wood_Truck_0		Nákladní vůz na dřevo Shorty-Volvo
+Wood_Truck_1		Nákladní vůz na dřevo Ford V8
+XTV D170	XTV D170	XTV D170
+ZD_010	Železnice Desná 010 (2nd class)	
+ZD_010-1	Železnice Desná 010 (2nd class with luggage compartment) 1/2	
+ZD_010-2	Železnice Desná 010 (2nd class with luggage compartment) 2/2	
+ZD_810	Železnice Desná 810 (railcar - 2nd class)	
+ZD_814_5	Železnice Desná 814.5 "Desná" (railcar - 2nd class)	
+ZD_914_5	Železnice Desná 914.5 "Desná" (driving trailer - 2nd class)	
+ZD_914_5_cyklo-1	Železnice Desná 914.5 "Desná" (driving trailer - 2nd class with bicycle space) 1/2	Železnice Desná 914.5 "Desná" (řídící vůz - 2. třída s přepravou jízdních kol) 1/2
+ZD_914_5_cyklo-2	Železnice Desná 914.5 "Desná" (driving trailer - 2nd class with bicycle space) 2/2	Železnice Desná 914.5 "Desná" (řídící vůz - 2. třída s přepravou jízdních kol) 2/2
+ZSCS_199_404-5	ZSSK Cargo 199 404-5 (battery locomotive)	ZSSK Cargo 199 404-5 (akumulátorová lokomotiva)
+ZSCS_736_003-5	ZSSK Cargo 736 003-5 (diesel locomotive)	ZSSK Cargo 736 003-5 (motorová lokomotiva)
+ZSCS_736_023-3	ZSSK Cargo 736 023-3 (diesel locomotive)	ZSSK Cargo 736 023-3 (motorová lokomotiva)
+ZSCS_736_024-1	ZSSK Cargo 736 024-1 (diesel locomotive)	ZSSK Cargo 736 024-1 (motorová lokomotiva)
+ZSR_011	ŽSR 011 (2nd class)	
+ZSR_011-1	ŽSR 011 (2nd class with luggage compartment) 1/2	
+ZSR_011-2	ŽSR 011 (2nd class with luggage compartment) 2/2	
+ZSR_011_orange	ŽSR 011, orange (2nd class)	
+ZSR_011_orange-1	ŽSR 011, orange (2nd class with luggage compartment) 1/2	
+ZSR_011_orange-2	ŽSR 011, orange (2nd class with luggage compartment) 2/2	
+ZSR_050	ŽSR 050 (2nd class)	
+ZSR_110_Zehlicka	ŽSR 110 "Žehlička" (electric locomotive 3 kV DC)	
+ZSR_125_Stvoricka_1	ŽSR 125 "Stvořická" (electric locomotive 3 kV DC) 1	
+ZSR_125_Stvoricka_2	ŽSR 125 "Stvořická" (electric locomotive 3 kV DC) 2	
+ZSR_131_Dvojicka_1	ŽSR 131 "Dvojička" (electric locomotive 3 kV DC) 1	
+ZSR_131_Dvojicka_2	ŽSR 131 "Dvojička" (electric locomotive 3 kV DC) 2	
+ZSR_140_Bobina	ŽSR 140 "Bobina" (electric locomotive 3 kV DC)	
+ZSR_162_Pershing	ŽSR 162 "Pershing" (electric locomotive 3 kV DC)	ŽSR 162 "Pershing" (elektrická lokomotiva =3kV)
+ZSR_163_Pershing	ŽSR 163 "Pershing" (electric locomotive 3 kV DC)	ŽSR 163 "Pershing" (elektrická lokomotiva =3kV)
+ZSR_182_Rakana	ŽSR 182 "Rakana" (electric locomotive 3 kV DC)	
+ZSR_183_Sestkolak	ŽSR 183 "Šestkolák" (electric locomotive 3 kV DC)\n\n	
+ZSR_210_Jezevec	ŽSR 210 "Jezevec" (electric locomotive 25 kV 50 Hz)	
+ZSR_240_Laminatka	ŽSR 240 "Laminátka" (electric locomotive 25 kV 50 Hz)	
+ZSR_263_Princezna	ŽSR 263 "Princezna" (electric locomotive 25 kV 50 Hz)	
+ZSR_350_Gorila	ŽSR 350 "Gorila" (dual-system electric locomotive 3 kV DC + 25 kV 50 Hz)	ŽSR 350 "Gorila" (elektrická dvousystémová lokomotiva =3kV + ~25kV/50Hz)
+ZSR_363_Pershing	ŽSR 363 "Pershing" (dual-system electric locomotive 3 kV DC + 25 kV 50 Hz)	ŽSR 363 "Pershing" (elektrická dvousystémová lokomotiva =3kV + ~25kV/50Hz)
+ZSR_710	ŽSR 710 (diesel locomotive)	ŽSR 710 (motorová lokomotiva)
+ZSR_750_Brejlovec	ŽSR 750 "Brejlovec" (diesel locomotive)	ŽSR 750 "Brejlovec" (motorová lokomotiva)
+ZSR_810	ŽSR 810 (railcar - 2nd class)	
+ZSR_811	ŽSR 811 (railcar - 2nd class)	
+ZSR_812-1	ŽSR 812 (railcar - 2nd class with bicycle space) 1	
+ZSR_812-2	ŽSR 812 (railcar - 2nd class with bicycle space) 2	
+ZSR_812_lux	ŽSR 812 lux (railcar - 2nd class)	
+ZSR_850	ŽSR 850 "Krokodýl" (railcar - 2nd class)	
+ZSR_850-1	ŽSR 850 "Krokodýl" (railcar - 2nd class and guard) 1/2	
+ZSR_850-2	ŽSR 850 "Krokodýl" (railcar - 2nd class and guard) 2/2	
+ZSR_850_otoc	ŽSR 850 "Krokodýl" (rear railcar - 2nd class)	
+ZSR_850_otoc-1	ŽSR 850 "Krokodýl" (rear railcar - 2nd class and guard) 1/2	ŽSR 850 "Krokodýl" (zadní motorový vůz - 2. třída/služební) 1/2
+ZSR_850_otoc-2	ŽSR 850 "Krokodýl" (rear railcar - 2nd class and guard) 2/2	ŽSR 850 "Krokodýl" (zadní motorový vůz - 2. třída/služební) 2/2
+ZSR_912	ŽSR 912 (front driving trailer - 2nd class)	
+ZSSK_011_Blonski	ZSSK 011 Blonski (2nd class)	
+ZSSK_011_Blonski-1	ZSSK 011 Blonski (2nd class with luggage compartment) 1/2	
+ZSSK_011_Blonski-2	ZSSK 011 Blonski (2nd class with luggage compartment) 2/2	
+ZSSK_011_red	ZSSK 011 (2nd class)	
+ZSSK_011_red-1	ZSSK 011 (2nd class with luggage compartment) 1/2	
+ZSSK_011_red-2	ZSSK 011 (2nd class with luggage compartment) 2/2	
+ZSSK_012_Blonski-1	ZSSK 012 Blonski (2nd class with bicycle space) 1/2	
+ZSSK_012_Blonski-2	ZSSK 012 Blonski (2nd class with bicycle space) 2/2	
+ZSSK_071	ZSSK 071 "Jánošík" (trailer car)	
+ZSSK_110_Zehlicka	ZSSK 110 "Žehlička" (electric locomotive 3 kV DC)	
+ZSSK_125_Stvoricka_1	ZSSK 125 "Stvořická" (electric locomotive 3 kV DC) 1	
+ZSSK_125_Stvoricka_2	ZSSK 125 "Stvořická" (electric locomotive 3 kV DC) 2	
+ZSSK_131_Dvojicka_1	ZSSK 131 "Dvojička" (electric locomotive 3 kV DC) 1	
+ZSSK_131_Dvojicka_2	ZSSK 131 "Dvojička" (electric locomotive 3 kV DC) 2	
+ZSSK_140_Bobina	ZSSK 140 "Bobina" (electric locomotive 3 kV DC)	
+ZSSK_162_Pershing	ZSSK 162 "Pershing" (electric locomotive 3 kV DC)	ZSSK 162 "Pershing" (elektrická lokomotiva =3kV)
+ZSSK_163_Pershing	ZSSK 163 "Pershing" (electric locomotive 3 kV DC)	ZSSK 163 "Pershing" (elektrická lokomotiva =3kV)
+ZSSK_182_Rakana	ZSSK 182 "Rakana" (electric locomotive 3 kV DC)	
+ZSSK_183_Sestkolak	ZSSK 183 "Šestkolák" (electric locomotive 3 kV DC)	
+ZSSK_210_Jezevec	ZSSK 210 "Jezevec" (electric locomotive 25 kV 50 Hz)	
+ZSSK_240_Laminatka	ZSSK 240 "Laminátka" (electric locomotive 25 kV 50 Hz)	
+ZSSK_263_Princezna	ZSSK 263 "Princezna" (electric locomotive 25 kV 50 Hz)	
+ZSSK_350_Gorila	ZSSK 350 "Gorila" (dual-system electric locomotive 3 kV DC + 25 kV 50 Hz)	ZSSK 350 "Gorila" (elektrická dvousystémová lokomotiva =3kV + ~25kV/50Hz)
+ZSSK_361.0_Pershing	ZSSK 361.0 "Pershing" (dual-system electric locomotive 3 kV DC + 25 kV 50 Hz)	ZSSK 361.0 "Pershing" (elektrická dvousystémová lokomotiva =3kV + ~25kV/50Hz)
+ZSSK_362_Pershing	ZSSK 362 "Pershing" (dual-system electric locomotive 3 kV DC + 25 kV 50 Hz)	ZSSK 362 "Pershing" (elektrická dvousystémová lokomotiva =3kV + ~25kV/50Hz)
+ZSSK_363_Pershing	ZSSK 363 "Pershing" (dual-system electric locomotive 3 kV DC + 25 kV 50 Hz)	ZSSK 363 "Pershing" (elektrická dvousystémová lokomotiva =3kV + ~25kV/50Hz)
+ZSSK_381_Messerschmitt	ZSSK 381 (multi-system electric locomotive 3 kV DC + 25 kV 50 Hz + 15 kV 16.7 Hz)	ZSSK 381 (elektrická vícesystémová lokomotiva =3kV + ~25kV/50Hz + ~15kV/16,7Hz)
+ZSSK_671	ZSSK 671 "Jánošík" (multi-system electric unit 3 kV DC + 25 kV 50 Hz + 15 kV 16.7 Hz)	ZSSK 671 "Jánošík" (elektrická vícesystémová jednotka =3kV + ~25kV/50Hz + ~15kV/16,7Hz)
+ZSSK_736_101-7	ZSSK 736 101-7 (diesel locomotive)	ZSSK 736 101-7 (motorová lokomotiva)
+ZSSK_736_102-5	ZSSK 736 102-5 (diesel locomotive)	ZSSK 736 102-5 (motorová lokomotiva)
+ZSSK_736_103-3	ZSSK 736 103-3 (diesel locomotive)	ZSSK 736 103-3 (motorová lokomotiva)
+ZSSK_750_Brejlovec	ZSSK 750 "Brejlovec" (diesel locomotive)	ZSSK 750 "Brejlovec" (motorová lokomotiva)
+ZSSK_810_Blonski	ZSSK 810 Blonski (railcar - 2nd class)	
+ZSSK_811_Blonski	ZSSK 811 Blonski (railcar - 2nd class)	
+ZSSK_812-1	ZSSK 812 (railcar - 2nd class with bicycle space) 1/2	ZSSK 812 (motorový vůz - 2. třída s přepravou jízdních kol) 1/2
+ZSSK_812-2	ZSSK 812 (railcar - 2nd class with bicycle space) 2/2	ZSSK 812 (motorový vůz - 2. třída s přepravou jízdních kol) 2/2
+ZSSK_812_Blonski-1	ZSSK 812 Blonski (railcar - 2nd class with bicycle space) 1/2	ZSSK 812 Blonski (motorový vůz - 2. třída s přepravou jízdních kol) 1/2
+ZSSK_812_Blonski-2	ZSSK 812 Blonski (railcar - 2nd class with bicycle space) 2/2	ZSSK 812 Blonski (motorový vůz - 2. třída s přepravou jízdních kol) 2/2
+ZSSK_813-1	ZSSK 813 Bageta (rear railcar - 2nd class with bicycle space) 1/2	ZSSK 813 Bageta (zadní motorový vůz - 2. třída s přepravou jízdních kol) 1/2
+ZSSK_813-2	ZSSK 813 Bageta (rear railcar - 2nd class with bicycle space) 2/2	ZSSK 813 Bageta (zadní motorový vůz - 2. třída s přepravou jízdních kol) 2/2
+ZSSK_912_Blonski	ZSSK 912 Blonski (front driving trailer - 2nd class)	
+ZSSK_913	ZSSK 913 Bageta (front driving trailer - 2nd class)	
+ZSSK_971	ZSSK 971 "Jánošík" (driving trailer)	
+ZSSK_Ampeer	ZSSK Ampeer (1st class)	ZSSK Ampeer (1. třída)
+ZSSK_Bdghmeer	ZSSK Bdghmeer (2nd class with bicycle space)	ZSSK Bdghmeer (2. třída s přepravou jízdních kol)
+ZSSK_Bmpz	ZSSK Bmpz (2nd class)	ZSSK Bmpz (2. třída)
+autobusovy naves	Bus semi-trailer	Autobusový návěs
+avia_60_masna	Avia A60 truck (butcher's van)	Náklaďák Avia A60 (řeznický vůz)
+avia_60_odtahovka	Avia A60 truck (recovery truck)	Náklaďák Avia A60 (odtahovka)
+avia_60_sypke_zbozi	Avia A60 truck (bulk goods)	Náklaďák Avia A60 (sypké zboží)
+avia_60_zbozi	Avia A60 truck (palletised goods)	Náklaďák Avia A60 (paletované zboží)
+avia_60_zbozi_dlouha	Avia A60 truck (palletised goods, long)	Náklaďák Avia A60 (paletované zboží, dlouhá)
+avia_90_masna	Avia A90 truck (butcher's van)	Náklaďák Avia A90 (řeznický vůz)
+avia_90_odtahovka	Avia A90 truck (recovery truck)	Náklaďák Avia A90 (odtahovka)
+avia_90_sypke_zbozi	Avia A90 truck (bulk goods)	Náklaďák Avia A90 (sypké zboží)
+avia_90_zbozi	Avia A90 truck (palletised goods)	Náklaďák Avia A90 (paletované zboží)
+avia_90_zbozi_dlouha	Avia A90 truck (palletised goods, long)	Náklaďák Avia A90 (paletované zboží, dlouhá)
+awt_183	AWT 183 "Taurus" (multi-system electric locomotive)	AWT 183 "Taurus" (elektrická vícesystémová lokomotiva)
+awt_189	AWT 189 (multi-system electric locomotive)	AWT 189 (elektrická vícesystémová lokomotiva)
+bbo_1080	BBO 1080 (electric locomotive 15 kV 16.7 Hz)	
+bbo_1100-1_a	BBO 1100-1 (front section - three-section electric locomotive 15 kV 16.7 Hz)	BBO 1100-1 (přední díl - tříčlánková elektrická lokomotiva ~15kV/16,7Hz)
+bbo_1100-1_b	BBO 1100-1 (middle section - three-section electric locomotive 15 kV 16.7 Hz)	BBO 1100-1 (střední díl - tříčlánková elektrická lokomotiva ~15kV/16,7Hz)
+bbo_1100-1_c	BBO 1100-1 (rear section - three-section electric locomotive 15 kV 16.7 Hz)	BBO 1100-1 (zadní díl - tříčlánková elektrická lokomotiva ~15kV/16,7Hz)
+bbo_1870_gruen	BBO 1870 (electric locomotive 15 kV 16.7 Hz)	
+bbo_u	BBÖ U (narrow-gauge steam locomotive)	BBÖ U (úzkorozchodná parní lokomotiva)
+bbo_yv	BBÖ Yv (narrow-gauge steam locomotive)	BBÖ Yv (úzkorozchodná parní lokomotiva)
+bbo_z	BBÖ Z (narrow-gauge steam locomotive)	BBÖ Z (úzkorozchodná parní lokomotiva)
+blg_laaers_a	BLG Laaers car carrier (cars, section A)	BLG Laaers, vůz na auta (auta, díl A)
+blg_laaers_b	BLG Laaers car carrier (cars, section B)	BLG Laaers, vůz na auta (auta, díl B)
+brick_goelette	Sailing ship, passengers	Plachetnice pro cestující
+brigantin	Brigantine (refrigerated goods)	Brigantina (chlazené zboží)
+caboose_1		RVg, služební vůz
+caboose_2		RVg, služební vůz Multi
+caboose_3		RVg, služební vůz Extra
+calmitz_uac	Calmit Uac silo wagon (cement)	Calmit Uac, silový vůz (cement)
+calmitz_uacs	Calmit Uacs silo wagon (cement)	Calmit Uacs, silový vůz (cement)
+cd_742	ČD 742 "Kocour", red (diesel locomotive)	ČD 742 "Kocour", červená (motorová lokomotiva)
+cd_742_b	ČD 742 "Kocour", red, facing backwards (diesel locomotive)	ČD 742 "Kocour", červená, otočená (motorová lokomotiva)
+cd_742_gr	ČD 742 "Kocour", green (diesel locomotive)	ČD 742 "Kocour", zelená (motorová lokomotiva)
+cd_742_gr_b	ČD 742 "Kocour", green, facing backwards (diesel locomotive)	ČD 742 "Kocour", zelená, otočená (motorová lokomotiva)
+cd_771_182-3	ČD 771 182-3 "Čmelák" (diesel locomotive)	ČD 771 182-3 "Čmelák" (motorová lokomotiva)
+cd_771_186-4	ČD 771 186-4 "Čmelák" (diesel locomotive)	ČD 771 186-4 "Čmelák" (motorová lokomotiva)
+cd_falls_11	ČD Falls 11 hopper wagon (bulk goods)	ČD Falls 11, výsypný vůz (sypké zboží)
+cd_falls_11_double	ČD Falls 11 hopper wagon (bulk goods, pair)	ČD Falls 11, výsypný vůz (sypké zboží, dvojice)
+cd_falls_54	ČD Falls 54 hopper wagon (bulk goods)	ČD Falls 54, výsypný vůz (sypké zboží)
+cd_falls_54_double	ČD Falls 54 hopper wagon (bulk goods, pair)	ČD Falls 54, výsypný vůz (sypké zboží, dvojice)
+cd_gags	ČD Gags covered wagon (piece goods)	ČD Gags, krytý vůz (kusové zboží)
+cd_gags_grain	ČD Gags covered wagon (farm products)	ČD Gags, krytý vůz (sypké potraviny)
+cd_hadgs	ČD Hadgs covered wagon (piece goods)	ČD Hadgs, krytý vůz (kusové zboží)
+cd_hadgs_grain	ČD Hadgs covered wagon (farm products)	ČD Hadgs, krytý vůz (sypké potraviny)
+cd_kils	ČD Kils flat wagon (piece goods)	ČD Kils, plošinový vůz (kusové zboží)
+cd_ks_concrete	ČD Ks flat wagon (concrete)	ČD Ks, plošinový vůz (beton)
+cd_ks_holz	ČD Ks flat wagon (timber)	ČD Ks, plošinový vůz (dřevo)
+cd_ks_stahl	ČD Ks flat wagon (steel)	ČD Ks, plošinový vůz (ocel)
+cd_res_11_concrete	ČD Res 11 flat wagon (concrete)	ČD Res 11, plošinový vůz (beton)
+cd_res_11_holz	ČD Res 11 flat wagon (timber)	ČD Res 11, plošinový vůz (dřevo)
+cd_res_11_stahl	ČD Res 11 flat wagon (steel)	ČD Res 11, plošinový vůz (ocel)
+cd_sas	ČD Sas hopper wagon (bulk goods)	ČD Sas, výsypný vůz (sypké zboží)
+cd_sggmrss_a	ČD Sggmrss container wagon (piece goods, section A)	ČD Sggmrss, kontejnerový vůz (kusové zboží, díl A)
+cd_sggmrss_b	ČD Sggmrss container wagon (piece goods, section B)	ČD Sggmrss, kontejnerový vůz (kusové zboží, díl B)
+cd_sgs_10_1_c20_m	ČD Sgs 10 container wagon (piece goods, one 20' container, load in the middle)	ČD Sgs 10, kontejnerový vůz (kusové zboží, jeden kontejner 20', náklad uprostřed)
+cd_sgs_10_i	ČD Sgs 10 container wagon (refrigerated goods, refrigerated containers)	ČD Sgs 10, kontejnerový vůz (chlazené zboží, chladicí kontejnery)
+cd_sgs_10_l	ČD Sgs 10 container wagon (piece goods, load at the left end)	ČD Sgs 10, kontejnerový vůz (kusové zboží, náklad na levém konci)
+cd_sgs_10_r	ČD Sgs 10 container wagon (piece goods, load at the right end)	ČD Sgs 10, kontejnerový vůz (kusové zboží, náklad na pravém konci)
+cd_taes	ČD Taes sliding-roof wagon (piece goods)	ČD Taes, vůz s odsuvnou střechou (kusové zboží)
+cd_taes_grain	ČD Taes sliding-roof wagon (farm products)	ČD Taes, vůz s odsuvnou střechou (sypké potraviny)
+cd_tdgns	ČD Tdgns hopper wagon (farm products)	ČD Tdgns, výsypný vůz (sypké potraviny)
+cd_tdns	ČD Tdns hopper wagon (bulk goods)	ČD Tdns, výsypný vůz (sypké zboží)
+cd_zacns	ČD Zacns tank wagon (oil and petrol)	ČD Zacns, cisternový vůz (tekuté chemikálie)
+cdc_389	ČD Cargo 389 (multi-system electric locomotive)	ČD Cargo 389 (elektrická vícesystémová lokomotiva)
+cdc_730	ČD Cargo 730 (diesel locomotive)	ČD Cargo 730 (motorová lokomotiva)
+cdc_771_182-3	ČD Cargo 771 182-3 "Čmelák" (diesel locomotive)	ČD Cargo 771 182-3 "Čmelák" (motorová lokomotiva)
+cdc_faccs	ČD Cargo Faccs hopper wagon (bulk goods)	ČD Cargo Faccs, výsypný vůz (sypké zboží)
+cdc_falls_11	ČD Cargo Falls 11 hopper wagon (bulk goods)	ČD Cargo Falls 11, výsypný vůz (sypké zboží)
+cdc_falls_11_double	ČD Cargo Falls 11 hopper wagon (bulk goods, pair)	ČD Cargo Falls 11, výsypný vůz (sypké zboží, dvojice)
+cdc_falls_54	ČD Cargo Falls 54 hopper wagon (bulk goods)	ČD Cargo Falls 54, výsypný vůz (sypké zboží)
+cdc_falls_54_double	ČD Cargo Falls 54 hopper wagon (bulk goods, pair)	ČD Cargo Falls 54, výsypný vůz (sypké zboží, dvojice)
+cdc_gbgkks	ČD Cargo Gbgkks covered wagon (farm products)	ČD Cargo Gbgkks, krytý vůz (sypké potraviny)
+cdc_gbgs	ČD Cargo Gbgs covered wagon (piece goods)	ČD Cargo Gbgs, krytý vůz (kusové zboží)
+cdc_kils	ČD Cargo Kils flat wagon (piece goods)	ČD Cargo Kils, plošinový vůz (kusové zboží)
+cdc_ks_concrete	ČD Cargo Ks flat wagon (concrete)	ČD Cargo Ks, plošinový vůz (beton)
+cdc_ks_holz	ČD Cargo Ks flat wagon (timber)	ČD Cargo Ks, plošinový vůz (dřevo)
+cdc_ks_stahl	ČD Cargo Ks flat wagon (steel)	ČD Cargo Ks, plošinový vůz (ocel)
+cdc_laaps_a	ČD Cargo Laaps stanchion wagon (timber, section A)	ČD Cargo Laaps, klanicový vůz (dřevo, díl A)
+cdc_laaps_b	ČD Cargo Laaps stanchion wagon (timber, section B)	ČD Cargo Laaps, klanicový vůz (dřevo, díl B)
+cdc_res_11_concrete	ČD Cargo Res 11 flat wagon (concrete)	ČD Cargo Res 11, plošinový vůz (beton)
+cdc_res_11_holz	ČD Cargo Res 11 flat wagon (timber)	ČD Cargo Res 11, plošinový vůz (dřevo)
+cdc_res_11_stahl	ČD Cargo Res 11 flat wagon (steel)	ČD Cargo Res 11, plošinový vůz (ocel)
+cdc_sggmrss_a	ČD Cargo Sggmrss container wagon (piece goods, section A)	ČD Cargo Sggmrss, kontejnerový vůz (kusové zboží, díl A)
+cdc_sggmrss_b	ČD Cargo Sggmrss container wagon (piece goods, section B)	ČD Cargo Sggmrss, kontejnerový vůz (kusové zboží, díl B)
+cdc_sggrss_a	ČD Cargo Sggrss container wagon (piece goods, section A)	ČD Cargo Sggrss, kontejnerový vůz (kusové zboží, díl A)
+cdc_sggrss_b	ČD Cargo Sggrss container wagon (piece goods, section B)	ČD Cargo Sggrss, kontejnerový vůz (kusové zboží, díl B)
+cdc_sggrss_frost_a	ČD Cargo Sggrss container wagon (refrigerated goods, section A)	ČD Cargo Sggrss, kontejnerový vůz (chlazené zboží, díl A)
+cdc_sggrss_frost_b	ČD Cargo Sggrss container wagon (refrigerated goods, section B)	ČD Cargo Sggrss, kontejnerový vůz (chlazené zboží, díl B)
+cdc_sggrss_light_a	ČD Cargo Sggrss container wagon (farm products, section A)	ČD Cargo Sggrss, kontejnerový vůz (sypké potraviny, díl A)
+cdc_sggrss_light_b	ČD Cargo Sggrss container wagon (farm products, section B)	ČD Cargo Sggrss, kontejnerový vůz (sypké potraviny, díl B)
+cdc_sggrss_light_c	ČD Cargo Sggrss container wagon (wood chips, section A)	ČD Cargo Sggrss, kontejnerový vůz (dřevní štěpka, díl A)
+cdc_sggrss_light_d	ČD Cargo Sggrss container wagon (wood chips, section B)	ČD Cargo Sggrss, kontejnerový vůz (dřevní štěpka, díl B)
+cdc_sggrss_post_a	ČD Cargo Sggrss container wagon (mail, section A)	ČD Cargo Sggrss, kontejnerový vůz (pošta, díl A)
+cdc_sggrss_post_b	ČD Cargo Sggrss container wagon (mail, section B)	ČD Cargo Sggrss, kontejnerový vůz (pošta, díl B)
+cdc_sgnss_light	ČD Cargo Sgnss container wagon (wood chips)	ČD Cargo Sgnss, kontejnerový vůz (dřevní štěpka)
+cdc_sgs_10_1_c20_m	ČD Cargo Sgs 10 container wagon (piece goods, one 20' container, load in the middle)	ČD Cargo Sgs 10, kontejnerový vůz (kusové zboží, jeden kontejner 20', náklad uprostřed)
+cdc_sgs_10_c40_l	ČD Cargo Sgs 10 container wagon (piece goods, 40' containers, load at the left end)	ČD Cargo Sgs 10, kontejnerový vůz (kusové zboží, kontejnery 40', náklad na levém konci)
+cdc_sgs_10_c40_r	ČD Cargo Sgs 10 container wagon (piece goods, 40' containers, load at the right end)	ČD Cargo Sgs 10, kontejnerový vůz (kusové zboží, kontejnery 40', náklad na pravém konci)
+cdc_sgs_10_i	ČD Cargo Sgs 10 container wagon (refrigerated goods, refrigerated containers)	ČD Cargo Sgs 10, kontejnerový vůz (chlazené zboží, chladicí kontejnery)
+cdc_tdgns_13	ČD Cargo Tdgns 13 hopper wagon (farm products)	ČD Cargo Tdgns 13, výsypný vůz (sypké potraviny)
+cdc_tdns_13	ČD Cargo Tdns 13 hopper wagon (bulk goods)	ČD Cargo Tdns 13, výsypný vůz (sypké zboží)
+cdc_zacns	ČD Cargo Zacns tank wagon (oil and petrol)	ČD Cargo Zacns, cisternový vůz (tekuté chemikálie)
+cmc_uacs	ČMC Uacs silo wagon (cement)	ČMC Uacs, silový vůz (cement)
+csd_S458_0	ČSD S458.0 (electric locomotive 25 kV 50 Hz)	
+csd_ciu321	ČSD CIU 321 (narrow-gauge coach)	ČSD CIU 321 (úzkorozchodný osobní vůz)
+csd_dfu647	ČSD DFU 647 (narrow-gauge mail and luggage van)	ČSD DFU 647 (úzkorozchodný poštovní a služební vůz)
+csd_faccs	ČSD Faccs hopper wagon (bulk goods)	ČSD Faccs, výsypný vůz (sypké zboží)
+csd_falls	ČSD Falls hopper wagon (bulk goods)	ČSD Falls, výsypný vůz (sypké zboží)
+csd_falls_double	ČSD Falls hopper wagon (bulk goods, pair)	ČSD Falls, výsypný vůz (sypké zboží, dvojice)
+csd_gags	ČSD Gags covered wagon (piece goods)	ČSD Gags, krytý vůz (kusové zboží)
+csd_gags_grain	ČSD Gags covered wagon (farm products)	ČSD Gags, krytý vůz (sypké potraviny)
+csd_nu	ČSD Nu (narrow-gauge open wagon, bulk goods)	ČSD Nu (úzkorozchodný otevřený vůz, sypké zboží)
+csd_sas	ČSD Sas hopper wagon (bulk goods)	ČSD Sas, výsypný vůz (sypké zboží)
+csd_u37_0	ČSD U 37.0 (narrow-gauge steam locomotive)	ČSD U 37.0 (úzkorozchodná parní lokomotiva)
+csd_wap	ČSD Wap hopper wagon (bulk goods)	ČSD Wap, výsypný vůz (sypké zboží)
+csd_wap_double	ČSD Wap hopper wagon (bulk goods, pair)	ČSD Wap, výsypný vůz (sypké zboží, dvojice)
+csd_wap_prototyp	ČSD Wap prototype hopper wagon (bulk goods)	ČSD Wap prototyp, výsypný vůz (sypké zboží)
+csd_wap_prototyp_double	ČSD Wap prototype hopper wagon (bulk goods, pair)	ČSD Wap prototyp, výsypný vůz (sypké zboží, dvojice)
+csd_za-gags	ČSD Za/Gags covered wagon (piece goods)	ČSD Za/Gags, krytý vůz (kusové zboží)
+csd_za-gags_grain	ČSD Za/Gags covered wagon (farm products)	ČSD Za/Gags, krytý vůz (sypké potraviny)
+csd_zac-haqs	ČSD Zac/Haqs covered wagon (piece goods)	ČSD Zac/Haqs, krytý vůz (kusové zboží)
+csd_zac-haqs_grain	ČSD Zac/Haqs covered wagon (farm products)	ČSD Zac/Haqs, krytý vůz (sypké potraviny)
+csd_zav-hadgs	ČSD Zav/Hadgs covered wagon (piece goods)	ČSD Zav/Hadgs, krytý vůz (kusové zboží)
+csd_zav-hadgs_grain	ČSD Zav/Hadgs covered wagon (farm products)	ČSD Zav/Hadgs, krytý vůz (sypké potraviny)
+csd_zaz-has	ČSD Zaz/Has covered wagon (piece goods)	ČSD Zaz/Has, krytý vůz (kusové zboží)
+csd_zaz-has_grain	ČSD Zaz/Has covered wagon (farm products)	ČSD Zaz/Has, krytý vůz (sypké potraviny)
+db_210	DB 210 (diesel locomotive)	
+db_211	DB 211 (diesel locomotive)	
+db_212	DB 212 (diesel locomotive)	
+db_220	DB 220 (diesel locomotive)	
+db_220_bb	DB 220 ocean blue (diesel locomotive)	
+db_221	DB 221 (diesel locomotive)	
+db_221_bb	DB 221 ocean blue (diesel locomotive)	
+db_228_2	DB 228.2 (diesel locomotive)	DB 228.2 (motorová lokomotiva)
+db_228_5	DB 228.5 (diesel locomotive)	DB 228.5 (motorová lokomotiva)
+db_230	DB 230 (diesel locomotive)	
+db_236	DB 236 (diesel locomotive)	
+db_270	DB 270 (diesel locomotive)	
+db_642_a	DB 642 Desiro (diesel unit), front section	DB 642 Desiro (motorová jednotka), přední díl
+db_642_b	DB 642 Desiro (diesel unit), rear section	DB 642 Desiro (motorová jednotka), zadní díl
+db_a4um	DB A4um (1st class)	
+db_ab3yg	DB AB3yg (1st class)	
+db_abyg	DB AByg (1st and 2nd class)	DB AByg (1. a 2. třída)
+db_admh	DB ADmh (1st class)	
+db_b3yg	DB B3yg (2nd class)	
+db_bd3yg_a	DB BD3yg (2nd class with luggage compartment) 1/2	DB BD3yg (2. třída se zavazadlovým oddílem) 1/2
+db_bd3yg_b	DB BD3yg (2nd class with luggage compartment) 2/2	DB BD3yg (2. třída se zavazadlovým oddílem) 2/2
+db_bd3ygef_a	DB BD3ygef (2nd class with luggage compartment) 1/2	DB BD3ygef (2. třída se zavazadlovým oddílem) 1/2
+db_bd3ygef_b	DB BD3ygef (2nd class with luggage compartment) 2/2	DB BD3ygef (2. třída se zavazadlovým oddílem) 2/2
+db_bdyg_a	DB BDyg (2nd class with luggage compartment) 1/2	DB BDyg (2. třída se zavazadlovým oddílem) 1/2
+db_bdyg_b	DB BDyg (2nd class with luggage compartment) 2/2	DB BDyg (2. třída se zavazadlovým oddílem) 2/2
+db_byg	DB Byg (2nd class)	DB Byg (2. třída)
+db_habiikks	DB Habiikks covered wagon (piece goods)	DB Habiikks, krytý vůz (kusové zboží)
+db_habiikks_2	DB Habiikks 2 covered wagon (piece goods)	DB Habiikks 2, krytý vůz (kusové zboží)
+db_lgs	DB Lgs container wagon (piece goods)	DB Lgs, kontejnerový vůz (kusové zboží)
+db_lgs_frost	DB Lgs container wagon (refrigerated goods)	DB Lgs, kontejnerový vůz (chlazené zboží)
+db_lgs_light	DB Lgs container wagon (wood chips)	DB Lgs, kontejnerový vůz (dřevní štěpka)
+db_lgs_post	DB Lgs container wagon (mail)	DB Lgs, kontejnerový vůz (pošta)
+db_tdgs	DB Tdgs hopper wagon (farm products)	DB Tdgs, výsypný vůz (sypké potraviny)
+db_tds	DB Tds hopper wagon (bulk goods)	DB Tds, výsypný vůz (sypké zboží)
+db_v100	DB V100 (diesel locomotive)	
+db_v100_006	DB V100.006 (diesel locomotive)	
+db_v100_1	DB V100.1 (diesel locomotive)	
+db_v100_2	DB V100.2 (diesel locomotive)	
+db_v100_prototyp	DB V100 prototype (diesel locomotive)	
+db_v20	DB V20 (diesel locomotive)	
+db_v200	DB V200 (diesel locomotive)	
+db_v200_1	DB V200.1 (diesel locomotive)	
+db_v200_prototyp	DB V200 prototype (diesel locomotive)	
+db_v300	DB V300 (diesel locomotive)	
+db_v36	DB V36 (diesel locomotive)	
+db_vt98.9	DB VT98.9 (railbus)	DB VT98.9 (motorový vůz)
+dispolok_ES64U2	Dispolok ES64U2 "Taurus" (dual-system electric locomotive)	Dispolok ES64U2 "Taurus" (elektrická dvousystémová lokomotiva)
+dr_118_0_alt	DR 118.0 (diesel locomotive)	
+dr_118_2	DR 118.2 (diesel locomotive)	
+dr_118_2_alt	DR 118.2, old livery (diesel locomotive)	
+dr_118_neu	DR 118 (diesel locomotive)	
+dr_211_rot	DR 211 (electric locomotive 15 kV 16.7 Hz)	
+dr_250	DR 250 (electric locomotive 15 kV 16.7 Hz)	
+dr_250_001	DR 250.001 (electric locomotive 15 kV 16.7 Hz)	
+dr_251	DR 251 (electric locomotive 25 kV 50 Hz)	
+dr_v180	DR V180 (diesel locomotive)	
+dr_v180_2	DR V180.2 (diesel locomotive)	
+duslo_tdns	Duslo Tdns hopper wagon (bulk goods)	Duslo Tdns, výsypný vůz (sypké zboží)
+eews_tds	EEWS Tds hopper wagon (bulk goods)	EEWS Tds, výsypný vůz (sypké zboží)
+ermewa_zacns	Ermewa Zacns tank wagon (oil and petrol)	Ermewa Zacns, cisternový vůz (tekuté chemikálie)
+fluid_00_Wood_Barrels_Wagon		Vůz s dřevěnými sudy
+fluid_01_Iron_Tanks_Wagon		Vůz s železnými nádržemi
+fluid_02_CSD-502_Tank_Wagon		Cisternový vůz ČSD 502
+fluid_03_CSD-556_Tank_Wagon		Cisternový vůz ČSD 556
+fluid_04_Esso_Tank_Wagon		Cisternový vůz Esso
+fluid_05_CEPSA_Tank_Wagon		Cisternový vůz CEPSA
+fluid_06_VTG_Tank_Wagon		Cisternový vůz VTG
+fluid_07_Esso_XL_Tank_Wagon		Cisternový vůz Esso XL
+fluid_08_VTG_CeSa_Tank_Wagon		Cisternový vůz VTG CeSa
+gatx_zans	GATX Zans tank wagon (oil and petrol)	GATX Zans, cisternový vůz (tekuté chemikálie)
+gatx_zans_3	GATX Zans 3 tank wagon (oil and petrol)	GATX Zans 3, cisternový vůz (tekuté chemikálie)
+gatx_zans_4	GATX Zans 4 tank wagon (oil and petrol)	GATX Zans 4, cisternový vůz (tekuté chemikálie)
+gysev_1047	GySEV 1047 "Taurus" (dual-system electric locomotive)	GySEV 1047 "Taurus" (elektrická dvousystémová lokomotiva)
+gysev_hccrrss_RB_B	GySEV Hccrrss covered car carrier (cars, red-blue)	GySEV Hccrrss, krytý vůz na auta (auta, červeno-modrý)
+gysev_hccrrss_YG_A	GySEV Hccrrss covered car carrier (cars, yellow-green)	GySEV Hccrrss, krytý vůz na auta (auta, žluto-zelený)
+irisbus_citybus_12m	Irisbus Citybus 12M city bus	Městský autobus Irisbus Citybus 12M
+irisbus_citybus_18m	Irisbus Citybus 18M city bus	
+irisbus_citybus_18m_b	Irisbus Citybus 18M city bus (rear section)	
+irisbus_crossway_le_12,8	Irisbus Crossway 12,8 bus	
+irisbus_crossway_le_12,8_b	Irisbus Crossway 12,8, luggage hold	
+kkstb_U	kkStB U (narrow-gauge steam locomotive)	kkStB U (úzkorozchodná parní lokomotiva)
+kkstb_cu	kkStB C/u (narrow-gauge coach)	kkStB C/u (úzkorozchodný osobní vůz)
+kkstb_dfu	kkStB DF/u (narrow-gauge mail and luggage van)	kkStB DF/u (úzkorozchodný poštovní a služební vůz)
+kkstb_ku	kkStB K/u (narrow-gauge open wagon, bulk goods)	kkStB K/u (úzkorozchodný otevřený vůz, sypké zboží)
+kkstb_yv	kkStB Yv (narrow-gauge steam locomotive)	kkStB Yv (úzkorozchodná parní lokomotiva)
+kkstb_z	kkStB Z (narrow-gauge steam locomotive)	kkStB Z (úzkorozchodná parní lokomotiva)
+liaz 110.581	Liaz 110.581 tractor unit	Tahač Liaz 110.581
+liaz 18.33 TBV	Liaz 18.33 TBV tractor unit	Tahač Liaz 18.33 TBV
+liaz_110.581	Liaz 110.581 tractor unit	
+liaz_18.29_TB_HR	Liaz 18.29 TB HR tractor unit (loading crane, timber)	
+liaz_18.33_PB_beton	Liaz 18.33 PB truck (flatbed, concrete rings)	
+liaz_18.33_PB_cement	Liaz 18.33 PB truck (flatbed, palletised cement)	
+liaz_18.33_PB_zbozi	Liaz 18.33 PB truck (flatbed, palletised goods)	
+liaz_18.33_TBV	Liaz 18.33 TBV tractor unit	
+lvch_tds	Lovochemie Tds hopper wagon (bulk goods)	Lovochemie Tds, výsypný vůz (sypké zboží)
+mav_v43_1	MÁV V43 "Szili" (electric locomotive 25 kV 50 Hz)	MÁV V43 "Szili" (elektrická lokomotiva ~25kV/50Hz)
+milk_00_bottled_milk_wagon		Vůz s mlékem v lahvích
+milk_01_twin_barrel_wagon		Vůz se sudy na tekuté potraviny
+milk_02_old_tank_wagon		Starý cisternový vůz na tekuté potraviny
+milk_03_6_wheeled_milk_wagon		Třínápravový vůz na mléko
+milk_04_rvg_early_milk_waggon		Cisternový vůz na mléko
+milk_05_milk_waggon_1		Cisternový vůz na tekuté potraviny
+milk_06_4_axle_milk_wagon		Čtyřnápravový cisternový vůz na tekuté potraviny
+milk_07_milk_waggon_0		Chladicí cisternový vůz
+milk_08_bloomsburg_fair_milk_wagon		Cisternový vůz Bloomsburg Fair
+milk_09_bordens_milk_wagon		Cisternový vůz Bordens na mléko
+mja-20s_concretemixer		Autodomíchávač MJA-20S
+mja-MAN19332-128set		mja-MAN 19332
+mja-ScaniaP380_tanker		Cisterna Scania P380
+mja-ScaniaP420_concretemixer		Autodomíchávač Scania P420
+mja-ScaniaP420_longgoods		mja-Scania P380 (prkna)
+mja-ScaniaR500Topline		mja-Scania R500 Topline
+mja-ScaniaR500Topline_cooledgoods		mja-Scania R500 Topline (chlazené zboží)
+mja-ScaniaR500Topline_goods		mja-Scania R500 Topline (kusové zboží)
+mja-ScaniaR620Topline		Scania R620 Topline
+mja-Zil130-128set		mja-Zil 130
+mja-bulk_trailer_l		Návěs na sypké zboží MJA-L300
+mja-bulk_trailer_m		Návěs na sypké zboží MJA-M220
+mja-volvoVN660		mja-Volvo VN660
+mja-volvof88-128set		mja-Volvo F88
+mod. chlazeny naves	Modern refrigerated semi-trailer	Moderní chladicí návěs
+mod. naves na auta	Modern semi-trailer (cars)	Moderní návěs na auta
+mod. naves na dřevo	Modern semi-trailer (timber)	Moderní návěs na dřevo
+mod. naves na ocel	Modern semi-trailer (steel)	Moderní návěs na ocel
+mod. naves na ropu	Modern semi-trailer (oil)	Moderní návěs na ropu
+mod. naves na uhli	Modern semi-trailer (coal)	Moderní návěs na uhlí
+mod. naves na zbozi	Modern semi-trailer (piece goods)	Moderní návěs na kusové zboží
+mod._chlazeny_naves	Modern refrigerated semi-trailer	Moderní chladicí návěs
+mod._naves_na_auta	Modern semi-trailer (cars)	Moderní návěs na auta
+mod._naves_na_drevo	Modern semi-trailer (timber)	Moderní návěs na dřevo
+mod._naves_na_dřevo	Modern semi-trailer (timber)	Moderní návěs na dřevo
+mod._naves_na_ocel	Modern semi-trailer (steel)	Moderní návěs na ocel
+mod._naves_na_ropu	Modern semi-trailer (oil)	Moderní návěs na ropu
+mod._naves_na_uhli	Modern semi-trailer (coal)	Moderní návěs na uhlí
+mod._naves_na_zbozi	Modern semi-trailer (piece goods)	Moderní návěs na kusové zboží
+mrazeny naves	Refrigerated semi-trailer, older	Chladicí návěs, starší
+mrazeny_naves	Refrigerated semi-trailer, older	Chladicí návěs, starší
+mtr_sggnss_80	MTR Sggnss 80 container wagon (piece goods)	MTR Sggnss 80, kontejnerový vůz (kusové zboží)
+nacco_tanoos	NACCO Tanoos hopper wagon (farm products)	NACCO Tanoos, výsypný vůz (sypké potraviny)
+nacco_zacns	NACCO Zacns tank wagon (oil and petrol)	NACCO Zacns, cisternový vůz (tekuté chemikálie)
+naves na auta	Semi-trailer, older (cars)	Návěs na auta, starší
+naves na ropu	Semi-trailer, older (oil)	Návěs na ropu, starší
+naves na zbozi	Semi-trailer, older (piece goods)	Návěs na kusové zboží, starší
+naves_na_auta	Semi-trailer, older (cars)	Návěs na auta, starší
+naves_na_ropu	Semi-trailer, older (oil)	Návěs na ropu, starší
+naves_na_zbozi	Semi-trailer, older (piece goods)	Návěs na kusové zboží, starší
+nhkg_t669_2501	NHKG T669.2501 prototype (diesel locomotive)	
+nhkg_t669_2501_2	NHKG T669.2501 prototype, later version (diesel locomotive)	NHKG T669.2501 prototyp pozdejší provedení (dieselová lokomotiva)
+nl_sdgmrs_wal_a	NL Sdgmrs WAL pocket wagon (piece goods, section A)	NL Sdgmrs WAL, kapsový vůz (kusové zboží, díl A)
+nl_sdgmrs_wal_b	NL Sdgmrs WAL pocket wagon (piece goods, section B)	NL Sdgmrs WAL, kapsový vůz (kusové zboží, díl B)
+obb_1018_blut_rot	ÖBB 1018 red (electric locomotive 15 kV 16.7 Hz)	
+obb_1018_gruen	ÖBB 1018 green (electric locomotive 15 kV 16.7 Hz)	
+obb_1063	ÖBB 1063 (dual-system electric locomotive)	ÖBB 1063 (elektrická dvousystémová lokomotiva)
+obb_1063_new_red	ÖBB 1063, new red (dual-system electric locomotive)	ÖBB 1063, nová červená (elektrická dvousystémová lokomotiva)
+obb_1063_prototyp	ÖBB 1063 prototype (dual-system electric locomotive)	ÖBB 1063 prototyp (elektrická dvousystémová lokomotiva)
+obb_1063_prototyp_new_red	ÖBB 1063 prototype, new red (dual-system electric locomotive)	ÖBB 1063 prototyp, nová červená (elektrická dvousystémová lokomotiva)
+obb_1063_red_white	ÖBB 1063, red-white (dual-system electric locomotive)	ÖBB 1063, červeno-bílá (elektrická dvousystémová lokomotiva)
+obb_1080_br	ÖBB 1080 brown (electric locomotive 15 kV 16.7 Hz)	
+obb_1080_gr_1	ÖBB 1080 green (electric locomotive 15 kV 16.7 Hz)	
+obb_1110_529	ÖBB 1110.529 (electric locomotive 15 kV 16.7 Hz)	ÖBB 1110.529 (elektrická lokomotiva ~15kV/16,7Hz)
+obb_1118_blut_rot	ÖBB 1118 red (electric locomotive 15 kV 16.7 Hz)	
+obb_1189_02_a	ÖBB 1189 orange (front section - three-section electric locomotive 15 kV 16.7 Hz)	ÖBB 1189 oranžová (přední díl - tříčlánková elektrická lokomotiva ~15kV/16,7Hz)
+obb_1189_02_b	ÖBB 1189 orange (middle section - three-section electric locomotive 15 kV 16.7 Hz)	ÖBB 1189 oranžová (střední díl - tříčlánková elektrická lokomotiva ~15kV/16,7Hz)
+obb_1189_02_c	ÖBB 1189 orange (rear section - three-section electric locomotive 15 kV 16.7 Hz)	ÖBB 1189 oranžová (zadní díl - tříčlánková elektrická lokomotiva ~15kV/16,7Hz)
+obb_1189_gruen_a	ÖBB 1189 green (front section - three-section electric locomotive 15 kV 16.7 Hz)	ÖBB 1189 zelená (přední díl - tříčlánková elektrická lokomotiva ~15kV/16,7Hz)
+obb_1189_gruen_b	ÖBB 1189 green (middle section - three-section electric locomotive 15 kV 16.7 Hz)	ÖBB 1189 zelená (střední díl - tříčlánková elektrická lokomotiva ~15kV/16,7Hz)
+obb_1189_gruen_c	ÖBB 1189 green (rear section - three-section electric locomotive 15 kV 16.7 Hz)	ÖBB 1189 zelená (zadní díl - tříčlánková elektrická lokomotiva ~15kV/16,7Hz)
+obb_1216_2	ÖBB 1216 "Taurus" (multi-system electric locomotive)	ÖBB 1216 "Taurus" (elektrická vícesystémová lokomotiva)
+obb_2043	ÖBB 2043 (diesel locomotive)	ÖBB 2043 (motorová lokomotiva)
+obb_2068_red_white	ÖBB 2068, red-white (diesel locomotive)	ÖBB 2068, červeno-bílá (motorová lokomotiva)
+obb_2143	ÖBB 2143 (diesel locomotive)	ÖBB 2143 (motorová lokomotiva)
+obb_298_0	ÖBB 298.0 (narrow-gauge steam locomotive)	ÖBB 298.0 (úzkorozchodná parní lokomotiva)
+obb_598	ÖBB 598 (narrow-gauge steam locomotive)	ÖBB 598 (úzkorozchodná parní lokomotiva)
+obb_schotterwagen	ÖBB ballast hopper wagon (bulk goods)	ÖBB štěrkový výsypný vůz (sypké zboží)
+obb_setra_s431dt	Setra S 431 DT intercity coach	
+pkpc_189	PKP Cargo 189 (multi-system electric locomotive)	PKP Cargo 189 (elektrická vícesystémová lokomotiva)
+podval P-50 auta	Transporta P-50 heavy low-loader (cars)	Těžký podvalník Transporta P-50 (auta)
+podval P-50 beton	Transporta P-50 heavy low-loader (concrete)	Těžký podvalník Transporta P-50 (beton)
+podval P-50 ocel	Transporta P-50 heavy low-loader (steel)	Těžký podvalník Transporta P-50 (ocel)
+podval_P-32_auta	Transporta P-32 medium low-loader (cars)	
+podval_P-32_beton	Transporta P-32 medium low-loader (concrete)	
+podval_P-32_ocel	Transporta P-32 medium low-loader (steel)	
+podval_P-50_auta	Transporta P-50 heavy low-loader (cars)	
+podval_P-50_beton	Transporta P-50 heavy low-loader (concrete)	
+podval_P-50_ocel	Transporta P-50 heavy low-loader (steel)	
+prives kogel na uran	Kögel trailer with a uranium container	Přívěs Kögel s kontejnerem na uran
+renault magnum	Renault Magnum tractor unit	Tahač Renault Magnum
+renault_magnum	Renault Magnum tractor unit	
+skoda 706 MTS (preprava cementu)	Škoda 706 MTS truck (cement)	Náklaďák Škoda 706 MTS (přeprava cementu)
+skoda 706 MTTN	Škoda 706 MTTN tractor unit	Tahač Škoda 706 MTTN
+skoda 706 RTTN	Škoda 706 RTTN tractor unit	Tahač Škoda 706 RTTN
+skoda sanos 115 tr	Škoda Sanos 115 Tr trolleybus	Trolejbus Škoda Sanos 115 Tr
+skoda151		Škoda 151
+skoda163		Škoda 163
+skoda180		Škoda 180
+skoda_10_tr_128		Škoda 10 Tr
+skoda_10_tr_rear_128		Škoda 10 Tr (zadní vůz)
+skoda_11_tr_128		Škoda 11 Tr
+skoda_12_tr_128		Škoda 12 Tr
+skoda_14_tr_128		Škoda 14 Tr
+skoda_18_tr_128		Škoda 18 Tr
+skoda_18_tr_rear_128		Škoda 18 Tr (zadní vůz)
+skoda_19_tr_128		Škoda 19 Tr
+skoda_19_tr_mid_128		Škoda 19 Tr (střední vůz)
+skoda_19_tr_rear_128		Škoda 19 Tr (zadní vůz)
+skoda_1_tr_128		Škoda 1 Tr
+skoda_21_tr_128		Škoda 21 Tr
+skoda_22_tr_128		Škoda 22 Tr
+skoda_22_tr_rear_128		Škoda 22 Tr (zadní vůz)
+skoda_23_tr_128		Škoda 23 Tr
+skoda_23_tr_mid_128		Škoda 23 Tr (střední vůz)
+skoda_23_tr_rear_128		Škoda 23 Tr (zadní vůz)
+skoda_24_tr_128		Škoda 24 Tr
+skoda_25_tr_128		Škoda 25 Tr
+skoda_25_tr_rear_128		Škoda 25 Tr (zadní vůz)
+skoda_6_tr_128		Škoda 6 Tr
+skoda_706_MTS	Škoda 706 MTS truck (tipper)	
+skoda_706_MTS_Agro	Škoda 706 MT truck (tipper, farm produce)	
+skoda_706_MTS_cisterna_na_mleko	Škoda 706 MT truck (milk tanker)	
+skoda_706_MTS_cisterna_na_ropu	Škoda 706 MT truck (oil tanker)	
+skoda_706_MTS_valnik_s_plachtou	Škoda 706 MT truck (covered flatbed, palletised goods)	Náklaďák Škoda 706 MT (valník s plachtou na paletované zboží)
+skoda_706_MTTN	Škoda 706 MTTN tractor unit	
+skoda_706_RT	Škoda 706 RT truck (tipper)	
+skoda_706_RTO_mrazak	Škoda 706 RTO truck (freezer truck)	
+skoda_706_RTO_stehovak	Škoda 706 RTO truck (removal van)	
+skoda_706_RTTN	Škoda 706 RTTN tractor unit	
+skoda_706_RT_Agro	Škoda 706 RT truck (flatbed, farm produce)	
+skoda_706_RT_cisterna_na_mleko	Škoda 706 RT truck (milk tanker)	
+skoda_706_RT_cisterna_na_ropu	Škoda 706 RT truck (oil tanker)	
+skoda_706_RT_valnik_s_plachtou	Škoda 706 RT truck (covered flatbed, palletised goods)	Náklaďák Škoda 706 RT (valník s plachtou na paletované zboží)
+skoda_8_tr_128		Škoda 8 Tr
+skoda_sanos_115_tr_128		Škoda Sanos 115 Tr
+skoda_sanos_200_tr_128		Škoda Sanos 200 Tr
+skoda_sanos_200_tr_rear_128		Škoda Sanos 200 Tr (zadní vůz)
+slovn_zagkks	Slovnaft Zagkks gas tank wagon (oil and petrol)	Slovnaft Zagkks, cisternový vůz na plyn (tekuté chemikálie)
+slovn_zagkks_3	Slovnaft Zagkks 3 gas tank wagon (oil and petrol)	Slovnaft Zagkks 3, cisternový vůz na plyn (tekuté chemikálie)
+slovn_zagkks_grey	Slovnaft Zagkks gas tank wagon (oil and petrol, grey)	Slovnaft Zagkks, cisternový vůz na plyn (tekuté chemikálie, šedý)
+vcs_tds	VCS Tds hopper wagon (bulk goods)	VCS Tds, výsypný vůz (sypké zboží)
+via_741.5	Viamont 741.5 (diesel locomotive)	Viamont 741.5 (motorová lokomotiva)
+via_741.5_b	Viamont 741.5, facing backwards (diesel locomotive)	Viamont 741.5, otočená (motorová lokomotiva)
+via_742.5	Viamont 742.5 (diesel locomotive)	Viamont 742.5 (motorová lokomotiva)
+via_falls	Viamont Falls hopper wagon (bulk goods)	Viamont Falls, výsypný vůz (sypké zboží)
+via_falls_double	Viamont Falls hopper wagon (bulk goods, pair)	Viamont Falls, výsypný vůz (sypké zboží, dvojice)
+vlek_drevo	Timber trailer	
+vsys_garatt_0		VSYS-Garratt 2DD2 (přední část)
+vsys_garatt_1		VSYS-Garratt 2DD2 (střední část)
+vsys_garatt_2		VSYS-Garratt 2DD2 (zadní část)
+wascosa_zacns	Wascosa Zacns tank wagon (oil and petrol)	Wascosa Zacns, cisternový vůz (tekuté chemikálie)
+wgs_wlabmee	WGS WLABmee (sleeping car)	WGS WLABmee (lůžkový vůz)
+yoshi_wup01		GTW 72
+yoshi_wup02		GTW 72 (střední díl)
+yoshi_wup03		GTW 72 (zadní díl)
+yoshi_wup1900		GTW 01
+yoshi_wup1950		GTW 62
+yoshi_wup196201		GTW 69
+yoshi_wup196202		GTW 69 (střední díl)
+yoshi_wup196203		GTW 69 (zadní díl)
+yoshi_wup196501		GTW 85
+yoshi_wup196502		GTW 85 (střední díl)
+yoshi_wup196503		GTW 85 (zadní díl)
+zsr_770	ŽSR 770 "Čmeliak" (diesel locomotive)	ŽSR 770 "Čmeliak" (motorová lokomotiva)
+zsr_771	ŽSR 771 "Čmeliak" (diesel locomotive)	ŽSR 771 "Čmeliak" (motorová lokomotiva)
+zssk_840_a	ZSSK 840 GTW (diesel unit), front section	ZSSK 840 GTW (motorová jednotka), přední díl
+zssk_840_b	ZSSK 840 GTW (diesel unit), power module	ZSSK 840 GTW (motorová jednotka), pohonný díl
+zssk_840_c	ZSSK 840 GTW (diesel unit), rear section	ZSSK 840 GTW (motorová jednotka), zadní díl
+zssk_wlabmee	ZSSK WLABmee, blue-red (sleeping car)	ZSSK WLABmee, modro-červený (lůžkový vůz)
+zssk_wlabmee_62	ZSSK WLABmee, red-white (sleeping car)	ZSSK WLABmee, červeno-bílý (lůžkový vůz)
+# Factories, special buildings, goods and trees
+Geothermal powerplant_kraftwerk		Geotermální elektrárna
+Hobbymarket	DIY store	Hobbymarket
+Hospoda_1900	Pub, 1900	Hospoda, 1900
+Hospoda_1950	Pub, 1950	Hospoda, 1950
+Hospoda_1990	Pub, 1990	Hospoda, 1990
+JZD_1950	Collective farm (JZD), 1950	JZD, 1950
+JZD_1950_krmne	Collective farm (JZD), fodder crops, 1950	JZD, krmné plodiny, 1950
+JZD_1950_obilniny	Collective farm (JZD), cereals, 1950	JZD, obilniny, 1950
+Kolonial_mestsky	Grocer's shop, town	Koloniál, městský
+Kolonial_vesnicky	Grocer's shop, village	Koloniál, vesnický
+Konzum_1950	Co-op shop, 1950	Konzum, 1950
+Konzum_1990	Co-op shop, 1990	Konzum, 1990
+Nuclearkraftwerk	Nuclear power station	Jaderná elektrárna
+Obchodni_centrum	Shopping centre	Obchodní centrum
+Obchodni_dum_maly	Department store, small	Obchodní dům, malý
+Obchodni_dum_velky	Department store, large	Obchodní dům, velký
+Simutrans_Fried_Chicken		Simutrans Fried Chicken
+Solar Pond_kraftwerk		Solární jezero
+SolarPowerTowerPS10_kraftwerk		Solární věž
+SolarThermalOne_kraftwerk		Solární panely
+Solar_Pond_kraftwerk	Solar pond	Solární jezero
+Statek_1900	Farm, 1900	Statek, 1900
+Statek_1900_krmne	Farm, fodder crops, 1900	Statek, krmné plodiny, 1900
+Statek_1900_obilniny	Farm, cereals, 1900	Statek, obilniny, 1900
+StirlingParabolicCollectorsFarm_kraftwerk		Solární elektrárna s parabolickými kolektory
+StirlingSolarThermalTrackerFarm_kraftwerk		Solární elektrárna s natáčivými termickými kolektory
+StirlingSolarTrackersFarm_kraftwerk		Solární elektrárna s natáčivými panely
+StirlingThermalCollectorsFarm_kraftwerk		Solární elektrárna s termickými kolektory
+UraniumMine	Uranium mine	Uranový důl
+UraniumProcessing	Uranium processing plant	Úpravna uranu
+ZD_1990	Agricultural co-operative (ZD), 1990	Zemědělské družstvo, 1990
+ZD_1990_krmne	Agricultural co-operative (ZD), fodder crops, 1990	Zemědělské družstvo, krmné plodiny, 1990
+ZD_1990_obilniny	Agricultural co-operative (ZD), cereals, 1990	Zemědělské družstvo, obilniny, 1990
+cornfield	Maize field	Kukuřičné pole
+cotton_field	Cotton field	
+shaft_coal_mine_small	Coal mine, small	Uhelný důl, malý
+Chodovska_tvrz	Chodov Fortress\nThe best-known historic building of Prague's South City (Jižní Město). It dates from the turn of the 14th century and was once surrounded by a moat, filled in during the rebuilding of the 17th century. Today it is a cultural centre.	
+Chram sv. Bartolomeje	St Bartholomew's Church	Chrám sv. Bartoloměje
+Cross_Country_skiing_resort		Areál běžeckého lyžování
+DenkFlor		Florův pomník\nPomník je věnován Florovi "WF Ultd." Wautersovi, slavnému konstruktérovi mnoha silničních a kolejových vozidel. Navrhl také řadu dobře fungujících továren.
+DenkGeorg		Díky, MHz!\nPomník je věnován slavnému architektovi Georgovi, známému jako MHz, který navrhl spoustu budov po celém světě a také několik výjimečných vozidel.
+DenkHajo		Pomník je věnován Hansjörgu Malthanerovi, který tuto hru vytvořil za sedm let. Bez jeho úsilí a obětavosti by nikdy nevznikla.
+DenkOwen		Místo je věnováno Owenu Rudgeovi, slavnému finančnímu expertovi a zvukaři.
+DenkPatrick		Pomník je věnován Patricku Nesbittovi, který pro Simutrans pomohl vytvořit mnoho budov a vozidel.
+DenkRaven		Díky, Ravene!\nPomník je věnován Ravenovi, slavnému inženýrovi a zakladateli společnosti RVg (Raven Vehicles and Gears), výrobce nejrůznějších vozidel. Později navrhl i řadu velkolepých domů.
+DenkSeth		Místo je věnováno Sethu C. Triggsovi, slavnému architektovi mnoha krásných městských budov. Známé jsou i jeho studie o zlepšení dopravy.
+DenkTomas		Pomník je věnován Tomáši Kubešovi, který radou i tvrdou prací pomohl zlepšit Simutrans v mnoha směrech.
+DenkTrikky		Trikkyho pomník\nPomník je věnován "Trikkymu" Ricku McGrealovi, slavnému architektovi mnoha působivých budov.
+DenkVM		Pomník je věnován Manfredu "VT Vienna" Tomaschitzovi, slavnému konstruktérovi mnoha vynikajících kolejových vozidel.
+DenkVolker		Stúpa byla postavena na počest "arcimága" programování Volkera Meyera, který zlepšil Simutrans v mnoha oblastech.
+HIGH_SCHOOL_2		Stará škola\nStudentům je zaručeno dobré vzdělání. Povinnými předměty jsou matematika, dějepis a etika.
+HQ3	Company headquarters, level 3	Ředitelství společnosti, 3. stupeň
+HQ4	Company headquarters, level 4	Ředitelství společnosti, 4. stupeň
+HQ5	Company headquarters, level 5	Ředitelství společnosti, 5. stupeň
+HQ6	Company headquarters, level 6	Ředitelství společnosti, 6. stupeň
+HZS	Fire and rescue service headquarters	
+Kokorin	Kokořín Castle	Hrad Kokořín
+KostelHermankovice	All Saints' Church, Heřmánkovice	
+Little_Central_Park		Městský park\nNehledejte žádnou podobnost s jeho větším americkým bratrem.
+Náves	Village green	Náves
+Percival_Maya_Temple		Percivalův mayský chrám\nNedávné vykopávky odhalily starobylou simutranskou civilizaci!
+Rotunda_na_Ripu	Rotunda on Říp Hill	Rotunda na Řípu
+STADIUM_RUGBY		Ragbyový stadion\nHřiště městského ragbyového týmu. Každý víkend sem přicházejí stovky diváků.
+Sacred_heart_church		Kostel Nejsvětějšího Srdce
+SvataMarketa	St Margaret's Church	
+WernerServer		Wernerův noční server\nPravoúhlá socha tyčící se nad každodenním provozem byla postavena jako poděkování Wernimu, jehož stroje odedávna každou noc sestavují pro hráče čerstvou verzi hry.
+french_garden_4		Veřejné zahrady ve francouzském stylu
+french_park_1		Park a zahrady ve francouzském stylu
+library_holy_genevieve		Knihovna svaté Jenovéfy\nNejvětší knihovna v kraji. Denně ji navštíví spousta studentů a učenců.
+radiant_house		Zářivý dům\nStavba Le Corbusiera. Dům si spravují sami obyvatelé.
+rmax_DenkManualTeam		Pomník zářící pochodně\nPomník patří všem, kdo pomáhají tvořit a udržovat wiki, nápovědu a další příručky a osvětlují záhady Simutransu. Děkujeme!
+rmax_dictator_statue		Laskavý diktátor\nU paty sochy laskavého diktátora s rukou ve vestě omdlelo už tolik dívek, že ministerstvo úzkosti nechalo kolem natáhnout řetěz. Nepomohlo to. Mnozí obyvatelé věří, že socha vyzařuje zvláštní plodivou sílu.
+rmax_fabio_bust		Fagonellus Romanus
+rotunda_Znojmo	Rotunda of St Catherine, Znojmo	Rotunda sv. Kateřiny ve Znojmě
+roundabout	Roundabout	Kruhový objezd
+tennis_court		Tenisový klub\nV městském tenisovém klubu se hraje nejprestižnější turnaj v kraji. Klub pořádá i kurzy pro mládež, podporuje sport a zdravý životní styl.
+Cement		cement
+Uranium	uranium	uran
+UraniumOre	uranium ore	uranová ruda
+barley	barley	
+bread	bread and pastries	
+bricks	bricks	
+china	porcelain	
+clay	clay	
+dairy_products	dairy products	
+fruit	fruit	
+hops	hops	
+livestock	livestock	
+malt	malt	
+potatoes	potatoes	
+soft_drinks	soft drinks	
+sugar	sugar	
+sugar_beet	sugar beet	
+vegetables	vegetables	
+woodchips	wood chips	dřevní štěpka
+tree020	Birch	
+tree021	Birch	
+tree022	Apple tree	
+tree023	Tree	
+tree024	Tree	
+tree025	Tree	
+tree030	Tree	
+tree031	Maple	
+tree032	Tree	
+tree040	Pear tree	
+tree041	Tree	
+tree042	Tree	
+tree050	Tree	
+tree051	Poplar	
+tree052	Poplar	
+tree060	Tree	
+tree061	Tree	
+tree062	Tree	
+tree063	Tree	
+tree070	Tree	
+tree071	Tree	
+tree072	Tree	
+tree080	Aspen	
+tree081	Tree	
+tree082	Birch	
+tree083	Douglas fir	
+tree090	Maple	
+tree091	Larch	
+tree120	Fir	
+tree121	Spruce	
+tree122	Spruce	
+tree130	Tree	
+tree131	Tree	
+tree132	Tree	
+tree140	Spruce	
+# City buildings that had no text at all; named from their pictures, the RES_ ones by level and number
+Bytovka_12	Block of flats 12	Bytovka 12
+Bytovka_12_1	Block of flats 12, version 2	Bytovka 12, verze 2
+Bytovka_12_2	Block of flats 12, version 3	Bytovka 12, verze 3
+Bytovka_12_3	Block of flats 12, version 4	Bytovka 12, verze 4
+Bytovka_13	Block of flats 13	Bytovka 13
+Bytovka_13_1	Block of flats 13, version 2	Bytovka 13, verze 2
+Bytovka_13_2	Block of flats 13, version 3	Bytovka 13, verze 3
+Bytovka_13_3	Block of flats 13, version 4	Bytovka 13, verze 4
+Bytovka_14	Block of flats 14	Bytovka 14
+Bytovka_14_1	Block of flats 14, version 2	Bytovka 14, verze 2
+Bytovka_14_2	Block of flats 14, version 3	Bytovka 14, verze 3
+Bytovka_14_3	Block of flats 14, version 4	Bytovka 14, verze 4
+Bytovka_15	Block of flats 15	Bytovka 15
+Bytovka_15_1	Block of flats 15, version 2	Bytovka 15, verze 2
+Bytovka_15_2	Block of flats 15, version 3	Bytovka 15, verze 3
+Bytovka_15_3	Block of flats 15, version 4	Bytovka 15, verze 4
+Bytovka_16	Block of flats 16	Bytovka 16
+Bytovka_16_1	Block of flats 16, version 2	Bytovka 16, verze 2
+Bytovka_16_2	Block of flats 16, version 3	Bytovka 16, verze 3
+Bytovka_16_3	Block of flats 16, version 4	Bytovka 16, verze 4
+Bytovka_17	Block of flats 17	Bytovka 17
+Bytovka_17_1	Block of flats 17, version 2	Bytovka 17, verze 2
+Bytovka_17_2	Block of flats 17, version 3	Bytovka 17, verze 3
+Bytovka_17_3	Block of flats 17, version 4	Bytovka 17, verze 4
+Bytovka_3	Block of flats 3	Bytovka 3
+Bytovka_8	Block of flats 8	Bytovka 8
+COM_00_23	Office block with a car park	Administrativní budova s parkovištěm
+COM_01_05	Small station-style house	Přízemní dům s nástupištěm
+COM_01_17	Shop with a car park on the roof	Obchod s parkovištěm na střeše
+COM_01_26	Half-timbered houses	Hrázděné domy
+COM_02_13	Half-timbered house with a garden	Hrázděný dům se zahradou
+COM_02_15	Half-timbered houses with market stalls	Hrázděné domy s tržními stánky
+COM_03_21	Large half-timbered house	Velký hrázděný dům
+COM_07_06	Low office building	Nízká administrativní budova
+COM_07_12	Red trading hall	Červená obchodní hala
+COM_07_16	Office building, three storeys	Administrativní budova, tři podlaží
+COM_07_18	Multi-storey car park, four levels	Parkovací dům, čtyři podlaží
+COM_07_19	Dark half-timbered houses	Tmavé hrázděné domy
+COM_07_21	Shops with a car park	Obchody s parkovištěm
+COM_07_22	Office building, four storeys	Administrativní budova, čtyři podlaží
+COM_08_14	Multi-storey car park, three levels	Parkovací dům, tři podlaží
+COM_08_18	Corner building with a front garden	Rohový dům s předzahrádkou
+COM_09_22	House with a mural	Dům s nástěnnou malbou
+COM_10_14	Brick trading house	Cihlový obchodní dům
+COM_11_14	Brick trading house, larger	Cihlový obchodní dům, větší
+Chatka_Z_Vraku	Cottage made from a wreck	Chatka z vraku
+Domek_1	Small house 1	Domek 1
+Domek_10	Small house 10	Domek 10
+Domek_2	Small house 2	Domek 2
+Domek_3	Small house 3	Domek 3
+Domek_4	Small house 4	Domek 4
+Domek_5	Small house 5	Domek 5
+Domek_6	Small house 6	Domek 6
+Domek_7	Small house 7	Domek 7
+Domek_8	Small house 8	Domek 8
+Domek_9	Small house 9	Domek 9
+Dum_S_Pavlaci	House with a gallery	Dům s pavlačí
+DvaDomy_Hospoda	Two houses with a pub	Dva domy s hospodou
+DvaDomy_Kvetinarstvi	Two houses with a florist	Dva domy s květinářstvím
+DvaDomy_Reznik	Houses with a butcher	Domy s řeznictvím
+Gottwaldov_G40_1	Block of flats, type G40 (Gottwaldov)	Bytový dům typu G40 (Gottwaldov)
+Hasici_1	Fire station	Hasičská zbrojnice
+IND_00_03	Maize field	Kukuřičné pole
+IND_01_11	Small factory with a yard	Malá továrna s dvorem
+IND_02_01	Ploughed field	Zorané pole
+IND_02_05	Water mill among trees	Vodní mlýn mezi stromy
+IND_02_15	Brick workshop	Cihlová dílna
+IND_03_01	Field with young crops	Pole s mladou úrodou
+IND_03_02	Vegetable field	Zeleninové pole
+IND_03_05	Water mill among trees, larger	Vodní mlýn mezi stromy, větší
+IND_03_15	Cowshed with a paddock	Kravín s výběhem
+IND_04_01	Field after sowing	Pole po setí
+IND_04_02	Ripe corn field	Pole se zralým obilím
+IND_06_03	Builder's yard	Stavební dvůr
+IND_06_06	Wooden warehouses	Dřevěné sklady
+IND_06_27	Open water tank on a steel frame	Otevřená vodní nádrž na ocelové konstrukci
+IND_07_04	Storage tank	Skladovací nádrž
+IND_07_10	Barrel-roofed warehouses	Sklady s obloukovou střechou
+IND_07_15	Brick factory hall	Cihlová tovární hala
+IND_07_17	Brick factory hall, second type	Cihlová tovární hala, druhý typ
+IND_08_36	Tall factory with lorries	Vysoká továrna s nákladními auty
+Jerab_1	Building site with a tower crane	Staveniště s věžovým jeřábem
+ObytnyDum	House with a garden	Obytný dům se zahradou
+Obytný dům	Residential house	Obytný dům
+Panelak_1	Panel block	Panelák
+Panelak_12Pater	Panel block, 12 floors	Panelák, 12 pater
+Panelak_12Pater_Z	Panel block, 12 floors, renovated	Panelák, 12 pater, zateplený
+Panelak_1_Z	Panel block, renovated	Panelák, zateplený
+Panelak_4Patra	Panel block, 4 floors	Panelák, 4 patra
+Panelak_4Patra_Z	Panel block, 4 floors, renovated	Panelák, 4 patra, zateplený
+Panelak_8Pater	Panel block, 8 floors	Panelák, 8 pater
+Panelak_8Pater_Z	Panel block, 8 floors, renovated	Panelák, 8 pater, zateplený
+Parkoviste_1	Car park	Parkoviště
+RES_02_24	Residential building, level 2, no. 24	Obytný dům, stupeň 2, č. 24
+RES_02_28	Residential building, level 2, no. 28	Obytný dům, stupeň 2, č. 28
+RES_02_33	Residential building, level 2, no. 33	Obytný dům, stupeň 2, č. 33
+RES_03_18	Residential building, level 3, no. 18	Obytný dům, stupeň 3, č. 18
+RES_03_19	Residential building, level 3, no. 19	Obytný dům, stupeň 3, č. 19
+RES_03_20	Residential building, level 3, no. 20	Obytný dům, stupeň 3, č. 20
+RES_04_20	Residential building, level 4, no. 20	Obytný dům, stupeň 4, č. 20
+RES_05_56	Residential building, level 5, no. 56	Obytný dům, stupeň 5, č. 56
+RES_05_60	Residential building, level 5, no. 60	Obytný dům, stupeň 5, č. 60
+RES_06_24	Residential building, level 6, no. 24	Obytný dům, stupeň 6, č. 24
+RES_06_25	Residential building, level 6, no. 25	Obytný dům, stupeň 6, č. 25
+RES_06_27	Residential building, level 6, no. 27	Obytný dům, stupeň 6, č. 27
+RES_06_39	Residential building, level 6, no. 39	Obytný dům, stupeň 6, č. 39
+RES_06_41	Residential building, level 6, no. 41	Obytný dům, stupeň 6, č. 41
+RES_06_47	Residential building, level 6, no. 47	Obytný dům, stupeň 6, č. 47
+RES_06_58	Residential building, level 6, no. 58	Obytný dům, stupeň 6, č. 58
+RES_06_59	Residential building, level 6, no. 59	Obytný dům, stupeň 6, č. 59
+RES_07_11	Residential building, level 7, no. 11	Obytný dům, stupeň 7, č. 11
+RES_07_19	Residential building, level 7, no. 19	Obytný dům, stupeň 7, č. 19
+RES_07_20	Residential building, level 7, no. 20	Obytný dům, stupeň 7, č. 20
+RES_07_22	Residential building, level 7, no. 22	Obytný dům, stupeň 7, č. 22
+RES_07_23	Residential building, level 7, no. 23	Obytný dům, stupeň 7, č. 23
+RES_07_24	Residential building, level 7, no. 24	Obytný dům, stupeň 7, č. 24
+RES_07_25	Residential building, level 7, no. 25	Obytný dům, stupeň 7, č. 25
+RES_07_38	Residential building, level 7, no. 38	Obytný dům, stupeň 7, č. 38
+RES_07_47	Residential building, level 7, no. 47	Obytný dům, stupeň 7, č. 47
+RES_07_56	Residential building, level 7, no. 56	Obytný dům, stupeň 7, č. 56
+RES_07_60	Residential building, level 7, no. 60	Obytný dům, stupeň 7, č. 60
+RES_08_06	Residential building, level 8, no. 6	Obytný dům, stupeň 8, č. 6
+RES_08_09	Residential building, level 8, no. 9	Obytný dům, stupeň 8, č. 9
+RES_08_16	Residential building, level 8, no. 16	Obytný dům, stupeň 8, č. 16
+RES_08_19	Residential building, level 8, no. 19	Obytný dům, stupeň 8, č. 19
+RES_08_20	Residential building, level 8, no. 20	Obytný dům, stupeň 8, č. 20
+RES_08_34	Residential building, level 8, no. 34	Obytný dům, stupeň 8, č. 34
+RES_08_38	Residential building, level 8, no. 38	Obytný dům, stupeň 8, č. 38
+RES_08_45	Residential building, level 8, no. 45	Obytný dům, stupeň 8, č. 45
+RES_08_47	Residential building, level 8, no. 47	Obytný dům, stupeň 8, č. 47
+RES_08_56	Residential building, level 8, no. 56	Obytný dům, stupeň 8, č. 56
+RES_09_38	Residential building, level 9, no. 38	Obytný dům, stupeň 9, č. 38
+RES_09_45	Residential building, level 9, no. 45	Obytný dům, stupeň 9, č. 45
+RES_09_47	Residential building, level 9, no. 47	Obytný dům, stupeň 9, č. 47
+RES_09_56	Residential building, level 9, no. 56	Obytný dům, stupeň 9, č. 56
+RES_10_21	Residential building, level 10, no. 21	Obytný dům, stupeň 10, č. 21
+RES_10_45	Residential building, level 10, no. 45	Obytný dům, stupeň 10, č. 45
+RES_11_20	Residential building, level 11, no. 20	Obytný dům, stupeň 11, č. 20
+RES_11_21	Residential building, level 11, no. 21	Obytný dům, stupeň 11, č. 21
+RES_11_30	Residential building, level 11, no. 30	Obytný dům, stupeň 11, č. 30
+RES_11_32	Residential building, level 11, no. 32	Obytný dům, stupeň 11, č. 32
+RES_12_13	Residential building, level 12, no. 13	Obytný dům, stupeň 12, č. 13
+RES_12_16	Residential building, level 12, no. 16	Obytný dům, stupeň 12, č. 16
+RES_12_17	Residential building, level 12, no. 17	Obytný dům, stupeň 12, č. 17
+RES_12_18	Residential building, level 12, no. 18	Obytný dům, stupeň 12, č. 18
+RES_12_19	Residential building, level 12, no. 19	Obytný dům, stupeň 12, č. 19
+RES_12_20	Residential building, level 12, no. 20	Obytný dům, stupeň 12, č. 20
+RES_12_24	Residential building, level 12, no. 24	Obytný dům, stupeň 12, č. 24
+RES_12_30	Residential building, level 12, no. 30	Obytný dům, stupeň 12, č. 30
+RES_12_32	Residential building, level 12, no. 32	Obytný dům, stupeň 12, č. 32
+RES_13_12	Residential building, level 13, no. 12	Obytný dům, stupeň 13, č. 12
+RES_13_13	Residential building, level 13, no. 13	Obytný dům, stupeň 13, č. 13
+RES_13_14	Residential building, level 13, no. 14	Obytný dům, stupeň 13, č. 14
+RES_13_15	Residential building, level 13, no. 15	Obytný dům, stupeň 13, č. 15
+RES_13_17	Residential building, level 13, no. 17	Obytný dům, stupeň 13, č. 17
+RES_13_18	Residential building, level 13, no. 18	Obytný dům, stupeň 13, č. 18
+RES_13_22	Residential building, level 13, no. 22	Obytný dům, stupeň 13, č. 22
+RES_13_32	Residential building, level 13, no. 32	Obytný dům, stupeň 13, č. 32
+RES_14_15	Residential building, level 14, no. 15	Obytný dům, stupeň 14, č. 15
+RES_14_19	Residential building, level 14, no. 19	Obytný dům, stupeň 14, č. 19
+RES_14_20	Residential building, level 14, no. 20	Obytný dům, stupeň 14, č. 20
+RES_14_22	Residential building, level 14, no. 22	Obytný dům, stupeň 14, č. 22
+RES_14_24	Residential building, level 14, no. 24	Obytný dům, stupeň 14, č. 24
+RES_14_31	Residential building, level 14, no. 31	Obytný dům, stupeň 14, č. 31
+RES_15_13	Residential building, level 15, no. 13	Obytný dům, stupeň 15, č. 13
+RES_15_15	Residential building, level 15, no. 15	Obytný dům, stupeň 15, č. 15
+RES_15_16	Residential building, level 15, no. 16	Obytný dům, stupeň 15, č. 16
+RES_15_19	Residential building, level 15, no. 19	Obytný dům, stupeň 15, č. 19
+RES_15_20	Residential building, level 15, no. 20	Obytný dům, stupeň 15, č. 20
+RES_15_21	Residential building, level 15, no. 21	Obytný dům, stupeň 15, č. 21
+RES_16_16	Residential building, level 16, no. 16	Obytný dům, stupeň 16, č. 16
+RES_16_21	Residential building, level 16, no. 21	Obytný dům, stupeň 16, č. 21
+RES_17_20	Residential building, level 17, no. 20	Obytný dům, stupeň 17, č. 20
+RES_17_21	Residential building, level 17, no. 21	Obytný dům, stupeň 17, č. 21
+RES_20_19	Residential building, level 20, no. 19	Obytný dům, stupeň 20, č. 19
+RES_20_20	Residential building, level 20, no. 20	Obytný dům, stupeň 20, č. 20
+RES_20_21	Residential building, level 20, no. 21	Obytný dům, stupeň 20, č. 21
+RES_20_22	Residential building, level 20, no. 22	Obytný dům, stupeň 20, č. 22
+RES_20_23	Residential building, level 20, no. 23	Obytný dům, stupeň 20, č. 23
+RES_20_24	Residential building, level 20, no. 24	Obytný dům, stupeň 20, č. 24
+RES_20_25	Residential building, level 20, no. 25	Obytný dům, stupeň 20, č. 25
+RES_20_26	Residential building, level 20, no. 26	Obytný dům, stupeň 20, č. 26
+RES_20_27	Residential building, level 20, no. 27	Obytný dům, stupeň 20, č. 27
+RES_20_28	Residential building, level 20, no. 28	Obytný dům, stupeň 20, č. 28
+RES_20_29	Residential building, level 20, no. 29	Obytný dům, stupeň 20, č. 29
+RES_20_30	Residential building, level 20, no. 30	Obytný dům, stupeň 20, č. 30
+RES_20_31	Residential building, level 20, no. 31	Obytný dům, stupeň 20, č. 31
+RES_20_32	Residential building, level 20, no. 32	Obytný dům, stupeň 20, č. 32
+RES_20_33	Residential building, level 20, no. 33	Obytný dům, stupeň 20, č. 33
+RES_20_34	Residential building, level 20, no. 34	Obytný dům, stupeň 20, č. 34
+RES_20_35	Residential building, level 20, no. 35	Obytný dům, stupeň 20, č. 35
+RES_20_36	Residential building, level 20, no. 36	Obytný dům, stupeň 20, č. 36
+RES_20_37	Residential building, level 20, no. 37	Obytný dům, stupeň 20, č. 37
+RES_20_38	Residential building, level 20, no. 38	Obytný dům, stupeň 20, č. 38
+RES_20_39	Residential building, level 20, no. 39	Obytný dům, stupeň 20, č. 39
+RES_20_40	Residential building, level 20, no. 40	Obytný dům, stupeň 20, č. 40
+RES_20_41	Residential building, level 20, no. 41	Obytný dům, stupeň 20, č. 41
+RES_20_42	Residential building, level 20, no. 42	Obytný dům, stupeň 20, č. 42
+RES_20_43	Residential building, level 20, no. 43	Obytný dům, stupeň 20, č. 43
+RES_20_44	Residential building, level 20, no. 44	Obytný dům, stupeň 20, č. 44
+RES_20_45	Residential building, level 20, no. 45	Obytný dům, stupeň 20, č. 45
+RES_20_46	Residential building, level 20, no. 46	Obytný dům, stupeň 20, č. 46
+RES_20_47	Residential building, level 20, no. 47	Obytný dům, stupeň 20, č. 47
+RES_20_48	Residential building, level 20, no. 48	Obytný dům, stupeň 20, č. 48
+RES_20_49	Residential building, level 20, no. 49	Obytný dům, stupeň 20, č. 49
+RES_20_50	Residential building, level 20, no. 50	Obytný dům, stupeň 20, č. 50
+RES_20_51	Residential building, level 20, no. 51	Obytný dům, stupeň 20, č. 51
+RES_20_52	Residential building, level 20, no. 52	Obytný dům, stupeň 20, č. 52
+RES_20_53	Residential building, level 20, no. 53	Obytný dům, stupeň 20, č. 53
+RES_20_54	Residential building, level 20, no. 54	Obytný dům, stupeň 20, č. 54
+RES_20_55	Residential building, level 20, no. 55	Obytný dům, stupeň 20, č. 55
+RES_20_56	Residential building, level 20, no. 56	Obytný dům, stupeň 20, č. 56
+RES_20_57	Residential building, level 20, no. 57	Obytný dům, stupeň 20, č. 57
+RES_20_58	Residential building, level 20, no. 58	Obytný dům, stupeň 20, č. 58
+RES_20_59	Residential building, level 20, no. 59	Obytný dům, stupeň 20, č. 59
+RES_20_60	Residential building, level 20, no. 60	Obytný dům, stupeň 20, č. 60
+RES_21_19	Residential building, level 21, no. 19	Obytný dům, stupeň 21, č. 19
+RES_21_20	Residential building, level 21, no. 20	Obytný dům, stupeň 21, č. 20
+RES_21_21	Residential building, level 21, no. 21	Obytný dům, stupeň 21, č. 21
+RES_21_22	Residential building, level 21, no. 22	Obytný dům, stupeň 21, č. 22
+RES_21_23	Residential building, level 21, no. 23	Obytný dům, stupeň 21, č. 23
+RES_21_24	Residential building, level 21, no. 24	Obytný dům, stupeň 21, č. 24
+RES_21_25	Residential building, level 21, no. 25	Obytný dům, stupeň 21, č. 25
+RES_21_26	Residential building, level 21, no. 26	Obytný dům, stupeň 21, č. 26
+RES_21_27	Residential building, level 21, no. 27	Obytný dům, stupeň 21, č. 27
+RES_21_28	Residential building, level 21, no. 28	Obytný dům, stupeň 21, č. 28
+RES_21_29	Residential building, level 21, no. 29	Obytný dům, stupeň 21, č. 29
+RES_21_30	Residential building, level 21, no. 30	Obytný dům, stupeň 21, č. 30
+RES_21_31	Residential building, level 21, no. 31	Obytný dům, stupeň 21, č. 31
+RES_21_32	Residential building, level 21, no. 32	Obytný dům, stupeň 21, č. 32
+RES_21_33	Residential building, level 21, no. 33	Obytný dům, stupeň 21, č. 33
+RES_21_34	Residential building, level 21, no. 34	Obytný dům, stupeň 21, č. 34
+RES_21_35	Residential building, level 21, no. 35	Obytný dům, stupeň 21, č. 35
+RES_21_36	Residential building, level 21, no. 36	Obytný dům, stupeň 21, č. 36
+RES_21_37	Residential building, level 21, no. 37	Obytný dům, stupeň 21, č. 37
+RES_21_38	Residential building, level 21, no. 38	Obytný dům, stupeň 21, č. 38
+RES_21_39	Residential building, level 21, no. 39	Obytný dům, stupeň 21, č. 39
+RES_21_40	Residential building, level 21, no. 40	Obytný dům, stupeň 21, č. 40
+RES_21_41	Residential building, level 21, no. 41	Obytný dům, stupeň 21, č. 41
+RES_21_42	Residential building, level 21, no. 42	Obytný dům, stupeň 21, č. 42
+RES_21_43	Residential building, level 21, no. 43	Obytný dům, stupeň 21, č. 43
+RES_21_44	Residential building, level 21, no. 44	Obytný dům, stupeň 21, č. 44
+RES_21_45	Residential building, level 21, no. 45	Obytný dům, stupeň 21, č. 45
+RES_21_46	Residential building, level 21, no. 46	Obytný dům, stupeň 21, č. 46
+RES_21_47	Residential building, level 21, no. 47	Obytný dům, stupeň 21, č. 47
+RES_21_48	Residential building, level 21, no. 48	Obytný dům, stupeň 21, č. 48
+RES_21_49	Residential building, level 21, no. 49	Obytný dům, stupeň 21, č. 49
+RES_21_50	Residential building, level 21, no. 50	Obytný dům, stupeň 21, č. 50
+RES_21_51	Residential building, level 21, no. 51	Obytný dům, stupeň 21, č. 51
+RES_21_52	Residential building, level 21, no. 52	Obytný dům, stupeň 21, č. 52
+RES_21_53	Residential building, level 21, no. 53	Obytný dům, stupeň 21, č. 53
+RES_21_54	Residential building, level 21, no. 54	Obytný dům, stupeň 21, č. 54
+RES_21_55	Residential building, level 21, no. 55	Obytný dům, stupeň 21, č. 55
+RES_21_56	Residential building, level 21, no. 56	Obytný dům, stupeň 21, č. 56
+RES_21_57	Residential building, level 21, no. 57	Obytný dům, stupeň 21, č. 57
+RES_21_58	Residential building, level 21, no. 58	Obytný dům, stupeň 21, č. 58
+RES_21_59	Residential building, level 21, no. 59	Obytný dům, stupeň 21, č. 59
+RES_21_60	Residential building, level 21, no. 60	Obytný dům, stupeň 21, č. 60
+RES_22_19	Residential building, level 22, no. 19	Obytný dům, stupeň 22, č. 19
+RES_22_20	Residential building, level 22, no. 20	Obytný dům, stupeň 22, č. 20
+RES_22_21	Residential building, level 22, no. 21	Obytný dům, stupeň 22, č. 21
+RES_22_22	Residential building, level 22, no. 22	Obytný dům, stupeň 22, č. 22
+RES_22_23	Residential building, level 22, no. 23	Obytný dům, stupeň 22, č. 23
+RES_22_24	Residential building, level 22, no. 24	Obytný dům, stupeň 22, č. 24
+RES_22_25	Residential building, level 22, no. 25	Obytný dům, stupeň 22, č. 25
+RES_22_26	Residential building, level 22, no. 26	Obytný dům, stupeň 22, č. 26
+RES_22_27	Residential building, level 22, no. 27	Obytný dům, stupeň 22, č. 27
+RES_22_28	Residential building, level 22, no. 28	Obytný dům, stupeň 22, č. 28
+RES_22_29	Residential building, level 22, no. 29	Obytný dům, stupeň 22, č. 29
+RES_22_30	Residential building, level 22, no. 30	Obytný dům, stupeň 22, č. 30
+RES_22_31	Residential building, level 22, no. 31	Obytný dům, stupeň 22, č. 31
+RES_22_32	Residential building, level 22, no. 32	Obytný dům, stupeň 22, č. 32
+RES_22_33	Residential building, level 22, no. 33	Obytný dům, stupeň 22, č. 33
+RES_22_34	Residential building, level 22, no. 34	Obytný dům, stupeň 22, č. 34
+RES_22_35	Residential building, level 22, no. 35	Obytný dům, stupeň 22, č. 35
+RES_22_36	Residential building, level 22, no. 36	Obytný dům, stupeň 22, č. 36
+RES_22_37	Residential building, level 22, no. 37	Obytný dům, stupeň 22, č. 37
+RES_22_38	Residential building, level 22, no. 38	Obytný dům, stupeň 22, č. 38
+RES_22_39	Residential building, level 22, no. 39	Obytný dům, stupeň 22, č. 39
+RES_22_40	Residential building, level 22, no. 40	Obytný dům, stupeň 22, č. 40
+RES_22_41	Residential building, level 22, no. 41	Obytný dům, stupeň 22, č. 41
+RES_22_42	Residential building, level 22, no. 42	Obytný dům, stupeň 22, č. 42
+RES_22_43	Residential building, level 22, no. 43	Obytný dům, stupeň 22, č. 43
+RES_22_44	Residential building, level 22, no. 44	Obytný dům, stupeň 22, č. 44
+RES_22_45	Residential building, level 22, no. 45	Obytný dům, stupeň 22, č. 45
+RES_22_46	Residential building, level 22, no. 46	Obytný dům, stupeň 22, č. 46
+RES_22_47	Residential building, level 22, no. 47	Obytný dům, stupeň 22, č. 47
+RES_22_48	Residential building, level 22, no. 48	Obytný dům, stupeň 22, č. 48
+RES_22_49	Residential building, level 22, no. 49	Obytný dům, stupeň 22, č. 49
+RES_22_50	Residential building, level 22, no. 50	Obytný dům, stupeň 22, č. 50
+RES_22_51	Residential building, level 22, no. 51	Obytný dům, stupeň 22, č. 51
+RES_22_52	Residential building, level 22, no. 52	Obytný dům, stupeň 22, č. 52
+RES_22_53	Residential building, level 22, no. 53	Obytný dům, stupeň 22, č. 53
+RES_22_54	Residential building, level 22, no. 54	Obytný dům, stupeň 22, č. 54
+RES_22_55	Residential building, level 22, no. 55	Obytný dům, stupeň 22, č. 55
+RES_22_56	Residential building, level 22, no. 56	Obytný dům, stupeň 22, č. 56
+RES_22_57	Residential building, level 22, no. 57	Obytný dům, stupeň 22, č. 57
+RES_22_58	Residential building, level 22, no. 58	Obytný dům, stupeň 22, č. 58
+RES_22_59	Residential building, level 22, no. 59	Obytný dům, stupeň 22, č. 59
+RES_22_60	Residential building, level 22, no. 60	Obytný dům, stupeň 22, č. 60
+RES_23_19	Residential building, level 23, no. 19	Obytný dům, stupeň 23, č. 19
+RES_23_20	Residential building, level 23, no. 20	Obytný dům, stupeň 23, č. 20
+RES_23_21	Residential building, level 23, no. 21	Obytný dům, stupeň 23, č. 21
+RES_23_22	Residential building, level 23, no. 22	Obytný dům, stupeň 23, č. 22
+RES_23_23	Residential building, level 23, no. 23	Obytný dům, stupeň 23, č. 23
+RES_23_24	Residential building, level 23, no. 24	Obytný dům, stupeň 23, č. 24
+RES_23_25	Residential building, level 23, no. 25	Obytný dům, stupeň 23, č. 25
+RES_23_26	Residential building, level 23, no. 26	Obytný dům, stupeň 23, č. 26
+RES_23_27	Residential building, level 23, no. 27	Obytný dům, stupeň 23, č. 27
+RES_23_28	Residential building, level 23, no. 28	Obytný dům, stupeň 23, č. 28
+RES_23_29	Residential building, level 23, no. 29	Obytný dům, stupeň 23, č. 29
+RES_23_30	Residential building, level 23, no. 30	Obytný dům, stupeň 23, č. 30
+RES_23_31	Residential building, level 23, no. 31	Obytný dům, stupeň 23, č. 31
+RES_23_32	Residential building, level 23, no. 32	Obytný dům, stupeň 23, č. 32
+RES_23_33	Residential building, level 23, no. 33	Obytný dům, stupeň 23, č. 33
+RES_23_34	Residential building, level 23, no. 34	Obytný dům, stupeň 23, č. 34
+RES_23_35	Residential building, level 23, no. 35	Obytný dům, stupeň 23, č. 35
+RES_23_36	Residential building, level 23, no. 36	Obytný dům, stupeň 23, č. 36
+RES_23_37	Residential building, level 23, no. 37	Obytný dům, stupeň 23, č. 37
+RES_23_38	Residential building, level 23, no. 38	Obytný dům, stupeň 23, č. 38
+RES_23_39	Residential building, level 23, no. 39	Obytný dům, stupeň 23, č. 39
+RES_23_40	Residential building, level 23, no. 40	Obytný dům, stupeň 23, č. 40
+RES_23_41	Residential building, level 23, no. 41	Obytný dům, stupeň 23, č. 41
+RES_23_42	Residential building, level 23, no. 42	Obytný dům, stupeň 23, č. 42
+RES_23_43	Residential building, level 23, no. 43	Obytný dům, stupeň 23, č. 43
+RES_23_44	Residential building, level 23, no. 44	Obytný dům, stupeň 23, č. 44
+RES_23_45	Residential building, level 23, no. 45	Obytný dům, stupeň 23, č. 45
+RES_23_46	Residential building, level 23, no. 46	Obytný dům, stupeň 23, č. 46
+RES_23_47	Residential building, level 23, no. 47	Obytný dům, stupeň 23, č. 47
+RES_23_48	Residential building, level 23, no. 48	Obytný dům, stupeň 23, č. 48
+RES_23_49	Residential building, level 23, no. 49	Obytný dům, stupeň 23, č. 49
+RES_23_50	Residential building, level 23, no. 50	Obytný dům, stupeň 23, č. 50
+RES_23_51	Residential building, level 23, no. 51	Obytný dům, stupeň 23, č. 51
+RES_23_52	Residential building, level 23, no. 52	Obytný dům, stupeň 23, č. 52
+RES_23_53	Residential building, level 23, no. 53	Obytný dům, stupeň 23, č. 53
+RES_23_54	Residential building, level 23, no. 54	Obytný dům, stupeň 23, č. 54
+RES_23_55	Residential building, level 23, no. 55	Obytný dům, stupeň 23, č. 55
+RES_23_56	Residential building, level 23, no. 56	Obytný dům, stupeň 23, č. 56
+RES_23_57	Residential building, level 23, no. 57	Obytný dům, stupeň 23, č. 57
+RES_23_58	Residential building, level 23, no. 58	Obytný dům, stupeň 23, č. 58
+RES_23_59	Residential building, level 23, no. 59	Obytný dům, stupeň 23, č. 59
+RES_23_60	Residential building, level 23, no. 60	Obytný dům, stupeň 23, č. 60
+RES_24_19	Residential building, level 24, no. 19	Obytný dům, stupeň 24, č. 19
+RES_24_20	Residential building, level 24, no. 20	Obytný dům, stupeň 24, č. 20
+RES_24_21	Residential building, level 24, no. 21	Obytný dům, stupeň 24, č. 21
+RES_24_22	Residential building, level 24, no. 22	Obytný dům, stupeň 24, č. 22
+RES_24_23	Residential building, level 24, no. 23	Obytný dům, stupeň 24, č. 23
+RES_24_24	Residential building, level 24, no. 24	Obytný dům, stupeň 24, č. 24
+RES_24_25	Residential building, level 24, no. 25	Obytný dům, stupeň 24, č. 25
+RES_24_26	Residential building, level 24, no. 26	Obytný dům, stupeň 24, č. 26
+RES_24_27	Residential building, level 24, no. 27	Obytný dům, stupeň 24, č. 27
+RES_24_28	Residential building, level 24, no. 28	Obytný dům, stupeň 24, č. 28
+RES_24_29	Residential building, level 24, no. 29	Obytný dům, stupeň 24, č. 29
+RES_24_30	Residential building, level 24, no. 30	Obytný dům, stupeň 24, č. 30
+RES_24_31	Residential building, level 24, no. 31	Obytný dům, stupeň 24, č. 31
+RES_24_32	Residential building, level 24, no. 32	Obytný dům, stupeň 24, č. 32
+RES_24_33	Residential building, level 24, no. 33	Obytný dům, stupeň 24, č. 33
+RES_24_34	Residential building, level 24, no. 34	Obytný dům, stupeň 24, č. 34
+RES_24_35	Residential building, level 24, no. 35	Obytný dům, stupeň 24, č. 35
+RES_24_36	Residential building, level 24, no. 36	Obytný dům, stupeň 24, č. 36
+RES_24_37	Residential building, level 24, no. 37	Obytný dům, stupeň 24, č. 37
+RES_24_38	Residential building, level 24, no. 38	Obytný dům, stupeň 24, č. 38
+RES_24_39	Residential building, level 24, no. 39	Obytný dům, stupeň 24, č. 39
+RES_24_40	Residential building, level 24, no. 40	Obytný dům, stupeň 24, č. 40
+RES_24_41	Residential building, level 24, no. 41	Obytný dům, stupeň 24, č. 41
+RES_24_42	Residential building, level 24, no. 42	Obytný dům, stupeň 24, č. 42
+RES_24_43	Residential building, level 24, no. 43	Obytný dům, stupeň 24, č. 43
+RES_24_44	Residential building, level 24, no. 44	Obytný dům, stupeň 24, č. 44
+RES_24_45	Residential building, level 24, no. 45	Obytný dům, stupeň 24, č. 45
+RES_24_46	Residential building, level 24, no. 46	Obytný dům, stupeň 24, č. 46
+RES_24_47	Residential building, level 24, no. 47	Obytný dům, stupeň 24, č. 47
+RES_24_48	Residential building, level 24, no. 48	Obytný dům, stupeň 24, č. 48
+RES_24_49	Residential building, level 24, no. 49	Obytný dům, stupeň 24, č. 49
+RES_24_50	Residential building, level 24, no. 50	Obytný dům, stupeň 24, č. 50
+RES_24_51	Residential building, level 24, no. 51	Obytný dům, stupeň 24, č. 51
+RES_24_52	Residential building, level 24, no. 52	Obytný dům, stupeň 24, č. 52
+RES_24_53	Residential building, level 24, no. 53	Obytný dům, stupeň 24, č. 53
+RES_24_54	Residential building, level 24, no. 54	Obytný dům, stupeň 24, č. 54
+RES_24_55	Residential building, level 24, no. 55	Obytný dům, stupeň 24, č. 55
+RES_24_56	Residential building, level 24, no. 56	Obytný dům, stupeň 24, č. 56
+RES_24_57	Residential building, level 24, no. 57	Obytný dům, stupeň 24, č. 57
+RES_24_58	Residential building, level 24, no. 58	Obytný dům, stupeň 24, č. 58
+RES_24_59	Residential building, level 24, no. 59	Obytný dům, stupeň 24, č. 59
+RES_24_60	Residential building, level 24, no. 60	Obytný dům, stupeň 24, č. 60
+RES_25_19	Residential building, level 25, no. 19	Obytný dům, stupeň 25, č. 19
+RES_25_20	Residential building, level 25, no. 20	Obytný dům, stupeň 25, č. 20
+RES_25_21	Residential building, level 25, no. 21	Obytný dům, stupeň 25, č. 21
+RES_25_22	Residential building, level 25, no. 22	Obytný dům, stupeň 25, č. 22
+RES_25_23	Residential building, level 25, no. 23	Obytný dům, stupeň 25, č. 23
+RES_25_24	Residential building, level 25, no. 24	Obytný dům, stupeň 25, č. 24
+RES_25_25	Residential building, level 25, no. 25	Obytný dům, stupeň 25, č. 25
+RES_25_26	Residential building, level 25, no. 26	Obytný dům, stupeň 25, č. 26
+RES_25_27	Residential building, level 25, no. 27	Obytný dům, stupeň 25, č. 27
+RES_25_28	Residential building, level 25, no. 28	Obytný dům, stupeň 25, č. 28
+RES_25_29	Residential building, level 25, no. 29	Obytný dům, stupeň 25, č. 29
+RES_25_30	Residential building, level 25, no. 30	Obytný dům, stupeň 25, č. 30
+RES_25_31	Residential building, level 25, no. 31	Obytný dům, stupeň 25, č. 31
+RES_25_32	Residential building, level 25, no. 32	Obytný dům, stupeň 25, č. 32
+RES_25_33	Residential building, level 25, no. 33	Obytný dům, stupeň 25, č. 33
+RES_25_34	Residential building, level 25, no. 34	Obytný dům, stupeň 25, č. 34
+RES_25_35	Residential building, level 25, no. 35	Obytný dům, stupeň 25, č. 35
+RES_25_36	Residential building, level 25, no. 36	Obytný dům, stupeň 25, č. 36
+RES_25_37	Residential building, level 25, no. 37	Obytný dům, stupeň 25, č. 37
+RES_25_38	Residential building, level 25, no. 38	Obytný dům, stupeň 25, č. 38
+RES_25_39	Residential building, level 25, no. 39	Obytný dům, stupeň 25, č. 39
+RES_25_40	Residential building, level 25, no. 40	Obytný dům, stupeň 25, č. 40
+RES_25_41	Residential building, level 25, no. 41	Obytný dům, stupeň 25, č. 41
+RES_25_42	Residential building, level 25, no. 42	Obytný dům, stupeň 25, č. 42
+RES_25_43	Residential building, level 25, no. 43	Obytný dům, stupeň 25, č. 43
+RES_25_44	Residential building, level 25, no. 44	Obytný dům, stupeň 25, č. 44
+RES_25_45	Residential building, level 25, no. 45	Obytný dům, stupeň 25, č. 45
+RES_25_46	Residential building, level 25, no. 46	Obytný dům, stupeň 25, č. 46
+RES_25_47	Residential building, level 25, no. 47	Obytný dům, stupeň 25, č. 47
+RES_25_48	Residential building, level 25, no. 48	Obytný dům, stupeň 25, č. 48
+RES_25_49	Residential building, level 25, no. 49	Obytný dům, stupeň 25, č. 49
+RES_25_50	Residential building, level 25, no. 50	Obytný dům, stupeň 25, č. 50
+RES_25_51	Residential building, level 25, no. 51	Obytný dům, stupeň 25, č. 51
+RES_25_52	Residential building, level 25, no. 52	Obytný dům, stupeň 25, č. 52
+RES_25_53	Residential building, level 25, no. 53	Obytný dům, stupeň 25, č. 53
+RES_25_54	Residential building, level 25, no. 54	Obytný dům, stupeň 25, č. 54
+RES_25_55	Residential building, level 25, no. 55	Obytný dům, stupeň 25, č. 55
+RES_25_56	Residential building, level 25, no. 56	Obytný dům, stupeň 25, č. 56
+RES_25_57	Residential building, level 25, no. 57	Obytný dům, stupeň 25, č. 57
+RES_25_58	Residential building, level 25, no. 58	Obytný dům, stupeň 25, č. 58
+RES_25_59	Residential building, level 25, no. 59	Obytný dům, stupeň 25, č. 59
+RES_25_60	Residential building, level 25, no. 60	Obytný dům, stupeň 25, č. 60
+RES_26_19	Residential building, level 26, no. 19	Obytný dům, stupeň 26, č. 19
+RES_26_20	Residential building, level 26, no. 20	Obytný dům, stupeň 26, č. 20
+RES_26_21	Residential building, level 26, no. 21	Obytný dům, stupeň 26, č. 21
+RES_26_22	Residential building, level 26, no. 22	Obytný dům, stupeň 26, č. 22
+RES_26_23	Residential building, level 26, no. 23	Obytný dům, stupeň 26, č. 23
+RES_26_24	Residential building, level 26, no. 24	Obytný dům, stupeň 26, č. 24
+RES_26_25	Residential building, level 26, no. 25	Obytný dům, stupeň 26, č. 25
+RES_26_26	Residential building, level 26, no. 26	Obytný dům, stupeň 26, č. 26
+RES_26_27	Residential building, level 26, no. 27	Obytný dům, stupeň 26, č. 27
+RES_26_28	Residential building, level 26, no. 28	Obytný dům, stupeň 26, č. 28
+RES_26_29	Residential building, level 26, no. 29	Obytný dům, stupeň 26, č. 29
+RES_26_30	Residential building, level 26, no. 30	Obytný dům, stupeň 26, č. 30
+RES_26_31	Residential building, level 26, no. 31	Obytný dům, stupeň 26, č. 31
+RES_26_32	Residential building, level 26, no. 32	Obytný dům, stupeň 26, č. 32
+RES_26_33	Residential building, level 26, no. 33	Obytný dům, stupeň 26, č. 33
+RES_26_34	Residential building, level 26, no. 34	Obytný dům, stupeň 26, č. 34
+RES_26_35	Residential building, level 26, no. 35	Obytný dům, stupeň 26, č. 35
+RES_26_36	Residential building, level 26, no. 36	Obytný dům, stupeň 26, č. 36
+RES_26_37	Residential building, level 26, no. 37	Obytný dům, stupeň 26, č. 37
+RES_26_38	Residential building, level 26, no. 38	Obytný dům, stupeň 26, č. 38
+RES_26_39	Residential building, level 26, no. 39	Obytný dům, stupeň 26, č. 39
+RES_26_40	Residential building, level 26, no. 40	Obytný dům, stupeň 26, č. 40
+RES_26_41	Residential building, level 26, no. 41	Obytný dům, stupeň 26, č. 41
+RES_26_42	Residential building, level 26, no. 42	Obytný dům, stupeň 26, č. 42
+RES_26_43	Residential building, level 26, no. 43	Obytný dům, stupeň 26, č. 43
+RES_26_44	Residential building, level 26, no. 44	Obytný dům, stupeň 26, č. 44
+RES_26_45	Residential building, level 26, no. 45	Obytný dům, stupeň 26, č. 45
+RES_26_46	Residential building, level 26, no. 46	Obytný dům, stupeň 26, č. 46
+RES_26_47	Residential building, level 26, no. 47	Obytný dům, stupeň 26, č. 47
+RES_26_48	Residential building, level 26, no. 48	Obytný dům, stupeň 26, č. 48
+RES_26_49	Residential building, level 26, no. 49	Obytný dům, stupeň 26, č. 49
+RES_26_50	Residential building, level 26, no. 50	Obytný dům, stupeň 26, č. 50
+RES_26_51	Residential building, level 26, no. 51	Obytný dům, stupeň 26, č. 51
+RES_26_52	Residential building, level 26, no. 52	Obytný dům, stupeň 26, č. 52
+RES_26_53	Residential building, level 26, no. 53	Obytný dům, stupeň 26, č. 53
+RES_26_54	Residential building, level 26, no. 54	Obytný dům, stupeň 26, č. 54
+RES_26_55	Residential building, level 26, no. 55	Obytný dům, stupeň 26, č. 55
+RES_26_56	Residential building, level 26, no. 56	Obytný dům, stupeň 26, č. 56
+RES_26_57	Residential building, level 26, no. 57	Obytný dům, stupeň 26, č. 57
+RES_26_58	Residential building, level 26, no. 58	Obytný dům, stupeň 26, č. 58
+RES_26_59	Residential building, level 26, no. 59	Obytný dům, stupeň 26, č. 59
+RES_26_60	Residential building, level 26, no. 60	Obytný dům, stupeň 26, č. 60
+RES_27_19	Residential building, level 27, no. 19	Obytný dům, stupeň 27, č. 19
+RES_27_20	Residential building, level 27, no. 20	Obytný dům, stupeň 27, č. 20
+RES_27_21	Residential building, level 27, no. 21	Obytný dům, stupeň 27, č. 21
+RES_27_22	Residential building, level 27, no. 22	Obytný dům, stupeň 27, č. 22
+RES_27_23	Residential building, level 27, no. 23	Obytný dům, stupeň 27, č. 23
+RES_27_24	Residential building, level 27, no. 24	Obytný dům, stupeň 27, č. 24
+RES_27_25	Residential building, level 27, no. 25	Obytný dům, stupeň 27, č. 25
+RES_27_26	Residential building, level 27, no. 26	Obytný dům, stupeň 27, č. 26
+RES_27_27	Residential building, level 27, no. 27	Obytný dům, stupeň 27, č. 27
+RES_27_28	Residential building, level 27, no. 28	Obytný dům, stupeň 27, č. 28
+RES_27_29	Residential building, level 27, no. 29	Obytný dům, stupeň 27, č. 29
+RES_27_30	Residential building, level 27, no. 30	Obytný dům, stupeň 27, č. 30
+RES_27_31	Residential building, level 27, no. 31	Obytný dům, stupeň 27, č. 31
+RES_27_32	Residential building, level 27, no. 32	Obytný dům, stupeň 27, č. 32
+RES_27_33	Residential building, level 27, no. 33	Obytný dům, stupeň 27, č. 33
+RES_27_34	Residential building, level 27, no. 34	Obytný dům, stupeň 27, č. 34
+RES_27_35	Residential building, level 27, no. 35	Obytný dům, stupeň 27, č. 35
+RES_27_36	Residential building, level 27, no. 36	Obytný dům, stupeň 27, č. 36
+RES_27_37	Residential building, level 27, no. 37	Obytný dům, stupeň 27, č. 37
+RES_27_38	Residential building, level 27, no. 38	Obytný dům, stupeň 27, č. 38
+RES_27_39	Residential building, level 27, no. 39	Obytný dům, stupeň 27, č. 39
+RES_27_40	Residential building, level 27, no. 40	Obytný dům, stupeň 27, č. 40
+RES_27_41	Residential building, level 27, no. 41	Obytný dům, stupeň 27, č. 41
+RES_27_42	Residential building, level 27, no. 42	Obytný dům, stupeň 27, č. 42
+RES_27_43	Residential building, level 27, no. 43	Obytný dům, stupeň 27, č. 43
+RES_27_44	Residential building, level 27, no. 44	Obytný dům, stupeň 27, č. 44
+RES_27_45	Residential building, level 27, no. 45	Obytný dům, stupeň 27, č. 45
+RES_27_46	Residential building, level 27, no. 46	Obytný dům, stupeň 27, č. 46
+RES_27_47	Residential building, level 27, no. 47	Obytný dům, stupeň 27, č. 47
+RES_27_48	Residential building, level 27, no. 48	Obytný dům, stupeň 27, č. 48
+RES_27_49	Residential building, level 27, no. 49	Obytný dům, stupeň 27, č. 49
+RES_27_50	Residential building, level 27, no. 50	Obytný dům, stupeň 27, č. 50
+RES_27_51	Residential building, level 27, no. 51	Obytný dům, stupeň 27, č. 51
+RES_27_52	Residential building, level 27, no. 52	Obytný dům, stupeň 27, č. 52
+RES_27_53	Residential building, level 27, no. 53	Obytný dům, stupeň 27, č. 53
+RES_27_54	Residential building, level 27, no. 54	Obytný dům, stupeň 27, č. 54
+RES_27_55	Residential building, level 27, no. 55	Obytný dům, stupeň 27, č. 55
+RES_27_56	Residential building, level 27, no. 56	Obytný dům, stupeň 27, č. 56
+RES_27_57	Residential building, level 27, no. 57	Obytný dům, stupeň 27, č. 57
+RES_27_58	Residential building, level 27, no. 58	Obytný dům, stupeň 27, č. 58
+RES_27_59	Residential building, level 27, no. 59	Obytný dům, stupeň 27, č. 59
+RES_27_60	Residential building, level 27, no. 60	Obytný dům, stupeň 27, č. 60
+RES_28_19	Residential building, level 28, no. 19	Obytný dům, stupeň 28, č. 19
+RES_28_20	Residential building, level 28, no. 20	Obytný dům, stupeň 28, č. 20
+RES_28_21	Residential building, level 28, no. 21	Obytný dům, stupeň 28, č. 21
+RES_28_22	Residential building, level 28, no. 22	Obytný dům, stupeň 28, č. 22
+RES_28_23	Residential building, level 28, no. 23	Obytný dům, stupeň 28, č. 23
+RES_28_24	Residential building, level 28, no. 24	Obytný dům, stupeň 28, č. 24
+RES_28_25	Residential building, level 28, no. 25	Obytný dům, stupeň 28, č. 25
+RES_28_26	Residential building, level 28, no. 26	Obytný dům, stupeň 28, č. 26
+RES_28_27	Residential building, level 28, no. 27	Obytný dům, stupeň 28, č. 27
+RES_28_28	Residential building, level 28, no. 28	Obytný dům, stupeň 28, č. 28
+RES_28_29	Residential building, level 28, no. 29	Obytný dům, stupeň 28, č. 29
+RES_28_30	Residential building, level 28, no. 30	Obytný dům, stupeň 28, č. 30
+RES_28_31	Residential building, level 28, no. 31	Obytný dům, stupeň 28, č. 31
+RES_28_32	Residential building, level 28, no. 32	Obytný dům, stupeň 28, č. 32
+RES_28_33	Residential building, level 28, no. 33	Obytný dům, stupeň 28, č. 33
+RES_28_34	Residential building, level 28, no. 34	Obytný dům, stupeň 28, č. 34
+RES_28_35	Residential building, level 28, no. 35	Obytný dům, stupeň 28, č. 35
+RES_28_36	Residential building, level 28, no. 36	Obytný dům, stupeň 28, č. 36
+RES_28_37	Residential building, level 28, no. 37	Obytný dům, stupeň 28, č. 37
+RES_28_38	Residential building, level 28, no. 38	Obytný dům, stupeň 28, č. 38
+RES_28_39	Residential building, level 28, no. 39	Obytný dům, stupeň 28, č. 39
+RES_28_40	Residential building, level 28, no. 40	Obytný dům, stupeň 28, č. 40
+RES_28_41	Residential building, level 28, no. 41	Obytný dům, stupeň 28, č. 41
+RES_28_42	Residential building, level 28, no. 42	Obytný dům, stupeň 28, č. 42
+RES_28_43	Residential building, level 28, no. 43	Obytný dům, stupeň 28, č. 43
+RES_28_44	Residential building, level 28, no. 44	Obytný dům, stupeň 28, č. 44
+RES_28_45	Residential building, level 28, no. 45	Obytný dům, stupeň 28, č. 45
+RES_28_46	Residential building, level 28, no. 46	Obytný dům, stupeň 28, č. 46
+RES_28_47	Residential building, level 28, no. 47	Obytný dům, stupeň 28, č. 47
+RES_28_48	Residential building, level 28, no. 48	Obytný dům, stupeň 28, č. 48
+RES_28_49	Residential building, level 28, no. 49	Obytný dům, stupeň 28, č. 49
+RES_28_50	Residential building, level 28, no. 50	Obytný dům, stupeň 28, č. 50
+RES_28_51	Residential building, level 28, no. 51	Obytný dům, stupeň 28, č. 51
+RES_28_52	Residential building, level 28, no. 52	Obytný dům, stupeň 28, č. 52
+RES_28_53	Residential building, level 28, no. 53	Obytný dům, stupeň 28, č. 53
+RES_28_54	Residential building, level 28, no. 54	Obytný dům, stupeň 28, č. 54
+RES_28_55	Residential building, level 28, no. 55	Obytný dům, stupeň 28, č. 55
+RES_28_56	Residential building, level 28, no. 56	Obytný dům, stupeň 28, č. 56
+RES_28_57	Residential building, level 28, no. 57	Obytný dům, stupeň 28, č. 57
+RES_28_58	Residential building, level 28, no. 58	Obytný dům, stupeň 28, č. 58
+RES_28_59	Residential building, level 28, no. 59	Obytný dům, stupeň 28, č. 59
+RES_28_60	Residential building, level 28, no. 60	Obytný dům, stupeň 28, č. 60
+RES_29_19	Residential building, level 29, no. 19	Obytný dům, stupeň 29, č. 19
+RES_29_20	Residential building, level 29, no. 20	Obytný dům, stupeň 29, č. 20
+RES_29_21	Residential building, level 29, no. 21	Obytný dům, stupeň 29, č. 21
+RES_29_22	Residential building, level 29, no. 22	Obytný dům, stupeň 29, č. 22
+RES_29_23	Residential building, level 29, no. 23	Obytný dům, stupeň 29, č. 23
+RES_29_24	Residential building, level 29, no. 24	Obytný dům, stupeň 29, č. 24
+RES_29_25	Residential building, level 29, no. 25	Obytný dům, stupeň 29, č. 25
+RES_29_26	Residential building, level 29, no. 26	Obytný dům, stupeň 29, č. 26
+RES_29_27	Residential building, level 29, no. 27	Obytný dům, stupeň 29, č. 27
+RES_29_28	Residential building, level 29, no. 28	Obytný dům, stupeň 29, č. 28
+RES_29_29	Residential building, level 29, no. 29	Obytný dům, stupeň 29, č. 29
+RES_29_30	Residential building, level 29, no. 30	Obytný dům, stupeň 29, č. 30
+RES_29_31	Residential building, level 29, no. 31	Obytný dům, stupeň 29, č. 31
+RES_29_32	Residential building, level 29, no. 32	Obytný dům, stupeň 29, č. 32
+RES_29_33	Residential building, level 29, no. 33	Obytný dům, stupeň 29, č. 33
+RES_29_34	Residential building, level 29, no. 34	Obytný dům, stupeň 29, č. 34
+RES_29_35	Residential building, level 29, no. 35	Obytný dům, stupeň 29, č. 35
+RES_29_36	Residential building, level 29, no. 36	Obytný dům, stupeň 29, č. 36
+RES_29_37	Residential building, level 29, no. 37	Obytný dům, stupeň 29, č. 37
+RES_29_38	Residential building, level 29, no. 38	Obytný dům, stupeň 29, č. 38
+RES_29_39	Residential building, level 29, no. 39	Obytný dům, stupeň 29, č. 39
+RES_29_40	Residential building, level 29, no. 40	Obytný dům, stupeň 29, č. 40
+RES_29_41	Residential building, level 29, no. 41	Obytný dům, stupeň 29, č. 41
+RES_29_42	Residential building, level 29, no. 42	Obytný dům, stupeň 29, č. 42
+RES_29_43	Residential building, level 29, no. 43	Obytný dům, stupeň 29, č. 43
+RES_29_44	Residential building, level 29, no. 44	Obytný dům, stupeň 29, č. 44
+RES_29_45	Residential building, level 29, no. 45	Obytný dům, stupeň 29, č. 45
+RES_29_46	Residential building, level 29, no. 46	Obytný dům, stupeň 29, č. 46
+RES_29_47	Residential building, level 29, no. 47	Obytný dům, stupeň 29, č. 47
+RES_29_48	Residential building, level 29, no. 48	Obytný dům, stupeň 29, č. 48
+RES_29_49	Residential building, level 29, no. 49	Obytný dům, stupeň 29, č. 49
+RES_29_50	Residential building, level 29, no. 50	Obytný dům, stupeň 29, č. 50
+RES_29_51	Residential building, level 29, no. 51	Obytný dům, stupeň 29, č. 51
+RES_29_52	Residential building, level 29, no. 52	Obytný dům, stupeň 29, č. 52
+RES_29_53	Residential building, level 29, no. 53	Obytný dům, stupeň 29, č. 53
+RES_29_54	Residential building, level 29, no. 54	Obytný dům, stupeň 29, č. 54
+RES_29_55	Residential building, level 29, no. 55	Obytný dům, stupeň 29, č. 55
+RES_29_56	Residential building, level 29, no. 56	Obytný dům, stupeň 29, č. 56
+RES_29_57	Residential building, level 29, no. 57	Obytný dům, stupeň 29, č. 57
+RES_29_58	Residential building, level 29, no. 58	Obytný dům, stupeň 29, č. 58
+RES_29_59	Residential building, level 29, no. 59	Obytný dům, stupeň 29, č. 59
+RES_29_60	Residential building, level 29, no. 60	Obytný dům, stupeň 29, č. 60
+RES_30_19	Residential building, level 30, no. 19	Obytný dům, stupeň 30, č. 19
+RES_30_20	Residential building, level 30, no. 20	Obytný dům, stupeň 30, č. 20
+RES_30_21	Residential building, level 30, no. 21	Obytný dům, stupeň 30, č. 21
+RES_30_22	Residential building, level 30, no. 22	Obytný dům, stupeň 30, č. 22
+RES_30_23	Residential building, level 30, no. 23	Obytný dům, stupeň 30, č. 23
+RES_30_24	Residential building, level 30, no. 24	Obytný dům, stupeň 30, č. 24
+RES_30_25	Residential building, level 30, no. 25	Obytný dům, stupeň 30, č. 25
+RES_30_26	Residential building, level 30, no. 26	Obytný dům, stupeň 30, č. 26
+RES_30_27	Residential building, level 30, no. 27	Obytný dům, stupeň 30, č. 27
+RES_30_28	Residential building, level 30, no. 28	Obytný dům, stupeň 30, č. 28
+RES_30_29	Residential building, level 30, no. 29	Obytný dům, stupeň 30, č. 29
+RES_30_30	Residential building, level 30, no. 30	Obytný dům, stupeň 30, č. 30
+RES_30_31	Residential building, level 30, no. 31	Obytný dům, stupeň 30, č. 31
+RES_30_32	Residential building, level 30, no. 32	Obytný dům, stupeň 30, č. 32
+RES_30_33	Residential building, level 30, no. 33	Obytný dům, stupeň 30, č. 33
+RES_30_34	Residential building, level 30, no. 34	Obytný dům, stupeň 30, č. 34
+RES_30_35	Residential building, level 30, no. 35	Obytný dům, stupeň 30, č. 35
+RES_30_36	Residential building, level 30, no. 36	Obytný dům, stupeň 30, č. 36
+RES_30_37	Residential building, level 30, no. 37	Obytný dům, stupeň 30, č. 37
+RES_30_38	Residential building, level 30, no. 38	Obytný dům, stupeň 30, č. 38
+RES_30_39	Residential building, level 30, no. 39	Obytný dům, stupeň 30, č. 39
+RES_30_40	Residential building, level 30, no. 40	Obytný dům, stupeň 30, č. 40
+RES_30_41	Residential building, level 30, no. 41	Obytný dům, stupeň 30, č. 41
+RES_30_42	Residential building, level 30, no. 42	Obytný dům, stupeň 30, č. 42
+RES_30_43	Residential building, level 30, no. 43	Obytný dům, stupeň 30, č. 43
+RES_30_44	Residential building, level 30, no. 44	Obytný dům, stupeň 30, č. 44
+RES_30_45	Residential building, level 30, no. 45	Obytný dům, stupeň 30, č. 45
+RES_30_46	Residential building, level 30, no. 46	Obytný dům, stupeň 30, č. 46
+RES_30_47	Residential building, level 30, no. 47	Obytný dům, stupeň 30, č. 47
+RES_30_48	Residential building, level 30, no. 48	Obytný dům, stupeň 30, č. 48
+RES_30_49	Residential building, level 30, no. 49	Obytný dům, stupeň 30, č. 49
+RES_30_50	Residential building, level 30, no. 50	Obytný dům, stupeň 30, č. 50
+RES_30_51	Residential building, level 30, no. 51	Obytný dům, stupeň 30, č. 51
+RES_30_52	Residential building, level 30, no. 52	Obytný dům, stupeň 30, č. 52
+RES_30_53	Residential building, level 30, no. 53	Obytný dům, stupeň 30, č. 53
+RES_30_54	Residential building, level 30, no. 54	Obytný dům, stupeň 30, č. 54
+RES_30_55	Residential building, level 30, no. 55	Obytný dům, stupeň 30, č. 55
+RES_30_56	Residential building, level 30, no. 56	Obytný dům, stupeň 30, č. 56
+RES_30_57	Residential building, level 30, no. 57	Obytný dům, stupeň 30, č. 57
+RES_30_58	Residential building, level 30, no. 58	Obytný dům, stupeň 30, č. 58
+RES_30_59	Residential building, level 30, no. 59	Obytný dům, stupeň 30, č. 59
+RES_30_60	Residential building, level 30, no. 60	Obytný dům, stupeň 30, č. 60
+RES_31_19	Residential building, level 31, no. 19	Obytný dům, stupeň 31, č. 19
+RES_31_20	Residential building, level 31, no. 20	Obytný dům, stupeň 31, č. 20
+RES_31_21	Residential building, level 31, no. 21	Obytný dům, stupeň 31, č. 21
+RES_31_22	Residential building, level 31, no. 22	Obytný dům, stupeň 31, č. 22
+RES_31_23	Residential building, level 31, no. 23	Obytný dům, stupeň 31, č. 23
+RES_31_24	Residential building, level 31, no. 24	Obytný dům, stupeň 31, č. 24
+RES_31_25	Residential building, level 31, no. 25	Obytný dům, stupeň 31, č. 25
+RES_31_26	Residential building, level 31, no. 26	Obytný dům, stupeň 31, č. 26
+RES_31_27	Residential building, level 31, no. 27	Obytný dům, stupeň 31, č. 27
+RES_31_28	Residential building, level 31, no. 28	Obytný dům, stupeň 31, č. 28
+RES_31_29	Residential building, level 31, no. 29	Obytný dům, stupeň 31, č. 29
+RES_31_30	Residential building, level 31, no. 30	Obytný dům, stupeň 31, č. 30
+RES_31_31	Residential building, level 31, no. 31	Obytný dům, stupeň 31, č. 31
+RES_31_32	Residential building, level 31, no. 32	Obytný dům, stupeň 31, č. 32
+RES_31_33	Residential building, level 31, no. 33	Obytný dům, stupeň 31, č. 33
+RES_31_34	Residential building, level 31, no. 34	Obytný dům, stupeň 31, č. 34
+RES_31_35	Residential building, level 31, no. 35	Obytný dům, stupeň 31, č. 35
+RES_31_36	Residential building, level 31, no. 36	Obytný dům, stupeň 31, č. 36
+RES_31_37	Residential building, level 31, no. 37	Obytný dům, stupeň 31, č. 37
+RES_31_38	Residential building, level 31, no. 38	Obytný dům, stupeň 31, č. 38
+RES_31_39	Residential building, level 31, no. 39	Obytný dům, stupeň 31, č. 39
+RES_31_40	Residential building, level 31, no. 40	Obytný dům, stupeň 31, č. 40
+RES_31_41	Residential building, level 31, no. 41	Obytný dům, stupeň 31, č. 41
+RES_31_42	Residential building, level 31, no. 42	Obytný dům, stupeň 31, č. 42
+RES_31_43	Residential building, level 31, no. 43	Obytný dům, stupeň 31, č. 43
+RES_31_44	Residential building, level 31, no. 44	Obytný dům, stupeň 31, č. 44
+RES_31_45	Residential building, level 31, no. 45	Obytný dům, stupeň 31, č. 45
+RES_31_46	Residential building, level 31, no. 46	Obytný dům, stupeň 31, č. 46
+RES_31_47	Residential building, level 31, no. 47	Obytný dům, stupeň 31, č. 47
+RES_31_48	Residential building, level 31, no. 48	Obytný dům, stupeň 31, č. 48
+RES_31_49	Residential building, level 31, no. 49	Obytný dům, stupeň 31, č. 49
+RES_31_50	Residential building, level 31, no. 50	Obytný dům, stupeň 31, č. 50
+RES_31_51	Residential building, level 31, no. 51	Obytný dům, stupeň 31, č. 51
+RES_31_52	Residential building, level 31, no. 52	Obytný dům, stupeň 31, č. 52
+RES_31_53	Residential building, level 31, no. 53	Obytný dům, stupeň 31, č. 53
+RES_31_54	Residential building, level 31, no. 54	Obytný dům, stupeň 31, č. 54
+RES_31_55	Residential building, level 31, no. 55	Obytný dům, stupeň 31, č. 55
+RES_31_56	Residential building, level 31, no. 56	Obytný dům, stupeň 31, č. 56
+RES_31_57	Residential building, level 31, no. 57	Obytný dům, stupeň 31, č. 57
+RES_31_58	Residential building, level 31, no. 58	Obytný dům, stupeň 31, č. 58
+RES_31_59	Residential building, level 31, no. 59	Obytný dům, stupeň 31, č. 59
+RES_31_60	Residential building, level 31, no. 60	Obytný dům, stupeň 31, č. 60
+RES_65_12	Residential building, level 65, no. 12	Obytný dům, stupeň 65, č. 12
+Rybnik_1	Pond with poplars	Rybník s topoly
+SUS	Road maintenance depot	Správa a údržba silnic
+Secese_1	Art Nouveau corner house	Secesní nárožní dům
+Secese_2	Art Nouveau palace	Secesní palác
+Servis_Bus_1	Bus workshop, empty yard	Servis autobusů, prázdný dvůr
+Servis_Bus_2	Bus workshop, one bus	Servis autobusů, jeden autobus
+Servis_Bus_3	Bus workshop, two buses	Servis autobusů, dva autobusy
+Servis_Bus_4	Bus workshop, one light bus	Servis autobusů, jeden světlý autobus
+Servis_Bus_5	Bus workshop, two light buses	Servis autobusů, dva světlé autobusy
+Servis_Bus_6	Bus workshop, one bus, third type	Servis autobusů, jeden autobus, třetí typ
+Servis_Bus_7	Bus workshop, two different buses	Servis autobusů, dva různé autobusy
+Servis_Bus_8	Bus workshop, two white buses	Servis autobusů, dva bílé autobusy
+Servis_Bus_9	Bus workshop, two white buses, second type	Servis autobusů, dva bílé autobusy, druhý typ
+Sklad_1	Warehouse	Sklad
+Sklad_1a	Warehouse with a roofed ramp	Sklad se zastřešenou rampou
+Sklad_2	Warehouse with two old lorries	Sklad se dvěma starými náklaďáky
+Sklad_3	Warehouse with an old lorry	Sklad se starým náklaďákem
+Sklad_4	Warehouse with four lorries	Sklad se čtyřmi náklaďáky
+Sklad_5	Warehouse with a tractor unit	Sklad s tahačem
+StaryMlyn	Old mill	Starý mlýn
+Staveniste_1	Building site, machines and pipes	Staveniště, stroje a roury
+Staveniste_2	Building site, lorries	Staveniště, nákladní auta
+Staveniste_3	Building site, foundations	Staveniště, základy
+Vila_1	Villa with a swimming pool	Vila s bazénem
+Vila_2	Villa with a walled garden	Vila s oplocenou zahradou
+Vrak_1	Abandoned bus	Vrak autobusu
+hospoda	Timbered pub	Roubená hospoda
+kaplicka	Wayside chapel	Kaplička
+kostelik_1	Small church	Kostelík
+rodom_1	Family house 1	Rodinný dům 1
+rodom_10	Family house 10	Rodinný dům 10
+rodom_11	Family house 11	Rodinný dům 11
+rodom_12	Family house 12	Rodinný dům 12
+rodom_13	Family house 13	Rodinný dům 13
+rodom_14	Family house 14	Rodinný dům 14
+rodom_2	Family house 2	Rodinný dům 2
+rodom_3	Family house 3	Rodinný dům 3
+rodom_4	Family house 4	Rodinný dům 4
+rodom_5	Family house 5	Rodinný dům 5
+rodom_6	Family house 6	Rodinný dům 6
+rodom_7	Family house 7	Rodinný dům 7
+rodom_8	Family house 8	Rodinný dům 8
+rodom_9	Family house 9	Rodinný dům 9
