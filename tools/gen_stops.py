@@ -42,11 +42,14 @@ import bus  # noqa: E402
 import tram  # noqa: E402
 import rail  # noqa: E402
 import brno  # noqa: E402
+import olk  # noqa: E402
 sys.path.insert(0, str(HERE / "buildingrender"))
 import village  # noqa: E402
 import stations  # noqa: E402
+import stations_olk  # noqa: E402
 
-MODELS = {**metro.MODELS, **bus.MODELS, **tram.MODELS, **rail.MODELS, **brno.MODELS}
+MODELS = {**metro.MODELS, **bus.MODELS, **tram.MODELS, **rail.MODELS, **brno.MODELS, **olk.MODELS}
+BUILDINGS = {**stations.MODELS, **stations_olk.MODELS}
 TILE = core.TILE
 KEY = core.KEY
 
@@ -327,7 +330,7 @@ def make(job):
     name = obj["sprite"]
     core.STRETCH[1] = stretch or float(gen.get("stretch", spec.get("stretch", 1.0)))
     if "building" in gen:
-        sheet, views = building_sheet(stations.MODELS[gen["building"]], name)
+        sheet, views = building_sheet(BUILDINGS[gen["building"]], name)
         sheet.save(out / f"{name}.png", optimize=True)
         if prev:
             prev.mkdir(parents=True, exist_ok=True)

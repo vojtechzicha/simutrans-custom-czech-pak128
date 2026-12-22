@@ -1,0 +1,191 @@
+# Railway stations of the Olomoucký kraj (tools/stoprender/olk.py,
+# tools/buildingrender/stations_olk.py), after the list of the Olomoucký timetable session
+# of 2026-12-22 and Wikimedia Commons photographs. The roofs of Olomouc hl.n., Přerov,
+# Zábřeh and Hranice each have their uncovered platform. Long buildings are pieces in a row
+# along the track: Wing + Hall + Wing at Olomouc, Přerov and Šumperk, Hall + Old at Zábřeh,
+# Hall + Hotel at Prostějov.
+#
+# Intro years as in that list; the platform year of Hranice is one of two it gives, that of
+# Zábřeh is the hall's. Left out for want of a photo of the street side: the buildings of
+# Hranice na Moravě and Teplice nad Bečvou (still under repair).
+#
+# Sprites are generated: python tools/gen_stops.py station-rail/olk-nadrazi
+#                        [--only SPRITE] [--preview DIR]
+
+group: StationsOLK
+stretch: 1.8
+
+preview_vehicle: {sheet: ../../vehicle-rail/ceske-drahy/640/sprites/najbrt2.png, row: 0, yoff: 4}
+
+objects:
+  - id: Rail-Olomouc
+    sprite: olomouc
+    generate: {model: olk_olomouc_canopy}
+    name_en: "Olomouc hl.n. platform canopy (white steel, blue edges)"
+    name_cs: "Olomouc hl.n., zastřešení nástupiště (bílá ocel, modré hrany)"
+    card: {name: "Olomouc hl.n.", place: "Olomoucký kraj", Roof: "Canopy"}
+    fields: {level: 8, enables_pax: 1, intro_year: 2015}
+
+  - id: Rail-Olomouc-Open
+    sprite: olomouc_open
+    generate: {model: olk_olomouc_open}
+    name_en: "Olomouc hl.n. platform, uncovered"
+    name_cs: "Olomouc hl.n., nekryté nástupiště"
+    card: {name: "Olomouc hl.n.", place: "Olomoucký kraj", Roof: "No roof"}
+    fields: {level: 6, enables_pax: 1, intro_year: 2015}
+
+  - id: Rail-Prerov
+    sprite: prerov
+    generate: {model: olk_prerov_canopy}
+    name_en: "Přerov platform canopy (green cast iron)"
+    name_cs: "Přerov, zastřešení nástupiště (zelená litina)"
+    card: {name: "Přerov", place: "Olomoucký kraj", Roof: "Canopy"}
+    fields: {level: 8, enables_pax: 1, intro_year: 1893}
+
+  - id: Rail-Prerov-Open
+    sprite: prerov_open
+    generate: {model: olk_prerov_open}
+    name_en: "Přerov platform, uncovered"
+    name_cs: "Přerov, nekryté nástupiště"
+    card: {name: "Přerov", place: "Olomoucký kraj", Roof: "No roof"}
+    fields: {level: 6, enables_pax: 1, intro_year: 1893}
+
+  - id: Rail-Zabreh
+    sprite: zabreh
+    generate: {model: olk_zabreh_canopy}
+    name_en: "Zábřeh na Moravě platform canopy (cream, blue edges)"
+    name_cs: "Zábřeh na Moravě, zastřešení nástupiště (krémová, modré hrany)"
+    card: {name: "Zábřeh na Moravě", place: "Olomoucký kraj", Roof: "Canopy"}
+    fields: {level: 8, enables_pax: 1, intro_year: 2006}
+
+  - id: Rail-Zabreh-Open
+    sprite: zabreh_open
+    generate: {model: olk_zabreh_open}
+    name_en: "Zábřeh na Moravě platform, uncovered"
+    name_cs: "Zábřeh na Moravě, nekryté nástupiště"
+    card: {name: "Zábřeh na Moravě", place: "Olomoucký kraj", Roof: "No roof"}
+    fields: {level: 6, enables_pax: 1, intro_year: 2006}
+
+  - id: Rail-Hranice
+    sprite: hranice
+    generate: {model: olk_hranice_canopy}
+    name_en: "Hranice na Moravě platform canopy (brown riveted steel)"
+    name_cs: "Hranice na Moravě, zastřešení nástupiště (hnědá nýtovaná ocel)"
+    card: {name: "Hranice na Moravě", place: "Olomoucký kraj", Roof: "Canopy"}
+    fields: {level: 8, enables_pax: 1, intro_year: 1938}
+
+  - id: Rail-Hranice-Open
+    sprite: hranice_open
+    generate: {model: olk_hranice_open}
+    name_en: "Hranice na Moravě platform, uncovered"
+    name_cs: "Hranice na Moravě, nekryté nástupiště"
+    card: {name: "Hranice na Moravě", place: "Olomoucký kraj", Roof: "No roof"}
+    fields: {level: 6, enables_pax: 1, intro_year: 1938}
+
+  - id: Building-Olomouc-Hall
+    sprite: b_olomouc_hall
+    layouts: 4
+    generate: {building: olk_olomouc_hall, stretch: 1.0}
+    name_en: "Olomouc hl.n. station building, hall with the winged wheel"
+    name_cs: "Olomouc hl.n., nádražní budova, hala s okřídleným kolem"
+    card: {name: "Olomouc hl.n.", place: "Olomoucký kraj", Part: "Entrance hall"}
+    fields: {type: extension, level: 12, enables_pax: 1, intro_year: 1938}
+
+  - id: Building-Olomouc-Wing
+    sprite: b_olomouc_wing
+    layouts: 4
+    generate: {building: olk_olomouc_wing, stretch: 1.0}
+    name_en: "Olomouc hl.n. station building, wing"
+    name_cs: "Olomouc hl.n., nádražní budova, křídlo"
+    card: {name: "Olomouc hl.n.", place: "Olomoucký kraj", Part: "Wing"}
+    fields: {type: extension, level: 6, enables_pax: 1, intro_year: 1938}
+
+  - id: Building-Prerov-Hall
+    sprite: b_prerov_hall
+    layouts: 4
+    generate: {building: olk_prerov_hall, stretch: 1.1}
+    name_en: "Přerov station building, middle pavilion"
+    name_cs: "Přerov, nádražní budova, střední pavilon"
+    card: {name: "Přerov", place: "Olomoucký kraj", Part: "Entrance hall"}
+    fields: {type: extension, level: 10, enables_pax: 1, intro_year: 1893}
+
+  - id: Building-Prerov-Wing
+    sprite: b_prerov_wing
+    layouts: 4
+    generate: {building: olk_prerov_wing, stretch: 1.1}
+    name_en: "Přerov station building, wing"
+    name_cs: "Přerov, nádražní budova, křídlo"
+    card: {name: "Přerov", place: "Olomoucký kraj", Part: "Wing"}
+    fields: {type: extension, level: 5, enables_pax: 1, intro_year: 1893}
+
+  - id: Building-Zabreh-Hall
+    sprite: b_zabreh_hall
+    layouts: 4
+    generate: {building: olk_zabreh_hall, stretch: 1.2}
+    name_en: "Zábřeh na Moravě glass hall with the clock tower"
+    name_cs: "Zábřeh na Moravě, prosklená hala s hodinovou věží"
+    card: {name: "Zábřeh na Moravě", place: "Olomoucký kraj", Part: "Entrance hall"}
+    fields: {type: extension, level: 8, enables_pax: 1, intro_year: 2006}
+
+  - id: Building-Zabreh-Old
+    sprite: b_zabreh_old
+    layouts: 4
+    generate: {building: olk_zabreh_old, stretch: 1.2}
+    name_en: "Zábřeh na Moravě old station building"
+    name_cs: "Zábřeh na Moravě, stará nádražní budova"
+    card: {name: "Zábřeh na Moravě", place: "Olomoucký kraj", Part: "Main building"}
+    fields: {type: extension, level: 6, enables_pax: 1, intro_year: 1845}
+
+  - id: Building-Prostejov-Hall
+    sprite: b_prostejov_hall
+    layouts: 4
+    generate: {building: olk_prostejov_hall, stretch: 1.2}
+    name_en: "Prostějov hl.n. station building, brick hall"
+    name_cs: "Prostějov hl.n., nádražní budova, cihlová hala"
+    card: {name: "Prostějov hl.n.", place: "Olomoucký kraj", Part: "Entrance hall"}
+    fields: {type: extension, level: 10, enables_pax: 1, intro_year: 1952}
+
+  - id: Building-Prostejov-Hotel
+    sprite: b_prostejov_hotel
+    layouts: 4
+    generate: {building: olk_prostejov_hotel, stretch: 1.2}
+    name_en: "Prostějov hl.n. station building, hotel wing"
+    name_cs: "Prostějov hl.n., nádražní budova, hotelové křídlo"
+    card: {name: "Prostějov hl.n.", place: "Olomoucký kraj", Part: "Wing"}
+    fields: {type: extension, level: 6, enables_pax: 1, intro_year: 1952}
+
+  - id: Building-Sumperk-Hall
+    sprite: b_sumperk_hall
+    layouts: 4
+    generate: {building: olk_sumperk_hall, stretch: 1.2}
+    name_en: "Šumperk station building, middle pavilion"
+    name_cs: "Šumperk, nádražní budova, střední pavilon"
+    card: {name: "Šumperk", place: "Olomoucký kraj", Part: "Entrance hall"}
+    fields: {type: extension, level: 9, enables_pax: 1, intro_year: 1900}
+
+  - id: Building-Sumperk-Wing
+    sprite: b_sumperk_wing
+    layouts: 4
+    generate: {building: olk_sumperk_wing, stretch: 1.2}
+    name_en: "Šumperk station building, wing"
+    name_cs: "Šumperk, nádražní budova, křídlo"
+    card: {name: "Šumperk", place: "Olomoucký kraj", Part: "Wing"}
+    fields: {type: extension, level: 4, enables_pax: 1, intro_year: 1900}
+
+  - id: Building-Stepanov
+    sprite: b_stepanov
+    layouts: 4
+    generate: {building: olk_stepanov, stretch: 1.4}
+    name_en: "Štěpánov station building"
+    name_cs: "Štěpánov, nádražní budova"
+    card: {name: "Štěpánov", place: "Olomoucký kraj"}
+    fields: {type: extension, level: 5, enables_pax: 1, intro_year: 1857}
+
+  - id: Building-Grygov
+    sprite: b_grygov
+    layouts: 4
+    generate: {building: olk_grygov, stretch: 1.4}
+    name_en: "Grygov station building"
+    name_cs: "Grygov, nádražní budova"
+    card: {name: "Grygov", place: "Olomoucký kraj"}
+    fields: {type: extension, level: 5, enables_pax: 1, intro_year: 1899}

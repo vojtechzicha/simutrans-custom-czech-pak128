@@ -1,0 +1,47 @@
+# Bus stations of the Olomoucký kraj (tools/stoprender/olk.py), after Wikimedia Commons
+# photographs. -L is the far kerb (north or west of the road), -P the near one.
+#
+# Sprites are generated: python tools/gen_stops.py station-road/olk-terminaly
+#                        [--only SPRITE] [--preview DIR]
+
+group: StationsOLK
+stretch: 1.8
+
+preview_vehicle: {sheet: ../../vehicle-bus/iredo/crossway_le_line_12m/sprites/bilapk.png, row: 0, yoff: 0}
+
+objects:
+  - id: Bus-Sumperk-L
+    sprite: sumperk_bus-l
+    layouts: 8
+    generate: {model: olk_sumperk_bus, side: L}
+    name_en: "Šumperk bus station, planted roofs on blue steel, left side"
+    name_cs: "Autobusové nádraží Šumperk, zelené střechy na modré oceli, vlevo"
+    card: {name: "Šumperk bus station", place: "Olomoucký kraj", Side: "Left side", section: "Bus stations"}
+    fields: {level: 4, enables_pax: 1, intro_year: 2021}
+
+  - id: Bus-Sumperk-P
+    sprite: sumperk_bus-p
+    layouts: 8
+    generate: {model: olk_sumperk_bus, side: P}
+    name_en: "Šumperk bus station, planted roofs on blue steel, right side"
+    name_cs: "Autobusové nádraží Šumperk, zelené střechy na modré oceli, vpravo"
+    card: {name: "Šumperk bus station", place: "Olomoucký kraj", Side: "Right side", section: "Bus stations"}
+    fields: {level: 4, enables_pax: 1, intro_year: 2021}
+
+  - id: Bus-Prerov-L
+    sprite: prerov_bus-l
+    layouts: 8
+    generate: {model: olk_prerov_bus, side: L}
+    name_en: "Přerov bus station, white frames, blue railings, left side"
+    name_cs: "Autobusové nádraží Přerov, bílé rámy, modré zábradlí, vlevo"
+    card: {name: "Přerov bus station", place: "Olomoucký kraj", Side: "Left side", section: "Bus stations"}
+    fields: {level: 4, enables_pax: 1, intro_year: 2009}
+
+  - id: Bus-Prerov-P
+    sprite: prerov_bus-p
+    layouts: 8
+    generate: {model: olk_prerov_bus, side: P}
+    name_en: "Přerov bus station, white frames, blue railings, right side"
+    name_cs: "Autobusové nádraží Přerov, bílé rámy, modré zábradlí, vpravo"
+    card: {name: "Přerov bus station", place: "Olomoucký kraj", Side: "Right side", section: "Bus stations"}
+    fields: {level: 4, enables_pax: 1, intro_year: 2009}

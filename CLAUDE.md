@@ -577,6 +577,15 @@ A station whose every platform tile has a roof is wrong: real roofs end after a 
 
 **Seeing a stop in the game** takes a second with the fork's harness. Make a scratch work dir with links to the game's `config`, `text`, `font`, `themes` and to the installed `pak128.cs`, a copy of `../simutrans-122.0/tests/simuconf.tab`, and the freshly built paks in `addons/pak128.cs/`. Then run `../simutrans-122.0/build/default/sim -use_workdir -singleuser -objects pak128.cs/ -nosound -nomidi -addons -forktest SCRIPT` with `SDL_VIDEODRIVER=dummy`. The script uses `newworld`, `track`, `stations NAME X0 X1 Y`, `station NAME X Y` (extensions too), `run 400` (or the buildings show as building sites) and `snap X Y 2 FILE.bmp`.
 
+### Olomoucký kraj (`station-*/olk-*`)
+
+`group: StationsOLK` (`-rail`, `-road`, `-tram`), made on 2026-12-22 from the Olomoucký timetable session's list (`stations.md` in its registers folder) and Wikimedia Commons photographs. Models are in `tools/stoprender/olk.py` (platforms on `brno.v_canopy`, bus stations, the tram stop) and `tools/buildingrender/stations_olk.py`.
+
+- **Platforms** with their open partners: Olomouc hl.n., Přerov, Zábřeh na Moravě, Hranice na Moravě.
+- **Buildings**: Olomouc hl.n. and Přerov and Šumperk (Wing + Hall + Wing), Zábřeh (Hall with the glass clock tower + Old), Prostějov hl.n. (Hall + Hotel), Štěpánov, Grygov. `flat_roof` lays the grey sheet inside a flat roof's edging; without it the whole roof takes the colour of the `gutter`.
+- **Bus stations** Šumperk and Přerov (`-L` / `-P`), the tram stop Olomouc, Hlavní nádraží.
+- **Left out** for want of a photo of the street side: the buildings of Hranice and Teplice nad Bečvou, the Prostějov terminal Újezd.
+
 ### Bus layover bays (`station-road/odstavne-stani/`)
 
 `VZ-Stations-road.pak` holds three road stops where buses wait out their layover beside the road: `BusLayover-DeadEnd` (`layover=3`, 4 layouts in stock terminal order, two bays at ±0.25 tile and a paved turning area), `BusLayover-OneSide` (`layover=1`, 4 layouts: N-S bays east, E-W bays north, N-S bays west, E-W bays south, two bays at 0.275 / 0.415) and `BusLayover-BothSides` (`layover=2`, 2 layouts, bays at ±0.40). An object sets `layouts:` in station.yaml when it has fewer than 16. The `layover` key exists only in the simutrans-122.0 fork, so the set is `makeobj: fork`; installed since 2026-10-10 with fork exe d2dd317. The engine parks buses at these bay centres (map frame, tile units from the road centre line; native asphalt ±0.335, lanes ±0.135), so keep `tools/gen_layover.py` and the engine in step. Regenerate with `python tools/gen_layover.py station-road/odstavne-stani`.
