@@ -1125,6 +1125,11 @@ LIVERY = {
     "valmezcervena": (None, "red, VALMEZ", "červená, VALMEZ"),
     "poulickacervena": (None, "Poulička red", "Poulička červená"),
     "kromerizcervenobila": (None, "red-white", "červeno-bílá"),
+    "kromerizbilocervena": (None, "white-red", "bílo-červená"),
+    "stibsedohneda": (None, "STIB grey-brown metallic", "STIB šedo-hnědá metalíza"),
+    "ekobus": (None, "white with green-blue graphics, Ekobus", "bílá se zeleno-modrou grafikou, Ekobus"),
+    "zelena-sor": ("zlk-zelena-sor", "green", "zelená"),
+    "retrobus-le": ("retrobus-le", "RETROBUS yellow-black", "RETROBUS žluto-černá"),
 }
 
 
@@ -1449,6 +1454,11 @@ FAMILIES = {
         rows={"bila": citywide_suburban_15m}, copyright="VTPsim",
         sprite="VTPsim's pak128.cs Citywide LE 15M suburban (frozen in\ntools/busrender/src/odis/) ported and "
                "repainted by tools/busrender/idsjmk.py."),
+    "idsok/irisbus_crossway_le_12m": fam(IDSOK, "Irisbus_Crossway_LE_12M", "Irisbus Crossway LE 12M",
+        "iredo/irisbus_crossway_le_12m", [("retrobuszluta", "RETROBUS", "retrobus-le")],
+        "Irisbus Crossway LE 12M, doors 1-2-0: RETROBUS 7M9 29000 (2013, ex Slovak Lines), yellow\n"
+        "and black since its rebuild of September 2024, when it also got the front of the newer\n"
+        "Iveco Crossway, as drawn (/vuz/106841).", coach(Z.TqmLE12)),
     "idsok/crossway_le_line_13m": fam(IDSOK, "Crossway_LE_Line_13M", "Iveco Crossway LE LINE 13M",
         "pid/crossway_le_line_13m", [("bila", "ARRIVA autobusy", "bila-idsok")],
         "Iveco Crossway LE LINE 13M, tag axle: 3 of ARRIVA autobusy, Olomouc, lines 340, 343 and 351\n"
@@ -1588,12 +1598,12 @@ FAMILIES = {
         "Zlín, line 153, white.", coach(R.CrosswayLine108)),
     "idzk/sor_cn_12": fam(IDZK, "SOR_CN_12", "SOR CN 12", "iredo/sor_cn_12",
         [("arrivatyrkysova", "ARRIVA autobusy"), ("krodosmodrobila", "Z-Group bus"),
-         ("zelena", "Z-Group bus", "zelena-zlk")],
+         ("zelena", "Z-Group bus", "zelena-sor")],
         "SOR CN 12 low-entry interurban, drawn on the CN 12,3 body as in VZ-IREDO: ARRIVA autobusy\n"
         "5E8 2841, Zlín, lines 180 and 442, in the turquoise-cream with the yellow stripe that it\n"
         "brought from Pardubický kraj; 5 of Z-Group bus, Kroměříž, in the blue-white of KRODOS BUS\n"
-        "(5Z4 3912, /vuz/46825) and 4 of Z-Group's Kopřivnice garage in green (3K7 4799, by the\n"
-        "register; the green as on the operator's Crossways).", coach(M.SorCN)),
+        "(5Z4 3912, /vuz/46825) and 4 of Z-Group's Kopřivnice garage in the green of\n"
+        "their years in Ústecký kraj, without its graphics (3K7 4799, /vuz/50262).", coach(M.SorCN)),
     # the kraj's town buses (zlk.py)
     "mhd-vsetin/sor_nbg_12": fam(VSETIN, "SOR_NBG_12", "SOR NBG 12", "dpmb/sor_nbg_12",
         [("valassko", "Z-Group bus")],
@@ -1631,6 +1641,33 @@ FAMILIES = {
         rows={"poulickacervena": Z.man_rule(Z.PoulickaMan, 7)}, role=MIDI,
         sprite="original box-model render (vojtechzicha): praha_man.LionsCity10E painted by zlk.py;\n"
                "regenerate with tools/busrender/idsjmk.py."),
+    "mhd-kromeriz/lions_city_12e": fam(KROMERIZ, "Lions_City_12E", "MAN Lion's City 12E",
+        "idsjmk/lions_city_12c_hybrid", [("kromerizbilocervena", "Kroměřížské technické služby")],
+        "MAN Lion's City 12E (NL 326, battery-electric), doors 2-2-2: 2 of 4 planned of Kroměřížské\n"
+        "technické služby since May 2026, the town livery (EL6 48FJ, /vuz/148710). Capacity as the\n"
+        "12C hybrid.",
+        rows={"kromerizbilocervena": Z.man_centred(Z.Kromeriz12E)}, intro=2020, cost=950000,
+        weight=13, runningcost=20, engine_type="battery", power=240, smoke=None,
+        sprite="original box-model render (vojtechzicha): class Kromeriz12E of\n"
+               "tools/busrender/zlk.py on the boxes of praha_man.py; regenerate with tools/busrender/idsjmk.py."),
+    "mhd-kromeriz/lions_city_12c_hybrid": fam(KROMERIZ, "Lions_City_12C_Hybrid",
+        "MAN Lion's City 12C EfficientHybrid", "idsjmk/lions_city_12c_hybrid",
+        [("kromerizbilocervena", "Kroměřížské technické služby")],
+        "MAN Lion's City 12C EfficientHybrid (NL 330), doors 2-2-2: 2 of Kroměřížské technické\n"
+        "služby (2024) in the town livery (7Z6 8808 before its advert wrap, /vuz/118799; both\n"
+        "carry one now, which gets no object).",
+        rows={"kromerizbilocervena": Z.man_centred(Z.KromerizHybrid)},
+        sprite="original box-model render (vojtechzicha): class KromerizHybrid of\n"
+               "tools/busrender/zlk.py on the boxes of praha_man.py; regenerate with tools/busrender/idsjmk.py."),
+    "mhd-kromeriz/volvo_7900_hybrid": fam(KROMERIZ, "Volvo_7900_Hybrid", "Volvo 7900 Hybrid",
+        "idsjmk/lions_city_12c_hybrid", [("stibsedohneda", "Kroměřížské technické služby")],
+        "Volvo 7900 LH hybrid, doors 2-2-2, 34 + 63 places, Volvo D5K 177 kW: 2 of Kroměřížské\n"
+        "technické služby since 2021. They never wore the town livery: both carry adverts over the\n"
+        "grey-brown metallic of STIB Brussels, which shows between two wraps (4SZ 3292, /vuz/94474,\n"
+        "photo of 5 May 2023).",
+        rows={"stibsedohneda": Z.man_centred(Z.Volvo7900H)}, intro=2013, payload=97, power=177,
+        sprite="original box-model render (vojtechzicha): class Volvo7900H of\n"
+               "tools/busrender/zlk.py on the boxes of praha_man.py; regenerate with tools/busrender/idsjmk.py."),
     "mhd-kromeriz/urbanway_12m_cng": fam(KROMERIZ, "Urbanway_12M_CNG", "Iveco Urbanway 12M CNG",
         "iredo/urbanway_12m_cng", [("kromerizcervenobila", "Kroměřížské technické služby")],
         "Iveco Urbanway 12M CNG, doors 2-2-2: 5 of Kroměřížské technické služby in the town livery,\n"
@@ -1649,13 +1686,11 @@ FAMILIES = {
     "idzk/crossway_le_line_14_5m": fam(IDZK, "Crossway_LE_Line_14_5M", "Iveco Crossway LE LINE 14,5M",
         "pid/crossway_le_line_14_5m", [("tqmzluta", "TQM - holding")],
         "Iveco Crossway LE LINE 14,5M, three axles: 4 of TQM - holding, Rožnov pod Radhoštěm,\n"
-        "lines 120 and 979 (1TX 9350), yellow; the paint as on the LE LINE 12M, no photo of this\n"
-        "length seen.", coach(M.CrosswayLELine145)),
+        "lines 120 and 979 (1TX 9350, /vuz/95137), yellow, doors 1-2-0.", coach(Z.TqmLE145)),
     "idzk/crossway_le_line_10_8m": fam(IDZK, "Crossway_LE_Line_10_8M", "Iveco Crossway LE LINE 10,8M",
         "pid/crossway_le_line_10_8m", [("tqmzluta", "TQM - holding")],
-        "Iveco Crossway LE LINE 10,8M: 2 of TQM - holding, Valašské Meziříčí, line 630 (9T7 1465),\n"
-        "yellow; the paint as on the LE LINE 12M, no photo of this length seen.",
-        coach(M.CrosswayLELine108)),
+        "Iveco Crossway LE LINE 10,8M: 2 of TQM - holding, Valašské Meziříčí, line 630 (9T7 1465,\n"
+        "/vuz/55546), yellow, doors 1-2-0.", coach(Z.TqmLE108)),
     "idzk/crossway_le_line_13m": fam(IDZK, "Crossway_LE_Line_13M", "Iveco Crossway LE LINE 13M",
         "pid/crossway_le_line_13m", [("zelena", "Z-Group bus", "zelena-zlk")],
         "Iveco Crossway LE LINE 13M, tag axle: 14 of Z-Group bus (Kroměříž, Vsetín, Holešov; ex\n"
@@ -1668,6 +1703,14 @@ FAMILIES = {
         "iredo/irisbus_crossway_le_12m", [("krodosmodrobila", "Z-Group bus")],
         "Irisbus Crossway LE 12M: 4 of Z-Group bus, Kroměříž, still in the blue-white of KRODOS\n"
         "BUS (4Z6 7697, /vuz/30666).", coach(M.IrisbusCrosswayLE)),
+    "idzk/lions_city_nl273_cng": fam(IDZK, "Lions_City_NL273_CNG", "MAN NL 273 Lion's City CNG",
+        "brno/lions_city_nl283", [("ekobus", "ČSAD BUS Uherské Hradiště")],
+        "MAN NL 273 Lion's City CNG (E 2876, 200 kW; engine_type diesel, no smoke), doors 2-2-2: 2\n"
+        "of ČSAD BUS Uherské Hradiště, line 374, in the operator's Ekobus graphics (6Z1 4804,\n"
+        "/vuz/72974).",
+        rows={"ekobus": Z.man_centred(Z.EkobusMan)}, intro=2007, power=200, smoke=None,
+        sprite="original box-model render (vojtechzicha): class EkobusMan of\n"
+               "tools/busrender/zlk.py on the boxes of praha_man.py; regenerate with tools/busrender/idsjmk.py."),
     "idzk/lions_coach_l": fam(IDZK, "Lions_Coach_L", "MAN Lion's Coach L", "odis/lions_coach_l",
         [("bila", "BOBOSPED")],
         "MAN RHC 444 Lion's Coach L, 13.9 m, tag axle: BOBOSPED BUS B0B04 (2015) on line 802\n"

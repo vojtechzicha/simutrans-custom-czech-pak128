@@ -48,8 +48,9 @@ class Paint(M.Livery):
 class Tqm(Paint):
     """TQM - holding: yellow all over with the A/C, a red and a blue stripe leaning
     backwards across the lower side between the axles (their foot right behind the front
-    wheel) and smaller ones on the nose; rear plain yellow, white displays. Crossway LE LINE
-    12M 1TX 9346 (/vuz/95950); the right side isn't on that photo and follows the left."""
+    wheel) and smaller ones on the nose under the windscreen; rear plain yellow, white
+    displays. Crossway LE LINE 12M 1TX 9346 (/vuz/95950), 14,5M 1TX 9350 (/vuz/95137), 10,8M
+    9T7 1465 (/vuz/55546); no photo shows the right side, it follows the left."""
     slug = "tqmzluta"
     YEL = (0xF3, 0xC8, 0x08)
     RED = (0xDE, 0x26, 0x20)
@@ -70,7 +71,7 @@ class Tqm(Paint):
         return self.BLUE if w + 0.25 <= a < 2 * w + 0.25 else None
 
     def front(self, bus, v, k):
-        if not 1 <= k <= 4 or lamp_or_plate(bus, v, k):
+        if not 3 <= k <= 4:
             return None
         a = -v + 0.30 - 0.24 * (k - 2)                      # leaning up to the vehicle's left
         return self.RED if 0 <= a < 0.42 else self.BLUE if 0.62 <= a < 1.04 else None
@@ -160,12 +161,49 @@ class Idzk(Paint):
         return None
 
 
-class TqmLE12(M.CrosswayLELine):
-    """Iveco Crossway LE LINE 12M with the single front door, 1-2-0 (TQM)"""
-    DOORS = ((0.32, 1.10, "le"), (5.10, 6.30, "le"))
+class DukZelenaSor(Zelena):
+    """the green SOR CN 12 of Z-Group (3K7 4799 / 4811 / 4807, /vuz/50262): the darker green of
+    Doprava Ústeckého kraje, where they ran until 12/2023, without its graphics"""
+    slug = "zlk-zelena-sor"
+    body = (0x44, 0xAE, 0x48)
+    roof = (0x54, 0xBC, 0x56)
+    ac = (0x54, 0xBC, 0x56)
+    seam = (0x36, 0x90, 0x3A)
 
 
-for _lv in (Tqm, Zelena, Krodos, Rvs, Idzk):
+class RetrobusLE(Paint):
+    """RETROBUS yellow-black on its low-entry Crossway 7M9 29000 (/vuz/106841, photo of 12
+    September 2026): orange-yellow, the black of the glazing hanging two rows lower between
+    the axles and behind the rear one, a black panel under the windscreen, yellow rear"""
+    slug = "retrobus-le"
+    YEL = (0xF6, 0xA8, 0x1C)
+    body = YEL
+    roof = (0xFA, 0xB2, 0x2C)
+    ac = (0xFA, 0xB2, 0x2C)
+    seam = (0xD2, 0x8C, 0x12)
+
+    def side(self, bus, x, k, right):
+        b0 = sill(bus, x)
+        a0, a1 = bus.axles[0], bus.axles[-1]
+        if b0 - 2 <= k < b0 and (a0 + 0.95 < x < a1 - 0.80 or a1 + 0.80 < x < bus.real_len - 0.45):
+            return BLACK
+        return None
+
+    def front(self, bus, v, k):
+        return BLACK if k == 4 else None
+
+
+def single_front_door(cls):
+    """a Crossway body with the single front door, 1-2-0"""
+    return type(cls.__name__ + "One", (cls,), {"DOORS": ((0.32, 1.10, "le"),) + cls.DOORS[1:],
+                                               "__doc__": cls.__doc__})
+
+
+TqmLE12, TqmLE108, TqmLE145 = (single_front_door(c) for c in
+                               (M.CrosswayLELine, M.CrosswayLELine108, M.CrosswayLELine145))
+
+
+for _lv in (Tqm, Zelena, DukZelenaSor, RetrobusLE, Krodos, Rvs, Idzk):
     M.LIVERIES[_lv.slug] = _lv
 
 
@@ -325,6 +363,209 @@ class PoulickaMan(Poulicka, PM.LionsCity10E):
         if h < self.SKIRT + ph and arch > 0.85 and self.tick(u, pu):
             return PM.rgb(PM.BLACK)
         return None
+
+
+# ====================================================================== Kroměříž (praha_man.py)
+K_RED = ramp((0xDE, 0x2C, 0x26))
+K_WHITE = ramp((0xF6, 0xF6, 0xF4))
+
+
+class KromerizMan:
+    """mixin for the town livery of Kroměříž on the MANs (12E EL6 48FJ, /vuz/148710; 12C 7Z6
+    8808 before its wrap, /vuz/118799): the black of the glazing reaches down to a white line
+    that climbs over the wheels, a red skirt, white pillars and roof edge, the silver-white
+    slash behind the cab, a black face over the red bumper"""
+    reds = []
+
+    def c(self, pal, face):
+        if any(pal is p for p in (PM.RED_A, PM.RED_A_SK)):
+            return super().c(K_RED, face)
+        return super().c(K_WHITE if any(pal is p for p in (PM.GREY, PM.GREY_SK)) else pal, face)
+
+    @property
+    def disp(self):
+        return PM.AMBER
+
+    def skirt_pal(self, u, right):
+        return K_RED
+
+    def band_extra(self, face, u, h, pu, ph, right):
+        if abs(u - 2.05 - (h - 1.2) * 0.30) < pu * 0.6 and not (right and PM.any_in(u, self.doors_r)):
+            return super().c(PM.WHITE, face)
+        return super().band_extra(face, u, h, pu, ph, right)
+
+    def lower_extra(self, face, u, h, pu, ph, right):
+        if right and PM.any_in(u, self.doors_r):
+            return None
+        if h < self.SKIRT + 2 * ph:
+            return self.c(PM.RED_A, face)
+        if h < self.SKIRT + 3 * ph or min(abs(u - a) for a in self.axles) < 0.85:
+            return self.c(PM.GREY, face)
+        return PM.rgb(PM.BLACK)
+
+    def front_corner(self, face, u, h, pu, ph, right):
+        return self.c(PM.RED_A if h < self.SKIRT + 2 * ph else PM.GREY, face) if h >= self.SKIRT else None
+
+    rear_corner = front_corner
+
+    def front(self, face, v, h, pv, ph):
+        c = super().front(face, v, h, pv, ph)
+        if c is not None and self.SKIRT <= h < self.SKIRT + ph:
+            return self.c(PM.RED_A, face)
+        if c == self.c(PM.RED_A, face):
+            return PM.rgb(PM.BLACK)                         # no PID blocks: the black face
+        return c
+
+    def rear(self, face, v, h, pv, ph):
+        c = super().rear(face, v, h, pv, ph)
+        if c is None or c == PM.rgb(PM.TAIL):
+            return c
+        if h < self.SKIRT + 2 * ph:
+            return self.c(PM.RED_A, face)
+        return self.c(PM.GREY, face) if c == self.c(PM.RED_A, face) else c
+
+
+class KromerizHybrid(KromerizMan, PM.Hybrid):
+    """MAN NL 330 Lion's City 12C EfficientHybrid"""
+
+
+class LionsCity12E(PM.NewGen):
+    """MAN Lion's City 12 E (NL 326): the 12C body with the battery housing along the whole
+    roof, the A/C on its rear half, no engine tower"""
+    louvre = (99, 99)
+    hatches = []
+
+    def __init__(self, view, livery="A", variant=None):
+        super().__init__(view, livery, variant)
+        self.roof_parts = [dict(kind="fair", u0=0.25, u1=11.90, inset=0.0, h0=0.0, h1=0.28),
+                           dict(kind="ac", u0=8.10, u1=10.40, inset=0.45, h0=0.28, h1=0.40)]
+
+
+class Kromeriz12E(KromerizMan, LionsCity12E):
+    pass
+
+
+# ---------------------------------------------------------------- Volvo 7900 hybrid
+V_GREY = ramp((0x9C, 0xA4, 0xAE))
+V_COPPER = ramp((0xC4, 0x5C, 0x2A))
+
+
+class Volvo7900H(PM.CitaroC2):
+    """Volvo 7900 LH hybrid of Kroměříž (4SZ 3292, /vuz/94474, photo of 5 May 2023) in the
+    grey-brown metallic of STIB Brussels, its own paint under the adverts: the tall
+    windscreen in a black surround, the grey nose with the black grille between lamps sunk
+    into copper corners, the copper skirt breaking up in streaks, tall roof housings at both
+    ends with the lower roof between them"""
+    L = 12.08
+    axles = [2.72, 8.67]
+    doors_r = [(0.28, 1.55), (5.85, 7.10), (9.70, 10.95)]
+    posts_r = [3.05, 4.45, 8.25, 11.30]
+    posts_l = [1.50, 3.00, 4.50, 6.00, 7.50, 9.00, 10.50]
+    reds = []
+    sidedisp = (2.00, 3.20)
+    hatches = []
+    louvre = (10.60, 11.90)
+
+    def __init__(self, view, livery="A", variant=None):
+        super().__init__(view, livery, variant)
+        self.roof_parts = [dict(kind="fair", u0=0.20, u1=3.40, inset=0.12, h0=0.0, h1=0.36),
+                           dict(kind="fair", u0=3.40, u1=7.80, inset=0.35, h0=0.0, h1=0.12),
+                           dict(kind="fair", u0=7.80, u1=11.95, inset=0.12, h0=0.0, h1=0.28)]
+
+    def c(self, pal, face):
+        grey = any(pal is p for p in (PM.GREY, PM.GREY_SK, PM.RED_A, PM.RED_A_SK, PM.AC_A))
+        return super().c(V_GREY if grey else pal, face)
+
+    def skirt_pal(self, u, right):
+        return V_COPPER
+
+    def copper(self, face):
+        return super().c(V_COPPER, face)
+
+    def lower_extra(self, face, u, h, pu, ph, right):
+        if right and PM.any_in(u, self.doors_r):
+            return None
+        if h < self.SKIRT + ph or (h < self.SKIRT + 2 * ph and int(u / pu) % 6 not in (2, 3)):
+            return self.copper(face)
+        return None
+
+    def front(self, face, v, h, pv, ph):
+        c = super().front(face, v, h, pv, ph)
+        if c is None or h >= 1.00:
+            return c
+        if c == PM.rgb(PM.HEAD):
+            return c
+        if h < self.SKIRT + ph or (h < 0.80 and abs(v - self.W / 2) > 0.80):
+            return self.copper(face)
+        return PM.rgb(PM.BLACK) if h < 0.80 else self.c(PM.GREY, face)
+
+    def rear(self, face, v, h, pv, ph):
+        c = super().rear(face, v, h, pv, ph)
+        if c is None or c == PM.rgb(PM.TAIL) or h >= self.SKIRT + 2 * ph:
+            return c
+        return self.copper(face)
+
+
+# ---------------------------------------------------------------- Ekobus
+EKO_GREEN = 0x86BA2C
+EKO_DARK = 0x2F8C34
+EKO_BLUE = 0x5CB4E2
+
+
+class EkobusMan(PM.OldGen):
+    """MAN NL 273 Lion's City CNG of ČSAD BUS Uherské Hradiště (6Z1 4804, /vuz/72974, photo of
+    20 August 2020), "Ekobus, modro-zelená grafika": white, the green ekobus label under the
+    windows behind the front wheel, the light blue field with a dark green wave from there to
+    the rear corner, a blue ring before the rear wheel, the same label and wave across the
+    rear; the long CNG housing on the roof. A fleet graphic of the operator, no paid advert."""
+    reds = []
+
+    def __init__(self, view, livery="A", variant=None):
+        super().__init__(view, livery, variant)
+        self.roof_parts = [dict(kind="fair", u0=1.80, u1=7.00, inset=0.22, h0=0.0, h1=0.42),
+                           dict(kind="ac", u0=7.60, u1=10.20, inset=0.30, h0=0.0, h1=0.20)]
+
+    def logos(self):
+        return []
+
+    def c(self, pal, face):
+        body = any(pal is p for p in (PM.GREY, PM.GREY_SK, PM.RED_A, PM.RED_A_SK, PM.AC_A))
+        return super().c(PM.WHITE if body else pal, face)
+
+    def lower_extra(self, face, u, h, pu, ph, right):
+        if right and PM.any_in(u, self.doors_r):
+            return None
+        g = super().lower_extra(face, u, h, pu, ph, right)
+        row = int((h - self.SKIRT) / ph)                    # 0 the lowest of the four rows
+        if g is not None:
+            return g
+        if 3.0 <= u < 5.6 and row >= 2:
+            white = row == 2 and 3.3 <= u < 5.3 and int(u / pu) % 4 != 3
+            return self.c(PM.WHITE, face) if white else PM.rgb(EKO_GREEN)
+        wave = {0: (5.9, 6.6), 1: (6.4, 7.6), 2: (7.4, 8.6), 3: (8.4, 10.0)}.get(row)
+        if wave and wave[0] <= u < wave[1]:
+            return PM.rgb(EKO_DARK)
+        if u >= 5.6 and (row >= 3 or (row == 2 and u < 10.6)):
+            return PM.rgb(EKO_BLUE)
+        if row <= 1 and 4.9 <= u < 6.4 and not 5.3 <= u < 5.7:
+            return PM.rgb(EKO_BLUE)                         # the ring
+        return None
+
+    def rear(self, face, v, h, pv, ph):
+        c = super().rear(face, v, h, pv, ph)
+        if c != self.c(PM.GREY, face) or h >= 1.72:
+            return c
+        if h >= 1.72 - 2 * ph:
+            return PM.rgb(EKO_GREEN)
+        return PM.rgb(EKO_BLUE) if h >= 1.72 - 3.2 * ph else c
+
+
+def man_centred(cls):
+    """the rows of a 12 m praha_man.py body on the native lane, as idsjmk.man_rows"""
+    def build():
+        row = PM.build_row(cls, "A", PM.V12 if issubclass(cls, PM.NewGen) else None, label=cls.__name__)
+        return [[np.array(t)[:, :, :3].copy() for t in row]]
+    return build
 
 
 def man_rule(cls, length):
