@@ -46,6 +46,7 @@ import brno  # noqa: E402
 import olk  # noqa: E402
 import pak  # noqa: E402
 import pak_road  # noqa: E402
+import iredo_road  # noqa: E402
 import stc  # noqa: E402
 sys.path.insert(0, str(HERE / "buildingrender"))
 import village  # noqa: E402
@@ -55,7 +56,7 @@ import stations_pak  # noqa: E402
 import stations_stc  # noqa: E402
 import stations_praha  # noqa: E402
 
-MODELS = {**metro.MODELS, **metro_ug.MODELS, **bus.MODELS, **tram.MODELS, **rail.MODELS, **brno.MODELS, **olk.MODELS, **pak.MODELS, **pak_road.MODELS, **stc.MODELS}
+MODELS = {**metro.MODELS, **metro_ug.MODELS, **bus.MODELS, **tram.MODELS, **rail.MODELS, **brno.MODELS, **olk.MODELS, **pak.MODELS, **pak_road.MODELS, **iredo_road.MODELS, **stc.MODELS}
 BUILDINGS = {**stations.MODELS, **stations_olk.MODELS, **stations_pak.MODELS, **stations_stc.MODELS, **stations_praha.MODELS}
 TILE = core.TILE
 KEY = core.KEY

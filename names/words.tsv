@@ -146,6 +146,7 @@ Fanta hall, right	Fantova hala, pravá část
 Fenced loading yard	Oplocený nákladový dvůr
 Field track	Polní cesta
 Flat canopy	Plochá střecha
+Flat glass	Skleněný, plochá střecha
 For freight	Pro náklad
 For passengers	Pro cestující
 Freight line track 85 km/h	Trať pro nákladní provoz 85 km/h
@@ -171,10 +172,12 @@ Grass taxiway	Travnatá pojezdová dráha
 Gravel road	Štěrková cesta
 Gravel, Sudop edge	Štěrk, hrana Sudop
 Green light	Zelené světlo
+Green name plate	Zelená tabule s názvem
 Grey IDS stop	Šedá zastávka IDS
 Grey catenary	Šedé trakční vedení
 Grey city transport stop	Šedá zastávka MHD
 Grey pole	Šedý sloupek
+Ground	Povrch
 Ground power supply (APS)	Napájení ze země (APS)
 Grygov	Grygov
 Hairpin stop post	Vlásenkový označník
@@ -193,6 +196,7 @@ Hlinsko v Čechách	Hlinsko v Čechách
 Hlubočepy	Hlubočepy
 Hodonín bus station	Autobusové nádraží Hodonín
 Housing estate pavement	Sídlištní chodník
+Hradec Králové city stop	Zastávka MHD Hradec Králové
 Hranice na Moravě	Hranice na Moravě
 ICOM	ICOM
 Industrial siding in the road 30 km/h	Železniční vlečka ve vozovce 30 km/h
@@ -221,6 +225,7 @@ Large passenger terminal of 1930	Velká odbavovací hala z roku 1930
 Large passenger terminal of 1950	Velká odbavovací hala z roku 1950
 Large round station hall	Velká kruhová nádražní hala
 Large street signs	Velké směrové tabule
+Leaning timber hut	Bouda se šikmými stěnami
 Lednice	Lednice
 Left side	Levá strana
 Letohrad	Letohrad
@@ -259,6 +264,7 @@ Main block	Hlavní blok
 Main building	Hlavní budova
 Main line track 130 km/h	Trať pro koridor 130 km/h
 Main signal	Hlavní návěstidlo
+Masonry hut	Zděná čekárna
 Medium	Střední
 Metro Anděl	Metro Anděl
 Metro Dejvická	Metro Dejvická
@@ -379,6 +385,7 @@ Old shelter	Starý přístřešek
 Old times	Stará
 Old tram track in the road	Stará tramvajová trať ve vozovce
 Older drawing	Starší kresba
+Older village stop	Starší zastávka na vsi
 Olomouc bus station	Autobusové nádraží Olomouc
 Olomouc bus station building	Budova autobusového nádraží Olomouc
 Olomouc hl.n.	Olomouc hl.n.
@@ -392,6 +399,7 @@ One-way runway sign	Jednosměrná značka pro ranveje
 One-way signal	Jednosměrné návěstidlo
 One-way taxiway	Jednosměrná pojezdová dráha
 Opatov	Opatov
+Open plastered	Otevřený omítnutý
 Open platform	Volné nástupiště
 Open shelter	Otevřený přístřešek
 Orange tiled ground	Oranžová dlažba
@@ -488,6 +496,7 @@ Road depot	Silniční depo
 Roof	Zastřešení
 Rotunda	Rotunda
 Roundabout	Kruhový objezd
+Rounded roof	Zaoblená střecha
 Rubber panels	Pryžové panely
 Rudoltice v Čechách	Rudoltice v Čechách
 Runway markings and lights	Značení a světla dráhy
@@ -585,6 +594,8 @@ Terminal of the 1950s	Terminál z 50. let
 Third rail	Přívodní kolejnice
 Three arms	Tři ramena
 Three aspects	Tři návěsti
+Tilted roof	Zvednutá střecha
+Timber cabin	Dřevěná chatka
 Toll gate	Mýtnice
 Tower	Věž
 Track 100 km/h	Železniční trať 100 km/h
@@ -622,7 +633,9 @@ Transrapid track	Trať Transrapid
 Trolleybus masts without wire	Trolejbusové stožáry bez trolejí
 Trolleybus wire	Trolejbusové vedení
 Trolleybus wire, crossed spans	Trolejové vedení s křížovými převěsy
+Two arches	Dva oblouky
 Two aspects	Dvě návěsti
+Two-legged arch	Dvounohý oblouk
 Two-storey Czech station	Patrová česká stanice
 Uncovered	Bez krytu
 Underground maglev station	Podzemní stanice maglevu
@@ -633,9 +646,12 @@ Unpainted	Bez barvy
 Use	Určení
 Variant	Varianta
 Vault	Klenba
+Verge	Tráva
 Victorian station	Viktoriánská stanice
 Village platform	Vesnické nástupiště
 Village station building	Vesnická nádražní budova
+Village stop, Královéhradecký kraj	Zastávka na vsi, Královéhradecký kraj
+Village stop, Pardubický kraj	Zastávka na vsi, Pardubický kraj
 Vltavská	Vltavská
 Výstaviště, main entrance	Výstaviště, hlavní vstup
 Waiting hall	Čekárna
@@ -661,6 +677,7 @@ Wooden masts	Dřevěné stožáry
 Wooden planks	Dřevěná prkna
 Wooden platform	Dřevěné nástupiště
 Wooden station building	Dřevěná nádražní budova
+Yellow hoop	Žlutá hůl
 Yellow light	Žluté světlo
 Yellow lines	Žluté čáry
 Yellow ČSAD stop	Žlutá zastávka ČSAD

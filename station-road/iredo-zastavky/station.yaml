@@ -1,0 +1,699 @@
+# The ordinary road stops of the IREDO area, Královéhradecký and Pardubický kraj
+# (tools/stoprender/iredo_road.py), after the list of the Hradec timetable session of 2026-12-22
+# (stations_regular_bus.md, 200 stops looked at): the round sign of each kraj alone, in the verge or on
+# paving, and with nine kinds of village shelter; the stop of Hradec Králové's city transport; the two
+# older tube posts. -L is the far kerb (north or west of the road), -P the near one, -BS has the shelter on
+# the far kerb and the sign alone on the other.
+#
+# Sprites are generated: python tools/gen_stops.py station-road/iredo-zastavky
+#                        [--only SPRITE] [--preview DIR]
+
+group: StationsIREDO
+stretch: 1.8
+
+preview_vehicle: {sheet: ../../vehicle-bus/iredo/crossway_le_line_12m/sprites/bilapk.png, row: 0, yoff: 0}
+
+objects:
+  - id: Stop-KHK-Sign-Verge-L
+    sprite: khk_verge-l
+    layouts: 8
+    generate: {model: ired_khk_verge, side: L}
+    name_en: "Village stop, Královéhradecký kraj, sign in the verge, left side"
+    name_cs: "Zastávka na vsi, Královéhradecký kraj, označník v trávě, vlevo"
+    card: {name: "Village stop, Královéhradecký kraj", place: "Královéhradecký kraj", Side: "Left side", Shelter: "Post only", Ground: "Verge"}
+    fields: {level: 1, enables_pax: 1, intro_year: 2021}
+
+  - id: Stop-KHK-Sign-Verge-P
+    sprite: khk_verge-p
+    layouts: 8
+    generate: {model: ired_khk_verge, side: P}
+    name_en: "Village stop, Královéhradecký kraj, sign in the verge, right side"
+    name_cs: "Zastávka na vsi, Královéhradecký kraj, označník v trávě, vpravo"
+    card: {name: "Village stop, Královéhradecký kraj", place: "Královéhradecký kraj", Side: "Right side", Shelter: "Post only", Ground: "Verge"}
+    fields: {level: 1, enables_pax: 1, intro_year: 2021}
+
+  - id: Stop-KHK-Sign-Verge-BS
+    sprite: khk_verge-bs
+    layouts: 8
+    generate: {model: ired_khk_verge_bs, side: L}
+    name_en: "Village stop, Královéhradecký kraj, sign in the verge, both sides"
+    name_cs: "Zastávka na vsi, Královéhradecký kraj, označník v trávě, obě strany"
+    card: {name: "Village stop, Královéhradecký kraj", place: "Královéhradecký kraj", Side: "Both sides", Shelter: "Post only", Ground: "Verge"}
+    fields: {level: 1, enables_pax: 1, intro_year: 2021}
+
+  - id: Stop-KHK-Sign-Paving-L
+    sprite: khk_paving-l
+    layouts: 8
+    generate: {model: ired_khk_paving, side: L}
+    name_en: "Village stop, Královéhradecký kraj, sign on paving, left side"
+    name_cs: "Zastávka na vsi, Královéhradecký kraj, označník na dlažbě, vlevo"
+    card: {name: "Village stop, Královéhradecký kraj", place: "Královéhradecký kraj", Side: "Left side", Shelter: "Post only", Ground: "Paving"}
+    fields: {level: 1, enables_pax: 1, intro_year: 2021}
+
+  - id: Stop-KHK-Sign-Paving-P
+    sprite: khk_paving-p
+    layouts: 8
+    generate: {model: ired_khk_paving, side: P}
+    name_en: "Village stop, Královéhradecký kraj, sign on paving, right side"
+    name_cs: "Zastávka na vsi, Královéhradecký kraj, označník na dlažbě, vpravo"
+    card: {name: "Village stop, Královéhradecký kraj", place: "Královéhradecký kraj", Side: "Right side", Shelter: "Post only", Ground: "Paving"}
+    fields: {level: 1, enables_pax: 1, intro_year: 2021}
+
+  - id: Stop-KHK-Sign-Paving-BS
+    sprite: khk_paving-bs
+    layouts: 8
+    generate: {model: ired_khk_paving_bs, side: L}
+    name_en: "Village stop, Královéhradecký kraj, sign on paving, both sides"
+    name_cs: "Zastávka na vsi, Královéhradecký kraj, označník na dlažbě, obě strany"
+    card: {name: "Village stop, Královéhradecký kraj", place: "Královéhradecký kraj", Side: "Both sides", Shelter: "Post only", Ground: "Paving"}
+    fields: {level: 1, enables_pax: 1, intro_year: 2021}
+
+  - id: Stop-KHK-NamePlate-L
+    sprite: khk_nameplate-l
+    layouts: 8
+    generate: {model: ired_khk_nameplate, side: L}
+    name_en: "Village stop, Královéhradecký kraj, shelter with an orange roof and a green name plate, left side"
+    name_cs: "Zastávka na vsi, Královéhradecký kraj, přístřešek s oranžovou střechou a zelenou tabulí, vlevo"
+    card: {name: "Village stop, Královéhradecký kraj", place: "Královéhradecký kraj", Side: "Left side", Shelter: "Green name plate"}
+    fields: {level: 3, enables_pax: 1, intro_year: 2021}
+
+  - id: Stop-KHK-NamePlate-P
+    sprite: khk_nameplate-p
+    layouts: 8
+    generate: {model: ired_khk_nameplate, side: P}
+    name_en: "Village stop, Královéhradecký kraj, shelter with an orange roof and a green name plate, right side"
+    name_cs: "Zastávka na vsi, Královéhradecký kraj, přístřešek s oranžovou střechou a zelenou tabulí, vpravo"
+    card: {name: "Village stop, Královéhradecký kraj", place: "Královéhradecký kraj", Side: "Right side", Shelter: "Green name plate"}
+    fields: {level: 3, enables_pax: 1, intro_year: 2021}
+
+  - id: Stop-KHK-NamePlate-BS
+    sprite: khk_nameplate-bs
+    layouts: 8
+    generate: {model: ired_khk_nameplate_bs, side: L}
+    name_en: "Village stop, Královéhradecký kraj, shelter with an orange roof and a green name plate, both sides"
+    name_cs: "Zastávka na vsi, Královéhradecký kraj, přístřešek s oranžovou střechou a zelenou tabulí, obě strany"
+    card: {name: "Village stop, Královéhradecký kraj", place: "Královéhradecký kraj", Side: "Both sides", Shelter: "Green name plate"}
+    fields: {level: 3, enables_pax: 1, intro_year: 2021}
+
+  - id: Stop-KHK-Masonry-L
+    sprite: khk_masonry-l
+    layouts: 8
+    generate: {model: ired_khk_masonry, side: L}
+    name_en: "Village stop, Královéhradecký kraj, plastered waiting hut, left side"
+    name_cs: "Zastávka na vsi, Královéhradecký kraj, zděná čekárna, vlevo"
+    card: {name: "Village stop, Královéhradecký kraj", place: "Královéhradecký kraj", Side: "Left side", Shelter: "Masonry hut"}
+    fields: {level: 3, enables_pax: 1, intro_year: 2021}
+
+  - id: Stop-KHK-Masonry-P
+    sprite: khk_masonry-p
+    layouts: 8
+    generate: {model: ired_khk_masonry, side: P}
+    name_en: "Village stop, Královéhradecký kraj, plastered waiting hut, right side"
+    name_cs: "Zastávka na vsi, Královéhradecký kraj, zděná čekárna, vpravo"
+    card: {name: "Village stop, Královéhradecký kraj", place: "Královéhradecký kraj", Side: "Right side", Shelter: "Masonry hut"}
+    fields: {level: 3, enables_pax: 1, intro_year: 2021}
+
+  - id: Stop-KHK-Masonry-BS
+    sprite: khk_masonry-bs
+    layouts: 8
+    generate: {model: ired_khk_masonry_bs, side: L}
+    name_en: "Village stop, Královéhradecký kraj, plastered waiting hut, both sides"
+    name_cs: "Zastávka na vsi, Královéhradecký kraj, zděná čekárna, obě strany"
+    card: {name: "Village stop, Královéhradecký kraj", place: "Královéhradecký kraj", Side: "Both sides", Shelter: "Masonry hut"}
+    fields: {level: 3, enables_pax: 1, intro_year: 2021}
+
+  - id: Stop-KHK-Glass-L
+    sprite: khk_glass-l
+    layouts: 8
+    generate: {model: ired_khk_glass, side: L}
+    name_en: "Village stop, Královéhradecký kraj, flat glass shelter, left side"
+    name_cs: "Zastávka na vsi, Královéhradecký kraj, skleněný přístřešek s plochou střechou, vlevo"
+    card: {name: "Village stop, Královéhradecký kraj", place: "Královéhradecký kraj", Side: "Left side", Shelter: "Flat glass"}
+    fields: {level: 3, enables_pax: 1, intro_year: 2021}
+
+  - id: Stop-KHK-Glass-P
+    sprite: khk_glass-p
+    layouts: 8
+    generate: {model: ired_khk_glass, side: P}
+    name_en: "Village stop, Královéhradecký kraj, flat glass shelter, right side"
+    name_cs: "Zastávka na vsi, Královéhradecký kraj, skleněný přístřešek s plochou střechou, vpravo"
+    card: {name: "Village stop, Královéhradecký kraj", place: "Královéhradecký kraj", Side: "Right side", Shelter: "Flat glass"}
+    fields: {level: 3, enables_pax: 1, intro_year: 2021}
+
+  - id: Stop-KHK-Glass-BS
+    sprite: khk_glass-bs
+    layouts: 8
+    generate: {model: ired_khk_glass_bs, side: L}
+    name_en: "Village stop, Královéhradecký kraj, flat glass shelter, both sides"
+    name_cs: "Zastávka na vsi, Královéhradecký kraj, skleněný přístřešek s plochou střechou, obě strany"
+    card: {name: "Village stop, Královéhradecký kraj", place: "Královéhradecký kraj", Side: "Both sides", Shelter: "Flat glass"}
+    fields: {level: 3, enables_pax: 1, intro_year: 2021}
+
+  - id: Stop-KHK-Timber-L
+    sprite: khk_timber-l
+    layouts: 8
+    generate: {model: ired_khk_timber, side: L}
+    name_en: "Village stop, Královéhradecký kraj, timber cabin, left side"
+    name_cs: "Zastávka na vsi, Královéhradecký kraj, dřevěná chatka, vlevo"
+    card: {name: "Village stop, Královéhradecký kraj", place: "Královéhradecký kraj", Side: "Left side", Shelter: "Timber cabin"}
+    fields: {level: 3, enables_pax: 1, intro_year: 2021}
+
+  - id: Stop-KHK-Timber-P
+    sprite: khk_timber-p
+    layouts: 8
+    generate: {model: ired_khk_timber, side: P}
+    name_en: "Village stop, Královéhradecký kraj, timber cabin, right side"
+    name_cs: "Zastávka na vsi, Královéhradecký kraj, dřevěná chatka, vpravo"
+    card: {name: "Village stop, Královéhradecký kraj", place: "Královéhradecký kraj", Side: "Right side", Shelter: "Timber cabin"}
+    fields: {level: 3, enables_pax: 1, intro_year: 2021}
+
+  - id: Stop-KHK-Timber-BS
+    sprite: khk_timber-bs
+    layouts: 8
+    generate: {model: ired_khk_timber_bs, side: L}
+    name_en: "Village stop, Královéhradecký kraj, timber cabin, both sides"
+    name_cs: "Zastávka na vsi, Královéhradecký kraj, dřevěná chatka, obě strany"
+    card: {name: "Village stop, Královéhradecký kraj", place: "Královéhradecký kraj", Side: "Both sides", Shelter: "Timber cabin"}
+    fields: {level: 3, enables_pax: 1, intro_year: 2021}
+
+  - id: Stop-KHK-Curved-L
+    sprite: khk_curved-l
+    layouts: 8
+    generate: {model: ired_khk_curved, side: L}
+    name_en: "Village stop, Královéhradecký kraj, red-brown shelter with a rounded roof, left side"
+    name_cs: "Zastávka na vsi, Královéhradecký kraj, červenohnědý přístřešek se zaoblenou střechou, vlevo"
+    card: {name: "Village stop, Královéhradecký kraj", place: "Královéhradecký kraj", Side: "Left side", Shelter: "Rounded roof"}
+    fields: {level: 3, enables_pax: 1, intro_year: 2021}
+
+  - id: Stop-KHK-Curved-P
+    sprite: khk_curved-p
+    layouts: 8
+    generate: {model: ired_khk_curved, side: P}
+    name_en: "Village stop, Královéhradecký kraj, red-brown shelter with a rounded roof, right side"
+    name_cs: "Zastávka na vsi, Královéhradecký kraj, červenohnědý přístřešek se zaoblenou střechou, vpravo"
+    card: {name: "Village stop, Královéhradecký kraj", place: "Královéhradecký kraj", Side: "Right side", Shelter: "Rounded roof"}
+    fields: {level: 3, enables_pax: 1, intro_year: 2021}
+
+  - id: Stop-KHK-Curved-BS
+    sprite: khk_curved-bs
+    layouts: 8
+    generate: {model: ired_khk_curved_bs, side: L}
+    name_en: "Village stop, Královéhradecký kraj, red-brown shelter with a rounded roof, both sides"
+    name_cs: "Zastávka na vsi, Královéhradecký kraj, červenohnědý přístřešek se zaoblenou střechou, obě strany"
+    card: {name: "Village stop, Královéhradecký kraj", place: "Královéhradecký kraj", Side: "Both sides", Shelter: "Rounded roof"}
+    fields: {level: 3, enables_pax: 1, intro_year: 2021}
+
+  - id: Stop-KHK-Arched-L
+    sprite: khk_arched-l
+    layouts: 8
+    generate: {model: ired_khk_arched, side: L}
+    name_en: "Village stop, Královéhradecký kraj, glass shelter with two arches and a name board, left side"
+    name_cs: "Zastávka na vsi, Královéhradecký kraj, skleněný přístřešek se dvěma oblouky a názvem, vlevo"
+    card: {name: "Village stop, Královéhradecký kraj", place: "Královéhradecký kraj", Side: "Left side", Shelter: "Two arches"}
+    fields: {level: 3, enables_pax: 1, intro_year: 2021}
+
+  - id: Stop-KHK-Arched-P
+    sprite: khk_arched-p
+    layouts: 8
+    generate: {model: ired_khk_arched, side: P}
+    name_en: "Village stop, Královéhradecký kraj, glass shelter with two arches and a name board, right side"
+    name_cs: "Zastávka na vsi, Královéhradecký kraj, skleněný přístřešek se dvěma oblouky a názvem, vpravo"
+    card: {name: "Village stop, Královéhradecký kraj", place: "Královéhradecký kraj", Side: "Right side", Shelter: "Two arches"}
+    fields: {level: 3, enables_pax: 1, intro_year: 2021}
+
+  - id: Stop-KHK-Arched-BS
+    sprite: khk_arched-bs
+    layouts: 8
+    generate: {model: ired_khk_arched_bs, side: L}
+    name_en: "Village stop, Královéhradecký kraj, glass shelter with two arches and a name board, both sides"
+    name_cs: "Zastávka na vsi, Královéhradecký kraj, skleněný přístřešek se dvěma oblouky a názvem, obě strany"
+    card: {name: "Village stop, Královéhradecký kraj", place: "Královéhradecký kraj", Side: "Both sides", Shelter: "Two arches"}
+    fields: {level: 3, enables_pax: 1, intro_year: 2021}
+
+  - id: Stop-KHK-Tilted-L
+    sprite: khk_tilted-l
+    layouts: 8
+    generate: {model: ired_khk_tilted, side: L}
+    name_en: "Village stop, Královéhradecký kraj, new shelter with a tilted roof, left side"
+    name_cs: "Zastávka na vsi, Královéhradecký kraj, nový přístřešek se zvednutou střechou, vlevo"
+    card: {name: "Village stop, Královéhradecký kraj", place: "Královéhradecký kraj", Side: "Left side", Shelter: "Tilted roof"}
+    fields: {level: 3, enables_pax: 1, intro_year: 2021}
+
+  - id: Stop-KHK-Tilted-P
+    sprite: khk_tilted-p
+    layouts: 8
+    generate: {model: ired_khk_tilted, side: P}
+    name_en: "Village stop, Královéhradecký kraj, new shelter with a tilted roof, right side"
+    name_cs: "Zastávka na vsi, Královéhradecký kraj, nový přístřešek se zvednutou střechou, vpravo"
+    card: {name: "Village stop, Královéhradecký kraj", place: "Královéhradecký kraj", Side: "Right side", Shelter: "Tilted roof"}
+    fields: {level: 3, enables_pax: 1, intro_year: 2021}
+
+  - id: Stop-KHK-Tilted-BS
+    sprite: khk_tilted-bs
+    layouts: 8
+    generate: {model: ired_khk_tilted_bs, side: L}
+    name_en: "Village stop, Královéhradecký kraj, new shelter with a tilted roof, both sides"
+    name_cs: "Zastávka na vsi, Královéhradecký kraj, nový přístřešek se zvednutou střechou, obě strany"
+    card: {name: "Village stop, Královéhradecký kraj", place: "Královéhradecký kraj", Side: "Both sides", Shelter: "Tilted roof"}
+    fields: {level: 3, enables_pax: 1, intro_year: 2021}
+
+  - id: Stop-KHK-Leaning-L
+    sprite: khk_leaning-l
+    layouts: 8
+    generate: {model: ired_khk_leaning, side: L}
+    name_en: "Village stop, Královéhradecký kraj, dark timber hut with leaning walls, left side"
+    name_cs: "Zastávka na vsi, Královéhradecký kraj, tmavá dřevěná bouda se šikmými stěnami, vlevo"
+    card: {name: "Village stop, Královéhradecký kraj", place: "Královéhradecký kraj", Side: "Left side", Shelter: "Leaning timber hut"}
+    fields: {level: 3, enables_pax: 1, intro_year: 2021}
+
+  - id: Stop-KHK-Leaning-P
+    sprite: khk_leaning-p
+    layouts: 8
+    generate: {model: ired_khk_leaning, side: P}
+    name_en: "Village stop, Královéhradecký kraj, dark timber hut with leaning walls, right side"
+    name_cs: "Zastávka na vsi, Královéhradecký kraj, tmavá dřevěná bouda se šikmými stěnami, vpravo"
+    card: {name: "Village stop, Královéhradecký kraj", place: "Královéhradecký kraj", Side: "Right side", Shelter: "Leaning timber hut"}
+    fields: {level: 3, enables_pax: 1, intro_year: 2021}
+
+  - id: Stop-KHK-Leaning-BS
+    sprite: khk_leaning-bs
+    layouts: 8
+    generate: {model: ired_khk_leaning_bs, side: L}
+    name_en: "Village stop, Královéhradecký kraj, dark timber hut with leaning walls, both sides"
+    name_cs: "Zastávka na vsi, Královéhradecký kraj, tmavá dřevěná bouda se šikmými stěnami, obě strany"
+    card: {name: "Village stop, Královéhradecký kraj", place: "Královéhradecký kraj", Side: "Both sides", Shelter: "Leaning timber hut"}
+    fields: {level: 3, enables_pax: 1, intro_year: 2021}
+
+  - id: Stop-KHK-Plastered-L
+    sprite: khk_plastered-l
+    layouts: 8
+    generate: {model: ired_khk_plastered, side: L}
+    name_en: "Village stop, Královéhradecký kraj, open plastered shelter, left side"
+    name_cs: "Zastávka na vsi, Královéhradecký kraj, otevřený omítnutý přístřešek, vlevo"
+    card: {name: "Village stop, Královéhradecký kraj", place: "Královéhradecký kraj", Side: "Left side", Shelter: "Open plastered"}
+    fields: {level: 3, enables_pax: 1, intro_year: 2021}
+
+  - id: Stop-KHK-Plastered-P
+    sprite: khk_plastered-p
+    layouts: 8
+    generate: {model: ired_khk_plastered, side: P}
+    name_en: "Village stop, Královéhradecký kraj, open plastered shelter, right side"
+    name_cs: "Zastávka na vsi, Královéhradecký kraj, otevřený omítnutý přístřešek, vpravo"
+    card: {name: "Village stop, Královéhradecký kraj", place: "Královéhradecký kraj", Side: "Right side", Shelter: "Open plastered"}
+    fields: {level: 3, enables_pax: 1, intro_year: 2021}
+
+  - id: Stop-KHK-Plastered-BS
+    sprite: khk_plastered-bs
+    layouts: 8
+    generate: {model: ired_khk_plastered_bs, side: L}
+    name_en: "Village stop, Královéhradecký kraj, open plastered shelter, both sides"
+    name_cs: "Zastávka na vsi, Královéhradecký kraj, otevřený omítnutý přístřešek, obě strany"
+    card: {name: "Village stop, Královéhradecký kraj", place: "Královéhradecký kraj", Side: "Both sides", Shelter: "Open plastered"}
+    fields: {level: 3, enables_pax: 1, intro_year: 2021}
+
+  - id: Stop-PAK-Sign-Verge-L
+    sprite: pak_verge-l
+    layouts: 8
+    generate: {model: ired_pak_verge, side: L}
+    name_en: "Village stop, Pardubický kraj, sign in the verge, left side"
+    name_cs: "Zastávka na vsi, Pardubický kraj, označník v trávě, vlevo"
+    card: {name: "Village stop, Pardubický kraj", place: "Pardubický kraj", Side: "Left side", Shelter: "Post only", Ground: "Verge"}
+    fields: {level: 1, enables_pax: 1, intro_year: 2025}
+
+  - id: Stop-PAK-Sign-Verge-P
+    sprite: pak_verge-p
+    layouts: 8
+    generate: {model: ired_pak_verge, side: P}
+    name_en: "Village stop, Pardubický kraj, sign in the verge, right side"
+    name_cs: "Zastávka na vsi, Pardubický kraj, označník v trávě, vpravo"
+    card: {name: "Village stop, Pardubický kraj", place: "Pardubický kraj", Side: "Right side", Shelter: "Post only", Ground: "Verge"}
+    fields: {level: 1, enables_pax: 1, intro_year: 2025}
+
+  - id: Stop-PAK-Sign-Verge-BS
+    sprite: pak_verge-bs
+    layouts: 8
+    generate: {model: ired_pak_verge_bs, side: L}
+    name_en: "Village stop, Pardubický kraj, sign in the verge, both sides"
+    name_cs: "Zastávka na vsi, Pardubický kraj, označník v trávě, obě strany"
+    card: {name: "Village stop, Pardubický kraj", place: "Pardubický kraj", Side: "Both sides", Shelter: "Post only", Ground: "Verge"}
+    fields: {level: 1, enables_pax: 1, intro_year: 2025}
+
+  - id: Stop-PAK-Sign-Paving-L
+    sprite: pak_paving-l
+    layouts: 8
+    generate: {model: ired_pak_paving, side: L}
+    name_en: "Village stop, Pardubický kraj, sign on paving, left side"
+    name_cs: "Zastávka na vsi, Pardubický kraj, označník na dlažbě, vlevo"
+    card: {name: "Village stop, Pardubický kraj", place: "Pardubický kraj", Side: "Left side", Shelter: "Post only", Ground: "Paving"}
+    fields: {level: 1, enables_pax: 1, intro_year: 2025}
+
+  - id: Stop-PAK-Sign-Paving-P
+    sprite: pak_paving-p
+    layouts: 8
+    generate: {model: ired_pak_paving, side: P}
+    name_en: "Village stop, Pardubický kraj, sign on paving, right side"
+    name_cs: "Zastávka na vsi, Pardubický kraj, označník na dlažbě, vpravo"
+    card: {name: "Village stop, Pardubický kraj", place: "Pardubický kraj", Side: "Right side", Shelter: "Post only", Ground: "Paving"}
+    fields: {level: 1, enables_pax: 1, intro_year: 2025}
+
+  - id: Stop-PAK-Sign-Paving-BS
+    sprite: pak_paving-bs
+    layouts: 8
+    generate: {model: ired_pak_paving_bs, side: L}
+    name_en: "Village stop, Pardubický kraj, sign on paving, both sides"
+    name_cs: "Zastávka na vsi, Pardubický kraj, označník na dlažbě, obě strany"
+    card: {name: "Village stop, Pardubický kraj", place: "Pardubický kraj", Side: "Both sides", Shelter: "Post only", Ground: "Paving"}
+    fields: {level: 1, enables_pax: 1, intro_year: 2025}
+
+  - id: Stop-PAK-NamePlate-L
+    sprite: pak_nameplate-l
+    layouts: 8
+    generate: {model: ired_pak_nameplate, side: L}
+    name_en: "Village stop, Pardubický kraj, shelter with an orange roof and a green name plate, left side"
+    name_cs: "Zastávka na vsi, Pardubický kraj, přístřešek s oranžovou střechou a zelenou tabulí, vlevo"
+    card: {name: "Village stop, Pardubický kraj", place: "Pardubický kraj", Side: "Left side", Shelter: "Green name plate"}
+    fields: {level: 3, enables_pax: 1, intro_year: 2025}
+
+  - id: Stop-PAK-NamePlate-P
+    sprite: pak_nameplate-p
+    layouts: 8
+    generate: {model: ired_pak_nameplate, side: P}
+    name_en: "Village stop, Pardubický kraj, shelter with an orange roof and a green name plate, right side"
+    name_cs: "Zastávka na vsi, Pardubický kraj, přístřešek s oranžovou střechou a zelenou tabulí, vpravo"
+    card: {name: "Village stop, Pardubický kraj", place: "Pardubický kraj", Side: "Right side", Shelter: "Green name plate"}
+    fields: {level: 3, enables_pax: 1, intro_year: 2025}
+
+  - id: Stop-PAK-NamePlate-BS
+    sprite: pak_nameplate-bs
+    layouts: 8
+    generate: {model: ired_pak_nameplate_bs, side: L}
+    name_en: "Village stop, Pardubický kraj, shelter with an orange roof and a green name plate, both sides"
+    name_cs: "Zastávka na vsi, Pardubický kraj, přístřešek s oranžovou střechou a zelenou tabulí, obě strany"
+    card: {name: "Village stop, Pardubický kraj", place: "Pardubický kraj", Side: "Both sides", Shelter: "Green name plate"}
+    fields: {level: 3, enables_pax: 1, intro_year: 2025}
+
+  - id: Stop-PAK-Masonry-L
+    sprite: pak_masonry-l
+    layouts: 8
+    generate: {model: ired_pak_masonry, side: L}
+    name_en: "Village stop, Pardubický kraj, plastered waiting hut, left side"
+    name_cs: "Zastávka na vsi, Pardubický kraj, zděná čekárna, vlevo"
+    card: {name: "Village stop, Pardubický kraj", place: "Pardubický kraj", Side: "Left side", Shelter: "Masonry hut"}
+    fields: {level: 3, enables_pax: 1, intro_year: 2025}
+
+  - id: Stop-PAK-Masonry-P
+    sprite: pak_masonry-p
+    layouts: 8
+    generate: {model: ired_pak_masonry, side: P}
+    name_en: "Village stop, Pardubický kraj, plastered waiting hut, right side"
+    name_cs: "Zastávka na vsi, Pardubický kraj, zděná čekárna, vpravo"
+    card: {name: "Village stop, Pardubický kraj", place: "Pardubický kraj", Side: "Right side", Shelter: "Masonry hut"}
+    fields: {level: 3, enables_pax: 1, intro_year: 2025}
+
+  - id: Stop-PAK-Masonry-BS
+    sprite: pak_masonry-bs
+    layouts: 8
+    generate: {model: ired_pak_masonry_bs, side: L}
+    name_en: "Village stop, Pardubický kraj, plastered waiting hut, both sides"
+    name_cs: "Zastávka na vsi, Pardubický kraj, zděná čekárna, obě strany"
+    card: {name: "Village stop, Pardubický kraj", place: "Pardubický kraj", Side: "Both sides", Shelter: "Masonry hut"}
+    fields: {level: 3, enables_pax: 1, intro_year: 2025}
+
+  - id: Stop-PAK-Glass-L
+    sprite: pak_glass-l
+    layouts: 8
+    generate: {model: ired_pak_glass, side: L}
+    name_en: "Village stop, Pardubický kraj, flat glass shelter, left side"
+    name_cs: "Zastávka na vsi, Pardubický kraj, skleněný přístřešek s plochou střechou, vlevo"
+    card: {name: "Village stop, Pardubický kraj", place: "Pardubický kraj", Side: "Left side", Shelter: "Flat glass"}
+    fields: {level: 3, enables_pax: 1, intro_year: 2025}
+
+  - id: Stop-PAK-Glass-P
+    sprite: pak_glass-p
+    layouts: 8
+    generate: {model: ired_pak_glass, side: P}
+    name_en: "Village stop, Pardubický kraj, flat glass shelter, right side"
+    name_cs: "Zastávka na vsi, Pardubický kraj, skleněný přístřešek s plochou střechou, vpravo"
+    card: {name: "Village stop, Pardubický kraj", place: "Pardubický kraj", Side: "Right side", Shelter: "Flat glass"}
+    fields: {level: 3, enables_pax: 1, intro_year: 2025}
+
+  - id: Stop-PAK-Glass-BS
+    sprite: pak_glass-bs
+    layouts: 8
+    generate: {model: ired_pak_glass_bs, side: L}
+    name_en: "Village stop, Pardubický kraj, flat glass shelter, both sides"
+    name_cs: "Zastávka na vsi, Pardubický kraj, skleněný přístřešek s plochou střechou, obě strany"
+    card: {name: "Village stop, Pardubický kraj", place: "Pardubický kraj", Side: "Both sides", Shelter: "Flat glass"}
+    fields: {level: 3, enables_pax: 1, intro_year: 2025}
+
+  - id: Stop-PAK-Timber-L
+    sprite: pak_timber-l
+    layouts: 8
+    generate: {model: ired_pak_timber, side: L}
+    name_en: "Village stop, Pardubický kraj, timber cabin, left side"
+    name_cs: "Zastávka na vsi, Pardubický kraj, dřevěná chatka, vlevo"
+    card: {name: "Village stop, Pardubický kraj", place: "Pardubický kraj", Side: "Left side", Shelter: "Timber cabin"}
+    fields: {level: 3, enables_pax: 1, intro_year: 2025}
+
+  - id: Stop-PAK-Timber-P
+    sprite: pak_timber-p
+    layouts: 8
+    generate: {model: ired_pak_timber, side: P}
+    name_en: "Village stop, Pardubický kraj, timber cabin, right side"
+    name_cs: "Zastávka na vsi, Pardubický kraj, dřevěná chatka, vpravo"
+    card: {name: "Village stop, Pardubický kraj", place: "Pardubický kraj", Side: "Right side", Shelter: "Timber cabin"}
+    fields: {level: 3, enables_pax: 1, intro_year: 2025}
+
+  - id: Stop-PAK-Timber-BS
+    sprite: pak_timber-bs
+    layouts: 8
+    generate: {model: ired_pak_timber_bs, side: L}
+    name_en: "Village stop, Pardubický kraj, timber cabin, both sides"
+    name_cs: "Zastávka na vsi, Pardubický kraj, dřevěná chatka, obě strany"
+    card: {name: "Village stop, Pardubický kraj", place: "Pardubický kraj", Side: "Both sides", Shelter: "Timber cabin"}
+    fields: {level: 3, enables_pax: 1, intro_year: 2025}
+
+  - id: Stop-PAK-Curved-L
+    sprite: pak_curved-l
+    layouts: 8
+    generate: {model: ired_pak_curved, side: L}
+    name_en: "Village stop, Pardubický kraj, red-brown shelter with a rounded roof, left side"
+    name_cs: "Zastávka na vsi, Pardubický kraj, červenohnědý přístřešek se zaoblenou střechou, vlevo"
+    card: {name: "Village stop, Pardubický kraj", place: "Pardubický kraj", Side: "Left side", Shelter: "Rounded roof"}
+    fields: {level: 3, enables_pax: 1, intro_year: 2025}
+
+  - id: Stop-PAK-Curved-P
+    sprite: pak_curved-p
+    layouts: 8
+    generate: {model: ired_pak_curved, side: P}
+    name_en: "Village stop, Pardubický kraj, red-brown shelter with a rounded roof, right side"
+    name_cs: "Zastávka na vsi, Pardubický kraj, červenohnědý přístřešek se zaoblenou střechou, vpravo"
+    card: {name: "Village stop, Pardubický kraj", place: "Pardubický kraj", Side: "Right side", Shelter: "Rounded roof"}
+    fields: {level: 3, enables_pax: 1, intro_year: 2025}
+
+  - id: Stop-PAK-Curved-BS
+    sprite: pak_curved-bs
+    layouts: 8
+    generate: {model: ired_pak_curved_bs, side: L}
+    name_en: "Village stop, Pardubický kraj, red-brown shelter with a rounded roof, both sides"
+    name_cs: "Zastávka na vsi, Pardubický kraj, červenohnědý přístřešek se zaoblenou střechou, obě strany"
+    card: {name: "Village stop, Pardubický kraj", place: "Pardubický kraj", Side: "Both sides", Shelter: "Rounded roof"}
+    fields: {level: 3, enables_pax: 1, intro_year: 2025}
+
+  - id: Stop-PAK-Arched-L
+    sprite: pak_arched-l
+    layouts: 8
+    generate: {model: ired_pak_arched, side: L}
+    name_en: "Village stop, Pardubický kraj, glass shelter with two arches and a name board, left side"
+    name_cs: "Zastávka na vsi, Pardubický kraj, skleněný přístřešek se dvěma oblouky a názvem, vlevo"
+    card: {name: "Village stop, Pardubický kraj", place: "Pardubický kraj", Side: "Left side", Shelter: "Two arches"}
+    fields: {level: 3, enables_pax: 1, intro_year: 2025}
+
+  - id: Stop-PAK-Arched-P
+    sprite: pak_arched-p
+    layouts: 8
+    generate: {model: ired_pak_arched, side: P}
+    name_en: "Village stop, Pardubický kraj, glass shelter with two arches and a name board, right side"
+    name_cs: "Zastávka na vsi, Pardubický kraj, skleněný přístřešek se dvěma oblouky a názvem, vpravo"
+    card: {name: "Village stop, Pardubický kraj", place: "Pardubický kraj", Side: "Right side", Shelter: "Two arches"}
+    fields: {level: 3, enables_pax: 1, intro_year: 2025}
+
+  - id: Stop-PAK-Arched-BS
+    sprite: pak_arched-bs
+    layouts: 8
+    generate: {model: ired_pak_arched_bs, side: L}
+    name_en: "Village stop, Pardubický kraj, glass shelter with two arches and a name board, both sides"
+    name_cs: "Zastávka na vsi, Pardubický kraj, skleněný přístřešek se dvěma oblouky a názvem, obě strany"
+    card: {name: "Village stop, Pardubický kraj", place: "Pardubický kraj", Side: "Both sides", Shelter: "Two arches"}
+    fields: {level: 3, enables_pax: 1, intro_year: 2025}
+
+  - id: Stop-PAK-Tilted-L
+    sprite: pak_tilted-l
+    layouts: 8
+    generate: {model: ired_pak_tilted, side: L}
+    name_en: "Village stop, Pardubický kraj, new shelter with a tilted roof, left side"
+    name_cs: "Zastávka na vsi, Pardubický kraj, nový přístřešek se zvednutou střechou, vlevo"
+    card: {name: "Village stop, Pardubický kraj", place: "Pardubický kraj", Side: "Left side", Shelter: "Tilted roof"}
+    fields: {level: 3, enables_pax: 1, intro_year: 2025}
+
+  - id: Stop-PAK-Tilted-P
+    sprite: pak_tilted-p
+    layouts: 8
+    generate: {model: ired_pak_tilted, side: P}
+    name_en: "Village stop, Pardubický kraj, new shelter with a tilted roof, right side"
+    name_cs: "Zastávka na vsi, Pardubický kraj, nový přístřešek se zvednutou střechou, vpravo"
+    card: {name: "Village stop, Pardubický kraj", place: "Pardubický kraj", Side: "Right side", Shelter: "Tilted roof"}
+    fields: {level: 3, enables_pax: 1, intro_year: 2025}
+
+  - id: Stop-PAK-Tilted-BS
+    sprite: pak_tilted-bs
+    layouts: 8
+    generate: {model: ired_pak_tilted_bs, side: L}
+    name_en: "Village stop, Pardubický kraj, new shelter with a tilted roof, both sides"
+    name_cs: "Zastávka na vsi, Pardubický kraj, nový přístřešek se zvednutou střechou, obě strany"
+    card: {name: "Village stop, Pardubický kraj", place: "Pardubický kraj", Side: "Both sides", Shelter: "Tilted roof"}
+    fields: {level: 3, enables_pax: 1, intro_year: 2025}
+
+  - id: Stop-PAK-Leaning-L
+    sprite: pak_leaning-l
+    layouts: 8
+    generate: {model: ired_pak_leaning, side: L}
+    name_en: "Village stop, Pardubický kraj, dark timber hut with leaning walls, left side"
+    name_cs: "Zastávka na vsi, Pardubický kraj, tmavá dřevěná bouda se šikmými stěnami, vlevo"
+    card: {name: "Village stop, Pardubický kraj", place: "Pardubický kraj", Side: "Left side", Shelter: "Leaning timber hut"}
+    fields: {level: 3, enables_pax: 1, intro_year: 2025}
+
+  - id: Stop-PAK-Leaning-P
+    sprite: pak_leaning-p
+    layouts: 8
+    generate: {model: ired_pak_leaning, side: P}
+    name_en: "Village stop, Pardubický kraj, dark timber hut with leaning walls, right side"
+    name_cs: "Zastávka na vsi, Pardubický kraj, tmavá dřevěná bouda se šikmými stěnami, vpravo"
+    card: {name: "Village stop, Pardubický kraj", place: "Pardubický kraj", Side: "Right side", Shelter: "Leaning timber hut"}
+    fields: {level: 3, enables_pax: 1, intro_year: 2025}
+
+  - id: Stop-PAK-Leaning-BS
+    sprite: pak_leaning-bs
+    layouts: 8
+    generate: {model: ired_pak_leaning_bs, side: L}
+    name_en: "Village stop, Pardubický kraj, dark timber hut with leaning walls, both sides"
+    name_cs: "Zastávka na vsi, Pardubický kraj, tmavá dřevěná bouda se šikmými stěnami, obě strany"
+    card: {name: "Village stop, Pardubický kraj", place: "Pardubický kraj", Side: "Both sides", Shelter: "Leaning timber hut"}
+    fields: {level: 3, enables_pax: 1, intro_year: 2025}
+
+  - id: Stop-PAK-Plastered-L
+    sprite: pak_plastered-l
+    layouts: 8
+    generate: {model: ired_pak_plastered, side: L}
+    name_en: "Village stop, Pardubický kraj, open plastered shelter, left side"
+    name_cs: "Zastávka na vsi, Pardubický kraj, otevřený omítnutý přístřešek, vlevo"
+    card: {name: "Village stop, Pardubický kraj", place: "Pardubický kraj", Side: "Left side", Shelter: "Open plastered"}
+    fields: {level: 3, enables_pax: 1, intro_year: 2025}
+
+  - id: Stop-PAK-Plastered-P
+    sprite: pak_plastered-p
+    layouts: 8
+    generate: {model: ired_pak_plastered, side: P}
+    name_en: "Village stop, Pardubický kraj, open plastered shelter, right side"
+    name_cs: "Zastávka na vsi, Pardubický kraj, otevřený omítnutý přístřešek, vpravo"
+    card: {name: "Village stop, Pardubický kraj", place: "Pardubický kraj", Side: "Right side", Shelter: "Open plastered"}
+    fields: {level: 3, enables_pax: 1, intro_year: 2025}
+
+  - id: Stop-PAK-Plastered-BS
+    sprite: pak_plastered-bs
+    layouts: 8
+    generate: {model: ired_pak_plastered_bs, side: L}
+    name_en: "Village stop, Pardubický kraj, open plastered shelter, both sides"
+    name_cs: "Zastávka na vsi, Pardubický kraj, otevřený omítnutý přístřešek, obě strany"
+    card: {name: "Village stop, Pardubický kraj", place: "Pardubický kraj", Side: "Both sides", Shelter: "Open plastered"}
+    fields: {level: 3, enables_pax: 1, intro_year: 2025}
+
+  - id: Stop-DPMHK-Sign-L
+    sprite: city-l
+    layouts: 8
+    generate: {model: ired_city, side: L}
+    name_en: "Hradec Králové city stop, post, left side"
+    name_cs: "Zastávka MHD Hradec Králové, označník, vlevo"
+    card: {name: "Hradec Králové city stop", place: "Královéhradecký kraj", Side: "Left side", Shelter: "Post only"}
+    fields: {level: 2, enables_pax: 1, intro_year: 2005}
+
+  - id: Stop-DPMHK-Sign-P
+    sprite: city-p
+    layouts: 8
+    generate: {model: ired_city, side: P}
+    name_en: "Hradec Králové city stop, post, right side"
+    name_cs: "Zastávka MHD Hradec Králové, označník, vpravo"
+    card: {name: "Hradec Králové city stop", place: "Královéhradecký kraj", Side: "Right side", Shelter: "Post only"}
+    fields: {level: 2, enables_pax: 1, intro_year: 2005}
+
+  - id: Stop-DPMHK-Sign-BS
+    sprite: city-bs
+    layouts: 8
+    generate: {model: ired_city_bs, side: L}
+    name_en: "Hradec Králové city stop, post, both sides"
+    name_cs: "Zastávka MHD Hradec Králové, označník, obě strany"
+    card: {name: "Hradec Králové city stop", place: "Královéhradecký kraj", Side: "Both sides", Shelter: "Post only"}
+    fields: {level: 2, enables_pax: 1, intro_year: 2005}
+
+  - id: Stop-DPMHK-Shelter-L
+    sprite: city_glass-l
+    layouts: 8
+    generate: {model: ired_city_glass, side: L}
+    name_en: "Hradec Králové city stop, glass shelter, left side"
+    name_cs: "Zastávka MHD Hradec Králové, skleněný přístřešek, vlevo"
+    card: {name: "Hradec Králové city stop", place: "Královéhradecký kraj", Side: "Left side", Shelter: "Flat glass"}
+    fields: {level: 4, enables_pax: 1, intro_year: 2005}
+
+  - id: Stop-DPMHK-Shelter-P
+    sprite: city_glass-p
+    layouts: 8
+    generate: {model: ired_city_glass, side: P}
+    name_en: "Hradec Králové city stop, glass shelter, right side"
+    name_cs: "Zastávka MHD Hradec Králové, skleněný přístřešek, vpravo"
+    card: {name: "Hradec Králové city stop", place: "Královéhradecký kraj", Side: "Right side", Shelter: "Flat glass"}
+    fields: {level: 4, enables_pax: 1, intro_year: 2005}
+
+  - id: Stop-DPMHK-Shelter-BS
+    sprite: city_glass-bs
+    layouts: 8
+    generate: {model: ired_city_glass_bs, side: L}
+    name_en: "Hradec Králové city stop, glass shelter, both sides"
+    name_cs: "Zastávka MHD Hradec Králové, skleněný přístřešek, obě strany"
+    card: {name: "Hradec Králové city stop", place: "Královéhradecký kraj", Side: "Both sides", Shelter: "Flat glass"}
+    fields: {level: 4, enables_pax: 1, intro_year: 2005}
+
+  - id: Stop-Old-Hoop-L
+    sprite: hoop-l
+    layouts: 8
+    generate: {model: ired_hoop, side: L}
+    name_en: "Older village stop, yellow hoop, left side"
+    name_cs: "Starší zastávka na vsi, žlutá hůl, vlevo"
+    card: {name: "Older village stop", place: "Královéhradecký kraj", Side: "Left side", Shelter: "Yellow hoop"}
+    fields: {level: 1, enables_pax: 1, intro_year: 1985}
+
+  - id: Stop-Old-Hoop-P
+    sprite: hoop-p
+    layouts: 8
+    generate: {model: ired_hoop, side: P}
+    name_en: "Older village stop, yellow hoop, right side"
+    name_cs: "Starší zastávka na vsi, žlutá hůl, vpravo"
+    card: {name: "Older village stop", place: "Královéhradecký kraj", Side: "Right side", Shelter: "Yellow hoop"}
+    fields: {level: 1, enables_pax: 1, intro_year: 1985}
+
+  - id: Stop-Old-Arch-L
+    sprite: arch-l
+    layouts: 8
+    generate: {model: ired_arch, side: L}
+    name_en: "Older village stop, two-legged arch, left side"
+    name_cs: "Starší zastávka na vsi, dvounohý oblouk, vlevo"
+    card: {name: "Older village stop", place: "Královéhradecký kraj", Side: "Left side", Shelter: "Two-legged arch"}
+    fields: {level: 1, enables_pax: 1, intro_year: 1985}
+
+  - id: Stop-Old-Arch-P
+    sprite: arch-p
+    layouts: 8
+    generate: {model: ired_arch, side: P}
+    name_en: "Older village stop, two-legged arch, right side"
+    name_cs: "Starší zastávka na vsi, dvounohý oblouk, vpravo"
+    card: {name: "Older village stop", place: "Královéhradecký kraj", Side: "Right side", Shelter: "Two-legged arch"}
+    fields: {level: 1, enables_pax: 1, intro_year: 1985}
