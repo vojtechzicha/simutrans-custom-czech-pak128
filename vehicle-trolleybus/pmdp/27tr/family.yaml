@@ -1,0 +1,75 @@
+agency: PMDP
+type: "27Tr"
+# Sprites carry their own lane placement (body footprint on the median of
+# native pak128.cs 12 m buses), so no extra shift.
+image_offset: [0, 0]
+# Windows light up at night only while passengers are aboard.
+windows_lit_when_loaded: true
+copyright: vojtechzicha
+
+display:
+  agency_en: "PMDP"
+  agency_cs: "PMDP"
+  family_en: "Škoda 27Tr Solaris"
+  family_cs: "Škoda 27Tr Solaris"
+
+# Škoda 27Tr on the Urbino III body: 7 in the September 2026 peak (529 - 542).
+# Photos: the Commons files named at the palettes. Sprite: original box-model render (vojtechzicha):
+# the bodies of tools/busrender/dpo_solaris.py in the PMDP palette of tools/busrender/solaris_town.py; regenerate with it.
+# Figures as vehicle-trolleybus/dszo/27tr.
+
+vehicles:
+  - id: "27Tr"
+    display_id: "Škoda 27Tr Solaris"
+    role_en: "front section"
+    role_cs: "přední díl"
+    row: 0
+    head: true
+    tail: false
+    prev: []
+    next: ["27Tr-B"]
+    fields:
+      cost: 500000
+      payload: 80
+      speed: 65
+      weight: 9
+      runningcost: 15
+      fixed_cost: 72
+      intro_year: 2010
+      retire_year: 2060
+      retire_month: 12
+      waytype: road
+      freight: Passagiere
+      length: 8
+      engine_type: electric
+
+  - id: "27Tr-B"
+    display_id: "Škoda 27Tr Solaris"
+    role_en: "rear section"
+    role_cs: "zadní díl"
+    row: 1
+    head: false
+    tail: true
+    prev: ["27Tr"]
+    next: []
+    fields:
+      cost: 619123
+      payload: 52
+      speed: 65
+      weight: 8
+      runningcost: 16
+      fixed_cost: 77
+      intro_year: 2010
+      retire_year: 2060
+      retire_month: 12
+      waytype: road
+      freight: Passagiere
+      length: 6
+      engine_type: electric
+      power: 260
+      gear: 62
+
+liveries:
+  - color: pmdpzelenobila
+    name_en: "PMDP green-white"
+    name_cs: "PMDP zeleno-bílá"

@@ -1,0 +1,75 @@
+agency: PMDP
+type: "27TrNU"
+# Sprites carry their own lane placement (body footprint on the median of
+# native pak128.cs 12 m buses), so no extra shift.
+image_offset: [0, 0]
+# Windows light up at night only while passengers are aboard.
+windows_lit_when_loaded: true
+copyright: vojtechzicha
+
+display:
+  agency_en: "PMDP"
+  agency_cs: "PMDP"
+  family_en: "Škoda 27TrNU Solaris"
+  family_cs: "Škoda 27TrNU Solaris"
+
+# Škoda 27TrNU on the Urbino IV body, with a traction battery (engine_type battery): 583, 586, 601 and 620.
+# Photos: the Commons files named at the palettes. Sprite: original box-model render (vojtechzicha):
+# the bodies of tools/busrender/dpo_solaris.py in the PMDP palette of tools/busrender/solaris_town.py; regenerate with it.
+# Figures as vehicle-trolleybus/dpmb/27tr.
+
+vehicles:
+  - id: "27TrNU"
+    display_id: "Škoda 27TrNU Solaris"
+    role_en: "front section"
+    role_cs: "přední díl"
+    row: 0
+    head: true
+    tail: false
+    prev: []
+    next: ["27TrNU-B"]
+    fields:
+      cost: 500000
+      payload: 80
+      speed: 65
+      weight: 9
+      runningcost: 15
+      fixed_cost: 72
+      intro_year: 2018
+      retire_year: 2060
+      retire_month: 12
+      waytype: road
+      freight: Passagiere
+      length: 8
+      engine_type: battery
+
+  - id: "27TrNU-B"
+    display_id: "Škoda 27TrNU Solaris"
+    role_en: "rear section"
+    role_cs: "zadní díl"
+    row: 1
+    head: false
+    tail: true
+    prev: ["27TrNU"]
+    next: []
+    fields:
+      cost: 619123
+      payload: 52
+      speed: 65
+      weight: 8
+      runningcost: 16
+      fixed_cost: 77
+      intro_year: 2018
+      retire_year: 2060
+      retire_month: 12
+      waytype: road
+      freight: Passagiere
+      length: 6
+      engine_type: battery
+      power: 260
+      gear: 62
+
+liveries:
+  - color: pmdpzelenobila
+    name_en: "PMDP green-white"
+    name_cs: "PMDP zeleno-bílá"

@@ -1,0 +1,75 @@
+agency: PMDP
+type: "Urbino_18_IV"
+# Sprites carry their own lane placement (body footprint on the median of
+# native pak128.cs 12 m buses), so no extra shift.
+image_offset: [0, 0]
+# Windows light up at night only while passengers are aboard.
+windows_lit_when_loaded: true
+copyright: vojtechzicha
+
+display:
+  agency_en: "PMDP"
+  agency_cs: "PMDP"
+  family_en: "Solaris Urbino 18 IV"
+  family_cs: "Solaris Urbino 18 IV"
+
+# Solaris Urbino 18 IV: 22 in the September 2026 peak (606 - 665), the most common bus of the city. No photo of a
+# red-white one seen: the paint follows the SOR NB 12 of the same fleet.
+# Photos: the Commons files named at the palettes. Sprite: original box-model render (vojtechzicha):
+# the bodies of tools/busrender/dpo_solaris.py in the PMDP palette of tools/busrender/solaris_town.py; regenerate with it.
+# Figures as vehicle-bus/dpmo/solaris_urbino_18_iv.
+
+vehicles:
+  - id: "Urbino_18_IV-A"
+    display_id: "Solaris Urbino 18 IV"
+    role_en: "front section"
+    role_cs: "přední díl"
+    row: 0
+    head: true
+    tail: false
+    prev: []
+    next: ["Urbino_18_IV-B"]
+    fields:
+      cost: 500000
+      payload: 104
+      speed: 80
+      weight: 9
+      runningcost: 15
+      fixed_cost: 72
+      intro_year: 2016
+      retire_year: 2060
+      retire_month: 1
+      waytype: road
+      freight: Passagiere
+      length: 8
+
+  - id: "Urbino_18_IV-B"
+    display_id: "Solaris Urbino 18 IV"
+    role_en: "rear section"
+    role_cs: "zadní díl"
+    row: 1
+    head: false
+    tail: true
+    prev: ["Urbino_18_IV-A"]
+    next: []
+    fields:
+      cost: 619123
+      payload: 41
+      speed: 80
+      weight: 7
+      runningcost: 16
+      fixed_cost: 77
+      intro_year: 2016
+      retire_year: 2060
+      retire_month: 1
+      waytype: road
+      freight: Passagiere
+      length: 6
+      engine_type: diesel
+      power: 240
+      gear: 61
+
+liveries:
+  - color: pmdpcervenobila
+    name_en: "PMDP red-white"
+    name_cs: "PMDP červeno-bílá"

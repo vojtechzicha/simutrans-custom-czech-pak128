@@ -193,6 +193,26 @@ ST.TOWNS.update({
 })
 
 
+# PMDP Plzeň (Commons "Plzeň Škoda 26Tr Solaris trolleybus 558 ...", "... 27Tr Solaris trolleybus 537 ..."): white over dark
+# green, the bright green band over the windows; on the Urbino IV body (26TrNU, 27TrNU) lime below with dark green wheel arches
+# and the dark green middle of the bumper ("Škoda 26Tr s karoserií IV. generace v Plzni", "26Tr IV. generace pro Plzeň").
+# The Urbino 18 buses follow the red-white SOR NB 12 of the same operator: no photo of a red-white one was seen
+ST.TOWNS.update({
+    "pmdp_26tr": dict(body=ST.WHITE, roof=ST.ROOFW, lower=ST.WHITE, cant=ST.PMDP_GREEN, skirt=(0.50, ST.PMDP_DARK), disp=ST.AMBER, polecol="26tr",
+                      front=dict(bumper=ST.PMDP_DARK, mask=ST.WHITE), rear=dict(bumper=ST.PMDP_DARK, panel=ST.WHITE, upper=ST.WHITE)),
+    "pmdp_nu": dict(body=ST.WHITE, roof=ST.ROOFW, lower=ST.WHITE, skirt=(0.50, ST.PMDP_LIME), arch=(ST.PMDP_DARK, 0.20), disp=ST.AMBER, polecol="26tr",
+                    front=dict(bumper=ST.PMDP_LIME, bumper_mid=ST.PMDP_DARK, mask=ST.WHITE), rear=dict(bumper=ST.PMDP_LIME, panel=ST.WHITE, upper=ST.WHITE)),
+    "pmdp_u3": dict(body=ST.WHITE, roof=ST.ROOFW, lower=ST.WHITE, cant=ST.PMDP_CRIMSON, skirt=(0.50, ST.PMDP_RED), disp=ST.LEDG,
+                    front=dict(bumper=ST.PMDP_RED, mask=ST.WHITE), rear=dict(bumper=ST.PMDP_RED, panel=ST.WHITE, upper=ST.WHITE)),
+})
+ST.TOWNS["pmdp_27tr"] = dict(ST.TOWNS["pmdp_26tr"], disp=ST.LEDG)
+ST.TOWNS["pmdp_u4"] = dict(ST.TOWNS["pmdp_u3"], disp=ST.AMBER)
+# 26TrNU: the Urbino IV 12 m with the traction fairing over the front half, the poles behind it, a low box at the rear
+MODELS["26trnu"] = DS.mk(DS.U12, face="u4", rear="u4", frieze=DS.FRIEZE12,
+                         kit=[dict(a=1.90, b=7.20, h=0.44, hw=1.06, kind="fair", rf=1.10, rr=0.50),
+                              dict(a=9.20, b=11.10, h=0.24, hw=0.82, kind="fair")], poles=(7.60, 0.30), polecol="26tr")
+
+
 def build(model, liv, lens):
     if liv.startswith("pid:"):                  # pid.py's PID grey-red / trikolóra painter
         import pid
@@ -228,6 +248,12 @@ FAMILIES = {
     "vehicle-trolleybus/dpmb/27tr": ([8, 6], {"dpmbbilocervena": [("27tr", "dpmb_27tr")]}),
     "vehicle-trolleybus/dszo/26tr": ([8], {"dszozlutomodra": [("26tr", "dszo_sol")]}),
     "vehicle-trolleybus/dszo/27tr": ([8, 6], {"dszozlutomodra": [("27tr", "dszo_sol18")]}),
+    "vehicle-trolleybus/pmdp/26tr": ([8], {"pmdpzelenobila": [("26tr", "pmdp_26tr"), ("26trp", "pmdp_26tr")]}),
+    "vehicle-trolleybus/pmdp/26trnu": ([8], {"pmdpzelenobila": [("26trnu", "pmdp_nu")]}),
+    "vehicle-trolleybus/pmdp/27tr": ([8, 6], {"pmdpzelenobila": [("27tr", "pmdp_27tr")]}),
+    "vehicle-trolleybus/pmdp/27trnu": ([8, 6], {"pmdpzelenobila": [("27trp", "pmdp_nu")]}),
+    "vehicle-bus/pmdp/urbino_18_iii": ([8, 6], {"pmdpcervenobila": [("u18_3", "pmdp_u3")]}),
+    "vehicle-bus/pmdp/urbino_18_iv": ([8, 6], {"pmdpcervenobila": [("u18_4", "pmdp_u4")]}),
     "vehicle-bus/dpmb/solaris_urbino_18": ([8, 6], {"dpmbbilocervena": [("u18_3", "dpmb_uw")]}),
     "vehicle-bus/dpmo/solaris_urbino_18": ([8, 6], {"dpmobilomodrocervena": [("u18_3", "dpmo_sol3")]}),
     "vehicle-bus/dpmo/solaris_urbino_18_iv": ([8, 6], {"dpmobilomodrocervena": [("u18_4", "dpmo_sol4")]}),

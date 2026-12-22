@@ -1,0 +1,49 @@
+agency: PMDP
+type: "24Tr"
+# Sprites carry their own lane placement (body footprint on the median of
+# native pak128.cs 12 m buses), so no extra shift.
+image_offset: [0, 0]
+# Windows light up at night only while passengers are aboard.
+windows_lit_when_loaded: true
+copyright: vojtechzicha
+
+display:
+  agency_en: "PMDP"
+  agency_cs: "PMDP"
+  family_en: "Škoda 24Tr Citelis"
+  family_cs: "Škoda 24Tr Citelis"
+
+# Škoda 24Tr Citelis 1B: 518 is the last one (2008).
+# Photos: the Commons files named at the palettes. Sprite: original box-model render (vojtechzicha):
+# the bodies of tools/busrender/dpmhk.py in the PMDP palette of tools/busrender/sor_town.py; regenerate with it.
+# Figures as vehicle-trolleybus/dszo/24tr.
+
+vehicles:
+  - id: "24Tr"
+    display_id: "Škoda 24Tr Citelis"
+    role_en: "trolleybus"
+    role_cs: "trolejbus"
+    row: 0
+    prev: []
+    next: []
+    fields:
+      cost: 1000000
+      payload: 73
+      speed: 65
+      weight: 13
+      runningcost: 20
+      fixed_cost: 85
+      intro_year: 2008
+      retire_year: 2060
+      retire_month: 12
+      waytype: road
+      freight: Passagiere
+      length: 8
+      engine_type: electric
+      power: 160
+      gear: 58
+
+liveries:
+  - color: pmdpzelenobila
+    name_en: "PMDP green-white"
+    name_cs: "PMDP zeleno-bílá"

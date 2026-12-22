@@ -1,0 +1,50 @@
+agency: PMDP
+type: "SOR_NB_12"
+# Sprites carry their own lane placement (body footprint on the median of
+# native pak128.cs 12 m buses), so no extra shift.
+image_offset: [0, 0]
+# Windows light up at night only while passengers are aboard.
+windows_lit_when_loaded: true
+copyright: vojtechzicha
+
+display:
+  agency_en: "PMDP"
+  agency_cs: "PMDP"
+  family_en: "SOR NB 12"
+  family_cs: "SOR NB 12"
+
+# SOR NB 12, doors 2-2-2-2: 20 in the September 2026 peak (538 - 603), two of them in adverts.
+# Photos: the Commons files named at the palettes. Sprite: original box-model render (vojtechzicha):
+# the bodies of tools/busrender/dpmhk.py in the PMDP palette of tools/busrender/sor_town.py; regenerate with it.
+# Figures as vehicle-bus/dp-most-litvinov/nb_12.
+
+vehicles:
+  - id: "SOR_NB_12"
+    display_id: "SOR NB 12"
+    role_en: "bus"
+    role_cs: "autobus"
+    row: 0
+    prev: []
+    next: []
+    fields:
+      cost: 730546
+      payload: 92
+      speed: 80
+      weight: 11
+      runningcost: 18
+      fixed_cost: 92
+      intro_year: 2011
+      retire_year: 2060
+      retire_month: 1
+      waytype: road
+      freight: Passagiere
+      length: 8
+      engine_type: diesel
+      power: 213
+      gear: 54
+      smoke: Diesel_small
+
+liveries:
+  - color: pmdpcervenobila
+    name_en: "PMDP red-white"
+    name_cs: "PMDP červeno-bílá"

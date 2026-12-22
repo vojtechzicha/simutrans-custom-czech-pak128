@@ -1,0 +1,76 @@
+agency: PMDP
+type: "Urbino_18_III"
+# Sprites carry their own lane placement (body footprint on the median of
+# native pak128.cs 12 m buses), so no extra shift.
+image_offset: [0, 0]
+# Windows light up at night only while passengers are aboard.
+windows_lit_when_loaded: true
+copyright: vojtechzicha
+
+display:
+  agency_en: "PMDP"
+  agency_cs: "PMDP"
+  family_en: "Solaris Urbino 18 III"
+  family_cs: "Solaris Urbino 18 III"
+
+# Solaris Urbino 18 III: 8 in the September 2026 peak (541 - 593). No photo of a red-white one seen: the paint follows
+# the SOR NB 12 of the same fleet.
+# Photos: the Commons files named at the palettes. Sprite: original box-model render (vojtechzicha):
+# the bodies of tools/busrender/dpo_solaris.py in the PMDP palette of tools/busrender/solaris_town.py; regenerate with it.
+# Figures as vehicle-bus/dpmb/solaris_urbino_18.
+
+vehicles:
+  - id: "Urbino_18_III-A"
+    display_id: "Solaris Urbino 18 III"
+    role_en: "front section"
+    role_cs: "přední díl"
+    row: 0
+    head: true
+    tail: false
+    prev: []
+    next: ["Urbino_18_III-B"]
+    fields:
+      cost: 500000
+      payload: 110
+      speed: 80
+      weight: 9
+      runningcost: 18
+      fixed_cost: 96
+      intro_year: 2011
+      retire_year: 2060
+      retire_month: 12
+      waytype: road
+      freight: Passagiere
+      length: 8
+
+  - id: "Urbino_18_III-B"
+    display_id: "Solaris Urbino 18 III"
+    role_en: "rear section"
+    role_cs: "zadní díl"
+    row: 1
+    head: false
+    tail: true
+    prev: ["Urbino_18_III-A"]
+    next: []
+    fields:
+      cost: 450000
+      payload: 55
+      speed: 80
+      weight: 8
+      runningcost: 16
+      fixed_cost: 77
+      intro_year: 2011
+      retire_year: 2060
+      retire_month: 12
+      waytype: road
+      freight: Passagiere
+      length: 6
+      engine_type: diesel
+      power: 231
+      gear: 62
+      smoke: Diesel
+
+liveries:
+  - color: pmdpcervenobila
+    name_en: "PMDP red-white"
+    name_cs: "PMDP červeno-bílá"

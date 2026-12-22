@@ -1,0 +1,76 @@
+agency: PMDP
+type: "SOR_NS_18"
+# Sprites carry their own lane placement (body footprint on the median of
+# native pak128.cs 12 m buses), so no extra shift.
+image_offset: [0, 0]
+# Windows light up at night only while passengers are aboard.
+windows_lit_when_loaded: true
+copyright: vojtechzicha
+
+display:
+  agency_en: "PMDP"
+  agency_cs: "PMDP"
+  family_en: "SOR NS 18"
+  family_cs: "SOR NS 18"
+
+# SOR NS 18: 6 in the September 2026 peak (666 - 680). Painted like the NS 12, no photo of an 18 seen.
+# Photos: the Commons files named at the palettes. Sprite: original box-model render (vojtechzicha):
+# the bodies of tools/busrender/dpmhk.py in the PMDP palette of tools/busrender/sor_town.py; regenerate with it.
+# Figures as vehicle-bus/dp-most-litvinov/sor_ns_18.
+
+vehicles:
+  - id: "SOR_NS_18-A"
+    display_id: "SOR NS 18"
+    role_en: "front section"
+    role_cs: "přední díl"
+    row: 0
+    head: true
+    tail: false
+    prev: []
+    next: ["SOR_NS_18-B"]
+    fields:
+      cost: 560000
+      payload: 103
+      speed: 80
+      weight: 9
+      runningcost: 25
+      fixed_cost: 128
+      intro_year: 2023
+      retire_year: 2060
+      retire_month: 1
+      waytype: road
+      freight: Passagiere
+      length: 8
+      engine_type: diesel
+
+  - id: "SOR_NS_18-B"
+    display_id: "SOR NS 18"
+    role_en: "rear section"
+    role_cs: "zadní díl"
+    row: 1
+    head: false
+    tail: true
+    prev: ["SOR_NS_18-A"]
+    next: []
+    fields:
+      cost: 400000
+      payload: 68
+      speed: 80
+      weight: 8
+      runningcost: 11
+      fixed_cost: 56
+      intro_year: 2023
+      retire_year: 2060
+      retire_month: 1
+      waytype: road
+      freight: Passagiere
+      length: 6
+      engine_type: diesel
+      power: 243
+      gear: 62
+      smoke: Diesel_small
+
+liveries:
+  - color: pmdpcervenocernobila
+    name_en: "PMDP red-black-white"
+    name_cs: "PMDP červeno-černo-bílá"

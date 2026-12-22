@@ -1,0 +1,73 @@
+agency: PMDP
+type: "26Tr"
+# Sprites carry their own lane placement (body footprint on the median of
+# native pak128.cs 12 m buses), so no extra shift.
+image_offset: [0, 0]
+# Windows light up at night only while passengers are aboard.
+windows_lit_when_loaded: true
+copyright: vojtechzicha
+
+display:
+  agency_en: "PMDP"
+  agency_cs: "PMDP"
+  family_en: "Škoda 26Tr Solaris"
+  family_cs: "Škoda 26Tr Solaris"
+
+# Škoda 26Tr on the Urbino III body: 23 in the September 2026 peak (531 - 582). 565 - 582 carry traction batteries and
+# run the battery lines 11, 13, 22 and 49: they are the second object, engine_type battery, with the battery boxes on the
+# roof (their place as on the DPO cars, not checked on a PMDP photo).
+# Photos: the Commons files named at the palettes. Sprite: original box-model render (vojtechzicha):
+# the bodies of tools/busrender/dpo_solaris.py in the PMDP palette of tools/busrender/solaris_town.py; regenerate with it.
+# Figures as vehicle-trolleybus/dpmb/26tr.
+
+vehicles:
+  - id: "26Tr"
+    display_id: "Škoda 26Tr Solaris"
+    role_en: "trolleybus"
+    role_cs: "trolejbus"
+    row: 0
+    prev: []
+    next: []
+    fields:
+      cost: 896844
+      payload: 80
+      speed: 65
+      weight: 13
+      runningcost: 18
+      fixed_cost: 81
+      intro_year: 2010
+      retire_year: 2060
+      retire_month: 12
+      waytype: road
+      freight: Passagiere
+      length: 8
+      engine_type: electric
+      power: 160
+
+  - id: "26Tr-Bat"
+    display_id: "Škoda 26Tr Solaris"
+    role_en: "battery trolleybus"
+    role_cs: "bateriový trolejbus"
+    row: 1
+    prev: []
+    next: []
+    fields:
+      cost: 896844
+      payload: 80
+      speed: 65
+      weight: 13
+      runningcost: 18
+      fixed_cost: 81
+      intro_year: 2016
+      retire_year: 2060
+      retire_month: 12
+      waytype: road
+      freight: Passagiere
+      length: 8
+      engine_type: battery
+      power: 160
+
+liveries:
+  - color: pmdpzelenobila
+    name_en: "PMDP green-white"
+    name_cs: "PMDP zeleno-bílá"

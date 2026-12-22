@@ -356,6 +356,14 @@ Agency `DSZO` builds `VZ-DSZO-bus.pak` and `VZ-DSZO-trolleybus.pak`: every type 
 - Battery trolleybuses (30Tr, 32Tr, 33Tr, 35Tr) are `engine_type: battery`, the 24Tr with its diesel generator `diesel`, so they may leave the wire.
 - No photo of the rear of the SOR NS types was seen; it follows the other DSZO rears.
 
+### PMDP Plzeň (`vehicle-bus/pmdp/`, `vehicle-trolleybus/pmdp/`)
+
+`VZ-PMDP-bus.pak` and `VZ-PMDP-trolleybus.pak`, made on 2026-12-22 from the two lists of the September peak sheets (`pak_request.md` of plzen-bus and plzen-trolleybus). All on existing bodies: the palettes `pmdp_nb`, `pmdp_ns`, `pmdp_cit` are in `sor_town.py`, `pmdp_26tr`, `pmdp_27tr`, `pmdp_nu`, `pmdp_u3`, `pmdp_u4` in `solaris_town.py`.
+
+- Buses are red-white, the SOR NS red-black-white; trolleybuses white over dark green, on the Urbino IV body (26TrNU, 27TrNU) lime with dark green arches.
+- Cars with a traction battery are `engine_type: battery` (26TrNU, 27TrNU and the second object `26Tr-Bat` for 565-582); the others need the wire.
+- **Not seen on a photo**: a red-white Urbino 18, the NS 18, the battery boxes of the 26Tr. The midibuses (NOVO Citi Life 658, Rošero First 634) are not drawn yet.
+
 ### Královéhradecký kraj (`vehicle-bus/iredo/`, `vehicle-bus/mhd-<town>/`)
 
 The kraj's regional buses are named after the integrated system: agency `IREDO` builds `VZ-IREDO-bus.pak`, which also holds the town lines integrated in IREDO (Náchod, Rychnov nad Kněžnou, Týniště, Vrchlabí, Dvůr Králové). Town systems outside IREDO get their own `MHD<Town>` pak (Trutnov, Špindlerův Mlýn, Jičín, Nová Paka, Kostelec nad Orlicí). As in Prague, there is one object per type × livery and the operator appears only in the livery display name.

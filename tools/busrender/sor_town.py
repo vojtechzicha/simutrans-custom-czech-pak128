@@ -612,6 +612,25 @@ TOWNS = {
                     front=dict(bumper=LIGHT_GREY, chin=WHITE, mask=WHITE, band=DPO_BLUE, trim=DPO_BLUE),
                     rear=dict(bumper=LIGHT_GREY, panel=WHITE, upper=DPO_BLUE)),
 }
+# PMDP Plzeň. Buses: white with the crimson row under the roof edge and the red lower half of the panel, green displays
+# (Commons "Pilseno, Náměsti republiky, kvarporda aŭtobuso, 1" of 535, "20190201 Pilsen 2279" of 577); the SOR NS with the
+# black mask over the silver moustache and the red corners ("Plzeňský autobus SOR NS12" of 626, "SOR629Vodárna"). Trolleybuses:
+# white over dark green with a thin green line at the roof edge ("Plzeň Škoda 24Tr Irisbus trolleybus 518 ...", "... 25Tr
+# trolleybus 523 ..."), grey poles with yellow upper ends
+PMDP_RED, PMDP_CRIMSON = (0xDC, 0x30, 0x2C), (0xB4, 0x22, 0x34)
+PMDP_DARK, PMDP_GREEN, PMDP_LIME = (0x1C, 0x46, 0x3C), (0x4C, 0xB4, 0x3C), (0x5A, 0xCA, 0x46)
+TOWNS.update({
+    "pmdp_nb": dict(body=WHITE, roof=ROOFW, lower=WHITE, cant=PMDP_CRIMSON, skirt=(0.50, PMDP_RED), disp=LEDG,
+                    front=dict(bumper=PMDP_RED, chin=WHITE, mask=WHITE, trim=PMDP_CRIMSON),
+                    rear=dict(bumper=PMDP_RED, panel=WHITE, upper=BLACK)),
+    "pmdp_ns": dict(body=WHITE, roof=ROOFW, lower=WHITE, cant=PMDP_RED, skirt=(0.50, PMDP_RED), disp=AMBER,
+                    front=dict(bumper=PMDP_RED, chin=BLACK, mask=BLACK, corner=SILVER, trim=PMDP_RED),
+                    rear=dict(bumper=PMDP_RED, panel=WHITE, upper=BLACK)),
+    "pmdp_cit": dict(body=WHITE, roof=ROOFW, lower=WHITE, cant=(0x34, 0x8C, 0x48), skirt=(0.50, PMDP_DARK), disp=LEDG,
+                     poles=dict(pole=(0xB4, 0xB8, 0xBC), tip=(0xE6, 0xC8, 0x20), sleeve=(0.40, (0xE6, 0xC8, 0x20))),
+                     front=dict(bumper=PMDP_DARK, mask=WHITE),
+                     rear=dict(bumper=PMDP_DARK, panel=WHITE, upper=WHITE)),
+})
 TOWNS["most_dpp18"] = dict(TOWNS["most_dpp"], disp=AMBER)
 # the Temsa Avenue Electron 36Tr (dpmhk TM12), checked against transphoto.org
 # photos 1829256, 1832169, 1832173, 1855652, 2123863 (Opava) and 1724715,
@@ -1209,6 +1228,11 @@ FAMILIES = {
     "vehicle-trolleybus/dszo/24tr": {"dszozlutomodra": [(CIT24TR, "dszo_uw")]},
     "vehicle-trolleybus/dszo/25tr": {"dszozlutomodra": [(CIT25TR, "dszo_uw")]},
     "vehicle-trolleybus/dszo/35tr": {"dszozlutomodra": [(UW35TR, "dszo_uw")]},
+    "vehicle-bus/pmdp/sor_nb_12": {"pmdpcervenobila": [(MOST_NB12, "pmdp_nb")]},
+    "vehicle-bus/pmdp/sor_ns_12": {"pmdpcervenocernobila": [(MOST_NS12, "pmdp_ns")]},
+    "vehicle-bus/pmdp/sor_ns_18": {"pmdpcervenocernobila": [(MOST_NS18, "pmdp_ns")]},
+    "vehicle-trolleybus/pmdp/24tr": {"pmdpzelenobila": [(CIT24TR, "pmdp_cit")]},
+    "vehicle-trolleybus/pmdp/25tr": {"pmdpzelenobila": [(CIT25TR, "pmdp_cit")]},
     "vehicle-bus/dszo/sor_ns_12": {"dszozlutomodra": [(MOST_NS12, "dszo_ns")]},
     "vehicle-bus/dszo/urbanway_12m": {"dszozlutomodra": [(UW12, "dszo_uw")]},
     "vehicle-bus/dszo/e_way_12m": {"dszozlutomodra": [(EWAY12, "dszo_uw")]},
