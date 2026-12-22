@@ -1,8 +1,9 @@
 """Station buildings of the Olomoucký kraj as 1x1 station extensions, in the frame and
 with the helpers of stations.py (street front at large y, platforms at small y).
 
-After Wikimedia Commons photographs looked at on 2026-12-22, named per model. Left out
-for want of a photo of the street side: Hranice na Moravě, Teplice nad Bečvou.
+After Wikimedia Commons photographs looked at on 2026-12-22, named per model. Hranice na
+Moravě is known from the platforms only, so its street side repeats the track side without
+the canopy. Left out: Teplice nad Bečvou, still under repair.
 """
 from __future__ import annotations
 
@@ -422,7 +423,251 @@ def grygov(rot, snow):
             paving(rot, 0.03, 0.97, by1, 0.97, (168, 160, 148), 0.045), paving(rot, 0.03, 0.97, 0, by0, (172, 166, 154), 0.045)]
 
 
+# ----------------------------------------------------------------- Hanušovice
+HA_WALL, HA_TRIM = (142, 142, 150), (236, 236, 232)
+
+
+def _hanusovice(rot, snow, hall):
+    """Hanušovice (about 1900, repaired 2019-21): slate-grey plaster with white string courses,
+    quoins and window heads, two storeys over a plinth, cross-gabled pavilions under dark
+    overhanging roofs. The hall has the clock, the blue name board and the white double
+    staircase; the platform side has the veranda on iron columns along the whole building
+    (photos Hanušovice, železniční stanice, z města 1 and 2 (2025); Hanušovice, nádraží;
+    Staniční budova)"""
+    base = m(1.7)
+    H, HP = m(9.0), m(10.0)
+    y0, y1, py = 0.34, 0.70, 0.045
+    x0, x1 = (0.24, 0.76) if hall else (0.20, 0.80)
+    xc = 0.5
+    cols = {"window": (62, 72, 86), "door": (92, 66, 52), "vent": (84, 84, 90), "frame": HA_TRIM}
+    bands = [(base, base + m(0.35), HA_TRIM), (m(5.4), m(5.75), HA_TRIM), (m(4.75), m(4.95), HA_TRIM)]
+
+    def openings(xs, w, door=None):
+        op = windows("S", xs, w, m(2.7), m(4.6)) + windows("S", xs, w, m(6.4), m(8.2)) + windows("S", xs, w, m(0.6), m(1.1), "vent")
+        op += windows("N", xs, w, m(0.2), m(3.3), "door") if hall else windows("N", xs, w, m(1.0), m(3.2))
+        op += windows("N", xs, w, m(6.4), m(8.2))
+        if door is not None:
+            op = [o for o in op if not (o[0] == "S" and abs((o[1] + o[2]) / 2 - door) < 0.02 and o[3] < m(5.0))] + windows("S", (door,), 0.07, base, m(4.7), "door")
+        return op
+    links = [0.05, 0.13, 0.87, 0.95] if hall else [0.045, 0.115, 0.885, 0.955]
+    lf = Facade(HA_WALL, openings(links, 0.042), cols, socle=(120, 120, 128), socle_z=m(0.3), bands=bands, framed=("window", "door"),
+                frame=0.009, frame_z=m(0.3), mullion=0.004)
+    px = (xc - 0.15, xc, xc + 0.15) if hall else (xc - 0.18, xc, xc + 0.18)
+    pf0 = Facade(HA_WALL, openings(px, 0.055, xc if hall else None), cols, socle=(120, 120, 128), socle_z=m(0.3), bands=bands,
+                 framed=("window", "door"), frame=0.010, frame_z=m(0.3), mullion=0.005)
+
+    def pf(ctx):
+        out = pf0(ctx)
+        q = (np.abs(ctx.n[:, 1]) > 0.7) & ((ctx.x < x0 + 0.022) | (ctx.x > x1 - 0.022)) & (np.mod(ctx.z, m(0.8)) < m(0.5)) & (ctx.z < base + m(3.0))
+        return np.where(q[:, None], np.array(HA_TRIM, float), out)
+
+    def gable(ctx):
+        out = flat(HA_WALL, 5)(ctx)
+        f = np.abs(ctx.n[:, 1]) > 0.7
+        if not hall:
+            v = f & (np.abs(ctx.x - xc) < 0.012) & (np.abs(ctx.z - HP - m(0.6)) < m(0.5))
+            out = np.where(v[:, None], np.array((70, 74, 82), float), out)
+        return out
+    dark = (92, 88, 92)
+    roof = season_snow(tiles(dark, 1.6, 0.84), snow)
+    S = [rot.solid(box(-0.05, 1.05, y0, y1, 0, H), mat=lf),
+         rot.solid(gable_roof(-0.1, 1.1, y0 - 0.035, y1 + 0.035, H - m(0.2), H + m(2.0), m(0.4), "x"), mat=roof),
+         rot.solid(box(x0, x1, y0 - py, y1 + py, 0, HP), mat=pf),
+         rot.solid(gable_prism(x0, x1, y0 - py, y1 + py, HP - 0.01, HP + m(1.8), "y"), mat=gable),
+         rot.solid(gable_roof(x0 - 0.045, x1 + 0.045, y0 - py - 0.05, y1 + py + 0.05, HP - m(0.35), HP + m(2.15), m(0.45), "y"), mat=roof)]
+    # the veranda along platform 1
+    vy = 0.12
+    S.append(rot.solid(box(-0.05, 1.05, vy, y0 - py + 0.01, m(4.0), m(4.35)), (84, 80, 84), snow=True))
+    S.append(rot.solid(box(-0.05, 1.05, vy - 0.006, vy + 0.004, m(3.7), m(4.4)), (58, 48, 46), snow=False))
+    for x in (0.125, 0.375, 0.625, 0.875):
+        S.append(rot.solid(lambda p, x=x: sd_cyl_z(p, x, vy + 0.03, 0.007, 0, m(4.0)), (54, 54, 58)))
+    if hall:
+        S.append(rot.solid(box(xc - 0.09, xc + 0.09, y1 + py, y1 + py + 0.006, m(8.45), m(9.0)), (40, 78, 168)))
+        S.append(rot.solid(box(xc - 0.17, xc + 0.17, y1 + py, y1 + py + 0.085, m(5.0), m(5.3)), (70, 62, 62), snow=True))
+        cz, cy = m(9.75), y1 + py + 0.030                    # the clock, out from under the eaves
+
+        def dial(ctx):
+            d = np.hypot((ctx.x - xc) * TW, (ctx.z - cz) * ZW)
+            f = ctx.n[:, 1] > 0.7
+            hand = f & (d < 2.2) & ((np.abs((ctx.x - xc) * TW) < 0.5) & (ctx.z > cz) | (np.abs(ctx.z - cz) < 0.4) & (ctx.x > xc))
+            out = np.where((f & (d < 2.9))[:, None], np.array((252, 252, 250), float), np.array((60, 60, 66), float))
+            return np.where(hand[:, None], np.array((36, 36, 40), float), out)
+        S.append(rot.solid(lambda p: np.maximum(np.hypot(p[0] - xc * TW, p[2] - cz * ZW) - 3.6, np.abs(p[1] - cy * TW) - 0.02 * TW), mat=dial, snow=False))
+        # the double staircase
+        sy = y1 + py
+        stone = (232, 230, 224)
+        S.append(rot.solid(box(xc - 0.075, xc + 0.075, sy, sy + 0.10, 0, base), stone, snow=True))
+        for sg in (-1, 1):
+            for k in range(5):
+                a, b = sorted((xc + sg * (0.075 + 0.026 * k), xc + sg * (0.075 + 0.026 * (k + 1))))
+                S.append(rot.solid(box(a, b, sy + 0.02, sy + 0.09, 0, base * (1 - (k + 1) / 6)), (206, 204, 198), snow=True))
+            S.append(rot.solid(lambda p, sg=sg: sd_capsule(p, (xc + sg * 0.075, sy + 0.095, base + m(0.9)), (xc + sg * 0.21, sy + 0.095, m(0.9)), 0.8), stone))
+        S.append(rot.solid(box(xc - 0.078, xc + 0.078, sy + 0.095, sy + 0.105, base, base + m(1.0)), stone))
+        S.append(rot.solid(lambda p: sd_cyl_z(p, xc, 0.52, 0.004, HP, HP + m(4.6)), (150, 154, 158)))
+    return S + [paving(rot, 0, 1, y1, 1, (150, 148, 146), 0.045), paving(rot, 0, 1, 0, y0, (168, 164, 158), 0.045)]
+
+
+def hanusovice_hall(rot, snow):
+    return _hanusovice(rot, snow, True)
+
+
+def hanusovice_wing(rot, snow):
+    return _hanusovice(rot, snow, False)
+
+
+# ----------------------------------------------------------------- Hranice na Moravě
+HR_WALL, HR_BRICK = (190, 180, 160), (126, 64, 54)
+
+
+def hranice_hall(rot, snow):
+    """Hranice na Moravě (Josef Danda, 1938-48): the tall three-storey block of grey-beige
+    plaster with the column of round glass bricks, small square windows in red frames and
+    slits under the roof, and the low ticket hall with its band of windows, the flat canopy on
+    square brown piers over the platform (photos Stanice Hranice na Moravě, Hranice na
+    Moravě 2021 (1))"""
+    bx0, bx1, y0, y1, H = 0.02, 0.44, 0.27, 0.72, m(12.8)
+    hy0, hy1, h = 0.31, 0.72, m(6.6)
+    red = (128, 58, 56)
+    op = []
+    for f in "SN":
+        op += [(f, c - 0.032, c + 0.032, a, b, "window") for c in (0.30, 0.39) for a, b in ((m(5.0), m(6.7)), (m(8.3), m(10.0)))]
+        op += [(f, 0.055, 0.115, a, b, "window") for a, b in ((m(5.0), m(6.8)), (m(8.3), m(10.1)))]
+        op += [(f, 0.24, 0.42, m(11.3), m(11.8), "slit"), (f, 0.05, 0.11, m(11.3), m(11.8), "slit"),
+               (f, 0.04, 0.12, m(1.4), m(3.0), "window")]
+    op += [("W", c - 0.03, c + 0.03, a, b, "window") for c in (0.38, 0.50, 0.62) for a, b in ((m(1.4), m(3.0)), (m(5.0), m(6.8)), (m(8.3), m(10.1)))]
+    fac = Facade(HR_WALL, op, {"window": (112, 126, 142), "slit": (92, 52, 50), "frame": red}, socle=HR_BRICK, socle_z=m(3.4),
+                 framed=("window",), frame=0.009, frame_z=m(0.25), noise=8.0)
+
+    def block(ctx):
+        out = fac(ctx)
+        f = np.abs(ctx.n[:, 1]) > 0.7
+        col = f & (np.abs(ctx.x - 0.185) < 0.030) & (ctx.z > m(0.6)) & (ctx.z < m(11.4)) & (np.mod(ctx.z, m(3.6)) > m(0.55))
+        out = np.where(col[:, None], np.array((150, 148, 140), float), out)
+        dot = col & (np.hypot((np.mod((ctx.x - 0.155) * TW, 2.56) - 1.28), (np.mod(ctx.z, 2.0) - 1.0)) < 0.95)
+        return np.where(dot[:, None], np.array((58, 68, 80), float), out)
+    hop = []
+    for f in "SN":
+        hop += [(f, 0.46, 1.0, m(4.7), m(5.9), "band")]
+        hop += [(f, c - 0.045, c + 0.045, 0, m(2.9), "door") for c in (0.56, 0.70, 0.84)]
+    hf0 = Facade(HR_WALL, hop, {"band": (120, 134, 144), "door": (74, 86, 100)}, socle=HR_BRICK, socle_z=m(0.9), noise=8.0)
+
+    def hall(ctx):
+        out = hf0(ctx)
+        bars = (np.abs(ctx.n[:, 1]) > 0.7) & (ctx.z > m(4.7)) & (ctx.z < m(5.9)) & (np.mod(ctx.x, 0.06) < 0.010)
+        return np.where(bars[:, None], np.array(HR_WALL, float), out)
+    S = [rot.solid(box(bx0, bx1, y0, y1, 0, H), mat=block),
+         gutter(rot, bx0 - 0.010, bx1 + 0.010, y0 - 0.010, y1 + 0.010, H, m(0.3), (112, 104, 94)),
+         flat_roof(rot, bx0 - 0.010, bx1 + 0.010, y0 - 0.010, y1 + 0.010, H + m(0.3)),
+         rot.solid(box(bx1, 1.05, hy0, hy1, 0, h), mat=hall),
+         gutter(rot, bx1, 1.08, hy0 - 0.010, hy1 + 0.010, h, m(0.3), (112, 104, 94)),
+         flat_roof(rot, bx1, 1.06, hy0 - 0.010, hy1 + 0.010, h + m(0.3)),
+         rot.solid(box(0.10, 0.14, 0.40, 0.44, H, H + m(1.8)), (182, 172, 154)),
+         rot.solid(box(0.27, 0.40, y0 - 0.008, y0, m(7.2), m(8.0)), (40, 78, 168)),
+         # the canopy over platform 1
+         rot.solid(box(0.42, 1.05, 0.13, hy0 + 0.01, m(3.7), m(4.2)), (120, 108, 96), snow=True)]
+    for x in (0.47, 0.60, 0.73, 0.86, 0.99):
+        S.append(rot.solid(box(x - 0.016, x + 0.016, 0.185, 0.215, 0, m(3.7)), (116, 90, 76)))
+    S.append(rot.solid(box(0.52, 0.90, hy1, hy1 + 0.07, m(3.3), m(3.7)), (150, 140, 124), snow=True))
+    return S + [paving(rot, 0, 1, y1, 1, (160, 154, 146), 0.045), paving(rot, 0, 1, 0, y0 + 0.05, (158, 146, 130), 0.045)]
+
+
+def hranice_wing(rot, snow):
+    """Hranice na Moravě, the restaurant end: the high plain pavilion with three tall windows
+    and the low link with its strip of red glazed brick under a band of windows (photo
+    Stanice Hranice n. M. (5))"""
+    y0, y1, h = 0.31, 0.72, m(6.0)
+    px0, px1, py0, py1, H = 0.50, 0.96, 0.27, 0.74, m(8.6)
+    op = [(f, a, b, m(4.4), m(5.5), "band") for f in "SN" for a, b in ((0.0, 0.48),)]
+    op += [(f, c - 0.036, c + 0.036, m(1.5), m(2.9), "window") for f in "SN" for c in (0.06, 0.16, 0.26, 0.36)]
+    op += [(f, 0.425, 0.475, 0, m(2.7), "door") for f in "SN"]
+    lf0 = Facade(HR_WALL, op, {"band": (120, 134, 144), "window": (150, 158, 160), "door": (120, 96, 60), "frame": (222, 220, 212)},
+                 framed=("window",), frame=0.007, frame_z=m(0.2), noise=8.0)
+
+    def link(ctx):
+        out = lf0(ctx)
+        f = np.abs(ctx.n[:, 1]) > 0.7
+        brick = f & (ctx.z < m(3.5)) & (np.max(np.abs(out - np.array(HR_WALL, float)), axis=1) < 9)
+        out = np.where(brick[:, None], np.array(HR_BRICK, float) + (ctx.n1[:, None] - 0.5) * 18, out)
+        bars = f & (ctx.z > m(4.4)) & (ctx.z < m(5.5)) & (np.mod(ctx.x, 0.12) < 0.016)
+        return np.where(bars[:, None], np.array(HR_WALL, float), out)
+    tall = [(f, c - 0.045, c + 0.045, m(0.7), m(6.2), "tall") for f in "SN" for c in (0.61, 0.73, 0.85)]
+    pf0 = Facade((186, 178, 162), tall, {"tall": (96, 112, 116)}, socle=HR_BRICK, socle_z=m(0.5), noise=8.0)
+
+    def pav(ctx):
+        out = pf0(ctx)
+        g = np.zeros(ctx.z.size, bool)
+        for c in (0.61, 0.73, 0.85):
+            g |= (np.abs(ctx.x - c) < 0.045)
+        g &= (np.abs(ctx.n[:, 1]) > 0.7) & (ctx.z > m(0.7)) & (ctx.z < m(6.2))
+        out = np.where((g & (np.mod(ctx.z, m(1.1)) < m(0.2)))[:, None], np.array((112, 66, 50), float), out)
+        return np.where((g & (ctx.z < m(2.8)) & (np.mod(ctx.z, m(1.1)) >= m(0.2)))[:, None], np.array((168, 182, 158), float), out)
+    return [rot.solid(box(-0.05, px0, y0, y1, 0, h), mat=link),
+            gutter(rot, -0.08, px0, y0 - 0.010, y1 + 0.010, h, m(0.3), (112, 104, 94)),
+            flat_roof(rot, -0.06, px0, y0 - 0.010, y1 + 0.010, h + m(0.3)),
+            rot.solid(box(px0, px1, py0, py1, 0, H), mat=pav),
+            gutter(rot, px0 - 0.010, px1 + 0.010, py0 - 0.010, py1 + 0.010, H, m(0.3), (112, 104, 94)),
+            flat_roof(rot, px0 - 0.010, px1 + 0.010, py0 - 0.010, py1 + 0.010, H + m(0.3)),
+            rot.solid(box(0.88, 0.92, 0.50, 0.54, H, H + m(3.4)), (186, 176, 152)),
+            paving(rot, 0, 1, y1, 1, (160, 154, 146), 0.045), paving(rot, 0, 1, 0, y0, (158, 146, 130), 0.045)]
+
+
+# ----------------------------------------------------------------- bus station buildings
+def olomouc_bus_house(rot, snow):
+    """Olomouc, bus station: the long white office block of 1981, three storeys with rows of
+    square windows over a dark blue plinth, the blue letters on the roof edge, the waiting
+    room entrance under a blue steel canopy (photos Olomouc, autobusové nádraží, nástupiště
+    a budova; budova, vchod)"""
+    x0, x1, y0, y1, H = 0.02, 0.98, 0.26, 0.68, m(10.2)
+    xs = row(8, x0, x1)
+    op = both(windows("S", xs, 0.066, m(4.4), m(5.9)) + windows("S", xs, 0.066, m(7.5), m(9.0)) + windows("S", xs[:3] + xs[5:], 0.078, m(1.2), m(3.0)))
+    op += windows("S", (0.5,), 0.18, m(0.5), m(3.3), "door") + [("N", 0.41, 0.59, m(1.2), m(3.0), "window")]
+    op += [(f, c - 0.035, c + 0.035, a, b, "window") for f in "WE" for c in (0.37, 0.57) for a, b in ((m(4.4), m(5.9)), (m(7.5), m(9.0)))]
+    fac = Facade((228, 232, 238), op, {"window": (92, 108, 126), "door": (120, 146, 160), "frame": (246, 248, 250)}, socle=(58, 68, 108), socle_z=m(0.9),
+                 framed=("window",), frame=0.007, frame_z=m(0.2), mullion=0.005)
+    blue = (38, 72, 150)
+
+    def letters(ctx):
+        on = (np.mod(ctx.x, 0.024) < 0.016) & ~((ctx.x > 0.50) & (ctx.x < 0.525)) & ~((ctx.x > 0.70) & (ctx.x < 0.72))
+        return np.where(on[:, None], np.array((96, 118, 166), float), np.array((206, 212, 222), float))
+    return [rot.solid(box(x0, x1, y0, y1, 0, H), mat=fac),
+            gutter(rot, x0 - 0.008, x1 + 0.008, y0 - 0.008, y1 + 0.008, H, m(0.35), (168, 174, 184)),
+            flat_roof(rot, x0 - 0.008, x1 + 0.008, y0 - 0.008, y1 + 0.008, H + m(0.35)),
+            rot.solid(box(0.22, 0.88, y1 - 0.004, y1 + 0.004, H + m(0.4), H + m(1.4)), mat=letters),
+            rot.solid(box(0.36, 0.64, y1, y1 + 0.16, m(3.6), m(3.95)), (74, 86, 112), snow=True),
+            rot.solid(box(0.36, 0.64, y1 + 0.155, y1 + 0.165, m(3.4), m(4.1)), blue),
+            rot.solid(box(0.41, 0.59, y1, y1 + 0.07, 0, m(0.5)), (176, 172, 166), snow=True)] + [
+            rot.solid(box(x - 0.006, x + 0.006, y1 + 0.145, y1 + 0.157, 0, m(3.6)), blue) for x in (0.37, 0.63)] + [
+            paving(rot, 0, 1, y1, 1, (170, 152, 140), 0.035), paving(rot, 0, 1, 0, y0, (156, 154, 150), 0.045)]
+
+
+def mohelnice_bus_house(rot, snow):
+    """Mohelnice, bus station (2021-22): the terracotta operations house with small square
+    windows, tucked under the end of the concrete roof that covers the stands (photo Mohelnice,
+    autobusové nádraží (3))"""
+    x0, x1, y0, y1, H = 0.16, 0.84, 0.26, 0.76, m(4.3)
+    op = both(windows("S", (0.27, 0.42), 0.055, m(1.5), m(2.4)) + windows("S", (0.60,), 0.075, 0, m(2.5), "door") + windows("S", (0.75,), 0.055, m(1.5), m(2.4)))
+    op += [(f, c - 0.03, c + 0.03, m(1.5), m(2.4), "window") for f in "WE" for c in (0.38, 0.62)]
+    fac = Facade((206, 82, 54), op, {"window": (86, 96, 108), "door": (96, 104, 112), "frame": (150, 58, 40)}, framed=("window",), frame=0.006,
+                 frame_z=m(0.2), noise=8.0)
+    rim, conc = (206, 208, 206), (176, 170, 160)
+
+    def slab(ctx):
+        up = ctx.n[:, 2] > 0.6
+        out = np.where(up[:, None], np.array((150, 156, 136), float) + (ctx.n1[:, None] - 0.5) * 26, np.array(conc, float))
+        edge = ~up & (ctx.z > m(5.0))
+        return np.where(edge[:, None], np.array(rim, float), out)
+    S = [rot.solid(box(x0, x1, y0, y1, 0, H), mat=fac),
+         rot.solid(box(0.0, 1.0, 0.18, 0.84, H, m(5.5)), mat=slab, snow=True),
+         rot.solid(box(0.34, 0.66, 0.84, 0.850, m(4.5), m(5.2)), (44, 44, 48)),
+         rot.solid(box(0.37, 0.63, 0.848, 0.854, m(4.7), m(5.05)), (214, 48, 44))]
+    for x in (0.05, 0.95):
+        S += [rot.solid(box(x - 0.018, x + 0.018, y - 0.018, y + 0.018, 0, H), conc) for y in (0.24, 0.78)]
+    return S + [paving(rot, 0, 1, 0.84, 1, (170, 166, 160), 0.04), paving(rot, 0, 1, 0, 0.84, (166, 162, 156), 0.04)]
+
+
 MODELS = {f"olk_{k}": v for k, v in dict(
     olomouc_hall=olomouc_hall, olomouc_wing=olomouc_wing, prerov_hall=prerov_hall, prerov_wing=prerov_wing,
     zabreh_hall=zabreh_hall, zabreh_old=zabreh_old, prostejov_hall=prostejov_hall, prostejov_hotel=prostejov_hotel,
-    sumperk_hall=sumperk_hall, sumperk_wing=sumperk_wing, stepanov=stepanov, grygov=grygov).items()}
+    sumperk_hall=sumperk_hall, sumperk_wing=sumperk_wing, stepanov=stepanov, grygov=grygov,
+    hanusovice_hall=hanusovice_hall, hanusovice_wing=hanusovice_wing, hranice_hall=hranice_hall, hranice_wing=hranice_wing,
+    olomouc_bus_house=olomouc_bus_house, mohelnice_bus_house=mohelnice_bus_house).items()}

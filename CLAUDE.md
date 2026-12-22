@@ -591,9 +591,9 @@ A station whose every platform tile has a roof is wrong: real roofs end after a 
 `group: StationsOLK` (`-rail`, `-road`, `-tram`), made on 2026-12-22 from the Olomoucký timetable session's list (`stations.md` in its registers folder) and Wikimedia Commons photographs. Models are in `tools/stoprender/olk.py` (platforms on `brno.v_canopy`, bus stations, the tram stop) and `tools/buildingrender/stations_olk.py`.
 
 - **Platforms** with their open partners: Olomouc hl.n., Přerov, Zábřeh na Moravě, Hranice na Moravě.
-- **Buildings**: Olomouc hl.n. and Přerov and Šumperk (Wing + Hall + Wing), Zábřeh (Hall with the glass clock tower + Old), Prostějov hl.n. (Hall + Hotel), Štěpánov, Grygov. `flat_roof` lays the grey sheet inside a flat roof's edging; without it the whole roof takes the colour of the `gutter`.
-- **Bus stations** Šumperk and Přerov (`-L` / `-P`), the tram stop Olomouc, Hlavní nádraží.
-- **Left out** for want of a photo of the street side: the buildings of Hranice and Teplice nad Bečvou, the Prostějov terminal Újezd.
+- **Buildings**: Olomouc hl.n. and Přerov and Šumperk (Wing + Hall + Wing), Zábřeh (Hall with the glass clock tower + Old), Prostějov hl.n. (Hall + Hotel), Štěpánov, Grygov, Hanušovice (Wing + Hall + Wing), Hranice (Hall + Wing, the Hall on the left seen from the street; the street side is an assumption, all photos show the platforms), and the bus station houses of Olomouc and Mohelnice. `flat_roof` lays the grey sheet inside a flat roof's edging; without it the whole roof takes the colour of the `gutter`.
+- **Bus stations** Šumperk, Přerov, Olomouc and Mohelnice (`-L` / `-P`; Mohelnice's planted concrete roof uses the `tint` of `core.rooflights`, so the glazed band keeps the roof's colour), the tram stop Olomouc, Hlavní nádraží.
+- **Left out**: the building of Teplice nad Bečvou (under repair), the Prostějov terminal Újezd (no photo).
 
 ### Bus layover bays (`station-road/odstavne-stani/`)
 

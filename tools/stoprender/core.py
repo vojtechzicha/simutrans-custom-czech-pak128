@@ -451,7 +451,7 @@ def footprint(s):
     return float((d.min(axis=2) < 0).mean())
 
 
-def rooflights(solids, tile, zmin=20.0, lo=0.26, hi=0.44, glass=0.6, min_area=0.05):
+def rooflights(solids, tile, zmin=20.0, lo=0.26, hi=0.44, glass=0.6, min_area=0.05, tint=None):
     """Glaze every solid less clear than `glass` (except those marked
     `nocut`, the signs) where, seen from the game's camera, it lies
     over a vehicle standing on this or a neighbouring track: a point at real
@@ -463,7 +463,8 @@ def rooflights(solids, tile, zmin=20.0, lo=0.26, hi=0.44, glass=0.6, min_area=0.
     the stretch, so a taller roof gets its rooflight further towards the
     viewer, like the hand-placed ones of the 1:1 halls. Only broad solids
     (footprint >= min_area of the tile) are glazed, so arches, ribs and
-    walls keep their colour."""
+    walls keep their colour. `tint` replaces the glass colour, for a roof that
+    should read as its own material (concrete, plants) and still show the bus."""
     s_ = STRETCH[1]
     g = np.hypot(1 / TW, s_ / (64 * ZW))       # |grad w| per world px
     mid, half = (lo + hi) / 2, (hi - lo) / 2
@@ -485,7 +486,7 @@ def rooflights(solids, tile, zmin=20.0, lo=0.26, hi=0.44, glass=0.6, min_area=0.
         fn = s.fn
         opaque = Solid(lambda p, fn=fn, flip=flip: np.maximum(fn(p), -band(p, flip)), s.color, s.part, s.glass, s.mat,
                        s.snow, None, s.mirror)
-        glazed = Solid(lambda p, fn=fn, flip=flip: np.maximum(fn(p), band(p, flip)), GLAZING, s.part, glass,
+        glazed = Solid(lambda p, fn=fn, flip=flip: np.maximum(fn(p), band(p, flip)), tint or GLAZING, s.part, glass,
                        None, False, None, s.mirror)
         out += [opaque, glazed]
     return out

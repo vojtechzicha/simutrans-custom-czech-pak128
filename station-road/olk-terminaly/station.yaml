@@ -45,3 +45,57 @@ objects:
     name_cs: "Autobusové nádraží Přerov, bílé rámy, modré zábradlí, vpravo"
     card: {name: "Přerov bus station", place: "Olomoucký kraj", Side: "Right side", section: "Bus stations"}
     fields: {level: 4, enables_pax: 1, intro_year: 2009}
+
+  - id: Bus-Olomouc-L
+    sprite: olomouc_bus-l
+    layouts: 8
+    generate: {model: olk_olomouc_bus, side: L}
+    name_en: "Olomouc bus station, winged roofs on blue steel, left side"
+    name_cs: "Autobusové nádraží Olomouc, křídlové střechy na modré oceli, vlevo"
+    card: {name: "Olomouc bus station", place: "Olomoucký kraj", Side: "Left side", section: "Bus stations"}
+    fields: {level: 6, enables_pax: 1, intro_year: 1981}
+
+  - id: Bus-Olomouc-P
+    sprite: olomouc_bus-p
+    layouts: 8
+    generate: {model: olk_olomouc_bus, side: P}
+    name_en: "Olomouc bus station, winged roofs on blue steel, right side"
+    name_cs: "Autobusové nádraží Olomouc, křídlové střechy na modré oceli, vpravo"
+    card: {name: "Olomouc bus station", place: "Olomoucký kraj", Side: "Right side", section: "Bus stations"}
+    fields: {level: 6, enables_pax: 1, intro_year: 1981}
+
+  - id: Building-Olomouc-Bus
+    sprite: b_olomouc_bus
+    layouts: 4
+    generate: {building: olk_olomouc_bus_house, stretch: 1.4}
+    name_en: "Olomouc bus station, building"
+    name_cs: "Autobusové nádraží Olomouc, budova"
+    card: {name: "Olomouc bus station building", place: "Olomoucký kraj", section: "Bus stations"}
+    fields: {type: extension, level: 8, enables_pax: 1, intro_year: 1981}
+
+  - id: Bus-Mohelnice-L
+    sprite: mohelnice_bus-l
+    layouts: 8
+    generate: {model: olk_mohelnice_bus, side: L}
+    name_en: "Mohelnice bus station, thick concrete roof, left side"
+    name_cs: "Autobusové nádraží Mohelnice, mohutná betonová střecha, vlevo"
+    card: {name: "Mohelnice bus station", place: "Olomoucký kraj", Side: "Left side", section: "Bus stations"}
+    fields: {level: 4, enables_pax: 1, intro_year: 2022}
+
+  - id: Bus-Mohelnice-P
+    sprite: mohelnice_bus-p
+    layouts: 8
+    generate: {model: olk_mohelnice_bus, side: P}
+    name_en: "Mohelnice bus station, thick concrete roof, right side"
+    name_cs: "Autobusové nádraží Mohelnice, mohutná betonová střecha, vpravo"
+    card: {name: "Mohelnice bus station", place: "Olomoucký kraj", Side: "Right side", section: "Bus stations"}
+    fields: {level: 4, enables_pax: 1, intro_year: 2022}
+
+  - id: Building-Mohelnice-Bus
+    sprite: b_mohelnice_bus
+    layouts: 4
+    generate: {building: olk_mohelnice_bus_house, stretch: 1.4}
+    name_en: "Mohelnice bus station, building"
+    name_cs: "Autobusové nádraží Mohelnice, budova"
+    card: {name: "Mohelnice bus station building", place: "Olomoucký kraj", section: "Bus stations"}
+    fields: {type: extension, level: 4, enables_pax: 1, intro_year: 2022}

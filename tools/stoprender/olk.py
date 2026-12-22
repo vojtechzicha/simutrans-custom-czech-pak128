@@ -1,6 +1,7 @@
 """Stops and platforms of the Olomoucký kraj (group StationsOLK), on the helpers of
 brno.py: the canopies of Olomouc hl.n., Přerov, Zábřeh na Moravě and Hranice na
-Moravě with their uncovered platforms, the bus stations of Šumperk and Přerov and
+Moravě with their uncovered platforms, the bus stations of Šumperk, Přerov, Olomouc
+and Mohelnice and
 the tram stop in front of Olomouc hl.n.
 
 After Wikimedia Commons photographs looked at on 2026-12-22, named per model. The
@@ -111,9 +112,67 @@ def prerov_bus(tile):
     return S + bus.furniture(tile)
 
 
-for _m in (sumperk_bus, prerov_bus):
+def olomouc_bus(tile):
+    """Olomouc: shallow winged roofs of grey trapezoidal sheet on blue steel, one row of blue
+    posts in the middle of the island, thin outer struts, white number cubes over the stands
+    (photos Olomouc, autobusové nádraží, nástupiště a budova; stání 1 - 3; Aut. nádraží
+    Olomouc)"""
+    blue = (38, 74, 156)
+    sp = side(tile)
+    a0, a1 = ends(tile, 0.02)
+    S = [bus.platform(tile, (148, 136, 128), joints=0.03), bus.stop_marking(tile, (222, 222, 216))]
+
+    def rz(c):
+        return 13.2 + 1.6 * np.clip(c / B_EDGE, 0, 1)
+
+    def sheet(ctx):
+        up = ctx.n[:, 2] > 0.3
+        out = np.where(up[:, None], noisy((112, 120, 134), ctx, 6), noisy((86, 92, 108), ctx, 6))
+        return np.where((np.mod(ctx.a, 0.028) < 0.010)[:, None], out - 13, out)
+    S.append(Solid(lambda p: sd_profile(p, a0, a1, 0.0, B_EDGE, rz, 0.8), mat=sheet, part=sp))
+    S.append(Solid(lambda p: sd_box(p, (a0, B_EDGE - 0.010, 13.7), (a1, B_EDGE, 15.4)), blue, part=sp))
+    for ar in bus.every(tile, 1 / 2, 1 / 4):
+        S.append(Solid(lambda p, ar=ar: sd_box(p, (ar - 0.013, 0.0, BPZ), (ar + 0.013, 0.018, 12.6)), blue, part=sp))
+        S.append(Solid(lambda p, ar=ar: sd_profile(p, ar - 0.009, ar + 0.009, 0.0, B_EDGE, lambda c: rz(c) - 1.4, 1.4), blue, part=sp))
+        S.append(Solid(lambda p, ar=ar: sd_box(p, (ar - 0.006, 0.112, BPZ), (ar + 0.006, 0.122, 13.4)), blue, part=sp))
+        cube = Solid(lambda p, ar=ar: sd_box(p, (ar + 0.012, 0.084, 9.4), (ar + 0.044, 0.112, 12.0)), mat=_cube(ar + 0.028), part=sp, snow=False)
+        S.append(cube)
+    return S + bus.furniture(tile, bench=(196, 198, 196))
+
+
+def _cube(a):
+    def mat(ctx):
+        num = (np.abs(ctx.a - a) < 0.006) & (np.abs(ctx.z - 10.7) < 0.9)
+        return np.where(num[:, None], np.array((44, 58, 120), float), np.array((244, 246, 248), float))
+    return mat
+
+
+def mohelnice_bus(tile):
+    """Mohelnice (2021-22): one thick flat roof of bare concrete with a light sheet edge and
+    grasses on top, on square concrete columns, timber benches (photos Mohelnice, autobusové
+    nádraží (2) and (3))"""
+    conc, rim = (178, 170, 158), (208, 210, 208)
+    sp = side(tile)
+    a0, a1 = ends(tile, 0.0)
+    S = [bus.platform(tile, (172, 166, 158), joints=0.03), bus.stop_marking(tile, (222, 222, 216))]
+    zb, zt = 13.0, 16.0
+
+    def slab(ctx):
+        up = ctx.n[:, 2] > 0.7
+        grass = noisy((142, 148, 104), ctx, 30)
+        out = np.where(up[:, None], grass, noisy(conc, ctx, 7))
+        edge = (up & (ctx.c > B_EDGE - 0.016)) | (~up & (ctx.z > zt - 1.8) & (ctx.n[:, 2] > -0.5))
+        return np.where(edge[:, None], np.array(rim, float), out)
+    S.append(Solid(lambda p: sd_box(p, (a0, 0.0, zb), (a1, B_EDGE, zt)), mat=slab, part=sp))
+    for ar in bus.every(tile, 1 / 2, 1 / 4):
+        S.append(Solid(lambda p, ar=ar: sd_box(p, (ar - 0.018, 0.050, BPZ), (ar + 0.018, 0.084, zb)), conc, part=sp))
+    return S + bus_sign(tile) + bus.furniture(tile, bench=(176, 124, 72))
+
+
+for _m in (sumperk_bus, prerov_bus, olomouc_bus, mohelnice_bus):
     _m.road = True
     _m.rooflights = {"lo": 0.42, "hi": 0.6, "zmin": 14.0}
+mohelnice_bus.rooflights = {"lo": 0.42, "hi": 0.6, "zmin": 14.0, "glass": 0.5, "tint": (150, 156, 116)}
 
 
 # ----------------------------------------------------------------- tram stop
@@ -153,4 +212,5 @@ olomouc_tram.rooflights = {"lo": 0.28, "hi": 0.45, "zmin": 16.0}
 MODELS = {f"olk_{k}": v for k, v in dict(
     olomouc_canopy=olomouc_canopy, olomouc_open=olomouc_open, prerov_canopy=prerov_canopy, prerov_open=prerov_open,
     zabreh_canopy=zabreh_canopy, zabreh_open=zabreh_open, hranice_canopy=hranice_canopy, hranice_open=hranice_open,
-    sumperk_bus=sumperk_bus, prerov_bus=prerov_bus, olomouc_tram=olomouc_tram).items()}
+    sumperk_bus=sumperk_bus, prerov_bus=prerov_bus, olomouc_bus=olomouc_bus, mohelnice_bus=mohelnice_bus,
+    olomouc_tram=olomouc_tram).items()}
