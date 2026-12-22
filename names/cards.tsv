@@ -550,18 +550,6 @@ Minimum50	Minimum speed		Speed=50 km/h	Pole=White pole
 Minimum50_Zn	Minimum speed		Speed=50 km/h	Pole=Grey pole
 Minimum80	Minimum speed		Speed=80 km/h	Pole=White pole
 Minimum80_Zn	Minimum speed		Speed=80 km/h	Pole=Grey pole
-Autobahn_Classic_Exit	Motorway end		Era=Classic	Pole=White pole
-Autobahn_Classic_Exit_Zn	Motorway end		Era=Classic	Pole=Grey pole
-Autobahn_Modern_Exit	Motorway end		Era=Modern	Pole=White pole
-Autobahn_Modern_Exit_Zn	Motorway end		Era=Modern	Pole=Grey pole
-autobahn_classic_exit	Motorway end		Era=Classic	Pole=Older drawing
-autobahn_modern_exit	Motorway end		Era=Modern	Pole=Older drawing
-Autobahn_Classic_Entrance	Motorway start		Era=Classic	Pole=White pole
-Autobahn_Classic_Entrance_Zn	Motorway start		Era=Classic	Pole=Grey pole
-Autobahn_Modern_Entrance	Motorway start		Era=Modern	Pole=White pole
-Autobahn_Modern_Entrance_Zn	Motorway start		Era=Modern	Pole=Grey pole
-autobahn_classic_entrance	Motorway start		Era=Classic	Pole=Older drawing
-autobahn_modern_entrance	Motorway start		Era=Modern	Pole=Older drawing
 NoEntry	No entry		Pole=White pole
 NoEntry_Zn	No entry		Pole=Grey pole
 OneWay	One way		Pole=White pole

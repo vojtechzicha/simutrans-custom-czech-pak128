@@ -464,14 +464,6 @@ Minimum30_Zn	Minimum speed, 30 km/h, grey pole
 Minimum50	Minimum speed, 50 km/h, white pole	
 Minimum50_Zn	Minimum speed, 50 km/h, grey pole	
 Minimum80_Zn	Minimum speed, 80 km/h, grey pole	
-Autobahn_Classic_Exit	Motorway end, classic, white pole	Konec dálnice, klasická podoba, bílý sloupek
-Autobahn_Classic_Exit_Zn	Motorway end, classic, grey pole	Konec dálnice, klasická podoba, šedý sloupek
-Autobahn_Modern_Exit	Motorway end, modern, white pole	Konec dálnice, moderní podoba, bílý sloupek
-Autobahn_Modern_Exit_Zn	Motorway end, modern, grey pole	Konec dálnice, moderní podoba, šedý sloupek
-Autobahn_Classic_Entrance	Motorway start, classic, white pole	Začátek dálnice, klasická podoba, bílý sloupek
-Autobahn_Classic_Entrance_Zn	Motorway start, classic, grey pole	Začátek dálnice, klasická podoba, šedý sloupek
-Autobahn_Modern_Entrance	Motorway start, modern, white pole	Začátek dálnice, moderní podoba, bílý sloupek
-Autobahn_Modern_Entrance_Zn	Motorway start, modern, grey pole	Začátek dálnice, moderní podoba, šedý sloupek
 NoEntry_Zn	No entry, grey pole	
 OneWay	One way, white pole	
 OneWay_Zn	One way, grey pole	

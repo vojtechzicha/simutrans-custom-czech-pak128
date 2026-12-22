@@ -1,0 +1,46 @@
+# Czech motorway signs (dist/VZ-Signs-road.pak), see CLAUDE.md "Road signs": IZ 1a, IZ 1b, IZ 2a and IZ 2b, one-way signs that let in
+# only vehicles of at least min_speed. They replace the twelve Autobahn_* / autobahn_* signs of pak128.cs, which compat.tab turns
+# into these when a save is loaded (legacy/pak128cs-road-signs/).
+# Sheets are generated: python tools/gen_roadsigns.py signal-road/dalnice/sprites
+group: Signs
+objects:
+- id: Motorway-Start
+  sprite: motorway-start
+  fields:
+    single_way: 1
+    min_speed: 80
+    cost: 500
+    offset_left: 0
+  name_en: Motorway start
+  name_cs: Začátek dálnice
+  card: {name: "Motorway start"}
+- id: Motorway-End
+  sprite: motorway-end
+  fields:
+    single_way: 1
+    min_speed: 0
+    cost: 500
+    offset_left: 0
+  name_en: Motorway end
+  name_cs: Konec dálnice
+  card: {name: "Motorway end"}
+- id: Expressway-Start
+  sprite: expressway-start
+  fields:
+    single_way: 1
+    min_speed: 50
+    cost: 500
+    offset_left: 0
+  name_en: Road for motor vehicles, start
+  name_cs: Začátek silnice pro motorová vozidla
+  card: {name: "Road for motor vehicles start"}
+- id: Expressway-End
+  sprite: expressway-end
+  fields:
+    single_way: 1
+    min_speed: 0
+    cost: 500
+    offset_left: 0
+  name_en: Road for motor vehicles, end
+  name_cs: Konec silnice pro motorová vozidla
+  card: {name: "Road for motor vehicles end"}

@@ -17,3 +17,5 @@
 # Binary
 *.png   binary
 *.pak   binary
+# compat.tab of pak128.cs has CRLF line ends and is installed byte for byte
+legacy/pak128cs-road-signs/*.tab -text

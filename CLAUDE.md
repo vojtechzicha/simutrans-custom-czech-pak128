@@ -792,6 +792,10 @@ Two keys exist only in the simutrans-122.0 fork (PR #4): `is_platformsignal=1` (
 
 The D1/D3 sheets are generated from the extracted pak128.cs art in `signal-rail/pak128cs-source/` (all 76 objects of `infrastructure.rail_signals.pak`, with `objects.yaml`): run `python tools/gen_signals.py signal-rail/signals [--only ID] [--preview DIR]`. To change the art, change the generator. Lamps use the always-lit specials `FF211D`, `01DD01`, `FFFF53` and `0101FF`. `signal-rail/migration-map.tsv` maps every old pak128.cs signal name to its VZ successor, keeping the same function flag, for the savegame migration. The mechanical ČSD semaphores (`Mechanic_*`) are not in the VZ pak. They are kept, with their original names, in `legacy/rail-signals-mechanic/infrastructure.rail_signals_mechanic.pak`, a committed backup built with the stock makeobj from the `.dat` and sprites next to it.
 
+### Road signs (`signal-road/`)
+
+`signal-road/dalnice/` (`group: Signs` → `VZ-Signs-road.pak`) holds the Czech motorway signs IZ 1a, IZ 1b (green), IZ 2a and IZ 2b (blue): one-way signs, the start ones with a minimum speed of 80 and 50 km/h. `python tools/gen_roadsigns.py signal-road/dalnice/sprites` draws them pixel by pixel (variant C, the owner's pick of 2026-12-23) on the posts of the old `Autobahn_*` signs. Those twelve are out of the pakset: `tools/pak_drop.py` cuts objects out of an upstream pak and leaves the rest byte-identical, and `compat.tab` turns the old names into the new ones when a save is loaded (`legacy/pak128cs-road-signs/README.md`).
+
 ## Names and Build window cards (`names/`)
 
 The fork's Build window (owner, 2026-12-22) shows every buildable object as a picture card and keeps the versions of one thing on one card. The pakset supplies the names and the cards; every run of `build.py` writes them and the install copies them:
