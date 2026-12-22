@@ -44,6 +44,7 @@ Bike tower	Cyklověž (Biketower)
 Black canopy	Černý přístřešek
 Black pillar	Černý sloup
 Block post (hradlo)	Hradlo
+Blue steel	Modrý ocelový
 Boards	Návěstní tabule
 Boskovice	Boskovice
 Both sides	Obě strany
@@ -169,6 +170,7 @@ Finish	Provedení
 Fitting	Zařízení
 Flat canopy	Plochá střecha
 Flat glass	Skleněný, plochá střecha
+Flat-roofed house	Domek s plochou střechou
 For freight	Pro náklad
 For passengers	Pro cestující
 Freight line track 85 km/h	Trať pro nákladní provoz 85 km/h
@@ -202,6 +204,7 @@ Gravel road	Štěrková cesta
 Gravel, Sudop edge	Štěrk, hrana Sudop
 Green light	Zelené světlo
 Green name plate	Zelená tabule s názvem
+Green steel	Zelený ocelový
 Green, bent roof	Zelený, ohnutá střecha
 Grey IDS stop	Šedá zastávka IDS
 Grey asphalt	Šedý asfalt
@@ -698,6 +701,7 @@ Third rail	Přívodní kolejnice
 Three arms	Tři ramena
 Three aspects	Tři návěsti
 Through the platform	Skrz nástupiště
+Tiled roof	Tašková střecha
 Tiles	Dlaždice
 Tilted roof	Zvednutá střecha
 Timber cabin	Dřevěná chatka
@@ -772,6 +776,7 @@ Village platform	Vesnické nástupiště
 Village station building	Vesnická nádražní budova
 Village stop, Královéhradecký kraj	Zastávka na vsi, Královéhradecký kraj
 Village stop, Pardubický kraj	Zastávka na vsi, Pardubický kraj
+Village stop, Zlínský kraj	Zastávka na vsi, Zlínský kraj
 Vltavská	Vltavská
 Vsetín	Vsetín
 Výstaviště, main entrance	Výstaviště, hlavní vstup
@@ -807,8 +812,10 @@ Yellow house	Žlutý dům
 Yellow light	Žluté světlo
 Yellow lines	Žluté čáry
 Yellow paint	Žlutá
+Yellow steel	Žlutý ocelový
 Yellow ČSAD stop	Žlutá zastávka ČSAD
 Zlín bus station	Autobusové nádraží Zlín
+Zlín city stop	Zastávka MHD Zlín
 Znojmo	Znojmo
 Znojmo bus station	Autobusové nádraží Znojmo
 Zábřeh na Moravě	Zábřeh na Moravě

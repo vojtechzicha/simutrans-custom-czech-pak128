@@ -676,6 +676,10 @@ A station whose every platform tile has a roof is wrong: real roofs end after a 
 
 `group: StationsIREDO` (`VZ-StationsIREDO-road.pak`), the ordinary stops of the Královéhradecký and Pardubický kraj, made on 2026-12-22 from the Hradec timetable session's list (`stations_regular_bus.md`, 200 stops looked at). `tools/stoprender/iredo_road.py` puts them together from parts, `village(sign, shelter, ground, across)`: the round sign of either kraj (`KHK` with the dark blue name band, `PAK` all white) alone in the verge or on paving, or with one of nine shelters; Hradec Králové's city stop (`DPMHK`); two older tube posts (`Old`). `-BS` has the shelter on the far kerb and only the sign on the other, as most villages do. To add a shelter write one function and one line in `SHELTERS`.
 
+### Village stops of the Zlínský kraj (`station-road/zlk-bezne/`)
+
+`group: StationsZLK` (in `VZ-StationsZLK-road.pak` with the bus stations), made on 2026-12-22 after 48 stops photographed on Wikimedia Commons. `tools/stoprender/zlk_road.py` uses `village(...)` of `iredo_road.py`: the IDZK sign (`Stop-IDZK-*`, blue square with the striped Z) alone or with nine shelters, four of them the IREDO ones; its own are the walled hut with a tiled roof, the flat-roofed house and the steel box in green, yellow and blue (`STEEL`, one line per colour). `Stop-DSZO-*` is the blue city post of Zlín and Otrokovice.
+
 ### Everyday railway stations (`station-rail/bezne-stanice/`)
 
 In the general group `Stations` (`VZ-Stations-rail.pak`, with the narrow platforms), because they stand all over the country. Made on 2026-12-22 from the Hradec timetable session's list (`stations_regular_rail.md`, kinds 1-15 of about 150 stops looked at; kinds 16-18, seen once or twice, are left out). Models are in `tools/stoprender/regular.py` and `tools/buildingrender/stations_regular.py`.

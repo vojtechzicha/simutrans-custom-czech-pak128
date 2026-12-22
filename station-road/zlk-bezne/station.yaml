@@ -1,0 +1,364 @@
+# The ordinary road stops of the Zlínský kraj (tools/stoprender/zlk_road.py): the sign of IDZK alone, in the verge or on paving, and with
+# nine kinds of shelter; the city stop of Zlín and Otrokovice (DSZO). After 48 stops photographed on Wikimedia Commons, 2026-12-22;
+# asked for by the Zlínský timetable session.
+# -L is the far kerb (north or west of the road), -P the near one, -BS has the shelter on the far kerb and the sign alone on the other.
+#
+# Sprites are generated: python tools/gen_stops.py station-road/zlk-bezne
+#                        [--only SPRITE] [--preview DIR]
+
+group: StationsZLK
+stretch: 1.8
+
+preview_vehicle: {sheet: ../../vehicle-bus/idzk/crossway_le_line_12m/sprites/tqmzluta.png, row: 0, yoff: 0}
+
+objects:
+  - id: Stop-IDZK-Sign-Verge-L
+    sprite: idzk-verge-l
+    layouts: 8
+    generate: {model: idzk_verge, side: L}
+    name_en: "Village stop, Zlínský kraj, post in the verge, left side"
+    name_cs: "Zastávka na vsi, Zlínský kraj, označník v trávě, vlevo"
+    card: {name: "Village stop, Zlínský kraj", place: "Zlínský kraj", Side: "Left side", Shelter: "Post only", Ground: "Verge"}
+    fields: {level: 1, enables_pax: 1, intro_year: 2017}
+
+  - id: Stop-IDZK-Sign-Verge-P
+    sprite: idzk-verge-p
+    layouts: 8
+    generate: {model: idzk_verge, side: P}
+    name_en: "Village stop, Zlínský kraj, post in the verge, right side"
+    name_cs: "Zastávka na vsi, Zlínský kraj, označník v trávě, vpravo"
+    card: {name: "Village stop, Zlínský kraj", place: "Zlínský kraj", Side: "Right side", Shelter: "Post only", Ground: "Verge"}
+    fields: {level: 1, enables_pax: 1, intro_year: 2017}
+
+  - id: Stop-IDZK-Sign-Verge-BS
+    sprite: idzk-verge-bs
+    layouts: 8
+    generate: {model: idzk_verge_bs, side: L}
+    name_en: "Village stop, Zlínský kraj, post in the verge, both sides"
+    name_cs: "Zastávka na vsi, Zlínský kraj, označník v trávě, obě strany"
+    card: {name: "Village stop, Zlínský kraj", place: "Zlínský kraj", Side: "Both sides", Shelter: "Post only", Ground: "Verge"}
+    fields: {level: 1, enables_pax: 1, intro_year: 2017}
+
+  - id: Stop-IDZK-Sign-Paving-L
+    sprite: idzk-paving-l
+    layouts: 8
+    generate: {model: idzk_paving, side: L}
+    name_en: "Village stop, Zlínský kraj, post on paving, left side"
+    name_cs: "Zastávka na vsi, Zlínský kraj, označník na chodníku, vlevo"
+    card: {name: "Village stop, Zlínský kraj", place: "Zlínský kraj", Side: "Left side", Shelter: "Post only", Ground: "Paving"}
+    fields: {level: 1, enables_pax: 1, intro_year: 2017}
+
+  - id: Stop-IDZK-Sign-Paving-P
+    sprite: idzk-paving-p
+    layouts: 8
+    generate: {model: idzk_paving, side: P}
+    name_en: "Village stop, Zlínský kraj, post on paving, right side"
+    name_cs: "Zastávka na vsi, Zlínský kraj, označník na chodníku, vpravo"
+    card: {name: "Village stop, Zlínský kraj", place: "Zlínský kraj", Side: "Right side", Shelter: "Post only", Ground: "Paving"}
+    fields: {level: 1, enables_pax: 1, intro_year: 2017}
+
+  - id: Stop-IDZK-Sign-Paving-BS
+    sprite: idzk-paving-bs
+    layouts: 8
+    generate: {model: idzk_paving_bs, side: L}
+    name_en: "Village stop, Zlínský kraj, post on paving, both sides"
+    name_cs: "Zastávka na vsi, Zlínský kraj, označník na chodníku, obě strany"
+    card: {name: "Village stop, Zlínský kraj", place: "Zlínský kraj", Side: "Both sides", Shelter: "Post only", Ground: "Paving"}
+    fields: {level: 1, enables_pax: 1, intro_year: 2017}
+
+  - id: Stop-IDZK-Glass-L
+    sprite: idzk-glass-l
+    layouts: 8
+    generate: {model: idzk_glass, side: L}
+    name_en: "Village stop, Zlínský kraj, flat glass shelter, left side"
+    name_cs: "Zastávka na vsi, Zlínský kraj, skleněný přístřešek s plochou střechou, vlevo"
+    card: {name: "Village stop, Zlínský kraj", place: "Zlínský kraj", Side: "Left side", Shelter: "Flat glass"}
+    fields: {level: 3, enables_pax: 1, intro_year: 2005}
+
+  - id: Stop-IDZK-Glass-P
+    sprite: idzk-glass-p
+    layouts: 8
+    generate: {model: idzk_glass, side: P}
+    name_en: "Village stop, Zlínský kraj, flat glass shelter, right side"
+    name_cs: "Zastávka na vsi, Zlínský kraj, skleněný přístřešek s plochou střechou, vpravo"
+    card: {name: "Village stop, Zlínský kraj", place: "Zlínský kraj", Side: "Right side", Shelter: "Flat glass"}
+    fields: {level: 3, enables_pax: 1, intro_year: 2005}
+
+  - id: Stop-IDZK-Glass-BS
+    sprite: idzk-glass-bs
+    layouts: 8
+    generate: {model: idzk_glass_bs, side: L}
+    name_en: "Village stop, Zlínský kraj, flat glass shelter, both sides"
+    name_cs: "Zastávka na vsi, Zlínský kraj, skleněný přístřešek s plochou střechou, obě strany"
+    card: {name: "Village stop, Zlínský kraj", place: "Zlínský kraj", Side: "Both sides", Shelter: "Flat glass"}
+    fields: {level: 3, enables_pax: 1, intro_year: 2005}
+
+  - id: Stop-IDZK-Tilted-L
+    sprite: idzk-tilted-l
+    layouts: 8
+    generate: {model: idzk_tilted, side: L}
+    name_en: "Village stop, Zlínský kraj, shelter with a tilted roof, left side"
+    name_cs: "Zastávka na vsi, Zlínský kraj, přístřešek se zvednutou střechou, vlevo"
+    card: {name: "Village stop, Zlínský kraj", place: "Zlínský kraj", Side: "Left side", Shelter: "Tilted roof"}
+    fields: {level: 3, enables_pax: 1, intro_year: 2012}
+
+  - id: Stop-IDZK-Tilted-P
+    sprite: idzk-tilted-p
+    layouts: 8
+    generate: {model: idzk_tilted, side: P}
+    name_en: "Village stop, Zlínský kraj, shelter with a tilted roof, right side"
+    name_cs: "Zastávka na vsi, Zlínský kraj, přístřešek se zvednutou střechou, vpravo"
+    card: {name: "Village stop, Zlínský kraj", place: "Zlínský kraj", Side: "Right side", Shelter: "Tilted roof"}
+    fields: {level: 3, enables_pax: 1, intro_year: 2012}
+
+  - id: Stop-IDZK-Tilted-BS
+    sprite: idzk-tilted-bs
+    layouts: 8
+    generate: {model: idzk_tilted_bs, side: L}
+    name_en: "Village stop, Zlínský kraj, shelter with a tilted roof, both sides"
+    name_cs: "Zastávka na vsi, Zlínský kraj, přístřešek se zvednutou střechou, obě strany"
+    card: {name: "Village stop, Zlínský kraj", place: "Zlínský kraj", Side: "Both sides", Shelter: "Tilted roof"}
+    fields: {level: 3, enables_pax: 1, intro_year: 2012}
+
+  - id: Stop-IDZK-Arched-L
+    sprite: idzk-arched-l
+    layouts: 8
+    generate: {model: idzk_arched, side: L}
+    name_en: "Village stop, Zlínský kraj, shelter with two arches, left side"
+    name_cs: "Zastávka na vsi, Zlínský kraj, přístřešek se dvěma oblouky, vlevo"
+    card: {name: "Village stop, Zlínský kraj", place: "Zlínský kraj", Side: "Left side", Shelter: "Two arches"}
+    fields: {level: 3, enables_pax: 1, intro_year: 2000}
+
+  - id: Stop-IDZK-Arched-P
+    sprite: idzk-arched-p
+    layouts: 8
+    generate: {model: idzk_arched, side: P}
+    name_en: "Village stop, Zlínský kraj, shelter with two arches, right side"
+    name_cs: "Zastávka na vsi, Zlínský kraj, přístřešek se dvěma oblouky, vpravo"
+    card: {name: "Village stop, Zlínský kraj", place: "Zlínský kraj", Side: "Right side", Shelter: "Two arches"}
+    fields: {level: 3, enables_pax: 1, intro_year: 2000}
+
+  - id: Stop-IDZK-Arched-BS
+    sprite: idzk-arched-bs
+    layouts: 8
+    generate: {model: idzk_arched_bs, side: L}
+    name_en: "Village stop, Zlínský kraj, shelter with two arches, both sides"
+    name_cs: "Zastávka na vsi, Zlínský kraj, přístřešek se dvěma oblouky, obě strany"
+    card: {name: "Village stop, Zlínský kraj", place: "Zlínský kraj", Side: "Both sides", Shelter: "Two arches"}
+    fields: {level: 3, enables_pax: 1, intro_year: 2000}
+
+  - id: Stop-IDZK-Timber-L
+    sprite: idzk-timber-l
+    layouts: 8
+    generate: {model: idzk_timber, side: L}
+    name_en: "Village stop, Zlínský kraj, timber cabin, left side"
+    name_cs: "Zastávka na vsi, Zlínský kraj, dřevěná čekárna, vlevo"
+    card: {name: "Village stop, Zlínský kraj", place: "Zlínský kraj", Side: "Left side", Shelter: "Timber cabin"}
+    fields: {level: 3, enables_pax: 1, intro_year: 1970}
+
+  - id: Stop-IDZK-Timber-P
+    sprite: idzk-timber-p
+    layouts: 8
+    generate: {model: idzk_timber, side: P}
+    name_en: "Village stop, Zlínský kraj, timber cabin, right side"
+    name_cs: "Zastávka na vsi, Zlínský kraj, dřevěná čekárna, vpravo"
+    card: {name: "Village stop, Zlínský kraj", place: "Zlínský kraj", Side: "Right side", Shelter: "Timber cabin"}
+    fields: {level: 3, enables_pax: 1, intro_year: 1970}
+
+  - id: Stop-IDZK-Timber-BS
+    sprite: idzk-timber-bs
+    layouts: 8
+    generate: {model: idzk_timber_bs, side: L}
+    name_en: "Village stop, Zlínský kraj, timber cabin, both sides"
+    name_cs: "Zastávka na vsi, Zlínský kraj, dřevěná čekárna, obě strany"
+    card: {name: "Village stop, Zlínský kraj", place: "Zlínský kraj", Side: "Both sides", Shelter: "Timber cabin"}
+    fields: {level: 3, enables_pax: 1, intro_year: 1970}
+
+  - id: Stop-IDZK-Tiled-L
+    sprite: idzk-tiled-l
+    layouts: 8
+    generate: {model: idzk_tiled, side: L}
+    name_en: "Village stop, Zlínský kraj, walled hut with a tiled roof, left side"
+    name_cs: "Zastávka na vsi, Zlínský kraj, zděná čekárna s taškovou střechou, vlevo"
+    card: {name: "Village stop, Zlínský kraj", place: "Zlínský kraj", Side: "Left side", Shelter: "Tiled roof"}
+    fields: {level: 3, enables_pax: 1, intro_year: 1990}
+
+  - id: Stop-IDZK-Tiled-P
+    sprite: idzk-tiled-p
+    layouts: 8
+    generate: {model: idzk_tiled, side: P}
+    name_en: "Village stop, Zlínský kraj, walled hut with a tiled roof, right side"
+    name_cs: "Zastávka na vsi, Zlínský kraj, zděná čekárna s taškovou střechou, vpravo"
+    card: {name: "Village stop, Zlínský kraj", place: "Zlínský kraj", Side: "Right side", Shelter: "Tiled roof"}
+    fields: {level: 3, enables_pax: 1, intro_year: 1990}
+
+  - id: Stop-IDZK-Tiled-BS
+    sprite: idzk-tiled-bs
+    layouts: 8
+    generate: {model: idzk_tiled_bs, side: L}
+    name_en: "Village stop, Zlínský kraj, walled hut with a tiled roof, both sides"
+    name_cs: "Zastávka na vsi, Zlínský kraj, zděná čekárna s taškovou střechou, obě strany"
+    card: {name: "Village stop, Zlínský kraj", place: "Zlínský kraj", Side: "Both sides", Shelter: "Tiled roof"}
+    fields: {level: 3, enables_pax: 1, intro_year: 1990}
+
+  - id: Stop-IDZK-Block-L
+    sprite: idzk-block-l
+    layouts: 8
+    generate: {model: idzk_block, side: L}
+    name_en: "Village stop, Zlínský kraj, waiting house with a flat roof, left side"
+    name_cs: "Zastávka na vsi, Zlínský kraj, čekárna s plochou střechou, vlevo"
+    card: {name: "Village stop, Zlínský kraj", place: "Zlínský kraj", Side: "Left side", Shelter: "Flat-roofed house"}
+    fields: {level: 3, enables_pax: 1, intro_year: 1970}
+
+  - id: Stop-IDZK-Block-P
+    sprite: idzk-block-p
+    layouts: 8
+    generate: {model: idzk_block, side: P}
+    name_en: "Village stop, Zlínský kraj, waiting house with a flat roof, right side"
+    name_cs: "Zastávka na vsi, Zlínský kraj, čekárna s plochou střechou, vpravo"
+    card: {name: "Village stop, Zlínský kraj", place: "Zlínský kraj", Side: "Right side", Shelter: "Flat-roofed house"}
+    fields: {level: 3, enables_pax: 1, intro_year: 1970}
+
+  - id: Stop-IDZK-Block-BS
+    sprite: idzk-block-bs
+    layouts: 8
+    generate: {model: idzk_block_bs, side: L}
+    name_en: "Village stop, Zlínský kraj, waiting house with a flat roof, both sides"
+    name_cs: "Zastávka na vsi, Zlínský kraj, čekárna s plochou střechou, obě strany"
+    card: {name: "Village stop, Zlínský kraj", place: "Zlínský kraj", Side: "Both sides", Shelter: "Flat-roofed house"}
+    fields: {level: 3, enables_pax: 1, intro_year: 1970}
+
+  - id: Stop-IDZK-SteelGreen-L
+    sprite: idzk-steel-green-l
+    layouts: 8
+    generate: {model: idzk_steel_green, side: L}
+    name_en: "Village stop, Zlínský kraj, green steel shelter, left side"
+    name_cs: "Zastávka na vsi, Zlínský kraj, zelený ocelový přístřešek, vlevo"
+    card: {name: "Village stop, Zlínský kraj", place: "Zlínský kraj", Side: "Left side", Shelter: "Green steel"}
+    fields: {level: 3, enables_pax: 1, intro_year: 1985}
+
+  - id: Stop-IDZK-SteelGreen-P
+    sprite: idzk-steel-green-p
+    layouts: 8
+    generate: {model: idzk_steel_green, side: P}
+    name_en: "Village stop, Zlínský kraj, green steel shelter, right side"
+    name_cs: "Zastávka na vsi, Zlínský kraj, zelený ocelový přístřešek, vpravo"
+    card: {name: "Village stop, Zlínský kraj", place: "Zlínský kraj", Side: "Right side", Shelter: "Green steel"}
+    fields: {level: 3, enables_pax: 1, intro_year: 1985}
+
+  - id: Stop-IDZK-SteelGreen-BS
+    sprite: idzk-steel-green-bs
+    layouts: 8
+    generate: {model: idzk_steel_green_bs, side: L}
+    name_en: "Village stop, Zlínský kraj, green steel shelter, both sides"
+    name_cs: "Zastávka na vsi, Zlínský kraj, zelený ocelový přístřešek, obě strany"
+    card: {name: "Village stop, Zlínský kraj", place: "Zlínský kraj", Side: "Both sides", Shelter: "Green steel"}
+    fields: {level: 3, enables_pax: 1, intro_year: 1985}
+
+  - id: Stop-IDZK-SteelYellow-L
+    sprite: idzk-steel-yellow-l
+    layouts: 8
+    generate: {model: idzk_steel_yellow, side: L}
+    name_en: "Village stop, Zlínský kraj, yellow steel shelter, left side"
+    name_cs: "Zastávka na vsi, Zlínský kraj, žlutý ocelový přístřešek, vlevo"
+    card: {name: "Village stop, Zlínský kraj", place: "Zlínský kraj", Side: "Left side", Shelter: "Yellow steel"}
+    fields: {level: 3, enables_pax: 1, intro_year: 1985}
+
+  - id: Stop-IDZK-SteelYellow-P
+    sprite: idzk-steel-yellow-p
+    layouts: 8
+    generate: {model: idzk_steel_yellow, side: P}
+    name_en: "Village stop, Zlínský kraj, yellow steel shelter, right side"
+    name_cs: "Zastávka na vsi, Zlínský kraj, žlutý ocelový přístřešek, vpravo"
+    card: {name: "Village stop, Zlínský kraj", place: "Zlínský kraj", Side: "Right side", Shelter: "Yellow steel"}
+    fields: {level: 3, enables_pax: 1, intro_year: 1985}
+
+  - id: Stop-IDZK-SteelYellow-BS
+    sprite: idzk-steel-yellow-bs
+    layouts: 8
+    generate: {model: idzk_steel_yellow_bs, side: L}
+    name_en: "Village stop, Zlínský kraj, yellow steel shelter, both sides"
+    name_cs: "Zastávka na vsi, Zlínský kraj, žlutý ocelový přístřešek, obě strany"
+    card: {name: "Village stop, Zlínský kraj", place: "Zlínský kraj", Side: "Both sides", Shelter: "Yellow steel"}
+    fields: {level: 3, enables_pax: 1, intro_year: 1985}
+
+  - id: Stop-IDZK-SteelBlue-L
+    sprite: idzk-steel-blue-l
+    layouts: 8
+    generate: {model: idzk_steel_blue, side: L}
+    name_en: "Village stop, Zlínský kraj, blue steel shelter, left side"
+    name_cs: "Zastávka na vsi, Zlínský kraj, modrý ocelový přístřešek, vlevo"
+    card: {name: "Village stop, Zlínský kraj", place: "Zlínský kraj", Side: "Left side", Shelter: "Blue steel"}
+    fields: {level: 3, enables_pax: 1, intro_year: 1985}
+
+  - id: Stop-IDZK-SteelBlue-P
+    sprite: idzk-steel-blue-p
+    layouts: 8
+    generate: {model: idzk_steel_blue, side: P}
+    name_en: "Village stop, Zlínský kraj, blue steel shelter, right side"
+    name_cs: "Zastávka na vsi, Zlínský kraj, modrý ocelový přístřešek, vpravo"
+    card: {name: "Village stop, Zlínský kraj", place: "Zlínský kraj", Side: "Right side", Shelter: "Blue steel"}
+    fields: {level: 3, enables_pax: 1, intro_year: 1985}
+
+  - id: Stop-IDZK-SteelBlue-BS
+    sprite: idzk-steel-blue-bs
+    layouts: 8
+    generate: {model: idzk_steel_blue_bs, side: L}
+    name_en: "Village stop, Zlínský kraj, blue steel shelter, both sides"
+    name_cs: "Zastávka na vsi, Zlínský kraj, modrý ocelový přístřešek, obě strany"
+    card: {name: "Village stop, Zlínský kraj", place: "Zlínský kraj", Side: "Both sides", Shelter: "Blue steel"}
+    fields: {level: 3, enables_pax: 1, intro_year: 1985}
+
+  - id: Stop-DSZO-Sign-L
+    sprite: dszo-l
+    layouts: 8
+    generate: {model: dszo, side: L}
+    name_en: "Zlín city stop, post, left side"
+    name_cs: "Zastávka MHD Zlín, označník, vlevo"
+    card: {name: "Zlín city stop", place: "Zlínský kraj", Side: "Left side", Shelter: "Post only"}
+    fields: {level: 2, enables_pax: 1, intro_year: 2000}
+
+  - id: Stop-DSZO-Sign-P
+    sprite: dszo-p
+    layouts: 8
+    generate: {model: dszo, side: P}
+    name_en: "Zlín city stop, post, right side"
+    name_cs: "Zastávka MHD Zlín, označník, vpravo"
+    card: {name: "Zlín city stop", place: "Zlínský kraj", Side: "Right side", Shelter: "Post only"}
+    fields: {level: 2, enables_pax: 1, intro_year: 2000}
+
+  - id: Stop-DSZO-Sign-BS
+    sprite: dszo-bs
+    layouts: 8
+    generate: {model: dszo_bs, side: L}
+    name_en: "Zlín city stop, post, both sides"
+    name_cs: "Zastávka MHD Zlín, označník, obě strany"
+    card: {name: "Zlín city stop", place: "Zlínský kraj", Side: "Both sides", Shelter: "Post only"}
+    fields: {level: 2, enables_pax: 1, intro_year: 2000}
+
+  - id: Stop-DSZO-Shelter-L
+    sprite: dszo-glass-l
+    layouts: 8
+    generate: {model: dszo_glass, side: L}
+    name_en: "Zlín city stop, glass shelter, left side"
+    name_cs: "Zastávka MHD Zlín, skleněný přístřešek, vlevo"
+    card: {name: "Zlín city stop", place: "Zlínský kraj", Side: "Left side", Shelter: "Flat glass"}
+    fields: {level: 4, enables_pax: 1, intro_year: 2005}
+
+  - id: Stop-DSZO-Shelter-P
+    sprite: dszo-glass-p
+    layouts: 8
+    generate: {model: dszo_glass, side: P}
+    name_en: "Zlín city stop, glass shelter, right side"
+    name_cs: "Zastávka MHD Zlín, skleněný přístřešek, vpravo"
+    card: {name: "Zlín city stop", place: "Zlínský kraj", Side: "Right side", Shelter: "Flat glass"}
+    fields: {level: 4, enables_pax: 1, intro_year: 2005}
+
+  - id: Stop-DSZO-Shelter-BS
+    sprite: dszo-glass-bs
+    layouts: 8
+    generate: {model: dszo_glass_bs, side: L}
+    name_en: "Zlín city stop, glass shelter, both sides"
+    name_cs: "Zastávka MHD Zlín, skleněný přístřešek, obě strany"
+    card: {name: "Zlín city stop", place: "Zlínský kraj", Side: "Both sides", Shelter: "Flat glass"}
+    fields: {level: 4, enables_pax: 1, intro_year: 2005}
