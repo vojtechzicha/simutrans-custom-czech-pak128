@@ -1107,6 +1107,8 @@ LIVERY = {
     "flixbuszelena": (None, "FlixBus green, black roof", "FlixBus zelená s černou střechou"),
     "cervena": (None, "red", "červená"),
     "tmaveseda": (None, "dark grey", "tmavě šedá"),
+    "bilazelenomodra": ("odis-zgroup", "white with green-blue graphic", "bílá se zeleno-modrou grafikou"),
+    "arrivatyrkysova": ("arrivatyrkysova", "turquoise-cream", "tyrkysovo-krémová"),
     "dszozlutomodra": (None, "DSZO yellow-blue", "DSZO žluto-modrá"),
 }
 
@@ -1127,6 +1129,16 @@ def fam(region, type_, name, like, liveries, note, model=None, rows=None, intro=
 def coach(cls):
     """a jmk_coaches.py / regions.py body as it is, without the IDS JMK mixin"""
     return type("J" + cls.__name__, (cls,), {})
+
+
+class ZIrisbusLE128(O.Regio, M.IrisbusCrosswayLE128):
+    """the Irisbus Crossway LE 12,8M for Z-Group's graphic, which runs over the glass"""
+    DISP = M.LED
+
+
+class ZCrosswayLine(O.Regio, M.CrosswayLine):
+    """the Crossway LINE 12M for Z-Group's graphic, which runs over the glass"""
+    DISP = M.LED
 
 
 VAN_SPRITE = "original box-model render (vojtechzicha), body Van of\ntools/busrender/jmk_coaches.py; " \
@@ -1543,6 +1555,27 @@ FAMILIES = {
         "Irisbus Evadys H 12M, doors 1-2-0: RETROBUS 1TD 1432 (2008) on line 870107 Karviná -\n"
         "Ostrava - Olomouc - Brno, yellow since May 2024 (photos 456396, 425980).",
         coach(JC.EvadysH12), intro=2008, power=280),
+    # ------------------------------------------- regional buses of the Zlínský kraj
+    # (inventory of the Zlínský timetable session, 2026-12-22; the rest of the kraj's buses use
+    # the white, Transdev and 3ČSAD objects of VZ-IREDO, VZ-ODIS and VZ-IDSJMK)
+    "idzk/irisbus_crossway_le_12_8m": fam(IDZK, "Irisbus_Crossway_LE_12_8M", "Irisbus Crossway LE 12,8M",
+        "pid/irisbus_crossway_le_12_8m", [("bilazelenomodra", "Z-Group bus")],
+        "Irisbus Crossway LE 12,8M: Z-Group bus 7Z3 4716, Holešov, lines 250 and 254, in the\n"
+        "operator's own white with the navy and green graphic, as VZ-ODIS-Crossway_LE_Line_12M.",
+        ZIrisbusLE128),
+    "idzk/crossway_line_12m": fam(IDZK, "Crossway_Line_12M", "Iveco Crossway LINE 12M", "iredo/crossway_line_12m",
+        [("bilazelenomodra", "Z-Group bus")],
+        "Iveco Crossway LINE 12M high-floor interurban, doors 1-1-0: Z-Group bus 6Z8 6821, Holešov,\n"
+        "lines 250 and 251, white with the navy and green graphic.", ZCrosswayLine),
+    "idzk/crossway_line_10_8m": fam(IDZK, "Crossway_Line_10_8M", "Iveco Crossway LINE 10,8M",
+        "jikord/crossway_line_10_8m", [("bila", "ARRIVA autobusy", "bila-idsok")],
+        "Iveco Crossway LINE 10,8M high-floor interurban, doors 1-1-0: ARRIVA autobusy 2TH 5777,\n"
+        "Zlín, line 153, white.", coach(R.CrosswayLine108)),
+    "idzk/sor_cn_12": fam(IDZK, "SOR_CN_12", "SOR CN 12", "iredo/sor_cn_12",
+        [("arrivatyrkysova", "ARRIVA autobusy")],
+        "SOR CN 12 low-entry interurban, drawn on the CN 12,3 body as in VZ-IREDO: ARRIVA autobusy\n"
+        "5E8 2841, Zlín, lines 180 and 442, in the turquoise-cream with the yellow stripe that it\n"
+        "brought from Pardubický kraj.", coach(M.SorCN)),
     "idzk/lions_coach_l": fam(IDZK, "Lions_Coach_L", "MAN Lion's Coach L", "odis/lions_coach_l",
         [("bila", "BOBOSPED")],
         "MAN RHC 444 Lion's Coach L, 13.9 m, tag axle: BOBOSPED BUS B0B04 (2015) on line 802\n"
