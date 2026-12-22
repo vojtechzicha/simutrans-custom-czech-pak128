@@ -371,11 +371,13 @@ Each driver takes `[family …] [--yaml] [--preview DIR]`; `--yaml` regenerates 
 
 Every box body with a `low()` takes the body shape `iredo_models.SHAPE`, and so do the drivers built on these models (pid.py, odis.py, odis_town.py). The default is `low`, the owner's pick of 2026-10-24 after the SORs read "too tall and boxy at the bottom" next to the CZR / VTPsim hand art:
 - 2.76 m wide, the lowest body row left off so the bus stands on its wheels (`SKIRT`);
-- the window band up to the roof edge, and a one-row SOR hump;
+- the window band up to the roof edge;
 - 1 px roof pods, and the livery's own (white) roof;
 - the SOR rear as photographed (`SOR_REAR "photo"`): rear window under the roof cap, red marker lamps at its corners, a louvre line, tall lamp clusters, the plate, the bumper.
 
 The owner turned down a raised body on bigger wheels with the rub strip (shape `raised`): the front wheel became a black block. The first draft (`low1`: grey roofs, a plain block rear) and the shape before 2026-10-22 (`orig`) also stay selectable. Use `odis.py --shape NAME [--out DIR]`, or set `iredo_models.SHAPE[0]` before running another driver. A body's `low()` returns its own rows (wall top, glazing, rear window) and can read the shape's common keys.
+
+The SOR hump (`iredo_models.HUMP`, owner's pick of 2026-12-22, `low`) is a slant, not a step. Over the bay of the middle door the roof edge and the windows climb two rows together, and behind the door the roof stays level to the rear. The rear is as high as with the old one-row step, the front section one row lower. It goes on every humped SOR: CN, CNG, BN and BNG in all lengths, in every pak (the Havířov BNG 10,5, the C and the ICN are flat). The owner turned down a roof that falls again behind the door (`crest`: "humps back") and a taller rear (`knee`). `HUMPS` keeps them, `edge` and the old `step` selectable. The rounded rear end must reach the rear roof (`zrear`) and take the roof colour in its top row; otherwise stray pixels show at the rear corner and in the rear window. White CN 12 buses (`SorCN12`) have no black film under the raised rear windows, the CN 12,3 has it (`REAR_FILM`).
 
 The Iveco and coach bodies took the shape the same day. The Crossway family (`CrosswayLELine.low()`: every length and the Irisbus fronts) keeps its measured 3.16 m wall (`LOW_TOP` 12; 11 is the SOR height, turned down) with the glazing from 1.73 m up to the roof edge, two rows of the lighter glass, the lighter windscreen and its own rear (`CrosswayLELine.rear`: rear window under the roof, brake lamps over it, tall tail-lamp clusters down the corners, the plate in the bumper). Every other `CoachBus` (Setra S 4xx / 5xx LE, Evadys, Arway, Karosa Axer, Irizar i4, Mercedes Intouro / Integro II L, Scania Citywide II LE) takes the width, wheels and roof but keeps its own height and window line. The DPP Crossway PRO (`dpp_coaches.py`) reads the same `SHAPE`.
 

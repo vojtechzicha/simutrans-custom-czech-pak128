@@ -92,7 +92,7 @@ FAMILIES = {
         "(white + red figure), KAD 3 (2 white, 1 ex-Transdev). Pardubický kraj 2026: 54\n"
         "(2021-22; BusLine Pardubicko 39, ARRIVA autobusy 9, Hnát-BUS 5, BD Trans 1),\n"
         "white without the KHK sticker, the step under the raised rear windows black."),
-    "sor_cn_12": fam("SorCN", "SOR_CN_12", "SOR CN 12", BUS,
+    "sor_cn_12": fam("SorCN12", "SOR_CN_12", "SOR CN 12", BUS,
         [("bilapk", "ZDAR, BusLine Pardubicko"), ("zdarbilomodra", "ZDAR"),
          ("pidcervenomodrobila", "BusLine Pardubicko"), ("bors", "ZDAR, Zlatovánek")],
         fields(600000, 90, 100, 11, 235, 8, 2013),

@@ -124,6 +124,8 @@ class PidB(M.Livery):
         return TRI_RED if k <= 1 else None
 
     def rear(self, bus, v, k):
+        if bus.KNEE and k > bus.REAR_GLASS[1]:
+            return TRI_BLUE                             # the humped SORs: blue over the rear window
         return TRI_RED if k <= 2 else None
 
     def ac_side(self):

@@ -61,7 +61,7 @@ def inside(x, a, b):
 #           lowest body row left off so the bus stands on its wheels (dark, a
 #           grey hub, two rows below the body), the window band up to the roof
 #           edge (a livery with a coloured strip over the windows keeps one row
-#           of it), a one-row SOR hump without the rub strip, 1 px roof pods
+#           of it), the SOR hump of HUMP, no rub strip, 1 px roof pods
 #           narrowed with the body (a livery's roof bands show beside them),
 #           the SOR rear as photographed (SOR_REAR "photo") and the livery's own
 #           roof colour (white, like the hand-drawn buses)
@@ -80,6 +80,22 @@ SHAPES = {"low": dict(_LOW, SOR_REAR="photo", ROOF_GREY=None),
                          SOR_REAR="photo", ROOF_GREY=None),
           "orig": None}
 SHAPE = ["low"]
+
+# The SOR hump (photos of SOR CN 12 on Wikimedia Commons: Liberec, autobusové nádraží,
+# autobus (01) and (02); Milín; Příbram, autobusové nádraží, SOR; Radostice). The owner asked
+# for it on 2026-12-22 ("taller in the back, but still not humpy"), turned down the falling
+# roof (crest) and the taller rear (knee), so every humped SOR takes `low`. Over the bay of
+# the middle door the roof edge, the window tops and the window bottoms climb together in a
+# slant, the crest is right behind the door, and the roof falls a little towards the rear.
+#   step   the square one-row step of 2026-10-24
+#   knee   the slant, two rows high, then level
+#   crest  the slant, two rows high, falling one row towards the rear
+#   edge   crest with a row of body colour between the glass and the roof edge
+#   low    knee with the front section one row lower, so the rear is no taller than with the
+#          step and the front and rear windows are equally high
+HUMPS = {"step": None, "knee": dict(rise=2.0, fall=0.0), "crest": dict(rise=2.0, fall=1.0),
+         "edge": dict(rise=2.0, fall=1.0, edge=True), "low": dict(rise=2.0, fall=0.0, front=-1)}
+HUMP = ["low"]
 
 
 # ====================================================================== liveries
@@ -342,7 +358,7 @@ class BilaPK(Livery):
     PK_BLUE = (0x00, 0x6B, 0xB6)
 
     def side(self, bus, x, k, right):
-        if getattr(bus, "ROOF_STEP", None):
+        if getattr(bus, "ROOF_STEP", None) and bus.REAR_FILM:
             band = bus.band_at(x)
             if band and bus.BAND[0][2] <= k < band[0]:
                 return BLACK
@@ -522,9 +538,23 @@ class RegioBus(Coach):
 
     def top_row(self, x):
         """the side-wall top row at real x (raised rear roof)."""
+        if self.KNEE:
+            return self.R_TOP + int(math.floor(self.rise(x) + 0.5))
         if self.ROOF_STEP and x >= self.ROOF_STEP[0]:
             return self.R_TOP + self.ROOF_STEP[1]
         return self.R_TOP
+
+    REAR_FILM = True               # white buses: black film under the raised rear windows (2020+)
+    KNEE = None                    # (foot x, crest x, rise, fall, rear x) of the SOR hump, in rows
+
+    def rise(self, x):
+        """height of the roof over R_TOP at real x, in rows (not rounded)"""
+        x0, x1, up, down, x2 = self.KNEE
+        if x <= x0:
+            return 0.0
+        if x <= x1:
+            return up * (x - x0) / (x1 - x0)
+        return up - down * min(1.0, (x - x1) / (x2 - x1))
 
     def band_at(self, x):
         for x0, x1, k0, k1 in self.BAND:
@@ -563,6 +593,8 @@ class RegioBus(Coach):
                 return d
         if k >= self.top_row(x):
             return Sh(self.lv.roof)
+        if self.KNEE and k >= self.top_row(L - 0.1) - 1 and x > L - self.ROUND * 0.8:
+            return Sh(self.lv.roof)     # the rounded rear corner's upper step: roof, like its ledge
         band = self.band_at(x)
         if band and band[0] <= k < band[1]:
             b0, b1 = band
@@ -728,6 +760,40 @@ class RegioBus(Coach):
             return self.lv.ac
         return self.lv.ac_side()
 
+    KNEE_SHADE = 0.90              # the slant of the roof, turned away from the light
+
+    def mat_knee(self, face, u, v, z):
+        """the slant and the raised rear roof: the walls go on, the roof of the slant is a
+        shade darker, its upper edge (the crest) a light line"""
+        if face == "+z" or face == "+u":
+            x = self.X(u)
+            x0, x1 = self.KNEE[:2]
+            r = self.roof(u, v)
+            if r != self.lv.roof:
+                return r
+            if x0 <= x < x1:
+                return tuple(int(c * self.KNEE_SHADE) for c in self.lv.roof)
+            return self.lv.roof
+        return self.mat_body(face, u, v, z)
+
+    def knee_boxes(self, ztop):
+        """the raised roof as thin slices that follow rise(): the walls full width, the roof
+        slab over them inset like the front roof's"""
+        U, rl = self.U, self.real_len
+        ri = self.ROUND or 0.03
+        x0, end = self.KNEE[0], rl - (self.ROUND * 0.8 if self.ROUND else 0)
+        n = int(math.ceil((end - x0) / 0.12))
+        out = []
+        for i in range(n):
+            a, b = x0 + (end - x0) * i / n, x0 + (end - x0) * (i + 1) / n
+            wall = self.zr(self.top_row((a + b) / 2))              # whole rows, as the paint
+            # smooth up the slant, whole rows behind the crest (hatches stay whole)
+            top = ztop + self.rise((a + b) / 2) * PXZ if (a + b) / 2 < self.KNEE[1] else wall
+            if wall > ztop + 1e-6:
+                out.append(Box(U(b), U(a), -self.W2, self.W2, ztop, wall, self.mat_knee))
+            out.append(Box(U(b), U(a), -self.W2 + ri, self.W2 - ri, ztop, max(top, wall) + 0.08, self.mat_knee))
+        return out
+
     # -------------------------------------------------------------- geometry
     def model(self):
         L = self.L
@@ -742,12 +808,13 @@ class RegioBus(Coach):
             # rounded body: the end caps and the roof slab are inset, so the
             # corners and the roof edges read as curved
             c = r * 0.8
+            zrear = self.zr(self.top_row(rl - 0.1)) if self.KNEE else ztop   # the hump's rear cap
             boxes = [
                 Box(U(rl - c), U(c), -self.W2, self.W2, zb, ztop, B),
                 Box(U(c), U(0.0), -self.W2 + r, self.W2 - r, zb, ztop - PXZ, B),
                 Box(U(c), U(0.0), -self.W2 + 2 * r, self.W2 - 2 * r, ztop - PXZ, ztop, B),
-                Box(U(rl), U(rl - c), -self.W2 + r, self.W2 - r, zb, ztop - PXZ, B),
-                Box(U(rl), U(rl - c), -self.W2 + 2 * r, self.W2 - 2 * r, ztop - PXZ, ztop, B),
+                Box(U(rl), U(rl - c), -self.W2 + r, self.W2 - r, zb, zrear - PXZ, B),
+                Box(U(rl), U(rl - c), -self.W2 + 2 * r, self.W2 - 2 * r, zrear - PXZ, zrear, B),
                 Box(U(rl - c - 0.10), U(c + 0.10), -self.W2 + r, self.W2 - r, ztop, roof_z, B),
             ]
         else:
@@ -760,7 +827,10 @@ class RegioBus(Coach):
         if self.UNDER_INSET is not None:
             ui = self.UNDER_INSET
             boxes.append(Box(U(rl - 0.5), U(0.5), -self.W2 + ui, self.W2 - ui, 0.0, zb, self.const(UNDER)))
-        if self.ROOF_STEP:
+        if self.KNEE:
+            boxes += self.knee_boxes(ztop)
+            roof_z = max(roof_z, ztop + self.KNEE[2] * PXZ)
+        elif self.ROOF_STEP:
             xs, n = self.ROOF_STEP
             zs = self.zr(self.R_TOP + n)
             ri = self.ROUND or 0.03
@@ -1131,12 +1201,36 @@ class SorCN(SorFace, RegioBus):
 
         def wall(x0):
             return top + (hump if self.ROOF_STEP and x0 >= self.ROOF_STEP[0] else 0)
+        knee = HUMPS[HUMP[0]] if hump else None
+        if knee:
+            return self.low_knee(top, **knee)
         kt = top + hump                                     # first roof row at the rear
         glass = (kt - 5, kt - 2) if self.SOR_REAR == "photo" else (self.REAR_GLASS[0], kt - 1)
         return dict(R_TOP=top, ROOF_STEP=(self.ROOF_STEP[0], 1) if self.ROOF_STEP else None,
                     BAND=tuple((x0, x1, k0, wall(x0)) for x0, x1, k0, k1 in self.BAND),
                     REAR_GLASS=glass, DOOR_RAISE=min(self.DOOR_RAISE, 1),
                     RUB=self.RUB if self.LOW_RUB else None, AC_H=min(self.AC_H, 0.24))
+
+    def low_knee(self, top, rise, fall, edge=False, front=0):
+        """the low shape with the hump as a slant over the bay of the middle door (HUMPS)"""
+        top += front
+        d0, d1 = self.BAND[0][1] - 1.20, self.BAND[0][1]        # the slant ends at the door's rear edge
+        rl, k0 = self.real_len, self.BAND[0][2]
+        knee = (d0, d1, rise, fall, rl - 0.4)
+        self.KNEE = knee
+        self.R_TOP = top
+        cuts = [0.0] + [i / 100 for i in range(1, int(rl * 100))
+                        if self.top_row(i / 100) != self.top_row((i - 1) / 100)] + [rl]
+        band = []
+        for a, b in zip(cuts, cuts[1:]):
+            x = (a + b) / 2
+            up = min(2, int(math.floor(2 * (x - d0) / (d1 - d0) + 0.5))) if x > d0 else 0
+            band.append((a, b, k0 + up, self.top_row(x) - (1 if edge else 0)))
+        kt = self.top_row(rl - 0.1)
+        return dict(R_TOP=top, KNEE=knee, ROOF_STEP=(self.ROOF_STEP[0], 1), BAND=tuple(band),
+                    REAR_GLASS=(kt - 5, kt - 2) if self.SOR_REAR == "photo" else (self.REAR_GLASS[0], kt - 1),
+                    HATCHES=tuple(h for h in self.HATCHES if not d0 - 0.35 < h < d1 + 0.35),
+                    DOOR_RAISE=0, RUB=self.RUB if self.LOW_RUB else None, AC_H=min(self.AC_H, 0.24))
 
     SOR_REAR = "photo"             # the rear of the low shape: "photo" or "block" (see rear())
     SOR_BUMPER = "body"            # photo rear: "body" (the white moulding) or "dark"
@@ -1206,6 +1300,13 @@ class SorCN(SorFace, RegioBus):
         if right:
             return (2.40, 3.55, 4.85, 7.15, 8.55, 9.95, 11.30)
         return (2.40, 3.70, 5.05, 6.45, 7.85, 9.30, 10.75)
+
+
+class SorCN12(SorCN):
+    """SOR CN 12 of the older generation on the CN 12,3 body: the white ones have no black film
+    under the raised rear windows (photos on Wikimedia Commons: Liberec, autobusové nádraží,
+    autobus (01); Radostice, 2026)"""
+    REAR_FILM = False
 
 
 class SorCN105(SorCN):
