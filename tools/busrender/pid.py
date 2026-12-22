@@ -888,7 +888,7 @@ FAMILIES = dict([
         "original box-model render (vojtechzicha): the Urbino IV model of"
         " tools/busrender/dpo_solaris.py painted by pid.PSolaris in the PID liveries."),
     fam("lions_city_10e", "Lions_City_10E", "MAN Lion's City 10E", MIDI,
-        f_(900000, 80, 80, 12, 20, 130, 2025, 7, "electric", 240, 54, intro_month=4),
+        f_(900000, 80, 80, 12, 20, 130, 2025, 7, "battery", 240, 54, intro_month=4),
         [(A("Lutan"), None)],
         man_10e,
         "MAN Lion's City 10 E battery-electric midibus (10.575 m, doors 2-2-0): 7 buses"
