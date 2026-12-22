@@ -645,6 +645,15 @@ A station whose every platform tile has a roof is wrong: real roofs end after a 
 - **Assumed, not seen**: the street side of Náchod, the colour of Meziměstí's pavilion after the repair, the roof of Hronov.
 - **Left out**: the bus stations of Náchod (no free photo of the arc of 2014), Dvůr Králové (being rebuilt) and Pec pod Sněžkou (no photo); Chlumec nad Cidlinou (to be rebuilt from 2027).
 
+### Zlínský kraj (`station-rail/zlk-nadrazi/`, `station-road/zlk-zastavky/`)
+
+`group: StationsZLK`, made on 2026-12-22 from the Zlínský timetable session's list (`stations.md` in its registers folder, written from texts only) and photographs from Wikimedia Commons and vlakemjednoduse.cz. Platforms and bus stations are in `tools/stoprender/zlk_st.py` (`zlk.py` in busrender holds the bus paints), buildings in `tools/buildingrender/stations_zlk.py`.
+
+- **Platforms** with their open partners: Vsetín, Uherský Brod (the glass roof shared by trains and buses), Otrokovice and Staré Město (`arched`), Valašské Meziříčí, Hulín.
+- **Buildings**: `slovacko` draws Uherské Hradiště and its mirrored twin Uherský Brod, two pieces each; also in pieces Vsetín (End, Middle), Rožnov pod Radhoštěm, Valašské Meziříčí, Kroměříž, Bystřice pod Hostýnem, Staré Město and Hulín; single ones Luhačovice, Valašské Klobouky, Velké Karlovice, Karolinka, Holešov, Otrokovice; the bus station halls of Uherské Hradiště and Kroměříž.
+- **Bus stations** (`-L` / `-P`): Zlín, Uherské Hradiště, Kroměříž and Rožnov are one model in four outfits (`v_bus`); Uherský Brod, Holešov, Otrokovice. `clear` gives them a wider rooflight band in the roof's own colour (`hi` 0.57), so the bus on the near kerb shows.
+- **Left out**: Zlín střed (no photo of the house, to be pulled down), the bus stations of Vsetín (new since 30 August 2026, no photo), Luhačovice, Valašské Klobouky and Valašské Meziříčí. The street side of Valašské Meziříčí is assumed.
+
 ### Village stops of the IREDO area (`station-road/iredo-zastavky/`)
 
 `group: StationsIREDO` (`VZ-StationsIREDO-road.pak`), the ordinary stops of the Královéhradecký and Pardubický kraj, made on 2026-12-22 from the Hradec timetable session's list (`stations_regular_bus.md`, 200 stops looked at). `tools/stoprender/iredo_road.py` puts them together from parts, `village(sign, shelter, ground, across)`: the round sign of either kraj (`KHK` with the dark blue name band, `PAK` all white) alone in the verge or on paving, or with one of nine shelters; Hradec Králové's city stop (`DPMHK`); two older tube posts (`Old`). `-BS` has the shelter on the far kerb and only the sign on the other, as most villages do. To add a shelter write one function and one line in `SHELTERS`.

@@ -1,0 +1,355 @@
+# Railway stations of the Zlínský kraj
+# (tools/stoprender/zlk_st.py, tools/buildingrender/stations_zlk.py), after the list of the Zlínský timetable session of 2026-12-22 (stations.md) and the photographs named in the
+# models.
+#
+# Order of the pieces, from left to right as seen from the street:
+#   Uherské Hradiště       Wing, Gable
+#   Uherský Brod           Gable, Wing (the mirrored twin)
+#   Vsetín                 End, Middle (2-4x)
+#   Rožnov pod Radhoštěm   Main, Wing
+#   Valašské Meziříčí      Tower, Wing (1-2x)
+#   Kroměříž               Main, Wing
+#   Bystřice pod Hostýnem  Hall, Wing (1-2x)
+#   Staré Město            Main, Wing (1-2x)
+#   Hulín                  Main, Wing
+#
+# Zlín střed has no object: no photograph shows its house, and it is to be pulled down with the new line.
+#
+# Sprites are generated: python tools/gen_stops.py station-rail/zlk-nadrazi
+#                        [--only SPRITE] [--preview DIR]
+
+group: StationsZLK
+stretch: 1.8
+
+preview_vehicle: {sheet: ../../vehicle-rail/ceske-drahy/814_0/sprites/najbrt2.png, row: 1, yoff: 4}
+
+objects:
+  - id: Rail-Vsetin
+    sprite: vsetin
+    generate: {model: zlk_vsetin}
+    name_en: "Vsetín platform, white roof, timber battens"
+    name_cs: "Nástupiště Vsetín, bílá střecha, dřevěné lamely"
+    card: {name: "Vsetín", place: "Zlínský kraj", Roof: "Canopy"}
+    fields: {level: 8, enables_pax: 1, intro_year: 2024}
+
+  - id: Rail-Vsetin-Open
+    sprite: vsetin-open
+    generate: {model: zlk_vsetin_open}
+    name_en: "Vsetín platform, uncovered"
+    name_cs: "Nástupiště Vsetín, nekryté"
+    card: {name: "Vsetín", place: "Zlínský kraj", Roof: "No roof"}
+    fields: {level: 6, enables_pax: 1, intro_year: 2024}
+
+  - id: Rail-UherskyBrod
+    sprite: brod
+    generate: {model: zlk_brod}
+    name_en: "Uherský Brod platform, blue and green glass roof"
+    name_cs: "Nástupiště Uherský Brod, střecha z modrého a zeleného skla"
+    card: {name: "Uherský Brod", place: "Zlínský kraj", Roof: "Canopy"}
+    fields: {level: 8, enables_pax: 1, intro_year: 2016}
+
+  - id: Rail-UherskyBrod-Open
+    sprite: brod-open
+    generate: {model: zlk_brod_open}
+    name_en: "Uherský Brod platform, uncovered"
+    name_cs: "Nástupiště Uherský Brod, nekryté"
+    card: {name: "Uherský Brod", place: "Zlínský kraj", Roof: "No roof"}
+    fields: {level: 6, enables_pax: 1, intro_year: 2016}
+
+  - id: Rail-Otrokovice
+    sprite: otrokovice
+    generate: {model: zlk_otrokovice}
+    name_en: "Otrokovice platform, arched roof with a blue beam"
+    name_cs: "Nástupiště Otrokovice, oblouková střecha s modrým nosníkem"
+    card: {name: "Otrokovice", place: "Zlínský kraj", Roof: "Canopy"}
+    fields: {level: 8, enables_pax: 1, intro_year: 2000}
+
+  - id: Rail-Otrokovice-Open
+    sprite: otrokovice-open
+    generate: {model: zlk_otrokovice_open}
+    name_en: "Otrokovice platform, uncovered"
+    name_cs: "Nástupiště Otrokovice, nekryté"
+    card: {name: "Otrokovice", place: "Zlínský kraj", Roof: "No roof"}
+    fields: {level: 6, enables_pax: 1, intro_year: 2000}
+
+  - id: Rail-StareMesto
+    sprite: stare-mesto
+    generate: {model: zlk_stare_mesto}
+    name_en: "Staré Město u Uherského Hradiště platform, arched roof with a blue beam"
+    name_cs: "Nástupiště Staré Město u Uherského Hradiště, oblouková střecha s modrým nosníkem"
+    card: {name: "Staré Město u Uherského Hradiště", place: "Zlínský kraj", Roof: "Canopy"}
+    fields: {level: 8, enables_pax: 1, intro_year: 2002}
+
+  - id: Rail-StareMesto-Open
+    sprite: stare-mesto-open
+    generate: {model: zlk_stare_mesto_open}
+    name_en: "Staré Město u Uherského Hradiště platform, uncovered"
+    name_cs: "Nástupiště Staré Město u Uherského Hradiště, nekryté"
+    card: {name: "Staré Město u Uherského Hradiště", place: "Zlínský kraj", Roof: "No roof"}
+    fields: {level: 6, enables_pax: 1, intro_year: 2002}
+
+  - id: Rail-ValasskeMezirici
+    sprite: valmez
+    generate: {model: zlk_valmez}
+    name_en: "Valašské Meziříčí platform, brown steel roof"
+    name_cs: "Nástupiště Valašské Meziříčí, hnědá ocelová střecha"
+    card: {name: "Valašské Meziříčí", place: "Zlínský kraj", Roof: "Canopy"}
+    fields: {level: 8, enables_pax: 1, intro_year: 1937}
+
+  - id: Rail-ValasskeMezirici-Open
+    sprite: valmez-open
+    generate: {model: zlk_valmez_open}
+    name_en: "Valašské Meziříčí platform, uncovered"
+    name_cs: "Nástupiště Valašské Meziříčí, nekryté"
+    card: {name: "Valašské Meziříčí", place: "Zlínský kraj", Roof: "No roof"}
+    fields: {level: 6, enables_pax: 1, intro_year: 1937}
+
+  - id: Rail-Hulin
+    sprite: hulin
+    generate: {model: zlk_hulin}
+    name_en: "Hulín platform, concrete roof"
+    name_cs: "Nástupiště Hulín, betonová střecha"
+    card: {name: "Hulín", place: "Zlínský kraj", Roof: "Canopy"}
+    fields: {level: 8, enables_pax: 1, intro_year: 2002}
+
+  - id: Rail-Hulin-Open
+    sprite: hulin-open
+    generate: {model: zlk_hulin_open}
+    name_en: "Hulín platform, uncovered"
+    name_cs: "Nástupiště Hulín, nekryté"
+    card: {name: "Hulín", place: "Zlínský kraj", Roof: "No roof"}
+    fields: {level: 6, enables_pax: 1, intro_year: 2002}
+
+  - id: Building-UherskeHradiste-Wing
+    sprite: b-hradiste-wing
+    layouts: 4
+    generate: {building: zlk_hradiste_wing, stretch: 1.1}
+    name_en: "Uherské Hradiště station building, wing"
+    name_cs: "Nádražní budova Uherské Hradiště, křídlo"
+    card: {name: "Uherské Hradiště", place: "Zlínský kraj", Part: "Wing"}
+    fields: {type: extension, level: 6, enables_pax: 1, intro_year: 1930}
+
+  - id: Building-UherskeHradiste-Gable
+    sprite: b-hradiste-gable
+    layouts: 4
+    generate: {building: zlk_hradiste_gable, stretch: 1.1}
+    name_en: "Uherské Hradiště station building, entrance with the gable"
+    name_cs: "Nádražní budova Uherské Hradiště, vstup se štítem"
+    card: {name: "Uherské Hradiště", place: "Zlínský kraj", Part: "Entrance with the gable"}
+    fields: {type: extension, level: 7, enables_pax: 1, intro_year: 1930}
+
+  - id: Building-UherskyBrod-Gable
+    sprite: b-brod-gable
+    layouts: 4
+    generate: {building: zlk_brod_gable, stretch: 1.1}
+    name_en: "Uherský Brod station building, entrance with the gable"
+    name_cs: "Nádražní budova Uherský Brod, vstup se štítem"
+    card: {name: "Uherský Brod", place: "Zlínský kraj", Part: "Entrance with the gable"}
+    fields: {type: extension, level: 7, enables_pax: 1, intro_year: 1930}
+
+  - id: Building-UherskyBrod-Wing
+    sprite: b-brod-wing
+    layouts: 4
+    generate: {building: zlk_brod_wing, stretch: 1.1}
+    name_en: "Uherský Brod station building, wing"
+    name_cs: "Nádražní budova Uherský Brod, křídlo"
+    card: {name: "Uherský Brod", place: "Zlínský kraj", Part: "Wing"}
+    fields: {type: extension, level: 6, enables_pax: 1, intro_year: 1930}
+
+  - id: Building-Vsetin-End
+    sprite: b-vsetin-end
+    layouts: 4
+    generate: {building: zlk_vsetin_end, stretch: 1.2}
+    name_en: "Vsetín station building, white end"
+    name_cs: "Nádražní budova Vsetín, bílé čelo"
+    card: {name: "Vsetín", place: "Zlínský kraj", Part: "White end"}
+    fields: {type: extension, level: 7, enables_pax: 1, intro_year: 2024}
+
+  - id: Building-Vsetin-Middle
+    sprite: b-vsetin-middle
+    layouts: 4
+    generate: {building: zlk_vsetin_middle, stretch: 1.2}
+    name_en: "Vsetín station building, middle part"
+    name_cs: "Nádražní budova Vsetín, střední část"
+    card: {name: "Vsetín", place: "Zlínský kraj", Part: "Middle part"}
+    fields: {type: extension, level: 8, enables_pax: 1, intro_year: 2024}
+
+  - id: Building-Roznov-Main
+    sprite: b-roznov-main
+    layouts: 4
+    generate: {building: zlk_roznov_main, stretch: 1.1}
+    name_en: "Rožnov pod Radhoštěm station building, main block"
+    name_cs: "Nádražní budova Rožnov pod Radhoštěm, hlavní blok"
+    card: {name: "Rožnov pod Radhoštěm", place: "Zlínský kraj", Part: "Main block"}
+    fields: {type: extension, level: 7, enables_pax: 1, intro_year: 1892}
+
+  - id: Building-Roznov-Wing
+    sprite: b-roznov-wing
+    layouts: 4
+    generate: {building: zlk_roznov_wing, stretch: 1.1}
+    name_en: "Rožnov pod Radhoštěm station building, wing"
+    name_cs: "Nádražní budova Rožnov pod Radhoštěm, křídlo"
+    card: {name: "Rožnov pod Radhoštěm", place: "Zlínský kraj", Part: "Wing"}
+    fields: {type: extension, level: 5, enables_pax: 1, intro_year: 1892}
+
+  - id: Building-ValasskeMezirici-Tower
+    sprite: b-valmez-tower
+    layouts: 4
+    generate: {building: zlk_valmez_tower, stretch: 1.1}
+    name_en: "Valašské Meziříčí station building, tower block"
+    name_cs: "Nádražní budova Valašské Meziříčí, věžový blok"
+    card: {name: "Valašské Meziříčí", place: "Zlínský kraj", Part: "Tower block"}
+    fields: {type: extension, level: 9, enables_pax: 1, intro_year: 1939}
+
+  - id: Building-ValasskeMezirici-Wing
+    sprite: b-valmez-wing
+    layouts: 4
+    generate: {building: zlk_valmez_wing, stretch: 1.1}
+    name_en: "Valašské Meziříčí station building, wing"
+    name_cs: "Nádražní budova Valašské Meziříčí, křídlo"
+    card: {name: "Valašské Meziříčí", place: "Zlínský kraj", Part: "Wing"}
+    fields: {type: extension, level: 6, enables_pax: 1, intro_year: 1939}
+
+  - id: Building-Kromeriz-Main
+    sprite: b-kromeriz-main
+    layouts: 4
+    generate: {building: zlk_kromeriz_main, stretch: 1.1}
+    name_en: "Kroměříž station building, main block"
+    name_cs: "Nádražní budova Kroměříž, hlavní blok"
+    card: {name: "Kroměříž", place: "Zlínský kraj", Part: "Main block"}
+    fields: {type: extension, level: 8, enables_pax: 1, intro_year: 1880}
+
+  - id: Building-Kromeriz-Wing
+    sprite: b-kromeriz-wing
+    layouts: 4
+    generate: {building: zlk_kromeriz_wing, stretch: 1.1}
+    name_en: "Kroměříž station building, wing"
+    name_cs: "Nádražní budova Kroměříž, křídlo"
+    card: {name: "Kroměříž", place: "Zlínský kraj", Part: "Wing"}
+    fields: {type: extension, level: 7, enables_pax: 1, intro_year: 1880}
+
+  - id: Building-Bystrice-Hall
+    sprite: b-bystrice-hall
+    layouts: 4
+    generate: {building: zlk_bystrice_hall, stretch: 1.2}
+    name_en: "Bystřice pod Hostýnem station building, entrance hall"
+    name_cs: "Nádražní budova Bystřice pod Hostýnem, vstupní hala"
+    card: {name: "Bystřice pod Hostýnem", place: "Zlínský kraj", Part: "Entrance hall"}
+    fields: {type: extension, level: 7, enables_pax: 1, intro_year: 1970}
+
+  - id: Building-Bystrice-Wing
+    sprite: b-bystrice-wing
+    layouts: 4
+    generate: {building: zlk_bystrice_wing, stretch: 1.2}
+    name_en: "Bystřice pod Hostýnem station building, wing"
+    name_cs: "Nádražní budova Bystřice pod Hostýnem, křídlo"
+    card: {name: "Bystřice pod Hostýnem", place: "Zlínský kraj", Part: "Wing"}
+    fields: {type: extension, level: 5, enables_pax: 1, intro_year: 1970}
+
+  - id: Building-StareMesto-Main
+    sprite: b-stare-mesto-main
+    layouts: 4
+    generate: {building: zlk_stare_mesto_main, stretch: 1.1}
+    name_en: "Staré Město u Uherského Hradiště station building, main block"
+    name_cs: "Nádražní budova Staré Město u Uherského Hradiště, hlavní blok"
+    card: {name: "Staré Město u Uherského Hradiště", place: "Zlínský kraj", Part: "Main block"}
+    fields: {type: extension, level: 7, enables_pax: 1, intro_year: 1887}
+
+  - id: Building-StareMesto-Wing
+    sprite: b-stare-mesto-wing
+    layouts: 4
+    generate: {building: zlk_stare_mesto_wing, stretch: 1.1}
+    name_en: "Staré Město u Uherského Hradiště station building, middle part"
+    name_cs: "Nádražní budova Staré Město u Uherského Hradiště, střední část"
+    card: {name: "Staré Město u Uherského Hradiště", place: "Zlínský kraj", Part: "Middle part"}
+    fields: {type: extension, level: 6, enables_pax: 1, intro_year: 1887}
+
+  - id: Building-Hulin-Main
+    sprite: b-hulin-main
+    layouts: 4
+    generate: {building: zlk_hulin_main, stretch: 1.1}
+    name_en: "Hulín station building, main block"
+    name_cs: "Nádražní budova Hulín, hlavní blok"
+    card: {name: "Hulín", place: "Zlínský kraj", Part: "Main block"}
+    fields: {type: extension, level: 7, enables_pax: 1, intro_year: 1880}
+
+  - id: Building-Hulin-Wing
+    sprite: b-hulin-wing
+    layouts: 4
+    generate: {building: zlk_hulin_wing, stretch: 1.1}
+    name_en: "Hulín station building, wing"
+    name_cs: "Nádražní budova Hulín, křídlo"
+    card: {name: "Hulín", place: "Zlínský kraj", Part: "Wing"}
+    fields: {type: extension, level: 5, enables_pax: 1, intro_year: 1880}
+
+  - id: Building-Luhacovice
+    sprite: b-luhacovice
+    layouts: 4
+    generate: {building: zlk_luhacovice, stretch: 1.3}
+    name_en: "Luhačovice station building"
+    name_cs: "Nádražní budova Luhačovice"
+    card: {name: "Luhačovice", place: "Zlínský kraj", Part: "Station building"}
+    fields: {type: extension, level: 5, enables_pax: 1, intro_year: 1905}
+
+  - id: Building-ValasskeKlobouky
+    sprite: b-klobouky
+    layouts: 4
+    generate: {building: zlk_klobouky, stretch: 1.1}
+    name_en: "Valašské Klobouky station building"
+    name_cs: "Nádražní budova Valašské Klobouky"
+    card: {name: "Valašské Klobouky", place: "Zlínský kraj", Part: "Station building"}
+    fields: {type: extension, level: 6, enables_pax: 1, intro_year: 1928}
+
+  - id: Building-VelkeKarlovice
+    sprite: b-karlovice
+    layouts: 4
+    generate: {building: zlk_karlovice, stretch: 1.1}
+    name_en: "Velké Karlovice station building"
+    name_cs: "Nádražní budova Velké Karlovice"
+    card: {name: "Velké Karlovice", place: "Zlínský kraj", Part: "Station building"}
+    fields: {type: extension, level: 5, enables_pax: 1, intro_year: 1908}
+
+  - id: Building-Karolinka
+    sprite: b-karolinka
+    layouts: 4
+    generate: {building: zlk_karolinka, stretch: 1.5}
+    name_en: "Karolinka station building"
+    name_cs: "Nádražní budova Karolinka"
+    card: {name: "Karolinka", place: "Zlínský kraj", Part: "Station building"}
+    fields: {type: extension, level: 3, enables_pax: 1, intro_year: 2019}
+
+  - id: Building-Holesov
+    sprite: b-holesov
+    layouts: 4
+    generate: {building: zlk_holesov, stretch: 1.1}
+    name_en: "Holešov station building"
+    name_cs: "Nádražní budova Holešov"
+    card: {name: "Holešov", place: "Zlínský kraj", Part: "Station building"}
+    fields: {type: extension, level: 7, enables_pax: 1, intro_year: 1882}
+
+  - id: Building-Otrokovice
+    sprite: b-otrokovice
+    layouts: 4
+    generate: {building: zlk_otrokovice, stretch: 1.1}
+    name_en: "Otrokovice station building"
+    name_cs: "Nádražní budova Otrokovice"
+    card: {name: "Otrokovice", place: "Zlínský kraj", Part: "Station building"}
+    fields: {type: extension, level: 8, enables_pax: 1, intro_year: 1899}
+
+  - id: Building-UherskeHradiste-Bus
+    sprite: b-hradiste-bus
+    layouts: 4
+    generate: {building: zlk_hradiste_bus, stretch: 1.2}
+    name_en: "Uherské Hradiště bus station, hall"
+    name_cs: "Autobusové nádraží Uherské Hradiště, hala"
+    card: {name: "Uherské Hradiště bus station", place: "Zlínský kraj", Part: "Hall"}
+    fields: {type: extension, level: 7, enables_pax: 1, intro_year: 2007}
+
+  - id: Building-Kromeriz-Bus
+    sprite: b-kromeriz-bus
+    layouts: 4
+    generate: {building: zlk_kromeriz_bus, stretch: 1.2}
+    name_en: "Kroměříž bus station, hall"
+    name_cs: "Autobusové nádraží Kroměříž, hala"
+    card: {name: "Kroměříž bus station", place: "Zlínský kraj", Part: "Hall"}
+    fields: {type: extension, level: 7, enables_pax: 1, intro_year: 1980}

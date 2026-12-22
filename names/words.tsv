@@ -66,6 +66,7 @@ Bus stop with a bench	Zastávka s lavičkou
 Bus stop with a paved kerb	Autobusová zastávka s nástupištěm
 Bus terminal hall	Hala autobusového terminálu
 Butterfly	Motýlová střecha
+Bystřice pod Hostýnem	Bystřice pod Hostýnem
 Břeclav	Břeclav
 Břeclav bus station	Autobusové nádraží Břeclav
 Cable-stayed bridge	Lanový most
@@ -149,6 +150,7 @@ End of the wire (sign)	Konec trolejového vedení (návěst)
 End pavilion	Krajní pavilon
 Entrance	Vstup
 Entrance hall	Vstupní hala
+Entrance with the gable	Vstup se štítem
 Era	Období
 Expressway	Rychlostní silnice
 Fanta hall, crown	Fantova hala, vrchol
@@ -213,6 +215,8 @@ Hlinsko bus station	Autobusové nádraží Hlinsko
 Hlinsko v Čechách	Hlinsko v Čechách
 Hlubočepy	Hlubočepy
 Hodonín bus station	Autobusové nádraží Hodonín
+Holešov	Holešov
+Holešov bus terminal	Autobusový terminál Holešov
 Hostinné	Hostinné
 Housing estate pavement	Sídlištní chodník
 Hořice v Podkrkonoší	Hořice v Podkrkonoší
@@ -222,6 +226,7 @@ Hradec Králové hl.n.	Hradec Králové hl.n.
 Hradec Králové main station stands	Zastávky Hradec Králové, Hlavní nádraží
 Hranice na Moravě	Hranice na Moravě
 Hronov	Hronov
+Hulín	Hulín
 Hut of boards	Prkenná čekárna
 Hut of sheet metal	Plechová čekárna
 ICOM	ICOM
@@ -234,6 +239,7 @@ Jičín	Jičín
 Jírova	Jírova
 K Barrandovu	K Barrandovu
 Karlštejn	Karlštejn
+Karolinka	Karolinka
 Karviná city stop	Městská zastávka Karviná
 Kerbside loading bay	Nakládání u chodníku
 Kerbside parking	Parkování u chodníku
@@ -243,6 +249,8 @@ Kolovec stop, updated	Inovovaný kolovec, nový IS
 Kolín	Kolín
 Kolín bus station	Autobusové nádraží Kolín
 Kralupy nad Vltavou	Kralupy nad Vltavou
+Kroměříž	Kroměříž
+Kroměříž bus station	Autobusové nádraží Kroměříž
 Kutná Hora hl.n.	Kutná Hora hl.n.
 Kyjov	Kyjov
 Kyjov bus station	Autobusové nádraží Kyjov
@@ -286,6 +294,7 @@ Lorry stop with canopies	Zastávka nákladních aut s přístřešky
 Low	Nízké
 Low link	Nízká spojka
 Low, gravel	Nízké, štěrk
+Luhačovice	Luhačovice
 Lysá nad Labem	Lysá nad Labem
 MLM maglev track	Trať maglevu MLM
 Maglev approach ramp 550 km/h	Nájezd maglevu 550 km/h
@@ -448,6 +457,8 @@ Orange tiled ground	Oranžová dlažba
 Ornamental cast-iron stop	Označník s ozdobným litinovým rámem
 Ostrava tram stop	Tramvajová zastávka Ostrava
 Ostroměř	Ostroměř
+Otrokovice	Otrokovice
+Otrokovice station terminal	Terminál Otrokovice, železniční stanice
 Overhead conductor rail	Pevná trolej
 PID bus stop	Autobusová zastávka PID
 Paint	Nátěr
@@ -548,6 +559,8 @@ Roof	Zastřešení
 Rotunda	Rotunda
 Roundabout	Kruhový objezd
 Rounded roof	Zaoblená střecha
+Rožnov pod Radhoštěm	Rožnov pod Radhoštěm
+Rožnov pod Radhoštěm bus station	Autobusové nádraží Rožnov pod Radhoštěm
 Rubber panels	Pryžové panely
 Rudoltice v Čechách	Rudoltice v Čechách
 Runway markings and lights	Značení a světla dráhy
@@ -613,6 +626,7 @@ Stand sign	Označení stání
 Standard	Standardní
 Standard catenary mast	Standardní trakční stožár
 Starkoč	Starkoč
+Staré Město u Uherského Hradiště	Staré Město u Uherského Hradiště
 Station boundary (LT)	Hranice stanice (LT)
 Station building	Nádražní budova
 Station building of the 1950s	Nádražní budova z 50. let
@@ -660,6 +674,7 @@ Tilted roof	Zvednutá střecha
 Timber cabin	Dřevěná chatka
 Toll gate	Mýtnice
 Tower	Věž
+Tower block	Věžový blok
 Track 100 km/h	Železniční trať 100 km/h
 Track 120 km/h	Železniční trať 120 km/h
 Track 140 km/h	Železniční trať 140 km/h
@@ -703,6 +718,10 @@ Two storeys	Patrová
 Two-legged arch	Dvounohý oblouk
 Two-storey Czech station	Patrová česká stanice
 Týniště nad Orlicí	Týniště nad Orlicí
+Uherské Hradiště	Uherské Hradiště
+Uherské Hradiště bus station	Autobusové nádraží Uherské Hradiště
+Uherský Brod	Uherský Brod
+Uherský Brod bus terminal	Autobusový terminál Uherský Brod
 Uncovered	Bez krytu
 Underground maglev station	Podzemní stanice maglevu
 Underground metro station	Podzemní stanice metra
@@ -711,8 +730,11 @@ Unnavigable river	Nesplavná řeka
 Unpainted	Bez barvy
 Unrepaired grey	Neopravená šedá
 Use	Určení
+Valašské Klobouky	Valašské Klobouky
+Valašské Meziříčí	Valašské Meziříčí
 Variant	Varianta
 Vault	Klenba
+Velké Karlovice	Velké Karlovice
 Veranda	Veranda
 Veranda along the front	Veranda po celé délce
 Verge	Tráva
@@ -722,11 +744,13 @@ Village station building	Vesnická nádražní budova
 Village stop, Královéhradecký kraj	Zastávka na vsi, Královéhradecký kraj
 Village stop, Pardubický kraj	Zastávka na vsi, Pardubický kraj
 Vltavská	Vltavská
+Vsetín	Vsetín
 Výstaviště, main entrance	Výstaviště, hlavní vstup
 Waiting hall	Čekárna
 Warehouse	Se skladem
 White and red	Bílo-červená
 White block	Bílý blok
+White end	Bílé čelo
 White light	Bílé světlo
 White lines	Bílé čáry
 White paint	Bílá
@@ -755,6 +779,7 @@ Yellow light	Žluté světlo
 Yellow lines	Žluté čáry
 Yellow paint	Žlutá
 Yellow ČSAD stop	Žlutá zastávka ČSAD
+Zlín bus station	Autobusové nádraží Zlín
 Znojmo	Znojmo
 Znojmo bus station	Autobusové nádraží Znojmo
 Zábřeh na Moravě	Zábřeh na Moravě
