@@ -1,0 +1,57 @@
+# Bus stations of the Moravskoslezský kraj (tools/stoprender/msk.py), after the list of the Moravskoslezský timetable session of
+# 2026-12-23 (stations.md) and the photographs named in the models.
+# -L is the far kerb (north or west of the road), -P the near one. The gate of Havířov spans the lane with both kerbs.
+#
+# Sprites are generated: python tools/gen_stops.py station-road/msk-terminaly
+#                        [--only SPRITE] [--preview DIR]
+
+group: StationsMSK
+stretch: 1.8
+
+preview_vehicle: {sheet: ../../vehicle-bus/odis/crossway_le_line_12m/sprites/transdev.png, row: 0, yoff: 0}
+
+objects:
+  - id: Bus-Havirov-L
+    sprite: havirov-l
+    layouts: 8
+    generate: {model: msk_havirov, side: L}
+    name_en: "Havířov bus terminal, white roofs on leaning supports, left side"
+    name_cs: "Terminál Havířov, bílé střechy na šikmých podpěrách, vlevo"
+    card: {name: "Havířov bus terminal", place: "Moravskoslezský kraj", Side: "Left side", section: "Bus stations"}
+    fields: {level: 6, enables_pax: 1, intro_year: 2021}
+
+  - id: Bus-Havirov-P
+    sprite: havirov-p
+    layouts: 8
+    generate: {model: msk_havirov, side: P}
+    name_en: "Havířov bus terminal, white roofs on leaning supports, right side"
+    name_cs: "Terminál Havířov, bílé střechy na šikmých podpěrách, vpravo"
+    card: {name: "Havířov bus terminal", place: "Moravskoslezský kraj", Side: "Right side", section: "Bus stations"}
+    fields: {level: 6, enables_pax: 1, intro_year: 2021}
+
+  - id: Bus-Havirov-Gate-BS
+    sprite: havirov-gate-bs
+    layouts: 8
+    generate: {model: msk_havirov_gate, side: L}
+    name_en: "Havířov bus terminal, entrance beam with the name, both sides"
+    name_cs: "Terminál Havířov, vstupní brána s nápisem, obě strany"
+    card: {name: "Havířov bus terminal", place: "Moravskoslezský kraj", Side: "Both sides", Part: "Gate", section: "Bus stations"}
+    fields: {level: 8, enables_pax: 1, intro_year: 2021}
+
+  - id: Bus-Svinov-L
+    sprite: svinov-bus-l
+    layouts: 8
+    generate: {model: msk_svinov_bus, side: L}
+    name_en: "Ostrava-Svinov bus terminal, long glass roof, left side"
+    name_cs: "Terminál Ostrava-Svinov, dlouhá skleněná střecha, vlevo"
+    card: {name: "Ostrava-Svinov bus terminal", place: "Moravskoslezský kraj", Side: "Left side", section: "Bus stations"}
+    fields: {level: 6, enables_pax: 1, intro_year: 2006}
+
+  - id: Bus-Svinov-P
+    sprite: svinov-bus-p
+    layouts: 8
+    generate: {model: msk_svinov_bus, side: P}
+    name_en: "Ostrava-Svinov bus terminal, long glass roof, right side"
+    name_cs: "Terminál Ostrava-Svinov, dlouhá skleněná střecha, vpravo"
+    card: {name: "Ostrava-Svinov bus terminal", place: "Moravskoslezský kraj", Side: "Right side", section: "Bus stations"}
+    fields: {level: 6, enables_pax: 1, intro_year: 2006}

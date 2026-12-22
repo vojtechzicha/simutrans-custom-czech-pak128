@@ -51,6 +51,7 @@ Both sides	Obě strany
 Bracket masts	Konzolové stožáry
 Brandýs nad Orlicí	Brandýs nad Orlicí
 Brick country station	Cihlová venkovská stanice
+Brick house	Cihlový dům
 Brick platform	Cihlové nástupiště
 Brick trim	Cihlové pruhy
 Brno hl.n.	Brno hl.n.
@@ -180,13 +181,18 @@ Freight train stop	Nákladové nádraží
 Freight warehouse	Nákladní sklad
 Front side	Přední strana
 Front with pilasters	Průčelí s pilastry
+Frýdek-Místek	Frýdek-Místek
+Frýdek-Místek station building	Výpravní budova Frýdek-Místek
 Fully covered platform	Zcela zastřešené nástupiště
 Furniture	Vybavení
 Gable at both ends	Štít na obou koncích
 Gable in the middle	Štít uprostřed
 Gas tank	Zásobník plynu
+Gate	Brána
 Geologická	Geologická
 Gigantic terminal hall (3x3)	Gigantická odbavovací hala (3x3)
+Glass hall	Skleněná hala
+Glass wing	Skleněné křídlo
 Glass, brown roof	Skleněný, hnědá střecha
 Glass, light blue	Skleněný, světle modrý
 Glazed bus terminal	Prosklený autobusový terminál
@@ -221,6 +227,7 @@ Hairpin stop post	Vlásenkový označník
 Hall	Hala
 Hall with the clock tower	Hala s hodinovou věží
 Hanušovice	Hanušovice
+Havířov bus terminal	Terminál Havířov
 Heřmanův Městec bus terminal	Autobusový terminál Heřmanův Městec
 High	Vysoká
 High-speed catenary	Vysokorychlostní trakční vedení
@@ -236,6 +243,7 @@ Hodonín bus station	Autobusové nádraží Hodonín
 Holešov	Holešov
 Holešov bus terminal	Autobusový terminál Holešov
 Hostinné	Hostinné
+House	Dům
 Housing estate pavement	Sídlištní chodník
 Hořice v Podkrkonoší	Hořice v Podkrkonoší
 Hradec Králové Terminal	Hradec Králové, Terminál HD
@@ -284,6 +292,7 @@ Large round station hall	Velká kruhová nádražní hala
 Large street signs	Velké směrové tabule
 Leaning timber hut	Bouda se šikmými stěnami
 Lednice	Lednice
+Left low wing	Levé nízké křídlo
 Left side	Levá strana
 Letohrad	Letohrad
 Letter box	Poštovní schránka
@@ -317,6 +326,7 @@ Low	Nízké
 Low link	Nízká spojka
 Low platform	Nízké nástupiště
 Low platform by the station house	Nízké nástupiště u budovy
+Low wing	Nízké křídlo
 Low, gravel	Nízké, štěrk
 Luhačovice	Luhačovice
 Lysá nad Labem	Lysá nad Labem
@@ -330,6 +340,7 @@ Mail stop with letter boxes	Poštovní zastávka se schránkami
 Main block	Hlavní blok
 Main building	Hlavní budova
 Main line track 130 km/h	Trať pro koridor 130 km/h
+Main part	Hlavní část
 Main signal	Hlavní návěstidlo
 Masonry	Zděný
 Masonry hut	Zděná čekárna
@@ -387,6 +398,7 @@ Metro, ceramic hall	Metro, keramická hala
 Metro, marble hall	Metro, mramorová hala
 Metro, plain station	Metro, obyčejná stanice
 Meziměstí	Meziměstí
+Middle	Střed
 Middle part	Střední část
 Minimum speed	Minimální rychlost
 Modern	Moderní
@@ -458,6 +470,7 @@ ODIS city stop	Městská zastávka ODIS
 Ochre	Okrová
 Old	Staré
 Old asphalt	Starý asfalt
+Old hall	Stará hala
 Old post office with a shop front	Stará pošta s výkladem
 Old shelter	Starý přístřešek
 Old times	Stará
@@ -479,13 +492,18 @@ One-way runway sign	Jednosměrná značka pro ranveje
 One-way signal	Jednosměrné návěstidlo
 One-way taxiway	Jednosměrná pojezdová dráha
 Opatov	Opatov
+Opava východ	Opava východ
+Opava východ station building	Výpravní budova Opava východ
 Open plastered	Otevřený omítnutý
 Open platform	Volné nástupiště
 Open shelter	Otevřený přístřešek
 Orange tiled ground	Oranžová dlažba
 Ornamental cast-iron stop	Označník s ozdobným litinovým rámem
+Ostrava střed station building	Výpravní budova Ostrava střed
 Ostrava tram stop	Tramvajová zastávka Ostrava
 Ostrava tram stop, plain	Tramvajová zastávka Ostrava, prostá
+Ostrava-Svinov bus terminal	Terminál Ostrava-Svinov
+Ostrava-Svinov station building	Výpravní budova Ostrava-Svinov
 Ostroměř	Ostroměř
 Otrokovice	Otrokovice
 Otrokovice station terminal	Terminál Otrokovice, železniční stanice
@@ -576,6 +594,7 @@ Red metro entrance building (Yerkes)	Červená vstupní budova metra (Yerkes)
 Red stone block	Blok z červeného kamene
 Regional mail terminal	Regionální poštovní terminál
 Ribbed concrete	Žebrový beton
+Right low wing	Pravé nízké křídlo
 Right side	Pravá strana
 Rising bollards	Výsuvné sloupky
 River 10 km/h	Řeka 10 km/h
@@ -763,6 +782,7 @@ Two storeys	Patrová
 Two-legged arch	Dvounohý oblouk
 Two-storey Czech station	Patrová česká stanice
 Týniště nad Orlicí	Týniště nad Orlicí
+Třinec	Třinec
 Uherské Hradiště	Uherské Hradiště
 Uherské Hradiště bus station	Autobusové nádraží Uherské Hradiště
 Uherský Brod	Uherský Brod

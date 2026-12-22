@@ -673,9 +673,11 @@ A station whose every platform tile has a roof is wrong: real roofs end after a 
 - **Village stops** (`Stop-IDPK-*`): the round IDPK sign on two legs joined by an arch or on one tube (`idpk_head`), alone or with seven shelters: dark green glass (the commonest), turquoise with a bent roof, four small barrels, the grey one of 2026 with white rings on the glass, and the plastered, masonry and timber huts of the IREDO set.
 - **Bus stations** (`-L` / `-P`): Hlavní nádraží (the broad white roof of 2017) and the Centrální autobusové nádraží, whose roofs go up and down along the island.
 
-### Moravskoslezský kraj (`station-tram/msk-zastavky/`)
+### Moravskoslezský kraj (`station-*/msk-*`)
 
-`group: StationsMSK`, begun on 2026-12-23 with Ostrava's tram stops (`VZ-StationsMSK-tram.pak`, `tools/stoprender/msk_tram.py`), after the list of the Moravskoslezský timetable session and Commons photographs. The owner had asked for them.
+`group: StationsMSK`, begun on 2026-12-23. Railway stations (`station-rail/msk-nadrazi/`, `tools/stoprender/msk.py`, `tools/buildingrender/stations_msk.py`): the platforms of Třinec, Opava východ (with the glass wing) and Frýdek-Místek, and the buildings of Ostrava-Svinov, Frýdek-Místek, Opava východ and Ostrava střed in pieces; the order is at the top of `station.yaml`. Bus stations (`station-road/msk-terminaly/`): Havířov, whose gate `Havirov-Gate-BS` is one tile at the entrance, and Ostrava-Svinov. Left out: the footbridge of Třinec, which spans all tracks.
+
+Ostrava's tram stops (`station-tram/msk-zastavky/`, `VZ-StationsMSK-tram.pak`, `tools/stoprender/msk_tram.py`) were drawn after the list of the Moravskoslezský timetable session and Commons photographs; the owner had asked for them.
 
 - `Tram-Ostrava-<Ground>-<New|Old>[-Shelter]-<L|P>`: four grounds, two styles (anthracite since 2021; yellow post and blue shelter before), with or without a shelter. `Island` has a railing, `Fast` one between the two tracks, `Village` is line 5 with the huts of Horní and Dolní Lhota.
 - **`Street` is for tracks laid in a road**: it keeps to the pavement behind the kerb, because the game's cars would drive over an island.

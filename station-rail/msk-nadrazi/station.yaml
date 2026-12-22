@@ -1,0 +1,190 @@
+# Railway stations of the Moravskoslezský kraj (tools/stoprender/msk.py, tools/buildingrender/stations_msk.py), after the list of the
+# Moravskoslezský timetable session of 2026-12-23 (stations.md) and the photographs named in the models.
+#
+# Order of the pieces, from left to right as seen from the street:
+#   Ostrava-Svinov  Brick, Glass, Old
+#   Frýdek-Místek   Low, Pavilion, Middle, Pavilion, Low
+#   Opava východ    LowLeft, SideLeft, Main (1-2x), SideRight, LowRight
+#   Ostrava střed   Wing, House, Wing
+#
+# Sprites are generated: python tools/gen_stops.py station-rail/msk-nadrazi
+#                        [--only SPRITE] [--preview DIR]
+
+group: StationsMSK
+stretch: 1.8
+
+preview_vehicle: {sheet: ../../vehicle-rail/ceske-drahy/814_0/sprites/najbrt2.png, row: 1, yoff: 4}
+
+objects:
+  - id: Rail-Trinec
+    sprite: trinec
+    generate: {model: msk_trinec}
+    name_en: "Třinec platform, blue steel roof"
+    name_cs: "Nástupiště Třinec, modrá ocelová střecha"
+    card: {name: "Třinec", place: "Moravskoslezský kraj", Roof: "Canopy"}
+    fields: {level: 8, enables_pax: 1, intro_year: 1970}
+
+  - id: Rail-Trinec-Open
+    sprite: trinec-open
+    generate: {model: msk_trinec_open}
+    name_en: "Třinec platform, uncovered"
+    name_cs: "Nástupiště Třinec, nekryté"
+    card: {name: "Třinec", place: "Moravskoslezský kraj", Roof: "No roof"}
+    fields: {level: 6, enables_pax: 1, intro_year: 1970}
+
+  - id: Rail-OpavaVychod
+    sprite: opava
+    generate: {model: msk_opava}
+    name_en: "Opava východ platform, grey steel roof"
+    name_cs: "Nástupiště Opava východ, šedá ocelová střecha"
+    card: {name: "Opava východ", place: "Moravskoslezský kraj", Roof: "Canopy"}
+    fields: {level: 8, enables_pax: 1, intro_year: 2008}
+
+  - id: Rail-OpavaVychod-Wing
+    sprite: opava-wing
+    generate: {model: msk_opava_wing}
+    name_en: "Opava východ platform, tilted glass wing"
+    name_cs: "Nástupiště Opava východ, šikmé skleněné křídlo"
+    card: {name: "Opava východ", place: "Moravskoslezský kraj", Roof: "Glass wing"}
+    fields: {level: 8, enables_pax: 1, intro_year: 2008}
+
+  - id: Rail-OpavaVychod-Open
+    sprite: opava-open
+    generate: {model: msk_opava_open}
+    name_en: "Opava východ platform, uncovered"
+    name_cs: "Nástupiště Opava východ, nekryté"
+    card: {name: "Opava východ", place: "Moravskoslezský kraj", Roof: "No roof"}
+    fields: {level: 6, enables_pax: 1, intro_year: 2008}
+
+  - id: Rail-FrydekMistek
+    sprite: frydek
+    generate: {model: msk_frydek}
+    name_en: "Frýdek-Místek platform, dark green steel roof"
+    name_cs: "Nástupiště Frýdek-Místek, tmavě zelená ocelová střecha"
+    card: {name: "Frýdek-Místek", place: "Moravskoslezský kraj", Roof: "Canopy"}
+    fields: {level: 8, enables_pax: 1, intro_year: 1960}
+
+  - id: Rail-FrydekMistek-Open
+    sprite: frydek-open
+    generate: {model: msk_frydek_open}
+    name_en: "Frýdek-Místek platform, uncovered"
+    name_cs: "Nástupiště Frýdek-Místek, nekryté"
+    card: {name: "Frýdek-Místek", place: "Moravskoslezský kraj", Roof: "No roof"}
+    fields: {level: 6, enables_pax: 1, intro_year: 1960}
+
+  - id: Building-Svinov-Old
+    sprite: b-svinov-old
+    layouts: 4
+    generate: {building: msk_svinov_old, stretch: 1.2}
+    name_en: "Ostrava-Svinov station building, the old ochre hall"
+    name_cs: "Výpravní budova Ostrava-Svinov, stará okrová hala"
+    card: {name: "Ostrava-Svinov station building", place: "Moravskoslezský kraj", Part: "Old hall"}
+    fields: {type: extension, level: 8, enables_pax: 1, intro_year: 1900}
+
+  - id: Building-Svinov-Glass
+    sprite: b-svinov-glass
+    layouts: 4
+    generate: {building: msk_svinov_glass, stretch: 1.2}
+    name_en: "Ostrava-Svinov station building, the glass hall"
+    name_cs: "Výpravní budova Ostrava-Svinov, skleněná hala"
+    card: {name: "Ostrava-Svinov station building", place: "Moravskoslezský kraj", Part: "Glass hall"}
+    fields: {type: extension, level: 8, enables_pax: 1, intro_year: 2006}
+
+  - id: Building-Svinov-Brick
+    sprite: b-svinov-brick
+    layouts: 4
+    generate: {building: msk_svinov_brick, stretch: 1.2}
+    name_en: "Ostrava-Svinov station building, the brick house"
+    name_cs: "Výpravní budova Ostrava-Svinov, cihlový dům"
+    card: {name: "Ostrava-Svinov station building", place: "Moravskoslezský kraj", Part: "Brick house"}
+    fields: {type: extension, level: 8, enables_pax: 1, intro_year: 1900}
+
+  - id: Building-FrydekMistek-Pavilion
+    sprite: b-frydek-pavilion
+    layouts: 4
+    generate: {building: msk_frydek_pavilion, stretch: 1.4}
+    name_en: "Frýdek-Místek station building, pavilion"
+    name_cs: "Výpravní budova Frýdek-Místek, křídlo se štítem"
+    card: {name: "Frýdek-Místek station building", place: "Moravskoslezský kraj", Part: "Pavilion"}
+    fields: {type: extension, level: 8, enables_pax: 1, intro_year: 1900}
+
+  - id: Building-FrydekMistek-Middle
+    sprite: b-frydek-middle
+    layouts: 4
+    generate: {building: msk_frydek_middle, stretch: 1.4}
+    name_en: "Frýdek-Místek station building, middle"
+    name_cs: "Výpravní budova Frýdek-Místek, střed"
+    card: {name: "Frýdek-Místek station building", place: "Moravskoslezský kraj", Part: "Middle"}
+    fields: {type: extension, level: 8, enables_pax: 1, intro_year: 1900}
+
+  - id: Building-FrydekMistek-Low
+    sprite: b-frydek-low
+    layouts: 4
+    generate: {building: msk_frydek_low, stretch: 1.4}
+    name_en: "Frýdek-Místek station building, low wing"
+    name_cs: "Výpravní budova Frýdek-Místek, nízké křídlo"
+    card: {name: "Frýdek-Místek station building", place: "Moravskoslezský kraj", Part: "Low wing"}
+    fields: {type: extension, level: 8, enables_pax: 1, intro_year: 1900}
+
+  - id: Building-OpavaVychod-Main
+    sprite: b-opava-main
+    layouts: 4
+    generate: {building: msk_opava_main, stretch: 1.2}
+    name_en: "Opava východ station building, main part"
+    name_cs: "Výpravní budova Opava východ, hlavní část"
+    card: {name: "Opava východ station building", place: "Moravskoslezský kraj", Part: "Main part"}
+    fields: {type: extension, level: 8, enables_pax: 1, intro_year: 1900}
+
+  - id: Building-OpavaVychod-SideLeft
+    sprite: b-opava-side-l
+    layouts: 4
+    generate: {building: msk_opava_side_l, stretch: 1.2}
+    name_en: "Opava východ station building, left side"
+    name_cs: "Výpravní budova Opava východ, levá strana"
+    card: {name: "Opava východ station building", place: "Moravskoslezský kraj", Part: "Left side"}
+    fields: {type: extension, level: 8, enables_pax: 1, intro_year: 1900}
+
+  - id: Building-OpavaVychod-SideRight
+    sprite: b-opava-side-r
+    layouts: 4
+    generate: {building: msk_opava_side_r, stretch: 1.2}
+    name_en: "Opava východ station building, right side"
+    name_cs: "Výpravní budova Opava východ, pravá strana"
+    card: {name: "Opava východ station building", place: "Moravskoslezský kraj", Part: "Right side"}
+    fields: {type: extension, level: 8, enables_pax: 1, intro_year: 1900}
+
+  - id: Building-OpavaVychod-LowLeft
+    sprite: b-opava-low-l
+    layouts: 4
+    generate: {building: msk_opava_low_l, stretch: 1.2}
+    name_en: "Opava východ station building, left low wing"
+    name_cs: "Výpravní budova Opava východ, levé nízké křídlo"
+    card: {name: "Opava východ station building", place: "Moravskoslezský kraj", Part: "Left low wing"}
+    fields: {type: extension, level: 8, enables_pax: 1, intro_year: 1900}
+
+  - id: Building-OpavaVychod-LowRight
+    sprite: b-opava-low-r
+    layouts: 4
+    generate: {building: msk_opava_low_r, stretch: 1.2}
+    name_en: "Opava východ station building, right low wing"
+    name_cs: "Výpravní budova Opava východ, pravé nízké křídlo"
+    card: {name: "Opava východ station building", place: "Moravskoslezský kraj", Part: "Right low wing"}
+    fields: {type: extension, level: 8, enables_pax: 1, intro_year: 1900}
+
+  - id: Building-OstravaStred-House
+    sprite: b-stred-house
+    layouts: 4
+    generate: {building: msk_stred_house, stretch: 1.4}
+    name_en: "Ostrava střed station building, the house"
+    name_cs: "Výpravní budova Ostrava střed, dům"
+    card: {name: "Ostrava střed station building", place: "Moravskoslezský kraj", Part: "House"}
+    fields: {type: extension, level: 8, enables_pax: 1, intro_year: 1900}
+
+  - id: Building-OstravaStred-Wing
+    sprite: b-stred-wing
+    layouts: 4
+    generate: {building: msk_stred_wing, stretch: 1.4}
+    name_en: "Ostrava střed station building, wing"
+    name_cs: "Výpravní budova Ostrava střed, křídlo"
+    card: {name: "Ostrava střed station building", place: "Moravskoslezský kraj", Part: "Wing"}
+    fields: {type: extension, level: 8, enables_pax: 1, intro_year: 1900}
