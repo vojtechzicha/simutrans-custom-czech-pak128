@@ -1137,6 +1137,9 @@ LIVERY = {
     "girardotzelena": ("pc-girardot", "Girardot green", "Girardot zelená"),
     "vinovametaliza": (None, "wine red metallic", "vínová metalíza"),
     "fialovametaliza": (None, "violet metallic", "fialová metalíza"),
+    "zelenoseda": ("pc-cartour-zelena", "green-grey", "zeleno-šedá"),
+    "modra": ("pc-modra", "blue", "modrá"),
+    "bezovametaliza": ("pc-bezova", "beige metallic", "béžová metalíza"),
     "retrobus-le": ("retrobus-le", "RETROBUS yellow-black", "RETROBUS žluto-černá"),
 }
 
@@ -1728,6 +1731,10 @@ FAMILIES = {
         "Setra S 415 H high-floor intercity, 12.2 m, two axles, doors 1-1-0 (assumed): 7AD 2324 on the\n"
         "Holicko lines (650612, 650615, 650680), white by the register's word. Shape after Commons\n"
         "photos of the type; figures as the Intouro of the same size.", PC.SetraS415H, intro=2006),
+    "iredo/setra_s_417_ul": fam(IREDO, "Setra_S_417_UL", "Setra S 417 UL", "iredo/setra_s_419_ul", [("zelenoseda", "CAR-TOUR")],
+        "Setra S 417 UL high-floor intercity, 14.05 m, three axles (tag axle), doors 1-2-0: CAR-TOUR 7E4\n"
+        "5006 (2013, from Sweden in 2024) on the coach line 610001 Hradec Králové - České Budějovice, green\n"
+        "with a silver-grey rear (register vuz/120673).", PC.SetraS417UL, intro=2006),
     "iredo/setra_s_416_gt_hd_2": fam(IREDO, "Setra_S_416_GT_HD_2", "Setra S 416 GT-HD/2", "idzk/setra_s_415_gt_hd",
         [("girardotzelena", "VOVA AD")],
         "Setra S 416 GT-HD/2, 13.02 m, two axles: VOVA AD 1AA Y544 on line 000174, green with white\n"
@@ -1745,9 +1752,9 @@ FAMILIES = {
         role=COACH, rows={"vinovametaliza": PC.REGABUS, "fialovametaliza": PC.KATEV},
         sprite="original box-model render (vojtechzicha): the RegioJet body of rj_busmodels.py without\nRegioJet's graphics (tools/busrender/pak_coaches.py)."),
     "idzk/lions_coach_l": fam(IDZK, "Lions_Coach_L", "MAN Lion's Coach L", "odis/lions_coach_l",
-        [("bila", "BOBOSPED")],
+        [("bila", "BOBOSPED"), ("modra", "BOBOSPED")],
         "MAN RHC 444 Lion's Coach L, 13.9 m, tag axle: BOBOSPED BUS B0B04 (2015) on line 802\n"
-        "Brno - Zlín - Valašské Klobouky, plain white.",
+        "Brno - Zlín - Valašské Klobouky, plain white, and the RHC 484 BUS B0B03 (2015), deep blue.",
         coach(R.LionsCoachL), role=COACH, intro=2015, power=324),
     "idzk/tourliner_n2216_3_shdl": fam(IDZK, "Tourliner_N2216_3_SHDL", "Neoplan Tourliner N 2216/3 SHDL",
         "odis/lions_coach_l", [("bila", "BOBOSPED")],
@@ -1756,7 +1763,7 @@ FAMILIES = {
         "follows the two-axle Tourliner 4SD 4198 (photo 455860), its engine (338 kW) too.",
         coach(JC.TourlinerSHDL), role=COACH, intro=2019, power=338),
     "idzk/jetliner_c": fam(IDZK, "Jetliner_C", "Neoplan Jetliner C", "odis/magelys_pro_12_2m",
-        [("cervena", "BOBOSPED", "boboexpress")],
+        [("cervena", "BOBOSPED", "boboexpress"), ("bezovametaliza", "BOBOSPED")],
         "Neoplan Jetliner C, 13.1 m, two axles, doors 1-1-0: BOBOSPED B0B 0BUS3 (2016, ex Slovak\n"
         "Lines) on line 802 Brno - Zlín - Valašské Klobouky, red with the black boboexpress\n"
         "lettering (photo vhdfoto 40209). The register gives no engine or length; 294 kW as the\n"

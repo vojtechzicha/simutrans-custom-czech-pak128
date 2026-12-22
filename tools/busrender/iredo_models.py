@@ -371,6 +371,15 @@ class BilaPK(Livery):
         return self.PK_BLUE if k == 2 and -0.90 <= v < -0.72 else None
 
 
+class BiloSediva(BilaPK):
+    """8H9 0929 and 8H9 0906 of Transdev Čechy, on hire to BusLine Pardubicko: white with a grey strip along the
+    skirt (register vuz/144794, photo 449286 of 15 July 2026)"""
+    slug = "bilosediva"
+
+    def side(self, bus, x, k, right):
+        return (0x9C, 0xA2, 0xA6) if k <= bus.SKIRT + 1 and x > 1.4 else super().side(bus, x, k, right)
+
+
 class ArrivaTyrkys(Livery):
     """ARRIVA Východní Čechy turquoise-cream (the pre-2022 scheme, SOR CN 10,5 of
     2015-17 at Chrudim): turquoise body, cant and roof, a cream front mask that
@@ -465,7 +474,7 @@ class Bors(Livery):
 
 
 LIVERIES = {c.slug: c for c in (Livery, Transdev, CDS, PTransport, DvurKralove, BusLineGreen, BusLineLime,
-                                BilaPK, ArrivaTyrkys, ZdarBiloModra, Bors)}
+                                BilaPK, BiloSediva, ArrivaTyrkys, ZdarBiloModra, Bors)}
 
 
 # ====================================================================== body

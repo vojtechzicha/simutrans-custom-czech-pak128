@@ -103,7 +103,75 @@ class GirardotGreen(JC.Paint):
         return (0xF2, 0xF4, 0xEE) if k in (2, 5) and x > 1.45 else None
 
 
-for _c in (Transisere, GirardotGreen):
+class SetraS417UL(SetraS415H):
+    """Setra S 417 UL (MultiClass 400), 14.05 m, three axles (tag axle), doors 1-2-0, on the face and windows of the S 415 H;
+    7E4 5006 of CAR-TOUR came from Karlssonbuss in Sweden in 2024 (register vuz/120673, photo of 2 August 2024)"""
+    real_len = 14.05
+    axles = (2.72, 9.40, 10.85)
+    BAND = ((0.0, 14.05, 7, 12),)
+    DOORS = ((0.30, 1.20, "hf"), (6.90, 8.20, "hf"))
+    AC = (3.4, 7.0)
+    HATCHES = (2.4, 11.6)
+
+    def roof(self, u, v):
+        return self.lv.SILVER_ROOF if self.X(u) > 9.7 else super().roof(u, v)
+
+    def side(self, u, z, right):
+        if self.X(u) > 9.7 and self.row(z) >= self.R_TOP - 1:
+            return Sh(self.lv.SILVER)                                       # the roof edge changes with the roof
+        return super().side(u, z, right)
+
+    def hub(self, z):
+        return Sh((0xE4, 0xE4, 0xE0))                                       # white wheel covers
+
+    def pillars(self, right):
+        return (2.45, 4.05, 5.65, 9.60, 11.20, 12.70) if right else (2.45, 4.05, 5.65, 7.25, 8.85, 10.45, 12.05)
+
+    def markers(self):
+        return (1.9, 4.6, 7.4, 12.2, self.real_len - 0.45)
+
+
+class CarTourGreen(JC.Paint):
+    """dark green to the drive axle, silver-grey behind it and at the rear, two pale arcs over the front wheel (photo of
+    2 August 2024, Chlumec nad Cidlinou)"""
+    slug = "pc-cartour-zelena"
+    body, roof, ac, seam = (0x1E, 0x62, 0x4C), (0x2A, 0x7E, 0x60), (0x2A, 0x7E, 0x60), (0x16, 0x4C, 0x3A)
+    SILVER, SILVER_ROOF, ARC = (0xB2, 0xB6, 0xBA), (0xC2, 0xC6, 0xC8), (0x62, 0x92, 0x82)
+
+    def side(self, bus, x, k, right):
+        if x > 9.0 + 0.06 * k:
+            return self.SILVER
+        for r in (2.9, 1.9):                                   # the arcs, falling from the belt towards the drive axle
+            if 1.3 < x < 4.6 and k <= 5 and abs((((x - 1.3) / 1.15) ** 2 + (k - 1) ** 2 * 0.36) ** 0.5 - r) < 0.17:
+                return self.ARC
+        return None
+
+    def rear(self, bus, v, k):
+        lamp, plate = 1 <= k <= 3 and abs(v) > bus.W2 - bus.TAIL_W, k == 1 and abs(v) < 0.28
+        return None if lamp or plate else self.SILVER
+
+
+class LionBlue(JC.Paint):
+    """BUS B0B03 of BOBOSPED: deep blue all over (register vuz/115714, photos of October 2023 and 2024)"""
+    slug = "pc-modra"
+    body, roof, ac, seam = (0x30, 0x30, 0xA0), (0x40, 0x42, 0xB4), (0x40, 0x42, 0xB4), (0x24, 0x24, 0x7C)
+
+
+class JetlinerBeige(JC.Paint):
+    """B0B 0BUS9 of BOBOSPED: silver-beige metallic, the black and red bobosped oval on the front and small behind the front
+    door (register vuz/41918, photo 317085 of 29 July 2021)"""
+    slug = "pc-bezova"
+    body, roof, ac, seam = (0xA8, 0xA2, 0x96), (0xB8, 0xB3, 0xA8), (0xB8, 0xB3, 0xA8), (0x8A, 0x84, 0x7A)
+    RED = (0xD2, 0x1E, 0x26)
+
+    def front(self, bus, v, k):
+        return None if k != 3 or abs(v) > 0.52 else BLACK if v > 0 else self.RED
+
+    def side(self, bus, x, k, right):
+        return (self.RED if x > 1.85 else BLACK) if k == 2 and 1.60 <= x < 2.10 else None
+
+
+for _c in (Transisere, GirardotGreen, CarTourGreen, LionBlue, JetlinerBeige):
     M.LIVERIES[_c.slug] = _c
 
 

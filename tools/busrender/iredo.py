@@ -43,6 +43,7 @@ LIVERY = {
     # Pardubický kraj (2026-10-20): no KHK sticker
     "bilapk": ("white, Pardubický kraj", "bílá, Pardubický kraj"),
     "arrivatyrkysova": ("turquoise-cream", "tyrkysovo-krémová"),
+    "bilosediva": ("white, grey skirt", "bílá s šedým spodkem"),
     "zdarbilomodra": ("white-blue-red", "bílo-modro-červená"),
     "pidcervenomodrobila": ("PID red-blue-white", "PID červeno-modro-bílá"),
     "bors": ("BORS yellow-blue", "BORS žluto-modrá"),
@@ -126,7 +127,7 @@ FAMILIES = {
         [("bila", "BusLine KHK, Transdev Čechy, KAD"), ("transdev", "Transdev Čechy, KAD"),
          ("cds", "CDS Náchod"), ("ptransport", "P-transport"),
          ("buslinezelena", "BusLine KHK, BusLine Pardubicko"),
-         ("bilapk", "ZDAR, VYDRUS, CAR-TOUR, Zlatovánek")],
+         ("bilapk", "ZDAR, VYDRUS, CAR-TOUR, Zlatovánek"), ("bilosediva", "Transdev Čechy")],
         fields(640000, 92, 100, 11, 243, 8, 2014),
         "Iveco Crossway LE LINE 12M low-entry interurban (2013+ front), doors 2-2-0.\n"
         "KHK 2026: BusLine KHK 11 (6 white, 5 green), Transdev Čechy 21 (17 with the\n"

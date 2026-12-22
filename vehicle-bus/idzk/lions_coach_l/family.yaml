@@ -14,7 +14,7 @@ display:
   family_cs: "MAN Lion's Coach L"
 
 # MAN RHC 444 Lion's Coach L, 13.9 m, tag axle: BOBOSPED BUS B0B04 (2015) on line 802
-# Brno - Zlín - Valašské Klobouky, plain white.
+# Brno - Zlín - Valašské Klobouky, plain white, and the RHC 484 BUS B0B03 (2015), deep blue.
 # Sprite: original box-model render (vojtechzicha), body LionsCoachL of
 # tools/busrender/regions.py; regenerate with tools/busrender/idsjmk.py.
 # Figures as vehicle-bus/odis/lions_coach_l.
@@ -51,3 +51,6 @@ liveries:
   - color: bila
     name_en: "white · BOBOSPED"
     name_cs: "bílá · BOBOSPED"
+  - color: modra
+    name_en: "blue · BOBOSPED"
+    name_cs: "modrá · BOBOSPED"
