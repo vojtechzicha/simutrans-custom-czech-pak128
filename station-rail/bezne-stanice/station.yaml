@@ -1,0 +1,476 @@
+# Everyday railway stations and halts of Czech country lines (tools/stoprender/regular.py,
+# tools/buildingrender/stations_regular.py), after the list of the Hradec timetable session of 2026-12-22
+# (stations_regular_rail.md: the kinds that repeat most on 100 stops looked at). They stand all over the
+# country, so they are in the general group with the narrow platforms (uzke-nastupiste).
+#
+# Platform-<edge>-<shelter>: edge Ribbed (light concrete blocks of the new rebuilds), Console (slabs on short
+# concrete consoles, a railing at the back), Low (gravel); one slab per edge, so a shelter tile and Open tiles
+# join without a seam.
+# House-<size>-<colour>: one tile beside the platform; it turns towards it by itself, the gable on the right as seen
+# from the platform.
+#
+# Sprites are generated: python tools/gen_stops.py station-rail/bezne-stanice
+#                        [--only SPRITE] [--preview DIR]
+
+group: Stations
+stretch: 1.8
+
+preview_vehicle: {sheet: ../../vehicle-rail/ceske-drahy/814_0/sprites/zlutozelena.png, row: 1, yoff: 4}
+
+objects:
+  - id: Platform-Ribbed-Open
+    sprite: p_ribbed_open
+    generate: {model: reg_ribbed_open}
+    name_en: "Raised platform (ribbed concrete edge), uncovered"
+    name_cs: "Zvýšené nástupiště (s žebrovou betonovou hranou), nekryté"
+    card: {name: "Country platform", Edge: "Ribbed concrete", Roof: "No roof"}
+    fields: {level: 6, enables_pax: 1, intro_year: 2012}
+
+  - id: Platform-Ribbed-PrecastGrey
+    sprite: p_ribbed_precast_grey
+    generate: {model: reg_ribbed_precast_grey}
+    name_en: "Raised platform (ribbed concrete edge), grey precast concrete shelter"
+    name_cs: "Zvýšené nástupiště (s žebrovou betonovou hranou), šedý panelový přístřešek"
+    card: {name: "Country platform", Edge: "Ribbed concrete", Roof: "Precast concrete, grey"}
+    fields: {level: 7, enables_pax: 1, intro_year: 2012}
+
+  - id: Platform-Ribbed-PrecastLight
+    sprite: p_ribbed_precast_light
+    generate: {model: reg_ribbed_precast_light}
+    name_en: "Raised platform (ribbed concrete edge), repainted precast concrete shelter"
+    name_cs: "Zvýšené nástupiště (s žebrovou betonovou hranou), natřený panelový přístřešek"
+    card: {name: "Country platform", Edge: "Ribbed concrete", Roof: "Precast concrete, light"}
+    fields: {level: 7, enables_pax: 1, intro_year: 2020}
+
+  - id: Platform-Ribbed-GlassBlue
+    sprite: p_ribbed_glass_blue
+    generate: {model: reg_ribbed_glass_blue}
+    name_en: "Raised platform (ribbed concrete edge), light blue glass shelter"
+    name_cs: "Zvýšené nástupiště (s žebrovou betonovou hranou), světle modrý skleněný přístřešek"
+    card: {name: "Country platform", Edge: "Ribbed concrete", Roof: "Glass, light blue"}
+    fields: {level: 7, enables_pax: 1, intro_year: 2012}
+
+  - id: Platform-Ribbed-GlassBrown
+    sprite: p_ribbed_glass_brown
+    generate: {model: reg_ribbed_glass_brown}
+    name_en: "Raised platform (ribbed concrete edge), glass shelter with a pink-brown roof"
+    name_cs: "Zvýšené nástupiště (s žebrovou betonovou hranou), skleněný přístřešek s růžovohnědou střechou"
+    card: {name: "Country platform", Edge: "Ribbed concrete", Roof: "Glass, brown roof"}
+    fields: {level: 7, enables_pax: 1, intro_year: 2012}
+
+  - id: Platform-Ribbed-Masonry
+    sprite: p_ribbed_masonry
+    generate: {model: reg_ribbed_masonry}
+    name_en: "Raised platform (ribbed concrete edge), rendered masonry shelter"
+    name_cs: "Zvýšené nástupiště (s žebrovou betonovou hranou), zděný omítnutý přístřešek"
+    card: {name: "Country platform", Edge: "Ribbed concrete", Roof: "Masonry"}
+    fields: {level: 7, enables_pax: 1, intro_year: 2012}
+
+  - id: Platform-Console-Open
+    sprite: p_console_open
+    generate: {model: reg_console_open}
+    name_en: "Raised platform (slabs on consoles), uncovered"
+    name_cs: "Zvýšené nástupiště (desky na konzolách), nekryté"
+    card: {name: "Country platform", Edge: "Slabs on consoles", Roof: "No roof"}
+    fields: {level: 6, enables_pax: 1, intro_year: 1990}
+
+  - id: Platform-Console-PrecastGrey
+    sprite: p_console_precast_grey
+    generate: {model: reg_console_precast_grey}
+    name_en: "Raised platform (slabs on consoles), grey precast concrete shelter"
+    name_cs: "Zvýšené nástupiště (desky na konzolách), šedý panelový přístřešek"
+    card: {name: "Country platform", Edge: "Slabs on consoles", Roof: "Precast concrete, grey"}
+    fields: {level: 7, enables_pax: 1, intro_year: 1990}
+
+  - id: Platform-Console-PrecastLight
+    sprite: p_console_precast_light
+    generate: {model: reg_console_precast_light}
+    name_en: "Raised platform (slabs on consoles), repainted precast concrete shelter"
+    name_cs: "Zvýšené nástupiště (desky na konzolách), natřený panelový přístřešek"
+    card: {name: "Country platform", Edge: "Slabs on consoles", Roof: "Precast concrete, light"}
+    fields: {level: 7, enables_pax: 1, intro_year: 2020}
+
+  - id: Platform-Console-GlassBlue
+    sprite: p_console_glass_blue
+    generate: {model: reg_console_glass_blue}
+    name_en: "Raised platform (slabs on consoles), light blue glass shelter"
+    name_cs: "Zvýšené nástupiště (desky na konzolách), světle modrý skleněný přístřešek"
+    card: {name: "Country platform", Edge: "Slabs on consoles", Roof: "Glass, light blue"}
+    fields: {level: 7, enables_pax: 1, intro_year: 2004}
+
+  - id: Platform-Console-GlassBrown
+    sprite: p_console_glass_brown
+    generate: {model: reg_console_glass_brown}
+    name_en: "Raised platform (slabs on consoles), glass shelter with a pink-brown roof"
+    name_cs: "Zvýšené nástupiště (desky na konzolách), skleněný přístřešek s růžovohnědou střechou"
+    card: {name: "Country platform", Edge: "Slabs on consoles", Roof: "Glass, brown roof"}
+    fields: {level: 7, enables_pax: 1, intro_year: 2004}
+
+  - id: Platform-Console-Masonry
+    sprite: p_console_masonry
+    generate: {model: reg_console_masonry}
+    name_en: "Raised platform (slabs on consoles), rendered masonry shelter"
+    name_cs: "Zvýšené nástupiště (desky na konzolách), zděný omítnutý přístřešek"
+    card: {name: "Country platform", Edge: "Slabs on consoles", Roof: "Masonry"}
+    fields: {level: 7, enables_pax: 1, intro_year: 1990}
+
+  - id: Platform-Low-Open
+    sprite: p_low_open
+    generate: {model: reg_low_open}
+    name_en: "Country platform (low, gravel), uncovered"
+    name_cs: "Venkovské nástupiště (nízké, štěrk), nekryté"
+    card: {name: "Country platform", Edge: "Low, gravel", Roof: "No roof"}
+    fields: {level: 6, enables_pax: 1, intro_year: 1950}
+
+  - id: Platform-Low-PrecastGrey
+    sprite: p_low_precast_grey
+    generate: {model: reg_low_precast_grey}
+    name_en: "Country platform (low, gravel), grey precast concrete shelter"
+    name_cs: "Venkovské nástupiště (nízké, štěrk), šedý panelový přístřešek"
+    card: {name: "Country platform", Edge: "Low, gravel", Roof: "Precast concrete, grey"}
+    fields: {level: 7, enables_pax: 1, intro_year: 1975}
+
+  - id: Platform-Low-PrecastLight
+    sprite: p_low_precast_light
+    generate: {model: reg_low_precast_light}
+    name_en: "Country platform (low, gravel), repainted precast concrete shelter"
+    name_cs: "Venkovské nástupiště (nízké, štěrk), natřený panelový přístřešek"
+    card: {name: "Country platform", Edge: "Low, gravel", Roof: "Precast concrete, light"}
+    fields: {level: 7, enables_pax: 1, intro_year: 2020}
+
+  - id: Platform-Low-Masonry
+    sprite: p_low_masonry
+    generate: {model: reg_low_masonry}
+    name_en: "Country platform (low, gravel), rendered masonry shelter"
+    name_cs: "Venkovské nástupiště (nízké, štěrk), zděný omítnutý přístřešek"
+    card: {name: "Country platform", Edge: "Low, gravel", Roof: "Masonry"}
+    fields: {level: 7, enables_pax: 1, intro_year: 1950}
+
+  - id: House-OneStorey-Cream
+    sprite: b_one_cream
+    layouts: 4
+    generate: {building: reg_one_cream, stretch: 1.4}
+    name_en: "Country station house, one storey, cream"
+    name_cs: "Venkovská nádražní budova, přízemní, krémová"
+    card: {name: "Country station house", Shape: "One storey", Finish: "Cream"}
+    fields: {type: extension, level: 4, enables_pax: 1, intro_year: 2015}
+
+  - id: House-OneStorey-White
+    sprite: b_one_white
+    layouts: 4
+    generate: {building: reg_one_white, stretch: 1.4}
+    name_en: "Country station house, one storey, white, veranda on posts"
+    name_cs: "Venkovská nádražní budova, přízemní, bílá, veranda na sloupcích"
+    card: {name: "Country station house", Shape: "One storey", Finish: "White paint"}
+    fields: {type: extension, level: 4, enables_pax: 1, intro_year: 1890}
+
+  - id: House-OneStorey-Yellow
+    sprite: b_one_yellow
+    layouts: 4
+    generate: {building: reg_one_yellow, stretch: 1.4}
+    name_en: "Country station house, one storey, yellow, veranda on posts"
+    name_cs: "Venkovská nádražní budova, přízemní, žlutá, veranda na sloupcích"
+    card: {name: "Country station house", Shape: "One storey", Finish: "Yellow paint"}
+    fields: {type: extension, level: 4, enables_pax: 1, intro_year: 1890}
+
+  - id: House-OneStorey-Grey
+    sprite: b_one_grey
+    layouts: 4
+    generate: {building: reg_one_grey, stretch: 1.4}
+    name_en: "Country station house, one storey, unrepaired grey"
+    name_cs: "Venkovská nádražní budova, přízemní, neopravená šedá"
+    card: {name: "Country station house", Shape: "One storey", Finish: "Unrepaired grey"}
+    fields: {type: extension, level: 4, enables_pax: 1, intro_year: 1890}
+
+  - id: House-TwoStorey-Cream
+    sprite: b_two_cream
+    layouts: 4
+    generate: {building: reg_two_cream, stretch: 1.2}
+    name_en: "Country station house, two storeys, cream, green veranda"
+    name_cs: "Venkovská nádražní budova, patrová, krémová, zelená veranda"
+    card: {name: "Country station house", Shape: "Two storeys", Finish: "Cream"}
+    fields: {type: extension, level: 6, enables_pax: 1, intro_year: 1880}
+
+  - id: House-TwoStorey-White
+    sprite: b_two_white
+    layouts: 4
+    generate: {building: reg_two_white, stretch: 1.2}
+    name_en: "Country station house, two storeys, white, sandstone corners"
+    name_cs: "Venkovská nádražní budova, patrová, bílá, pískovcová nároží"
+    card: {name: "Country station house", Shape: "Two storeys", Finish: "White paint"}
+    fields: {type: extension, level: 6, enables_pax: 1, intro_year: 1880}
+
+  - id: House-TwoStorey-Ochre
+    sprite: b_two_ochre
+    layouts: 4
+    generate: {building: reg_two_ochre, stretch: 1.2}
+    name_en: "Country station house, two storeys, ochre"
+    name_cs: "Venkovská nádražní budova, patrová, okrová"
+    card: {name: "Country station house", Shape: "Two storeys", Finish: "Ochre"}
+    fields: {type: extension, level: 6, enables_pax: 1, intro_year: 1880}
+
+  - id: House-TwoStorey-Brick
+    sprite: b_two_brick
+    layouts: 4
+    generate: {building: reg_two_brick, stretch: 1.2}
+    name_en: "Country station house, two storeys, grey with brick trim"
+    name_cs: "Venkovská nádražní budova, patrová, šedá s cihlovými pruhy"
+    card: {name: "Country station house", Shape: "Two storeys", Finish: "Brick trim"}
+    fields: {type: extension, level: 6, enables_pax: 1, intro_year: 1880}
+
+  - id: House-TwoStorey-Grey
+    sprite: b_two_grey
+    layouts: 4
+    generate: {building: reg_two_grey, stretch: 1.2}
+    name_en: "Country station house, two storeys, unrepaired grey"
+    name_cs: "Venkovská nádražní budova, patrová, neopravená šedá"
+    card: {name: "Country station house", Shape: "Two storeys", Finish: "Unrepaired grey"}
+    fields: {type: extension, level: 6, enables_pax: 1, intro_year: 1880}
+
+  - id: House-Halt-White
+    sprite: b_halt_white
+    layouts: 4
+    generate: {building: reg_halt_white, stretch: 1.5}
+    name_en: "Country station house, small flat-roofed halt, white"
+    name_cs: "Venkovská nádražní budova, malá zastávka s plochou střechou, bílá"
+    card: {name: "Country station house", Shape: "Small halt", Finish: "White paint"}
+    fields: {type: extension, level: 3, enables_pax: 1, intro_year: 1965}
+
+  - id: House-Halt-Ochre
+    sprite: b_halt_ochre
+    layouts: 4
+    generate: {building: reg_halt_ochre, stretch: 1.5}
+    name_en: "Country station house, small flat-roofed halt, ochre"
+    name_cs: "Venkovská nádražní budova, malá zastávka s plochou střechou, okrová"
+    card: {name: "Country station house", Shape: "Small halt", Finish: "Ochre"}
+    fields: {type: extension, level: 3, enables_pax: 1, intro_year: 1965}
+
+  - id: House-Halt-Cream
+    sprite: b_halt_cream
+    layouts: 4
+    generate: {building: reg_halt_cream, stretch: 1.5}
+    name_en: "Country station house, small flat-roofed halt, cream"
+    name_cs: "Venkovská nádražní budova, malá zastávka s plochou střechou, krémová"
+    card: {name: "Country station house", Shape: "Small halt", Finish: "Cream"}
+    fields: {type: extension, level: 3, enables_pax: 1, intro_year: 1965}
+
+  - id: House-Halt-Grey
+    sprite: b_halt_grey
+    layouts: 4
+    generate: {building: reg_halt_grey, stretch: 1.5}
+    name_en: "Country station house, small flat-roofed halt, grey with an open corner"
+    name_cs: "Venkovská nádražní budova, malá zastávka s plochou střechou, šedá s otevřeným rohem"
+    card: {name: "Country station house", Shape: "Small halt", Finish: "Unrepaired grey"}
+    fields: {type: extension, level: 3, enables_pax: 1, intro_year: 1965}
+
+  - id: Platform-Console-Boards
+    sprite: p_console_boards
+    generate: {model: reg_console_boards}
+    name_en: "Raised platform (slabs on consoles), waiting hut of brown boards"
+    name_cs: "Zvýšené nástupiště (desky na konzolách), čekárna z hnědých prken"
+    card: {name: "Country platform", Edge: "Slabs on consoles", Roof: "Hut of boards"}
+    fields: {level: 7, enables_pax: 1, intro_year: 1990}
+
+  - id: Platform-Console-Sheet
+    sprite: p_console_sheet
+    generate: {model: reg_console_sheet}
+    name_en: "Raised platform (slabs on consoles), waiting hut of corrugated sheet"
+    name_cs: "Zvýšené nástupiště (desky na konzolách), plechová čekárna"
+    card: {name: "Country platform", Edge: "Slabs on consoles", Roof: "Hut of sheet metal"}
+    fields: {level: 7, enables_pax: 1, intro_year: 1990}
+
+  - id: Platform-Low-Boards
+    sprite: p_low_boards
+    generate: {model: reg_low_boards}
+    name_en: "Country platform (low, gravel), waiting hut of brown boards"
+    name_cs: "Venkovské nástupiště (nízké, štěrk), čekárna z hnědých prken"
+    card: {name: "Country platform", Edge: "Low, gravel", Roof: "Hut of boards"}
+    fields: {level: 7, enables_pax: 1, intro_year: 1970}
+
+  - id: Platform-Low-Sheet
+    sprite: p_low_sheet
+    generate: {model: reg_low_sheet}
+    name_en: "Country platform (low, gravel), waiting hut of corrugated sheet"
+    name_cs: "Venkovské nástupiště (nízké, štěrk), plechová čekárna"
+    card: {name: "Country platform", Edge: "Low, gravel", Roof: "Hut of sheet metal"}
+    fields: {level: 7, enables_pax: 1, intro_year: 1970}
+
+  - id: House-Block-Salmon
+    sprite: b_block_salmon
+    layouts: 4
+    generate: {building: reg_block_salmon, stretch: 1.2}
+    name_en: "Country station house, plain two-storey block, salmon with sandstone frames"
+    name_cs: "Venkovská nádražní budova, prostý patrový blok, lososová s pískovcovými ostěními"
+    card: {name: "Country station house", Shape: "Plain block", Finish: "Salmon"}
+    fields: {type: extension, level: 6, enables_pax: 1, intro_year: 1871}
+
+  - id: House-Block-Ochre
+    sprite: b_block_ochre
+    layouts: 4
+    generate: {building: reg_block_ochre, stretch: 1.2}
+    name_en: "Country station house, plain two-storey block, ochre with red bands"
+    name_cs: "Venkovská nádražní budova, prostý patrový blok, okrová s červenými pásy"
+    card: {name: "Country station house", Shape: "Plain block", Finish: "Ochre"}
+    fields: {type: extension, level: 6, enables_pax: 1, intro_year: 1871}
+
+  - id: House-Block-Brick
+    sprite: b_block_brick
+    layouts: 4
+    generate: {building: reg_block_brick, stretch: 1.2}
+    name_en: "Country station house, plain two-storey block, red brick, veranda"
+    name_cs: "Venkovská nádražní budova, prostý patrový blok, červené cihly, veranda"
+    card: {name: "Country station house", Shape: "Plain block", Finish: "Red brick"}
+    fields: {type: extension, level: 6, enables_pax: 1, intro_year: 1871}
+
+  - id: House-Block-Stone
+    sprite: b_block_stone
+    layouts: 4
+    generate: {building: reg_block_stone, stretch: 1.2}
+    name_en: "Country station house, plain two-storey block, dark red sandstone"
+    name_cs: "Venkovská nádražní budova, prostý patrový blok, tmavě červený pískovec"
+    card: {name: "Country station house", Shape: "Plain block", Finish: "Sandstone"}
+    fields: {type: extension, level: 6, enables_pax: 1, intro_year: 1871}
+
+  - id: House-Block-Grey
+    sprite: b_block_grey
+    layouts: 4
+    generate: {building: reg_block_grey, stretch: 1.2}
+    name_en: "Country station house, plain two-storey block, unrepaired grey"
+    name_cs: "Venkovská nádražní budova, prostý patrový blok, neopravená šedá"
+    card: {name: "Country station house", Shape: "Plain block", Finish: "Unrepaired grey"}
+    fields: {type: extension, level: 6, enables_pax: 1, intro_year: 1871}
+
+  - id: House-TwinGables-Salmon
+    sprite: b_twin_salmon
+    layouts: 4
+    generate: {building: reg_twin_salmon, stretch: 1.1}
+    name_en: "Country station house, two storeys, a gable at both ends, salmon with white corners"
+    name_cs: "Venkovská nádražní budova, patrová, štít na obou koncích, lososová s bílými nárožími"
+    card: {name: "Country station house", Shape: "Gable at both ends", Finish: "Salmon"}
+    fields: {type: extension, level: 7, enables_pax: 1, intro_year: 1871}
+
+  - id: House-TwinGables-White
+    sprite: b_twin_white
+    layouts: 4
+    generate: {building: reg_twin_white, stretch: 1.1}
+    name_en: "Country station house, two storeys, a gable at both ends, white with pink panels, veranda"
+    name_cs: "Venkovská nádražní budova, patrová, štít na obou koncích, bílá s růžovými poli, veranda"
+    card: {name: "Country station house", Shape: "Gable at both ends", Finish: "White paint"}
+    fields: {type: extension, level: 7, enables_pax: 1, intro_year: 1871}
+
+  - id: House-TwinGables-Cream
+    sprite: b_twin_cream
+    layouts: 4
+    generate: {building: reg_twin_cream, stretch: 1.1}
+    name_en: "Country station house, two storeys, a gable at both ends, cream and grey-green, red veranda"
+    name_cs: "Venkovská nádražní budova, patrová, štít na obou koncích, krémová a šedozelená, červená veranda"
+    card: {name: "Country station house", Shape: "Gable at both ends", Finish: "Cream"}
+    fields: {type: extension, level: 7, enables_pax: 1, intro_year: 1871}
+
+  - id: House-TwinGables-Ochre
+    sprite: b_twin_ochre
+    layouts: 4
+    generate: {building: reg_twin_ochre, stretch: 1.1}
+    name_en: "Country station house, two storeys, a gable at both ends, ochre"
+    name_cs: "Venkovská nádražní budova, patrová, štít na obou koncích, okrová"
+    card: {name: "Country station house", Shape: "Gable at both ends", Finish: "Ochre"}
+    fields: {type: extension, level: 7, enables_pax: 1, intro_year: 1871}
+
+  - id: House-TwinGables-Grey
+    sprite: b_twin_grey
+    layouts: 4
+    generate: {building: reg_twin_grey, stretch: 1.1}
+    name_en: "Country station house, two storeys, a gable at both ends, unrepaired grey"
+    name_cs: "Venkovská nádražní budova, patrová, štít na obou koncích, neopravená šedá"
+    card: {name: "Country station house", Shape: "Gable at both ends", Finish: "Unrepaired grey"}
+    fields: {type: extension, level: 7, enables_pax: 1, intro_year: 1871}
+
+  - id: House-MiddleGable-Yellow
+    sprite: b_middle_yellow
+    layouts: 4
+    generate: {building: reg_middle_yellow, stretch: 1.1}
+    name_en: "Country station house, two storeys, a gable in the middle, pale yellow with ochre corners"
+    name_cs: "Venkovská nádražní budova, patrová, štít uprostřed, světle žlutá s okrovými nárožími"
+    card: {name: "Country station house", Shape: "Gable in the middle", Finish: "Yellow paint"}
+    fields: {type: extension, level: 7, enables_pax: 1, intro_year: 1882}
+
+  - id: House-MiddleGable-Grey
+    sprite: b_middle_grey
+    layouts: 4
+    generate: {building: reg_middle_grey, stretch: 1.1}
+    name_en: "Country station house, two storeys, a gable in the middle, light grey, flat veranda"
+    name_cs: "Venkovská nádražní budova, patrová, štít uprostřed, světle šedá, plochá veranda"
+    card: {name: "Country station house", Shape: "Gable in the middle", Finish: "Light grey"}
+    fields: {type: extension, level: 7, enables_pax: 1, intro_year: 1882}
+
+  - id: House-MiddleGable-Ochre
+    sprite: b_middle_ochre
+    layouts: 4
+    generate: {building: reg_middle_ochre, stretch: 1.1}
+    name_en: "Country station house, two storeys, a gable in the middle, ochre"
+    name_cs: "Venkovská nádražní budova, patrová, štít uprostřed, okrová"
+    card: {name: "Country station house", Shape: "Gable in the middle", Finish: "Ochre"}
+    fields: {type: extension, level: 7, enables_pax: 1, intro_year: 1882}
+
+  - id: House-Veranda-Salmon
+    sprite: b_veranda_salmon
+    layouts: 4
+    generate: {building: reg_veranda_salmon, stretch: 1.2}
+    name_en: "Country station house, two storeys between low wings, veranda along the front, salmon"
+    name_cs: "Venkovská nádražní budova, patrová s nízkými křídly a verandou, lososová"
+    card: {name: "Country station house", Shape: "Veranda along the front", Finish: "Salmon"}
+    fields: {type: extension, level: 8, enables_pax: 1, intro_year: 1896}
+
+  - id: House-Veranda-Green
+    sprite: b_veranda_green
+    layouts: 4
+    generate: {building: reg_veranda_green, stretch: 1.2}
+    name_en: "Country station house, two storeys between low wings, veranda along the front, light green"
+    name_cs: "Venkovská nádražní budova, patrová s nízkými křídly a verandou, světle zelená"
+    card: {name: "Country station house", Shape: "Veranda along the front", Finish: "Light green"}
+    fields: {type: extension, level: 8, enables_pax: 1, intro_year: 1896}
+
+  - id: House-Veranda-Yellow
+    sprite: b_veranda_yellow
+    layouts: 4
+    generate: {building: reg_veranda_yellow, stretch: 1.2}
+    name_en: "Country station house, two storeys between low wings, veranda along the front, yellow with a tower-like middle"
+    name_cs: "Venkovská nádražní budova, patrová s nízkými křídly a verandou, žlutá s vyšším středem"
+    card: {name: "Country station house", Shape: "Veranda along the front", Finish: "Yellow paint"}
+    fields: {type: extension, level: 8, enables_pax: 1, intro_year: 1896}
+
+  - id: House-Veranda-Cream
+    sprite: b_veranda_cream
+    layouts: 4
+    generate: {building: reg_veranda_cream, stretch: 1.2}
+    name_en: "Country station house, two storeys between low wings, veranda along the front, cream with board-clad wings"
+    name_cs: "Venkovská nádražní budova, patrová s nízkými křídly a verandou, krémová s křídly z prken"
+    card: {name: "Country station house", Shape: "Veranda along the front", Finish: "Cream"}
+    fields: {type: extension, level: 8, enables_pax: 1, intro_year: 1896}
+
+  - id: House-MiddleGable-Small
+    sprite: b_middle_small
+    layouts: 4
+    generate: {building: reg_middle_small, stretch: 1.3}
+    name_en: "Country station house, one storey, a broad gable in the middle, wooden goods shed"
+    name_cs: "Venkovská nádražní budova, přízemní se širokým štítem a dřevěným skladištěm"
+    card: {name: "Country station house", Shape: "Small, gable in the middle", Finish: "Unrepaired grey"}
+    fields: {type: extension, level: 4, enables_pax: 1, intro_year: 1882}
+
+  - id: House-MiddleGable-Big
+    sprite: b_middle_big
+    layouts: 4
+    generate: {building: reg_middle_big, stretch: 1.1}
+    name_en: "Country station house, nine axes, white and red, veranda (Opočno)"
+    name_cs: "Venkovská nádražní budova, devět os, bílo-červená, veranda (Opočno)"
+    card: {name: "Country station house", Shape: "Big, gable in the middle", Finish: "White and red"}
+    fields: {type: extension, level: 9, enables_pax: 1, intro_year: 1875}
+
+  - id: House-LongLow-Grey
+    sprite: b_long_grey
+    layouts: 4
+    generate: {building: reg_long_grey, stretch: 1.3}
+    name_en: "Country station house, long and low under a steep tiled roof"
+    name_cs: "Venkovská nádražní budova, dlouhá přízemní pod strmou taškovou střechou"
+    card: {name: "Country station house", Shape: "Long and low", Finish: "Unrepaired grey"}
+    fields: {type: extension, level: 4, enables_pax: 1, intro_year: 1882}

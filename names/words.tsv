@@ -34,6 +34,7 @@ Benešov bus station	Autobusové nádraží Benešov
 Benešov u Prahy	Benešov u Prahy
 Beroun	Beroun
 Beroun bus station	Autobusové nádraží Beroun
+Big, gable in the middle	Velká se štítem uprostřed
 Bike tower	Cyklověž (Biketower)
 Black pillar	Černý sloup
 Block post (hradlo)	Hradlo
@@ -44,6 +45,7 @@ Bracket masts	Konzolové stožáry
 Brandýs nad Orlicí	Brandýs nad Orlicí
 Brick country station	Cihlová venkovská stanice
 Brick platform	Cihlové nástupiště
+Brick trim	Cihlové pruhy
 Brno hl.n.	Brno hl.n.
 Brno-Královo Pole	Brno-Královo Pole
 Brno-Židenice	Brno-Židenice
@@ -108,9 +110,12 @@ Container dock	Kontejnerový přístav
 Container station	Překladiště kontejnerů
 Control tower of 1950	Řídicí věž z roku 1950
 Corner	Roh
+Country platform	Venkovské nástupiště
 Country station	Venkovská stanice
+Country station house	Venkovská nádražní budova
 Cover	Kryt
 Crane	Jeřáb
+Cream	Krémová
 Customs gate	Celnice
 DPMB stop	Zastávka DPMB
 Dark	Tmavý
@@ -130,6 +135,7 @@ Drive on sight	Jízda podle rozhledu
 Drive-through loading bay	Průjezdná nakládací rampa
 Dwarf	Trpasličí
 Early	Raná
+Edge	Hrana
 Elektrosvit cone lamp stop	Zastávka Elektrosvit Kužel
 Elektrosvit globe lamp stop	Zastávka Elektrosvit Sadovka
 End of choosing	Konec volby
@@ -145,6 +151,7 @@ Fanta hall, left	Fantova hala, levá část
 Fanta hall, right	Fantova hala, pravá část
 Fenced loading yard	Oplocený nákladový dvůr
 Field track	Polní cesta
+Finish	Provedení
 Flat canopy	Plochá střecha
 Flat glass	Skleněný, plochá střecha
 For freight	Pro náklad
@@ -154,9 +161,13 @@ Freight train stop	Nákladové nádraží
 Freight warehouse	Nákladní sklad
 Front side	Přední strana
 Fully covered platform	Zcela zastřešené nástupiště
+Gable at both ends	Štít na obou koncích
+Gable in the middle	Štít uprostřed
 Gas tank	Zásobník plynu
 Geologická	Geologická
 Gigantic terminal hall (3x3)	Gigantická odbavovací hala (3x3)
+Glass, brown roof	Skleněný, hnědá střecha
+Glass, light blue	Skleněný, světle modrý
 Glazed bus terminal	Prosklený autobusový terminál
 Glazed control tower	Prosklená řídicí věž
 Glazed station hall	Prosklená nádražní hala
@@ -198,6 +209,8 @@ Hodonín bus station	Autobusové nádraží Hodonín
 Housing estate pavement	Sídlištní chodník
 Hradec Králové city stop	Zastávka MHD Hradec Králové
 Hranice na Moravě	Hranice na Moravě
+Hut of boards	Prkenná čekárna
+Hut of sheet metal	Plechová čekárna
 ICOM	ICOM
 Industrial siding in the road 30 km/h	Železniční vlečka ve vozovce 30 km/h
 Inner hall	Vnitřek haly
@@ -234,6 +247,8 @@ Letter box at the kerb	Poštovní schránka u chodníku
 Letňany	Letňany
 Light	Světlý
 Light colour	Barva světla
+Light green	Světle zelená
+Light grey	Světle šedá
 Liquid storage station	Překladiště kapalin
 Liquid tank	Zásobník na kapaliny
 Lit stop post with a globe lamp	Světelný staniční sloupek s koulí
@@ -241,6 +256,7 @@ Lit stop post with a mushroom lamp	Světelný staniční sloupek s hříbkem
 Litomyšl bus station	Autobusové nádraží Litomyšl
 Livestock pen	Ohrada pro dobytek
 Local line track 45 km/h	Trať pro lokální provoz 45 km/h
+Long and low	Dlouhá přízemní
 Long block	Dlouhý blok
 Long cargo dock	Dlouhý nákladní přístav
 Look	Vzhled
@@ -252,6 +268,7 @@ Look 5	Vzhled 5
 Lorry loading bay	Nákladová rampa pro nákladní auta
 Lorry stop with canopies	Zastávka nákladních aut s přístřešky
 Low	Nízké
+Low, gravel	Nízké, štěrk
 Lysá nad Labem	Lysá nad Labem
 MLM maglev track	Trať maglevu MLM
 Maglev approach ramp 550 km/h	Nájezd maglevu 550 km/h
@@ -264,6 +281,7 @@ Main block	Hlavní blok
 Main building	Hlavní budova
 Main line track 130 km/h	Trať pro koridor 130 km/h
 Main signal	Hlavní návěstidlo
+Masonry	Zděný
 Masonry hut	Zděná čekárna
 Medium	Střední
 Metro Anděl	Metro Anděl
@@ -380,6 +398,7 @@ Nymburk hl.n.	Nymburk hl.n.
 Nádraží Veleslavín	Nádraží Veleslavín
 ODIS bus stop	Autobusová zastávka ODIS
 ODIS city stop	Městská zastávka ODIS
+Ochre	Okrová
 Old post office with a shop front	Stará pošta s výkladem
 Old shelter	Starý přístřešek
 Old times	Stará
@@ -394,6 +413,7 @@ On overhead arms	Na výložnících
 On posts	Na sloupcích
 One arm	Jedno rameno
 One side	Jedna strana
+One storey	Přízemní
 One way	Jednosměrný provoz
 One-way runway sign	Jednosměrná značka pro ranveje
 One-way signal	Jednosměrné návěstidlo
@@ -427,6 +447,7 @@ Passenger terminal of 1920	Odbavovací hala z roku 1920
 Paved road	Dlážděná silnice
 Paving	Dlažba
 Pillars	Pilíře
+Plain block	Prostý patrový blok
 Plain pillars	Jednoduché pilíře
 Plastic cover	Plastový kryt
 Platform display	Nástupištní tabule
@@ -453,6 +474,8 @@ Praha-Vršovice	Praha-Vršovice
 Praha-Vysočany	Praha-Vysočany
 Praha-Výstaviště	Praha-Výstaviště
 Praha-Zahradní Město	Praha-Zahradní Město
+Precast concrete, grey	Panelový, šedý
+Precast concrete, light	Panelový, světlý
 Priority signal	Přednostní návěstidlo
 Prostějov hl.n.	Prostějov hl.n.
 Přelouč	Přelouč
@@ -476,9 +499,11 @@ Railway gate	Železniční vrata
 Raised empty tile	Zvýšená prázdná plocha
 Realistic pillars	Realistické pilíře
 Red and yellow tube stop	Označník s červeno-žlutým trubkovým rámem
+Red brick	Červené cihly
 Red electronic stop with a display	Červený elektronický označník s displejem
 Red metro entrance building (Yerkes)	Červená vstupní budova metra (Yerkes)
 Regional mail terminal	Regionální poštovní terminál
+Ribbed concrete	Žebrový beton
 Right side	Pravá strana
 Rising bollards	Výsuvné sloupky
 River 10 km/h	Řeka 10 km/h
@@ -517,8 +542,11 @@ SNFOS maglev platform	Nástupiště maglevu SNFOS
 SNFOS platform	Nástupiště SNFOS
 SNFOS square tower	Hranatá věž SNFOS
 SSSR	SSSR
+Salmon	Lososová
+Sandstone	Pískovec
 Semaphore	Mechanické
 Service crossing	Se služebním přejezdem
+Shape	Tvar
 Sheet metal hangar	Plechový hangár
 Shelter	Přístřešek
 Shelters	Přístřešky
@@ -534,6 +562,7 @@ Since 2026	Od roku 2026
 Size	Velikost
 Skalka	Skalka
 Slabs	Betonové desky
+Slabs on consoles	Desky na konzolách
 Slaný bus station	Autobusové nádraží Slaný
 Sloping	Šikmá
 Small	Malá
@@ -542,6 +571,7 @@ Small Czech station	Malá česká stanice
 Small Czech station with a goods shed	Malá česká stanice se skladištěm
 Small concrete station	Malá betonová stanice
 Small control tower of 1930	Malá řídicí věž z roku 1930
+Small halt	Malá zastávka
 Small modern passenger terminal	Malý moderní terminál
 Small narrow gauge station with a goods shed	Malá úzkorozchodná stanice se skladištěm
 Small passenger building	Malá nádražní budova
@@ -549,6 +579,7 @@ Small post office	Malá pošta
 Small street signs	Malé směrové tabule
 Small terminal hall	Malá odbavovací hala
 Small tram shed	Malá tramvajová remíza
+Small, gable in the middle	Malá se štítem uprostřed
 Speed	Rychlost
 Stand sign	Označení stání
 Standard	Standardní
@@ -635,6 +666,7 @@ Trolleybus wire	Trolejbusové vedení
 Trolleybus wire, crossed spans	Trolejové vedení s křížovými převěsy
 Two arches	Dva oblouky
 Two aspects	Dvě návěsti
+Two storeys	Patrová
 Two-legged arch	Dvounohý oblouk
 Two-storey Czech station	Patrová česká stanice
 Uncovered	Bez krytu
@@ -643,9 +675,11 @@ Underground metro station	Podzemní stanice metra
 Underground monorail station	Podzemní stanice jednokolejky
 Unnavigable river	Nesplavná řeka
 Unpainted	Bez barvy
+Unrepaired grey	Neopravená šedá
 Use	Určení
 Variant	Varianta
 Vault	Klenba
+Veranda along the front	Veranda po celé délce
 Verge	Tráva
 Victorian station	Viktoriánská stanice
 Village platform	Vesnické nástupiště
@@ -656,8 +690,10 @@ Vltavská	Vltavská
 Výstaviště, main entrance	Výstaviště, hlavní vstup
 Waiting hall	Čekárna
 Warehouse	Se skladem
+White and red	Bílo-červená
 White light	Bílé světlo
 White lines	Bílé čáry
+White paint	Bílá
 White pole	Bílý sloupek
 Whole platform	Celé nástupiště
 Wing	Křídlo
@@ -680,6 +716,7 @@ Wooden station building	Dřevěná nádražní budova
 Yellow hoop	Žlutá hůl
 Yellow light	Žluté světlo
 Yellow lines	Žluté čáry
+Yellow paint	Žlutá
 Yellow ČSAD stop	Žlutá zastávka ČSAD
 Znojmo	Znojmo
 Znojmo bus station	Autobusové nádraží Znojmo
