@@ -214,14 +214,41 @@ def hln_butterfly(tile):
 
 
 # ----------------------------------------------------------------- 2020s canopies
-def zahradni_mesto(tile):
-    """Praha-Zahradní Město (2021): a thin flat canopy with a lime-green soffit
-    on dark columns, stiffened by a light grey Warren truss along its top."""
+ZM_LIME, ZM_GREEN, ZM_RIM = hexrgb(0xBAD02F), hexrgb(0x2F6B3C), (214, 216, 216)
+
+
+def zahradni_mesto(tile, look="stripes"):
+    """Praha-Zahradní Město (2021), after the photos of the opening day
+    (dopravacek.eu, 24 Sep 2021): a thin flat canopy on dark columns, a light
+    grey truss along its top. Under a thin light rim the roof edge rakes
+    inwards in lime-green panels, plain at the ends and with dark green
+    diagonal stripes along the sides. The game looks down on the roof and would
+    never show that underside, so it is drawn as an upright band.
+    look: 'stripes', 'plain' (lime only) or 'patches' (striped sections between
+    light grey ones, as on the long real roof)."""
     S = [platform(tile)]
     S += flat_canopy(tile, z=15.0, thick=0.9, soffit=hexrgb(0xB7C73F), top=(196, 198, 196), col=hexrgb(0x3A3D40),
-                     col_c=0.03, col_square=True, col_r=0.01)
+                     fascia=ZM_RIM, fascia_h=0.9, col_c=0.03, col_square=True, col_r=0.01)
     sp = side(tile)
     a0, a1 = ends(tile, 0.04)
+    top, rim, low = 15.95, 15.2, 12.3
+
+    def band(striped):
+        def mat(ctx):
+            out = noisy(ZM_LIME, ctx, 4)
+            if striped and look != "plain":
+                dark = np.mod(ctx.a * 8 + (ctx.z - low) * 0.16, 1.0) < 0.40
+                out = np.where(dark[:, None], noisy(ZM_GREEN, ctx, 4), out)
+            if striped and look == "patches":
+                grey = np.abs(ctx.a - 0.5) + (ctx.z - low) * 0.012 < 0.20
+                out = np.where(grey[:, None], noisy((168, 170, 170), ctx, 4), out)
+            return np.where((ctx.z > rim)[:, None], noisy(ZM_RIM, ctx, 3), out)
+        return mat
+    for c0, c1 in ((CAN_C - 0.012, CAN_C), (-0.01, 0.010)) if tile.near else ((CAN_C - 0.012, CAN_C),):
+        S.append(Solid(lambda p, c0=c0, c1=c1: sd_box(p, (a0, c0, low), (a1, c1, top)), mat=band(True), part=sp))
+    for end, x0, x1 in ((tile.end_a0, a0, a0 + 0.012), (tile.end_a1, a1 - 0.012, a1)):
+        if end:
+            S.append(Solid(lambda p, x0=x0, x1=x1: sd_box(p, (x0, -0.01, low), (x1, CAN_C, top)), mat=band(False), part=sp))
     tz0, tz1, tc = 15.9, 20.0, 0.14
     S.append(Solid(lambda p: sd_box(p, (a0, tc - 0.006, tz1 - 0.5), (a1, tc + 0.006, tz1 + 0.5)), (204, 206, 208), part=sp))
     for ar in every(tile, 1 / 8, gap=0.04):
