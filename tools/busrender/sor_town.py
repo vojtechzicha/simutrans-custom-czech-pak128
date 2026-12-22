@@ -20,7 +20,8 @@ dpmhk.SHADE factors):
                    skirt, the first whose z_top is above the pixel paints it
     disp           destination display colour
     front          face colours: bumper (lowest), chin (between the lamps),
-                   mask (the white / coloured nose of the NB), corner (the
+                   mask (the white / coloured nose of the NB), mask_top (its
+                   frame round the windscreen, default mask), corner (the
                    lamp surrounds of the NS / EBN / Urbanway), trim (A-pillars);
                    on the Urbanway also nose (under the windscreen, default
                    mask), bumper_mid (the bumper between the lamps), stripe (a
@@ -840,12 +841,12 @@ class TVeh(Veh):
             if z < 1.12:
                 return sh(F["mask"], f)
             if a > HW - 0.08:
-                return sh(F["mask"], f)
+                return sh(F.get("mask_top", F["mask"]), f)
             if inr(z, 2.36, 2.62) and a < 1.00:
                 return disp
             if inr(z, 1.16, 2.70) and a < HW - 0.12:
                 return CAB_GLASS
-            return sh(F["mask"], f)
+            return sh(F.get("mask_top", F["mask"]), f)
         if self.face in ("uw1", "uw2"):
             # Iveco Urbanway (dpmhk.py's faces in the palette): the bumper
             # sweeping up at the corners (2013 face), the nose with the silver

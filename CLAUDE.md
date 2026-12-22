@@ -339,6 +339,13 @@ Agency `IDSJMK` builds `VZ-IDSJMK-bus.pak` with the kraj's regional buses, `MHDZ
 - **FlixBus** (`vehicle-bus/flixbus/` → `VZ-FlixBus-bus.pak`): one pak for the brand, whichever partner runs the coach.
 - **Repaints** (`sheet`, `area`, `fill`): the Conecto, Citywide LF, Citywide Suburban, Rošero and NovoCiti. `area` paints by height on the fitted box, which gives unbroken lines where following the window edge does not.
 
+### Zlínský kraj (`vehicle-bus/idzk/`, `mhd-vsetin/`, `mhd-valasske-mezirici/`, `mhd-uherske-hradiste/`, `mhd-kromeriz/`)
+
+Built by `idsjmk.py` like the other Moravian krajs (orders of the Zlínský timetable session, 2026-12-22); the paints are in `tools/busrender/zlk.py`, each read off the photo named by its /vuz/ number.
+
+- Regional, `VZ-IDZK`: TQM yellow with the red and blue stripe (`Tqm`), Z-Group's plain green, KRODOS BUS, RVS and the kraj's own livery `idzk` (violet roof, combs of navy strokes). White, Transdev and 3ČSAD buses use the objects of the other krajs.
+- Town paks: `MHDVsetin` (one object for the four folk-song wraps), `MHDValasskeMezirici` (red with VALMEZ across the windows, a pixel font drawn one letter pixel to a screen pixel: `FONT5`, `FONT3` on the 9 m Neocity), `MHDUherskeHradiste` ("Poulička" red on the praha_man.py bodies, mixin `Poulicka`), `MHDKromeriz` (white over red; the wrapped buses there get the town livery).
+
 ### DSZO Zlín - Otrokovice (`vehicle-bus/dszo/`, `vehicle-trolleybus/dszo/`)
 
 Agency `DSZO` builds `VZ-DSZO-bus.pak` and `VZ-DSZO-trolleybus.pak`: every type recorded on its duties in December 2026 (Zlínský timetable session), in the one livery `dszozlutomodra`. Adverts get no object, so the 25Tr and the 35Tr, which all carried one that autumn, wear their own paint of earlier photos.

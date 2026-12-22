@@ -54,6 +54,7 @@ import sor_town as ST                                                   # noqa: 
 import praha_man as PM                                                  # noqa: E402
 import praha_busair as BA                                               # noqa: E402
 import jmk_coaches as JC                                                # noqa: E402
+import zlk as Z                                                         # noqa: E402  (its paints)
 import praha_small as PS                                                # noqa: E402
 from iredo_models import BLACK                                          # noqa: E402
 from rj_vrender import Sh                                               # noqa: E402
@@ -1061,6 +1062,10 @@ ZABREH = ("MHDZabreh", "MHD Zábřeh", "MHD Zábřeh", "vehicle-bus/mhd-zabreh")
 HRANICE = ("MHDHranice", "MHD Hranice", "MHD Hranice", "vehicle-bus/mhd-hranice")
 FLIXBUS = ("FlixBus", "FlixBus", "FlixBus", "vehicle-bus/flixbus")
 DSZO = ("DSZO", "DSZO", "DSZO", "vehicle-bus/dszo")
+VSETIN = ("MHDVsetin", "MHD Vsetín", "MHD Vsetín", "vehicle-bus/mhd-vsetin")
+VALMEZ = ("MHDValasskeMezirici", "MHD Valašské Meziříčí", "MHD Valašské Meziříčí", "vehicle-bus/mhd-valasske-mezirici")
+UHRADISTE = ("MHDUherskeHradiste", "MHD Uherské Hradiště", "MHD Uherské Hradiště", "vehicle-bus/mhd-uherske-hradiste")
+KROMERIZ = ("MHDKromeriz", "MHD Kroměříž", "MHD Kroměříž", "vehicle-bus/mhd-kromeriz")
 CDBUS = ("CDBus", "ČD Bus", "ČD Bus", "vehicle-bus/cd-bus")
 COACH = ("coach", "zájezdový autobus")
 VAN = ("minibus", "mikrobus")
@@ -1110,6 +1115,16 @@ LIVERY = {
     "bilazelenomodra": ("odis-zgroup", "white with green-blue graphic", "bílá se zeleno-modrou grafikou"),
     "arrivatyrkysova": ("arrivatyrkysova", "turquoise-cream", "tyrkysovo-krémová"),
     "dszozlutomodra": (None, "DSZO yellow-blue", "DSZO žluto-modrá"),
+    # zlk.py
+    "tqmzluta": ("tqmzluta", "TQM yellow", "TQM žlutá"),
+    "zelena-zlk": ("zlk-zelena", "green", "zelená"),
+    "krodosmodrobila": ("krodosmodrobila", "KRODOS BUS blue-white", "KRODOS BUS modro-bílá"),
+    "rvskremovomodra": ("rvskremovomodra", "RVS cream-blue", "RVS krémovo-modrá"),
+    "idzk": ("idzk", "IDZK white, violet roof", "IDZK bílá s fialovou střechou"),
+    "valassko": (None, "green-blue with pictures of Valašsko", "zeleno-modrá s motivem Valašska"),
+    "valmezcervena": (None, "red, VALMEZ", "červená, VALMEZ"),
+    "poulickacervena": (None, "Poulička red", "Poulička červená"),
+    "kromerizcervenobila": (None, "red-white", "červeno-bílá"),
 }
 
 
@@ -1572,10 +1587,87 @@ FAMILIES = {
         "Iveco Crossway LINE 10,8M high-floor interurban, doors 1-1-0: ARRIVA autobusy 2TH 5777,\n"
         "Zlín, line 153, white.", coach(R.CrosswayLine108)),
     "idzk/sor_cn_12": fam(IDZK, "SOR_CN_12", "SOR CN 12", "iredo/sor_cn_12",
-        [("arrivatyrkysova", "ARRIVA autobusy")],
+        [("arrivatyrkysova", "ARRIVA autobusy"), ("krodosmodrobila", "Z-Group bus"),
+         ("zelena", "Z-Group bus", "zelena-zlk")],
         "SOR CN 12 low-entry interurban, drawn on the CN 12,3 body as in VZ-IREDO: ARRIVA autobusy\n"
         "5E8 2841, Zlín, lines 180 and 442, in the turquoise-cream with the yellow stripe that it\n"
-        "brought from Pardubický kraj.", coach(M.SorCN)),
+        "brought from Pardubický kraj; 5 of Z-Group bus, Kroměříž, in the blue-white of KRODOS BUS\n"
+        "(5Z4 3912, /vuz/46825) and 4 of Z-Group's Kopřivnice garage in green (3K7 4799, by the\n"
+        "register; the green as on the operator's Crossways).", coach(M.SorCN)),
+    # the kraj's town buses (zlk.py)
+    "mhd-vsetin/sor_nbg_12": fam(VSETIN, "SOR_NBG_12", "SOR NBG 12", "dpmb/sor_nbg_12",
+        [("valassko", "Z-Group bus")],
+        "SOR NBG 12 (CNG), doors 2-2-2: 14 of Z-Group bus on the town lines 601-611, wrapped in\n"
+        "green and blue pictures of Valašsko with four folk-song lines (6Z8 1916, /vuz/95053).\n"
+        "At this size the four look the same, so they are one object.",
+        rows={"valassko": Z.town("DPMB_NBG12", "vsetin_nb")}, intro=2020,
+        sprite="original box-model render (vojtechzicha): the SOR NB 12 of tools/busrender/dpmhk.py\n"
+               "in a palette of zlk.py; regenerate with tools/busrender/idsjmk.py."),
+    "mhd-valasske-mezirici/urbanway_12m_cng": fam(VALMEZ, "Urbanway_12M_CNG", "Iveco Urbanway 12M CNG",
+        "iredo/urbanway_12m_cng", [("valmezcervena", "TQM - holding")],
+        "Iveco Urbanway 12M CNG, doors 2-2-2: 10 of TQM - holding on the town lines, red with the\n"
+        "white letters VALMEZ across the windows (2TD 5778, /vuz/107086).",
+        rows={"valmezcervena": Z.town("UW12_CNG", "valmez_uw")}, intro=2021,
+        sprite="original box-model render (vojtechzicha): the Urbanway 12M of tools/busrender/dpmhk.py\n"
+               "in a palette of zlk.py; regenerate with tools/busrender/idsjmk.py."),
+    "mhd-valasske-mezirici/bmc_neocity_9_cng": fam(VALMEZ, "BMC_Neocity_9_CNG", "BMC Neocity 9 CNG",
+        "praha/bmc_neocity_8_5", [("valmezcervena", "TQM - holding")],
+        "BMC Neocity 9 CNG (engine_type diesel, no smoke), doors 1-2: 2 of TQM - holding on line\n"
+        "10, red with the letters VALMEZ (2TE 5644, /vuz/109048).",
+        rows={"valmezcervena": Z.neocity9}, intro=2022, role=MIDI, smoke=None,
+        sprite="original box-model render (vojtechzicha): the Neocity of tools/busrender/praha_small.py\n"
+               "half a metre longer, painted by zlk.py; regenerate with tools/busrender/idsjmk.py."),
+    "mhd-uherske-hradiste/citaro_c2_k": fam(UHRADISTE, "Citaro_C2_K", "Mercedes-Benz Citaro C2 K",
+        "pid/citaro_c2_k", [("poulickacervena", "ZDS Psota")],
+        "Mercedes-Benz Citaro C2 K, doors 2-2-2: 9 of ZDS Psota on the town lines, the red\n"
+        "\"Poulička\" livery (3BM 2324, /vuz/138469).",
+        rows={"poulickacervena": Z.man_rule(Z.PoulickaCitaro, 7)}, role=MIDI,
+        sprite="original box-model render (vojtechzicha): praha_man.CitaroC2K painted by zlk.py;\n"
+               "regenerate with tools/busrender/idsjmk.py."),
+    "mhd-uherske-hradiste/lions_city_10e": fam(UHRADISTE, "Lions_City_10E", "MAN Lion's City 10E",
+        "pid/lions_city_10e", [("poulickacervena", "ZDS Psota")],
+        "MAN Lion's City 10E (NL 326, battery-electric), doors 2-2-0: 4 of ZDS Psota on the town\n"
+        "lines, the red \"Poulička\" livery (EL4 02EB, /vuz/140198, photo mhdfoto.cz 87142).",
+        rows={"poulickacervena": Z.man_rule(Z.PoulickaMan, 7)}, role=MIDI,
+        sprite="original box-model render (vojtechzicha): praha_man.LionsCity10E painted by zlk.py;\n"
+               "regenerate with tools/busrender/idsjmk.py."),
+    "mhd-kromeriz/urbanway_12m_cng": fam(KROMERIZ, "Urbanway_12M_CNG", "Iveco Urbanway 12M CNG",
+        "iredo/urbanway_12m_cng", [("kromerizcervenobila", "Kroměřížské technické služby")],
+        "Iveco Urbanway 12M CNG, doors 2-2-2: 5 of Kroměřížské technické služby in the town livery,\n"
+        "white over red (5Z9 2171, /vuz/65767). Advert wraps get no object.",
+        rows={"kromerizcervenobila": Z.town("UW12_CNG", "kromeriz_uw")},
+        sprite="original box-model render (vojtechzicha): the Urbanway 12M of tools/busrender/dpmhk.py\n"
+               "in a palette of zlk.py; regenerate with tools/busrender/idsjmk.py."),
+    "idzk/crossway_le_line_12m": fam(IDZK, "Crossway_LE_Line_12M", "Iveco Crossway LE LINE 12M",
+        "pid/crossway_le_line_12m",
+        [("tqmzluta", "TQM - holding"), ("rvskremovomodra", "ARRIVA autobusy")],
+        "Iveco Crossway LE LINE 12M low-entry interurban: 42 of TQM - holding (Valašské Meziříčí,\n"
+        "Rožnov) in the operator's yellow with the red and blue stripe (1TX 9346, /vuz/95950, doors\n"
+        "1-2-0) and ARRIVA autobusy 6E0 6513 (Zlín, line 250) still in the cream-blue of RVS\n"
+        "(/vuz/65799). The white ones are the VZ-IREDO object, Z-Group's graphic the VZ-ODIS one.",
+        coach(Z.TqmLE12)),
+    "idzk/crossway_le_line_14_5m": fam(IDZK, "Crossway_LE_Line_14_5M", "Iveco Crossway LE LINE 14,5M",
+        "pid/crossway_le_line_14_5m", [("tqmzluta", "TQM - holding")],
+        "Iveco Crossway LE LINE 14,5M, three axles: 4 of TQM - holding, Rožnov pod Radhoštěm,\n"
+        "lines 120 and 979 (1TX 9350), yellow; the paint as on the LE LINE 12M, no photo of this\n"
+        "length seen.", coach(M.CrosswayLELine145)),
+    "idzk/crossway_le_line_10_8m": fam(IDZK, "Crossway_LE_Line_10_8M", "Iveco Crossway LE LINE 10,8M",
+        "pid/crossway_le_line_10_8m", [("tqmzluta", "TQM - holding")],
+        "Iveco Crossway LE LINE 10,8M: 2 of TQM - holding, Valašské Meziříčí, line 630 (9T7 1465),\n"
+        "yellow; the paint as on the LE LINE 12M, no photo of this length seen.",
+        coach(M.CrosswayLELine108)),
+    "idzk/crossway_le_line_13m": fam(IDZK, "Crossway_LE_Line_13M", "Iveco Crossway LE LINE 13M",
+        "pid/crossway_le_line_13m", [("zelena", "Z-Group bus", "zelena-zlk")],
+        "Iveco Crossway LE LINE 13M, tag axle: 14 of Z-Group bus (Kroměříž, Vsetín, Holešov; ex\n"
+        "Slovakia), plain green (3K7 9527, /vuz/45772).", coach(P._CrosswayLELine13)),
+    "idzk/crossway_le_city_10_8m": fam(IDZK, "Crossway_LE_City_10_8M", "Iveco Crossway LE CITY 10,8M",
+        "mhd-zabreh/crossway_le_city_10_8m", [("idzk", "ČSAD BUS Uherské Hradiště")],
+        "Iveco Crossway LE CITY 10,8M, doors 2-2-1: 3 of ČSAD BUS Uherské Hradiště on line 300 in\n"
+        "the kraj's own IDZK livery (7Z5 0793, /vuz/119008).", coach(CrosswayLECity108Zabreh)),
+    "idzk/irisbus_crossway_le_12m": fam(IDZK, "Irisbus_Crossway_LE_12M", "Irisbus Crossway LE 12M",
+        "iredo/irisbus_crossway_le_12m", [("krodosmodrobila", "Z-Group bus")],
+        "Irisbus Crossway LE 12M: 4 of Z-Group bus, Kroměříž, still in the blue-white of KRODOS\n"
+        "BUS (4Z6 7697, /vuz/30666).", coach(M.IrisbusCrosswayLE)),
     "idzk/lions_coach_l": fam(IDZK, "Lions_Coach_L", "MAN Lion's Coach L", "odis/lions_coach_l",
         [("bila", "BOBOSPED")],
         "MAN RHC 444 Lion's Coach L, 13.9 m, tag axle: BOBOSPED BUS B0B04 (2015) on line 802\n"
