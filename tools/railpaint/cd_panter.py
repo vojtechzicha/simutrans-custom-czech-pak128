@@ -1,7 +1,7 @@
-"""ČD RegioPanter families (440, 640, 640.1, 640.2, 650, 650.2, 690.2) and the
+"""ČD RegioPanter families (440, 640, 640.1, 640.2, 650, 650.2, 690.0, 690.2) and the
 JMK Moravia 530 / 550 on the shared Panter body (panter.py): Najbrt 2, Najbrt
-1.2, PID grey-red, Plzeňský kraj (650.2), ČD green-blue-white (690.2 battery
-units) and Jihomoravský kraj (Moravia).
+1.2, PID grey-red, Plzeňský kraj (650.2), ČD green-blue-white (690.0 and
+690.2 battery units) and Jihomoravský kraj (Moravia).
 
   python tools/railpaint/cd_panter.py [family ...] [--preview DIR]
 
@@ -269,6 +269,21 @@ BEMU.update({
 })
 
 
+# 690.0, the 2026 generation (15Ev5): the 690.2 scheme with the front panel in
+# black-navy under the windscreen instead of green; three doors per side on the
+# unit, two on the 690 car and one on the 691 car, whose inner door is wall here
+# (photos of 690 / 691 004 at InnoTrans 2026, dopravacek.eu)
+def bemu0_side(ctx):
+    g = ctx["geo"]
+    if ctx["zone"] == "S_DOOR" and g.cab == "rear" and ctx["ur"] > 0.5:
+        ctx = dict(ctx, zone="S_BODY")
+    return bemu_side(ctx)
+
+
+BEMU0 = dict(BEMU, **{z: bemu0_side for z in SIDE_ZONES})
+BEMU0["E_PANEL"] = P.BEMU0_PANEL
+
+
 def bemu_marks(car):
     """White "RegioPanter" wordmark / ČD logo on the green behind the cab."""
     if car == "A":
@@ -355,6 +370,8 @@ def livery(name, car):
         liv = dict(BEMU)
         liv["_marks"] = bemu_marks(car)
         return liv
+    if name == "cdzelenomodrobila@690_0":
+        return dict(BEMU0, _marks=bemu_marks(car))
     if name == "jihomoravskykraj":
         return dict(MORAVIA)
     if name == "pidsedocervena":
@@ -389,9 +406,14 @@ FAMILIES = {
     "650": ("AB", ["najbrt1_2", "najbrt2"]),
     "650_2": ("AB", ["najbrt2", "plzenskykraj"]),
     "690_2": ("AB", ["cdzelenomodrobila"]),
+    "690_0": ("AB", ["cdzelenomodrobila"]),
     "530": ("AMMP", ["jihomoravskykraj"]),
     "550": ("AB", ["jihomoravskykraj"]),
 }
+
+
+# (family, livery colour) -> livery() name where the family wears its own version
+VARIANT = {("690_0", "cdzelenomodrobila"): "cdzelenomodrobila@690_0"}
 
 
 def run(only=(), prev=None):
@@ -406,11 +428,12 @@ def run(only=(), prev=None):
         os.makedirs(d, exist_ok=True)
         for lv in livs:
             out = os.path.join(d, lv + ".png")
-            key = (cars, lv)
+            name = VARIANT.get((fam, lv), lv)
+            key = (cars, name)
             if key in done:
                 shutil.copyfile(done[key], out)
             else:
-                write_sheet(cars, lv, out)
+                write_sheet(cars, name, out)
                 done[key] = out
             outs.append(out)
             print("wrote", os.path.relpath(out, REPO))

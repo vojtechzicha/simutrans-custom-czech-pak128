@@ -13,6 +13,8 @@ VZ-PID object; these paks hold only the regions' and operators' own paint.
     jikord/   agency JIKORD -> VZ-JIKORD-bus   Jihočeský kraj (IDESKA)
     duk/      agency DUK    -> VZ-DUK-bus      Ústecký kraj (DÚK)
     vdv/      agency VDV    -> VZ-VDV-bus      Kraj Vysočina (VDV, Veřejná doprava Vysočiny)
+    odis/     agency ODIS   -> VZ-ODIS-bus     only the touring coaches of long-distance lines from
+                                               Moravskoslezský kraj; the regional buses are odis.py's
 
 Scope: the buses the PID live map showed on the twelve Středočeský okres
 sheets on 2026-11-02 (fleet desk request of simutrans-timetable-4d), paint
@@ -36,6 +38,7 @@ from iredo_models import BLACK, Sh             # noqa: E402
 from rj_buses import row_for                   # noqa: E402
 from rj_buscommon import save_rows, preview    # noqa: E402
 from iredo import fields, BUS, MIDI            # noqa: E402
+import praha_busair as BA                      # noqa: E402  (the Lion's Regio face)
 
 WHITE = (0xF2, 0xF2, 0xF0)
 
@@ -253,6 +256,7 @@ def _T():
     return T
 
 
+COACH = ("coach", "zájezdový autobus")
 DUK_ZONES = {"white": (DukZelena.body, DukZelena.roof)}
 IDESKA_ZONES = {"white": (Ideska.body, Ideska.roof)}
 MINT = (0xBC, 0xE6, 0xC6)                               # ČSAD Liberec light green
@@ -408,11 +412,74 @@ class VectioULE(VectioFace, M.CrosswayLELine108):
         return (3.4, 7.6) if right else (1.4, 3.2, 5.0, 7.6)
 
 
+class MagelysPro(CM.IvecoEvadys):
+    """Iveco Magelys PRO 12,2M: high-floor touring coach, 12.2 x 2.55 x 3.46 m, two
+    axles, doors 1-1-0; the Evadys body (the Evadys took its front from the
+    Magelys) without the black swoosh, with one long run of glazing. No photo of
+    2TU 6746 on its register page (2026-12-22)."""
+    KHK_STICKER = False
+    real_len = 12.2
+    axles = (2.75, 8.90)
+    BAND = ((0.0, 12.2, 7, 13),)
+    DOORS = ((0.30, 1.20, "hf"), (7.30, 8.10, "hf"))
+    AC = (5.2, 8.8)
+    HATCHES = (3.2, 10.4)
+
+    def deco(self, x, k, right):
+        return None
+
+    def pillars(self, right):
+        if right:
+            return (2.60, 4.55, 6.50, 9.10, 10.70)
+        return (2.60, 4.55, 6.50, 8.45, 10.40)
+
+
+class LionsCoachL(BA.LionsRegioFace, CM.CoachBus):
+    """MAN Lion's Coach L: high-floor touring coach, 13.9 x 2.55 x 3.87 m, tag axle,
+    doors 1-1-0 with the middle door ahead of the drive axle, the glazing high
+    over the luggage bays, the black dome over the cab"""
+    KHK_STICKER = False
+    real_len = 13.9
+    axles = (2.78, 9.40, 10.85)
+    R_TOP = 14
+    R_BAND0 = 8
+    BAND = ((0.0, 13.9, 8, 13),)
+    DOORS = ((0.35, 1.20, "hf"), (7.90, 8.70, "hf"))
+    WRAP_K0 = 6
+    REAR_GLASS = (9, 12)
+    AC = (6.2, 9.4)
+    AC_H = 0.16
+    HATCHES = (3.8, 11.8)
+    LOUVRE = (1.10, 0.25)
+
+    def low(self):
+        return dict(super().low(), hub_color=(0x9C, 0xA0, 0xA4))
+
+    def deco(self, x, k, right):
+        a, b = self.LOUVRE
+        L = self.real_len
+        if not right and L - a <= x < L - b and 2 <= k < 5:
+            return Sh(M.GRILLE) if k % 2 else Sh(M.GRILLE_DK)
+        return None
+
+    def roof(self, u, v):
+        return BLACK if self.X(u) < 0.80 else super().roof(u, v)
+
+    def pillars(self, right):
+        if right:
+            return (2.80, 5.20, 7.60, 10.60, 12.40)
+        return (2.80, 5.20, 7.60, 10.00, 12.20)
+
+    def seams(self, right):
+        return (4.3, 5.9, 12.4) if right else (4.3, 5.9, 7.5, 12.4)
+
+
 # ====================================================================== families
 IDOL = ("IDOL", "IDOL", "IDOL", "vehicle-bus/idol")
 JIKORD = ("JIKORD", "IDESKA", "IDESKA", "vehicle-bus/jikord")
 DUK = ("DUK", "DÚK", "DÚK", "vehicle-bus/duk")
 VDV = ("VDV", "VDV", "VDV", "vehicle-bus/vdv")
+ODIS = ("ODIS", "ODIS", "ODIS", "vehicle-bus/odis")      # coaches of long-distance lines from MSK
 
 LIVERY = {
     "idol": ("white, IDOL", "bílá, IDOL"),
@@ -422,6 +489,7 @@ LIVERY = {
     "svetlezelena": ("light green", "světle zelená"),
     "vdv": ("VDV white, green chevrons", "VDV, bílá se zelenými šipkami"),
     "icom": ("ICOM white-blue", "ICOM, bílo-modrá"),
+    "bila": ("white", "bílá"),
 }
 
 
@@ -546,6 +614,20 @@ FAMILIES = {
         "2026-11-23, 32 at the Pelhřimov garage, all in 'ICOM, bílo-modrá' (photos of\n"
         "7J0 8185: seznam-autobusu 398428, vhdfoto 23602). Stats as the IREDO / DÚK\n"
         "S 415 LE business, so it can replace the white stand-in."),
+    # ------------------------------------------------------------ MSK coaches
+    "odis/magelys_pro_12_2m": fam(ODIS, MagelysPro, "Magelys_Pro_12_2M", "Iveco Magelys PRO 12,2M", COACH,
+        [("bila", "Zdeněk Jelínek")],
+        fields(860000, 53, 100, 13, 294, 8, 2013),
+        "Iveco Magelys PRO 12,2M high-floor touring coach. Long-distance line 850152 Krnov -\n"
+        "Brno 2026: Zdeněk Jelínek, Bruntál, 2TU 6746 (request of the Moravskoslezský\n"
+        "timetable session, 2026-12-22). The register gives 'SNAP, bílá s barevnou grafikou'\n"
+        "without a photo, so the coach is drawn plain white, without the graphics."),
+    "odis/lions_coach_l": fam(ODIS, LionsCoachL, "Lions_Coach_L", "MAN Lion's Coach L", COACH,
+        [("bila", "Zdeněk Jelínek")],
+        fields(980000, 57, 100, 15, 346, 9, 2017),
+        "MAN Lion's Coach L high-floor touring coach, 13.9 m, tag axle. Long-distance line\n"
+        "850152 Krnov - Brno 2026: Zdeněk Jelínek, Bruntál, 2TV 8040, plain white (register\n"
+        "2026-12-22, no photo)."),
     # ------------------------------------------------------------ DÚK
     "duk/vectio_u_le": fam(DUK, VectioULE, "Vectio_U_LE", "Otokar Vectio U LE", MIDI,
         [("dukzelena", "DSÚK")],

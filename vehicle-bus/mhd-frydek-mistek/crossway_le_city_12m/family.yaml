@@ -54,3 +54,6 @@ liveries:
   - color: 3csadbilozelena
     name_en: "3ČSAD white-green"
     name_cs: "3ČSAD bílo-zelená"
+  - color: 3csadzelena           # Transdev Slezsko 594 (8T4 7609), doors 2-2-1
+    name_en: "3ČSAD green metallic"
+    name_cs: "3ČSAD zelená metalíza"

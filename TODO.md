@@ -16,9 +16,6 @@ T3R.PV / T3R.EV. Their
 
 - [ ] ČD **841.3** in Liberecký kraj colours, when the 9 ex-SWEG cars start on
   13 Dec 2026 (Frýdlant lines): reuse the 840 `libereckykraj` paint.
-- [ ] ČD **690.0** battery units (Škoda 15Ev5, 15 units) when passenger service starts
-  in early 2027 (S7 Ostrava – Český Těšín – Frýdek-Místek): the 690.2 green-blue-white
-  scheme, 3 doors per side, roof battery boxes along both cars.
 - [ ] Havířovsko III (kraj contract, Transdev Slezsko): 4 hydrogen SOR NSF 12 + 9
   CNG buses in the red ODIS scheme from 12/2027 on the Havířov – Ostrava lines.
   They go into `VZ-ODIS-bus` once the CNG type is known.

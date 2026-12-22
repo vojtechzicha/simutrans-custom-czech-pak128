@@ -66,8 +66,19 @@ FAM = {
 # 15 Dec 2024 on S8 Ostrava – Studénka – Veřovice (Moravskoslezský kraj). Their
 # own ČD green-blue-white scheme: green cab halves, a loop-chain band, navy
 # inner halves, Najbrt 2 lower body. The 15 new-generation 690.0 (3 doors per
-# side) are not in passenger service yet (due by March 2027) and are not
-# modelled. engine_type Battery: runs with or without catenary."""),
+# side) have their own family, 690_0. engine_type Battery: runs with or without
+# catenary."""),
+    "690_0": dict(
+        ids=["690.0", "691.0"], intro=(2026, 12), retire=(2060, 12), livs=["cdzelenomodrobila"],
+        engine="Battery", payload=[112, 118],
+        comment="""# Škoda 15Ev5 battery RegioPanter, 2-car 690.0 + 691.0: 15 units for the
+# Moravskoslezský kraj (S7 / R61 from January 2027; shown in Ostrava in June and at
+# InnoTrans in September 2026). Three doors per side instead of four, 150 seats
+# instead of 140, 440 kWh LTO batteries, 80 km off the wire at up to 120 km/h,
+# 160 km/h under the wire (rollingstockworld.com, railwaypro.com, dopravacek.eu).
+# The ČD green-blue-white scheme of the 690.2 with a black-navy front panel; the
+# inner door of the 691.0 is wall. engine_type Battery: runs with or without
+# catenary."""),
     "530": dict(
         ids=["530", "533", "532", "531"], intro=(2023, 1), retire=(2060, 12), livs=["jihomoravskykraj"],
         family=("Moravia", "Moravia"), payload=[93, 127, 118, 111],

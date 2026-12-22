@@ -44,7 +44,7 @@ locomotive types a savegame still runs.
 | ČD řada 650.2 (RegioPanter) | Najbrt 2, Plzeňský kraj |
 | ČD řada 660.0, 660.1 (InterPanter) | Najbrt 2 |
 | ČD řada 680 (Pendolino) | stříbrno-tyrkysová (Kotas) |
-| ČD řada 690.2 (battery RegioPanter) | ČD zeleno-modro-bílá |
+| ČD řada 690.0 / 690.2 (battery RegioPanter) | ČD zeleno-modro-bílá |
 | ČD řada 704 (ČKD T 238.0 shunter) | červeno-krémová, Najbrt 2, Najbrt 1.2 |
 | ČD řada 714 ("Velká krava") | červeno-modrá, Najbrt 2, Najbrt 1.2 |
 | ČD řada 743.2 (CZ LOKO EffiShunter 1000M) | Najbrt 2 |

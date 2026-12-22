@@ -161,6 +161,43 @@ town("t-dpp-blue", [("sill", 1, DPP_RED), ("lower", 2, DPP_RED)], roof=DPP_BLUE,
      bumper=DPP_RED, front=DPP_FRONT)
 
 
+class CsadGreenMetallic(M.Livery):
+    """3ČSAD green metallic (Frýdek-Místek 594, 8T4 7609, the 'world's first
+    Crossway LE Euro VI'): dark green body, roof and bumpers, the brighter green
+    leaves over the rear corner and the big white 1 on the left side (register
+    vuz/40384)"""
+    slug = "t-3csad-metaliza"
+    sticker = False
+    body = (0x26, 0x72, 0x2E)
+    roof = (0x30, 0x80, 0x38)
+    ac = (0x30, 0x80, 0x38)
+    seam = (0x1C, 0x5A, 0x24)
+    LEAF = (0x46, 0xA8, 0x44)
+
+    def side(self, bus, x, k, right):
+        b0 = bus.band_at(x)[0] if bus.band_at(x) else bus.R_BAND0
+        L = bus.real_len
+        if L - 1.55 <= x < L - 0.25 and 2 <= k < b0 and x > L - 1.75 + 0.22 * k:
+            return self.LEAF
+        if not right and k < b0 and k >= 2 and 7.05 <= x < 7.05 + 1.5 * bus.pw():
+            return WHITE                                 # the 1
+        return None
+
+    def front(self, bus, v, k):
+        return WHITE if k == 3 and abs(v) < 0.30 else None
+
+    def rear(self, bus, v, k):
+        return WHITE if k == 4 and abs(v) < 0.55 else None
+
+
+M.LIVERIES[CsadGreenMetallic.slug] = CsadGreenMetallic
+
+
+class CrosswayLECity12Single(M.CrosswayLECity12):
+    """Crossway LE CITY 12M with a single rear door (2-2-1)"""
+    DOORS = ((0.32, 1.32, "le"), (5.10, 6.30, "le"), (9.90, 10.65, "le"))
+
+
 class CrosswayLECity12NP(O.Regio, M.CrosswayLECity12):
     """the DPMB Crossway LE CITY 12M NP (CNG): two roof boxes, the CNG
     fairing over the front half, longer and taller, the A/C behind it
@@ -193,7 +230,8 @@ FAMILIES = {
     "dpp/crossway_le_city_12m": {"dppcervenobila": [("CrosswayLECity12", "t-dpp-blue")]},
     "dpp/crossway_le_city_14_5m": {"pidsedocervena": [("CrosswayLECity145Pid", "pid-a")]},
     "mhd-cesky-tesin/crossway_le_city_10_8m": {"ceskytesinbilozluta": [("CrosswayLECity108x3", "t-tesin")]},
-    "mhd-frydek-mistek/crossway_le_city_12m": {"3csadbilozelena": [("CrosswayLECity12", "3csadbilozelena")]},
+    "mhd-frydek-mistek/crossway_le_city_12m": {"3csadbilozelena": [("CrosswayLECity12", "3csadbilozelena")],
+                                               "3csadzelena": [("CrosswayLECity12Single", "t-3csad-metaliza")]},
     "mhd-prerov/crossway_le_city_12m": {"arrivamodra": [("CrosswayLECity12", "t-arriva-prerov")]},
     "mhd-pribram/crossway_le_city_12m": {"pribramcervena": [("CrosswayLECity12", "t-pribram")],
                                          "pribramcervenocerna": [("CrosswayLECity12", "t-pribram-rc")]},

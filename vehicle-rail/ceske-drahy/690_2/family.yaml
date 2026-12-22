@@ -17,8 +17,8 @@ display:
 # 15 Dec 2024 on S8 Ostrava – Studénka – Veřovice (Moravskoslezský kraj). Their
 # own ČD green-blue-white scheme: green cab halves, a loop-chain band, navy
 # inner halves, Najbrt 2 lower body. The 15 new-generation 690.0 (3 doors per
-# side) are not in passenger service yet (due by March 2027) and are not
-# modelled. engine_type Battery: runs with or without catenary.
+# side) have their own family, 690_0. engine_type Battery: runs with or without
+# catenary.
 # Every car has one powered bogie (2 x 340 kW); units of any livery couple end
 # to end. Sources: TommPa9's RegioPanter drawing (pak128cs rail-psg
 # mail/440_640_650, the same body as the pak128_czr sheets), repainted per livery.

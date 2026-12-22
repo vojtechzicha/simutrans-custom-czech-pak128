@@ -52,3 +52,6 @@ liveries:
   - color: 3csadbilozelena
     name_en: "3ČSAD white-green"
     name_cs: "3ČSAD bílo-zelená"
+  - color: frydekmistekpolep     # Transdev Slezsko 717 (2TD 4158)
+    name_en: "Frýdek-Místek city wrap"
+    name_cs: "polep města Frýdek-Místek"

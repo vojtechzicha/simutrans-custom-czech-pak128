@@ -41,6 +41,7 @@ IDPK_BEAM = (242, 194, 48)
 BEMU_GREEN = (6, 152, 90)
 BEMU_GREEN_DK = (15, 122, 69)     # wiper-line band on the front panel
 BEMU_NAVY = (11, 44, 85)
+BEMU0_PANEL = (24, 34, 50)           # 690.0: black-navy front panel
 BEMU_LOOP = (28, 146, 109)        # loop-chain pattern between green and navy
 BEMU_DOOR = (8, 38, 72)
 BEMU_STRIPE = (201, 200, 187)

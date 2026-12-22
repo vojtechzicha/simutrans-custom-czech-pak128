@@ -80,6 +80,8 @@ FM_BLUE = (0x3C, 0x7F, 0xB0)
 FM_NSG_GREY = (0xC3, 0xC3, 0xC3)
 FM_NSG_SKY = (0x99, 0xD9, 0xEA)
 FM_NSG_LINE = (0x39, 0x39, 0x3A)
+FM_NAVY = (0x22, 0x32, 0x72)       # the Urbanway's block pattern
+FM_SKY_BRICK = (0x4E, 0xA2, 0xD8)
 FM_GREY = (0x8C, 0x8C, 0x8D)
 HAV_BLUE = (0x3F, 0xA8, 0xEE)      # Havířov city blue (as the VTPsim / odis_town sheets)
 HAV_BLUE_DK = (0x15, 0x85, 0xD8)
@@ -309,6 +311,25 @@ def fm_speckle(v, p, u, right):
     return (FM_SKY, FM_SKY, FM_BLUE, FM_GREY, FM_SKY, FM_BLUE, BLACK)[(h >> 10) % 7]
 
 
+def fm_bricks(v, p, u, right):
+    """the Frýdek-Místek town graphics on the Urbanway 717: rows of navy and sky
+    blue blocks of different lengths over the white lower body, from behind the
+    front door to the rear (register vuz/103531)"""
+    r = lower_row(v, p)
+    if u < 1.6 or r < 0:
+        return None
+    cell = int(u / CW)
+    # blocks of two to four pixels, each row broken at its own places
+    k, start = 0, 0
+    while start <= cell:
+        w = 2 + _hash(r, k, right, 7) % 3
+        if cell < start + w:
+            break
+        start += w
+        k += 1
+    return (None, FM_NAVY, FM_SKY_BRICK, FM_NAVY, None)[_hash(r, k, right, 3) % 5]
+
+
 def dark_line(u0, u1):
     """a dark line along the middle of the lower body from u0 to u1 (VTPsim's
     F-M sheets: the NSG 12 wrap, the green e-bus)"""
@@ -535,6 +556,8 @@ TOWNS = {
     "fm_uw": dict(body=WHITE, roof=ROOFW, lower=WHITE, skirt=(0.25, CSAD_GREEN), disp=(0xEC, 0xEE, 0xE4),
                   front=dict(bumper=CSAD_GREEN, mask=WHITE, corner=CSAD_GREEN),
                   rear=dict(bumper=CSAD_GREEN, panel=WHITE, upper=WHITE)),
+    "fm_polep_uw": dict(body=WHITE, roof=ROOFW, lower=WHITE, decal=fm_bricks, disp=(0xEC, 0xEE, 0xE4),
+                        front=dict(bumper=WHITE, mask=WHITE), rear=dict(bumper=WHITE, panel=WHITE, upper=WHITE)),
     # DP Most a Litvínova: the yellow lower body to the wheel-arch tops; the
     # Urbanway 18M (99) with yellow round the headlamps and up the A-pillars,
     # red bumper corners; the Citelis (98, 117, 118) with the whole nose, the
@@ -1082,7 +1105,8 @@ FAMILIES = {
     "vehicle-bus/mhd-kladno/urbanway_12m_cng": {"kladnobilocervena": [(UW12_CNG, "kladno_uw")]},
     "vehicle-bus/mdpo/urbanway_12m": {"mdpobilocervena": [(UW12, "mdpo_uw")]},
     "vehicle-bus/mdpo/urbanway_10_5m": {"mdpobilocervena": [(UW105, "mdpo_uw")]},
-    "vehicle-bus/mhd-frydek-mistek/urbanway_12m_cng": {"3csadbilozelena": [(UW12_CNG, "fm_uw")]},
+    "vehicle-bus/mhd-frydek-mistek/urbanway_12m_cng": {"3csadbilozelena": [(UW12_CNG, "fm_uw")],
+                                                       "frydekmistekpolep": [(UW12_CNG, "fm_polep_uw")]},
     "vehicle-bus/mhd-tabor/urbanway_12m_cng": {"comettbila": [(UW12_CNG, "tabor_uwc")]},
     "vehicle-bus/mhd-trinec/urbanway_12m": {"trinecbilozelena": [(UW12, "trinec_uw")]},
     "vehicle-bus/dp-most-litvinov/citelis_12m": {"mostzlutocervena": [(CIT12, "most_cit")]},

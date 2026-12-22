@@ -288,7 +288,7 @@ the headlights, silver below it and a turquoise lower nose.
 | Yellow      | `240, 194, 30`     | #F0C21E |
 | Anthracite  | —                  | #3F454D |
 
-## ČD zeleno-modro-bílá (`cdzelenomodrobila`) — 690.2 battery RegioPanter
+## ČD zeleno-modro-bílá (`cdzelenomodrobila`) — 690.0 / 690.2 battery RegioPanter
 
 The four battery units of 2024 (690.247–250, Ostrava – Veřovice). Each car is
 **green at its cab end** and **sapphire at its inner end**, joined by a band of
@@ -296,6 +296,9 @@ interlocking loops, so a unit reads green – loops – navy | navy – loops �
 Below that it is Najbrt 2: sapphire line, light-grey stripe, sapphire valance and
 doors; light-grey roof with navy battery boxes, white cant rail, a yellow stripe
 over the 1st class, and a two-tone green front panel under a sapphire visor.
+
+The 15 units of the 690.0 (2026) wear the same scheme with a black-navy front panel
+under the windscreen where the 690.2 is green (photos of 690 / 691 004, InnoTrans 2026).
 
 ## Jihomoravský kraj (`jihomoravskykraj`) — Moravia 530 / 550
 
