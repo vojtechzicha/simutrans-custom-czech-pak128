@@ -967,6 +967,7 @@ CONECTO = "vehicle-bus/mhd-kolin/conecto_lf/sprites/bila.png"
 CITYWIDE_LF = "vehicle-bus/mhd-frydek-mistek/scania_citywide_lf_12m_cng/sprites/3csadbilozelena.png"
 ZRED, ZROOF = ZnojmoRed.body, ZnojmoRed.roof
 WHITE_POD = ((0xEC, 0xEC, 0xEA), (0xF4, 0xF4, 0xF2))
+DSZO_YEL, DSZO_ROOF, DSZO_BLUE = (0xF6, 0xA6, 0x1C), (0xFA, 0xB4, 0x34), (0x1C, 0x50, 0xB4)   # as sor_town.py
 
 
 L15 = [[13.5, 14.5, 15.5]]
@@ -1059,6 +1060,7 @@ REGIOJET = ("RegioJet", "RegioJet", "RegioJet", "vehicle-bus/regiojet")
 ZABREH = ("MHDZabreh", "MHD Zábřeh", "MHD Zábřeh", "vehicle-bus/mhd-zabreh")
 HRANICE = ("MHDHranice", "MHD Hranice", "MHD Hranice", "vehicle-bus/mhd-hranice")
 FLIXBUS = ("FlixBus", "FlixBus", "FlixBus", "vehicle-bus/flixbus")
+DSZO = ("DSZO", "DSZO", "DSZO", "vehicle-bus/dszo")
 CDBUS = ("CDBus", "ČD Bus", "ČD Bus", "vehicle-bus/cd-bus")
 COACH = ("coach", "zájezdový autobus")
 VAN = ("minibus", "mikrobus")
@@ -1105,6 +1107,7 @@ LIVERY = {
     "flixbuszelena": (None, "FlixBus green, black roof", "FlixBus zelená s černou střechou"),
     "cervena": (None, "red", "červená"),
     "tmaveseda": (None, "dark grey", "tmavě šedá"),
+    "dszozlutomodra": (None, "DSZO yellow-blue", "DSZO žluto-modrá"),
 }
 
 
@@ -1487,6 +1490,18 @@ FAMILIES = {
         "iredo/crossway_le_city_10_8m", [("bila", "ARRIVA autobusy", "bila-idsok")],
         "Iveco Crossway LE CITY 10,8M, doors 2-2-1: the 3 buses of MHD Zábřeh, ARRIVA autobusy (1TH\n"
         "9641 - 9643), white.", coach(CrosswayLECity108Zabreh)),
+    # the other DSZO families: sor_town.py, solaris_town.py, crossway_town.py
+    "dszo/rosero_first_xl": fam(DSZO, "Rosero_First_XL", "Rošero First FCLLI XL", "pid/rosero_first_xl",
+        [("dszozlutomodra", "")],
+        "ROŠERO-P First FCLLI XL low-entry midibus on the Iveco Daily 70C: Dopravní společnost\n"
+        "Zlín-Otrokovice 908 (December 2023), line 51, yellow with the blue lower body (photos\n"
+        "405624, 417956).", role=MIDI, intro=2023,
+        rows={"dszozlutomodra": sheet("vehicle-bus/praha/rosero_first/sprites/bila.png", DSZO_YEL, DSZO_ROOF,
+              chain(bonnet(DSZO_YEL), fill(DSZO_YEL), area(DSZO_BLUE, 0.0, 0.95)), Ls=[[7.0, 7.5, 8.0]],
+              pods=[[(0.20, 0.45, 0.24, 0.75)]], pod_cols=(DSZO_YEL, DSZO_ROOF))},
+        copyright="VTPsim",
+        sprite="VTPsim's Rošero First (the white Prague sheet) repainted by\n"
+               "tools/busrender/idsjmk.py (odis_town.repaint)."),
     # ------------------------------------------------------------ ČD Bus
     "cd-bus/irisbus_crossway_le_12_8m": fam(CDBUS, "Irisbus_Crossway_LE_12_8M", "Irisbus Crossway LE 12,8M",
         "pid/irisbus_crossway_le_12_8m", [("cdbusbilomodra", "ČD Bus")],
@@ -1663,7 +1678,8 @@ def yaml_text(key, f):
     lines += ["", "liveries:"]
     for slug, ops, *entry in f["liveries"]:
         _, len_, lcs = LIVERY[entry[0] if entry else slug]
-        lines += [f"  - color: {slug}", f'    name_en: "{len_} · {ops}"', f'    name_cs: "{lcs} · {ops}"']
+        ops = f" · {ops}" if ops else ""                    # none: the pak is one company's own
+        lines += [f"  - color: {slug}", f'    name_en: "{len_}{ops}"', f'    name_cs: "{lcs}{ops}"']
     return "\n".join(lines) + "\n"
 
 

@@ -1,0 +1,50 @@
+agency: DSZO
+type: "30Tr"
+# Sprites carry their own lane placement (body footprint on the median of
+# native pak128.cs 12 m buses), so no extra shift.
+image_offset: [0, 0]
+# Windows light up at night only while passengers are aboard.
+windows_lit_when_loaded: true
+copyright: vojtechzicha
+
+display:
+  agency_en: "DSZO"
+  agency_cs: "DSZO"
+  family_en: "Škoda 30Tr SOR"
+  family_cs: "Škoda 30Tr SOR"
+
+# Škoda 30Tr SOR (SOR NB 12) of Dopravní společnost Zlín-Otrokovice: 221-227,
+# 2019, doors 2-2-2-2, traction battery (register, photo 416879). 225-227 carry
+# adverts. Figures as the DPMHK 30Tr with battery. Sprite: original box-model
+# render (vojtechzicha): the dpmhk.py Škoda 30Tr body with the battery box in
+# the DSZO palette painted by tools/busrender/sor_town.py; regenerate with it.
+
+vehicles:
+  - id: "30Tr"
+    role_en: "partial trolleybus"
+    role_cs: "parciální trolejbus"
+    row: 0
+    prev: []
+    next: []
+    fields:
+      cost: 1030000
+      payload: 97
+      speed: 65
+      weight: 12
+      runningcost: 18
+      fixed_cost: 85
+      intro_year: 2019
+      intro_month: 3
+      retire_year: 2060
+      retire_month: 12
+      waytype: road
+      freight: Passagiere
+      length: 8
+      engine_type: battery
+      power: 160
+      gear: 58
+
+liveries:
+  - color: dszozlutomodra
+    name_en: "DSZO yellow-blue"
+    name_cs: "DSZO žluto-modrá"

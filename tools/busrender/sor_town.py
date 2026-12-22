@@ -656,6 +656,46 @@ TOWNS["tabor_uwc"] = dict(TOWNS["tabor_uw"], front=dict(
 TOWNS["havirov_cit"] = dict(TOWNS["havirov"], disp=LEDG)
 TOWNS["mdpo_cit"] = dict(TOWNS["mdpo_uw"], skirt=(0.70, MDPO_RED))
 
+# DSZO Zlín - Otrokovice (2026-12-22, register photos named per type): orange-
+# yellow body, roof and roof equipment, the blue lower body under a yellow row,
+# yellow noses over the blue bumper, green displays
+DSZO_YEL = (0xF6, 0xA6, 0x1C)
+DSZO_ROOF = (0xFA, 0xB4, 0x34)
+DSZO_BLUE = (0x1C, 0x50, 0xB4)
+# yellow poles with a dark foot (photos 417956, 416879, 82634, 245949)
+DSZO_POLES = dict(pole=(0xEE, 0xB8, 0x18), tip=(0x30, 0x32, 0x34), base=(0.18, (0x3A, 0x3C, 0x40)))
+
+
+def dszo_cab(v, p, u, right):
+    """the SOR NS / TNS off side: black from the driver's window down to the
+    blue as far as the front wheel, which carries the fleet number (photos
+    447177 of 230, 446886 of 415)"""
+    if not right and u < v.axles[0] - 0.62 and p.z >= v.ZB + 0.50:
+        return BLACK
+    return None
+
+
+_DSZO = dict(body=DSZO_YEL, roof=DSZO_ROOF, lower=DSZO_YEL, skirt=(0.50, DSZO_BLUE), disp=LEDG, poles=DSZO_POLES)
+# SOR NS 12 611-613 (photo 449868): the black front and cap edged in blue, the
+# blue apron between the silver lamp surrounds. The rear isn't on a photo seen;
+# it follows the yellow rears of the other DSZO types with the NS's black top
+TOWNS["dszo_ns"] = dict(_DSZO, decal=dszo_cab,
+                        front=dict(bumper=DSZO_BLUE, chin=DSZO_BLUE, mask=BLACK, corner=SILVER, trim=DSZO_BLUE),
+                        rear=dict(bumper=DSZO_BLUE, panel=DSZO_YEL, upper=BLACK))
+# the 32Tr / 33Tr on the same body: orange displays (register: Herman LED, line
+# RGB, destination orange), light grey poles (photos 447839, 448098)
+TOWNS["dszo_tns"] = dict(TOWNS["dszo_ns"], disp=AMBER,
+                         poles=dict(pole=(0xC8, 0xCC, 0xD0), tip=(0x30, 0x32, 0x34), base=(0.18, (0x50, 0x54, 0x58))))
+# 30Tr (SOR NB 12, photo 416879 of 226 and 222): the yellow row over the
+# windows, the yellow nose over the blue bumper
+TOWNS["dszo_nb"] = dict(_DSZO, cant=DSZO_YEL,
+                        front=dict(bumper=DSZO_BLUE, chin=DSZO_YEL, mask=DSZO_YEL, trim=DSZO_YEL),
+                        rear=dict(bumper=DSZO_BLUE, panel=DSZO_YEL, upper=DSZO_YEL))
+# Urbanway and 35Tr (photos 416921, 352840, 245949), Citelis and 24Tr / 25Tr
+# (449084, 437360, 406675, 82634)
+TOWNS["dszo_uw"] = dict(_DSZO, cant=DSZO_YEL, front=dict(bumper=DSZO_BLUE, mask=DSZO_YEL),
+                        rear=dict(bumper=DSZO_BLUE, panel=DSZO_YEL, upper=DSZO_YEL))
+
 
 # ====================================================================== body
 class TVeh(Veh):
@@ -1080,6 +1120,22 @@ UW105 = mk(H.UW12, real_len=10.5, axles=[2.70, 7.40], doors=[(0.32, 1.55), (4.10
            engine=(9.20, 10.35), sidedisp=(2.60, 3.90), cu=[7],
            pods=[(2.00, 4.20, 0.24, 0.85, AC), (9.30, 10.40, 0.20, 0.85, "dark")])
 
+# Citelis 10,5M (DSZO 724-729): the Citelis with the Urbanway 10,5M's chassis,
+# doors 2-2-2 (photos 449084, 449085)
+CIT105 = mk(H.CIT12_, real_len=10.5, axles=[2.71, 7.40], doors=[(0.30, 1.85), (4.10, 5.65), (8.10, 9.60)],
+            cit_grille=(8.30, 10.40), cu=[7], pods=H.CIT_AC)
+# the Škoda trolleybuses on the Citelis / Urbanway bodies: 24Tr (photo 406675 of
+# 217: the fairing from behind the cab to mid-roof, the poles behind it), 25Tr
+# (82634 of 410: fairing on the front section, the poles on the rear section
+# over its axle, a box on the rear end), 35Tr (245790, 245949 of 414: the battery
+# box behind the cab, the fairing up to the poles just ahead of the joint, a
+# second fairing on the rear section)
+CIT24TR = mk(H.CIT12_, pods=[(0.90, 7.00, 0.32, 1.05, FAIR), (9.40, 11.20, 0.22, 0.90, FAIR)], poles=(7.60, 0.30))
+CIT25TR = mk(H.CIT18_, pods=[(1.20, 8.60, 0.32, 1.05, FAIR), (10.60, 12.40, 0.32, 1.05, FAIR),
+                             (15.40, 17.20, 0.26, 1.00, FAIR)], poles=(13.10, 0.30))
+UW35TR = mk(H.UW18, pods=[(0.90, 2.30, 0.24, 0.90, "dark"), (2.50, 7.90, 0.32, 1.05, FAIR),
+                          (11.00, 14.60, 0.30, 1.00, FAIR)], poles=(8.60, 0.30))
+
 # family (path under the repo) -> {livery colour: [(spec, palette), ...] in row order}
 FAMILIES = {
     "vehicle-bus/mhd-kladno/sor_ns_12_electric": {"kladnobilocervena": [(KL_NS12E, "kladno")]},
@@ -1143,6 +1199,17 @@ FAMILIES = {
     "vehicle-trolleybus/dpmb/32tr": {"dpmbbilocervena": [(DPMB_32TR, "dpmb_32tr")]},
     "vehicle-trolleybus/dpmp/30tr": {"dpmpbilocervena": [(DPMP_30TR, "dpmp_nb")]},
     "vehicle-trolleybus/dpmp/32tr": {"dpmpbilocervena": [(DPMP_32TR, "dpmp_ns")]},
+    "vehicle-trolleybus/dszo/32tr": {"dszozlutomodra": [(H.MODELS["32tr"], "dszo_tns")]},
+    "vehicle-trolleybus/dszo/33tr": {"dszozlutomodra": [(H.MODELS["33tr"], "dszo_tns")]},
+    "vehicle-trolleybus/dszo/30tr": {"dszozlutomodra": [(H.MODELS["30trb"], "dszo_nb")]},
+    "vehicle-trolleybus/dszo/24tr": {"dszozlutomodra": [(CIT24TR, "dszo_uw")]},
+    "vehicle-trolleybus/dszo/25tr": {"dszozlutomodra": [(CIT25TR, "dszo_uw")]},
+    "vehicle-trolleybus/dszo/35tr": {"dszozlutomodra": [(UW35TR, "dszo_uw")]},
+    "vehicle-bus/dszo/sor_ns_12": {"dszozlutomodra": [(MOST_NS12, "dszo_ns")]},
+    "vehicle-bus/dszo/urbanway_12m": {"dszozlutomodra": [(UW12, "dszo_uw")]},
+    "vehicle-bus/dszo/urbanway_18m": {"dszozlutomodra": [(UW18, "dszo_uw")]},
+    "vehicle-bus/dszo/citelis_10_5m": {"dszozlutomodra": [(CIT105, "dszo_uw")]},
+    "vehicle-bus/dszo/citelis_18m": {"dszozlutomodra": [(CIT18, "dszo_uw")]},
 }
 
 

@@ -1,0 +1,79 @@
+agency: DSZO
+type: "27Tr"
+# Sprites carry their own lane placement (body footprint on the median of
+# native pak128.cs 12 m buses), so no extra shift.
+image_offset: [0, 0]
+# Windows light up at night only while passengers are aboard.
+windows_lit_when_loaded: true
+copyright: vojtechzicha
+
+display:
+  agency_en: "DSZO"
+  agency_cs: "DSZO"
+  family_en: "Škoda 27Tr Solaris"
+  family_cs: "Škoda 27Tr Solaris"
+
+# Škoda 27Tr Solaris (Urbino 18 III) of Dopravní společnost Zlín-Otrokovice: 12
+# cars from 2013 (451 and up), doors 2-2-2-2 (register, photo 417956). 456 and
+# 460-462 carry adverts. Figures as the DPMB 27Tr. Sprite: original box-model
+# render (vojtechzicha): the dpo_solaris.py Škoda 27Tr body (sections 8 + 6) in
+# the DSZO palette painted by tools/busrender/solaris_town.py; regenerate with
+# it.
+
+vehicles:
+  - id: "27Tr-A"
+    display_id: "27Tr"
+    role_en: "front section"
+    role_cs: "přední díl"
+    row: 0
+    head: true
+    tail: false
+    prev: []
+    next: ["27Tr-B"]
+    fields:
+      cost: 500000
+      payload: 80
+      speed: 65
+      weight: 9
+      runningcost: 15
+      fixed_cost: 72
+      intro_year: 2013
+      intro_month: 6
+      retire_year: 2060
+      retire_month: 12
+      waytype: road
+      freight: Passagiere
+      length: 8
+      engine_type: electric
+
+  - id: "27Tr-B"
+    display_id: "27Tr"
+    role_en: "rear section"
+    role_cs: "zadní díl"
+    row: 1
+    head: false
+    tail: true
+    prev: ["27Tr-A"]
+    next: []
+    fields:
+      cost: 619123
+      payload: 52
+      speed: 65
+      weight: 8
+      runningcost: 16
+      fixed_cost: 77
+      intro_year: 2013
+      intro_month: 6
+      retire_year: 2060
+      retire_month: 12
+      waytype: road
+      freight: Passagiere
+      length: 6
+      engine_type: electric
+      power: 260
+      gear: 62
+
+liveries:
+  - color: dszozlutomodra
+    name_en: "DSZO yellow-blue"
+    name_cs: "DSZO žluto-modrá"

@@ -1,0 +1,52 @@
+agency: DSZO
+type: "Urbanway_12M"
+# Sprites carry their own lane placement (body footprint on the median of
+# native pak128.cs 12 m buses), so no extra shift.
+image_offset: [0, 0]
+# Windows light up at night only while passengers are aboard.
+windows_lit_when_loaded: true
+copyright: vojtechzicha
+
+display:
+  agency_en: "DSZO"
+  agency_cs: "DSZO"
+  family_en: "Iveco Urbanway 12M"
+  family_cs: "Iveco Urbanway 12M"
+
+# Iveco Urbanway 12M of Dopravní společnost Zlín-Otrokovice: 19 cars (677 and
+# up; 679 of 2017, Cursor 9 265 kW), doors 2-2-2 (register, photo 416921).
+# Figures as the Praha Urbanway 12M, the power from the register. Sprite:
+# original box-model render (vojtechzicha): the dpmhk.py Urbanway 12M body in
+# the DSZO palette painted by tools/busrender/sor_town.py; regenerate with it.
+
+vehicles:
+  - id: "Urbanway_12M"
+    display_id: "Urbanway 12M"
+    role_en: "bus"
+    role_cs: "autobus"
+    row: 0
+    prev: []
+    next: []
+    fields:
+      cost: 620000
+      payload: 100
+      speed: 80
+      weight: 11
+      runningcost: 25
+      fixed_cost: 128
+      intro_year: 2014
+      intro_month: 1
+      retire_year: 2060
+      retire_month: 12
+      waytype: road
+      freight: Passagiere
+      length: 8
+      engine_type: diesel
+      power: 265
+      gear: 54
+      smoke: Diesel_small
+
+liveries:
+  - color: dszozlutomodra
+    name_en: "DSZO yellow-blue"
+    name_cs: "DSZO žluto-modrá"

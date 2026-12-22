@@ -339,6 +339,15 @@ Agency `IDSJMK` builds `VZ-IDSJMK-bus.pak` with the kraj's regional buses, `MHDZ
 - **FlixBus** (`vehicle-bus/flixbus/` → `VZ-FlixBus-bus.pak`): one pak for the brand, whichever partner runs the coach.
 - **Repaints** (`sheet`, `area`, `fill`): the Conecto, Citywide LF, Citywide Suburban, Rošero and NovoCiti. `area` paints by height on the fitted box, which gives unbroken lines where following the window edge does not.
 
+### DSZO Zlín - Otrokovice (`vehicle-bus/dszo/`, `vehicle-trolleybus/dszo/`)
+
+Agency `DSZO` builds `VZ-DSZO-bus.pak` and `VZ-DSZO-trolleybus.pak`: every type recorded on its duties in December 2026 (Zlínský timetable session), in the one livery `dszozlutomodra`. Adverts get no object, so the 25Tr and the 35Tr, which all carried one that autumn, wear their own paint of earlier photos.
+
+- The palettes `dszo_ns`, `dszo_tns`, `dszo_nb`, `dszo_uw` are in `sor_town.py`, `dszo_sol` / `dszo_sol18` in `solaris_town.py`, `t-dszo` in `crossway_town.py`; the Rošero is a repaint in `idsjmk.py`. The yellow, roof and blue are the same three colours in all four files.
+- Bodies made for it: the Citelis 10,5M (`CIT105`) and the Škoda trolleybuses on the Citelis and Urbanway bodies, 24Tr, 25Tr and 35Tr (`CIT24TR`, `CIT25TR`, `UW35TR`).
+- Battery trolleybuses (30Tr, 32Tr, 33Tr, 35Tr) are `engine_type: battery`, the 24Tr with its diesel generator `diesel`, so they may leave the wire.
+- No photo of the rear of the SOR NS types was seen; it follows the other DSZO rears.
+
 ### Královéhradecký kraj (`vehicle-bus/iredo/`, `vehicle-bus/mhd-<town>/`)
 
 The kraj's regional buses are named after the integrated system: agency `IREDO` builds `VZ-IREDO-bus.pak`, which also holds the town lines integrated in IREDO (Náchod, Rychnov nad Kněžnou, Týniště, Vrchlabí, Dvůr Králové). Town systems outside IREDO get their own `MHD<Town>` pak (Trutnov, Špindlerův Mlýn, Jičín, Nová Paka, Kostelec nad Orlicí). As in Prague, there is one object per type × livery and the operator appears only in the livery display name.

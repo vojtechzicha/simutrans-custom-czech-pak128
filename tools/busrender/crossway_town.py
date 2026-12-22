@@ -160,6 +160,12 @@ DPP_BLUE = (0x26, 0x57, 0xAD)
 town("t-dpp-blue", [("sill", 1, DPP_RED), ("lower", 2, DPP_RED)], roof=DPP_BLUE, ac=DPP_BLUE,
      bumper=DPP_RED, front=DPP_FRONT)
 
+# DSZO Zlín 907: orange-yellow with the tall blue lower body under a yellow row,
+# the yellow nose over the blue lamp level and bumper (photos 424763, 424764)
+DSZO_YEL, DSZO_ROOF, DSZO_BLUE = (0xF6, 0xA6, 0x1C), (0xFA, 0xB4, 0x34), (0x1C, 0x50, 0xB4)
+town("t-dszo", [("cant", 1, DSZO_YEL), ("lower", 1, DSZO_BLUE)], body=DSZO_YEL, roof=DSZO_ROOF,
+     bumper=DSZO_BLUE, front={1: DSZO_BLUE, 2: DSZO_BLUE}, disp=LEDG)
+
 
 class CsadGreenMetallic(M.Livery):
     """3ČSAD green metallic (Frýdek-Místek 594, 8T4 7609, the 'world's first
@@ -229,6 +235,7 @@ FAMILIES = {
     "dpp/crossway_le_12_8m": {"dppcervenobila": [("IrisbusCrosswayLE128", "t-dpp")]},
     "dpp/crossway_le_city_12m": {"dppcervenobila": [("CrosswayLECity12", "t-dpp-blue")]},
     "dpp/crossway_le_city_14_5m": {"pidsedocervena": [("CrosswayLECity145Pid", "pid-a")]},
+    "dszo/crossway_le_line_12m": {"dszozlutomodra": [("CrosswayLELine", "t-dszo")]},
     "mhd-cesky-tesin/crossway_le_city_10_8m": {"ceskytesinbilozluta": [("CrosswayLECity108x3", "t-tesin")]},
     "mhd-frydek-mistek/crossway_le_city_12m": {"3csadbilozelena": [("CrosswayLECity12", "3csadbilozelena")],
                                                "3csadzelena": [("CrosswayLECity12Single", "t-3csad-metaliza")]},

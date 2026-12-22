@@ -1,0 +1,78 @@
+agency: DSZO
+type: "33Tr"
+# Sprites carry their own lane placement (body footprint on the median of
+# native pak128.cs 12 m buses), so no extra shift.
+image_offset: [0, 0]
+# Windows light up at night only while passengers are aboard.
+windows_lit_when_loaded: true
+copyright: vojtechzicha
+
+display:
+  agency_en: "DSZO"
+  agency_cs: "DSZO"
+  family_en: "Škoda 33Tr SOR"
+  family_cs: "Škoda 33Tr SOR"
+
+# Škoda 33Tr SOR (SOR TNS 18) of Dopravní společnost Zlín-Otrokovice: 8 cars
+# from May 2026 (415 and up), doors 2-2-2-2, traction battery 55 kWh (register,
+# photo 446886). Figures as the DPMHK 33Tr. Sprite: original box-model render
+# (vojtechzicha): the dpmhk.py Škoda 33Tr body (sections 8 + 6) in the DSZO
+# palette painted by tools/busrender/sor_town.py; regenerate with it.
+
+vehicles:
+  - id: "33Tr-A"
+    display_id: "33Tr"
+    role_en: "front section"
+    role_cs: "přední díl"
+    row: 0
+    head: true
+    tail: false
+    prev: []
+    next: ["33Tr-B"]
+    fields:
+      cost: 950000
+      payload: 77
+      speed: 65
+      weight: 11
+      runningcost: 16
+      fixed_cost: 80
+      intro_year: 2026
+      intro_month: 6
+      retire_year: 2060
+      retire_month: 12
+      waytype: road
+      freight: Passagiere
+      length: 8
+      engine_type: battery
+
+  - id: "33Tr-B"
+    display_id: "33Tr"
+    role_en: "rear section"
+    role_cs: "zadní díl"
+    row: 1
+    head: false
+    tail: true
+    prev: ["33Tr-A"]
+    next: []
+    fields:
+      cost: 650000
+      payload: 53
+      speed: 65
+      weight: 8
+      runningcost: 10
+      fixed_cost: 55
+      intro_year: 2026
+      intro_month: 6
+      retire_year: 2060
+      retire_month: 12
+      waytype: road
+      freight: Passagiere
+      length: 6
+      engine_type: battery
+      power: 240
+      gear: 62
+
+liveries:
+  - color: dszozlutomodra
+    name_en: "DSZO yellow-blue"
+    name_cs: "DSZO žluto-modrá"

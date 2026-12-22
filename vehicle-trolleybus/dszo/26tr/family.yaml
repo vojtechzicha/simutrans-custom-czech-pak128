@@ -1,0 +1,50 @@
+agency: DSZO
+type: "26Tr"
+# Sprites carry their own lane placement (body footprint on the median of
+# native pak128.cs 12 m buses), so no extra shift.
+image_offset: [0, 0]
+# Windows light up at night only while passengers are aboard.
+windows_lit_when_loaded: true
+copyright: vojtechzicha
+
+display:
+  agency_en: "DSZO"
+  agency_cs: "DSZO"
+  family_en: "Škoda 26Tr Solaris"
+  family_cs: "Škoda 26Tr Solaris"
+
+# Škoda 26Tr Solaris (Urbino 12 III) of Dopravní společnost Zlín-Otrokovice: 6
+# cars from 2013 (251 and up), doors 2-2-2 (register, photos 416883, 416884).
+# Figures as the DPMP 26Tr. Sprite: original box-model render (vojtechzicha):
+# the dpo_solaris.py Škoda 26Tr body in the DSZO palette painted by
+# tools/busrender/solaris_town.py; regenerate with it.
+
+vehicles:
+  - id: "26Tr"
+    role_en: "trolleybus"
+    role_cs: "trolejbus"
+    row: 0
+    prev: []
+    next: []
+    fields:
+      cost: 850000
+      payload: 102
+      speed: 65
+      weight: 11
+      runningcost: 16
+      fixed_cost: 72
+      intro_year: 2013
+      intro_month: 6
+      retire_year: 2060
+      retire_month: 12
+      waytype: road
+      freight: Passagiere
+      length: 8
+      engine_type: electric
+      power: 160
+      gear: 58
+
+liveries:
+  - color: dszozlutomodra
+    name_en: "DSZO yellow-blue"
+    name_cs: "DSZO žluto-modrá"

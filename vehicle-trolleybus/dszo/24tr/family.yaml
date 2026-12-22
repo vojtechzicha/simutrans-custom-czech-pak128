@@ -1,0 +1,53 @@
+agency: DSZO
+type: "24Tr"
+# Sprites carry their own lane placement (body footprint on the median of
+# native pak128.cs 12 m buses), so no extra shift.
+image_offset: [0, 0]
+# Windows light up at night only while passengers are aboard.
+windows_lit_when_loaded: true
+copyright: vojtechzicha
+
+display:
+  agency_en: "DSZO"
+  agency_cs: "DSZO"
+  family_en: "Škoda 24Tr Citelis"
+  family_cs: "Škoda 24Tr Citelis"
+
+# Škoda 24Tr Citelis 1B (Irisbus Citelis 12M) of Dopravní společnost
+# Zlín-Otrokovice: 6 cars, doors 2-2-2, 217 (2014) with the Kirsch diesel
+# generator (register, photo 406675); engine_type diesel, so it can leave the
+# wire like the other VZ generator trolleybuses. 216, 219 and 220 carry adverts.
+# Payload 95 is an assumption (the register gives none). Sprite: original
+# box-model render (vojtechzicha): the dpmhk.py Citelis body with the traction
+# fairing and poles in the DSZO palette painted by tools/busrender/sor_town.py;
+# regenerate with it.
+
+vehicles:
+  - id: "24Tr"
+    role_en: "trolleybus with diesel generator"
+    role_cs: "trolejbus s dieselagregátem"
+    row: 0
+    prev: []
+    next: []
+    fields:
+      cost: 1000000
+      payload: 95
+      speed: 65
+      weight: 13
+      runningcost: 20
+      fixed_cost: 85
+      intro_year: 2010
+      intro_month: 1
+      retire_year: 2060
+      retire_month: 12
+      waytype: road
+      freight: Passagiere
+      length: 8
+      engine_type: diesel
+      power: 160
+      gear: 58
+
+liveries:
+  - color: dszozlutomodra
+    name_en: "DSZO yellow-blue"
+    name_cs: "DSZO žluto-modrá"

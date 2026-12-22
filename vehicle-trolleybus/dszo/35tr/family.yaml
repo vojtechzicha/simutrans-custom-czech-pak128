@@ -1,0 +1,80 @@
+agency: DSZO
+type: "35Tr"
+# Sprites carry their own lane placement (body footprint on the median of
+# native pak128.cs 12 m buses), so no extra shift.
+image_offset: [0, 0]
+# Windows light up at night only while passengers are aboard.
+windows_lit_when_loaded: true
+copyright: vojtechzicha
+
+display:
+  agency_en: "DSZO"
+  agency_cs: "DSZO"
+  family_en: "Škoda 35Tr Urbanway"
+  family_cs: "Škoda 35Tr Urbanway"
+
+# Škoda 35Tr (Iveco Urbanway 18M) of Dopravní společnost Zlín-Otrokovice: 414,
+# the second prototype, 2020, doors 2-2-2-2, traction battery (register, photos
+# 245790, 245949). It carries an advert in 2026; this is its own paint of 2020.
+# Payload as the Urbanway 18M, the rest as the DPMHK 33Tr. Sprite: original
+# box-model render (vojtechzicha): the dpmhk.py Urbanway 18M body with the
+# battery box, fairings and poles in the DSZO palette painted by
+# tools/busrender/sor_town.py; regenerate with it.
+
+vehicles:
+  - id: "35Tr-A"
+    display_id: "35Tr"
+    role_en: "front section"
+    role_cs: "přední díl"
+    row: 0
+    head: true
+    tail: false
+    prev: []
+    next: ["35Tr-B"]
+    fields:
+      cost: 950000
+      payload: 86
+      speed: 65
+      weight: 11
+      runningcost: 16
+      fixed_cost: 80
+      intro_year: 2020
+      intro_month: 3
+      retire_year: 2060
+      retire_month: 12
+      waytype: road
+      freight: Passagiere
+      length: 8
+      engine_type: battery
+
+  - id: "35Tr-B"
+    display_id: "35Tr"
+    role_en: "rear section"
+    role_cs: "zadní díl"
+    row: 1
+    head: false
+    tail: true
+    prev: ["35Tr-A"]
+    next: []
+    fields:
+      cost: 650000
+      payload: 70
+      speed: 65
+      weight: 8
+      runningcost: 10
+      fixed_cost: 55
+      intro_year: 2020
+      intro_month: 3
+      retire_year: 2060
+      retire_month: 12
+      waytype: road
+      freight: Passagiere
+      length: 6
+      engine_type: battery
+      power: 240
+      gear: 62
+
+liveries:
+  - color: dszozlutomodra
+    name_en: "DSZO yellow-blue"
+    name_cs: "DSZO žluto-modrá"

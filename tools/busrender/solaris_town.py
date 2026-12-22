@@ -185,6 +185,11 @@ ST.TOWNS.update({
     # front corner (Commons "Elektrobusy v Táboře")
     "tabor_sol_e": dict(ST.TOWNS["tabor_uw"],
                         front=dict(ST.TOWNS["tabor_uw"]["front"], patch=(ST.COMETT_ORANGE, ST.BLACK))),
+    # DSZO on the Urbino III: yellow over the windows, the blue lower body, the
+    # yellow nose over the blue bumper (photos 416883, 416884 of 251, 417956 of
+    # 451); the 27Tr's poles are yellow
+    "dszo_sol": dict(ST.TOWNS["dszo_uw"], polecol="26tr"),
+    "dszo_sol18": dict(ST.TOWNS["dszo_uw"], polecol="yellow"),
 })
 
 
@@ -221,6 +226,8 @@ FAMILIES = {
     "vehicle-trolleybus/dpmp/26tr": ([8], {"dpmpbilocervena": [("26tr", "dpmp_26tr")]}),
     "vehicle-trolleybus/mdpo/26tr": ([8], {"mdpobilocervena": [("26tr", "mdpo_26tr"), ("26tr", "mdpo_26tr")]}),
     "vehicle-trolleybus/dpmb/27tr": ([8, 6], {"dpmbbilocervena": [("27tr", "dpmb_27tr")]}),
+    "vehicle-trolleybus/dszo/26tr": ([8], {"dszozlutomodra": [("26tr", "dszo_sol")]}),
+    "vehicle-trolleybus/dszo/27tr": ([8, 6], {"dszozlutomodra": [("27tr", "dszo_sol18")]}),
     "vehicle-bus/dpmb/solaris_urbino_18": ([8, 6], {"dpmbbilocervena": [("u18_3", "dpmb_uw")]}),
     "vehicle-bus/dpmo/solaris_urbino_18": ([8, 6], {"dpmobilomodrocervena": [("u18_3", "dpmo_sol3")]}),
     "vehicle-bus/dpmo/solaris_urbino_18_iv": ([8, 6], {"dpmobilomodrocervena": [("u18_4", "dpmo_sol4")]}),
@@ -247,6 +254,7 @@ def main(argv):
         if argv and short not in argv and fam.split("/")[-1] not in argv:
             continue
         d = os.path.join(REPO, *fam.split("/"), "sprites")
+        os.makedirs(d, exist_ok=True)
         for colour, parts in livs.items():
             rows = []
             for model, liv in parts:

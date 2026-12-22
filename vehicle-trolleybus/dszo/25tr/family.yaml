@@ -1,0 +1,80 @@
+agency: DSZO
+type: "25Tr"
+# Sprites carry their own lane placement (body footprint on the median of
+# native pak128.cs 12 m buses), so no extra shift.
+image_offset: [0, 0]
+# Windows light up at night only while passengers are aboard.
+windows_lit_when_loaded: true
+copyright: vojtechzicha
+
+display:
+  agency_en: "DSZO"
+  agency_cs: "DSZO"
+  family_en: "Škoda 25Tr Citelis"
+  family_cs: "Škoda 25Tr Citelis"
+
+# Škoda 25Tr Citelis 1B (Irisbus Citelis 18M) of Dopravní společnost
+# Zlín-Otrokovice: 400 (2009, ex Chomutov, in Zlín since 2018) and 410-413,
+# doors 2-2-2-2. All five carry adverts in 2026; this is their own paint, as 410
+# wore it until 2016 (photo 82634). Payload as the Citelis 18M, the rest as the
+# DPMB 27Tr. Sprite: original box-model render (vojtechzicha): the dpmhk.py
+# Citelis 18M body with the traction fairings and poles in the DSZO palette
+# painted by tools/busrender/sor_town.py; regenerate with it.
+
+vehicles:
+  - id: "25Tr-A"
+    display_id: "25Tr"
+    role_en: "front section"
+    role_cs: "přední díl"
+    row: 0
+    head: true
+    tail: false
+    prev: []
+    next: ["25Tr-B"]
+    fields:
+      cost: 500000
+      payload: 84
+      speed: 65
+      weight: 9
+      runningcost: 15
+      fixed_cost: 72
+      intro_year: 2009
+      intro_month: 12
+      retire_year: 2060
+      retire_month: 12
+      waytype: road
+      freight: Passagiere
+      length: 8
+      engine_type: electric
+
+  - id: "25Tr-B"
+    display_id: "25Tr"
+    role_en: "rear section"
+    role_cs: "zadní díl"
+    row: 1
+    head: false
+    tail: true
+    prev: ["25Tr-A"]
+    next: []
+    fields:
+      cost: 619123
+      payload: 61
+      speed: 65
+      weight: 8
+      runningcost: 16
+      fixed_cost: 77
+      intro_year: 2009
+      intro_month: 12
+      retire_year: 2060
+      retire_month: 12
+      waytype: road
+      freight: Passagiere
+      length: 6
+      engine_type: electric
+      power: 260
+      gear: 62
+
+liveries:
+  - color: dszozlutomodra
+    name_en: "DSZO yellow-blue"
+    name_cs: "DSZO žluto-modrá"

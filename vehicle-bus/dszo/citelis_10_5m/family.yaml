@@ -1,0 +1,52 @@
+agency: DSZO
+type: "Citelis_10_5M"
+# Sprites carry their own lane placement (body footprint on the median of
+# native pak128.cs 12 m buses), so no extra shift.
+image_offset: [0, 0]
+# Windows light up at night only while passengers are aboard.
+windows_lit_when_loaded: true
+copyright: vojtechzicha
+
+display:
+  agency_en: "DSZO"
+  agency_cs: "DSZO"
+  family_en: "Irisbus Citelis 10,5M"
+  family_cs: "Irisbus Citelis 10,5M"
+
+# Irisbus Citelis 10,5M of Dopravní společnost Zlín-Otrokovice: 724-729 (2012),
+# doors 2-2-2, 21 seated + 74 standing (register, photos 449084, 449085). The
+# other figures as the ODIS Urbanway 10,5M. Sprite: original box-model render
+# (vojtechzicha): the dpmhk.py Citelis body on the 10,5M chassis in the DSZO
+# palette painted by tools/busrender/sor_town.py; regenerate with it.
+
+vehicles:
+  - id: "Citelis_10_5M"
+    display_id: "Citelis 10 5M"
+    role_en: "bus"
+    role_cs: "autobus"
+    row: 0
+    prev: []
+    next: []
+    fields:
+      cost: 700000
+      payload: 95
+      speed: 80
+      weight: 11
+      runningcost: 27
+      fixed_cost: 140
+      intro_year: 2012
+      intro_month: 6
+      retire_year: 2060
+      retire_month: 12
+      waytype: road
+      freight: Passagiere
+      length: 7
+      engine_type: diesel
+      power: 213
+      gear: 55
+      smoke: Diesel_small
+
+liveries:
+  - color: dszozlutomodra
+    name_en: "DSZO yellow-blue"
+    name_cs: "DSZO žluto-modrá"

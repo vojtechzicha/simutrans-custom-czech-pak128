@@ -1,0 +1,51 @@
+agency: DSZO
+type: "32Tr"
+# Sprites carry their own lane placement (body footprint on the median of
+# native pak128.cs 12 m buses), so no extra shift.
+image_offset: [0, 0]
+# Windows light up at night only while passengers are aboard.
+windows_lit_when_loaded: true
+copyright: vojtechzicha
+
+display:
+  agency_en: "DSZO"
+  agency_cs: "DSZO"
+  family_en: "Škoda 32Tr SOR"
+  family_cs: "Škoda 32Tr SOR"
+
+# Škoda 32Tr SOR (SOR TNS 12) of Dopravní společnost Zlín-Otrokovice: 16 cars
+# delivered from May 2026 (228 and up), doors 2-2-2, traction battery Škoda TBS
+# 5.x 55 kWh, motor ML 3844 K/6, orange LED displays (register, photos 447177,
+# 447839, 448098). Figures as the DPMHK 32Tr. Sprite: original box-model render
+# (vojtechzicha): the dpmhk.py Škoda 32Tr body in the DSZO palette painted by
+# tools/busrender/sor_town.py; regenerate with it.
+
+vehicles:
+  - id: "32Tr"
+    role_en: "partial trolleybus"
+    role_cs: "parciální trolejbus"
+    row: 0
+    prev: []
+    next: []
+    fields:
+      cost: 1100000
+      payload: 95
+      speed: 65
+      weight: 12
+      runningcost: 18
+      fixed_cost: 90
+      intro_year: 2026
+      intro_month: 6
+      retire_year: 2060
+      retire_month: 12
+      waytype: road
+      freight: Passagiere
+      length: 8
+      engine_type: battery
+      power: 160
+      gear: 58
+
+liveries:
+  - color: dszozlutomodra
+    name_en: "DSZO yellow-blue"
+    name_cs: "DSZO žluto-modrá"

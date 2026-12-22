@@ -1,0 +1,51 @@
+agency: DSZO
+type: "SOR_NS_12"
+# Sprites carry their own lane placement (body footprint on the median of
+# native pak128.cs 12 m buses), so no extra shift.
+image_offset: [0, 0]
+# Windows light up at night only while passengers are aboard.
+windows_lit_when_loaded: true
+copyright: vojtechzicha
+
+display:
+  agency_en: "DSZO"
+  agency_cs: "DSZO"
+  family_en: "SOR NS 12"
+  family_cs: "SOR NS 12"
+
+# SOR NS 12 of Dopravní společnost Zlín-Otrokovice: 611-613 (2026), doors 2-2-2
+# (register, photo 449868). Figures as the DPMHK SOR NS 12. Sprite: original
+# box-model render (vojtechzicha): the dpmhk.py SOR NS 12 body in the DSZO
+# palette painted by tools/busrender/sor_town.py; regenerate with it.
+
+vehicles:
+  - id: "SOR_NS_12"
+    display_id: "SOR NS 12"
+    role_en: "bus"
+    role_cs: "autobus"
+    row: 0
+    prev: []
+    next: []
+    fields:
+      cost: 750000
+      payload: 100
+      speed: 80
+      weight: 11
+      runningcost: 26
+      fixed_cost: 135
+      intro_year: 2026
+      intro_month: 7
+      retire_year: 2060
+      retire_month: 12
+      waytype: road
+      freight: Passagiere
+      length: 8
+      engine_type: diesel
+      power: 210
+      gear: 55
+      smoke: Diesel_small
+
+liveries:
+  - color: dszozlutomodra
+    name_en: "DSZO yellow-blue"
+    name_cs: "DSZO žluto-modrá"
