@@ -1,0 +1,54 @@
+agency: DSZO
+type: "E_Way_12M"
+# Sprites carry their own lane placement (body footprint on the median of
+# native pak128.cs 12 m buses), so no extra shift.
+image_offset: [0, 0]
+# Windows light up at night only while passengers are aboard.
+windows_lit_when_loaded: true
+copyright: vojtechzicha
+
+display:
+  agency_en: "DSZO"
+  agency_cs: "DSZO"
+  family_en: "Iveco E-Way 12M"
+  family_cs: "Iveco E-Way 12M"
+
+# Iveco E-Way 12M battery-electric of Dopravní společnost Zlín-Otrokovice: 7
+# cars (912-918, autumn 2026) on lines 32 and 33 (photo of 913-917 on dszo.cz,
+# press release of 8 October 2026: yellow nose over the blue bumper, the yellow
+# battery fairing along the whole roof). The capacity is that of the DSZO
+# Urbanway 12M, the other figures as the Kladno SOR NS 12 electric. No photo of
+# the side doors or the rear seen: they are the Urbanway's. Sprite: original
+# box-model render (vojtechzicha): the dpmhk.py Urbanway 12M body in the DSZO
+# palette painted by tools/busrender/sor_town.py; regenerate with it.
+
+vehicles:
+  - id: "E_Way_12M"
+    display_id: "E-Way 12M"
+    role_en: "electric bus"
+    role_cs: "elektrobus"
+    row: 0
+    prev: []
+    next: []
+    fields:
+      cost: 950000
+      payload: 100
+      speed: 80
+      weight: 13
+      runningcost: 20
+      fixed_cost: 150
+      intro_year: 2026
+      intro_month: 9
+      retire_year: 2060
+      retire_month: 12
+      waytype: road
+      freight: Passagiere
+      length: 8
+      engine_type: battery
+      power: 160
+      gear: 53
+
+liveries:
+  - color: dszozlutomodra
+    name_en: "DSZO yellow-blue"
+    name_cs: "DSZO žluto-modrá"

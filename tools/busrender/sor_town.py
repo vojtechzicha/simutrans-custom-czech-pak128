@@ -1098,6 +1098,9 @@ UW_AC = [(2.20, 4.60, 0.24, 0.85, AC), UW_REAR]
 UW_CNG = [(1.60, 8.60, 0.36, 1.00, FAIR), UW_REAR]
 UW12 = mk(H.UW12, pods=UW_AC)
 UW12_CNG = mk(H.UW12, pods=UW_CNG)
+# the E-way 12M, the electric Urbanway (Heuliez): the battery fairing along the whole roof,
+# flush with the front (DSZO 912-918, photo on dszo.cz of 8 October 2026)
+EWAY12 = mk(H.UW12, pods=[(0.10, 11.85, 0.34, 1.15, FAIR)])
 # the 10,5M: 2.70 m front overhang, 4.70 m wheelbase, doors 2-2-2 with the
 # rear one behind the rear axle, then the engine bay
 # the Urbanway 18M / Citelis 18M (sections 8 + 6): an A/C unit on each section,
@@ -1208,6 +1211,7 @@ FAMILIES = {
     "vehicle-trolleybus/dszo/35tr": {"dszozlutomodra": [(UW35TR, "dszo_uw")]},
     "vehicle-bus/dszo/sor_ns_12": {"dszozlutomodra": [(MOST_NS12, "dszo_ns")]},
     "vehicle-bus/dszo/urbanway_12m": {"dszozlutomodra": [(UW12, "dszo_uw")]},
+    "vehicle-bus/dszo/e_way_12m": {"dszozlutomodra": [(EWAY12, "dszo_uw")]},
     "vehicle-bus/dszo/urbanway_18m": {"dszozlutomodra": [(UW18, "dszo_uw")]},
     "vehicle-bus/dszo/citelis_10_5m": {"dszozlutomodra": [(CIT105, "dszo_uw")]},
     "vehicle-bus/dszo/citelis_18m": {"dszozlutomodra": [(CIT18, "dszo_uw")]},
