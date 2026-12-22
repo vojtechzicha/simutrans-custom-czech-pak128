@@ -26,6 +26,7 @@ objects:
     generate: {model: brno_zvonarka, side: L}
     name_en: "ÚAN Zvonařka stands (since 2021)"
     name_cs: "ÚAN Zvonařka, stanoviště (od roku 2021)"
+    card: {name: "ÚAN Zvonařka, stands", place: "Brno", Era: "Since 2021"}
     fields: {level: 4, enables_pax: 1, intro_year: 2021}
 
   - id: Bus-Zvonarka-1988
@@ -34,6 +35,7 @@ objects:
     generate: {model: brno_zvonarka_1988, side: L}
     name_en: "ÚAN Zvonařka stands (1988)"
     name_cs: "ÚAN Zvonařka, stanoviště (1988)"
+    card: {name: "ÚAN Zvonařka, stands", place: "Brno", Era: "1988"}
     fields: {level: 4, enables_pax: 1, intro_year: 1988}
 
   - id: Building-Zvonarka-Front
@@ -42,4 +44,5 @@ objects:
     generate: {building: brno_zvonarka_front}
     name_en: "ÚAN Zvonařka, street front"
     name_cs: "ÚAN Zvonařka, průčelí do ulice"
+    card: {name: "ÚAN Zvonařka", place: "Brno", Part: "Street front"}
     fields: {type: extension, level: 8, enables_pax: 1, intro_year: 2021}

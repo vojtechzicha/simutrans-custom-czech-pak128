@@ -481,6 +481,7 @@ simutrans-custom-czech-pak128/
 │   └── <agency>/<family>/     #   -tram, -trolleybus, -water
 │       ├── family.yaml        # data model: base + liveries
 │       └── sprites/<color>.png
+├── names/                     # Czech / English names and Build window cards of other authors' objects
 ├── station-rail/<set>/        # station.yaml + sprites (rail stops)
 ├── signal-rail/signals/       # signal.yaml + sprites
 ├── industry-city/<set>/       # industry.yaml + sprites (city industries)

@@ -34,6 +34,7 @@ objects:
     generate: {model: rail_fanta_left, stretch: 1.5}
     name_en: "Praha hl.n. Fanta train shed, west / north springing"
     name_cs: "Praha hl.n. Fantova hala, západní / severní patka"
+    card: {name: "Praha hl.n.", place: "Praha", Roof: "Fanta hall, left"}
     fields: {level: 8, enables_pax: 1, intro_year: 1906}
 
   - id: Rail-FantaCrown
@@ -41,6 +42,7 @@ objects:
     generate: {model: rail_fanta_crown, stretch: 1.5}
     name_en: "Praha hl.n. Fanta train shed, crown"
     name_cs: "Praha hl.n. Fantova hala, vrchol"
+    card: {name: "Praha hl.n.", place: "Praha", Roof: "Fanta hall, crown"}
     fields: {level: 8, enables_pax: 1, intro_year: 1906}
 
   - id: Rail-FantaRight
@@ -48,6 +50,7 @@ objects:
     generate: {model: rail_fanta_right, stretch: 1.5}
     name_en: "Praha hl.n. Fanta train shed, east / south springing"
     name_cs: "Praha hl.n. Fantova hala, východní / jižní patka"
+    card: {name: "Praha hl.n.", place: "Praha", Roof: "Fanta hall, right"}
     fields: {level: 8, enables_pax: 1, intro_year: 1906}
 
   - id: Rail-HlnVault
@@ -55,6 +58,7 @@ objects:
     generate: {model: rail_hln_vault}
     name_en: "Praha hl.n. platform vault (platforms 5-7)"
     name_cs: "Praha hl.n. klenbové zastřešení (nástupiště 5-7)"
+    card: {name: "Praha hl.n.", place: "Praha", Roof: "Vault"}
     fields: {level: 8, enables_pax: 1, intro_year: 1994}
 
   - id: Rail-HlnButterfly
@@ -62,6 +66,7 @@ objects:
     generate: {model: rail_hln_butterfly}
     name_en: "Praha hl.n. butterfly canopy"
     name_cs: "Praha hl.n. motýlkové zastřešení"
+    card: {name: "Praha hl.n.", place: "Praha", Roof: "Butterfly"}
     fields: {level: 8, enables_pax: 1, intro_year: 2009}
 
   - id: Rail-Masarykovo
@@ -69,6 +74,7 @@ objects:
     generate: {model: rail_masarykovo}
     name_en: "Masarykovo nádraží platform canopy"
     name_cs: "Masarykovo nádraží, přístřešek nástupiště"
+    card: {name: "Praha Masarykovo n.", place: "Praha", Roof: "Canopy"}
     fields: {level: 8, enables_pax: 1, intro_year: 1862}
 
   - id: Rail-Bubny
@@ -76,6 +82,7 @@ objects:
     generate: {model: rail_bubny}
     name_en: "Praha-Bubny concrete slab with skylights"
     name_cs: "Praha-Bubny, betonová deska se světlíky"
+    card: {name: "Praha-Bubny", place: "Praha", Roof: "Canopy"}
     fields: {level: 8, enables_pax: 1, intro_year: 2025}
 
   - id: Rail-ZahradniMesto
@@ -83,6 +90,7 @@ objects:
     generate: {model: rail_zahradni_mesto}
     name_en: "Praha-Zahradní Město canopy (lime soffit, truss)"
     name_cs: "Praha-Zahradní Město, přístřešek (zelený podhled, příhradovina)"
+    card: {name: "Praha-Zahradní Město", place: "Praha", Roof: "Canopy"}
     fields: {level: 8, enables_pax: 1, intro_year: 2021}
 
   - id: Rail-Holesovice
@@ -90,6 +98,7 @@ objects:
     generate: {model: rail_holesovice}
     name_en: "Praha-Holešovice canopy (blue columns)"
     name_cs: "Praha-Holešovice, přístřešek (modré sloupy)"
+    card: {name: "Praha-Holešovice", place: "Praha", Roof: "Canopy"}
     fields: {level: 8, enables_pax: 1, intro_year: 1985}
 
   - id: Rail-Smichov
@@ -97,6 +106,7 @@ objects:
     generate: {model: rail_smichov}
     name_en: "Praha-Smíchov canopy (2026)"
     name_cs: "Praha-Smíchov, přístřešek (2026)"
+    card: {name: "Praha-Smíchov", place: "Praha", Roof: "Canopy"}
     fields: {level: 8, enables_pax: 1, intro_year: 2026}
 
   - id: Rail-Vystaviste
@@ -104,6 +114,7 @@ objects:
     generate: {model: rail_vystaviste}
     name_en: "Praha-Výstaviště canopy (beige fascia, glass screens)"
     name_cs: "Praha-Výstaviště, přístřešek (béžová atika, skleněné stěny)"
+    card: {name: "Praha-Výstaviště", place: "Praha", Roof: "Canopy"}
     fields: {level: 8, enables_pax: 1, intro_year: 2025}
 
   - id: Rail-Vysocany
@@ -111,6 +122,7 @@ objects:
     generate: {model: rail_vysocany}
     name_en: "Praha-Vysočany canopy (white, turquoise glass)"
     name_cs: "Praha-Vysočany, přístřešek (bílý, tyrkysové sklo)"
+    card: {name: "Praha-Vysočany", place: "Praha", Roof: "Canopy"}
     fields: {level: 8, enables_pax: 1, intro_year: 2023}
 
   - id: Rail-Radotin
@@ -118,6 +130,7 @@ objects:
     generate: {model: rail_radotin}
     name_en: "Praha-Radotín canopy (white, navy band)"
     name_cs: "Praha-Radotín, přístřešek (bílý, modrý pás)"
+    card: {name: "Praha-Radotín", place: "Praha", Roof: "Canopy"}
     fields: {level: 8, enables_pax: 1, intro_year: 2023}
 
   - id: Rail-Eden
@@ -125,6 +138,7 @@ objects:
     generate: {model: rail_eden}
     name_en: "Praha-Eden canopy (light grey)"
     name_cs: "Praha-Eden, přístřešek (světle šedý)"
+    card: {name: "Praha-Eden", place: "Praha", Roof: "Canopy"}
     fields: {level: 8, enables_pax: 1, intro_year: 2020}
 
   # --- the uncovered parts of the same platforms (owner, 2026-12-22): roofs end
@@ -134,6 +148,7 @@ objects:
     generate: {model: rail_hln_open}
     name_en: "Praha hl.n. platform, uncovered"
     name_cs: "Praha hl.n., nekryté nástupiště"
+    card: {name: "Praha hl.n.", place: "Praha", Roof: "No roof"}
     fields: {level: 6, enables_pax: 1, intro_year: 1871}
 
   - id: Rail-Masarykovo-Open
@@ -141,6 +156,7 @@ objects:
     generate: {model: rail_masarykovo_open}
     name_en: "Masarykovo nádraží platform, uncovered"
     name_cs: "Masarykovo nádraží, nekryté nástupiště"
+    card: {name: "Praha Masarykovo n.", place: "Praha", Roof: "No roof"}
     fields: {level: 6, enables_pax: 1, intro_year: 1862}
 
   - id: Rail-Bubny-Open
@@ -148,6 +164,7 @@ objects:
     generate: {model: rail_bubny_open}
     name_en: "Praha-Bubny platform, uncovered"
     name_cs: "Praha-Bubny, nekryté nástupiště"
+    card: {name: "Praha-Bubny", place: "Praha", Roof: "No roof"}
     fields: {level: 6, enables_pax: 1, intro_year: 2025}
 
   - id: Rail-ZahradniMesto-Open
@@ -155,6 +172,7 @@ objects:
     generate: {model: rail_zahradni_mesto_open}
     name_en: "Praha-Zahradní Město platform, uncovered"
     name_cs: "Praha-Zahradní Město, nekryté nástupiště"
+    card: {name: "Praha-Zahradní Město", place: "Praha", Roof: "No roof"}
     fields: {level: 6, enables_pax: 1, intro_year: 2021}
 
   - id: Rail-Holesovice-Open
@@ -162,6 +180,7 @@ objects:
     generate: {model: rail_holesovice_open}
     name_en: "Praha-Holešovice platform, uncovered"
     name_cs: "Praha-Holešovice, nekryté nástupiště"
+    card: {name: "Praha-Holešovice", place: "Praha", Roof: "No roof"}
     fields: {level: 6, enables_pax: 1, intro_year: 1985}
 
   - id: Rail-Smichov-Open
@@ -169,6 +188,7 @@ objects:
     generate: {model: rail_smichov_open}
     name_en: "Praha-Smíchov platform, uncovered"
     name_cs: "Praha-Smíchov, nekryté nástupiště"
+    card: {name: "Praha-Smíchov", place: "Praha", Roof: "No roof"}
     fields: {level: 6, enables_pax: 1, intro_year: 2026}
 
   - id: Rail-Vystaviste-Open
@@ -176,6 +196,7 @@ objects:
     generate: {model: rail_vystaviste_open}
     name_en: "Praha-Výstaviště platform, uncovered"
     name_cs: "Praha-Výstaviště, nekryté nástupiště"
+    card: {name: "Praha-Výstaviště", place: "Praha", Roof: "No roof"}
     fields: {level: 6, enables_pax: 1, intro_year: 2025}
 
   - id: Rail-Vysocany-Open
@@ -183,6 +204,7 @@ objects:
     generate: {model: rail_vysocany_open}
     name_en: "Praha-Vysočany platform, uncovered"
     name_cs: "Praha-Vysočany, nekryté nástupiště"
+    card: {name: "Praha-Vysočany", place: "Praha", Roof: "No roof"}
     fields: {level: 6, enables_pax: 1, intro_year: 2023}
 
   - id: Rail-Radotin-Open
@@ -190,6 +212,7 @@ objects:
     generate: {model: rail_radotin_open}
     name_en: "Praha-Radotín platform, uncovered"
     name_cs: "Praha-Radotín, nekryté nástupiště"
+    card: {name: "Praha-Radotín", place: "Praha", Roof: "No roof"}
     fields: {level: 6, enables_pax: 1, intro_year: 2023}
 
   - id: Rail-Eden-Open
@@ -197,4 +220,5 @@ objects:
     generate: {model: rail_eden_open}
     name_en: "Praha-Eden platform, uncovered"
     name_cs: "Praha-Eden, nekryté nástupiště"
+    card: {name: "Praha-Eden", place: "Praha", Roof: "No roof"}
     fields: {level: 6, enables_pax: 1, intro_year: 2020}

@@ -27,6 +27,7 @@ objects:
     generate: {layover: 3}
     name_en: "Bus layover bays (dead end)"
     name_cs: "Odstavná stání autobusů (slepá)"
+    card: {name: "Bus layover bays", Bays: "Dead end"}
     fields: {layover: 3, level: 1, enables_pax: 0, enables_post: 0, enables_ware: 0, intro_year: 1950}
 
   - id: BusLayover-OneSide
@@ -35,6 +36,7 @@ objects:
     generate: {layover: 1}
     name_en: "Bus layover bays (one side)"
     name_cs: "Odstavná stání autobusů (jednostranná)"
+    card: {name: "Bus layover bays", Bays: "Bays on one side"}
     fields: {layover: 1, level: 1, enables_pax: 0, enables_post: 0, enables_ware: 0, intro_year: 1950}
 
   - id: BusLayover-BothSides
@@ -43,4 +45,5 @@ objects:
     generate: {layover: 2}
     name_en: "Bus layover bays (both sides)"
     name_cs: "Odstavná stání autobusů (oboustranná)"
+    card: {name: "Bus layover bays", Bays: "Bays on both sides"}
     fields: {layover: 2, level: 1, enables_pax: 0, enables_post: 0, enables_ware: 0, intro_year: 1950}

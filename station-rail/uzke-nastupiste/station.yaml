@@ -32,6 +32,7 @@ objects:
     generate: {style: deska}
     name_en: "Narrow platform (concrete slabs)"
     name_cs: "Úzké nástupiště (betonové desky)"
+    card: {name: "Narrow platform", Surface: "Slabs", Track crossing: "No crossing"}
     fields: {level: 1, enables_pax: 1, intro_year: 1960}
 
   - id: UzkeNastupiste-deska-prechod
@@ -39,6 +40,7 @@ objects:
     generate: {style: deska, crossing: beton}
     name_en: "Narrow platform with track crossing (concrete slabs)"
     name_cs: "Úzké nástupiště s přechodem (betonové desky)"
+    card: {name: "Narrow platform", Surface: "Slabs", Track crossing: "With a crossing"}
     fields: {level: 1, enables_pax: 1, intro_year: 1960}
 
   - id: UzkeNastupiste-deska-prechod-konec
@@ -46,6 +48,7 @@ objects:
     generate: {style: deska, crossing: beton, crossing_end: true}
     name_en: "Narrow platform, end of track crossing (concrete slabs)"
     name_cs: "Úzké nástupiště, konec přechodu (betonové desky)"
+    card: {name: "Narrow platform", Surface: "Slabs", Track crossing: "End of the crossing"}
     fields: {level: 1, enables_pax: 1, intro_year: 1960}
 
   # --- modernised: interlocking pavers, tactile strip, rubber panel crossings ---
@@ -54,6 +57,7 @@ objects:
     generate: {style: dlazba}
     name_en: "Narrow platform (paving blocks)"
     name_cs: "Úzké nástupiště (zámková dlažba)"
+    card: {name: "Narrow platform", Surface: "Paving", Track crossing: "No crossing"}
     fields: {level: 1, enables_pax: 1, intro_year: 1995}
 
   - id: UzkeNastupiste-dlazba-prechod
@@ -61,6 +65,7 @@ objects:
     generate: {style: dlazba, crossing: pryz}
     name_en: "Narrow platform with track crossing (paving blocks)"
     name_cs: "Úzké nástupiště s přechodem (zámková dlažba)"
+    card: {name: "Narrow platform", Surface: "Paving", Track crossing: "With a crossing"}
     fields: {level: 1, enables_pax: 1, intro_year: 1995}
 
   - id: UzkeNastupiste-dlazba-prechod-konec
@@ -68,6 +73,7 @@ objects:
     generate: {style: dlazba, crossing: pryz, crossing_end: true}
     name_en: "Narrow platform, end of track crossing (paving blocks)"
     name_cs: "Úzké nástupiště, konec přechodu (zámková dlažba)"
+    card: {name: "Narrow platform", Surface: "Paving", Track crossing: "End of the crossing"}
     fields: {level: 1, enables_pax: 1, intro_year: 1995}
 
   # --- older: Sudop concrete edge blocks, gravel surface, wooden crossings ---
@@ -76,6 +82,7 @@ objects:
     generate: {style: sudop}
     name_en: "Narrow platform (gravel, Sudop edge)"
     name_cs: "Úzké nástupiště (sypané, hrana Sudop)"
+    card: {name: "Narrow platform", Surface: "Gravel, Sudop edge", Track crossing: "No crossing"}
     fields: {level: 1, enables_pax: 1, intro_year: 1950}
 
   - id: UzkeNastupiste-sudop-prechod
@@ -83,6 +90,7 @@ objects:
     generate: {style: sudop, crossing: drevo}
     name_en: "Narrow platform with track crossing (gravel, Sudop edge)"
     name_cs: "Úzké nástupiště s přechodem (sypané, hrana Sudop)"
+    card: {name: "Narrow platform", Surface: "Gravel, Sudop edge", Track crossing: "With a crossing"}
     fields: {level: 1, enables_pax: 1, intro_year: 1950}
 
   - id: UzkeNastupiste-sudop-prechod-konec
@@ -90,6 +98,7 @@ objects:
     generate: {style: sudop, crossing: drevo, crossing_end: true}
     name_en: "Narrow platform, end of track crossing (gravel, Sudop edge)"
     name_cs: "Úzké nástupiště, konec přechodu (sypané, hrana Sudop)"
+    card: {name: "Narrow platform", Surface: "Gravel, Sudop edge", Track crossing: "End of the crossing"}
     fields: {level: 1, enables_pax: 1, intro_year: 1950}
 
   # --- crossing only: for tracks without a platform on that tile ---
@@ -98,6 +107,7 @@ objects:
     generate: {crossing: beton, platform: false}
     name_en: "Track crossing (concrete panels)"
     name_cs: "Přechod přes koleje (betonové panely)"
+    card: {name: "Passenger crossing over the track", Surface: "Concrete panels"}
     fields: {level: 1, enables_pax: 1, intro_year: 1960}
 
   - id: Prechod-pryz
@@ -105,6 +115,7 @@ objects:
     generate: {crossing: pryz, platform: false}
     name_en: "Track crossing (rubber panels)"
     name_cs: "Přechod přes koleje (pryžové panely)"
+    card: {name: "Passenger crossing over the track", Surface: "Rubber panels"}
     fields: {level: 1, enables_pax: 1, intro_year: 1995}
 
   - id: Prechod-drevo
@@ -112,4 +123,5 @@ objects:
     generate: {crossing: drevo, platform: false}
     name_en: "Track crossing (wooden planks)"
     name_cs: "Přechod přes koleje (dřevěné fošny)"
+    card: {name: "Passenger crossing over the track", Surface: "Wooden planks"}
     fields: {level: 1, enables_pax: 1, intro_year: 1900}

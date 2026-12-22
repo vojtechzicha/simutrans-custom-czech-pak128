@@ -24,6 +24,7 @@ objects:
     generate: {model: jmk_hodonin_bus, side: L}
     name_en: "Hodonín bus station (turquoise steel), far kerb"
     name_cs: "Hodonín, autobusové nádraží (tyrkysová ocel), vzdálenější hrana"
+    card: {name: "Hodonín bus station", place: "Jihomoravský kraj", Side: "Left side"}
     fields: {level: 3, enables_pax: 1, intro_year: 1985}
 
   - id: Bus-Hodonin-P
@@ -32,6 +33,7 @@ objects:
     generate: {model: jmk_hodonin_bus, side: P}
     name_en: "Hodonín bus station (turquoise steel), near kerb"
     name_cs: "Hodonín, autobusové nádraží (tyrkysová ocel), bližší hrana"
+    card: {name: "Hodonín bus station", place: "Jihomoravský kraj", Side: "Right side"}
     fields: {level: 3, enables_pax: 1, intro_year: 1985}
 
   - id: Bus-Kyjov-L
@@ -40,6 +42,7 @@ objects:
     generate: {model: jmk_kyjov_bus, side: L}
     name_en: "Kyjov bus station (blue lattice roof), far kerb"
     name_cs: "Kyjov, autobusové nádraží (modrá příhradová střecha), vzdálenější hrana"
+    card: {name: "Kyjov bus station", place: "Jihomoravský kraj", Side: "Left side"}
     fields: {level: 3, enables_pax: 1, intro_year: 1990}
 
   - id: Bus-Kyjov-P
@@ -48,6 +51,7 @@ objects:
     generate: {model: jmk_kyjov_bus, side: P}
     name_en: "Kyjov bus station (blue lattice roof), near kerb"
     name_cs: "Kyjov, autobusové nádraží (modrá příhradová střecha), bližší hrana"
+    card: {name: "Kyjov bus station", place: "Jihomoravský kraj", Side: "Right side"}
     fields: {level: 3, enables_pax: 1, intro_year: 1990}
 
   - id: Bus-Breclav-L
@@ -56,6 +60,7 @@ objects:
     generate: {model: jmk_breclav_bus, side: L}
     name_en: "Břeclav bus station (glass roof), far kerb"
     name_cs: "Břeclav, autobusové nádraží (skleněná střecha), vzdálenější hrana"
+    card: {name: "Břeclav bus station", place: "Jihomoravský kraj", Side: "Left side"}
     fields: {level: 3, enables_pax: 1, intro_year: 2010}
 
   - id: Bus-Breclav-P
@@ -64,6 +69,7 @@ objects:
     generate: {model: jmk_breclav_bus, side: P}
     name_en: "Břeclav bus station (glass roof), near kerb"
     name_cs: "Břeclav, autobusové nádraží (skleněná střecha), bližší hrana"
+    card: {name: "Břeclav bus station", place: "Jihomoravský kraj", Side: "Right side"}
     fields: {level: 3, enables_pax: 1, intro_year: 2010}
 
   - id: Bus-Znojmo-L
@@ -72,6 +78,7 @@ objects:
     generate: {model: jmk_znojmo_bus, side: L}
     name_en: "Znojmo bus station (white sheet roof), far kerb"
     name_cs: "Znojmo, autobusové nádraží (bílá plechová střecha), vzdálenější hrana"
+    card: {name: "Znojmo bus station", place: "Jihomoravský kraj", Side: "Left side"}
     fields: {level: 3, enables_pax: 1, intro_year: 2009}
 
   - id: Bus-Znojmo-P
@@ -80,4 +87,5 @@ objects:
     generate: {model: jmk_znojmo_bus, side: P}
     name_en: "Znojmo bus station (white sheet roof), near kerb"
     name_cs: "Znojmo, autobusové nádraží (bílá plechová střecha), bližší hrana"
+    card: {name: "Znojmo bus station", place: "Jihomoravský kraj", Side: "Right side"}
     fields: {level: 3, enables_pax: 1, intro_year: 2009}

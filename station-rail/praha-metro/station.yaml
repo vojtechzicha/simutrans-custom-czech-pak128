@@ -31,6 +31,7 @@ objects:
     generate: {model: strizkov, stretch: 1.5}
     name_en: "Metro station Střížkov (glass hall, side platforms)"
     name_cs: "Stanice metra Střížkov (skleněná hala, boční nástupiště)"
+    card: {name: "Metro Střížkov", place: "Praha"}
     fields: {level: 8, enables_pax: 1, intro_year: 2008}
 
   - id: Metro-RajskaZahrada
@@ -38,6 +39,7 @@ objects:
     generate: {model: rajska_zahrada, stretch: 1.2}
     name_en: "Metro station Rajská zahrada (blue glass vault, side platforms)"
     name_cs: "Stanice metra Rajská zahrada (modrá skleněná klenba, boční nástupiště)"
+    card: {name: "Metro Rajská zahrada", place: "Praha"}
     fields: {level: 8, enables_pax: 1, intro_year: 1998}
 
   - id: Metro-NemocniceMotol
@@ -45,6 +47,7 @@ objects:
     generate: {model: nemocnice_motol}
     name_en: "Metro station Nemocnice Motol (glass vault, side platforms)"
     name_cs: "Stanice metra Nemocnice Motol (skleněná klenba, boční nástupiště)"
+    card: {name: "Metro Nemocnice Motol", place: "Praha"}
     fields: {level: 8, enables_pax: 1, intro_year: 2015}
 
   - id: Metro-CernyMost
@@ -52,6 +55,7 @@ objects:
     generate: {model: cerny_most, stretch: 1.5}
     name_en: "Metro station Černý Most (closed hall, side platforms)"
     name_cs: "Stanice metra Černý Most (uzavřená hala, boční nástupiště)"
+    card: {name: "Metro Černý Most", place: "Praha"}
     fields: {level: 8, enables_pax: 1, intro_year: 1998}
 
   - id: Metro-Luka
@@ -59,6 +63,7 @@ objects:
     generate: {model: luka}
     name_en: "Metro station Luka (low hall, island platform)"
     name_cs: "Stanice metra Luka (nízká hala, ostrovní nástupiště)"
+    card: {name: "Metro Luka", place: "Praha"}
     fields: {level: 8, enables_pax: 1, intro_year: 1994}
 
   - id: Metro-DepoHostivar
@@ -66,4 +71,5 @@ objects:
     generate: {model: depo_hostivar, stretch: 1.7}
     name_en: "Metro station Depo Hostivař (depot hall, island platform)"
     name_cs: "Stanice metra Depo Hostivař (hala depa, ostrovní nástupiště)"
+    card: {name: "Metro Depo Hostivař", place: "Praha"}
     fields: {level: 8, enables_pax: 1, intro_year: 2006}

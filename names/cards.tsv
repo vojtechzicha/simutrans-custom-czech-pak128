@@ -1,0 +1,833 @@
+# Cards of the Build window for the objects of other authors (pak128.cs, CZR, …): object, card,
+# place, then switch=value fields. Card names, switches and values are English; their Czech is
+# in words.tsv. The VZ objects carry theirs in their yaml (`card:`). Format and rules:
+# CLAUDE.md, "Names and Build window cards".
+1950AirDepot	Concrete hangar	
+1990AirDepot	Modern hangar	
+1940AirDepot	Sheet metal hangar	
+1920_AirDepot	Simple hangar	
+1930AirDepot	Wooden hangar	
+AirStop_AirportBlg	Aircraft loading area	
+airport_oneway	One-way runway sign	
+air_one-way	One-way taxiway	
+PostOffice1920_AirportBlg	Airmail building of 1920	
+Airport1930PostOffice	Airmail office of 1930	
+LuftPost1950_AirportBlg	Airport post office of 1950	
+Tower1920_AirportBlg	Airport tower of 1920	
+special_ALSF-2_DT_stop	Approach lights (ALSF-2)	
+special_PAPI_stop	Approach lights (PAPI)	
+DecoTerminalBuildingEntrance	Art deco terminal		Part=Entrance
+DecoTerminalBuildingTower	Art deco terminal		Part=Tower
+Tower1950_AirportBlg	Control tower of 1950	
+Very_Big_Terminal	Gigantic terminal hall (3x3)	
+ControlTowerModern	Glazed control tower	
+Airport1990_Big_PostOffice	International mail terminal	
+Airport1990_Big_AirportBlg	Large modern passenger terminal	
+BigTerminal1930_AirportBlg	Large passenger terminal of 1930	
+BigTerminal1950_AirportBlg_S	Large passenger terminal of 1950	
+Airport1990_PostOffice	Modern airmail office	
+Airport1990_Entrance_AirportBlg	Modern airport entrance	
+Tower1990_AirportBlg	Modern airport tower	
+Airport1990_Warehouse	Modern cargo terminal	
+Airport1990_Gates_AirportBlg	Modern gate	
+TerminalModernBuilding	Modern terminal building		Part=Main building
+TerminalModernBuildingEntrance	Modern terminal building		Part=Entrance
+Airport1920_AirportBlg	Passenger terminal of 1920	
+Radar3	Radar	
+Airport1990_Small_PostOffice	Regional mail terminal	
+Tower1930_AirportBlg	Small control tower of 1930	
+Airport1990_Small_AirportBlg	Small modern passenger terminal	
+Terminal1930_AirportBlg	Small terminal hall		Era=1930
+Terminal1950_AirportBlg_S	Small terminal hall		Era=1950
+1950sTerminalBuilding	Terminal of the 1950s		Part=Main building
+1950sTerminalBuildingEntrance	Terminal of the 1950s		Part=Entrance
+special_wingbar-r_stop	Wing bar lights	
+JetwayApron	Apron with jet bridges	
+BasicApron	Basic apron	
+modern_runway-extMrkLgt	Runway markings and lights	
+old_runway	Grass runway	
+old_taxiway	Grass taxiway	
+runway_modern	Modern runway	
+air_movement_area	Tarmac taxiway	
+ramp_tile_high	Access ramp	
+BulkGoodsBunker	Bulk goods bunker	
+Bulk_StationBlg	Bulk goods store	
+CarYard	Car yard	
+container_crane_span	Container crane		Size=Large
+containercrane	Container crane		Size=Small
+Avila_Warehouse_StationBlg	Freight warehouse	
+Gas_StationBlg	Gas tank	
+Goods_StationBlg	Goods store	
+GoodsWarehouseModern	Goods warehouse		Era=Modern
+GoodsWarehouseOld	Goods warehouse		Era=Old times
+FluidStorageStation	Liquid storage station	
+Fluid_StationBlg	Liquid tank	
+LivestockPen	Livestock pen	
+Modern_Warehouse	Modern warehouse		Size=Small
+modern_warehouse_big	Modern warehouse		Size=Large
+plain_tile_high	Raised empty tile	
+Car_StationBlg	Station car park	
+orange_ground	Orange tiled ground	
+SNFOS_building_arrow_dark	SNFOS arrow tower		Look=Dark
+SNFOS_bulding_arrow_light	SNFOS arrow tower		Look=Light
+SNFOS_glass_curved-roof_high	SNFOS curved glass roof		Size=High
+SNFOS_glass_curved-roof_small	SNFOS curved glass roof		Size=Small
+SNFOS_glass_roof_high	SNFOS flat glass roof		Size=High
+SNFOS_glass_roof_medium	SNFOS flat glass roof		Size=Medium
+SNFOS_glass_roof_small	SNFOS flat glass roof		Size=Small
+SNFOS_glass_corridor	SNFOS glass corridor	
+SNFOS_glass_hall_high_front	SNFOS glass hall		Size=High	Part=Front side
+SNFOS_glass_hall_medium_back	SNFOS glass hall		Size=Medium	Part=Back side
+SNFOS_glass_hall_medium_front	SNFOS glass hall		Size=Medium	Part=Front side
+SNFOS_glass_hall_slope_front	SNFOS glass hall		Size=Sloping	Part=Front side
+SNFOS_glass_hall_small_back	SNFOS glass hall		Size=Small	Part=Back side
+SNFOS_glass_hall_small_front	SNFOS glass hall		Size=Small	Part=Front side
+SNFOS_hall_glass_high_back	SNFOS glass hall		Size=High	Part=Back side
+SNFOS_hall_glass_slope_back	SNFOS glass hall		Size=Sloping	Part=Back side
+SNFOS_hall1_corner	SNFOS hall 1		Part=Corner
+SNFOS_hall1_door	SNFOS hall 1		Part=Door
+SNFOS_hall1_front	SNFOS hall 1		Part=Front side
+SNFOS_hall2_corner	SNFOS hall 2		Part=Corner
+SNFOS_hall2_door	SNFOS hall 2		Part=Door
+SNFOS_hall2_front	SNFOS hall 2		Part=Front side
+SNFOS_hall3_corner	SNFOS hall 3		Part=Corner
+SNFOS_hall3_door	SNFOS hall 3		Part=Door
+SNFOS_hall3_front	SNFOS hall 3		Part=Front side
+SNFOS_hall4_corner	SNFOS hall 4		Part=Corner
+SNFOS_hall4_door	SNFOS hall 4		Part=Door
+SNFOS_hall4_front	SNFOS hall 4		Part=Front side
+SNFOS_hall_wall_3	SNFOS hall wall		Look=Light
+SNFOS_hall_wall_4	SNFOS hall wall		Look=Dark
+SNFOS_hall_back	SNFOS hall, closed back	
+SNFOS_hall_back_glass	SNFOS hall, glass back	
+SNFOS_building_square-column	SNFOS square tower	
+ModernPostOffice	Modern post office		Size=Small
+ModernPostOfficeLarge	Modern post office		Size=Large
+OldPostOffice	Old post office with a shop front	
+PostOffice	Post office villa		Size=Small
+PostOfficeOldLarge	Post office villa		Size=Large
+Posta_Mala	Small post office	
+magnetic_depot_SNFOS_2003	SNFOS maglev depot	
+GoodsPlatformMaglevCrane	Maglev goods platform		Look=Goods crane
+GoodsPlatformMaglevStop	Maglev goods platform		Look=Open platform
+GoodsPlatformMaglevWarehouse	Maglev goods platform		Look=Warehouse
+SNFOS_station_couverte1	SNFOS maglev platform		Roof=Canopy 1	Side=One side
+SNFOS_station_couverte1_double	SNFOS maglev platform		Roof=Canopy 1	Side=Both sides
+SNFOS_station_couverte2	SNFOS maglev platform		Roof=Canopy 2	Side=One side
+SNFOS_station_couverte3	SNFOS maglev platform		Roof=Canopy 3	Side=One side
+SNFOS_station_couverte4	SNFOS maglev platform		Roof=Canopy 4	Side=One side
+SNFOS_station_couverte5	SNFOS maglev platform		Roof=Canopy 5	Side=One side
+SNFOS_station_couverte5_double	SNFOS maglev platform		Roof=Canopy 5	Side=Both sides
+SNFOS_station_couverte6	SNFOS maglev platform		Roof=Canopy 6	Side=One side
+SNFOS_station_couverte7	SNFOS maglev platform		Roof=Canopy 7	Side=One side
+SNFOS_station_couverte7_double	SNFOS maglev platform		Roof=Canopy 7	Side=Both sides
+SNFOS_station_couverte8	SNFOS maglev platform		Roof=Canopy 8	Side=One side
+SNFOS_station_simple	SNFOS maglev platform		Roof=No roof	Side=One side
+SNFOS_station_simple_double	SNFOS maglev platform		Roof=No roof	Side=Both sides
+Metro_N_M1	Underground maglev station		Use=For freight	Look=Look 1
+Metro_N_M2	Underground maglev station		Use=For freight	Look=Look 2
+Metro_N_M3	Underground maglev station		Use=For freight	Look=Look 3
+Metro_N_M4	Underground maglev station		Use=For freight	Look=Look 4
+Metro_N_M5	Underground maglev station		Use=For freight	Look=Look 5
+ConcretePlatformBuildingMaglevStop	Maglev concrete platform		Roof=Shelters
+ConcretePlatformMaglevStop	Maglev concrete platform		Roof=No roof
+ConcretePlatformOverallMaglevStop	Maglev concrete platform		Roof=Whole platform
+Metro_CP_M1	Underground maglev station		Use=For passengers	Look=Look 1
+Metro_CP_M2	Underground maglev station		Use=For passengers	Look=Look 2
+Metro_CP_M3	Underground maglev station		Use=For passengers	Look=Look 3
+Metro_CP_M4	Underground maglev station		Use=For passengers	Look=Look 4
+Metro_CP_M5	Underground maglev station		Use=For passengers	Look=Look 5
+AMT	AMT maglev track	
+AMT_ConnectionBridge	AMT maglev track		Variant=Connecting bridge
+AMT_bridge	AMT maglev track		Variant=Standard
+AMT_elevated	AMT maglev track		Pillars=Plain pillars
+AMT_elevated_nopillars	AMT maglev track		Pillars=No pillars
+AMT_elevated_realistic_pillars	AMT maglev track		Pillars=Realistic pillars
+AMT_tunnel_1	AMT maglev track		Look=Look 1
+AMT_tunnel_2	AMT maglev track		Look=Look 2
+AMT_tunnel_3	AMT maglev track		Look=Look 3
+MLM-EL_track	MLM maglev track		Pillars=Plain pillars
+MLM_Bridge	MLM maglev track		Variant=Standard
+MLM_ConnectionBridge	MLM maglev track		Variant=Connecting bridge
+MLM_elevated_no_pillars	MLM maglev track		Pillars=No pillars
+MLM_elevated_realistic_pillars	MLM maglev track		Pillars=Realistic pillars
+MLM_track_normal	MLM maglev track	
+MLM_tunnel_1	MLM maglev track		Look=Look 1
+MLM_tunnel_2	MLM maglev track		Look=Look 2
+MLM_tunnel_3	MLM maglev track		Look=Look 3
+Najezd550_BezPiliru	Maglev approach ramp 550 km/h		Pillars=No pillars
+Najezd550_SPiliri	Maglev approach ramp 550 km/h		Pillars=With pillars
+Most550	Maglev track 550 km/h		Variant=Standard
+Trat550_NadzemniBezPiliru	Maglev track 550 km/h		Pillars=No pillars
+Trat550_NadzemniPilire	Maglev track 550 km/h		Pillars=With pillars
+Trat550_Zakladni	Maglev track 550 km/h	
+TR_ConnectionBridge	Transrapid track		Variant=Connecting bridge
+TR_bridge	Transrapid track		Variant=Standard
+TR_tunnel_1	Transrapid track		Look=Look 1
+TR_tunnel_2	Transrapid track		Look=Look 2
+TR_tunnel_3	Transrapid track		Look=Look 3
+TransRapid	Transrapid track	
+TransRapid_elevated	Transrapid track		Pillars=Plain pillars
+TransRapid_elevated_no_pillars	Transrapid track		Pillars=No pillars
+TransRapid_elevated_realistic_pillars	Transrapid track		Pillars=Realistic pillars
+MonorailDepot	Monorail depot	
+choose_signal_monorail	Monorail choose signal	
+preSignal_Monorail	Monorail distant signal	
+end_of_choose_monorail	Monorail end of choosing	
+long_signal_monorail	Monorail long block signal	
+one_way_signal_monorail	Monorail one-way signal	
+prioritySignal_Monorail	Monorail priority signal	
+Signal_Monorail	Monorail signal	
+MonorailFoundation	Monorail foundation	
+Suspended_Monorail_Bahnhof_Modern	Suspended monorail stop	
+Metro_CP_J1	Underground monorail station		Use=For passengers	Look=Look 1
+Metro_CP_J2	Underground monorail station		Use=For passengers	Look=Look 2
+Metro_CP_J3	Underground monorail station		Use=For passengers	Look=Look 3
+Metro_CP_J4	Underground monorail station		Use=For passengers	Look=Look 4
+Metro_CP_J5	Underground monorail station		Use=For passengers	Look=Look 5
+Schwebebahn_p_bridge	Suspended monorail	
+Schwebebahn_p_ground	Suspended monorail	
+Suspended_Monorail_Track	Suspended monorail	
+BulkLoadingModernNarrow	Narrow gauge bulk loading		Era=Modern
+BulkLoadingOldNarrow	Narrow gauge bulk loading		Era=Old times
+GoodsShedModernNarrow	Narrow gauge goods shed		Era=Modern
+GoodsShedOldNarrow	Narrow gauge goods shed		Era=Old times
+GoodsSidingCraneNarrow	Narrow gauge goods siding		Crane=With a crane
+GoodsSidingNarrow	Narrow gauge goods siding		Crane=Without a crane
+Narrow_ChooseSignals_right	Narrow gauge choose signal	
+Narrow_PreSignals_Right	Narrow gauge distant signal	
+Narrow_PreSignals_Choose	Narrow gauge distant signal with choice	
+Narrow_EndOfChooseSignals_Right	Narrow gauge end of choosing		Size=Large
+Narrow_EndOfChooseSignals_Small	Narrow gauge end of choosing		Size=Small
+NarrowGate	Narrow gauge gate	
+Narrow_LongSignals_Right	Narrow gauge long block signal	
+Narrow_Signals_Right	Narrow gauge main signal	
+Narrow_OneWaySignals_Right	Narrow gauge one-way signal	
+CS_StationBuilding_mala_stanice_se_skladistem	Small narrow gauge station with a goods shed	
+BrickPlatformBuildingTrainStopNarrow	Narrow gauge brick platform		Roof=Shelters
+BrickPlatformOverallTrainStopNarrow	Narrow gauge brick platform		Roof=Whole platform
+BrickPlatformTrainStopNarrow	Narrow gauge brick platform		Roof=No roof
+viadukt_uzka	Narrow gauge viaduct		Drawing=Drawing A
+viadukt_uzka_2	Narrow gauge viaduct		Drawing=Drawing B
+PowerBridge	High-voltage line	
+PowerTunnel	High-voltage line	
+Powerline	High-voltage line	
+cs_depicko	Small Czech engine shed	
+TrainDepot	Train depot	
+Depot_train_1936	Train depot of 1936	
+Asfaltova_nakladaci_rampa	Asphalt loading ramp	
+Asfaltove_kryte_nastupiste_se_sluzebnim_prejezdem	Asphalt platform		Roof=Canopy	Variant=Service crossing
+Asfaltove_nastupiste_se_sluzebnim_prejezdem	Asphalt platform		Roof=No roof	Variant=Service crossing
+BulkLoadingModern	Bulk loading		Era=Modern
+BulkLoadingOld	Bulk loading		Era=Old times
+CoalTrainStop	Coal station	
+Container1TrainStop	Container station		Size=Small
+Container2TrainStop	Container station		Size=Large
+FreightTrainStop	Freight train stop	
+GoodsShedModern	Goods shed		Era=Modern
+GoodsShedOld	Goods shed		Era=Old times
+GoodsSiding	Goods siding		Crane=Without a crane
+GoodsSidingCrane	Goods siding		Crane=With a crane
+SNFOS_trainstation_simple	SNFOS platform		Roof=No roof	Side=One side
+SNFOS_trainstation_simple_double	SNFOS platform		Roof=No roof	Side=Both sides
+OpenTrainStop	Simple platform	
+Metro_N_Z1	Underground metro station		Use=For freight	Look=Look 1
+Metro_N_Z2	Underground metro station		Use=For freight	Look=Look 2
+Metro_N_Z3	Underground metro station		Use=For freight	Look=Look 3
+Metro_N_Z4	Underground metro station		Use=For freight	Look=Look 4
+Metro_N_Z5	Underground metro station		Use=For freight	Look=Look 5
+classic_metal_mesh_catenary	Catenary on lattice masts	
+ogive_midi_catenary	Catenary on pointed arches	
+steel_gantry_catenary	Catenary on steel gantries	
+wood_gantry_catenary	Catenary on wooden gantries	
+classic_catenary	Classic catenary	
+VZ_no_elec	End of the wire (sign)	
+grey_type_catenary	Grey catenary	
+highspeed_catenary	High-speed catenary	
+curved_pylon_lgv	High-speed catenary, curved masts	
+overhead_feeding_rail	Overhead conductor rail	
+elec_standard_single_L	Standard catenary mast		Side=Left side
+elec_standard_single_P	Standard catenary mast		Side=Right side
+plastic_covered_third_rail	Third rail		Cover=Plastic cover
+third_rail	Third rail		Cover=Uncovered
+wood_covered_third_rail	Third rail		Cover=Wooden cover
+Asfaltove_kryte_nastupiste	Asphalt platform		Roof=Canopy	Variant=Standard
+Asfaltove_male_nastupiste	Asphalt platform		Roof=No roof	Variant=Low
+Asfaltove_nastupiste	Asphalt platform		Roof=No roof	Variant=Standard
+train_big_station_early_ext	Basic platform		Roof=Hall	Era=Early
+train_big_station_modern_ext	Basic platform		Roof=Hall	Era=Modern
+train_big_station_modern_int	Basic platform		Roof=Inner hall	Era=Modern
+train_flat_station_early	Basic platform		Roof=Flat canopy	Era=Early
+train_flat_station_modern	Basic platform		Roof=Flat canopy	Era=Modern
+train_platform_early	Basic platform		Roof=No roof	Era=Early
+train_platform_med	Basic platform		Roof=No roof	Era=Classic
+train_platform_modern	Basic platform		Roof=No roof	Era=Modern
+train_small_station_early	Basic platform		Roof=Shelters	Era=Early
+train_small_station_med	Basic platform		Roof=Shelters	Era=Classic
+train_small_station_modern	Basic platform		Roof=Shelters	Era=Modern
+train_station_early	Basic platform		Roof=Canopy	Era=Early
+train_station_modern	Basic platform		Roof=Canopy	Era=Modern
+BrickPlatformBuildingTrainStop	Brick platform		Roof=Shelters
+BrickPlatformOverallTrainStop	Brick platform		Roof=Whole platform
+BrickPlatformTrainStop	Brick platform		Roof=No roof
+ConcretePlatformBuildingTrainStop	Concrete platform		Roof=Shelters
+ConcretePlatformOverallTrainStop	Concrete platform		Roof=Whole platform
+ConcretePlatformTrainStop	Concrete platform		Roof=No roof
+ClosedTrainStop	Fully covered platform	
+ModernTrainStop	Glazed station hall	
+station_03_02	Platform with a fence		Roof=Shelters
+station_03_03	Platform with a fence		Roof=Canopy
+OfficeTrainStop	Platform with buildings	
+SNFOS_trainstation_couverte1	SNFOS platform		Roof=Canopy 1	Side=One side
+SNFOS_trainstation_couverte1_double	SNFOS platform		Roof=Canopy 1	Side=Both sides
+SNFOS_trainstation_couverte2	SNFOS platform		Roof=Canopy 2	Side=One side
+SNFOS_trainstation_couverte3	SNFOS platform		Roof=Canopy 3	Side=One side
+SNFOS_trainstation_couverte4	SNFOS platform		Roof=Canopy 4	Side=One side
+SNFOS_trainstation_couverte5	SNFOS platform		Roof=Canopy 5	Side=One side
+SNFOS_trainstation_couverte5_double	SNFOS platform		Roof=Canopy 5	Side=Both sides
+SNFOS_trainstation_couverte6	SNFOS platform		Roof=Canopy 6	Side=One side
+SNFOS_trainstation_couverte7	SNFOS platform		Roof=Canopy 7	Side=One side
+SNFOS_trainstation_couverte7_double	SNFOS platform		Roof=Canopy 7	Side=Both sides
+SNFOS_trainstation_couverte8	SNFOS platform		Roof=Canopy 8	Side=One side
+TrainStop	Station hall with a glazed front	
+Metro_CP_Z1	Underground metro station		Use=For passengers	Look=Look 1
+Metro_CP_Z2	Underground metro station		Use=For passengers	Look=Look 2
+Metro_CP_Z3	Underground metro station		Use=For passengers	Look=Look 3
+Metro_CP_Z4	Underground metro station		Use=For passengers	Look=Look 4
+Metro_CP_Z5	Underground metro station		Use=For passengers	Look=Look 5
+VillageTrainStop	Village platform	
+WoodenPlatformTrainStop	Wooden platform		Roof=No roof
+woodenPlatformOverallTrainStop	Wooden platform		Roof=Whole platform
+ChooseSignals	Choose platform		Style=Pakset style	Era=Standard
+Classic_ChooseSignals_right	Choose platform		Style=Pakset style	Era=Classic
+Early_ChooseSignals_right	Choose platform		Style=Pakset style	Era=Early
+Mechanic_CSD_ChooseSignal_green	Choose platform		Style=Semaphore	Light colour=Green light
+Mechanic_CSD_ChooseSignal_white	Choose platform		Style=Semaphore	Light colour=White light
+Mechanic_CSD_ChooseSignal_yellow	Choose platform		Style=Semaphore	Light colour=Yellow light
+Modern_ChooseSignals_right	Choose platform		Style=Pakset style	Era=Modern
+Tram_ChooseSignal	Choose platform		Style=Tram
+Classic_preSignals_right	Distant signal		Style=Pakset style	Era=Classic
+Early_preSignals_right	Distant signal		Style=Pakset style	Era=Early
+Mechanic_CSD_PreSignal_green	Distant signal		Style=Semaphore	Railway=ČSD	Light colour=Green light	Aspects=Two aspects
+Mechanic_CSD_PreSignal_yellow	Distant signal		Style=Semaphore	Railway=ČSD	Light colour=Yellow light	Aspects=Two aspects
+Mechanic_CSD_PreSignal_yellow_3aspect	Distant signal		Style=Semaphore	Railway=ČSD	Light colour=Yellow light	Aspects=Three aspects
+Mechanic_DR_PreSignal_yellow	Distant signal		Style=Semaphore	Railway=Deutsche Reichsbahn	Light colour=Yellow light	Aspects=Two aspects
+Mechanic_DR_PreSignal_yellow_3aspect	Distant signal		Style=Semaphore	Railway=Deutsche Reichsbahn	Light colour=Yellow light	Aspects=Three aspects
+Modern_preSignals_right	Distant signal		Style=Pakset style	Era=Modern
+Tram_PreSignal	Distant signal		Style=Tram
+preSignals	Distant signal		Style=Pakset style	Era=Standard
+Tram_DriveBySight	Drive on sight		Style=Tram
+EndOfChooseSignals	End of choosing		Style=Pakset style	Era=Standard
+Modern_EndOfChooseSignals_right	End of choosing		Style=Pakset style	Era=Modern
+Tram_EndOfChooseSignal	End of choosing		Style=Tram
+Classic_LongSignals_right	Long block		Style=Pakset style	Era=Classic
+Early_LongSignals_right	Long block		Style=Pakset style	Era=Early
+LongSignals	Long block		Style=Pakset style	Era=Standard
+Mechanic_CSD_LongSignal_green	Long block		Style=Semaphore	Light colour=Green light	Arms=One arm
+Mechanic_CSD_LongSignal_green_3arm	Long block		Style=Semaphore	Light colour=Green light	Arms=Three arms
+Mechanic_CSD_LongSignal_white_3arm	Long block		Style=Semaphore	Light colour=White light	Arms=Three arms
+Modern_LongSignals_right	Long block		Style=Pakset style	Era=Modern
+Tram_LongSignal	Long block		Style=Tram
+Classic_Signals_right	Main signal		Style=Pakset style	Era=Classic
+Early_Signals_right	Main signal		Style=Pakset style	Era=Early
+Mechanic_CSD_Signal_green	Main signal		Style=Semaphore	Light colour=Green light
+Mechanic_CSD_Signal_white	Main signal		Style=Semaphore	Light colour=White light
+Modern_Signals_right	Main signal		Style=Pakset style	Era=Modern
+Signals	Main signal		Style=Pakset style	Era=Standard
+Tram_Signal	Main signal		Style=Tram
+Modern_OneWaySignals_right	One-way signal		Style=Pakset style	Era=Modern
+OneWaySignals	One-way signal		Style=Pakset style	Era=Standard
+Tram_OneWaySignal	One-way signal		Style=Tram
+ForkPlatformDisplay-Rail	Platform display	
+Classic_prioritySignals_right	Priority signal		Style=Pakset style	Era=Classic
+Early_prioritySignals	Priority signal		Style=Pakset style	Era=Early
+Modern_prioritySignals_right	Priority signal		Style=Pakset style	Era=Modern
+prioritySignals	Priority signal		Style=Pakset style	Era=Standard
+Railgate	Railway gate		Style=Pakset style
+TramGate	Railway gate		Style=Tram
+Mechanic_CSD_Signal_Shunting	Shunting signal		Style=Semaphore
+Mechanic_DR_PreSignal_Station	Station distant signal		Style=Semaphore
+ForkTrackSign-Rail	Track number sign	
+art-deco-underground-station-building	Art deco metro entrance building	
+DecoStationBuildingEntrance	Art deco station entrance	
+CountryStationBuilding	Brick country station	
+Almuthof_StationBlg	Country station	
+Avila_Big_StationBlg	Large passenger building	
+hall_extended_station	Large round station hall	
+ModernStationBuilding	Modern glass station		Part=Main building
+ModernStationBuildingEntrance	Modern glass station		Part=Entrance
+Yerkes-station-building	Red metro entrance building (Yerkes)	
+CSStationBuilding	Small Czech station	
+CSR_StationBuilding_mala_stanice_se_skladistem	Small Czech station with a goods shed	
+ConcreteStationBuildingSmall	Small concrete station	
+Avila_Small_StationBlg	Small passenger building	
+1950sStationBuilding	Station building of the 1950s		Part=Main building
+1950sStationBuildingEntrance	Station building of the 1950s		Part=Entrance
+Control_StationBlg	Station control building	
+StationStoneBuilding	Stone station building	
+CSStationBuilding_16_H	Two-storey Czech station	
+VictorianStation	Victorian station	
+CunnersdorfStopBlg	Village station building	
+StationWoodBuilding	Wooden station building	
+CS_StationBuilding_caslav_nadrazni_budova	Čáslav station building	
+MostLanovy	Cable-stayed bridge	
+rail_track_mothballed	Disused track	
+Trat pro nakladni provoz	Freight line track 85 km/h		Drawing=Drawing B
+trat_85	Freight line track 85 km/h		Drawing=Drawing A
+Trat pro lokalni provoz	Local line track 45 km/h		Drawing=Drawing B
+trat_45	Local line track 45 km/h		Drawing=Drawing A
+Trat pro koridor	Main line track 130 km/h		Drawing=Drawing B
+trat_130	Main line track 130 km/h		Drawing=Drawing A
+rail_track_flat_wooden	Narrow old wooden track	
+rail_track_A_wooden_sleepers	Rail A, wooden sleepers		Drawing=Drawing A
+rail_track_A_wooden_speepers	Rail A, wooden sleepers		Drawing=Drawing B
+rail_track_R65_concrete_sleepers	Rail R65, concrete sleepers		Speed=120 km/h
+rail_track_R65_concrete_speepers	Rail R65, concrete sleepers		Speed=150 km/h
+rail_track_R65_wooden_sleepers	Rail R65, wooden sleepers		Speed=120 km/h
+rail_track_R65_wooden_speepers	Rail R65, wooden sleepers		Speed=150 km/h
+rail_track_S49_concrete_sleepers	Rail S49, concrete sleepers		Speed=120 km/h
+rail_track_S49_wooden_sleepers	Rail S49, wooden sleepers		Speed=120 km/h
+rail_track_T_wooden_sleepers	Rail T, wooden sleepers		Drawing=Drawing A
+rail_track_T_wooden_speepers	Rail T, wooden sleepers		Drawing=Drawing B
+rail_track_UIC60_concrete_sleepers	Rail UIC60, concrete sleepers		Speed=160 km/h
+rail_track_UIC60_concrete_speepers	Rail UIC60, concrete sleepers		Speed=200 km/h
+rail_track_Xa_wooden_sleepers	Rail Xa, wooden sleepers		Drawing=Drawing A
+rail_track_Xa_wooden_speepers	Rail Xa, wooden sleepers		Drawing=Drawing B
+Tunel160	Rail tunnel 160 km/h	
+Zeleznicni vlecka s prazci	Siding 35 km/h		Drawing=Drawing B
+vlecka_35	Siding 35 km/h		Drawing=Drawing A
+Rail_100_Bridge	Track 100 km/h	
+Rail_100_Elevated	Track 100 km/h	
+Rail_100_Tracks	Track 100 km/h	
+Rail_100_Tunnel	Track 100 km/h	
+Rail_120B_Bridge	Track 120 km/h		Drawing=Drawing B
+Rail_120B_Tracks	Track 120 km/h		Drawing=Drawing B
+Rail_120B_Tunnel	Track 120 km/h		Drawing=Drawing B
+Rail_120_Bridge	Track 120 km/h		Drawing=Drawing A
+Rail_120_Elevated	Track 120 km/h		Drawing=Drawing A
+Rail_120_Tracks	Track 120 km/h		Drawing=Drawing A
+Rail_120_Tunnel	Track 120 km/h		Drawing=Drawing A
+Rail_120b_Elevated	Track 120 km/h		Drawing=Drawing B
+Rail_140_Bridge	Track 140 km/h	
+Rail_140_Elevated	Track 140 km/h	
+Rail_140_Tracks	Track 140 km/h	
+Rail_140_Tunnel	Track 140 km/h	
+Rail_160_Bridge	Track 160 km/h	
+Rail_160_Elevated	Track 160 km/h	
+Rail_160_Tracks	Track 160 km/h	
+Rail_160_Tunnel	Track 160 km/h	
+Rail_180_Bridge	Track 180 km/h	
+Rail_180_Elevated	Track 180 km/h	
+Rail_180_Tracks	Track 180 km/h	
+Rail_180_Tunnel	Track 180 km/h	
+Rail_200_Bridge	Track 200 km/h	
+Rail_200_Elevated	Track 200 km/h	
+Rail_200_Tracks	Track 200 km/h	
+Rail_200_Tunnel	Track 200 km/h	
+Rail_240_Bridge	Track 240 km/h	
+Rail_240_Elevated	Track 240 km/h	
+Rail_240_Tracks	Track 240 km/h	
+Rail_240_Tunnel	Track 240 km/h	
+Rail_280_Bridge	Track 280 km/h	
+Rail_280_Elevated	Track 280 km/h	
+Rail_280_Tracks	Track 280 km/h	
+Rail_280_Tunnel	Track 280 km/h	
+Rail_320_Bridge	Track 320 km/h	
+Rail_320_Elevated	Track 320 km/h	
+Rail_320_Tracks	Track 320 km/h	
+Rail_320_Tunnel	Track 320 km/h	
+Rail_400_Bridge	Track 400 km/h	
+Rail_400_Elevated	Track 400 km/h	
+Rail_400_Tracks	Track 400 km/h	
+Rail_400_Tunnel	Track 400 km/h	
+Rail_060B_Bridge	Track 60 km/h		Drawing=Drawing B
+Rail_060_Bridge	Track 60 km/h		Drawing=Drawing A
+Rail_060_Tracks	Track 60 km/h		Drawing=Drawing A
+Rail_060_Tunnel	Track 60 km/h		Drawing=Drawing A
+Rail_60_Elevated	Track 60 km/h		Drawing=Drawing A
+Rail_080B_Bridge	Track 80 km/h		Drawing=Drawing B
+Rail_080B_Tracks	Track 80 km/h		Drawing=Drawing B
+Rail_080B_Tunnel	Track 80 km/h		Drawing=Drawing B
+Rail_080_Bridge	Track 80 km/h		Drawing=Drawing A
+Rail_080_Tracks	Track 80 km/h		Drawing=Drawing A
+Rail_080_Tunnel	Track 80 km/h		Drawing=Drawing A
+Rail_80B_Elevated	Track 80 km/h		Drawing=Drawing B
+Rail_80_Elevated	Track 80 km/h		Drawing=Drawing A
+ModernBusTerminal	Bus terminal hall		Era=Modern
+OldBusTerminal	Bus terminal hall		Era=Old times
+bus_terminus	Glazed bus terminal	
+CarDepot	Car garage	
+roaddepot_1850	Road depot		Era=1850
+roaddepot_1930	Road depot		Era=1930
+roaddepot_1970	Road depot		Era=1970
+roaddepot_2000	Road depot		Era=2000
+Zasobovani	Delivery bay		Look=Yellow lines
+Zasobovani_White	Delivery bay		Look=White lines
+CargoHighStop	Drive-through loading bay	
+CarStop	Fenced loading yard	
+LoadingBay	Kerbside loading bay		Era=Classic
+LoadingBay1852	Kerbside loading bay		Era=Early
+MAIL_schranka_1930	Letter box at the kerb		Side=One side	Era=1930
+MAIL_schranka_1930_double	Letter box at the kerb		Side=Both sides	Era=1930
+MAIL_schranka_1950	Letter box at the kerb		Side=One side	Era=1950
+MAIL_schranka_1950_double	Letter box at the kerb		Side=Both sides	Era=1950
+MAIL_schranka_1965	Letter box at the kerb		Side=One side	Era=1965
+MAIL_schranka_1965_double	Letter box at the kerb		Side=Both sides	Era=1965
+MAIL_schranka_1990	Letter box at the kerb		Side=One side	Era=1990
+MAIL_schranka_1990_double	Letter box at the kerb		Side=Both sides	Era=1990
+TruckStopLarge1844	Lorry loading bay		Size=Large	Era=1844
+TruckStopLarge1920	Lorry loading bay		Size=Large	Era=1920
+TruckStopLarge1969	Lorry loading bay		Size=Large	Era=1969
+TruckStopMedium1750	Lorry loading bay		Size=Medium	Era=1750
+TruckStopMedium1844	Lorry loading bay		Size=Medium	Era=1844
+TruckStopMedium1920	Lorry loading bay		Size=Medium	Era=1920
+TruckStopMedium1969	Lorry loading bay		Size=Medium	Era=1969
+TruckStopSmall1750	Lorry loading bay		Size=Small	Era=1750
+TruckStopSmall1844	Lorry loading bay		Size=Small	Era=1844
+TruckStopSmall1920	Lorry loading bay		Size=Small	Era=1920
+TruckStopSmall1969	Lorry loading bay		Size=Small	Era=1969
+truck_stop	Lorry stop with canopies	
+classic_mailbox	Mail stop with letter boxes	
+elec_trolleybus_free_2000	Trolleybus masts without wire		Era=2000
+elec_trolleybus_plain[1]_1907	Trolleybus wire		Era=1907	Look=With street lamps
+elec_trolleybus_plain[2]_1907	Trolleybus wire		Era=1907	Look=Wooden masts
+elec_trolleybus_plain_1960	Trolleybus wire		Era=1960
+elec_trolleybus_plain_1980	Trolleybus wire		Era=1980
+elec_trolleybus_plain_2000	Trolleybus wire		Era=2000
+trolleybus_catenary	Trolleybus wire, crossed spans	
+CS_asfaltová	Asphalt road	
+city_road	City road	
+silnice_dlazdena_kocici_hlavy	Cobbled road	
+CS_rychlostní	Expressway	
+CS_polní	Field track	
+CS_sterková	Gravel road	
+sidewalk-sidliste-wide	Housing estate pavement		Drawing=Drawing A
+sidewalk-sidliste-wide-f	Housing estate pavement		Drawing=Drawing B
+CS_dálnice	Motorway	
+Highway_110	Motorway 110 km/h	
+Highway_110_Bridge	Motorway 110 km/h	
+Highway_110_Elevated	Motorway 110 km/h	
+Highway_110_Tunnel	Motorway 110 km/h	
+Highway_130	Motorway 130 km/h	
+Highway_130_Bridge	Motorway 130 km/h	
+Highway_130_Elevated	Motorway 130 km/h	
+Highway_130_Tunnel	Motorway 130 km/h	
+Highway_200	Motorway 200 km/h	
+Highway_200_Bridge	Motorway 200 km/h	
+Highway_200_Elevated	Motorway 200 km/h	
+CS_dlážděná	Paved road	
+Road_030	Road 30 km/h	
+road_030_bridge	Road 30 km/h	
+Road_040	Road 40 km/h	
+Road_040_Elevated	Road 40 km/h	
+Road_040_Tunnel	Road 40 km/h	
+road_040_bridge	Road 40 km/h	
+Road_050	Road 50 km/h	
+Road_050_Elevated	Road 50 km/h	
+Road_050_Tunnel	Road 50 km/h	
+road_050_bridge	Road 50 km/h	
+Road_055	Road 55 km/h	
+Road_055_Bridge	Road 55 km/h	
+Road_070	Road 70 km/h	
+Road_070_Bridge	Road 70 km/h	
+Road_070_Tunnel	Road 70 km/h	
+Road_090	Road 90 km/h	
+Road_090_Bridge	Road 90 km/h	
+Road_090_Elevated	Road 90 km/h	
+Road_090_Tunnel	Road 90 km/h	
+Choose_Point	Choose a free stand		Pole=White pole
+Choose_Point_Zn	Choose a free stand		Pole=Grey pole
+choose_point	Choose a free stand		Pole=Older drawing
+ZollGate	Customs gate	
+ForkPlatformDisplay-Road	Departure display	
+EndOfChoose	End of choosing		Pole=White pole
+EndOfChoose_Zn	End of choosing		Pole=Grey pole
+end_of_choose_point	End of choosing		Pole=Older drawing
+Minimum100	Minimum speed		Speed=100 km/h	Pole=White pole
+Minimum30	Minimum speed		Speed=30 km/h	Pole=White pole
+Minimum30_Zn	Minimum speed		Speed=30 km/h	Pole=Grey pole
+Minimum50	Minimum speed		Speed=50 km/h	Pole=White pole
+Minimum50_Zn	Minimum speed		Speed=50 km/h	Pole=Grey pole
+Minimum80	Minimum speed		Speed=80 km/h	Pole=White pole
+Minimum80_Zn	Minimum speed		Speed=80 km/h	Pole=Grey pole
+Autobahn_Classic_Exit	Motorway end		Era=Classic	Pole=White pole
+Autobahn_Classic_Exit_Zn	Motorway end		Era=Classic	Pole=Grey pole
+Autobahn_Modern_Exit	Motorway end		Era=Modern	Pole=White pole
+Autobahn_Modern_Exit_Zn	Motorway end		Era=Modern	Pole=Grey pole
+autobahn_classic_exit	Motorway end		Era=Classic	Pole=Older drawing
+autobahn_modern_exit	Motorway end		Era=Modern	Pole=Older drawing
+Autobahn_Classic_Entrance	Motorway start		Era=Classic	Pole=White pole
+Autobahn_Classic_Entrance_Zn	Motorway start		Era=Classic	Pole=Grey pole
+Autobahn_Modern_Entrance	Motorway start		Era=Modern	Pole=White pole
+Autobahn_Modern_Entrance_Zn	Motorway start		Era=Modern	Pole=Grey pole
+autobahn_classic_entrance	Motorway start		Era=Classic	Pole=Older drawing
+autobahn_modern_entrance	Motorway start		Era=Modern	Pole=Older drawing
+NoEntry	No entry		Pole=White pole
+NoEntry_Zn	No entry		Pole=Grey pole
+OneWay	One way		Pole=White pole
+OneWay_Zn	One way		Pole=Grey pole
+Policajt	Policeman at a crossroads	
+RisingBollards	Rising bollards	
+RoadGate	Road barrier	
+RoadClosed	Road closed		Pole=White pole
+RoadClosed_Zn	Road closed		Pole=Grey pole
+RoundAbout	Roundabout		Pole=White pole
+RoundAbout_Zn	Roundabout		Pole=Grey pole
+ForkStandSign-Road	Stand sign	
+TollGate	Toll gate	
+Traffic_Light	Traffic lights		Look=On posts
+Traffic_Light_Double	Traffic lights		Look=On overhead arms
+road_signalAVENUE	Traffic lights		Look=Large street signs
+road_signalROAD	Traffic lights		Look=Small street signs
+road_signalSTREET	Traffic lights		Look=No street signs
+traffic_light	Traffic lights		Look=Older drawing
+ModernBusShelter	Bus shelter		Era=Modern	Letter box=No letter box
+OldBusShelter	Bus shelter		Era=Classic	Letter box=No letter box
+OldBusShelterWmail	Bus shelter		Era=Classic	Letter box=With letter box
+OldBusShelterWmail1852	Bus shelter		Era=Early	Letter box=With letter box
+BusStop	Bus stop with a bench	
+big_classic_bus_stop	Bus stop with a paved kerb		Era=Classic	Size=Large
+big_early_bus_stop	Bus stop with a paved kerb		Era=Early	Size=Large
+big_modern_bus_stop	Bus stop with a paved kerb		Era=Modern	Size=Large
+medium_classic_bus_stop	Bus stop with a paved kerb		Era=Classic	Size=Medium
+medium_early_bus_stop	Bus stop with a paved kerb		Era=Early	Size=Medium
+medium_modern_bus_stop	Bus stop with a paved kerb		Era=Modern	Size=Medium
+small_classic_bus_stop	Bus stop with a paved kerb		Era=Classic	Size=Small
+small_early_bus_stop	Bus stop with a paved kerb		Era=Early	Size=Small
+StagingInn	Coaching inn	
+DPMB_MHD	DPMB stop	Brno	Look=Yellow lines	Letter box=No letter box
+DPMB_MHD_Mail	DPMB stop	Brno	Look=Yellow lines	Letter box=With letter box
+DPMB_MHD_White	DPMB stop	Brno	Look=White lines	Letter box=No letter box
+DPMB_MHD_White_Mail	DPMB stop	Brno	Look=White lines	Letter box=With letter box
+DPMB_MHD_Zn	DPMB stop	Brno	Look=Grey pole	Letter box=No letter box
+DPMB_MHD_Zn_Mail	DPMB stop	Brno	Look=Grey pole	Letter box=With letter box
+Zast._BUS_Elektrosvit_kuzel	Elektrosvit cone lamp stop	Praha	Side=Both sides	Shelter=Post only
+Zast._BUS_Elektrosvit_sadovka	Elektrosvit globe lamp stop	Praha	Side=Both sides	Shelter=Post only
+SedaIDS_ModernShelter_BS	Grey IDS stop		Side=Both sides	Shelter=New shelter
+SedaIDS_ModernShelter_L	Grey IDS stop		Side=Left side	Shelter=New shelter
+SedaIDS_ModernShelter_P	Grey IDS stop		Side=Right side	Shelter=New shelter
+SedaIDS_OlderShelter_BS	Grey IDS stop		Side=Both sides	Shelter=Old shelter
+SedaIDS_Plain_BS	Grey IDS stop		Side=Both sides	Shelter=Post only
+SedaIDS_Plain_L	Grey IDS stop		Side=Left side	Shelter=Post only
+SedaIDS_Plain_P	Grey IDS stop		Side=Right side	Shelter=Post only
+SedaMHD_ModernShelter_BS	Grey city transport stop		Side=Both sides	Shelter=New shelter
+SedaMHD_ModernShelter_L	Grey city transport stop		Side=Left side	Shelter=New shelter
+SedaMHD_ModernShelter_P	Grey city transport stop		Side=Right side	Shelter=New shelter
+SedaMHD_Plain_BS	Grey city transport stop		Side=Both sides	Shelter=Post only
+SedaMHD_Plain_L	Grey city transport stop		Side=Left side	Shelter=Post only
+SedaMHD_Plain_P	Grey city transport stop		Side=Right side	Shelter=Post only
+Zast._BUS_Vlasenkovy	Hairpin stop post	Praha	Side=Both sides	Shelter=Post only
+CZR-Stops-Karvina_City-New	Karviná city stop	Moravskoslezský kraj	Side=Both sides	Shelter=New shelter
+CZR-Stops-Karvina_City-New-L	Karviná city stop	Moravskoslezský kraj	Side=Left side	Shelter=New shelter
+CZR-Stops-Karvina_City-New-P	Karviná city stop	Moravskoslezský kraj	Side=Right side	Shelter=New shelter
+CZR-Stops-Karvina_City-Plain	Karviná city stop	Moravskoslezský kraj	Side=Both sides	Shelter=Post only
+CZR-Stops-Karvina_City-Plain-L	Karviná city stop	Moravskoslezský kraj	Side=Left side	Shelter=Post only
+CZR-Stops-Karvina_City-Plain-P	Karviná city stop	Moravskoslezský kraj	Side=Right side	Shelter=Post only
+parking_(catchemnt_area_ext)1	Kerbside parking		Era=Early
+parking_(catchemnt_area_ext)2	Kerbside parking		Era=Classic
+parking_(catchemnt_area_ext)3	Kerbside parking		Era=Modern
+Zast._BUS_Kolovec_s_beranem	Kolovec stop with a "beran"	Praha	Side=Both sides	Shelter=Post only
+Zast._BUS_Kolovec_s_beranem_L	Kolovec stop with a "beran"	Praha	Side=Left side	Shelter=Post only
+Zast._BUS_kolovec_s_beranem_P	Kolovec stop with a "beran"	Praha	Side=Right side	Shelter=Post only
+Zast._BUS_kolovec_s_beranem_a_pristreskem	Kolovec stop with a "beran"	Praha	Side=Both sides	Shelter=Old shelter
+Zast._MANB_Kolovec_s_beranem_L	Kolovec stop with a "beran"	Praha	Side=Left side	Shelter=Sign only
+Zast._MANB_Kolovec_s_beranem_P	Kolovec stop with a "beran"	Praha	Side=Right side	Shelter=Sign only
+Zast._BUS_Kolovec_(bez_berana)	Kolovec stop, plain	Praha	Side=Both sides	Shelter=Post only
+Zast._MANB_Kolovec_(bez_berana)_L	Kolovec stop, plain	Praha	Side=Left side	Shelter=Sign only
+Zast._MANB_Kolovec_(bez_berana)_P	Kolovec stop, plain	Praha	Side=Right side	Shelter=Sign only
+Zast._BUS_inovovany_kolovec_(novy_IS)	Kolovec stop, updated	Praha	Side=Both sides	Shelter=Post only
+Zast._MANB_Inovovany_kolovec_(novy_IS)_L	Kolovec stop, updated	Praha	Side=Left side	Shelter=Sign only
+Zast._MANB_Inovovany_kolovec_(novy_IS)_P	Kolovec stop, updated	Praha	Side=Right side	Shelter=Sign only
+Zast._BUS_Svetelny_stanicni_sloupek_s_kouli	Lit stop post with a globe lamp	Praha	Side=Both sides	Shelter=Post only
+Zast._BUS_Svetelny_stanicni_sloupek_s_hribkem	Lit stop post with a mushroom lamp	Praha	Side=Both sides	Shelter=Post only
+CZR-Stops-ODIS_Bus-Empty	ODIS bus stop	Moravskoslezský kraj	Side=Both sides	Shelter=Bare post
+CZR-Stops-ODIS_Bus-Empty-L	ODIS bus stop	Moravskoslezský kraj	Side=Left side	Shelter=Bare post
+CZR-Stops-ODIS_Bus-Empty-P	ODIS bus stop	Moravskoslezský kraj	Side=Right side	Shelter=Bare post
+CZR-Stops-ODIS_Bus-New	ODIS bus stop	Moravskoslezský kraj	Side=Both sides	Shelter=New shelter
+CZR-Stops-ODIS_Bus-New-L	ODIS bus stop	Moravskoslezský kraj	Side=Left side	Shelter=New shelter
+CZR-Stops-ODIS_Bus-New-P	ODIS bus stop	Moravskoslezský kraj	Side=Right side	Shelter=New shelter
+CZR-Stops-ODIS_Bus-Old	ODIS bus stop	Moravskoslezský kraj	Side=Both sides	Shelter=Old shelter
+CZR-Stops-ODIS_Bus-Old-L	ODIS bus stop	Moravskoslezský kraj	Side=Left side	Shelter=Old shelter
+CZR-Stops-ODIS_Bus-Old-P	ODIS bus stop	Moravskoslezský kraj	Side=Right side	Shelter=Old shelter
+CZR-Stops-ODIS_Bus-Plain	ODIS bus stop	Moravskoslezský kraj	Side=Both sides	Shelter=Post only
+CZR-Stops-ODIS_Bus-Plain-L	ODIS bus stop	Moravskoslezský kraj	Side=Left side	Shelter=Post only
+CZR-Stops-ODIS_Bus-Plain-P	ODIS bus stop	Moravskoslezský kraj	Side=Right side	Shelter=Post only
+CZR-Stops-ODIS_City-New	ODIS city stop	Moravskoslezský kraj	Side=Both sides	Shelter=New shelter
+CZR-Stops-ODIS_City-New-L	ODIS city stop	Moravskoslezský kraj	Side=Left side	Shelter=New shelter
+CZR-Stops-ODIS_City-New-P	ODIS city stop	Moravskoslezský kraj	Side=Right side	Shelter=New shelter
+Zast._BUS_Ozdobny_litinovy_ram	Ornamental cast-iron stop	Praha	Side=Both sides	Shelter=Post only	Drawing=Drawing A
+Zast._BUS_Ozdobny_litinovy_ram_1	Ornamental cast-iron stop	Praha	Side=Both sides	Shelter=Post only	Drawing=Drawing B
+Zast._BUS_Ozdobny_litinovy_ram_L	Ornamental cast-iron stop	Praha	Side=Left side	Shelter=Post only
+Zast._BUS_Ozdobny_litinovy_ram_P	Ornamental cast-iron stop	Praha	Side=Right side	Shelter=Post only
+Zast._MANB_Ozdobny_litinovy_ram_L	Ornamental cast-iron stop	Praha	Side=Left side	Shelter=Sign only
+Zast._MANB_Ozdobny_litinovy_ram_P	Ornamental cast-iron stop	Praha	Side=Right side	Shelter=Sign only
+CZR-Stops-PID_Bus-Old-L	PID bus stop	Praha	Side=Left side	Shelter=Old shelter
+CZR-Stops-PID_Bus-Old-P	PID bus stop	Praha	Side=Right side	Shelter=Old shelter
+Zast._BUS_Cerveno-zluty_trubkovy_ram	Red and yellow tube stop	Praha	Side=Both sides	Shelter=Post only
+Zast._BUS_Cerveno-zluty_trubkovy_ram_L	Red and yellow tube stop	Praha	Side=Left side	Shelter=Post only
+Zast._BUS_Cerveno-zluty_trubkovy_ram_P	Red and yellow tube stop	Praha	Side=Right side	Shelter=Post only
+Zast._BUS_Cerveno-zluty_trubkovy_ram_s_pristreskem	Red and yellow tube stop	Praha	Side=Both sides	Shelter=Open shelter
+Zast._MANB_Cerveno-zluty_trubkovy_ram_L	Red and yellow tube stop	Praha	Side=Left side	Shelter=Sign only
+Zast._MANB_Cerveno-zluty_trubkovy_ram_P	Red and yellow tube stop	Praha	Side=Right side	Shelter=Sign only
+Zast._BUS_cerveny_elektronicky_s_el._IS_s_pristreskem	Red electronic stop with a display	Praha	Side=Both sides	Shelter=New shelter
+Zast._BUS_TSK	TSK stop	Praha	Side=Both sides	Shelter=Post only
+Zast._BUS_TSK_L	TSK stop	Praha	Side=Left side	Shelter=Post only
+Zast._BUS_TSK_P	TSK stop	Praha	Side=Right side	Shelter=Post only
+Zast._BUS_TSK_s_pristreskem_(1970)	TSK stop	Praha	Side=Both sides	Shelter=Old shelter
+Zast._BUS_TSK_s_pristreskem_(1970)_L	TSK stop	Praha	Side=Left side	Shelter=Old shelter
+Zast._BUS_TSK_s_pristreskem_(1970)_P	TSK stop	Praha	Side=Right side	Shelter=Old shelter
+Zast._BUS_TSK_s_pristreskem_(modernim)	TSK stop	Praha	Side=Both sides	Shelter=New shelter
+Zast._BUS_TSK_(link._doprava)	TSK stop for regional buses	Praha	Side=Both sides	Shelter=Post only
+Zast._BUS_TSK_s_pristreskem_(1970)_(link._doprava)	TSK stop for regional buses	Praha	Side=Both sides	Shelter=Old shelter
+Zast._BUS_TSK_s_pristreskem_(1970)_(link._doprava)_L	TSK stop for regional buses	Praha	Side=Left side	Shelter=Old shelter
+Zast._BUS_TSK_s_pristreskem_(1970)_(link._doprava)_P	TSK stop for regional buses	Praha	Side=Right side	Shelter=Old shelter
+Zast._BUS_TSK_s_pristreskem_(modernim)_(link._doprava)	TSK stop for regional buses	Praha	Side=Both sides	Shelter=New shelter
+Zast._BUS_TSK_s_pristreskem_(modernim)_(link._doprava)_L	TSK stop for regional buses	Praha	Side=Left side	Shelter=New shelter
+Zast._BUS_TSK_s_pristreskem_(modernim)_(link._doprava)_P	TSK stop for regional buses	Praha	Side=Right side	Shelter=New shelter
+Zast._BUS_TSK_(novy_IS)_(link._doprava)	TSK stop for regional buses, new signs	Praha	Side=Both sides	Shelter=Post only
+Zast._BUS_TSK_(novy_IS)_s_pristreskem_(modernim)_(link._doprava)	TSK stop for regional buses, new signs	Praha	Side=Both sides	Shelter=New shelter
+Zast._BUS_TSK_(novy_IS)_s_pristreskem_(modernim)_(link._doprava)_L	TSK stop for regional buses, new signs	Praha	Side=Left side	Shelter=New shelter
+Zast._BUS_TSK_(novy_IS)_s_pristreskem_(modernim)_(link._doprava)_P	TSK stop for regional buses, new signs	Praha	Side=Right side	Shelter=New shelter
+Zast._BUS_zahnuty_TSK_(novy_IS)	TSK stop, curved, new signs	Praha	Side=Both sides	Shelter=Post only
+Zast._BUS_TSK_(novy_IS)	TSK stop, new signs	Praha	Side=Both sides	Shelter=Post only
+Zast._BUS_TSK_(novy_IS)_L	TSK stop, new signs	Praha	Side=Left side	Shelter=Post only
+Zast._BUS_TSK_(novy_IS)_P	TSK stop, new signs	Praha	Side=Right side	Shelter=Post only
+Zast._BUS_TSK_(novy_IS)_s_pristreskem_(modernim)	TSK stop, new signs	Praha	Side=Both sides	Shelter=New shelter
+ZlutaCSAD_ModernShelter_BS	Yellow ČSAD stop		Side=Both sides	Shelter=New shelter
+ZlutaCSAD_ModernShelter_L	Yellow ČSAD stop		Side=Left side	Shelter=New shelter
+ZlutaCSAD_ModernShelter_P	Yellow ČSAD stop		Side=Right side	Shelter=New shelter
+ZlutaCSAD_OlderShelter_BS	Yellow ČSAD stop		Side=Both sides	Shelter=Old shelter
+ZlutaCSAD_OlderShelter_L	Yellow ČSAD stop		Side=Left side	Shelter=Old shelter
+ZlutaCSAD_OlderShelter_P	Yellow ČSAD stop		Side=Right side	Shelter=Old shelter
+ZlutaCSAD_Plain_BS	Yellow ČSAD stop		Side=Both sides	Shelter=Post only
+ZlutaCSAD_Plain_L	Yellow ČSAD stop		Side=Left side	Shelter=Post only
+ZlutaCSAD_Plain_P	Yellow ČSAD stop		Side=Right side	Shelter=Post only
+VO_Historicke_mestske	Historic city lamp	
+VO_Historicke_parkove	Historic park lamp	
+VO_Historicke_vesnicke	Historic village lamp	
+VO_Elektrosvit_Doutnik	Street lamp Elektrosvit Doutník	
+VO_Elektrosvit_Kuzel	Street lamp Elektrosvit Kužel	
+VO_Elektrosvit_Ocko	Street lamp Elektrosvit Očko	
+VO_Elektrosvit_Raminko	Street lamp Elektrosvit Ramínko	
+VO_Elektrosvit_Sadovka	Street lamp Elektrosvit Sadovka	
+VO_Elektrosvit_Velbloud	Street lamp Elektrosvit Velbloud	
+VO_Philips_Malaga	Street lamp Philips Malaga	
+VO_Schreder_Atos	Street lamp Schréder Atos	
+VO_Schreder_MC2	Street lamp Schréder MC2	
+VO_Schreder_Safir	Street lamp Schréder Safir	
+VO_Schreder_Sidonia	Street lamp Schréder Sidonia	
+lampy	Street lamp with a red mast	
+TramDepot	Small tram shed	
+tramdepot_1869	Tram depot		Era=1869
+tramdepot_1930	Tram depot		Era=1930
+tramdepot_1970	Tram depot		Era=1970
+tramdepot_2000	Tram depot		Era=2000
+tramway_aps	Ground power supply (APS)	
+elec_tramway_plain[1]_1890	Tram wire		Era=1890	Look=With street lamps
+elec_tramway_plain[1]_1960	Tram wire		Era=1960	Look=With street lamps
+elec_tramway_plain[1]_1980	Tram wire		Era=1980	Look=With street lamps
+elec_tramway_plain[1]_2000	Tram wire		Era=2000	Look=With street lamps
+elec_tramway_plain[2]_1890	Tram wire		Era=1890	Look=Wooden masts
+elec_tramway_plain[2]_1960	Tram wire		Era=1960	Look=Bracket masts
+tramway_modern	Tram wire on slanted masts	
+tramway_classic	Tram wire, crossed spans		Drawing=Drawing A
+tramway_classic_2	Tram wire, crossed spans		Drawing=Drawing B
+ForkPlatformDisplay-Tram	Departure display	
+ForkStandSign-Tram	Stand sign	
+Zast._TRAM_Elektrosvit_Kuzel	Elektrosvit cone lamp stop	Praha	Side=Both sides	Shelter=Post only
+Zast._TRAM_Elektrosvit_Kuzel_L	Elektrosvit cone lamp stop	Praha	Side=Left side	Shelter=Post only
+Zast._TRAM_Elektrosvit_Kuzel_P	Elektrosvit cone lamp stop	Praha	Side=Right side	Shelter=Post only
+Zast._TRAM_Elektrosvit_Sadovka	Elektrosvit globe lamp stop	Praha	Side=Both sides	Shelter=Post only
+Zast._TRAM_Elektrosvit_Sadovka_L	Elektrosvit globe lamp stop	Praha	Side=Left side	Shelter=Post only
+Zast._TRAM_Elektrosvit_Sadovka_P	Elektrosvit globe lamp stop	Praha	Side=Right side	Shelter=Post only
+Tram-SedaIDS_Plain_L	Grey IDS stop		Side=Left side	Shelter=Post only
+Tram-SedaIDS_Plain_P	Grey IDS stop		Side=Right side	Shelter=Post only
+Zast._TRAM_Vlasenkovy	Hairpin stop post	Praha	Side=Both sides	Shelter=Post only
+Zast._TRAM_Vlasenkovy_L	Hairpin stop post	Praha	Side=Left side	Shelter=Post only
+Zast._TRAM_Vlasenkovy_P	Hairpin stop post	Praha	Side=Right side	Shelter=Post only
+Zast._TRAM_Svetelny_stanicni_sloupek_s_kouli	Lit stop post with a globe lamp	Praha	Side=Both sides	Shelter=Post only
+Zast._TRAM_Svetelny_stanicni_sloupek_s_kouli_L	Lit stop post with a globe lamp	Praha	Side=Left side	Shelter=Post only
+Zast._TRAM_Svetelny_stanicni_sloupek_s_kouli_P	Lit stop post with a globe lamp	Praha	Side=Right side	Shelter=Post only
+Zast._TRAM_Svetelny_stanicni_sloupek_s_hribkem	Lit stop post with a mushroom lamp	Praha	Side=Both sides	Shelter=Post only
+Zast._TRAM_Svetelny_stanicni_sloupek_s_hribkem_L	Lit stop post with a mushroom lamp	Praha	Side=Left side	Shelter=Post only
+Zast._TRAM_Svetelny_stanicni_sloupek_s_hribkem_P	Lit stop post with a mushroom lamp	Praha	Side=Right side	Shelter=Post only
+Zast._MANT_ozdobny_litinovy_ram_L	Ornamental cast-iron stop	Praha	Side=Left side	Shelter=Sign only
+Zast._MANT_ozdobny_litinovy_ram_P	Ornamental cast-iron stop	Praha	Side=Right side	Shelter=Sign only
+Zast._TRAM_ozdobny_litinovy_ram	Ornamental cast-iron stop	Praha	Side=Both sides	Shelter=Post only
+Zast._TRAM_ozdobny_litinovy_ram_L	Ornamental cast-iron stop	Praha	Side=Left side	Shelter=Post only
+Zast._TRAM_ozdobny_litinovy_ram_P	Ornamental cast-iron stop	Praha	Side=Right side	Shelter=Post only
+CZR-Stops-Ostrava_Plain	Ostrava tram stop	Ostrava	Side=Both sides
+CZR-Stops-Ostrava_Plain-L	Ostrava tram stop	Ostrava	Side=Left side
+CZR-Stops-Ostrava_Plain-P	Ostrava tram stop	Ostrava	Side=Right side
+Zast._MANT_Cerveno-zluty_trubkovy_ram_L	Red and yellow tube stop	Praha	Side=Left side	Shelter=Sign only
+Zast._MANT_Cerveno-zluty_trubkovy_ram_P	Red and yellow tube stop	Praha	Side=Right side	Shelter=Sign only
+Zast._TRAM_Cerveno-zluty_trubkovy_ram_s_pristreskem	Red and yellow tube stop	Praha	Side=Both sides	Shelter=Open shelter
+Zast._TRAM_Cerveno-zluty_trubkovy_ram_s_pristreskem_L	Red and yellow tube stop	Praha	Side=Left side	Shelter=Open shelter
+Zast._TRAM_Cerveno-zluty_trubkovy_ram_s_pristreskem_P	Red and yellow tube stop	Praha	Side=Right side	Shelter=Open shelter
+Zast._TRAM_cerveny_elektronicky_s_el._IS_s_pristreskem	Red electronic stop with a display	Praha	Side=Both sides	Shelter=New shelter
+Zast._TRAM_cerveny_elektronicky_s_el._IS_s_pristreskem_L	Red electronic stop with a display	Praha	Side=Left side	Shelter=New shelter
+Zast._TRAM_cerveny_elektronicky_s_el._IS_s_pristreskem_P	Red electronic stop with a display	Praha	Side=Right side	Shelter=New shelter
+Zast._TRAM_zahnuty_TSK_(novy_IS)	TSK stop, curved, new signs	Praha	Side=Both sides	Shelter=Post only
+Zast._TRAM_zahnuty_TSK_(novy_IS)_L	TSK stop, curved, new signs	Praha	Side=Left side	Shelter=Post only
+Zast._TRAM_zahnuty_TSK_(novy_IS)_P	TSK stop, curved, new signs	Praha	Side=Right side	Shelter=Post only
+Zast._MANT_TSK_(novy_IS)_L	TSK stop, new signs	Praha	Side=Left side	Shelter=Sign only
+Zast._MANT_TSK_(novy_IS)_P	TSK stop, new signs	Praha	Side=Right side	Shelter=Sign only
+Zast._TRAM_TSK_(novy_IS)_s_pristreskem_(modernim)	TSK stop, new signs	Praha	Side=Both sides	Shelter=New shelter
+Zast._TRAM_TSK_(novy_IS)_s_pristreskem_(modernim)_L	TSK stop, new signs	Praha	Side=Left side	Shelter=New shelter
+Zast._TRAM_TSK_(novy_IS)_s_pristreskem_(modernim)_P	TSK stop, new signs	Praha	Side=Right side	Shelter=New shelter
+Zast._MANT_TSK_(nove_provedeni)_L	TSK stop, newer design	Praha	Side=Left side	Shelter=Sign only
+Zast._MANT_TSK_(nove_provedeni)_P	TSK stop, newer design	Praha	Side=Right side	Shelter=Sign only
+Zast._TRAM_TSK_(nove_provedeni)	TSK stop, newer design	Praha	Side=Both sides	Shelter=Post only
+Zast._TRAM_TSK_(nove_provedeni)_L	TSK stop, newer design	Praha	Side=Left side	Shelter=Post only
+Zast._TRAM_TSK_(nove_provedeni)_P	TSK stop, newer design	Praha	Side=Right side	Shelter=Post only
+Zast._TRAM_TSK_(nove_provedeni)_s_pristreskem	TSK stop, newer design	Praha	Side=Both sides	Shelter=New shelter
+Zast._TRAM_TSK_(nove_provedeni)_s_pristreskem_L	TSK stop, newer design	Praha	Side=Left side	Shelter=New shelter
+Zast._TRAM_TSK_(nove_provedeni)_s_pristreskem_P	TSK stop, newer design	Praha	Side=Right side	Shelter=New shelter
+Zast._MANT_TSK_(stare_provedeni)_L	TSK stop, older design	Praha	Side=Left side	Shelter=Sign only
+Zast._MANT_TSK_(stare_provedeni)_P	TSK stop, older design	Praha	Side=Right side	Shelter=Sign only
+Zast._TRAM_TSK_(stare_provedeni)	TSK stop, older design	Praha	Side=Both sides	Shelter=Post only
+Zast._TRAM_TSK_(stare_provedeni)_L	TSK stop, older design	Praha	Side=Left side	Shelter=Post only
+Zast._TRAM_TSK_(stare_provedeni)_P	TSK stop, older design	Praha	Side=Right side	Shelter=Post only
+Zast._TRAM_TSK_(stare_provedeni)_s_pristreskem	TSK stop, older design	Praha	Side=Both sides	Shelter=Old shelter
+Zast._TRAM_TSK_(stare_provedeni)_s_pristreskem_L	TSK stop, older design	Praha	Side=Left side	Shelter=Old shelter
+Zast._TRAM_TSK_(stare_provedeni)_s_pristreskem_P	TSK stop, older design	Praha	Side=Right side	Shelter=Old shelter
+Zeleznicni vlecka	Industrial siding in the road 30 km/h		Drawing=Drawing B
+vlecka_30	Industrial siding in the road 30 km/h		Drawing=Drawing A
+Modern tram track	Modern tram track	
+tram_track_wooden	Old tram track in the road	
+Tram_Track_110_A	Tram track 110 km/h		Paint=Painted
+Tram_Track_050_A	Tram track 50 km/h		Paint=Painted
+Tram_Track_070_A	Tram track 70 km/h		Paint=Painted
+Tram_Track_070_B	Tram track 70 km/h		Paint=Unpainted
+Tram_Track_090_A	Tram track 90 km/h		Paint=Painted
+Tram_Track_090_B	Tram track 90 km/h		Paint=Unpainted
+tram_track_vignol	Tram track in the road, flat-bottom rail	
+tram_track_B1_no_sleepers	Tram track in the road, rail B1	
+tram_track_NP5_no_sleepers	Tram track in the road, rail NP5	
+tram_track_NT1_no_sleepers	Tram track in the road, rail NT1	
+tram_track_S49_no_sleepers	Tram track in the road, rail S49	
+ShipDepot	Ship depot	
+Bulk_Dock	Bulk cargo dock	
+canal_ware_stop	Canal quay for goods	
+Crate_Goods_Dock	Container dock	
+ModernGoodsHarbour	Goods harbour		Era=Modern
+OldGoodsHarbour	Goods harbour		Era=Old times
+GoodsQuay	Goods quay	
+Long_Goods_Dock	Long cargo dock	
+Post_Dock	Mail dock	
+canal_ChannelStop	Canal quay	
+ShipStop	Passenger dock	
+HarbourPassenger1950s	Passenger harbour		Era=1950s
+HarbourPassengerDeco	Passenger harbour		Era=Art deco
+HarbourPassengerModern	Passenger harbour		Era=Modern
+HarbourPassengerOld	Passenger harbour		Era=Old times
+ModernPassengerQuay	Passenger quay		Era=Modern
+OldPassengerQuay	Passenger quay		Era=Old times
+canal_020	Canal 20 km/h	
+canal_030	Canal 30 km/h	
+water_bridge	Canal bridge	
+river_10	River 10 km/h	
+river_20	River 20 km/h	
+river_30	River 30 km/h	
+river_0a	Unnavigable river		Drawing=Drawing A
+river_0b	Unnavigable river		Drawing=Drawing B

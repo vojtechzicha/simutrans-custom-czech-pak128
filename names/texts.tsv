@@ -1,0 +1,719 @@
+# Names of objects of other authors that have none in the pakset's own en.tab / cz.tab: object,
+# English, Czech. An empty field = the pakset's own text is good and stays.
+air_one-way		Jednosměrná pojezdová dráha
+special_ALSF-2_DT_stop		Přibližovací světla (ALSF-2)
+special_PAPI_stop		Přibližovací světla (PAPI)
+DecoTerminalBuildingEntrance	Art deco terminal, entrance	Terminál ve stylu art deco, vstup
+DecoTerminalBuildingTower	Art deco terminal, tower	Terminál ve stylu art deco, věž
+ControlTowerModern	Glazed control tower	Prosklená řídicí věž
+Airport1990_Big_PostOffice		Mezinárodní poštovní terminál
+BigTerminal1930_AirportBlg		Velká odbavovací hala z roku 1930
+TerminalModernBuilding	Modern terminal building	Moderní budova terminálu
+TerminalModernBuildingEntrance	Modern terminal building, entrance	Moderní budova terminálu, vstup
+Airport1990_Small_PostOffice		Regionální poštovní terminál
+1950sTerminalBuilding	Terminal of the 1950s	Terminál z 50. let
+1950sTerminalBuildingEntrance	Terminal of the 1950s, entrance	Terminál z 50. let, vstup
+special_wingbar-r_stop		Boční příčková světla
+JetwayApron	Apron with jet bridges	Odbavovací plocha s nástupními mosty
+BasicApron	Basic apron	Základní odbavovací plocha
+modern_runway-extMrkLgt		Značení a světla dráhy
+old_runway		Travnatá dráha, na estakádě
+old_taxiway		Travnatá pojezdová dráha
+ramp_tile_high		Nájezdová rampa
+BulkGoodsBunker	Bulk goods bunker	Zásobník sypkých hmot
+CarYard	Car yard	Odstavná plocha aut
+container_crane_span		Kontejnerový jeřáb, velký typ
+containercrane		Kontejnerový jeřáb, malý typ
+GoodsWarehouseModern	Goods warehouse, modern	Skladiště, moderní podoba
+GoodsWarehouseOld	Goods warehouse, old	Skladiště, stará podoba
+FluidStorageStation	Liquid storage station	Překladiště kapalin
+LivestockPen	Livestock pen	Ohrada pro dobytek
+modern_warehouse_big		Moderní skladiště, velký typ
+plain_tile_high		Zvýšená prázdná plocha
+orange_ground	Orange tiled ground	Oranžová dlažba
+SNFOS_building_arrow_dark	SNFOS arrow tower, dark	Věž SNFOS se šipkou, tmavá
+SNFOS_bulding_arrow_light	SNFOS arrow tower, light	Věž SNFOS se šipkou, světlá
+SNFOS_glass_curved-roof_high	SNFOS curved glass roof, high	Oblá skleněná střecha SNFOS, vysoký typ
+SNFOS_glass_curved-roof_small	SNFOS curved glass roof, small	Oblá skleněná střecha SNFOS, malý typ
+SNFOS_glass_roof_high	SNFOS flat glass roof, high	Plochá skleněná střecha SNFOS, vysoký typ
+SNFOS_glass_roof_medium	SNFOS flat glass roof, medium	Plochá skleněná střecha SNFOS, střední typ
+SNFOS_glass_roof_small	SNFOS flat glass roof, small	Plochá skleněná střecha SNFOS, malý typ
+SNFOS_glass_corridor	SNFOS glass corridor	Prosklený koridor SNFOS
+SNFOS_glass_hall_high_front	SNFOS glass hall, high, front	Skleněná hala SNFOS, vysoký typ, přední strana
+SNFOS_glass_hall_medium_back	SNFOS glass hall, medium, back	Skleněná hala SNFOS, střední typ, zadní strana
+SNFOS_glass_hall_medium_front	SNFOS glass hall, medium, front	Skleněná hala SNFOS, střední typ, přední strana
+SNFOS_glass_hall_slope_front	SNFOS glass hall, sloping, front	Skleněná hala SNFOS, šikmý typ, přední strana
+SNFOS_glass_hall_small_back	SNFOS glass hall, small, back	Skleněná hala SNFOS, malý typ, zadní strana
+SNFOS_glass_hall_small_front	SNFOS glass hall, small, front	Skleněná hala SNFOS, malý typ, přední strana
+SNFOS_hall_glass_high_back	SNFOS glass hall, high, back	Skleněná hala SNFOS, vysoký typ, zadní strana
+SNFOS_hall_glass_slope_back	SNFOS glass hall, sloping, back	Skleněná hala SNFOS, šikmý typ, zadní strana
+SNFOS_hall1_corner	SNFOS hall 1, corner	Hala SNFOS 1, roh
+SNFOS_hall1_door	SNFOS hall 1, door	Hala SNFOS 1, dveře
+SNFOS_hall1_front	SNFOS hall 1, front	Hala SNFOS 1, přední strana
+SNFOS_hall2_corner	SNFOS hall 2, corner	Hala SNFOS 2, roh
+SNFOS_hall2_door	SNFOS hall 2, door	Hala SNFOS 2, dveře
+SNFOS_hall2_front	SNFOS hall 2, front	Hala SNFOS 2, přední strana
+SNFOS_hall3_corner	SNFOS hall 3, corner	Hala SNFOS 3, roh
+SNFOS_hall3_door	SNFOS hall 3, door	Hala SNFOS 3, dveře
+SNFOS_hall3_front	SNFOS hall 3, front	Hala SNFOS 3, přední strana
+SNFOS_hall4_corner	SNFOS hall 4, corner	Hala SNFOS 4, roh
+SNFOS_hall4_door	SNFOS hall 4, door	Hala SNFOS 4, dveře
+SNFOS_hall4_front	SNFOS hall 4, front	Hala SNFOS 4, přední strana
+SNFOS_hall_wall_3	SNFOS hall wall, light	Stěna haly SNFOS, světlá
+SNFOS_hall_wall_4	SNFOS hall wall, dark	Stěna haly SNFOS, tmavá
+SNFOS_hall_back	SNFOS hall, closed back	Hala SNFOS, uzavřená zadní část
+SNFOS_hall_back_glass	SNFOS hall, glass back	Hala SNFOS, prosklená zadní část
+SNFOS_building_square-column	SNFOS square tower	Hranatá věž SNFOS
+ModernPostOfficeLarge		Moderní pošta, velký typ
+OldPostOffice	Old post office with a shop front	Stará pošta s výkladem
+PostOfficeOldLarge		Poštovní vila, velký typ
+Posta_Mala	Small post office	Malá pošta
+magnetic_depot_SNFOS_2003	SNFOS maglev depot	Depo maglevu SNFOS
+GoodsPlatformMaglevCrane	Maglev goods platform, with a crane	Nákladní nástupiště maglevu, s jeřábem
+GoodsPlatformMaglevStop	Maglev goods platform	Nákladní nástupiště maglevu
+GoodsPlatformMaglevWarehouse	Maglev goods platform, with a warehouse	Nákladní nástupiště maglevu, se skladem
+SNFOS_station_couverte1	SNFOS maglev platform, canopy 1, one side	Nástupiště maglevu SNFOS, střecha 1, jedna strana
+SNFOS_station_couverte1_double	SNFOS maglev platform, canopy 1, both sides	Nástupiště maglevu SNFOS, střecha 1, obě strany
+SNFOS_station_couverte2	SNFOS maglev platform, canopy 2, one side	Nástupiště maglevu SNFOS, střecha 2, jedna strana
+SNFOS_station_couverte3	SNFOS maglev platform, canopy 3, one side	Nástupiště maglevu SNFOS, střecha 3, jedna strana
+SNFOS_station_couverte4	SNFOS maglev platform, canopy 4, one side	Nástupiště maglevu SNFOS, střecha 4, jedna strana
+SNFOS_station_couverte5	SNFOS maglev platform, canopy 5, one side	Nástupiště maglevu SNFOS, střecha 5, jedna strana
+SNFOS_station_couverte5_double	SNFOS maglev platform, canopy 5, both sides	Nástupiště maglevu SNFOS, střecha 5, obě strany
+SNFOS_station_couverte6	SNFOS maglev platform, canopy 6, one side	Nástupiště maglevu SNFOS, střecha 6, jedna strana
+SNFOS_station_couverte7	SNFOS maglev platform, canopy 7, one side	Nástupiště maglevu SNFOS, střecha 7, jedna strana
+SNFOS_station_couverte7_double	SNFOS maglev platform, canopy 7, both sides	Nástupiště maglevu SNFOS, střecha 7, obě strany
+SNFOS_station_couverte8	SNFOS maglev platform, canopy 8, one side	Nástupiště maglevu SNFOS, střecha 8, jedna strana
+SNFOS_station_simple	SNFOS maglev platform, no roof, one side	Nástupiště maglevu SNFOS, bez střechy, jedna strana
+SNFOS_station_simple_double	SNFOS maglev platform, no roof, both sides	Nástupiště maglevu SNFOS, bez střechy, obě strany
+Metro_N_M1	Underground maglev station, for freight, look 1	Podzemní stanice maglevu, pro náklad, vzhled 1
+Metro_N_M2	Underground maglev station, for freight, look 2	Podzemní stanice maglevu, pro náklad, vzhled 2
+Metro_N_M3	Underground maglev station, for freight, look 3	Podzemní stanice maglevu, pro náklad, vzhled 3
+Metro_N_M4	Underground maglev station, for freight, look 4	Podzemní stanice maglevu, pro náklad, vzhled 4
+Metro_N_M5	Underground maglev station, for freight, look 5	Podzemní stanice maglevu, pro náklad, vzhled 5
+ConcretePlatformBuildingMaglevStop	Maglev concrete platform, shelters	Betonové nástupiště maglevu, s přístřešky
+ConcretePlatformMaglevStop	Maglev concrete platform, no roof	Betonové nástupiště maglevu, bez střechy
+ConcretePlatformOverallMaglevStop	Maglev concrete platform, roof over the whole platform	Betonové nástupiště maglevu, zastřešené celé nástupiště
+Metro_CP_M1	Underground maglev station, look 1	Podzemní stanice maglevu, vzhled 1
+Metro_CP_M2	Underground maglev station, look 2	Podzemní stanice maglevu, vzhled 2
+Metro_CP_M3	Underground maglev station, look 3	Podzemní stanice maglevu, vzhled 3
+Metro_CP_M4	Underground maglev station, look 4	Podzemní stanice maglevu, vzhled 4
+Metro_CP_M5	Underground maglev station, look 5	Podzemní stanice maglevu, vzhled 5
+AMT	AMT maglev track	Trať maglevu AMT
+AMT_ConnectionBridge	AMT maglev track, connecting, bridge	Trať maglevu AMT, spojovací, most
+AMT_bridge	AMT maglev track, bridge	Trať maglevu AMT, most
+AMT_elevated	AMT maglev track, elevated	Trať maglevu AMT, na estakádě
+AMT_elevated_nopillars	AMT maglev track, without pillars, elevated	Trať maglevu AMT, bez pilířů, na estakádě
+AMT_elevated_realistic_pillars	AMT maglev track, realistic pillars, elevated	Trať maglevu AMT, realistické pilíře, na estakádě
+AMT_tunnel_1	AMT maglev track, look 1, tunnel	Trať maglevu AMT, vzhled 1, tunel
+AMT_tunnel_2	AMT maglev track, look 2, tunnel	Trať maglevu AMT, vzhled 2, tunel
+AMT_tunnel_3	AMT maglev track, look 3, tunnel	Trať maglevu AMT, vzhled 3, tunel
+MLM-EL_track	MLM maglev track, elevated	Trať maglevu MLM, na estakádě
+MLM_Bridge	MLM maglev track, bridge	Trať maglevu MLM, most
+MLM_ConnectionBridge	MLM maglev track, connecting, bridge	Trať maglevu MLM, spojovací, most
+MLM_elevated_no_pillars	MLM maglev track, without pillars, elevated	Trať maglevu MLM, bez pilířů, na estakádě
+MLM_elevated_realistic_pillars	MLM maglev track, realistic pillars, elevated	Trať maglevu MLM, realistické pilíře, na estakádě
+MLM_track_normal	MLM maglev track	Trať maglevu MLM
+MLM_tunnel_1	MLM maglev track, look 1, tunnel	Trať maglevu MLM, vzhled 1, tunel
+MLM_tunnel_2	MLM maglev track, look 2, tunnel	Trať maglevu MLM, vzhled 2, tunel
+MLM_tunnel_3	MLM maglev track, look 3, tunnel	Trať maglevu MLM, vzhled 3, tunel
+Najezd550_BezPiliru	Maglev approach ramp 550 km/h, without pillars, bridge	Nájezd maglevu 550 km/h, bez pilířů, most
+Najezd550_SPiliri	Maglev approach ramp 550 km/h, with pillars, bridge	Nájezd maglevu 550 km/h, s pilíři, most
+Most550	Maglev track 550 km/h, bridge	Trať maglevu 550 km/h, most
+Trat550_NadzemniBezPiliru	Maglev track 550 km/h, without pillars, elevated	Trať maglevu 550 km/h, bez pilířů, na estakádě
+Trat550_NadzemniPilire	Maglev track 550 km/h, with pillars, elevated	Trať maglevu 550 km/h, s pilíři, na estakádě
+Trat550_Zakladni	Maglev track 550 km/h	Trať maglevu 550 km/h
+TR_ConnectionBridge	Transrapid track, connecting, bridge	Trať Transrapid, spojovací, most
+TR_bridge	Transrapid track, bridge	Trať Transrapid, most
+TR_tunnel_1	Transrapid track, look 1, tunnel	Trať Transrapid, vzhled 1, tunel
+TR_tunnel_2	Transrapid track, look 2, tunnel	Trať Transrapid, vzhled 2, tunel
+TR_tunnel_3	Transrapid track, look 3, tunnel	Trať Transrapid, vzhled 3, tunel
+TransRapid	Transrapid track	Trať Transrapid
+TransRapid_elevated	Transrapid track, elevated	Trať Transrapid, na estakádě
+TransRapid_elevated_no_pillars	Transrapid track, without pillars, elevated	Trať Transrapid, bez pilířů, na estakádě
+TransRapid_elevated_realistic_pillars	Transrapid track, realistic pillars, elevated	Trať Transrapid, realistické pilíře, na estakádě
+MonorailDepot		Depo jednokolejky
+choose_signal_monorail		Jednokolejka, volba koleje
+preSignal_Monorail		Jednokolejka, předvěst
+end_of_choose_monorail	Monorail end of choosing	Jednokolejka, konec volby
+long_signal_monorail	Monorail long block signal	Jednokolejka, návěstidlo dlouhého bloku
+one_way_signal_monorail	Monorail one-way signal	Jednokolejka, jednosměrné návěstidlo
+prioritySignal_Monorail	Monorail priority signal	Jednokolejka, přednostní návěstidlo
+Signal_Monorail		Návěstidlo jednokolejky
+MonorailFoundation		Základ jednokolejky
+Suspended_Monorail_Bahnhof_Modern		Zastávka visuté dráhy
+Metro_CP_J1	Underground monorail station, look 1	Podzemní stanice jednokolejky, vzhled 1
+Metro_CP_J2	Underground monorail station, look 2	Podzemní stanice jednokolejky, vzhled 2
+Metro_CP_J3	Underground monorail station, look 3	Podzemní stanice jednokolejky, vzhled 3
+Metro_CP_J4	Underground monorail station, look 4	Podzemní stanice jednokolejky, vzhled 4
+Metro_CP_J5	Underground monorail station, look 5	Podzemní stanice jednokolejky, vzhled 5
+Schwebebahn_p_bridge		Visutá dráha, most
+Schwebebahn_p_ground		Visutá dráha
+Suspended_Monorail_Track		Visutá dráha, na estakádě
+BulkLoadingModernNarrow	Narrow gauge bulk loading, modern	Úzkorozchodná nakládka sypkých hmot, moderní podoba
+BulkLoadingOldNarrow	Narrow gauge bulk loading, old	Úzkorozchodná nakládka sypkých hmot, stará podoba
+GoodsShedModernNarrow	Narrow gauge goods shed, modern	Úzkorozchodný nákladový sklad, moderní podoba
+GoodsShedOldNarrow	Narrow gauge goods shed, old	Úzkorozchodný nákladový sklad, stará podoba
+GoodsSidingCraneNarrow	Narrow gauge goods siding, with a crane	Úzkorozchodná nákladová kolej, s jeřábem
+GoodsSidingNarrow	Narrow gauge goods siding	Úzkorozchodná nákladová kolej
+Narrow_ChooseSignals_right	Narrow gauge choose signal	
+Narrow_PreSignals_Right	Narrow gauge distant signal	Úzkorozchodná předvěst
+Narrow_PreSignals_Choose	Narrow gauge distant signal with choice	Úzkorozchodná předvěst s volbou koleje
+Narrow_EndOfChooseSignals_Right	Narrow gauge end of choosing, large	Úzkorozchodný konec volby, velký typ
+Narrow_EndOfChooseSignals_Small	Narrow gauge end of choosing, small	Úzkorozchodný konec volby, malý typ
+NarrowGate	Narrow gauge gate	Úzkorozchodná vrata
+Narrow_LongSignals_Right	Narrow gauge long block signal	Úzkorozchodné návěstidlo dlouhého bloku
+Narrow_Signals_Right	Narrow gauge main signal	Úzkorozchodné hlavní návěstidlo
+Narrow_OneWaySignals_Right	Narrow gauge one-way signal	Úzkorozchodné jednosměrné návěstidlo
+CS_StationBuilding_mala_stanice_se_skladistem	Small narrow gauge station with a goods shed	
+BrickPlatformBuildingTrainStopNarrow	Narrow gauge brick platform, shelters	Úzkorozchodné cihlové nástupiště, s přístřešky
+BrickPlatformOverallTrainStopNarrow	Narrow gauge brick platform, roof over the whole platform	Úzkorozchodné cihlové nástupiště, zastřešené celé nástupiště
+BrickPlatformTrainStopNarrow	Narrow gauge brick platform, no roof	Úzkorozchodné cihlové nástupiště, bez střechy
+viadukt_uzka	Narrow gauge viaduct, bridge	Úzkorozchodný viadukt, most
+viadukt_uzka_2	Narrow gauge viaduct, drawing B, bridge	Úzkorozchodný viadukt, kresba B, most
+PowerTunnel		Vedení vysokého napětí, tunel
+cs_depicko	Small Czech engine shed	
+Depot_train_1936		Vlakové depo z roku 1936
+Asfaltova_nakladaci_rampa	Asphalt loading ramp	Asfaltová nakládací rampa
+Asfaltove_kryte_nastupiste_se_sluzebnim_prejezdem	Asphalt platform, canopy, with a service crossing	Asfaltové nástupiště, zastřešené, se služebním přejezdem
+Asfaltove_nastupiste_se_sluzebnim_prejezdem	Asphalt platform, no roof, with a service crossing	Asfaltové nástupiště, bez střechy, se služebním přejezdem
+BulkLoadingModern	Bulk loading, modern	Nakládka sypkých hmot, moderní podoba
+BulkLoadingOld	Bulk loading, old	Nakládka sypkých hmot, stará podoba
+GoodsShedModern	Goods shed, modern	Nákladový sklad u koleje, moderní podoba
+GoodsShedOld	Goods shed, old	Nákladový sklad u koleje, stará podoba
+GoodsSiding	Goods siding	Nákladová kolej
+GoodsSidingCrane	Goods siding, with a crane	Nákladová kolej, s jeřábem
+SNFOS_trainstation_simple	SNFOS platform, no roof, one side	Nástupiště SNFOS, bez střechy, jedna strana
+SNFOS_trainstation_simple_double	SNFOS platform, no roof, both sides	Nástupiště SNFOS, bez střechy, obě strany
+Metro_N_Z1	Underground metro station, for freight, look 1	Podzemní stanice metra, pro náklad, vzhled 1
+Metro_N_Z2	Underground metro station, for freight, look 2	Podzemní stanice metra, pro náklad, vzhled 2
+Metro_N_Z3	Underground metro station, for freight, look 3	Podzemní stanice metra, pro náklad, vzhled 3
+Metro_N_Z4	Underground metro station, for freight, look 4	Podzemní stanice metra, pro náklad, vzhled 4
+Metro_N_Z5	Underground metro station, for freight, look 5	Podzemní stanice metra, pro náklad, vzhled 5
+classic_metal_mesh_catenary	Catenary on lattice masts	Trakční vedení na příhradových stožárech
+ogive_midi_catenary	Catenary on pointed arches	Trakční vedení na lomených obloucích
+steel_gantry_catenary	Catenary on steel gantries	Trakční vedení na ocelových branách
+wood_gantry_catenary	Catenary on wooden gantries	Trakční vedení na dřevěných branách
+classic_catenary	Classic catenary	Klasické trakční vedení
+VZ_no_elec	End of the wire (sign)	Konec trolejového vedení (návěst)
+grey_type_catenary	Grey catenary	Šedé trakční vedení
+highspeed_catenary	High-speed catenary	Vysokorychlostní trakční vedení
+curved_pylon_lgv	High-speed catenary, curved masts	Vysokorychlostní trakční vedení, zahnuté stožáry
+overhead_feeding_rail	Overhead conductor rail	Pevná trolej
+elec_standard_single_L	Standard catenary mast, left side	Standardní trakční stožár, vlevo
+elec_standard_single_P	Standard catenary mast, right side	Standardní trakční stožár, vpravo
+plastic_covered_third_rail	Third rail, plastic cover	Přívodní kolejnice, plastový kryt
+third_rail	Third rail, uncovered	Přívodní kolejnice, bez krytu
+wood_covered_third_rail	Third rail, wooden cover	Přívodní kolejnice, dřevěný kryt
+Asfaltove_kryte_nastupiste	Asphalt platform, canopy	Asfaltové nástupiště, zastřešené
+Asfaltove_male_nastupiste	Asphalt platform, no roof, low	Asfaltové nástupiště, bez střechy, nízké
+Asfaltove_nastupiste	Asphalt platform, no roof	Asfaltové nástupiště, bez střechy
+train_big_station_early_ext	Basic platform, hall, early	Základní nástupiště, hala, raná podoba
+train_big_station_modern_ext	Basic platform, hall, modern	Základní nástupiště, hala, moderní podoba
+train_big_station_modern_int	Basic platform, inner part of a hall, modern	Základní nástupiště, vnitřek haly, moderní podoba
+train_flat_station_early	Basic platform, flat canopy, early	Základní nástupiště, plochá střecha, raná podoba
+train_flat_station_modern	Basic platform, flat canopy, modern	Základní nástupiště, plochá střecha, moderní podoba
+train_platform_early	Basic platform, no roof, early	Základní nástupiště, bez střechy, raná podoba
+train_platform_med	Basic platform, no roof, classic	Základní nástupiště, bez střechy, klasická podoba
+train_platform_modern	Basic platform, no roof, modern	Základní nástupiště, bez střechy, moderní podoba
+train_small_station_early	Basic platform, shelters, early	Základní nástupiště, s přístřešky, raná podoba
+train_small_station_med	Basic platform, shelters, classic	Základní nástupiště, s přístřešky, klasická podoba
+train_small_station_modern	Basic platform, shelters, modern	Základní nástupiště, s přístřešky, moderní podoba
+train_station_early	Basic platform, canopy, early	Základní nástupiště, zastřešené, raná podoba
+train_station_modern	Basic platform, canopy, modern	Základní nástupiště, zastřešené, moderní podoba
+BrickPlatformBuildingTrainStop	Brick platform, shelters	Cihlové nástupiště, s přístřešky
+BrickPlatformOverallTrainStop	Brick platform, roof over the whole platform	Cihlové nástupiště, zastřešené celé nástupiště
+BrickPlatformTrainStop	Brick platform, no roof	Cihlové nástupiště, bez střechy
+ConcretePlatformBuildingTrainStop	Concrete platform, shelters	Betonové nástupiště, s přístřešky
+ConcretePlatformOverallTrainStop	Concrete platform, roof over the whole platform	Betonové nástupiště, zastřešené celé nástupiště
+ConcretePlatformTrainStop	Concrete platform, no roof	Betonové nástupiště, bez střechy
+station_03_02	Platform with a fence, shelters	Nástupiště s plotem, s přístřešky
+station_03_03	Platform with a fence, canopy	Nástupiště s plotem, zastřešené
+OfficeTrainStop		Nástupiště s budovami
+SNFOS_trainstation_couverte1	SNFOS platform, canopy 1, one side	Nástupiště SNFOS, střecha 1, jedna strana
+SNFOS_trainstation_couverte1_double	SNFOS platform, canopy 1, both sides	Nástupiště SNFOS, střecha 1, obě strany
+SNFOS_trainstation_couverte2	SNFOS platform, canopy 2, one side	Nástupiště SNFOS, střecha 2, jedna strana
+SNFOS_trainstation_couverte3	SNFOS platform, canopy 3, one side	Nástupiště SNFOS, střecha 3, jedna strana
+SNFOS_trainstation_couverte4	SNFOS platform, canopy 4, one side	Nástupiště SNFOS, střecha 4, jedna strana
+SNFOS_trainstation_couverte5	SNFOS platform, canopy 5, one side	Nástupiště SNFOS, střecha 5, jedna strana
+SNFOS_trainstation_couverte5_double	SNFOS platform, canopy 5, both sides	Nástupiště SNFOS, střecha 5, obě strany
+SNFOS_trainstation_couverte6	SNFOS platform, canopy 6, one side	Nástupiště SNFOS, střecha 6, jedna strana
+SNFOS_trainstation_couverte7	SNFOS platform, canopy 7, one side	Nástupiště SNFOS, střecha 7, jedna strana
+SNFOS_trainstation_couverte7_double	SNFOS platform, canopy 7, both sides	Nástupiště SNFOS, střecha 7, obě strany
+SNFOS_trainstation_couverte8	SNFOS platform, canopy 8, one side	Nástupiště SNFOS, střecha 8, jedna strana
+Metro_CP_Z1	Underground metro station, look 1	Podzemní stanice metra, vzhled 1
+Metro_CP_Z2	Underground metro station, look 2	Podzemní stanice metra, vzhled 2
+Metro_CP_Z3	Underground metro station, look 3	Podzemní stanice metra, vzhled 3
+Metro_CP_Z4	Underground metro station, look 4	Podzemní stanice metra, vzhled 4
+Metro_CP_Z5	Underground metro station, look 5	Podzemní stanice metra, vzhled 5
+WoodenPlatformTrainStop	Wooden platform, no roof	Dřevěné nástupiště, bez střechy
+woodenPlatformOverallTrainStop	Wooden platform, roof over the whole platform	Dřevěné nástupiště, zastřešené celé nástupiště
+Classic_ChooseSignals_right		Volba koleje, klasická podoba
+Mechanic_CSD_ChooseSignal_green	Choose platform, semaphore, green light	Volba koleje, mechanický typ, zelené světlo
+Mechanic_CSD_ChooseSignal_white	Choose platform, semaphore, white light	Volba koleje, mechanický typ, bílé světlo
+Mechanic_CSD_ChooseSignal_yellow	Choose platform, semaphore, yellow light	Volba koleje, mechanický typ, žluté světlo
+Tram_ChooseSignal	Choose platform, for trams	Volba koleje, pro tramvaje
+Mechanic_CSD_PreSignal_green	Distant signal, semaphore, ČSD, green light	Předvěst, mechanický typ, ČSD, zelené světlo
+Mechanic_CSD_PreSignal_yellow	Distant signal, semaphore, ČSD, yellow light	Předvěst, mechanický typ, ČSD, žluté světlo
+Mechanic_CSD_PreSignal_yellow_3aspect	Distant signal, semaphore, ČSD, yellow light, three aspects	Předvěst, mechanický typ, ČSD, žluté světlo, tři návěsti
+Mechanic_DR_PreSignal_yellow	Distant signal, semaphore, Deutsche Reichsbahn, yellow light	Předvěst, mechanický typ, Deutsche Reichsbahn, žluté světlo
+Mechanic_DR_PreSignal_yellow_3aspect	Distant signal, semaphore, Deutsche Reichsbahn, yellow light, three aspects	Předvěst, mechanický typ, Deutsche Reichsbahn, žluté světlo, tři návěsti
+Tram_PreSignal	Distant signal, for trams	Předvěst, pro tramvaje
+Tram_DriveBySight	Drive on sight, for trams	Jízda podle rozhledu, pro tramvaje
+Tram_EndOfChooseSignal	End of choosing, for trams	Konec volby, pro tramvaje
+LongSignals		Dlouhý blok
+Mechanic_CSD_LongSignal_green	Long block, semaphore, green light	Dlouhý blok, mechanický typ, zelené světlo
+Mechanic_CSD_LongSignal_green_3arm	Long block, semaphore, green light, three arms	Dlouhý blok, mechanický typ, zelené světlo, tři ramena
+Mechanic_CSD_LongSignal_white_3arm	Long block, semaphore, white light, three arms	Dlouhý blok, mechanický typ, bílé světlo, tři ramena
+Tram_LongSignal	Long block, for trams	Dlouhý blok, pro tramvaje
+Mechanic_CSD_Signal_green	Main signal, semaphore, green light	Hlavní návěstidlo, mechanický typ, zelené světlo
+Mechanic_CSD_Signal_white	Main signal, semaphore, white light	Hlavní návěstidlo, mechanický typ, bílé světlo
+Tram_Signal	Main signal, for trams	Hlavní návěstidlo, pro tramvaje
+Tram_OneWaySignal	One-way signal, for trams	Jednosměrné návěstidlo, pro tramvaje
+ForkPlatformDisplay-Rail	Platform display	Nástupištní tabule
+Classic_prioritySignals_right	Priority signal, classic	Přednostní návěstidlo, klasická podoba
+Early_prioritySignals	Priority signal, early	Přednostní návěstidlo, raná podoba
+Modern_prioritySignals_right	Priority signal, modern	Přednostní návěstidlo, moderní podoba
+prioritySignals	Priority signal	Přednostní návěstidlo
+TramGate	Railway gate, for trams	Železniční vrata, pro tramvaje
+Mechanic_CSD_Signal_Shunting	Shunting signal, semaphore	Seřaďovací návěstidlo, mechanický typ
+Mechanic_DR_PreSignal_Station	Station distant signal, semaphore	Staniční předvěst, mechanický typ
+ForkTrackSign-Rail	Track number sign	Tabulka s číslem koleje
+art-deco-underground-station-building	Art deco metro entrance building	Vstupní budova metra ve stylu art deco
+DecoStationBuildingEntrance	Art deco station entrance	Vstup do nádraží ve stylu art deco
+CountryStationBuilding	Brick country station	Cihlová venkovská stanice
+hall_extended_station		Velká kruhová nádražní hala
+ModernStationBuilding	Modern glass station	Moderní prosklené nádraží
+ModernStationBuildingEntrance	Modern glass station, entrance	Moderní prosklené nádraží, vstup
+Yerkes-station-building	Red metro entrance building (Yerkes)	Červená vstupní budova metra (Yerkes)
+CSStationBuilding	Small Czech station	
+CSR_StationBuilding_mala_stanice_se_skladistem	Small Czech station with a goods shed	Malá česká stanice se skladištěm
+ConcreteStationBuildingSmall	Small concrete station	Malá betonová stanice
+1950sStationBuilding	Station building of the 1950s	Nádražní budova z 50. let
+1950sStationBuildingEntrance	Station building of the 1950s, entrance	Nádražní budova z 50. let, vstup
+StationStoneBuilding	Stone station building	Kamenná nádražní budova
+CSStationBuilding_16_H	Two-storey Czech station	Patrová česká stanice
+StationWoodBuilding	Wooden station building	Dřevěná nádražní budova
+CS_StationBuilding_caslav_nadrazni_budova	Čáslav station building	Nádražní budova Čáslav
+MostLanovy	Cable-stayed bridge, bridge	Lanový most, most
+rail_track_mothballed	Disused track	Nepoužívaná kolej
+Trat pro nakladni provoz	Freight line track 85 km/h, drawing B	Trať pro nákladní provoz 85 km/h, kresba B
+trat_85	Freight line track 85 km/h	
+Trat pro lokalni provoz	Local line track 45 km/h, drawing B	Trať pro lokální provoz 45 km/h, kresba B
+trat_45	Local line track 45 km/h	
+Trat pro koridor	Main line track 130 km/h, drawing B	Trať pro koridor 130 km/h, kresba B
+trat_130	Main line track 130 km/h	
+rail_track_flat_wooden	Narrow old wooden track	Stará kolej na dřevěných pražcích
+rail_track_A_wooden_sleepers	Rail A, wooden sleepers	Kolejnice A, dřevěné pražce
+rail_track_A_wooden_speepers	Rail A, wooden sleepers, drawing B	Kolejnice A, dřevěné pražce, kresba B
+rail_track_R65_concrete_sleepers	Rail R65, concrete sleepers, 120 km/h	Kolejnice R65, betonové pražce, 120 km/h
+rail_track_R65_concrete_speepers	Rail R65, concrete sleepers, 150 km/h	Kolejnice R65, betonové pražce, 150 km/h
+rail_track_R65_wooden_sleepers	Rail R65, wooden sleepers, 120 km/h	Kolejnice R65, dřevěné pražce, 120 km/h
+rail_track_R65_wooden_speepers	Rail R65, wooden sleepers, 150 km/h	Kolejnice R65, dřevěné pražce, 150 km/h
+rail_track_S49_concrete_sleepers	Rail S49, concrete sleepers, 120 km/h	Kolejnice S49, betonové pražce, 120 km/h
+rail_track_S49_wooden_sleepers	Rail S49, wooden sleepers, 120 km/h	Kolejnice S49, dřevěné pražce, 120 km/h
+rail_track_T_wooden_sleepers	Rail T, wooden sleepers	Kolejnice T, dřevěné pražce
+rail_track_T_wooden_speepers	Rail T, wooden sleepers, drawing B	Kolejnice T, dřevěné pražce, kresba B
+rail_track_UIC60_concrete_sleepers	Rail UIC60, concrete sleepers, 160 km/h	Kolejnice UIC60, betonové pražce, 160 km/h
+rail_track_UIC60_concrete_speepers	Rail UIC60, concrete sleepers, 200 km/h	Kolejnice UIC60, betonové pražce, 200 km/h
+rail_track_Xa_wooden_sleepers	Rail Xa, wooden sleepers	Kolejnice Xa, dřevěné pražce
+rail_track_Xa_wooden_speepers	Rail Xa, wooden sleepers, drawing B	Kolejnice Xa, dřevěné pražce, kresba B
+Tunel160	Rail tunnel 160 km/h, tunnel	Železniční tunel 160 km/h, tunel
+Zeleznicni vlecka s prazci	Siding 35 km/h, drawing B	Železniční vlečka 35 km/h, kresba B
+vlecka_35	Siding 35 km/h	
+Rail_100_Bridge	Track 100 km/h, bridge	Železniční trať 100 km/h, most
+Rail_100_Elevated	Track 100 km/h, elevated	Železniční trať 100 km/h, na estakádě
+Rail_100_Tracks	Track 100 km/h	Železniční trať 100 km/h
+Rail_100_Tunnel	Track 100 km/h, tunnel	Železniční trať 100 km/h, tunel
+Rail_120B_Bridge	Track 120 km/h, drawing B, bridge	Železniční trať 120 km/h, kresba B, most
+Rail_120B_Tracks	Track 120 km/h, drawing B	Železniční trať 120 km/h, kresba B
+Rail_120B_Tunnel	Track 120 km/h, drawing B, tunnel	Železniční trať 120 km/h, kresba B, tunel
+Rail_120_Bridge	Track 120 km/h, bridge	Železniční trať 120 km/h, most
+Rail_120_Elevated	Track 120 km/h, elevated	Železniční trať 120 km/h, na estakádě
+Rail_120_Tracks	Track 120 km/h	Železniční trať 120 km/h
+Rail_120_Tunnel	Track 120 km/h, tunnel	Železniční trať 120 km/h, tunel
+Rail_120b_Elevated	Track 120 km/h, drawing B, elevated	Železniční trať 120 km/h, kresba B, na estakádě
+Rail_140_Bridge	Track 140 km/h, bridge	Železniční trať 140 km/h, most
+Rail_140_Elevated	Track 140 km/h, elevated	Železniční trať 140 km/h, na estakádě
+Rail_140_Tracks	Track 140 km/h	Železniční trať 140 km/h
+Rail_140_Tunnel	Track 140 km/h, tunnel	Železniční trať 140 km/h, tunel
+Rail_160_Bridge	Track 160 km/h, bridge	Železniční trať 160 km/h, most
+Rail_160_Elevated	Track 160 km/h, elevated	Železniční trať 160 km/h, na estakádě
+Rail_160_Tracks	Track 160 km/h	Železniční trať 160 km/h
+Rail_160_Tunnel	Track 160 km/h, tunnel	Železniční trať 160 km/h, tunel
+Rail_180_Bridge	Track 180 km/h, bridge	Železniční trať 180 km/h, most
+Rail_180_Elevated	Track 180 km/h, elevated	Železniční trať 180 km/h, na estakádě
+Rail_180_Tracks	Track 180 km/h	Železniční trať 180 km/h
+Rail_180_Tunnel	Track 180 km/h, tunnel	Železniční trať 180 km/h, tunel
+Rail_200_Bridge	Track 200 km/h, bridge	Železniční trať 200 km/h, most
+Rail_200_Elevated	Track 200 km/h, elevated	Železniční trať 200 km/h, na estakádě
+Rail_200_Tracks	Track 200 km/h	Železniční trať 200 km/h
+Rail_200_Tunnel	Track 200 km/h, tunnel	Železniční trať 200 km/h, tunel
+Rail_240_Bridge	Track 240 km/h, bridge	Železniční trať 240 km/h, most
+Rail_240_Elevated	Track 240 km/h, elevated	Železniční trať 240 km/h, na estakádě
+Rail_240_Tracks	Track 240 km/h	Železniční trať 240 km/h
+Rail_240_Tunnel	Track 240 km/h, tunnel	Železniční trať 240 km/h, tunel
+Rail_280_Bridge	Track 280 km/h, bridge	Železniční trať 280 km/h, most
+Rail_280_Elevated	Track 280 km/h, elevated	Železniční trať 280 km/h, na estakádě
+Rail_280_Tracks	Track 280 km/h	Železniční trať 280 km/h
+Rail_280_Tunnel	Track 280 km/h, tunnel	Železniční trať 280 km/h, tunel
+Rail_320_Bridge	Track 320 km/h, bridge	Železniční trať 320 km/h, most
+Rail_320_Elevated	Track 320 km/h, elevated	Železniční trať 320 km/h, na estakádě
+Rail_320_Tracks	Track 320 km/h	Železniční trať 320 km/h
+Rail_320_Tunnel	Track 320 km/h, tunnel	Železniční trať 320 km/h, tunel
+Rail_400_Bridge	Track 400 km/h, bridge	Železniční trať 400 km/h, most
+Rail_400_Elevated	Track 400 km/h, elevated	Železniční trať 400 km/h, na estakádě
+Rail_400_Tracks	Track 400 km/h	Železniční trať 400 km/h
+Rail_400_Tunnel	Track 400 km/h, tunnel	Železniční trať 400 km/h, tunel
+Rail_060B_Bridge	Track 60 km/h, drawing B, bridge	Železniční trať 60 km/h, kresba B, most
+Rail_060_Bridge	Track 60 km/h, bridge	Železniční trať 60 km/h, most
+Rail_060_Tracks	Track 60 km/h	Železniční trať 60 km/h
+Rail_060_Tunnel	Track 60 km/h, tunnel	Železniční trať 60 km/h, tunel
+Rail_60_Elevated	Track 60 km/h, elevated	Železniční trať 60 km/h, na estakádě
+Rail_080B_Bridge	Track 80 km/h, drawing B, bridge	Železniční trať 80 km/h, kresba B, most
+Rail_080B_Tracks	Track 80 km/h, drawing B	Železniční trať 80 km/h, kresba B
+Rail_080B_Tunnel	Track 80 km/h, drawing B, tunnel	Železniční trať 80 km/h, kresba B, tunel
+Rail_080_Bridge	Track 80 km/h, bridge	Železniční trať 80 km/h, most
+Rail_080_Tracks	Track 80 km/h	Železniční trať 80 km/h
+Rail_080_Tunnel	Track 80 km/h, tunnel	Železniční trať 80 km/h, tunel
+Rail_80B_Elevated	Track 80 km/h, drawing B, elevated	Železniční trať 80 km/h, kresba B, na estakádě
+Rail_80_Elevated	Track 80 km/h, elevated	Železniční trať 80 km/h, na estakádě
+ModernBusTerminal	Bus terminal hall, modern	Hala autobusového terminálu, moderní podoba
+OldBusTerminal	Bus terminal hall, old	Hala autobusového terminálu, stará podoba
+roaddepot_1850	Road depot, from 1850	Silniční depo, od roku 1850
+roaddepot_1930	Road depot, from 1930	Silniční depo, od roku 1930
+roaddepot_1970	Road depot, from 1970	Silniční depo, od roku 1970
+roaddepot_2000	Road depot, from 2000	Silniční depo, od roku 2000
+Zasobovani	Delivery bay, yellow lines	Zásobování, žluté čáry
+Zasobovani_White	Delivery bay, white lines	Zásobování, bílé čáry
+CargoHighStop		Průjezdná nakládací rampa
+LoadingBay	Kerbside loading bay, classic	Nakládání u chodníku, klasická podoba
+LoadingBay1852	Kerbside loading bay, early	Nakládání u chodníku, raná podoba
+MAIL_schranka_1930	Letter box at the kerb, from 1930, one side	Poštovní schránka u chodníku, od roku 1930, jedna strana
+MAIL_schranka_1930_double	Letter box at the kerb, from 1930, both sides	Poštovní schránka u chodníku, od roku 1930, obě strany
+MAIL_schranka_1950	Letter box at the kerb, from 1950, one side	Poštovní schránka u chodníku, od roku 1950, jedna strana
+MAIL_schranka_1950_double	Letter box at the kerb, from 1950, both sides	Poštovní schránka u chodníku, od roku 1950, obě strany
+MAIL_schranka_1965	Letter box at the kerb, from 1965, one side	Poštovní schránka u chodníku, od roku 1965, jedna strana
+MAIL_schranka_1965_double	Letter box at the kerb, from 1965, both sides	Poštovní schránka u chodníku, od roku 1965, obě strany
+MAIL_schranka_1990	Letter box at the kerb, from 1990, one side	Poštovní schránka u chodníku, od roku 1990, jedna strana
+MAIL_schranka_1990_double	Letter box at the kerb, from 1990, both sides	Poštovní schránka u chodníku, od roku 1990, obě strany
+TruckStopLarge1844	Lorry loading bay, large, from 1844	Nákladová rampa pro nákladní auta, velký typ, od roku 1844
+TruckStopLarge1920	Lorry loading bay, large, from 1920	Nákladová rampa pro nákladní auta, velký typ, od roku 1920
+TruckStopLarge1969	Lorry loading bay, large, from 1969	Nákladová rampa pro nákladní auta, velký typ, od roku 1969
+TruckStopMedium1750	Lorry loading bay, medium, from 1750	Nákladová rampa pro nákladní auta, střední typ, od roku 1750
+TruckStopMedium1844	Lorry loading bay, medium, from 1844	Nákladová rampa pro nákladní auta, střední typ, od roku 1844
+TruckStopMedium1920	Lorry loading bay, medium, from 1920	Nákladová rampa pro nákladní auta, střední typ, od roku 1920
+TruckStopMedium1969	Lorry loading bay, medium, from 1969	Nákladová rampa pro nákladní auta, střední typ, od roku 1969
+TruckStopSmall1750	Lorry loading bay, small, from 1750	Nákladová rampa pro nákladní auta, malý typ, od roku 1750
+TruckStopSmall1844	Lorry loading bay, small, from 1844	Nákladová rampa pro nákladní auta, malý typ, od roku 1844
+TruckStopSmall1920	Lorry loading bay, small, from 1920	Nákladová rampa pro nákladní auta, malý typ, od roku 1920
+TruckStopSmall1969	Lorry loading bay, small, from 1969	Nákladová rampa pro nákladní auta, malý typ, od roku 1969
+truck_stop	Lorry stop with canopies	Zastávka nákladních aut s přístřešky
+elec_trolleybus_free_2000	Trolleybus masts without wire, from 2000	Trolejbusové stožáry bez trolejí, od roku 2000
+elec_trolleybus_plain[1]_1907	Trolleybus wire, from 1907, with street lamps	Trolejbusové vedení, od roku 1907, s lampami
+elec_trolleybus_plain[2]_1907	Trolleybus wire, from 1907, wooden masts	Trolejbusové vedení, od roku 1907, dřevěné stožáry
+elec_trolleybus_plain_1960	Trolleybus wire, from 1960	Trolejbusové vedení, od roku 1960
+elec_trolleybus_plain_1980	Trolleybus wire, from 1980	Trolejbusové vedení, od roku 1980
+elec_trolleybus_plain_2000	Trolleybus wire, from 2000	Trolejbusové vedení, od roku 2000
+trolleybus_catenary	Trolleybus wire, crossed spans	Trolejové vedení s křížovými převěsy
+CS_asfaltová	Asphalt road	Asfaltová silnice
+silnice_dlazdena_kocici_hlavy	Cobbled road	Silnice z kočičích hlav
+CS_rychlostní	Expressway	Rychlostní silnice
+CS_polní	Field track	Polní cesta
+CS_sterková	Gravel road	Štěrková cesta
+sidewalk-sidliste-wide	Housing estate pavement	Sídlištní chodník
+sidewalk-sidliste-wide-f	Housing estate pavement, drawing B	Sídlištní chodník, kresba B
+CS_dálnice	Motorway	Dálnice
+Highway_110	Motorway 110 km/h	Dálnice 110 km/h
+Highway_110_Bridge	Motorway 110 km/h, bridge	Dálnice 110 km/h, most
+Highway_110_Elevated	Motorway 110 km/h, elevated	Dálnice 110 km/h, na estakádě
+Highway_110_Tunnel	Motorway 110 km/h, tunnel	Dálnice 110 km/h, tunel
+Highway_130	Motorway 130 km/h	Dálnice 130 km/h
+Highway_130_Bridge	Motorway 130 km/h, bridge	Dálnice 130 km/h, most
+Highway_130_Elevated	Motorway 130 km/h, elevated	Dálnice 130 km/h, na estakádě
+Highway_130_Tunnel	Motorway 130 km/h, tunnel	Dálnice 130 km/h, tunel
+Highway_200	Motorway 200 km/h	Dálnice 200 km/h
+Highway_200_Bridge	Motorway 200 km/h, bridge	Dálnice 200 km/h, most
+Highway_200_Elevated	Motorway 200 km/h, elevated	Dálnice 200 km/h, na estakádě
+CS_dlážděná	Paved road	Dlážděná silnice
+Road_030	Road 30 km/h	Silnice 30 km/h
+Road_040	Road 40 km/h	Silnice 40 km/h
+Road_040_Elevated	Road 40 km/h, elevated	Silnice 40 km/h, na estakádě
+Road_040_Tunnel	Road 40 km/h, tunnel	Silnice 40 km/h, tunel
+road_040_bridge		Silnice 40 km/h, most
+Road_050	Road 50 km/h	Silnice 50 km/h
+Road_050_Elevated	Road 50 km/h, elevated	Silnice 50 km/h, na estakádě
+Road_050_Tunnel	Road 50 km/h, tunnel	Silnice 50 km/h, tunel
+Road_055	Road 55 km/h	Silnice 55 km/h
+Road_055_Bridge	Road 55 km/h, bridge	Silnice 55 km/h, most
+Road_070	Road 70 km/h	Silnice 70 km/h
+Road_070_Bridge	Road 70 km/h, bridge	Silnice 70 km/h, most
+Road_070_Tunnel	Road 70 km/h, tunnel	Silnice 70 km/h, tunel
+Road_090	Road 90 km/h	Silnice 90 km/h
+Road_090_Bridge	Road 90 km/h, bridge	Silnice 90 km/h, most
+Road_090_Elevated	Road 90 km/h, elevated	Silnice 90 km/h, na estakádě
+Road_090_Tunnel	Road 90 km/h, tunnel	Silnice 90 km/h, tunel
+Choose_Point	Choose a free stand, white pole	Volba volného stání, bílý sloupek
+Choose_Point_Zn	Choose a free stand, grey pole	Volba volného stání, šedý sloupek
+ZollGate	Customs gate	
+ForkPlatformDisplay-Road	Departure display	Odjezdová tabule
+EndOfChoose	End of choosing, white pole	Konec volby, bílý sloupek
+EndOfChoose_Zn	End of choosing, grey pole	Konec volby, šedý sloupek
+end_of_choose_point	End of choosing, older drawing	Konec volby, starší kresba
+Minimum30	Minimum speed, 30 km/h, white pole	
+Minimum30_Zn	Minimum speed, 30 km/h, grey pole	
+Minimum50	Minimum speed, 50 km/h, white pole	
+Minimum50_Zn	Minimum speed, 50 km/h, grey pole	
+Minimum80_Zn	Minimum speed, 80 km/h, grey pole	
+Autobahn_Classic_Exit	Motorway end, classic, white pole	Konec dálnice, klasická podoba, bílý sloupek
+Autobahn_Classic_Exit_Zn	Motorway end, classic, grey pole	Konec dálnice, klasická podoba, šedý sloupek
+Autobahn_Modern_Exit	Motorway end, modern, white pole	Konec dálnice, moderní podoba, bílý sloupek
+Autobahn_Modern_Exit_Zn	Motorway end, modern, grey pole	Konec dálnice, moderní podoba, šedý sloupek
+Autobahn_Classic_Entrance	Motorway start, classic, white pole	Začátek dálnice, klasická podoba, bílý sloupek
+Autobahn_Classic_Entrance_Zn	Motorway start, classic, grey pole	Začátek dálnice, klasická podoba, šedý sloupek
+Autobahn_Modern_Entrance	Motorway start, modern, white pole	Začátek dálnice, moderní podoba, bílý sloupek
+Autobahn_Modern_Entrance_Zn	Motorway start, modern, grey pole	Začátek dálnice, moderní podoba, šedý sloupek
+NoEntry_Zn	No entry, grey pole	
+OneWay	One way, white pole	
+OneWay_Zn	One way, grey pole	
+Policajt	Policeman at a crossroads	Policista na křižovatce
+RoadGate	Road barrier	
+RoadClosed_Zn	Road closed, grey pole	
+RoundAbout	Roundabout, white pole	Kruhový objezd, bílý sloupek
+RoundAbout_Zn	Roundabout, grey pole	Kruhový objezd, šedý sloupek
+ForkStandSign-Road	Stand sign	Označení stání
+TollGate	Toll gate	
+Traffic_Light	Traffic lights, on posts	Semafor, na sloupcích
+Traffic_Light_Double	Traffic lights, on overhead arms	Semafor, na výložnících
+road_signalAVENUE	Traffic lights, large street signs	Semafor, velké směrové tabule
+road_signalROAD	Traffic lights, small street signs	Semafor, malé směrové tabule
+road_signalSTREET	Traffic lights, no street signs	Semafor, bez směrových tabulí
+ModernBusShelter	Bus shelter, modern	Autobusový přístřešek, moderní podoba
+OldBusShelter	Bus shelter, classic	Autobusový přístřešek, klasická podoba
+OldBusShelterWmail	Bus shelter, classic, with letter box	Autobusový přístřešek, klasická podoba, se schránkou
+OldBusShelterWmail1852	Bus shelter, early, with letter box	Autobusový přístřešek, raná podoba, se schránkou
+BusStop	Bus stop with a bench	Zastávka s lavičkou
+big_early_bus_stop	Bus stop with a paved kerb, early, large	Autobusová zastávka s nástupištěm, raná podoba, velký typ
+StagingInn	Coaching inn	Zájezdní hostinec
+DPMB_MHD	DPMB stop, yellow lines	Zastávka DPMB, žluté čáry
+DPMB_MHD_Mail	DPMB stop, yellow lines, with letter box	Zastávka DPMB, žluté čáry, se schránkou
+DPMB_MHD_White	DPMB stop, white lines	Zastávka DPMB, bílé čáry
+DPMB_MHD_White_Mail	DPMB stop, white lines, with letter box	Zastávka DPMB, bílé čáry, se schránkou
+DPMB_MHD_Zn	DPMB stop, grey pole	Zastávka DPMB, šedý sloupek
+DPMB_MHD_Zn_Mail	DPMB stop, grey pole, with letter box	Zastávka DPMB, šedý sloupek, se schránkou
+Zast._BUS_Elektrosvit_kuzel	Elektrosvit cone lamp stop, no shelter, both sides	Zastávka Elektrosvit Kužel, bez přístřešku, obě strany
+Zast._BUS_Elektrosvit_sadovka	Elektrosvit globe lamp stop, no shelter, both sides	Zastávka Elektrosvit Sadovka, bez přístřešku, obě strany
+SedaIDS_ModernShelter_BS	Grey IDS stop, new shelter, both sides	Šedá zastávka IDS, nový přístřešek, obě strany
+SedaIDS_ModernShelter_L	Grey IDS stop, new shelter, left side	Šedá zastávka IDS, nový přístřešek, vlevo
+SedaIDS_ModernShelter_P	Grey IDS stop, new shelter, right side	Šedá zastávka IDS, nový přístřešek, vpravo
+SedaIDS_OlderShelter_BS	Grey IDS stop, old shelter, both sides	Šedá zastávka IDS, starý přístřešek, obě strany
+SedaIDS_Plain_BS	Grey IDS stop, no shelter, both sides	Šedá zastávka IDS, bez přístřešku, obě strany
+SedaIDS_Plain_L	Grey IDS stop, no shelter, left side	Šedá zastávka IDS, bez přístřešku, vlevo
+SedaIDS_Plain_P	Grey IDS stop, no shelter, right side	Šedá zastávka IDS, bez přístřešku, vpravo
+SedaMHD_ModernShelter_BS	Grey city transport stop, new shelter, both sides	Šedá zastávka MHD, nový přístřešek, obě strany
+SedaMHD_ModernShelter_L	Grey city transport stop, new shelter, left side	Šedá zastávka MHD, nový přístřešek, vlevo
+SedaMHD_ModernShelter_P	Grey city transport stop, new shelter, right side	Šedá zastávka MHD, nový přístřešek, vpravo
+SedaMHD_Plain_BS	Grey city transport stop, no shelter, both sides	Šedá zastávka MHD, bez přístřešku, obě strany
+SedaMHD_Plain_L	Grey city transport stop, no shelter, left side	Šedá zastávka MHD, bez přístřešku, vlevo
+SedaMHD_Plain_P	Grey city transport stop, no shelter, right side	Šedá zastávka MHD, bez přístřešku, vpravo
+Zast._BUS_Vlasenkovy	Hairpin stop post, no shelter, both sides	Vlásenkový označník, bez přístřešku, obě strany
+CZR-Stops-Karvina_City-New	Karviná city stop, new shelter, both sides	Městská zastávka Karviná, nový přístřešek, obě strany
+CZR-Stops-Karvina_City-New-L	Karviná city stop, new shelter, left side	Městská zastávka Karviná, nový přístřešek, vlevo
+CZR-Stops-Karvina_City-New-P	Karviná city stop, new shelter, right side	Městská zastávka Karviná, nový přístřešek, vpravo
+CZR-Stops-Karvina_City-Plain	Karviná city stop, no shelter, both sides	Městská zastávka Karviná, bez přístřešku, obě strany
+CZR-Stops-Karvina_City-Plain-L	Karviná city stop, no shelter, left side	Městská zastávka Karviná, bez přístřešku, vlevo
+CZR-Stops-Karvina_City-Plain-P	Karviná city stop, no shelter, right side	Městská zastávka Karviná, bez přístřešku, vpravo
+Zast._BUS_Kolovec_s_beranem	Kolovec stop with a "beran", no shelter, both sides	Kolovec s beranem, bez přístřešku, obě strany
+Zast._BUS_Kolovec_s_beranem_L	Kolovec stop with a "beran", no shelter, left side	Kolovec s beranem, bez přístřešku, vlevo
+Zast._BUS_kolovec_s_beranem_P	Kolovec stop with a "beran", no shelter, right side	Kolovec s beranem, bez přístřešku, vpravo
+Zast._BUS_kolovec_s_beranem_a_pristreskem	Kolovec stop with a "beran", old shelter, both sides	Kolovec s beranem, starý přístřešek, obě strany
+Zast._MANB_Kolovec_s_beranem_L	Kolovec stop with a "beran", sign only, left side	Kolovec s beranem, jen značka, vlevo
+Zast._MANB_Kolovec_s_beranem_P	Kolovec stop with a "beran", sign only, right side	Kolovec s beranem, jen značka, vpravo
+Zast._BUS_Kolovec_(bez_berana)	Kolovec stop, plain, no shelter, both sides	Kolovec bez berana, bez přístřešku, obě strany
+Zast._MANB_Kolovec_(bez_berana)_L	Kolovec stop, plain, sign only, left side	Kolovec bez berana, jen značka, vlevo
+Zast._MANB_Kolovec_(bez_berana)_P	Kolovec stop, plain, sign only, right side	Kolovec bez berana, jen značka, vpravo
+Zast._BUS_inovovany_kolovec_(novy_IS)	Kolovec stop, updated, no shelter, both sides	Inovovaný kolovec, nový IS, bez přístřešku, obě strany
+Zast._MANB_Inovovany_kolovec_(novy_IS)_L	Kolovec stop, updated, sign only, left side	Inovovaný kolovec, nový IS, jen značka, vlevo
+Zast._MANB_Inovovany_kolovec_(novy_IS)_P	Kolovec stop, updated, sign only, right side	Inovovaný kolovec, nový IS, jen značka, vpravo
+Zast._BUS_Svetelny_stanicni_sloupek_s_kouli	Lit stop post with a globe lamp, no shelter, both sides	Světelný staniční sloupek s koulí, bez přístřešku, obě strany
+Zast._BUS_Svetelny_stanicni_sloupek_s_hribkem	Lit stop post with a mushroom lamp, no shelter, both sides	Světelný staniční sloupek s hříbkem, bez přístřešku, obě strany
+CZR-Stops-ODIS_Bus-Empty	ODIS bus stop, bare post, both sides	Autobusová zastávka ODIS, holý sloupek, obě strany
+CZR-Stops-ODIS_Bus-Empty-L	ODIS bus stop, bare post, left side	Autobusová zastávka ODIS, holý sloupek, vlevo
+CZR-Stops-ODIS_Bus-Empty-P	ODIS bus stop, bare post, right side	Autobusová zastávka ODIS, holý sloupek, vpravo
+CZR-Stops-ODIS_Bus-New	ODIS bus stop, new shelter, both sides	Autobusová zastávka ODIS, nový přístřešek, obě strany
+CZR-Stops-ODIS_Bus-New-L	ODIS bus stop, new shelter, left side	Autobusová zastávka ODIS, nový přístřešek, vlevo
+CZR-Stops-ODIS_Bus-New-P	ODIS bus stop, new shelter, right side	Autobusová zastávka ODIS, nový přístřešek, vpravo
+CZR-Stops-ODIS_Bus-Old	ODIS bus stop, old shelter, both sides	Autobusová zastávka ODIS, starý přístřešek, obě strany
+CZR-Stops-ODIS_Bus-Old-L	ODIS bus stop, old shelter, left side	Autobusová zastávka ODIS, starý přístřešek, vlevo
+CZR-Stops-ODIS_Bus-Old-P	ODIS bus stop, old shelter, right side	Autobusová zastávka ODIS, starý přístřešek, vpravo
+CZR-Stops-ODIS_Bus-Plain	ODIS bus stop, no shelter, both sides	Autobusová zastávka ODIS, bez přístřešku, obě strany
+CZR-Stops-ODIS_Bus-Plain-L	ODIS bus stop, no shelter, left side	Autobusová zastávka ODIS, bez přístřešku, vlevo
+CZR-Stops-ODIS_Bus-Plain-P	ODIS bus stop, no shelter, right side	Autobusová zastávka ODIS, bez přístřešku, vpravo
+CZR-Stops-ODIS_City-New	ODIS city stop, new shelter, both sides	Městská zastávka ODIS, nový přístřešek, obě strany
+CZR-Stops-ODIS_City-New-L	ODIS city stop, new shelter, left side	Městská zastávka ODIS, nový přístřešek, vlevo
+CZR-Stops-ODIS_City-New-P	ODIS city stop, new shelter, right side	Městská zastávka ODIS, nový přístřešek, vpravo
+Zast._BUS_Ozdobny_litinovy_ram	Ornamental cast-iron stop, no shelter, both sides	Označník s ozdobným litinovým rámem, bez přístřešku, obě strany
+Zast._BUS_Ozdobny_litinovy_ram_1	Ornamental cast-iron stop, no shelter, drawing B, both sides	Označník s ozdobným litinovým rámem, bez přístřešku, kresba B, obě strany
+Zast._BUS_Ozdobny_litinovy_ram_L	Ornamental cast-iron stop, no shelter, left side	Označník s ozdobným litinovým rámem, bez přístřešku, vlevo
+Zast._BUS_Ozdobny_litinovy_ram_P	Ornamental cast-iron stop, no shelter, right side	Označník s ozdobným litinovým rámem, bez přístřešku, vpravo
+Zast._MANB_Ozdobny_litinovy_ram_L	Ornamental cast-iron stop, sign only, left side	Označník s ozdobným litinovým rámem, jen značka, vlevo
+Zast._MANB_Ozdobny_litinovy_ram_P	Ornamental cast-iron stop, sign only, right side	Označník s ozdobným litinovým rámem, jen značka, vpravo
+CZR-Stops-PID_Bus-Old-L	PID bus stop, old shelter, left side	Autobusová zastávka PID, starý přístřešek, vlevo
+CZR-Stops-PID_Bus-Old-P	PID bus stop, old shelter, right side	Autobusová zastávka PID, starý přístřešek, vpravo
+Zast._BUS_Cerveno-zluty_trubkovy_ram	Red and yellow tube stop, no shelter, both sides	Označník s červeno-žlutým trubkovým rámem, bez přístřešku, obě strany
+Zast._BUS_Cerveno-zluty_trubkovy_ram_L	Red and yellow tube stop, no shelter, left side	Označník s červeno-žlutým trubkovým rámem, bez přístřešku, vlevo
+Zast._BUS_Cerveno-zluty_trubkovy_ram_P	Red and yellow tube stop, no shelter, right side	Označník s červeno-žlutým trubkovým rámem, bez přístřešku, vpravo
+Zast._BUS_Cerveno-zluty_trubkovy_ram_s_pristreskem	Red and yellow tube stop, open shelter, both sides	Označník s červeno-žlutým trubkovým rámem, otevřený přístřešek, obě strany
+Zast._MANB_Cerveno-zluty_trubkovy_ram_L	Red and yellow tube stop, sign only, left side	Označník s červeno-žlutým trubkovým rámem, jen značka, vlevo
+Zast._MANB_Cerveno-zluty_trubkovy_ram_P	Red and yellow tube stop, sign only, right side	Označník s červeno-žlutým trubkovým rámem, jen značka, vpravo
+Zast._BUS_cerveny_elektronicky_s_el._IS_s_pristreskem	Red electronic stop with a display, new shelter, both sides	Červený elektronický označník s displejem, nový přístřešek, obě strany
+Zast._BUS_TSK	TSK stop, no shelter, both sides	Označník TSK, bez přístřešku, obě strany
+Zast._BUS_TSK_L	TSK stop, no shelter, left side	Označník TSK, bez přístřešku, vlevo
+Zast._BUS_TSK_P	TSK stop, no shelter, right side	Označník TSK, bez přístřešku, vpravo
+Zast._BUS_TSK_s_pristreskem_(1970)	TSK stop, old shelter, both sides	Označník TSK, starý přístřešek, obě strany
+Zast._BUS_TSK_s_pristreskem_(1970)_L	TSK stop, old shelter, left side	Označník TSK, starý přístřešek, vlevo
+Zast._BUS_TSK_s_pristreskem_(1970)_P	TSK stop, old shelter, right side	Označník TSK, starý přístřešek, vpravo
+Zast._BUS_TSK_s_pristreskem_(modernim)	TSK stop, new shelter, both sides	Označník TSK, nový přístřešek, obě strany
+Zast._BUS_TSK_(link._doprava)	TSK stop for regional buses, no shelter, both sides	Označník TSK, linková doprava, bez přístřešku, obě strany
+Zast._BUS_TSK_s_pristreskem_(1970)_(link._doprava)	TSK stop for regional buses, old shelter, both sides	Označník TSK, linková doprava, starý přístřešek, obě strany
+Zast._BUS_TSK_s_pristreskem_(1970)_(link._doprava)_L	TSK stop for regional buses, old shelter, left side	Označník TSK, linková doprava, starý přístřešek, vlevo
+Zast._BUS_TSK_s_pristreskem_(1970)_(link._doprava)_P	TSK stop for regional buses, old shelter, right side	Označník TSK, linková doprava, starý přístřešek, vpravo
+Zast._BUS_TSK_s_pristreskem_(modernim)_(link._doprava)	TSK stop for regional buses, new shelter, both sides	Označník TSK, linková doprava, nový přístřešek, obě strany
+Zast._BUS_TSK_s_pristreskem_(modernim)_(link._doprava)_L	TSK stop for regional buses, new shelter, left side	Označník TSK, linková doprava, nový přístřešek, vlevo
+Zast._BUS_TSK_s_pristreskem_(modernim)_(link._doprava)_P	TSK stop for regional buses, new shelter, right side	Označník TSK, linková doprava, nový přístřešek, vpravo
+Zast._BUS_TSK_(novy_IS)_(link._doprava)	TSK stop for regional buses, new signs, no shelter, both sides	Označník TSK, nový IS, linková doprava, bez přístřešku, obě strany
+Zast._BUS_TSK_(novy_IS)_s_pristreskem_(modernim)_(link._doprava)	TSK stop for regional buses, new signs, new shelter, both sides	Označník TSK, nový IS, linková doprava, nový přístřešek, obě strany
+Zast._BUS_TSK_(novy_IS)_s_pristreskem_(modernim)_(link._doprava)_L	TSK stop for regional buses, new signs, new shelter, left side	Označník TSK, nový IS, linková doprava, nový přístřešek, vlevo
+Zast._BUS_TSK_(novy_IS)_s_pristreskem_(modernim)_(link._doprava)_P	TSK stop for regional buses, new signs, new shelter, right side	Označník TSK, nový IS, linková doprava, nový přístřešek, vpravo
+Zast._BUS_zahnuty_TSK_(novy_IS)	TSK stop, curved, new signs, no shelter, both sides	Zahnutý označník TSK, nový IS, bez přístřešku, obě strany
+Zast._BUS_TSK_(novy_IS)	TSK stop, new signs, no shelter, both sides	Označník TSK, nový IS, bez přístřešku, obě strany
+Zast._BUS_TSK_(novy_IS)_L	TSK stop, new signs, no shelter, left side	Označník TSK, nový IS, bez přístřešku, vlevo
+Zast._BUS_TSK_(novy_IS)_P	TSK stop, new signs, no shelter, right side	Označník TSK, nový IS, bez přístřešku, vpravo
+Zast._BUS_TSK_(novy_IS)_s_pristreskem_(modernim)	TSK stop, new signs, new shelter, both sides	Označník TSK, nový IS, nový přístřešek, obě strany
+ZlutaCSAD_ModernShelter_BS	Yellow ČSAD stop, new shelter, both sides	Žlutá zastávka ČSAD, nový přístřešek, obě strany
+ZlutaCSAD_ModernShelter_L	Yellow ČSAD stop, new shelter, left side	Žlutá zastávka ČSAD, nový přístřešek, vlevo
+ZlutaCSAD_ModernShelter_P	Yellow ČSAD stop, new shelter, right side	Žlutá zastávka ČSAD, nový přístřešek, vpravo
+ZlutaCSAD_OlderShelter_BS	Yellow ČSAD stop, old shelter, both sides	Žlutá zastávka ČSAD, starý přístřešek, obě strany
+ZlutaCSAD_OlderShelter_L	Yellow ČSAD stop, old shelter, left side	Žlutá zastávka ČSAD, starý přístřešek, vlevo
+ZlutaCSAD_OlderShelter_P	Yellow ČSAD stop, old shelter, right side	Žlutá zastávka ČSAD, starý přístřešek, vpravo
+ZlutaCSAD_Plain_BS	Yellow ČSAD stop, no shelter, both sides	Žlutá zastávka ČSAD, bez přístřešku, obě strany
+ZlutaCSAD_Plain_L	Yellow ČSAD stop, no shelter, left side	Žlutá zastávka ČSAD, bez přístřešku, vlevo
+ZlutaCSAD_Plain_P	Yellow ČSAD stop, no shelter, right side	Žlutá zastávka ČSAD, bez přístřešku, vpravo
+VO_Historicke_mestske	Historic city lamp	Historická městská lampa
+VO_Historicke_parkove	Historic park lamp	Historická parková lampa
+VO_Historicke_vesnicke	Historic village lamp	Historická vesnická lampa
+VO_Elektrosvit_Doutnik	Street lamp Elektrosvit Doutník	Lampa Elektrosvit Doutník
+VO_Elektrosvit_Kuzel	Street lamp Elektrosvit Kužel	Lampa Elektrosvit Kužel
+VO_Elektrosvit_Ocko	Street lamp Elektrosvit Očko	Lampa Elektrosvit Očko
+VO_Elektrosvit_Raminko	Street lamp Elektrosvit Ramínko	Lampa Elektrosvit Ramínko
+VO_Elektrosvit_Sadovka	Street lamp Elektrosvit Sadovka	Lampa Elektrosvit Sadovka
+VO_Elektrosvit_Velbloud	Street lamp Elektrosvit Velbloud	Lampa Elektrosvit Velbloud
+VO_Philips_Malaga	Street lamp Philips Malaga	Lampa Philips Malaga
+VO_Schreder_Atos	Street lamp Schréder Atos	Lampa Schréder Atos
+VO_Schreder_MC2	Street lamp Schréder MC2	Lampa Schréder MC2
+VO_Schreder_Safir	Street lamp Schréder Safir	Lampa Schréder Safir
+VO_Schreder_Sidonia	Street lamp Schréder Sidonia	Lampa Schréder Sidonia
+lampy	Street lamp with a red mast	Lampa s červeným stožárem
+tramdepot_1869	Tram depot, from 1869	Tramvajová vozovna, od roku 1869
+tramdepot_1930	Tram depot, from 1930	Tramvajová vozovna, od roku 1930
+tramdepot_1970	Tram depot, from 1970	Tramvajová vozovna, od roku 1970
+tramdepot_2000	Tram depot, from 2000	Tramvajová vozovna, od roku 2000
+tramway_aps	Ground power supply (APS)	Napájení ze země (APS)
+elec_tramway_plain[1]_1890	Tram wire, from 1890, with street lamps	Tramvajové vedení, od roku 1890, s lampami
+elec_tramway_plain[1]_1960	Tram wire, from 1960, with street lamps	Tramvajové vedení, od roku 1960, s lampami
+elec_tramway_plain[1]_1980	Tram wire, from 1980, with street lamps	Tramvajové vedení, od roku 1980, s lampami
+elec_tramway_plain[1]_2000	Tram wire, from 2000, with street lamps	Tramvajové vedení, od roku 2000, s lampami
+elec_tramway_plain[2]_1890	Tram wire, from 1890, wooden masts	Tramvajové vedení, od roku 1890, dřevěné stožáry
+elec_tramway_plain[2]_1960	Tram wire, from 1960, bracket masts	Tramvajové vedení, od roku 1960, konzolové stožáry
+tramway_modern	Tram wire on slanted masts	Tramvajové vedení na šikmých stožárech
+tramway_classic	Tram wire, crossed spans	Tramvajové vedení s křížovými převěsy
+tramway_classic_2	Tram wire, crossed spans, drawing B	Tramvajové vedení s křížovými převěsy, kresba B
+ForkPlatformDisplay-Tram	Departure display (tram)	Odjezdová tabule (tramvaj)
+ForkStandSign-Tram	Stand sign (tram)	Označení stání (tramvaj)
+Zast._TRAM_Elektrosvit_Kuzel	Elektrosvit cone lamp stop (tram), no shelter, both sides	Zastávka Elektrosvit Kužel (tramvaj), bez přístřešku, obě strany
+Zast._TRAM_Elektrosvit_Kuzel_L	Elektrosvit cone lamp stop (tram), no shelter, left side	Zastávka Elektrosvit Kužel (tramvaj), bez přístřešku, vlevo
+Zast._TRAM_Elektrosvit_Kuzel_P	Elektrosvit cone lamp stop (tram), no shelter, right side	Zastávka Elektrosvit Kužel (tramvaj), bez přístřešku, vpravo
+Zast._TRAM_Elektrosvit_Sadovka	Elektrosvit globe lamp stop (tram), no shelter, both sides	Zastávka Elektrosvit Sadovka (tramvaj), bez přístřešku, obě strany
+Zast._TRAM_Elektrosvit_Sadovka_L	Elektrosvit globe lamp stop (tram), no shelter, left side	Zastávka Elektrosvit Sadovka (tramvaj), bez přístřešku, vlevo
+Zast._TRAM_Elektrosvit_Sadovka_P	Elektrosvit globe lamp stop (tram), no shelter, right side	Zastávka Elektrosvit Sadovka (tramvaj), bez přístřešku, vpravo
+Tram-SedaIDS_Plain_L	Grey IDS stop (tram), no shelter, left side	Šedá zastávka IDS (tramvaj), bez přístřešku, vlevo
+Tram-SedaIDS_Plain_P	Grey IDS stop (tram), no shelter, right side	Šedá zastávka IDS (tramvaj), bez přístřešku, vpravo
+Zast._TRAM_Vlasenkovy	Hairpin stop post (tram), no shelter, both sides	Vlásenkový označník (tramvaj), bez přístřešku, obě strany
+Zast._TRAM_Vlasenkovy_L	Hairpin stop post (tram), no shelter, left side	Vlásenkový označník (tramvaj), bez přístřešku, vlevo
+Zast._TRAM_Vlasenkovy_P	Hairpin stop post (tram), no shelter, right side	Vlásenkový označník (tramvaj), bez přístřešku, vpravo
+Zast._TRAM_Svetelny_stanicni_sloupek_s_kouli	Lit stop post with a globe lamp (tram), no shelter, both sides	Světelný staniční sloupek s koulí (tramvaj), bez přístřešku, obě strany
+Zast._TRAM_Svetelny_stanicni_sloupek_s_kouli_L	Lit stop post with a globe lamp (tram), no shelter, left side	Světelný staniční sloupek s koulí (tramvaj), bez přístřešku, vlevo
+Zast._TRAM_Svetelny_stanicni_sloupek_s_kouli_P	Lit stop post with a globe lamp (tram), no shelter, right side	Světelný staniční sloupek s koulí (tramvaj), bez přístřešku, vpravo
+Zast._TRAM_Svetelny_stanicni_sloupek_s_hribkem	Lit stop post with a mushroom lamp (tram), no shelter, both sides	Světelný staniční sloupek s hříbkem (tramvaj), bez přístřešku, obě strany
+Zast._TRAM_Svetelny_stanicni_sloupek_s_hribkem_L	Lit stop post with a mushroom lamp (tram), no shelter, left side	Světelný staniční sloupek s hříbkem (tramvaj), bez přístřešku, vlevo
+Zast._TRAM_Svetelny_stanicni_sloupek_s_hribkem_P	Lit stop post with a mushroom lamp (tram), no shelter, right side	Světelný staniční sloupek s hříbkem (tramvaj), bez přístřešku, vpravo
+Zast._MANT_ozdobny_litinovy_ram_L	Ornamental cast-iron stop (tram), sign only, left side	Označník s ozdobným litinovým rámem (tramvaj), jen značka, vlevo
+Zast._MANT_ozdobny_litinovy_ram_P	Ornamental cast-iron stop (tram), sign only, right side	Označník s ozdobným litinovým rámem (tramvaj), jen značka, vpravo
+Zast._TRAM_ozdobny_litinovy_ram	Ornamental cast-iron stop (tram), no shelter, both sides	Označník s ozdobným litinovým rámem (tramvaj), bez přístřešku, obě strany
+Zast._TRAM_ozdobny_litinovy_ram_L	Ornamental cast-iron stop (tram), no shelter, left side	Označník s ozdobným litinovým rámem (tramvaj), bez přístřešku, vlevo
+Zast._TRAM_ozdobny_litinovy_ram_P	Ornamental cast-iron stop (tram), no shelter, right side	Označník s ozdobným litinovým rámem (tramvaj), bez přístřešku, vpravo
+CZR-Stops-Ostrava_Plain	Ostrava tram stop (tram), both sides	Tramvajová zastávka Ostrava (tramvaj), obě strany
+CZR-Stops-Ostrava_Plain-L	Ostrava tram stop (tram), left side	Tramvajová zastávka Ostrava (tramvaj), vlevo
+CZR-Stops-Ostrava_Plain-P	Ostrava tram stop (tram), right side	Tramvajová zastávka Ostrava (tramvaj), vpravo
+Zast._MANT_Cerveno-zluty_trubkovy_ram_L	Red and yellow tube stop (tram), sign only, left side	Označník s červeno-žlutým trubkovým rámem (tramvaj), jen značka, vlevo
+Zast._MANT_Cerveno-zluty_trubkovy_ram_P	Red and yellow tube stop (tram), sign only, right side	Označník s červeno-žlutým trubkovým rámem (tramvaj), jen značka, vpravo
+Zast._TRAM_Cerveno-zluty_trubkovy_ram_s_pristreskem	Red and yellow tube stop (tram), open shelter, both sides	Označník s červeno-žlutým trubkovým rámem (tramvaj), otevřený přístřešek, obě strany
+Zast._TRAM_Cerveno-zluty_trubkovy_ram_s_pristreskem_L	Red and yellow tube stop (tram), open shelter, left side	Označník s červeno-žlutým trubkovým rámem (tramvaj), otevřený přístřešek, vlevo
+Zast._TRAM_Cerveno-zluty_trubkovy_ram_s_pristreskem_P	Red and yellow tube stop (tram), open shelter, right side	Označník s červeno-žlutým trubkovým rámem (tramvaj), otevřený přístřešek, vpravo
+Zast._TRAM_cerveny_elektronicky_s_el._IS_s_pristreskem	Red electronic stop with a display (tram), new shelter, both sides	Červený elektronický označník s displejem (tramvaj), nový přístřešek, obě strany
+Zast._TRAM_cerveny_elektronicky_s_el._IS_s_pristreskem_L	Red electronic stop with a display (tram), new shelter, left side	Červený elektronický označník s displejem (tramvaj), nový přístřešek, vlevo
+Zast._TRAM_cerveny_elektronicky_s_el._IS_s_pristreskem_P	Red electronic stop with a display (tram), new shelter, right side	Červený elektronický označník s displejem (tramvaj), nový přístřešek, vpravo
+Zast._TRAM_zahnuty_TSK_(novy_IS)	TSK stop, curved, new signs (tram), no shelter, both sides	Zahnutý označník TSK, nový IS (tramvaj), bez přístřešku, obě strany
+Zast._TRAM_zahnuty_TSK_(novy_IS)_L	TSK stop, curved, new signs (tram), no shelter, left side	Zahnutý označník TSK, nový IS (tramvaj), bez přístřešku, vlevo
+Zast._TRAM_zahnuty_TSK_(novy_IS)_P	TSK stop, curved, new signs (tram), no shelter, right side	Zahnutý označník TSK, nový IS (tramvaj), bez přístřešku, vpravo
+Zast._MANT_TSK_(novy_IS)_L	TSK stop, new signs (tram), sign only, left side	Označník TSK, nový IS (tramvaj), jen značka, vlevo
+Zast._MANT_TSK_(novy_IS)_P	TSK stop, new signs (tram), sign only, right side	Označník TSK, nový IS (tramvaj), jen značka, vpravo
+Zast._TRAM_TSK_(novy_IS)_s_pristreskem_(modernim)	TSK stop, new signs (tram), new shelter, both sides	Označník TSK, nový IS (tramvaj), nový přístřešek, obě strany
+Zast._TRAM_TSK_(novy_IS)_s_pristreskem_(modernim)_L	TSK stop, new signs (tram), new shelter, left side	Označník TSK, nový IS (tramvaj), nový přístřešek, vlevo
+Zast._TRAM_TSK_(novy_IS)_s_pristreskem_(modernim)_P	TSK stop, new signs (tram), new shelter, right side	Označník TSK, nový IS (tramvaj), nový přístřešek, vpravo
+Zast._MANT_TSK_(nove_provedeni)_L	TSK stop, newer design (tram), sign only, left side	Označník TSK, nové provedení (tramvaj), jen značka, vlevo
+Zast._MANT_TSK_(nove_provedeni)_P	TSK stop, newer design (tram), sign only, right side	Označník TSK, nové provedení (tramvaj), jen značka, vpravo
+Zast._TRAM_TSK_(nove_provedeni)	TSK stop, newer design (tram), no shelter, both sides	Označník TSK, nové provedení (tramvaj), bez přístřešku, obě strany
+Zast._TRAM_TSK_(nove_provedeni)_L	TSK stop, newer design (tram), no shelter, left side	Označník TSK, nové provedení (tramvaj), bez přístřešku, vlevo
+Zast._TRAM_TSK_(nove_provedeni)_P	TSK stop, newer design (tram), no shelter, right side	Označník TSK, nové provedení (tramvaj), bez přístřešku, vpravo
+Zast._TRAM_TSK_(nove_provedeni)_s_pristreskem	TSK stop, newer design (tram), new shelter, both sides	Označník TSK, nové provedení (tramvaj), nový přístřešek, obě strany
+Zast._TRAM_TSK_(nove_provedeni)_s_pristreskem_L	TSK stop, newer design (tram), new shelter, left side	Označník TSK, nové provedení (tramvaj), nový přístřešek, vlevo
+Zast._TRAM_TSK_(nove_provedeni)_s_pristreskem_P	TSK stop, newer design (tram), new shelter, right side	Označník TSK, nové provedení (tramvaj), nový přístřešek, vpravo
+Zast._MANT_TSK_(stare_provedeni)_L	TSK stop, older design (tram), sign only, left side	Označník TSK, staré provedení (tramvaj), jen značka, vlevo
+Zast._MANT_TSK_(stare_provedeni)_P	TSK stop, older design (tram), sign only, right side	Označník TSK, staré provedení (tramvaj), jen značka, vpravo
+Zast._TRAM_TSK_(stare_provedeni)	TSK stop, older design (tram), no shelter, both sides	Označník TSK, staré provedení (tramvaj), bez přístřešku, obě strany
+Zast._TRAM_TSK_(stare_provedeni)_L	TSK stop, older design (tram), no shelter, left side	Označník TSK, staré provedení (tramvaj), bez přístřešku, vlevo
+Zast._TRAM_TSK_(stare_provedeni)_P	TSK stop, older design (tram), no shelter, right side	Označník TSK, staré provedení (tramvaj), bez přístřešku, vpravo
+Zast._TRAM_TSK_(stare_provedeni)_s_pristreskem	TSK stop, older design (tram), old shelter, both sides	Označník TSK, staré provedení (tramvaj), starý přístřešek, obě strany
+Zast._TRAM_TSK_(stare_provedeni)_s_pristreskem_L	TSK stop, older design (tram), old shelter, left side	Označník TSK, staré provedení (tramvaj), starý přístřešek, vlevo
+Zast._TRAM_TSK_(stare_provedeni)_s_pristreskem_P	TSK stop, older design (tram), old shelter, right side	Označník TSK, staré provedení (tramvaj), starý přístřešek, vpravo
+Zeleznicni vlecka	Industrial siding in the road 30 km/h, drawing B	Železniční vlečka ve vozovce 30 km/h, kresba B
+vlecka_30	Industrial siding in the road 30 km/h	
+Modern tram track	Modern tram track	Moderní tramvajová trať
+tram_track_wooden	Old tram track in the road	Stará tramvajová trať ve vozovce
+Tram_Track_110_A		Tramvajová trať 110 km/h, barevný nátěr
+Tram_Track_050_A		Tramvajová trať 50 km/h, barevný nátěr
+Tram_Track_070_A		Tramvajová trať 70 km/h, barevný nátěr
+Tram_Track_070_B		Tramvajová trať 70 km/h
+Tram_Track_090_A		Tramvajová trať 90 km/h, barevný nátěr
+Tram_Track_090_B		Tramvajová trať 90 km/h
+tram_track_vignol	Tram track in the road, flat-bottom rail	Tramvajová trať ve vozovce, širokopatní kolejnice
+tram_track_B1_no_sleepers	Tram track in the road, rail B1	Tramvajová trať ve vozovce, kolejnice B1
+tram_track_NP5_no_sleepers	Tram track in the road, rail NP5	Tramvajová trať ve vozovce, kolejnice NP5
+tram_track_NT1_no_sleepers	Tram track in the road, rail NT1	Tramvajová trať ve vozovce, kolejnice NT1
+tram_track_S49_no_sleepers	Tram track in the road, rail S49	
+ModernGoodsHarbour	Goods harbour, modern	Nákladní přístav, moderní podoba
+OldGoodsHarbour	Goods harbour, old	Nákladní přístav, stará podoba
+GoodsQuay	Goods quay	Nákladní nábřeží
+HarbourPassenger1950s	Passenger harbour, 1950s	Osobní přístav s budovou, 50. léta
+HarbourPassengerDeco	Passenger harbour, art deco	Osobní přístav s budovou, art deco
+HarbourPassengerModern	Passenger harbour, modern	Osobní přístav s budovou, moderní podoba
+HarbourPassengerOld	Passenger harbour, old	Osobní přístav s budovou, stará podoba
+ModernPassengerQuay	Passenger quay, modern	Osobní nábřeží, moderní podoba
+OldPassengerQuay	Passenger quay, old	Osobní nábřeží, stará podoba
+canal_020	Canal 20 km/h	Průplav 20 km/h
+canal_030	Canal 30 km/h	Průplav 30 km/h
+river_10	River 10 km/h	Řeka 10 km/h
+river_20	River 20 km/h	Řeka 20 km/h
+river_30	River 30 km/h	Řeka 30 km/h
+river_0a	Unnavigable river	Nesplavná řeka
+river_0b	Unnavigable river, drawing B	Nesplavná řeka, kresba B

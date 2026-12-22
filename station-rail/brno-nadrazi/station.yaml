@@ -32,6 +32,7 @@ objects:
     generate: {model: brno_hln_canopy}
     name_en: "Brno hl.n. platform canopy (green steel)"
     name_cs: "Brno hl.n., zastřešení nástupiště (zelená ocel)"
+    card: {name: "Brno hl.n.", place: "Brno", Roof: "Canopy"}
     fields: {level: 8, enables_pax: 1, intro_year: 1904}
 
   - id: Rail-Hln-Open
@@ -39,6 +40,7 @@ objects:
     generate: {model: brno_hln_open}
     name_en: "Brno hl.n. platform, uncovered"
     name_cs: "Brno hl.n., nekryté nástupiště"
+    card: {name: "Brno hl.n.", place: "Brno", Roof: "No roof"}
     fields: {level: 6, enables_pax: 1, intro_year: 1904}
 
   - id: Rail-Zidenice
@@ -46,6 +48,7 @@ objects:
     generate: {model: brno_zidenice_canopy}
     name_en: "Brno-Židenice platform canopy (blue steel)"
     name_cs: "Brno-Židenice, zastřešení nástupiště (modrá ocel)"
+    card: {name: "Brno-Židenice", place: "Brno", Roof: "Canopy"}
     fields: {level: 8, enables_pax: 1, intro_year: 1958}
 
   - id: Rail-Zidenice-Open
@@ -53,6 +56,7 @@ objects:
     generate: {model: brno_zidenice_open}
     name_en: "Brno-Židenice platform, uncovered"
     name_cs: "Brno-Židenice, nekryté nástupiště"
+    card: {name: "Brno-Židenice", place: "Brno", Roof: "No roof"}
     fields: {level: 6, enables_pax: 1, intro_year: 1958}
 
   - id: Rail-KralovoPole-Open
@@ -60,6 +64,7 @@ objects:
     generate: {model: brno_kralovo_pole_open}
     name_en: "Brno-Královo Pole platform (concrete slabs)"
     name_cs: "Brno-Královo Pole, nástupiště (betonové desky)"
+    card: {name: "Brno-Královo Pole", place: "Brno", Roof: "No roof"}
     fields: {level: 6, enables_pax: 1, intro_year: 1953}
 
   - id: Building-Hln-Hall
@@ -68,6 +73,7 @@ objects:
     generate: {building: brno_hln_hall, stretch: 1.0}
     name_en: "Brno hl.n. building, entrance hall with the clock tower"
     name_cs: "Brno hl.n., budova, vstupní hala s hodinovou věží"
+    card: {name: "Brno hl.n.", place: "Brno", Part: "Entrance hall"}
     fields: {type: extension, level: 16, enables_pax: 1, intro_year: 1905}
 
   - id: Building-Hln-Wing
@@ -76,6 +82,7 @@ objects:
     generate: {building: brno_hln_wing, stretch: 1.0}
     name_en: "Brno hl.n. building, wing"
     name_cs: "Brno hl.n., budova, křídlo"
+    card: {name: "Brno hl.n.", place: "Brno", Part: "Wing"}
     fields: {type: extension, level: 8, enables_pax: 1, intro_year: 1849}
 
   - id: Building-KralovoPole
@@ -84,4 +91,5 @@ objects:
     generate: {building: brno_kralovo_pole, stretch: 1.4}
     name_en: "Brno-Královo Pole station building"
     name_cs: "Brno-Královo Pole, nádražní budova"
+    card: {name: "Brno-Královo Pole", place: "Brno"}
     fields: {type: extension, level: 8, enables_pax: 1, intro_year: 1980}

@@ -1,0 +1,558 @@
+# English -> Czech for the card names, switches and values of cards.tsv and of the `card:` entries.
+# These words share the game's one text table: never add a word the game already uses for
+# something else (None, Post, Goods, General, Origin, …).
+1950s	50. léta
+AMT maglev track	Trať maglevu AMT
+Access ramp	Nájezdová rampa
+Aircraft loading area	Stojánka
+Airmail building of 1920	Letecká pošta z roku 1920
+Airmail office of 1930	Letecká pošta z roku 1930
+Airport post office of 1950	Letištní pošta z roku 1950
+Airport tower of 1920	Letištní věž z roku 1920
+Approach lights (ALSF-2)	Přibližovací světla (ALSF-2)
+Approach lights (PAPI)	Přibližovací světla (PAPI)
+Apron with jet bridges	Odbavovací plocha s nástupními mosty
+Arms	Ramena
+Art deco	Art deco
+Art deco metro entrance building	Vstupní budova metra ve stylu art deco
+Art deco station entrance	Vstup do nádraží ve stylu art deco
+Art deco terminal	Terminál ve stylu art deco
+Aspects	Počet návěstí
+Asphalt loading ramp	Asfaltová nakládací rampa
+Asphalt platform	Asfaltové nástupiště
+Asphalt road	Asfaltová silnice
+Automatic block signal	Návěstidlo automatického bloku
+AŽD 70	AŽD 70
+Back side	Zadní strana
+Bare post	Holý sloupek
+Basic apron	Základní odbavovací plocha
+Basic platform	Základní nástupiště
+Bays	Uspořádání
+Bays on both sides	Stání po obou stranách
+Bays on one side	Stání po jedné straně
+Block post (hradlo)	Hradlo
+Boards	Návěstní tabule
+Boskovice	Boskovice
+Both sides	Obě strany
+Bracket masts	Konzolové stožáry
+Brick country station	Cihlová venkovská stanice
+Brick platform	Cihlové nástupiště
+Brno hl.n.	Brno hl.n.
+Brno-Královo Pole	Brno-Královo Pole
+Brno-Židenice	Brno-Židenice
+Bulk cargo dock	Přístav na sypké materiály
+Bulk goods bunker	Zásobník sypkých hmot
+Bulk goods store	Sklad sypkých hmot
+Bulk loading	Nakládka sypkých hmot
+Bus layover bays	Odstavná stání autobusů
+Bus shelter	Autobusový přístřešek
+Bus stand and waiting bay	Stanoviště a čekací stání
+Bus stands on both sides	Stanoviště po obou stranách
+Bus station building	Budova autobusového nádraží
+Bus station island	Ostrůvek autobusového nádraží
+Bus stop with a bench	Zastávka s lavičkou
+Bus stop with a paved kerb	Autobusová zastávka s nástupištěm
+Bus terminal hall	Hala autobusového terminálu
+Butterfly	Motýlová střecha
+Břeclav	Břeclav
+Břeclav bus station	Autobusové nádraží Břeclav
+Cable-stayed bridge	Lanový most
+Canal 20 km/h	Průplav 20 km/h
+Canal 30 km/h	Průplav 30 km/h
+Canal bridge	Průplavový most
+Canal quay	Přístaviště na průplavu
+Canal quay for goods	Nákladní přístaviště na průplavu
+Canopy	Přístřešek nad nástupištěm
+Canopy 1	Střecha 1
+Canopy 2	Střecha 2
+Canopy 3	Střecha 3
+Canopy 4	Střecha 4
+Canopy 5	Střecha 5
+Canopy 6	Střecha 6
+Canopy 7	Střecha 7
+Canopy 8	Střecha 8
+Car garage	Garáže
+Car yard	Odstavná plocha aut
+Catenary on lattice masts	Trakční vedení na příhradových stožárech
+Catenary on pointed arches	Trakční vedení na lomených obloucích
+Catenary on steel gantries	Trakční vedení na ocelových branách
+Catenary on wooden gantries	Trakční vedení na dřevěných branách
+Chaplinovo náměstí	Chaplinovo náměstí
+Choose a free stand	Volba volného stání
+Choose platform	Volba koleje
+City road	Městská silnice
+Classic	Klasická
+Classic catenary	Klasické trakční vedení
+Coaching inn	Zájezdní hostinec
+Coal station	Překladiště uhlí
+Cobbled road	Silnice z kočičích hlav
+Concrete hangar	Betonový hangár
+Concrete panels	Betonové panely
+Concrete platform	Betonové nástupiště
+Connecting bridge	Spojovací most
+Container crane	Kontejnerový jeřáb
+Container dock	Kontejnerový přístav
+Container station	Překladiště kontejnerů
+Control tower of 1950	Řídicí věž z roku 1950
+Corner	Roh
+Country station	Venkovská stanice
+Cover	Kryt
+Crane	Jeřáb
+Customs gate	Celnice
+DPMB stop	Zastávka DPMB
+Dark	Tmavý
+Dead end	Koncové
+Delivery bay	Zásobování
+Departure display	Odjezdová tabule
+Depo Hostivař	Depo Hostivař
+Deutsche Reichsbahn	Deutsche Reichsbahn
+Distant signal	Předvěst
+Disused track	Nepoužívaná kolej
+Door	Dveře
+Drawing	Kresba
+Drawing A	Kresba A
+Drawing B	Kresba B
+Drive on sight	Jízda podle rozhledu
+Drive-through loading bay	Průjezdná nakládací rampa
+Dwarf	Trpasličí
+Early	Raná
+Elektrosvit cone lamp stop	Zastávka Elektrosvit Kužel
+Elektrosvit globe lamp stop	Zastávka Elektrosvit Sadovka
+End of choosing	Konec volby
+End of the crossing	Konec přechodu
+End of the wire (sign)	Konec trolejového vedení (návěst)
+Entrance	Vstup
+Entrance hall	Vstupní hala
+Era	Období
+Expressway	Rychlostní silnice
+Fanta hall, crown	Fantova hala, vrchol
+Fanta hall, left	Fantova hala, levá část
+Fanta hall, right	Fantova hala, pravá část
+Fenced loading yard	Oplocený nákladový dvůr
+Field track	Polní cesta
+Flat canopy	Plochá střecha
+For freight	Pro náklad
+For passengers	Pro cestující
+Freight line track 85 km/h	Trať pro nákladní provoz 85 km/h
+Freight train stop	Nákladové nádraží
+Freight warehouse	Nákladní sklad
+Front side	Přední strana
+Fully covered platform	Zcela zastřešené nástupiště
+Gas tank	Zásobník plynu
+Geologická	Geologická
+Gigantic terminal hall (3x3)	Gigantická odbavovací hala (3x3)
+Glazed bus terminal	Prosklený autobusový terminál
+Glazed control tower	Prosklená řídicí věž
+Glazed station hall	Prosklená nádražní hala
+Goods crane	Jeřáb na zboží
+Goods harbour	Nákladní přístav
+Goods quay	Nákladní nábřeží
+Goods shed	Nákladový sklad u koleje
+Goods siding	Nákladová kolej
+Goods store	Sklad zboží
+Goods warehouse	Skladiště
+Grass runway	Travnatá dráha
+Grass taxiway	Travnatá pojezdová dráha
+Gravel road	Štěrková cesta
+Gravel, Sudop edge	Štěrk, hrana Sudop
+Green light	Zelené světlo
+Grey IDS stop	Šedá zastávka IDS
+Grey catenary	Šedé trakční vedení
+Grey city transport stop	Šedá zastávka MHD
+Grey pole	Šedý sloupek
+Ground power supply (APS)	Napájení ze země (APS)
+Hairpin stop post	Vlásenkový označník
+Hall	Hala
+High	Vysoká
+High-speed catenary	Vysokorychlostní trakční vedení
+High-speed catenary, curved masts	Vysokorychlostní trakční vedení, zahnuté stožáry
+High-voltage line	Vedení vysokého napětí
+Historic city lamp	Historická městská lampa
+Historic park lamp	Historická parková lampa
+Historic village lamp	Historická vesnická lampa
+Hlubočepy	Hlubočepy
+Hodonín bus station	Autobusové nádraží Hodonín
+Housing estate pavement	Sídlištní chodník
+ICOM	ICOM
+Industrial siding in the road 30 km/h	Železniční vlečka ve vozovce 30 km/h
+Inner hall	Vnitřek haly
+International mail terminal	Mezinárodní poštovní terminál
+Jírova	Jírova
+K Barrandovu	K Barrandovu
+Karviná city stop	Městská zastávka Karviná
+Kerbside loading bay	Nakládání u chodníku
+Kerbside parking	Parkování u chodníku
+Kolovec stop with a "beran"	Kolovec s beranem
+Kolovec stop, plain	Kolovec bez berana
+Kolovec stop, updated	Inovovaný kolovec, nový IS
+Kyjov	Kyjov
+Kyjov bus station	Autobusové nádraží Kyjov
+Large	Velká
+Large modern passenger terminal	Velký moderní terminál
+Large passenger building	Velká nádražní budova
+Large passenger terminal of 1930	Velká odbavovací hala z roku 1930
+Large passenger terminal of 1950	Velká odbavovací hala z roku 1950
+Large round station hall	Velká kruhová nádražní hala
+Large street signs	Velké směrové tabule
+Lednice	Lednice
+Left side	Levá strana
+Letter box	Poštovní schránka
+Letter box at the kerb	Poštovní schránka u chodníku
+Letňany	Letňany
+Light	Světlý
+Light colour	Barva světla
+Liquid storage station	Překladiště kapalin
+Liquid tank	Zásobník na kapaliny
+Lit stop post with a globe lamp	Světelný staniční sloupek s koulí
+Lit stop post with a mushroom lamp	Světelný staniční sloupek s hříbkem
+Livestock pen	Ohrada pro dobytek
+Local line track 45 km/h	Trať pro lokální provoz 45 km/h
+Long block	Dlouhý blok
+Long cargo dock	Dlouhý nákladní přístav
+Look	Vzhled
+Look 1	Vzhled 1
+Look 2	Vzhled 2
+Look 3	Vzhled 3
+Look 4	Vzhled 4
+Look 5	Vzhled 5
+Lorry loading bay	Nákladová rampa pro nákladní auta
+Lorry stop with canopies	Zastávka nákladních aut s přístřešky
+Low	Nízké
+MLM maglev track	Trať maglevu MLM
+Maglev approach ramp 550 km/h	Nájezd maglevu 550 km/h
+Maglev concrete platform	Betonové nástupiště maglevu
+Maglev goods platform	Nákladní nástupiště maglevu
+Maglev track 550 km/h	Trať maglevu 550 km/h
+Mail dock	Přístav s poštou
+Mail stop with letter boxes	Poštovní zastávka se schránkami
+Main building	Hlavní budova
+Main line track 130 km/h	Trať pro koridor 130 km/h
+Main signal	Hlavní návěstidlo
+Medium	Střední
+Metro Depo Hostivař	Metro Depo Hostivař
+Metro Luka	Metro Luka
+Metro Nemocnice Motol	Metro Nemocnice Motol
+Metro Rajská zahrada	Metro Rajská zahrada
+Metro Střížkov	Metro Střížkov
+Metro Černý Most	Metro Černý Most
+Minimum speed	Minimální rychlost
+Modern	Moderní
+Modern airmail office	Moderní letecká pošta
+Modern airport entrance	Moderní vstup do letiště
+Modern airport tower	Moderní letištní věž
+Modern cargo terminal	Moderní nákladní terminál (CARGO)
+Modern gate	Moderní odletová brána
+Modern glass station	Moderní prosklené nádraží
+Modern hangar	Moderní hangár
+Modern post office	Moderní pošta
+Modern runway	Moderní přistávací dráha
+Modern terminal building	Moderní budova terminálu
+Modern tram track	Moderní tramvajová trať
+Modern warehouse	Moderní skladiště
+Monorail choose signal	Jednokolejka, volba koleje
+Monorail depot	Depo jednokolejky
+Monorail distant signal	Jednokolejka, předvěst
+Monorail end of choosing	Jednokolejka, konec volby
+Monorail foundation	Základ jednokolejky
+Monorail long block signal	Jednokolejka, návěstidlo dlouhého bloku
+Monorail one-way signal	Jednokolejka, jednosměrné návěstidlo
+Monorail priority signal	Jednokolejka, přednostní návěstidlo
+Monorail signal	Návěstidlo jednokolejky
+Motorway	Dálnice
+Motorway 110 km/h	Dálnice 110 km/h
+Motorway 130 km/h	Dálnice 130 km/h
+Motorway 200 km/h	Dálnice 200 km/h
+Motorway end	Konec dálnice
+Motorway start	Začátek dálnice
+Na Knížecí	Na Knížecí
+Narrow gauge brick platform	Úzkorozchodné cihlové nástupiště
+Narrow gauge bulk loading	Úzkorozchodná nakládka sypkých hmot
+Narrow gauge choose signal	Úzkorozchodné návěstidlo volby koleje
+Narrow gauge distant signal	Úzkorozchodná předvěst
+Narrow gauge distant signal with choice	Úzkorozchodná předvěst s volbou koleje
+Narrow gauge end of choosing	Úzkorozchodný konec volby
+Narrow gauge gate	Úzkorozchodná vrata
+Narrow gauge goods shed	Úzkorozchodný nákladový sklad
+Narrow gauge goods siding	Úzkorozchodná nákladová kolej
+Narrow gauge long block signal	Úzkorozchodné návěstidlo dlouhého bloku
+Narrow gauge main signal	Úzkorozchodné hlavní návěstidlo
+Narrow gauge one-way signal	Úzkorozchodné jednosměrné návěstidlo
+Narrow gauge viaduct	Úzkorozchodný viadukt
+Narrow old wooden track	Stará kolej na dřevěných pražcích
+Narrow platform	Úzké nástupiště
+Nemocnice Bohunice	Nemocnice Bohunice
+Neutral	Neutrální
+New shelter	Nový přístřešek
+No crossing	Bez přechodu
+No entry	Zákaz vjezdu
+No letter box	Bez schránky
+No pillars	Bez pilířů
+No roof	Bez střechy
+No street signs	Bez směrových tabulí
+Nádraží Veleslavín	Nádraží Veleslavín
+ODIS bus stop	Autobusová zastávka ODIS
+ODIS city stop	Městská zastávka ODIS
+Old post office with a shop front	Stará pošta s výkladem
+Old shelter	Starý přístřešek
+Old times	Stará
+Old tram track in the road	Stará tramvajová trať ve vozovce
+Older drawing	Starší kresba
+On overhead arms	Na výložnících
+On posts	Na sloupcích
+One arm	Jedno rameno
+One side	Jedna strana
+One way	Jednosměrný provoz
+One-way runway sign	Jednosměrná značka pro ranveje
+One-way signal	Jednosměrné návěstidlo
+One-way taxiway	Jednosměrná pojezdová dráha
+Opatov	Opatov
+Open platform	Volné nástupiště
+Open shelter	Otevřený přístřešek
+Orange tiled ground	Oranžová dlažba
+Ornamental cast-iron stop	Označník s ozdobným litinovým rámem
+Ostrava tram stop	Tramvajová zastávka Ostrava
+Overhead conductor rail	Pevná trolej
+PID bus stop	Autobusová zastávka PID
+Paint	Nátěr
+Painted	Barevný
+Pakset style	Původní z paku
+Part	Část
+Passenger crossing over the track	Přechod přes kolej
+Passenger dock	Osobní přístav
+Passenger harbour	Osobní přístav s budovou
+Passenger quay	Osobní nábřeží
+Passenger terminal of 1920	Odbavovací hala z roku 1920
+Paved road	Dlážděná silnice
+Paving	Dlažba
+Pillars	Pilíře
+Plain pillars	Jednoduché pilíře
+Plastic cover	Plastový kryt
+Platform display	Nástupištní tabule
+Platform exit signal (P)	Odjezdové návěstidlo (P)
+Platform with a fence	Nástupiště s plotem
+Platform with buildings	Nástupiště s budovami
+Pole	Sloupek
+Policeman at a crossroads	Policista na křižovatce
+Poliklinika Barrandov	Poliklinika Barrandov
+Post office villa	Poštovní vila
+Post only	Jen označník
+Praha Masarykovo n.	Praha Masarykovo n.
+Praha hl.n.	Praha hl.n.
+Praha-Bubny	Praha-Bubny
+Praha-Eden	Praha-Eden
+Praha-Holešovice	Praha-Holešovice
+Praha-Radotín	Praha-Radotín
+Praha-Smíchov	Praha-Smíchov
+Praha-Vysočany	Praha-Vysočany
+Praha-Výstaviště	Praha-Výstaviště
+Praha-Zahradní Město	Praha-Zahradní Město
+Priority signal	Přednostní návěstidlo
+Radar	Radar
+Rail A, wooden sleepers	Kolejnice A, dřevěné pražce
+Rail R65, concrete sleepers	Kolejnice R65, betonové pražce
+Rail R65, wooden sleepers	Kolejnice R65, dřevěné pražce
+Rail S49, concrete sleepers	Kolejnice S49, betonové pražce
+Rail S49, wooden sleepers	Kolejnice S49, dřevěné pražce
+Rail T, wooden sleepers	Kolejnice T, dřevěné pražce
+Rail UIC60, concrete sleepers	Kolejnice UIC60, betonové pražce
+Rail Xa, wooden sleepers	Kolejnice Xa, dřevěné pražce
+Rail tunnel 160 km/h	Železniční tunel 160 km/h
+Railway	Dráha
+Railway gate	Železniční vrata
+Raised empty tile	Zvýšená prázdná plocha
+Realistic pillars	Realistické pilíře
+Red and yellow tube stop	Označník s červeno-žlutým trubkovým rámem
+Red electronic stop with a display	Červený elektronický označník s displejem
+Red metro entrance building (Yerkes)	Červená vstupní budova metra (Yerkes)
+Regional mail terminal	Regionální poštovní terminál
+Right side	Pravá strana
+Rising bollards	Výsuvné sloupky
+River 10 km/h	Řeka 10 km/h
+River 20 km/h	Řeka 20 km/h
+River 30 km/h	Řeka 30 km/h
+Road 30 km/h	Silnice 30 km/h
+Road 40 km/h	Silnice 40 km/h
+Road 50 km/h	Silnice 50 km/h
+Road 55 km/h	Silnice 55 km/h
+Road 70 km/h	Silnice 70 km/h
+Road 90 km/h	Silnice 90 km/h
+Road barrier	Silniční závora
+Road closed	Uzavírka
+Road depot	Silniční depo
+Roof	Zastřešení
+Roundabout	Kruhový objezd
+Rubber panels	Pryžové panely
+Runway markings and lights	Značení a světla dráhy
+SNFOS arrow tower	Věž SNFOS se šipkou
+SNFOS curved glass roof	Oblá skleněná střecha SNFOS
+SNFOS flat glass roof	Plochá skleněná střecha SNFOS
+SNFOS glass corridor	Prosklený koridor SNFOS
+SNFOS glass hall	Skleněná hala SNFOS
+SNFOS hall 1	Hala SNFOS 1
+SNFOS hall 2	Hala SNFOS 2
+SNFOS hall 3	Hala SNFOS 3
+SNFOS hall 4	Hala SNFOS 4
+SNFOS hall wall	Stěna haly SNFOS
+SNFOS hall, closed back	Hala SNFOS, uzavřená zadní část
+SNFOS hall, glass back	Hala SNFOS, prosklená zadní část
+SNFOS maglev depot	Depo maglevu SNFOS
+SNFOS maglev platform	Nástupiště maglevu SNFOS
+SNFOS platform	Nástupiště SNFOS
+SNFOS square tower	Hranatá věž SNFOS
+SSSR	SSSR
+Semaphore	Mechanické
+Service crossing	Se služebním přejezdem
+Sheet metal hangar	Plechový hangár
+Shelter	Přístřešek
+Shelters	Přístřešky
+Ship depot	Loděnice
+Shunting signal	Seřaďovací návěstidlo
+Side	Strana
+Siding 35 km/h	Železniční vlečka 35 km/h
+Sign only	Jen značka
+Simple hangar	Základní hangár
+Simple platform	Jednoduché nástupiště
+Since 2021	Od roku 2021
+Size	Velikost
+Skalka	Skalka
+Slabs	Betonové desky
+Sloping	Šikmá
+Small	Malá
+Small Czech engine shed	Malé české depo
+Small Czech station	Malá česká stanice
+Small Czech station with a goods shed	Malá česká stanice se skladištěm
+Small concrete station	Malá betonová stanice
+Small control tower of 1930	Malá řídicí věž z roku 1930
+Small modern passenger terminal	Malý moderní terminál
+Small narrow gauge station with a goods shed	Malá úzkorozchodná stanice se skladištěm
+Small passenger building	Malá nádražní budova
+Small post office	Malá pošta
+Small street signs	Malé směrové tabule
+Small terminal hall	Malá odbavovací hala
+Small tram shed	Malá tramvajová remíza
+Speed	Rychlost
+Stand sign	Označení stání
+Standard	Standardní
+Standard catenary mast	Standardní trakční stožár
+Station boundary (LT)	Hranice stanice (LT)
+Station building of the 1950s	Nádražní budova z 50. let
+Station car park	Parkoviště u nádraží
+Station control building	Nádražní velín
+Station distant signal	Staniční předvěst
+Station hall with a glazed front	Nádražní hala s proskleným bokem
+Stone station building	Kamenná nádražní budova
+Street front	Průčelí do ulice
+Street lamp Elektrosvit Doutník	Lampa Elektrosvit Doutník
+Street lamp Elektrosvit Kužel	Lampa Elektrosvit Kužel
+Street lamp Elektrosvit Očko	Lampa Elektrosvit Očko
+Street lamp Elektrosvit Ramínko	Lampa Elektrosvit Ramínko
+Street lamp Elektrosvit Sadovka	Lampa Elektrosvit Sadovka
+Street lamp Elektrosvit Velbloud	Lampa Elektrosvit Velbloud
+Street lamp Philips Malaga	Lampa Philips Malaga
+Street lamp Schréder Atos	Lampa Schréder Atos
+Street lamp Schréder MC2	Lampa Schréder MC2
+Street lamp Schréder Safir	Lampa Schréder Safir
+Street lamp Schréder Sidonia	Lampa Schréder Sidonia
+Street lamp with a red mast	Lampa s červeným stožárem
+Stránská skála	Stránská skála
+Style	Provedení
+Surface	Povrch
+Suspended monorail	Visutá dráha
+Suspended monorail stop	Zastávka visuté dráhy
+Sídliště Barrandov	Sídliště Barrandov
+TSK stop	Označník TSK
+TSK stop for regional buses	Označník TSK, linková doprava
+TSK stop for regional buses, new signs	Označník TSK, nový IS, linková doprava
+TSK stop, curved, new signs	Zahnutý označník TSK, nový IS
+TSK stop, new signs	Označník TSK, nový IS
+TSK stop, newer design	Označník TSK, nové provedení
+TSK stop, older design	Označník TSK, staré provedení
+Tarmac taxiway	Asfaltová pojezdová dráha
+Terminal of the 1950s	Terminál z 50. let
+Third rail	Přívodní kolejnice
+Three arms	Tři ramena
+Three aspects	Tři návěsti
+Toll gate	Mýtnice
+Tower	Věž
+Track 100 km/h	Železniční trať 100 km/h
+Track 120 km/h	Železniční trať 120 km/h
+Track 140 km/h	Železniční trať 140 km/h
+Track 160 km/h	Železniční trať 160 km/h
+Track 180 km/h	Železniční trať 180 km/h
+Track 200 km/h	Železniční trať 200 km/h
+Track 240 km/h	Železniční trať 240 km/h
+Track 280 km/h	Železniční trať 280 km/h
+Track 320 km/h	Železniční trať 320 km/h
+Track 400 km/h	Železniční trať 400 km/h
+Track 60 km/h	Železniční trať 60 km/h
+Track 80 km/h	Železniční trať 80 km/h
+Track crossing	Přechod
+Track number sign	Tabulka s číslem koleje
+Traffic lights	Semafor
+Train depot	Vlakové depo
+Train depot of 1936	Vlakové depo z roku 1936
+Tram	Tramvaj
+Tram depot	Tramvajová vozovna
+Tram track 110 km/h	Tramvajová trať 110 km/h
+Tram track 50 km/h	Tramvajová trať 50 km/h
+Tram track 70 km/h	Tramvajová trať 70 km/h
+Tram track 90 km/h	Tramvajová trať 90 km/h
+Tram track in the road, flat-bottom rail	Tramvajová trať ve vozovce, širokopatní kolejnice
+Tram track in the road, rail B1	Tramvajová trať ve vozovce, kolejnice B1
+Tram track in the road, rail NP5	Tramvajová trať ve vozovce, kolejnice NP5
+Tram track in the road, rail NT1	Tramvajová trať ve vozovce, kolejnice NT1
+Tram track in the road, rail S49	Tramvajová trať ve vozovce, kolejnice S49
+Tram wire	Tramvajové vedení
+Tram wire on slanted masts	Tramvajové vedení na šikmých stožárech
+Tram wire, crossed spans	Tramvajové vedení s křížovými převěsy
+Transrapid track	Trať Transrapid
+Trolleybus masts without wire	Trolejbusové stožáry bez trolejí
+Trolleybus wire	Trolejbusové vedení
+Trolleybus wire, crossed spans	Trolejové vedení s křížovými převěsy
+Two aspects	Dvě návěsti
+Two-storey Czech station	Patrová česká stanice
+Uncovered	Bez krytu
+Underground maglev station	Podzemní stanice maglevu
+Underground metro station	Podzemní stanice metra
+Underground monorail station	Podzemní stanice jednokolejky
+Unnavigable river	Nesplavná řeka
+Unpainted	Bez barvy
+Use	Určení
+Variant	Varianta
+Vault	Klenba
+Victorian station	Viktoriánská stanice
+Village platform	Vesnické nástupiště
+Village station building	Vesnická nádražní budova
+Vltavská	Vltavská
+Výstaviště, main entrance	Výstaviště, hlavní vstup
+Warehouse	Se skladem
+White light	Bílé světlo
+White lines	Bílé čáry
+White pole	Bílý sloupek
+Whole platform	Celé nástupiště
+Wing	Křídlo
+Wing bar lights	Boční příčková světla
+With a crane	S jeřábem
+With a crossing	S přechodem
+With a shelter	S přístřeškem
+With letter box	Se schránkou
+With pillars	S pilíři
+With street lamps	S lampami
+With the cabin	S kabinou dispečera
+Without a crane	Bez jeřábu
+Wooden cover	Dřevěný kryt
+Wooden hangar	Dřevěný hangár
+Wooden masts	Dřevěné stožáry
+Wooden planks	Dřevěná prkna
+Wooden platform	Dřevěné nástupiště
+Wooden station building	Dřevěná nádražní budova
+Yellow light	Žluté světlo
+Yellow lines	Žluté čáry
+Yellow ČSAD stop	Žlutá zastávka ČSAD
+Znojmo	Znojmo
+Znojmo bus station	Autobusové nádraží Znojmo
+ÚAN Zvonařka	ÚAN Zvonařka
+ÚAN Zvonařka, stands	ÚAN Zvonařka, stanoviště
+ČSD	ČSD
+Čáslav station building	Nádražní budova Čáslav
+Židlochovice	Židlochovice

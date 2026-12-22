@@ -24,6 +24,7 @@ objects:
     generate: {model: brno_bohunice}
     name_en: "Nemocnice Bohunice (white steel, teal glass)"
     name_cs: "Nemocnice Bohunice (bílá ocel, zelené sklo)"
+    card: {name: "Nemocnice Bohunice", place: "Brno"}
     fields: {level: 4, enables_pax: 1, intro_year: 2022}
 
   - id: Tram-Jirova
@@ -31,6 +32,7 @@ objects:
     generate: {model: brno_jirova, stretch: 1.6}
     name_en: "Jírova (underground station)"
     name_cs: "Jírova (podzemní stanice)"
+    card: {name: "Jírova", place: "Brno"}
     fields: {level: 4, enables_pax: 1, intro_year: 1998}
 
   - id: Tram-StranskaSkala
@@ -38,6 +40,7 @@ objects:
     generate: {model: brno_stranska_skala}
     name_en: "Stránská skála (curved timber shelter)"
     name_cs: "Stránská skála (oblouková dřevěná čekárna)"
+    card: {name: "Stránská skála", place: "Brno"}
     fields: {level: 3, enables_pax: 1, intro_year: 1950}
 
   - id: Tram-Vystaviste
@@ -45,6 +48,7 @@ objects:
     generate: {model: brno_vystaviste}
     name_en: "Výstaviště - hlavní vstup"
     name_cs: "Výstaviště - hlavní vstup"
+    card: {name: "Výstaviště, main entrance", place: "Brno", Look: "With a shelter"}
     fields: {level: 3, enables_pax: 1, intro_year: 1956}
 
   - id: Tram-Vystaviste-Tower
@@ -52,4 +56,5 @@ objects:
     generate: {model: brno_vystaviste_tower, stretch: 1.6}
     name_en: "Výstaviště - hlavní vstup, dispatcher's cabin"
     name_cs: "Výstaviště - hlavní vstup, dispečerská věž"
+    card: {name: "Výstaviště, main entrance", place: "Brno", Look: "With the cabin"}
     fields: {level: 3, enables_pax: 1, intro_year: 1956}

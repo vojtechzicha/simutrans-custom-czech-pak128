@@ -659,6 +659,21 @@ Two keys exist only in the simutrans-122.0 fork (PR #4): `is_platformsignal=1` (
 
 The D1/D3 sheets are generated from the extracted pak128.cs art in `signal-rail/pak128cs-source/` (all 76 objects of `infrastructure.rail_signals.pak`, with `objects.yaml`): run `python tools/gen_signals.py signal-rail/signals [--only ID] [--preview DIR]`. To change the art, change the generator. Lamps use the always-lit specials `FF211D`, `01DD01`, `FFFF53` and `0101FF`. `signal-rail/migration-map.tsv` maps every old pak128.cs signal name to its VZ successor, keeping the same function flag, for the savegame migration. The mechanical ČSD semaphores (`Mechanic_*`) are not in the VZ pak. They are kept, with their original names, in `legacy/rail-signals-mechanic/infrastructure.rail_signals_mechanic.pak`, a committed backup built with the stock makeobj from the `.dat` and sprites next to it.
 
+## Names and Build window cards (`names/`)
+
+The fork's Build window (owner, 2026-12-22) shows every buildable object as a picture card and keeps the versions of one thing on one card. The pakset supplies the names and the cards; every run of `build.py` writes them and the install copies them:
+
+- `dist/text/en.VZ-Names.tab` / `cz.VZ-Names.tab`: names for other authors' objects that have none, plus the Czech of all card words.
+- `dist/build/VZ-cards.tsv` (our objects) and `VZ-cards-other.tsv` (everybody else's), one object a line: object, card, place, `switch=value` fields. The format is `docs/build-window/SPEC.md` in the OneDrive Simutrans folder. An exe without the window ignores `build/`.
+
+Sources:
+
+- **Our stations and signals** carry a `card:` in their yaml: `card: {name: "Praha hl.n.", place: "Praha", Roof: "Canopy"}`. `name` is the card, `place` the place filter, every other key a switch. A new station or signal object gets one. Two objects of one mode with the same card must differ in a switch; the build fails otherwise.
+- `names/cards.tsv`: the cards of other authors' objects. `names/texts.tsv`: their names, only where the pakset's own `en.tab` / `cz.tab` has none (an empty field = the pakset's text stays).
+- `names/words.tsv`: English → Czech for every card name, switch and value. The build fails on a word that is missing here. These words share the game's one text table, so never use one the game already has for something else (`None`, `Post`, `Goods`, `General`, `Origin`); say `No roof`, `Grey pole`, `For freight`.
+
+Names state the version: "Označník TSK, starý přístřešek, vlevo". `Side` is `Left side`, `Right side` or `Both sides`; use the existing switch words before inventing one. Object names never change, saves use them. An object nobody can identify gets no name and goes on a list instead of a guess.
+
 ## Patched upstream paks (`legacy/`)
 
 An upstream add-on with an art bug is fixed in place rather than ported, when saves use its objects: the pak keeps its name and object names. `python tools/pak_erase.py <in.pak> <out.pak> <building> <tile> <back|front> X0 Y0 X1 Y1 [--colour RRGGBB]` erases pixels from one building image and re-encodes it as makeobj does (it first checks that it re-encodes every image of that pak byte for byte). `legacy/few-bus-stops/` holds VTPsim's `FewBusStops1.pak` (the TSK 1970 stop): the original, the patched copy to install and the command, since 2026-11-29. `legacy/pak128cs-road-stops/` holds the pakset's own `infrastructure.road_stops.pak`, patched on 2026-11-30: the same `#DEFFFF` disc removed from the modern TSK shelter `_P` (layouts 3 and 7). Install such a pak by copying it over the one in `PAK_TARGET_DIR`; build.py doesn't touch non-VZ files.
