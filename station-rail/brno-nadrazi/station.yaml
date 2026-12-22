@@ -74,7 +74,7 @@ objects:
     name_en: "Brno hl.n. building, entrance hall with the clock tower"
     name_cs: "Brno hl.n., budova, vstupní hala s hodinovou věží"
     card: {name: "Brno hl.n.", place: "Brno", Part: "Entrance hall"}
-    fields: {type: extension, level: 16, enables_pax: 1, intro_year: 1905}
+    fields: {type: extension, level: 16, enables_pax: 1, enables_post: 1, intro_year: 1905}
 
   - id: Building-Hln-Wing
     sprite: b_hln_wing
@@ -83,7 +83,7 @@ objects:
     name_en: "Brno hl.n. building, wing"
     name_cs: "Brno hl.n., budova, křídlo"
     card: {name: "Brno hl.n.", place: "Brno", Part: "Wing"}
-    fields: {type: extension, level: 8, enables_pax: 1, intro_year: 1849}
+    fields: {type: extension, level: 8, enables_pax: 1, enables_post: 1, intro_year: 1849}
 
   - id: Building-KralovoPole
     sprite: b_kralovo_pole
@@ -92,4 +92,4 @@ objects:
     name_en: "Brno-Královo Pole station building"
     name_cs: "Brno-Královo Pole, nádražní budova"
     card: {name: "Brno-Královo Pole", place: "Brno"}
-    fields: {type: extension, level: 8, enables_pax: 1, intro_year: 1980}
+    fields: {type: extension, level: 8, enables_pax: 1, enables_post: 1, intro_year: 1980}

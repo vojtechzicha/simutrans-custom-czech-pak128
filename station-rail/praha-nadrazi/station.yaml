@@ -266,7 +266,7 @@ objects:
     name_en: "Praha hl.n. station building, Fanta's hall with two towers"
     name_cs: "Praha hl.n., nádražní budova, Fantova hala se dvěma věžemi"
     card: {name: "Praha hl.n.", place: "Praha", Part: "Entrance hall"}
-    fields: {type: extension, level: 16, enables_pax: 1, intro_year: 1909}
+    fields: {type: extension, level: 16, enables_pax: 1, enables_post: 1, intro_year: 1909}
 
   - id: Building-Hln-Wing
     sprite: b_hln_wing
@@ -275,7 +275,7 @@ objects:
     name_en: "Praha hl.n. station building, arcaded wing"
     name_cs: "Praha hl.n., nádražní budova, křídlo s arkádami"
     card: {name: "Praha hl.n.", place: "Praha", Part: "Wing"}
-    fields: {type: extension, level: 6, enables_pax: 1, intro_year: 1909}
+    fields: {type: extension, level: 6, enables_pax: 1, enables_post: 1, intro_year: 1909}
 
   - id: Building-Hln-Clock
     sprite: b_hln_clock
@@ -284,7 +284,7 @@ objects:
     name_en: "Praha hl.n. station building, pavilion with the clock tower"
     name_cs: "Praha hl.n., nádražní budova, pavilon s hodinovou věží"
     card: {name: "Praha hl.n.", place: "Praha", Part: "Clock pavilion"}
-    fields: {type: extension, level: 10, enables_pax: 1, intro_year: 1909}
+    fields: {type: extension, level: 10, enables_pax: 1, enables_post: 1, intro_year: 1909}
 
   - id: Building-Masarykovo
     sprite: b_masarykovo
@@ -293,7 +293,7 @@ objects:
     name_en: "Praha Masarykovo n. station building, glazed iron front of the train shed"
     name_cs: "Praha Masarykovo n., nádražní budova, prosklené železné průčelí haly"
     card: {name: "Praha Masarykovo n.", place: "Praha"}
-    fields: {type: extension, level: 14, enables_pax: 1, intro_year: 1862}
+    fields: {type: extension, level: 14, enables_pax: 1, enables_post: 1, intro_year: 1862}
 
   - id: Building-Smichov
     sprite: b_smichov
@@ -302,7 +302,7 @@ objects:
     name_en: "Praha-Smíchov station building, travertine hall"
     name_cs: "Praha-Smíchov, nádražní budova, travertinová hala"
     card: {name: "Praha-Smíchov", place: "Praha"}
-    fields: {type: extension, level: 14, enables_pax: 1, intro_year: 1956}
+    fields: {type: extension, level: 14, enables_pax: 1, enables_post: 1, intro_year: 1956}
 
   - id: Building-Bubny
     sprite: b_bubny
@@ -311,7 +311,7 @@ objects:
     name_en: "Praha-Bubny station building, hall under the concrete deck"
     name_cs: "Praha-Bubny, nádražní budova, hala pod betonovou deskou"
     card: {name: "Praha-Bubny", place: "Praha"}
-    fields: {type: extension, level: 12, enables_pax: 1, intro_year: 2025}
+    fields: {type: extension, level: 12, enables_pax: 1, enables_post: 1, intro_year: 2025}
 
   - id: Building-Radotin
     sprite: b_radotin
@@ -320,7 +320,7 @@ objects:
     name_en: "Praha-Radotín station building, white slab roof, dark glass"
     name_cs: "Praha-Radotín, nádražní budova, bílá desková střecha, tmavé sklo"
     card: {name: "Praha-Radotín", place: "Praha"}
-    fields: {type: extension, level: 8, enables_pax: 1, intro_year: 2023}
+    fields: {type: extension, level: 8, enables_pax: 1, enables_post: 1, intro_year: 2023}
 
   - id: Building-Vrsovice
     sprite: b_vrsovice
@@ -329,7 +329,7 @@ objects:
     name_en: "Praha-Vršovice station building, sand-yellow, two gabled pavilions"
     name_cs: "Praha-Vršovice, nádražní budova, pískově žlutá, dva pavilony se štíty"
     card: {name: "Praha-Vršovice", place: "Praha"}
-    fields: {type: extension, level: 8, enables_pax: 1, intro_year: 1880}
+    fields: {type: extension, level: 8, enables_pax: 1, enables_post: 1, intro_year: 1880}
 
   - id: Building-Dejvice
     sprite: b_dejvice
@@ -338,4 +338,4 @@ objects:
     name_en: "Praha-Dejvice station building, three-storey middle, arcaded wings"
     name_cs: "Praha-Dejvice, nádražní budova, třípodlažní střed, křídla s arkádami"
     card: {name: "Praha-Dejvice", place: "Praha"}
-    fields: {type: extension, level: 8, enables_pax: 1, intro_year: 1873}
+    fields: {type: extension, level: 8, enables_pax: 1, enables_post: 1, intro_year: 1873}

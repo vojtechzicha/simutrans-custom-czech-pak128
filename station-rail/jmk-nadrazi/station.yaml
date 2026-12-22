@@ -51,7 +51,7 @@ objects:
     name_en: "Břeclav station building, entrance hall"
     name_cs: "Břeclav, nádražní budova, vstupní hala"
     card: {name: "Břeclav", place: "Jihomoravský kraj", Part: "Entrance hall"}
-    fields: {type: extension, level: 10, enables_pax: 1, intro_year: 1958}
+    fields: {type: extension, level: 10, enables_pax: 1, enables_post: 1, intro_year: 1958}
 
   - id: Building-Breclav-Wing
     sprite: b_breclav_wing
@@ -60,7 +60,7 @@ objects:
     name_en: "Břeclav station building, wing"
     name_cs: "Břeclav, nádražní budova, křídlo"
     card: {name: "Břeclav", place: "Jihomoravský kraj", Part: "Wing"}
-    fields: {type: extension, level: 6, enables_pax: 1, intro_year: 1958}
+    fields: {type: extension, level: 6, enables_pax: 1, enables_post: 1, intro_year: 1958}
 
   - id: Building-Znojmo
     sprite: b_znojmo
@@ -69,7 +69,7 @@ objects:
     name_en: "Znojmo station building"
     name_cs: "Znojmo, nádražní budova"
     card: {name: "Znojmo", place: "Jihomoravský kraj"}
-    fields: {type: extension, level: 8, enables_pax: 1, intro_year: 1986}
+    fields: {type: extension, level: 8, enables_pax: 1, enables_post: 1, intro_year: 1986}
 
   - id: Building-Kyjov
     sprite: b_kyjov
@@ -78,7 +78,7 @@ objects:
     name_en: "Kyjov station building"
     name_cs: "Kyjov, nádražní budova"
     card: {name: "Kyjov", place: "Jihomoravský kraj"}
-    fields: {type: extension, level: 4, enables_pax: 1, intro_year: 1884}
+    fields: {type: extension, level: 4, enables_pax: 1, enables_post: 1, intro_year: 1884}
 
   - id: Building-Lednice
     sprite: b_lednice
@@ -87,7 +87,7 @@ objects:
     name_en: "Lednice station building"
     name_cs: "Lednice, nádražní budova"
     card: {name: "Lednice", place: "Jihomoravský kraj"}
-    fields: {type: extension, level: 4, enables_pax: 1, intro_year: 1901}
+    fields: {type: extension, level: 4, enables_pax: 1, enables_post: 1, intro_year: 1901}
 
   - id: Building-Boskovice
     sprite: b_boskovice
@@ -96,7 +96,7 @@ objects:
     name_en: "Boskovice station building"
     name_cs: "Boskovice, nádražní budova"
     card: {name: "Boskovice", place: "Jihomoravský kraj"}
-    fields: {type: extension, level: 4, enables_pax: 1, intro_year: 1908}
+    fields: {type: extension, level: 4, enables_pax: 1, enables_post: 1, intro_year: 1908}
 
   - id: Building-Zidlochovice
     sprite: b_zidlochovice
@@ -105,4 +105,4 @@ objects:
     name_en: "Židlochovice station building"
     name_cs: "Židlochovice, nádražní budova"
     card: {name: "Židlochovice", place: "Jihomoravský kraj"}
-    fields: {type: extension, level: 4, enables_pax: 1, intro_year: 1895}
+    fields: {type: extension, level: 4, enables_pax: 1, enables_post: 1, intro_year: 1895}

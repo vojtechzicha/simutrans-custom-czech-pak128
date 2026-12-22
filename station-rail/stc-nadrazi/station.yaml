@@ -188,7 +188,7 @@ objects:
     name_en: "Kolín station building, white hall with three great windows"
     name_cs: "Kolín, nádražní budova, bílá hala se třemi velkými okny"
     card: {name: "Kolín", place: "Středočeský kraj", Part: "Entrance hall"}
-    fields: {type: extension, level: 12, enables_pax: 1, intro_year: 1955}
+    fields: {type: extension, level: 12, enables_pax: 1, enables_post: 1, intro_year: 1955}
 
   - id: Building-Kolin-Wing
     sprite: b_kolin_wing
@@ -197,7 +197,7 @@ objects:
     name_en: "Kolín station building, wing"
     name_cs: "Kolín, nádražní budova, křídlo"
     card: {name: "Kolín", place: "Středočeský kraj", Part: "Wing"}
-    fields: {type: extension, level: 6, enables_pax: 1, intro_year: 1955}
+    fields: {type: extension, level: 6, enables_pax: 1, enables_post: 1, intro_year: 1955}
 
   - id: Building-KutnaHora
     sprite: b_kutna_hora
@@ -206,7 +206,7 @@ objects:
     name_en: "Kutná Hora hl.n. station building, brick and sandstone, red gable"
     name_cs: "Kutná Hora hl.n., nádražní budova, cihly a pískovec, červený štít"
     card: {name: "Kutná Hora hl.n.", place: "Středočeský kraj"}
-    fields: {type: extension, level: 8, enables_pax: 1, intro_year: 1869}
+    fields: {type: extension, level: 8, enables_pax: 1, enables_post: 1, intro_year: 1869}
 
   - id: Building-Nymburk
     sprite: b_nymburk
@@ -215,7 +215,7 @@ objects:
     name_en: "Nymburk hl.n. station building, yellow, two corner towers"
     name_cs: "Nymburk hl.n., nádražní budova, žlutá, dvě nárožní věže"
     card: {name: "Nymburk hl.n.", place: "Středočeský kraj"}
-    fields: {type: extension, level: 10, enables_pax: 1, intro_year: 1870}
+    fields: {type: extension, level: 10, enables_pax: 1, enables_post: 1, intro_year: 1870}
 
   - id: Building-Lysa
     sprite: b_lysa
@@ -224,7 +224,7 @@ objects:
     name_en: "Lysá nad Labem station building, two gables, verandah"
     name_cs: "Lysá nad Labem, nádražní budova, dva štíty, veranda"
     card: {name: "Lysá nad Labem", place: "Středočeský kraj"}
-    fields: {type: extension, level: 8, enables_pax: 1, intro_year: 1873}
+    fields: {type: extension, level: 8, enables_pax: 1, enables_post: 1, intro_year: 1873}
 
   - id: Building-Podebrady-Hall
     sprite: b_podebrady_hall
@@ -233,7 +233,7 @@ objects:
     name_en: "Poděbrady station building, functionalist hall with the clock tower"
     name_cs: "Poděbrady, nádražní budova, funkcionalistická hala s hodinovou věží"
     card: {name: "Poděbrady", place: "Středočeský kraj", Part: "Entrance hall"}
-    fields: {type: extension, level: 10, enables_pax: 1, intro_year: 1931}
+    fields: {type: extension, level: 10, enables_pax: 1, enables_post: 1, intro_year: 1931}
 
   - id: Building-Podebrady-Rotunda
     sprite: b_podebrady_rotunda
@@ -242,7 +242,7 @@ objects:
     name_en: "Poděbrady station building, glass rotunda"
     name_cs: "Poděbrady, nádražní budova, prosklená rotunda"
     card: {name: "Poděbrady", place: "Středočeský kraj", Part: "Rotunda"}
-    fields: {type: extension, level: 6, enables_pax: 1, intro_year: 1931}
+    fields: {type: extension, level: 6, enables_pax: 1, enables_post: 1, intro_year: 1931}
 
   - id: Building-CeskyBrod
     sprite: b_cesky_brod
@@ -251,7 +251,7 @@ objects:
     name_en: "Český Brod station building, striped front, orange gables"
     name_cs: "Český Brod, nádražní budova, pruhované průčelí, oranžové štíty"
     card: {name: "Český Brod", place: "Středočeský kraj"}
-    fields: {type: extension, level: 10, enables_pax: 1, intro_year: 1929}
+    fields: {type: extension, level: 10, enables_pax: 1, enables_post: 1, intro_year: 1929}
 
   - id: Building-Uvaly
     sprite: b_uvaly
@@ -260,7 +260,7 @@ objects:
     name_en: "Úvaly station building, white walls, steep blue-grey roofs"
     name_cs: "Úvaly, nádražní budova, bílé zdi, strmé modrošedé střechy"
     card: {name: "Úvaly", place: "Středočeský kraj"}
-    fields: {type: extension, level: 6, enables_pax: 1, intro_year: 1925}
+    fields: {type: extension, level: 6, enables_pax: 1, enables_post: 1, intro_year: 1925}
 
   - id: Building-Celakovice
     sprite: b_celakovice
@@ -269,7 +269,7 @@ objects:
     name_en: "Čelákovice station building, red roofs, brown pavilion, olive canopy"
     name_cs: "Čelákovice, nádražní budova, červené střechy, hnědý pavilon, olivový přístřešek"
     card: {name: "Čelákovice", place: "Středočeský kraj"}
-    fields: {type: extension, level: 8, enables_pax: 1, intro_year: 2018}
+    fields: {type: extension, level: 8, enables_pax: 1, enables_post: 1, intro_year: 2018}
 
   - id: Building-Beroun-Hall
     sprite: b_beroun_hall
@@ -278,7 +278,7 @@ objects:
     name_en: "Beroun station building, hall with the stained glass"
     name_cs: "Beroun, nádražní budova, hala s vitráží"
     card: {name: "Beroun", place: "Středočeský kraj", Part: "Entrance hall"}
-    fields: {type: extension, level: 12, enables_pax: 1, intro_year: 1975}
+    fields: {type: extension, level: 12, enables_pax: 1, enables_post: 1, intro_year: 1975}
 
   - id: Building-Beroun-Wing
     sprite: b_beroun_wing
@@ -287,7 +287,7 @@ objects:
     name_en: "Beroun station building, wing"
     name_cs: "Beroun, nádražní budova, křídlo"
     card: {name: "Beroun", place: "Středočeský kraj", Part: "Wing"}
-    fields: {type: extension, level: 6, enables_pax: 1, intro_year: 1975}
+    fields: {type: extension, level: 6, enables_pax: 1, enables_post: 1, intro_year: 1975}
 
   - id: Building-Karlstejn
     sprite: b_karlstejn
@@ -296,7 +296,7 @@ objects:
     name_en: "Karlštejn station building, timbered attic, slate roof"
     name_cs: "Karlštejn, nádražní budova, hrázděné podkroví, břidlicová střecha"
     card: {name: "Karlštejn", place: "Středočeský kraj"}
-    fields: {type: extension, level: 6, enables_pax: 1, intro_year: 1900}
+    fields: {type: extension, level: 6, enables_pax: 1, enables_post: 1, intro_year: 1900}
 
   - id: Building-Kralupy
     sprite: b_kralupy
@@ -305,7 +305,7 @@ objects:
     name_en: "Kralupy nad Vltavou station building, leaning glass front, green roof"
     name_cs: "Kralupy nad Vltavou, nádražní budova, nakloněné prosklené průčelí, zelená střecha"
     card: {name: "Kralupy nad Vltavou", place: "Středočeský kraj"}
-    fields: {type: extension, level: 12, enables_pax: 1, intro_year: 1986}
+    fields: {type: extension, level: 12, enables_pax: 1, enables_post: 1, intro_year: 1986}
 
   - id: Building-Benesov
     sprite: b_benesov
@@ -314,7 +314,7 @@ objects:
     name_en: "Benešov u Prahy station building, yellow with red roofs"
     name_cs: "Benešov u Prahy, nádražní budova, žlutá s červenými střechami"
     card: {name: "Benešov u Prahy", place: "Středočeský kraj"}
-    fields: {type: extension, level: 8, enables_pax: 1, intro_year: 1897}
+    fields: {type: extension, level: 8, enables_pax: 1, enables_post: 1, intro_year: 1897}
 
   - id: Building-Cercany
     sprite: b_cercany
@@ -323,7 +323,7 @@ objects:
     name_en: "Čerčany station building, yellow with green roofs"
     name_cs: "Čerčany, nádražní budova, žlutá se zelenými střechami"
     card: {name: "Čerčany", place: "Středočeský kraj"}
-    fields: {type: extension, level: 6, enables_pax: 1, intro_year: 1897}
+    fields: {type: extension, level: 6, enables_pax: 1, enables_post: 1, intro_year: 1897}
 
   - id: Building-Pribram
     sprite: b_pribram
@@ -332,7 +332,7 @@ objects:
     name_en: "Příbram station building, yellow and red brickwork"
     name_cs: "Příbram, nádražní budova, žlutá s červenými cihlami"
     card: {name: "Příbram", place: "Středočeský kraj"}
-    fields: {type: extension, level: 8, enables_pax: 1, intro_year: 1875}
+    fields: {type: extension, level: 8, enables_pax: 1, enables_post: 1, intro_year: 1875}
 
   - id: Building-Biketower
     sprite: b_biketower
@@ -341,4 +341,4 @@ objects:
     name_en: "Bike tower, glass bicycle garage (Beroun, Lysá, Poděbrady)"
     name_cs: "Biketower, prosklená cyklověž (Beroun, Lysá, Poděbrady)"
     card: {name: "Bike tower", place: "Středočeský kraj"}
-    fields: {type: extension, level: 3, enables_pax: 1, intro_year: 2013}
+    fields: {type: extension, level: 3, enables_pax: 1, enables_post: 1, intro_year: 2013}

@@ -90,7 +90,7 @@ objects:
     name_en: "Olomouc hl.n. station building, hall with the winged wheel"
     name_cs: "Olomouc hl.n., nádražní budova, hala s okřídleným kolem"
     card: {name: "Olomouc hl.n.", place: "Olomoucký kraj", Part: "Entrance hall"}
-    fields: {type: extension, level: 12, enables_pax: 1, intro_year: 1938}
+    fields: {type: extension, level: 12, enables_pax: 1, enables_post: 1, intro_year: 1938}
 
   - id: Building-Olomouc-Wing
     sprite: b_olomouc_wing
@@ -99,7 +99,7 @@ objects:
     name_en: "Olomouc hl.n. station building, wing"
     name_cs: "Olomouc hl.n., nádražní budova, křídlo"
     card: {name: "Olomouc hl.n.", place: "Olomoucký kraj", Part: "Wing"}
-    fields: {type: extension, level: 6, enables_pax: 1, intro_year: 1938}
+    fields: {type: extension, level: 6, enables_pax: 1, enables_post: 1, intro_year: 1938}
 
   - id: Building-Prerov-Hall
     sprite: b_prerov_hall
@@ -108,7 +108,7 @@ objects:
     name_en: "Přerov station building, middle pavilion"
     name_cs: "Přerov, nádražní budova, střední pavilon"
     card: {name: "Přerov", place: "Olomoucký kraj", Part: "Entrance hall"}
-    fields: {type: extension, level: 10, enables_pax: 1, intro_year: 1893}
+    fields: {type: extension, level: 10, enables_pax: 1, enables_post: 1, intro_year: 1893}
 
   - id: Building-Prerov-Wing
     sprite: b_prerov_wing
@@ -117,7 +117,7 @@ objects:
     name_en: "Přerov station building, wing"
     name_cs: "Přerov, nádražní budova, křídlo"
     card: {name: "Přerov", place: "Olomoucký kraj", Part: "Wing"}
-    fields: {type: extension, level: 5, enables_pax: 1, intro_year: 1893}
+    fields: {type: extension, level: 5, enables_pax: 1, enables_post: 1, intro_year: 1893}
 
   - id: Building-Zabreh-Hall
     sprite: b_zabreh_hall
@@ -126,7 +126,7 @@ objects:
     name_en: "Zábřeh na Moravě glass hall with the clock tower"
     name_cs: "Zábřeh na Moravě, prosklená hala s hodinovou věží"
     card: {name: "Zábřeh na Moravě", place: "Olomoucký kraj", Part: "Entrance hall"}
-    fields: {type: extension, level: 8, enables_pax: 1, intro_year: 2006}
+    fields: {type: extension, level: 8, enables_pax: 1, enables_post: 1, intro_year: 2006}
 
   - id: Building-Zabreh-Old
     sprite: b_zabreh_old
@@ -135,7 +135,7 @@ objects:
     name_en: "Zábřeh na Moravě old station building"
     name_cs: "Zábřeh na Moravě, stará nádražní budova"
     card: {name: "Zábřeh na Moravě", place: "Olomoucký kraj", Part: "Main building"}
-    fields: {type: extension, level: 6, enables_pax: 1, intro_year: 1845}
+    fields: {type: extension, level: 6, enables_pax: 1, enables_post: 1, intro_year: 1845}
 
   - id: Building-Prostejov-Hall
     sprite: b_prostejov_hall
@@ -144,7 +144,7 @@ objects:
     name_en: "Prostějov hl.n. station building, brick hall"
     name_cs: "Prostějov hl.n., nádražní budova, cihlová hala"
     card: {name: "Prostějov hl.n.", place: "Olomoucký kraj", Part: "Entrance hall"}
-    fields: {type: extension, level: 10, enables_pax: 1, intro_year: 1952}
+    fields: {type: extension, level: 10, enables_pax: 1, enables_post: 1, intro_year: 1952}
 
   - id: Building-Prostejov-Hotel
     sprite: b_prostejov_hotel
@@ -153,7 +153,7 @@ objects:
     name_en: "Prostějov hl.n. station building, hotel wing"
     name_cs: "Prostějov hl.n., nádražní budova, hotelové křídlo"
     card: {name: "Prostějov hl.n.", place: "Olomoucký kraj", Part: "Wing"}
-    fields: {type: extension, level: 6, enables_pax: 1, intro_year: 1952}
+    fields: {type: extension, level: 6, enables_pax: 1, enables_post: 1, intro_year: 1952}
 
   - id: Building-Sumperk-Hall
     sprite: b_sumperk_hall
@@ -162,7 +162,7 @@ objects:
     name_en: "Šumperk station building, middle pavilion"
     name_cs: "Šumperk, nádražní budova, střední pavilon"
     card: {name: "Šumperk", place: "Olomoucký kraj", Part: "Entrance hall"}
-    fields: {type: extension, level: 9, enables_pax: 1, intro_year: 1900}
+    fields: {type: extension, level: 9, enables_pax: 1, enables_post: 1, intro_year: 1900}
 
   - id: Building-Sumperk-Wing
     sprite: b_sumperk_wing
@@ -171,7 +171,7 @@ objects:
     name_en: "Šumperk station building, wing"
     name_cs: "Šumperk, nádražní budova, křídlo"
     card: {name: "Šumperk", place: "Olomoucký kraj", Part: "Wing"}
-    fields: {type: extension, level: 4, enables_pax: 1, intro_year: 1900}
+    fields: {type: extension, level: 4, enables_pax: 1, enables_post: 1, intro_year: 1900}
 
   - id: Building-Stepanov
     sprite: b_stepanov
@@ -180,7 +180,7 @@ objects:
     name_en: "Štěpánov station building"
     name_cs: "Štěpánov, nádražní budova"
     card: {name: "Štěpánov", place: "Olomoucký kraj"}
-    fields: {type: extension, level: 5, enables_pax: 1, intro_year: 1857}
+    fields: {type: extension, level: 5, enables_pax: 1, enables_post: 1, intro_year: 1857}
 
   - id: Building-Grygov
     sprite: b_grygov
@@ -189,7 +189,7 @@ objects:
     name_en: "Grygov station building"
     name_cs: "Grygov, nádražní budova"
     card: {name: "Grygov", place: "Olomoucký kraj"}
-    fields: {type: extension, level: 5, enables_pax: 1, intro_year: 1899}
+    fields: {type: extension, level: 5, enables_pax: 1, enables_post: 1, intro_year: 1899}
 
   - id: Building-Hanusovice-Hall
     sprite: b_hanusovice_hall
@@ -198,7 +198,7 @@ objects:
     name_en: "Hanušovice station building, hall with the staircase"
     name_cs: "Hanušovice, nádražní budova, střed se schodištěm"
     card: {name: "Hanušovice", place: "Olomoucký kraj", Part: "Hall"}
-    fields: {type: extension, level: 7, enables_pax: 1, intro_year: 1900}
+    fields: {type: extension, level: 7, enables_pax: 1, enables_post: 1, intro_year: 1900}
 
   - id: Building-Hanusovice-Wing
     sprite: b_hanusovice_wing
@@ -207,7 +207,7 @@ objects:
     name_en: "Hanušovice station building, wing"
     name_cs: "Hanušovice, nádražní budova, křídlo"
     card: {name: "Hanušovice", place: "Olomoucký kraj", Part: "Wing"}
-    fields: {type: extension, level: 5, enables_pax: 1, intro_year: 1900}
+    fields: {type: extension, level: 5, enables_pax: 1, enables_post: 1, intro_year: 1900}
 
   - id: Building-Hranice-Hall
     sprite: b_hranice_hall
@@ -216,7 +216,7 @@ objects:
     name_en: "Hranice na Moravě station building, hall and tall block"
     name_cs: "Hranice na Moravě, nádražní budova, hala a vysoká část"
     card: {name: "Hranice na Moravě", place: "Olomoucký kraj", Part: "Hall"}
-    fields: {type: extension, level: 8, enables_pax: 1, intro_year: 1948}
+    fields: {type: extension, level: 8, enables_pax: 1, enables_post: 1, intro_year: 1948}
 
   - id: Building-Hranice-Wing
     sprite: b_hranice_wing
@@ -225,4 +225,4 @@ objects:
     name_en: "Hranice na Moravě station building, wing with tall windows"
     name_cs: "Hranice na Moravě, nádražní budova, křídlo s vysokými okny"
     card: {name: "Hranice na Moravě", place: "Olomoucký kraj", Part: "Wing"}
-    fields: {type: extension, level: 6, enables_pax: 1, intro_year: 1948}
+    fields: {type: extension, level: 6, enables_pax: 1, enables_post: 1, intro_year: 1948}
