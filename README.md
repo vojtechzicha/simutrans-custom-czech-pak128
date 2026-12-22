@@ -303,6 +303,8 @@ ComfortJet coaches are CZR art ported 1:1.
   Neoplan Tourliner and Jetliner C), and in
   `VZ-IDSJMK-bus.pak` the Irisbus Evadys H and Crossway, VDL Futura2 and Peugeot Expert;
   STUDENT AGENCY's Mercedes-Benz Sprinter Tourer is in `VZ-RegioJet-bus.pak`.
+- **ČD Bus (`VZ-CDBus-bus.pak`)** — buses that replace trains, white with the light-blue
+  ribbon: Irisbus Crossway LE 12M and 12,8M, SOR C 12.
 - **Other city (MHD) fleets** — the active September 2026 rosters of 16 more
   towns, imported from the older pak128_czr sets and completed. Placeholder and
   wrong-livery art was repainted, missing types were drawn from the closest body,

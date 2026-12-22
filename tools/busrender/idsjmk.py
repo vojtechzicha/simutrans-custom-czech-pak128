@@ -15,6 +15,8 @@ operator's kraj, as VZ-ODIS and VZ-VDV do:
     idsok/         agency IDSOK      -> VZ-IDSOK-bus       Olomoucký kraj
     idzk/          agency IDZK       -> VZ-IDZK-bus        Zlínský kraj
     regiojet/      agency RegioJet   -> VZ-RegioJet-bus    STUDENT AGENCY's vans
+    cd-bus/        agency CDBus      -> VZ-CDBus-bus       ČD Bus, whose replacement
+                                                           services run in every kraj
 
 The Brno city lines of BDS-BUS keep their own pak (VZ-Brno-bus): its SOR CN 12
 and Crossway LE CITY 12M in the IDS JMK scheme serve the regional lines too and
@@ -413,7 +415,51 @@ class Vydos(Paint):
         return self.NAVY if k == g0 - 3 and abs(v) < 0.50 else None
 
 
-for _lv in (Bila, IdsJmk, BorsJmk, BorsTown, Psota, Adosa, Tisnov, Kyjov, Dopaz, Sebus, BdsYellow, Zelena, ZnojmoRed,
+class CdBus(Paint):
+    """ČD Bus white-blue: the buses taken over from VYDOS BUS in August 2022 keep its
+    light-blue ribbon and wear ČDBus lettering. The ribbon rises from the headlamp to
+    the windows over the front wheel, again from the skirt behind that wheel to a
+    zigzag at the rear axle, and runs on under the windows round the rear. Crossway LE
+    12,8M 7B5 3457 (photo 427503), LE 12M 9B5 5077 (vhdfoto 30515), SOR C 12 9B5 6033
+    (416635, vhdfoto 26588)."""
+    slug = "cdbusbilomodra"
+    SKY = (0x3E, 0x9C, 0xDC)
+    NAVY = (0x24, 0x34, 0x74)
+    LOGO = ("ss.nn.nn", "ss.nnnnn")
+    CELL = 0.27
+
+    def side(self, bus, x, k, right):
+        b0 = sill(bus, x)
+        a0, a1 = bus.axles[0], bus.axles[-1]
+        lo, hi = bus.SKIRT, b0 - 1
+        # the lettering behind the front wheel, reading left to right on both sides
+        r = hi - k
+        if 0 <= r < 2:
+            i = int(np.floor((x - a0 - 1.15) / self.CELL))
+            if 0 <= i < len(self.LOGO[r]):
+                ch = self.LOGO[r][len(self.LOGO[r]) - 1 - i if right else i]
+                if ch != ".":
+                    return self.NAVY if ch == "n" else self.SKY
+        if x < a0 + 0.45:                                    # up from the headlamp
+            return self.SKY if k == lo + 1 + int(round((hi - lo - 1) * x / (a0 + 0.45))) else None
+        z0, z1 = a1 - 1.45, a1 + 0.80
+        if a0 + 0.90 <= x < z0:                              # up from the skirt
+            t = (x - a0 - 0.90) / (z0 - a0 - 0.90)
+            return self.SKY if k == lo + int((hi - lo) * t) else None
+        if z0 <= x < z1 and k in (hi, hi - 1):               # the zigzag
+            return self.SKY if (int((x - z0) / self.CELL) + 2 * (hi - k)) % 4 else None
+        return self.SKY if x >= z1 and k == hi else None
+
+    def front(self, bus, v, k):
+        if k == 4 and 0.58 <= v < 1.00:
+            return self.NAVY
+        return self.SKY if k == 3 and abs(v) > bus.W2 - 0.26 else None
+
+    def rear(self, bus, v, k):
+        return self.SKY if k == bus.REAR_GLASS[0] - 2 else None
+
+
+for _lv in (Bila, IdsJmk, BorsJmk, BorsTown, CdBus, Psota, Adosa, Tisnov, Kyjov, Dopaz, Sebus, BdsYellow, Zelena, ZnojmoRed,
             Vydos):
     M.LIVERIES[_lv.slug] = _lv
 
@@ -547,6 +593,21 @@ class ScaniaCitywide2LF115(Jmk, CM.ScaniaCW2Face, CM.CoachBus):
 
     def seams(self, right):
         return (4.0, 6.9) if right else (4.0, 5.6, 6.9, 9.6)
+
+
+class IrisbusLE128Regio(M.IrisbusCrosswayLE128):
+    """Irisbus Crossway LE 12,8M interurban, doors 1-2-0 (ČD Bus, ex VYDOS BUS)"""
+    DOORS = ((0.32, 1.10, "le"), (5.10, 6.30, "le"))
+
+    def pillars(self, right):
+        if right:
+            return (2.62, 4.10, 6.85, 8.35, 9.85, 11.35)
+        return super().pillars(right)
+
+
+class IrisbusLE12Regio(M.IrisbusCrosswayLE):
+    """Irisbus Crossway LE 12M interurban, doors 1-2-0"""
+    DOORS = ((0.32, 1.10, "le"), (5.10, 6.30, "le"))
 
 
 class InterlinkFace:
@@ -974,6 +1035,7 @@ VYSKOV = ("MHDVyskov", "MHD Vyškov", "MHD Vyškov", "vehicle-bus/mhd-vyskov")
 IDSOK = ("IDSOK", "IDSOK", "IDSOK", "vehicle-bus/idsok")
 IDZK = ("IDZK", "IDZK", "IDZK", "vehicle-bus/idzk")
 REGIOJET = ("RegioJet", "RegioJet", "RegioJet", "vehicle-bus/regiojet")
+CDBUS = ("CDBus", "ČD Bus", "ČD Bus", "vehicle-bus/cd-bus")
 COACH = ("coach", "zájezdový autobus")
 VAN = ("minibus", "mikrobus")
 
@@ -995,6 +1057,7 @@ LIVERY = {
     "znojmocervenobila": ("znojmocervena-pruh", "Znojmo red with a white stripe", "Znojmo červená s bílým pruhem"),
     "vydosbilomodra": ("vydosbilomodra", "VYDOSbus white-blue", "VYDOSbus bílo-modrá"),
     "bors-breclav": ("bors-breclav", "BORS yellow-blue", "BORS žluto-modrá"),
+    "cdbusbilomodra": ("cdbusbilomodra", "ČD Bus white-blue", "ČD Bus bílo-modrá"),
     # jmk_coaches.py
     "arrivamodra": ("jc-arrivamodra", "Arriva light blue", "Arriva světle modrá"),
     "arrivaexpress": ("jc-arrivaexpress", "white, Arriva Express", "bílá, Arriva Express"),
@@ -1304,6 +1367,21 @@ FAMILIES = {
         copyright="VTPsim",
         sprite="VTPsim's NovoCiti Life (the DPMP sheet) repainted by khk_small.repaint in\n"
                "tools/busrender/idsjmk.py."),
+    # ------------------------------------------------------------ ČD Bus
+    "cd-bus/irisbus_crossway_le_12_8m": fam(CDBUS, "Irisbus_Crossway_LE_12_8M", "Irisbus Crossway LE 12,8M",
+        "pid/irisbus_crossway_le_12_8m", [("cdbusbilomodra", "ČD Bus")],
+        "Irisbus Crossway LE 12,8M, doors 1-2-0: ČD Bus 7B3 9519, 7B5 3457 and 7B3 9804 (2010, ex\n"
+        "VYDOS BUS), Šumperk since 2025, on services that replace trains, such as S11 / S12 Opava -\n"
+        "Hlučín / Chuchelná in autumn 2026. 7B5 3460 wears an advert wrap and has no object.",
+        body("JIrisbusLE128", IrisbusLE128Regio), intro=2010),
+    "cd-bus/irisbus_crossway_le_12m": fam(CDBUS, "Irisbus_Crossway_LE_12M", "Irisbus Crossway LE 12M",
+        "mhd-spindleruv-mlyn/irisbus_crossway_le_12m", [("cdbusbilomodra", "ČD Bus")],
+        "Irisbus Crossway LE 12M: ČD Bus 9B5 5077 (2012, ex VYDOS BUS), Šumperk since May 2025, on\n"
+        "services that replace trains. Its door layout is not in the register; drawn 1-2-0 like the\n"
+        "12,8M.", body("JIrisbusLE12", IrisbusLE12Regio), intro=2012),
+    "cd-bus/sor_c_12": fam(CDBUS, "SOR_C_12", "SOR C 12", "odis/sor_c_12", [("cdbusbilomodra", "ČD Bus")],
+        "SOR C 12 high-floor interurban, doors 1-2: ČD Bus 9B5 6033 (2014, ex VYDOS BUS), Šumperk\n"
+        "since May 2025, on services that replace trains.", JSorC12, intro=2014),
     # ------------------------------------------- coaches of the long-distance lines
     "idsok/irizar_i6s_15_4m": fam(IDSOK, "Irizar_i6S_15_4M", "Irizar i6S Efficient 15,4M", "iredo/irizar_i4_14m",
         [("arrivamodra", "ARRIVA autobusy")],
