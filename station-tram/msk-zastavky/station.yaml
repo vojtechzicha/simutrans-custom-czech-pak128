@@ -1,0 +1,302 @@
+# Tram stops of Ostrava (tools/stoprender/msk_tram.py), after the list of the Moravskoslezský timetable session of 2026-12-23
+# (stops_ostrava_tram.md) and Wikimedia Commons photographs.
+# -L is the far side (north or west of the track), -P the near one. The post stands on the tile where the platform's head is.
+# Ground: Island (between track and lane, with a railing), Street (at the kerb, for tracks laid in a road), Fast (wide platform, a
+# railing between the tracks), Village (line 5). Style: New = anthracite since 2021, Old = yellow and blue.
+#
+# Sprites are generated: python tools/gen_stops.py station-tram/msk-zastavky
+#                        [--only SPRITE] [--preview DIR]
+
+group: StationsMSK
+stretch: 1.8
+
+preview_vehicle: {sheet: ../../vehicle-tram/dpo/39t_forcitysmart/sprites/dpotyrkysova.png, row: 0, yoff: 0}
+
+objects:
+  - id: Tram-Ostrava-Island-New-L
+    sprite: island-new-l
+    layouts: 8
+    generate: {model: ostr_island_new, side: L}
+    name_en: "Ostrava tram stop, platform with a railing, anthracite post, left side"
+    name_cs: "Tramvajová zastávka Ostrava, nástupiště se zábradlím, antracitový sloupek, vlevo"
+    card: {name: "Ostrava tram stop", place: "Ostrava", Side: "Left side", Ground: "Island", Style: "New", Shelter: "Post only"}
+    fields: {level: 2, enables_pax: 1, intro_year: 2021}
+
+  - id: Tram-Ostrava-Island-New-P
+    sprite: island-new-p
+    layouts: 8
+    generate: {model: ostr_island_new, side: P}
+    name_en: "Ostrava tram stop, platform with a railing, anthracite post, right side"
+    name_cs: "Tramvajová zastávka Ostrava, nástupiště se zábradlím, antracitový sloupek, vpravo"
+    card: {name: "Ostrava tram stop", place: "Ostrava", Side: "Right side", Ground: "Island", Style: "New", Shelter: "Post only"}
+    fields: {level: 2, enables_pax: 1, intro_year: 2021}
+
+  - id: Tram-Ostrava-Island-New-Shelter-L
+    sprite: island-new-shelter-l
+    layouts: 8
+    generate: {model: ostr_island_new_shelter, side: L}
+    name_en: "Ostrava tram stop, platform with a railing, new anthracite shelter, left side"
+    name_cs: "Tramvajová zastávka Ostrava, nástupiště se zábradlím, nový antracitový přístřešek, vlevo"
+    card: {name: "Ostrava tram stop", place: "Ostrava", Side: "Left side", Ground: "Island", Style: "New", Shelter: "Shelter"}
+    fields: {level: 4, enables_pax: 1, intro_year: 2021}
+
+  - id: Tram-Ostrava-Island-New-Shelter-P
+    sprite: island-new-shelter-p
+    layouts: 8
+    generate: {model: ostr_island_new_shelter, side: P}
+    name_en: "Ostrava tram stop, platform with a railing, new anthracite shelter, right side"
+    name_cs: "Tramvajová zastávka Ostrava, nástupiště se zábradlím, nový antracitový přístřešek, vpravo"
+    card: {name: "Ostrava tram stop", place: "Ostrava", Side: "Right side", Ground: "Island", Style: "New", Shelter: "Shelter"}
+    fields: {level: 4, enables_pax: 1, intro_year: 2021}
+
+  - id: Tram-Ostrava-Island-Old-L
+    sprite: island-old-l
+    layouts: 8
+    generate: {model: ostr_island_old, side: L}
+    name_en: "Ostrava tram stop, platform with a railing, yellow post, left side"
+    name_cs: "Tramvajová zastávka Ostrava, nástupiště se zábradlím, žlutý sloupek, vlevo"
+    card: {name: "Ostrava tram stop", place: "Ostrava", Side: "Left side", Ground: "Island", Style: "Old", Shelter: "Post only"}
+    fields: {level: 2, enables_pax: 1, intro_year: 1995}
+
+  - id: Tram-Ostrava-Island-Old-P
+    sprite: island-old-p
+    layouts: 8
+    generate: {model: ostr_island_old, side: P}
+    name_en: "Ostrava tram stop, platform with a railing, yellow post, right side"
+    name_cs: "Tramvajová zastávka Ostrava, nástupiště se zábradlím, žlutý sloupek, vpravo"
+    card: {name: "Ostrava tram stop", place: "Ostrava", Side: "Right side", Ground: "Island", Style: "Old", Shelter: "Post only"}
+    fields: {level: 2, enables_pax: 1, intro_year: 1995}
+
+  - id: Tram-Ostrava-Island-Old-Shelter-L
+    sprite: island-old-shelter-l
+    layouts: 8
+    generate: {model: ostr_island_old_shelter, side: L}
+    name_en: "Ostrava tram stop, platform with a railing, blue shelter, left side"
+    name_cs: "Tramvajová zastávka Ostrava, nástupiště se zábradlím, modrý přístřešek, vlevo"
+    card: {name: "Ostrava tram stop", place: "Ostrava", Side: "Left side", Ground: "Island", Style: "Old", Shelter: "Shelter"}
+    fields: {level: 4, enables_pax: 1, intro_year: 1995}
+
+  - id: Tram-Ostrava-Island-Old-Shelter-P
+    sprite: island-old-shelter-p
+    layouts: 8
+    generate: {model: ostr_island_old_shelter, side: P}
+    name_en: "Ostrava tram stop, platform with a railing, blue shelter, right side"
+    name_cs: "Tramvajová zastávka Ostrava, nástupiště se zábradlím, modrý přístřešek, vpravo"
+    card: {name: "Ostrava tram stop", place: "Ostrava", Side: "Right side", Ground: "Island", Style: "Old", Shelter: "Shelter"}
+    fields: {level: 4, enables_pax: 1, intro_year: 1995}
+
+  - id: Tram-Ostrava-Street-New-L
+    sprite: street-new-l
+    layouts: 8
+    generate: {model: ostr_street_new, side: L}
+    name_en: "Ostrava tram stop, at the kerb, anthracite post, left side"
+    name_cs: "Tramvajová zastávka Ostrava, u chodníku, antracitový sloupek, vlevo"
+    card: {name: "Ostrava tram stop", place: "Ostrava", Side: "Left side", Ground: "Pavement", Style: "New", Shelter: "Post only"}
+    fields: {level: 2, enables_pax: 1, intro_year: 2021}
+
+  - id: Tram-Ostrava-Street-New-P
+    sprite: street-new-p
+    layouts: 8
+    generate: {model: ostr_street_new, side: P}
+    name_en: "Ostrava tram stop, at the kerb, anthracite post, right side"
+    name_cs: "Tramvajová zastávka Ostrava, u chodníku, antracitový sloupek, vpravo"
+    card: {name: "Ostrava tram stop", place: "Ostrava", Side: "Right side", Ground: "Pavement", Style: "New", Shelter: "Post only"}
+    fields: {level: 2, enables_pax: 1, intro_year: 2021}
+
+  - id: Tram-Ostrava-Street-New-Shelter-L
+    sprite: street-new-shelter-l
+    layouts: 8
+    generate: {model: ostr_street_new_shelter, side: L}
+    name_en: "Ostrava tram stop, at the kerb, new anthracite shelter, left side"
+    name_cs: "Tramvajová zastávka Ostrava, u chodníku, nový antracitový přístřešek, vlevo"
+    card: {name: "Ostrava tram stop", place: "Ostrava", Side: "Left side", Ground: "Pavement", Style: "New", Shelter: "Shelter"}
+    fields: {level: 4, enables_pax: 1, intro_year: 2021}
+
+  - id: Tram-Ostrava-Street-New-Shelter-P
+    sprite: street-new-shelter-p
+    layouts: 8
+    generate: {model: ostr_street_new_shelter, side: P}
+    name_en: "Ostrava tram stop, at the kerb, new anthracite shelter, right side"
+    name_cs: "Tramvajová zastávka Ostrava, u chodníku, nový antracitový přístřešek, vpravo"
+    card: {name: "Ostrava tram stop", place: "Ostrava", Side: "Right side", Ground: "Pavement", Style: "New", Shelter: "Shelter"}
+    fields: {level: 4, enables_pax: 1, intro_year: 2021}
+
+  - id: Tram-Ostrava-Street-Old-L
+    sprite: street-old-l
+    layouts: 8
+    generate: {model: ostr_street_old, side: L}
+    name_en: "Ostrava tram stop, at the kerb, yellow post, left side"
+    name_cs: "Tramvajová zastávka Ostrava, u chodníku, žlutý sloupek, vlevo"
+    card: {name: "Ostrava tram stop", place: "Ostrava", Side: "Left side", Ground: "Pavement", Style: "Old", Shelter: "Post only"}
+    fields: {level: 2, enables_pax: 1, intro_year: 1995}
+
+  - id: Tram-Ostrava-Street-Old-P
+    sprite: street-old-p
+    layouts: 8
+    generate: {model: ostr_street_old, side: P}
+    name_en: "Ostrava tram stop, at the kerb, yellow post, right side"
+    name_cs: "Tramvajová zastávka Ostrava, u chodníku, žlutý sloupek, vpravo"
+    card: {name: "Ostrava tram stop", place: "Ostrava", Side: "Right side", Ground: "Pavement", Style: "Old", Shelter: "Post only"}
+    fields: {level: 2, enables_pax: 1, intro_year: 1995}
+
+  - id: Tram-Ostrava-Street-Old-Shelter-L
+    sprite: street-old-shelter-l
+    layouts: 8
+    generate: {model: ostr_street_old_shelter, side: L}
+    name_en: "Ostrava tram stop, at the kerb, blue shelter, left side"
+    name_cs: "Tramvajová zastávka Ostrava, u chodníku, modrý přístřešek, vlevo"
+    card: {name: "Ostrava tram stop", place: "Ostrava", Side: "Left side", Ground: "Pavement", Style: "Old", Shelter: "Shelter"}
+    fields: {level: 4, enables_pax: 1, intro_year: 1995}
+
+  - id: Tram-Ostrava-Street-Old-Shelter-P
+    sprite: street-old-shelter-p
+    layouts: 8
+    generate: {model: ostr_street_old_shelter, side: P}
+    name_en: "Ostrava tram stop, at the kerb, blue shelter, right side"
+    name_cs: "Tramvajová zastávka Ostrava, u chodníku, modrý přístřešek, vpravo"
+    card: {name: "Ostrava tram stop", place: "Ostrava", Side: "Right side", Ground: "Pavement", Style: "Old", Shelter: "Shelter"}
+    fields: {level: 4, enables_pax: 1, intro_year: 1995}
+
+  - id: Tram-Ostrava-Fast-New-L
+    sprite: fast-new-l
+    layouts: 8
+    generate: {model: ostr_fast_new, side: L}
+    name_en: "Ostrava tram stop, fast track, anthracite post, left side"
+    name_cs: "Tramvajová zastávka Ostrava, rychlodráha, antracitový sloupek, vlevo"
+    card: {name: "Ostrava tram stop", place: "Ostrava", Side: "Left side", Ground: "Fast track", Style: "New", Shelter: "Post only"}
+    fields: {level: 2, enables_pax: 1, intro_year: 2021}
+
+  - id: Tram-Ostrava-Fast-New-P
+    sprite: fast-new-p
+    layouts: 8
+    generate: {model: ostr_fast_new, side: P}
+    name_en: "Ostrava tram stop, fast track, anthracite post, right side"
+    name_cs: "Tramvajová zastávka Ostrava, rychlodráha, antracitový sloupek, vpravo"
+    card: {name: "Ostrava tram stop", place: "Ostrava", Side: "Right side", Ground: "Fast track", Style: "New", Shelter: "Post only"}
+    fields: {level: 2, enables_pax: 1, intro_year: 2021}
+
+  - id: Tram-Ostrava-Fast-New-Shelter-L
+    sprite: fast-new-shelter-l
+    layouts: 8
+    generate: {model: ostr_fast_new_shelter, side: L}
+    name_en: "Ostrava tram stop, fast track, new anthracite shelter, left side"
+    name_cs: "Tramvajová zastávka Ostrava, rychlodráha, nový antracitový přístřešek, vlevo"
+    card: {name: "Ostrava tram stop", place: "Ostrava", Side: "Left side", Ground: "Fast track", Style: "New", Shelter: "Shelter"}
+    fields: {level: 4, enables_pax: 1, intro_year: 2021}
+
+  - id: Tram-Ostrava-Fast-New-Shelter-P
+    sprite: fast-new-shelter-p
+    layouts: 8
+    generate: {model: ostr_fast_new_shelter, side: P}
+    name_en: "Ostrava tram stop, fast track, new anthracite shelter, right side"
+    name_cs: "Tramvajová zastávka Ostrava, rychlodráha, nový antracitový přístřešek, vpravo"
+    card: {name: "Ostrava tram stop", place: "Ostrava", Side: "Right side", Ground: "Fast track", Style: "New", Shelter: "Shelter"}
+    fields: {level: 4, enables_pax: 1, intro_year: 2021}
+
+  - id: Tram-Ostrava-Fast-Old-L
+    sprite: fast-old-l
+    layouts: 8
+    generate: {model: ostr_fast_old, side: L}
+    name_en: "Ostrava tram stop, fast track, yellow post, left side"
+    name_cs: "Tramvajová zastávka Ostrava, rychlodráha, žlutý sloupek, vlevo"
+    card: {name: "Ostrava tram stop", place: "Ostrava", Side: "Left side", Ground: "Fast track", Style: "Old", Shelter: "Post only"}
+    fields: {level: 2, enables_pax: 1, intro_year: 1995}
+
+  - id: Tram-Ostrava-Fast-Old-P
+    sprite: fast-old-p
+    layouts: 8
+    generate: {model: ostr_fast_old, side: P}
+    name_en: "Ostrava tram stop, fast track, yellow post, right side"
+    name_cs: "Tramvajová zastávka Ostrava, rychlodráha, žlutý sloupek, vpravo"
+    card: {name: "Ostrava tram stop", place: "Ostrava", Side: "Right side", Ground: "Fast track", Style: "Old", Shelter: "Post only"}
+    fields: {level: 2, enables_pax: 1, intro_year: 1995}
+
+  - id: Tram-Ostrava-Fast-Old-Shelter-L
+    sprite: fast-old-shelter-l
+    layouts: 8
+    generate: {model: ostr_fast_old_shelter, side: L}
+    name_en: "Ostrava tram stop, fast track, blue shelter, left side"
+    name_cs: "Tramvajová zastávka Ostrava, rychlodráha, modrý přístřešek, vlevo"
+    card: {name: "Ostrava tram stop", place: "Ostrava", Side: "Left side", Ground: "Fast track", Style: "Old", Shelter: "Shelter"}
+    fields: {level: 4, enables_pax: 1, intro_year: 1995}
+
+  - id: Tram-Ostrava-Fast-Old-Shelter-P
+    sprite: fast-old-shelter-p
+    layouts: 8
+    generate: {model: ostr_fast_old_shelter, side: P}
+    name_en: "Ostrava tram stop, fast track, blue shelter, right side"
+    name_cs: "Tramvajová zastávka Ostrava, rychlodráha, modrý přístřešek, vpravo"
+    card: {name: "Ostrava tram stop", place: "Ostrava", Side: "Right side", Ground: "Fast track", Style: "Old", Shelter: "Shelter"}
+    fields: {level: 4, enables_pax: 1, intro_year: 1995}
+
+  - id: Tram-Ostrava-Village-New-L
+    sprite: village-new-l
+    layouts: 8
+    generate: {model: ostr_village_new, side: L}
+    name_en: "Ostrava tram stop, line 5, anthracite post, left side"
+    name_cs: "Tramvajová zastávka Ostrava, linka 5, antracitový sloupek, vlevo"
+    card: {name: "Ostrava tram stop", place: "Ostrava", Side: "Left side", Ground: "Line 5", Style: "New", Shelter: "Post only"}
+    fields: {level: 2, enables_pax: 1, intro_year: 2021}
+
+  - id: Tram-Ostrava-Village-New-P
+    sprite: village-new-p
+    layouts: 8
+    generate: {model: ostr_village_new, side: P}
+    name_en: "Ostrava tram stop, line 5, anthracite post, right side"
+    name_cs: "Tramvajová zastávka Ostrava, linka 5, antracitový sloupek, vpravo"
+    card: {name: "Ostrava tram stop", place: "Ostrava", Side: "Right side", Ground: "Line 5", Style: "New", Shelter: "Post only"}
+    fields: {level: 2, enables_pax: 1, intro_year: 2021}
+
+  - id: Tram-Ostrava-Village-New-Shelter-L
+    sprite: village-new-shelter-l
+    layouts: 8
+    generate: {model: ostr_village_new_shelter, side: L}
+    name_en: "Ostrava tram stop, line 5, grey hut, left side"
+    name_cs: "Tramvajová zastávka Ostrava, linka 5, šedá čekárna, vlevo"
+    card: {name: "Ostrava tram stop", place: "Ostrava", Side: "Left side", Ground: "Line 5", Style: "New", Shelter: "Shelter"}
+    fields: {level: 4, enables_pax: 1, intro_year: 2021}
+
+  - id: Tram-Ostrava-Village-New-Shelter-P
+    sprite: village-new-shelter-p
+    layouts: 8
+    generate: {model: ostr_village_new_shelter, side: P}
+    name_en: "Ostrava tram stop, line 5, grey hut, right side"
+    name_cs: "Tramvajová zastávka Ostrava, linka 5, šedá čekárna, vpravo"
+    card: {name: "Ostrava tram stop", place: "Ostrava", Side: "Right side", Ground: "Line 5", Style: "New", Shelter: "Shelter"}
+    fields: {level: 4, enables_pax: 1, intro_year: 2021}
+
+  - id: Tram-Ostrava-Village-Old-L
+    sprite: village-old-l
+    layouts: 8
+    generate: {model: ostr_village_old, side: L}
+    name_en: "Ostrava tram stop, line 5, yellow post, left side"
+    name_cs: "Tramvajová zastávka Ostrava, linka 5, žlutý sloupek, vlevo"
+    card: {name: "Ostrava tram stop", place: "Ostrava", Side: "Left side", Ground: "Line 5", Style: "Old", Shelter: "Post only"}
+    fields: {level: 2, enables_pax: 1, intro_year: 1990}
+
+  - id: Tram-Ostrava-Village-Old-P
+    sprite: village-old-p
+    layouts: 8
+    generate: {model: ostr_village_old, side: P}
+    name_en: "Ostrava tram stop, line 5, yellow post, right side"
+    name_cs: "Tramvajová zastávka Ostrava, linka 5, žlutý sloupek, vpravo"
+    card: {name: "Ostrava tram stop", place: "Ostrava", Side: "Right side", Ground: "Line 5", Style: "Old", Shelter: "Post only"}
+    fields: {level: 2, enables_pax: 1, intro_year: 1990}
+
+  - id: Tram-Ostrava-Village-Old-Shelter-L
+    sprite: village-old-shelter-l
+    layouts: 8
+    generate: {model: ostr_village_old_shelter, side: L}
+    name_en: "Ostrava tram stop, line 5, timber hut, left side"
+    name_cs: "Tramvajová zastávka Ostrava, linka 5, dřevěná čekárna, vlevo"
+    card: {name: "Ostrava tram stop", place: "Ostrava", Side: "Left side", Ground: "Line 5", Style: "Old", Shelter: "Shelter"}
+    fields: {level: 4, enables_pax: 1, intro_year: 1990}
+
+  - id: Tram-Ostrava-Village-Old-Shelter-P
+    sprite: village-old-shelter-p
+    layouts: 8
+    generate: {model: ostr_village_old_shelter, side: P}
+    name_en: "Ostrava tram stop, line 5, timber hut, right side"
+    name_cs: "Tramvajová zastávka Ostrava, linka 5, dřevěná čekárna, vpravo"
+    card: {name: "Ostrava tram stop", place: "Ostrava", Side: "Right side", Ground: "Line 5", Style: "Old", Shelter: "Shelter"}
+    fields: {level: 4, enables_pax: 1, intro_year: 1990}

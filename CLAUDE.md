@@ -673,6 +673,15 @@ A station whose every platform tile has a roof is wrong: real roofs end after a 
 - **Village stops** (`Stop-IDPK-*`): the round IDPK sign on two legs joined by an arch or on one tube (`idpk_head`), alone or with seven shelters: dark green glass (the commonest), turquoise with a bent roof, four small barrels, the grey one of 2026 with white rings on the glass, and the plastered, masonry and timber huts of the IREDO set.
 - **Bus stations** (`-L` / `-P`): Hlavní nádraží (the broad white roof of 2017) and the Centrální autobusové nádraží, whose roofs go up and down along the island.
 
+### Moravskoslezský kraj (`station-tram/msk-zastavky/`)
+
+`group: StationsMSK`, begun on 2026-12-23 with Ostrava's tram stops (`VZ-StationsMSK-tram.pak`, `tools/stoprender/msk_tram.py`), after the list of the Moravskoslezský timetable session and Commons photographs. The owner had asked for them.
+
+- `Tram-Ostrava-<Ground>-<New|Old>[-Shelter]-<L|P>`: four grounds, two styles (anthracite since 2021; yellow post and blue shelter before), with or without a shelter. `Island` has a railing, `Fast` one between the two tracks, `Village` is line 5 with the huts of Horní and Dolní Lhota.
+- **`Street` is for tracks laid in a road**: it keeps to the pavement behind the kerb, because the game's cars would drive over an island.
+- The post stands only on the tile with the platform's head (`_head_end`: trams run on the right), so mix shelter and open tiles in one platform. L is the platform of the tram running south or west.
+- `shifted` moves a kerb shelter of `pak_road.py` across the track. The railings have two thin rails; the real three close to a wall at the 1.8 stretch.
+
 ### Village stops of the IREDO area (`station-road/iredo-zastavky/`)
 
 `group: StationsIREDO` (`VZ-StationsIREDO-road.pak`), the ordinary stops of the Královéhradecký and Pardubický kraj, made on 2026-12-22 from the Hradec timetable session's list (`stations_regular_bus.md`, 200 stops looked at). `tools/stoprender/iredo_road.py` puts them together from parts, `village(sign, shelter, ground, across)`: the round sign of either kraj (`KHK` with the dark blue name band, `PAK` all white) alone in the verge or on paving, or with one of nine shelters; Hradec Králové's city stop (`DPMHK`); two older tube posts (`Old`). `-BS` has the shelter on the far kerb and only the sign on the other, as most villages do. To add a shelter write one function and one line in `SHELTERS`.

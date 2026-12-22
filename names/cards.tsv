@@ -756,9 +756,9 @@ Zast._MANT_ozdobny_litinovy_ram_P	Ornamental cast-iron stop	Praha	Side=Right sid
 Zast._TRAM_ozdobny_litinovy_ram	Ornamental cast-iron stop	Praha	Side=Both sides	Shelter=Post only
 Zast._TRAM_ozdobny_litinovy_ram_L	Ornamental cast-iron stop	Praha	Side=Left side	Shelter=Post only
 Zast._TRAM_ozdobny_litinovy_ram_P	Ornamental cast-iron stop	Praha	Side=Right side	Shelter=Post only
-CZR-Stops-Ostrava_Plain	Ostrava tram stop	Ostrava	Side=Both sides
-CZR-Stops-Ostrava_Plain-L	Ostrava tram stop	Ostrava	Side=Left side
-CZR-Stops-Ostrava_Plain-P	Ostrava tram stop	Ostrava	Side=Right side
+CZR-Stops-Ostrava_Plain	Ostrava tram stop, plain	Ostrava	Side=Both sides
+CZR-Stops-Ostrava_Plain-L	Ostrava tram stop, plain	Ostrava	Side=Left side
+CZR-Stops-Ostrava_Plain-P	Ostrava tram stop, plain	Ostrava	Side=Right side
 Zast._MANT_Cerveno-zluty_trubkovy_ram_L	Red and yellow tube stop	Praha	Side=Left side	Shelter=Sign only
 Zast._MANT_Cerveno-zluty_trubkovy_ram_P	Red and yellow tube stop	Praha	Side=Right side	Shelter=Sign only
 Zast._TRAM_Cerveno-zluty_trubkovy_ram_s_pristreskem	Red and yellow tube stop	Praha	Side=Both sides	Shelter=Open shelter
