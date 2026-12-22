@@ -48,6 +48,7 @@ import pak  # noqa: E402
 import pak_road  # noqa: E402
 import iredo_road  # noqa: E402
 import regular  # noqa: E402
+import low  # noqa: E402
 import hkk  # noqa: E402
 import zlk_st  # noqa: E402
 import stc  # noqa: E402
@@ -62,7 +63,7 @@ import stations_zlk  # noqa: E402
 import stations_stc  # noqa: E402
 import stations_praha  # noqa: E402
 
-MODELS = {**metro.MODELS, **metro_ug.MODELS, **bus.MODELS, **tram.MODELS, **rail.MODELS, **brno.MODELS, **olk.MODELS, **pak.MODELS, **pak_road.MODELS, **iredo_road.MODELS, **regular.MODELS, **hkk.MODELS, **zlk_st.MODELS, **stc.MODELS}
+MODELS = {**metro.MODELS, **metro_ug.MODELS, **bus.MODELS, **tram.MODELS, **rail.MODELS, **brno.MODELS, **olk.MODELS, **pak.MODELS, **pak_road.MODELS, **iredo_road.MODELS, **regular.MODELS, **low.MODELS, **hkk.MODELS, **zlk_st.MODELS, **stc.MODELS}
 BUILDINGS = {**stations.MODELS, **stations_olk.MODELS, **stations_pak.MODELS, **stations_regular.MODELS, **stations_hkk.MODELS, **stations_zlk.MODELS, **stations_stc.MODELS, **stations_praha.MODELS}
 TILE = core.TILE
 KEY = core.KEY
@@ -78,7 +79,18 @@ def layer_images(model, layout, snow, params=None):
     glaze = getattr(model, "rooflights", None)
     back = core.render(solids, t, "back", snow=snow, seed=11 + layout, glaze=glaze)
     front = core.render(solids, t, "front", snow=snow, seed=31 + layout, glaze=glaze)
-    return (core.to_image(back) if back else None), (core.to_image(front) if front else None)
+    back, front = (core.to_image(back) if back else None), (core.to_image(front) if front else None)
+    if getattr(model, "band", None):
+        # the track crossing of the narrow platforms, under the platform or (band_over) on a flat path
+        ground = np.array(gp.render_layer(layout, None, model.band, False, "ground", snow)[0])
+        ground = Image.fromarray(np.dstack([ground, np.where(np.all(ground == KEY, -1), 0, 255)]).astype(np.uint8), "RGBA")
+        back = back or Image.new("RGBA", (TILE, TILE), (*KEY, 0))
+        under, over = (back, ground) if getattr(model, "band_over", False) else (ground, back)
+        back = Image.alpha_composite(under, over)
+        a = np.array(back)
+        a[a[..., 3] == 0] = (*KEY, 0)
+        back = Image.fromarray(a, "RGBA")
+    return back, front
 
 
 def check_headroom(img, name, layout):

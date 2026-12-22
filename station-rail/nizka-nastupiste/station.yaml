@@ -1,0 +1,587 @@
+# Low platforms of stations where passengers walk over the tracks ("nízká nástupiště s přechodem"),
+# the pieces round the narrow ones of ../uzke-nastupiste (owner, 2026-12-22):
+# a narrow platform lies only between two tracks, never at the station house, on the outside or
+# in an island. Those places get:
+#   Low-House-*      platform 1 along the station house; the canopy tiles only where the house stands behind
+#   Low-Platform-*   islands (built on both tracks they join into one) and outer platforms
+#   Yard-*           the flat paths of a stabling yard; a path is half on each of two neighbouring tracks
+# One look per station. Lamp and Bench tiles alternate. The crossing continues the one of the narrow
+# platforms: Low-House-*-Crossing at platform 1, -CrossingThrough where more tracks follow behind an
+# island, -CrossingEnd on the far half of the last island, -Crossing on an outer platform reached over
+# its own track.
+#
+# Models: tools/stoprender/low.py. Render: python tools/gen_stops.py station-rail/nizka-nastupiste
+
+group: Stations
+stretch: 1.8
+
+preview_vehicle: {sheet: ../../vehicle-rail/ceske-drahy/814_0/sprites/zlutozelena.png, row: 1, yoff: 4}
+
+objects:
+  - id: Low-House-Tiles
+    sprite: low_house_tiles
+    generate: {model: low_house_tiles}
+    name_en: "Low platform by the station house (concrete tiles)"
+    name_cs: "Nízké nástupiště u budovy (betonové dlaždice)"
+    card: {name: "Low platform by the station house", Surface: "Tiles", Roof: "No roof", Furniture: "Lamps", Track crossing: "No crossing"}
+    fields: {level: 2, enables_pax: 1, intro_year: 1935}
+
+  - id: Low-House-Tiles-Bench
+    sprite: low_house_tiles_bench
+    generate: {model: low_house_tiles_bench}
+    name_en: "Low platform by the station house (concrete tiles), benches"
+    name_cs: "Nízké nástupiště u budovy (betonové dlaždice), lavičky"
+    card: {name: "Low platform by the station house", Surface: "Tiles", Roof: "No roof", Furniture: "Benches", Track crossing: "No crossing"}
+    fields: {level: 2, enables_pax: 1, intro_year: 1935}
+
+  - id: Low-House-Tiles-Crossing
+    sprite: low_house_tiles_crossing
+    generate: {model: low_house_tiles_crossing}
+    name_en: "Low platform by the station house (concrete tiles), track crossing"
+    name_cs: "Nízké nástupiště u budovy (betonové dlaždice), přechod"
+    card: {name: "Low platform by the station house", Surface: "Tiles", Roof: "No roof", Furniture: "Lamps", Track crossing: "With a crossing"}
+    fields: {level: 2, enables_pax: 1, enables_post: 1, intro_year: 1935}
+
+  - id: Low-House-Tiles-BlackCanopy
+    sprite: low_house_tiles_black
+    generate: {model: low_house_tiles_black}
+    name_en: "Low platform by the station house (concrete tiles), black canopy"
+    name_cs: "Nízké nástupiště u budovy (betonové dlaždice), černý přístřešek u budovy"
+    card: {name: "Low platform by the station house", Surface: "Tiles", Roof: "Black canopy", Furniture: "Benches", Track crossing: "No crossing"}
+    fields: {level: 3, enables_pax: 1, intro_year: 1935}
+
+  - id: Low-House-Tiles-BlackCanopy-Crossing
+    sprite: low_house_tiles_black_crossing
+    generate: {model: low_house_tiles_black_crossing}
+    name_en: "Low platform by the station house (concrete tiles), black canopy, track crossing"
+    name_cs: "Nízké nástupiště u budovy (betonové dlaždice), černý přístřešek u budovy, přechod"
+    card: {name: "Low platform by the station house", Surface: "Tiles", Roof: "Black canopy", Furniture: "Benches", Track crossing: "With a crossing"}
+    fields: {level: 3, enables_pax: 1, enables_post: 1, intro_year: 1935}
+
+  - id: Low-House-Tiles-GreyCanopy
+    sprite: low_house_tiles_grey
+    generate: {model: low_house_tiles_grey}
+    name_en: "Low platform by the station house (concrete tiles), grey canopy"
+    name_cs: "Nízké nástupiště u budovy (betonové dlaždice), šedý přístřešek u budovy"
+    card: {name: "Low platform by the station house", Surface: "Tiles", Roof: "Grey canopy", Furniture: "Benches", Track crossing: "No crossing"}
+    fields: {level: 3, enables_pax: 1, intro_year: 1955}
+
+  - id: Low-House-Tiles-GreyCanopy-Crossing
+    sprite: low_house_tiles_grey_crossing
+    generate: {model: low_house_tiles_grey_crossing}
+    name_en: "Low platform by the station house (concrete tiles), grey canopy, track crossing"
+    name_cs: "Nízké nástupiště u budovy (betonové dlaždice), šedý přístřešek u budovy, přechod"
+    card: {name: "Low platform by the station house", Surface: "Tiles", Roof: "Grey canopy", Furniture: "Benches", Track crossing: "With a crossing"}
+    fields: {level: 3, enables_pax: 1, enables_post: 1, intro_year: 1955}
+
+  - id: Low-House-Asphalt
+    sprite: low_house_asphalt
+    generate: {model: low_house_asphalt}
+    name_en: "Low platform by the station house (old asphalt)"
+    name_cs: "Nízké nástupiště u budovy (starý asfalt)"
+    card: {name: "Low platform by the station house", Surface: "Old asphalt", Roof: "No roof", Furniture: "Lamps", Track crossing: "No crossing"}
+    fields: {level: 2, enables_pax: 1, intro_year: 1920}
+
+  - id: Low-House-Asphalt-Bench
+    sprite: low_house_asphalt_bench
+    generate: {model: low_house_asphalt_bench}
+    name_en: "Low platform by the station house (old asphalt), benches"
+    name_cs: "Nízké nástupiště u budovy (starý asfalt), lavičky"
+    card: {name: "Low platform by the station house", Surface: "Old asphalt", Roof: "No roof", Furniture: "Benches", Track crossing: "No crossing"}
+    fields: {level: 2, enables_pax: 1, intro_year: 1920}
+
+  - id: Low-House-Asphalt-Crossing
+    sprite: low_house_asphalt_crossing
+    generate: {model: low_house_asphalt_crossing}
+    name_en: "Low platform by the station house (old asphalt), track crossing"
+    name_cs: "Nízké nástupiště u budovy (starý asfalt), přechod"
+    card: {name: "Low platform by the station house", Surface: "Old asphalt", Roof: "No roof", Furniture: "Lamps", Track crossing: "With a crossing"}
+    fields: {level: 2, enables_pax: 1, enables_post: 1, intro_year: 1920}
+
+  - id: Low-House-Asphalt-BlackCanopy
+    sprite: low_house_asphalt_black
+    generate: {model: low_house_asphalt_black}
+    name_en: "Low platform by the station house (old asphalt), black canopy"
+    name_cs: "Nízké nástupiště u budovy (starý asfalt), černý přístřešek u budovy"
+    card: {name: "Low platform by the station house", Surface: "Old asphalt", Roof: "Black canopy", Furniture: "Benches", Track crossing: "No crossing"}
+    fields: {level: 3, enables_pax: 1, intro_year: 1920}
+
+  - id: Low-House-Asphalt-BlackCanopy-Crossing
+    sprite: low_house_asphalt_black_crossing
+    generate: {model: low_house_asphalt_black_crossing}
+    name_en: "Low platform by the station house (old asphalt), black canopy, track crossing"
+    name_cs: "Nízké nástupiště u budovy (starý asfalt), černý přístřešek u budovy, přechod"
+    card: {name: "Low platform by the station house", Surface: "Old asphalt", Roof: "Black canopy", Furniture: "Benches", Track crossing: "With a crossing"}
+    fields: {level: 3, enables_pax: 1, enables_post: 1, intro_year: 1920}
+
+  - id: Low-House-Asphalt-GreyCanopy
+    sprite: low_house_asphalt_grey
+    generate: {model: low_house_asphalt_grey}
+    name_en: "Low platform by the station house (old asphalt), grey canopy"
+    name_cs: "Nízké nástupiště u budovy (starý asfalt), šedý přístřešek u budovy"
+    card: {name: "Low platform by the station house", Surface: "Old asphalt", Roof: "Grey canopy", Furniture: "Benches", Track crossing: "No crossing"}
+    fields: {level: 3, enables_pax: 1, intro_year: 1955}
+
+  - id: Low-House-Asphalt-GreyCanopy-Crossing
+    sprite: low_house_asphalt_grey_crossing
+    generate: {model: low_house_asphalt_grey_crossing}
+    name_en: "Low platform by the station house (old asphalt), grey canopy, track crossing"
+    name_cs: "Nízké nástupiště u budovy (starý asfalt), šedý přístřešek u budovy, přechod"
+    card: {name: "Low platform by the station house", Surface: "Old asphalt", Roof: "Grey canopy", Furniture: "Benches", Track crossing: "With a crossing"}
+    fields: {level: 3, enables_pax: 1, enables_post: 1, intro_year: 1955}
+
+  - id: Low-House-Paving
+    sprite: low_house_paving
+    generate: {model: low_house_paving}
+    name_en: "Low platform by the station house (paving blocks)"
+    name_cs: "Nízké nástupiště u budovy (zámková dlažba)"
+    card: {name: "Low platform by the station house", Surface: "Paving", Roof: "No roof", Furniture: "Lamps", Track crossing: "No crossing"}
+    fields: {level: 2, enables_pax: 1, intro_year: 2000}
+
+  - id: Low-House-Paving-Bench
+    sprite: low_house_paving_bench
+    generate: {model: low_house_paving_bench}
+    name_en: "Low platform by the station house (paving blocks), benches"
+    name_cs: "Nízké nástupiště u budovy (zámková dlažba), lavičky"
+    card: {name: "Low platform by the station house", Surface: "Paving", Roof: "No roof", Furniture: "Benches", Track crossing: "No crossing"}
+    fields: {level: 2, enables_pax: 1, intro_year: 2000}
+
+  - id: Low-House-Paving-Crossing
+    sprite: low_house_paving_crossing
+    generate: {model: low_house_paving_crossing}
+    name_en: "Low platform by the station house (paving blocks), track crossing"
+    name_cs: "Nízké nástupiště u budovy (zámková dlažba), přechod"
+    card: {name: "Low platform by the station house", Surface: "Paving", Roof: "No roof", Furniture: "Lamps", Track crossing: "With a crossing"}
+    fields: {level: 2, enables_pax: 1, enables_post: 1, intro_year: 2000}
+
+  - id: Low-House-Paving-BlackCanopy
+    sprite: low_house_paving_black
+    generate: {model: low_house_paving_black}
+    name_en: "Low platform by the station house (paving blocks), black canopy"
+    name_cs: "Nízké nástupiště u budovy (zámková dlažba), černý přístřešek u budovy"
+    card: {name: "Low platform by the station house", Surface: "Paving", Roof: "Black canopy", Furniture: "Benches", Track crossing: "No crossing"}
+    fields: {level: 3, enables_pax: 1, intro_year: 2000}
+
+  - id: Low-House-Paving-BlackCanopy-Crossing
+    sprite: low_house_paving_black_crossing
+    generate: {model: low_house_paving_black_crossing}
+    name_en: "Low platform by the station house (paving blocks), black canopy, track crossing"
+    name_cs: "Nízké nástupiště u budovy (zámková dlažba), černý přístřešek u budovy, přechod"
+    card: {name: "Low platform by the station house", Surface: "Paving", Roof: "Black canopy", Furniture: "Benches", Track crossing: "With a crossing"}
+    fields: {level: 3, enables_pax: 1, enables_post: 1, intro_year: 2000}
+
+  - id: Low-House-Paving-GreyCanopy
+    sprite: low_house_paving_grey
+    generate: {model: low_house_paving_grey}
+    name_en: "Low platform by the station house (paving blocks), grey canopy"
+    name_cs: "Nízké nástupiště u budovy (zámková dlažba), šedý přístřešek u budovy"
+    card: {name: "Low platform by the station house", Surface: "Paving", Roof: "Grey canopy", Furniture: "Benches", Track crossing: "No crossing"}
+    fields: {level: 3, enables_pax: 1, intro_year: 2000}
+
+  - id: Low-House-Paving-GreyCanopy-Crossing
+    sprite: low_house_paving_grey_crossing
+    generate: {model: low_house_paving_grey_crossing}
+    name_en: "Low platform by the station house (paving blocks), grey canopy, track crossing"
+    name_cs: "Nízké nástupiště u budovy (zámková dlažba), šedý přístřešek u budovy, přechod"
+    card: {name: "Low platform by the station house", Surface: "Paving", Roof: "Grey canopy", Furniture: "Benches", Track crossing: "With a crossing"}
+    fields: {level: 3, enables_pax: 1, enables_post: 1, intro_year: 2000}
+
+  - id: Low-Platform-Slabs
+    sprite: low_island_slabs
+    generate: {model: low_island_slabs}
+    name_en: "Low platform (concrete slabs, gravel and grass)"
+    name_cs: "Nízké nástupiště (betonové desky, štěrk a tráva)"
+    card: {name: "Low platform", Surface: "Slabs and grass", Roof: "No roof", Furniture: "Lamps", Track crossing: "No crossing"}
+    fields: {level: 2, enables_pax: 1, intro_year: 1955}
+
+  - id: Low-Platform-Slabs-Bench
+    sprite: low_island_slabs_bench
+    generate: {model: low_island_slabs_bench}
+    name_en: "Low platform (concrete slabs, gravel and grass), benches"
+    name_cs: "Nízké nástupiště (betonové desky, štěrk a tráva), lavičky"
+    card: {name: "Low platform", Surface: "Slabs and grass", Roof: "No roof", Furniture: "Benches", Track crossing: "No crossing"}
+    fields: {level: 2, enables_pax: 1, intro_year: 1955}
+
+  - id: Low-Platform-Slabs-Crossing
+    sprite: low_island_slabs_front
+    generate: {model: low_island_slabs_front}
+    name_en: "Low platform (concrete slabs, gravel and grass), track crossing up to its edge"
+    name_cs: "Nízké nástupiště (betonové desky, štěrk a tráva), přechod k hraně"
+    card: {name: "Low platform", Surface: "Slabs and grass", Roof: "No roof", Furniture: "Lamps", Track crossing: "At the platform edge"}
+    fields: {level: 2, enables_pax: 1, enables_post: 1, intro_year: 1955}
+
+  - id: Low-Platform-Slabs-CrossingThrough
+    sprite: low_island_slabs_through
+    generate: {model: low_island_slabs_through}
+    name_en: "Low platform (concrete slabs, gravel and grass), track crossing through it"
+    name_cs: "Nízké nástupiště (betonové desky, štěrk a tráva), přechod skrz"
+    card: {name: "Low platform", Surface: "Slabs and grass", Roof: "No roof", Furniture: "Lamps", Track crossing: "Through the platform"}
+    fields: {level: 2, enables_pax: 1, enables_post: 1, intro_year: 1955}
+
+  - id: Low-Platform-Slabs-CrossingEnd
+    sprite: low_island_slabs_end
+    generate: {model: low_island_slabs_end}
+    name_en: "Low platform (concrete slabs, gravel and grass), end of the track crossing"
+    name_cs: "Nízké nástupiště (betonové desky, štěrk a tráva), konec přechodu"
+    card: {name: "Low platform", Surface: "Slabs and grass", Roof: "No roof", Furniture: "Lamps", Track crossing: "End of the crossing"}
+    fields: {level: 2, enables_pax: 1, intro_year: 1955}
+
+  - id: Low-Platform-Slabs-PrecastGrey
+    sprite: low_island_slabs_precast_grey
+    generate: {model: low_island_slabs_precast_grey}
+    name_en: "Low platform (concrete slabs, gravel and grass), grey precast concrete shelter"
+    name_cs: "Nízké nástupiště (betonové desky, štěrk a tráva), šedý panelový přístřešek"
+    card: {name: "Low platform", Surface: "Slabs and grass", Roof: "Precast concrete, grey", Furniture: "Benches", Track crossing: "No crossing"}
+    fields: {level: 3, enables_pax: 1, intro_year: 1975}
+
+  - id: Low-Platform-Slabs-PrecastLight
+    sprite: low_island_slabs_precast_light
+    generate: {model: low_island_slabs_precast_light}
+    name_en: "Low platform (concrete slabs, gravel and grass), repainted precast concrete shelter"
+    name_cs: "Nízké nástupiště (betonové desky, štěrk a tráva), natřený panelový přístřešek"
+    card: {name: "Low platform", Surface: "Slabs and grass", Roof: "Precast concrete, light", Furniture: "Benches", Track crossing: "No crossing"}
+    fields: {level: 3, enables_pax: 1, intro_year: 2020}
+
+  - id: Low-Platform-Slabs-Boards
+    sprite: low_island_slabs_boards
+    generate: {model: low_island_slabs_boards}
+    name_en: "Low platform (concrete slabs, gravel and grass), waiting hut of brown boards"
+    name_cs: "Nízké nástupiště (betonové desky, štěrk a tráva), čekárna z hnědých prken"
+    card: {name: "Low platform", Surface: "Slabs and grass", Roof: "Hut of boards", Furniture: "Benches", Track crossing: "No crossing"}
+    fields: {level: 3, enables_pax: 1, intro_year: 1970}
+
+  - id: Low-Platform-Slabs-Masonry
+    sprite: low_island_slabs_masonry
+    generate: {model: low_island_slabs_masonry}
+    name_en: "Low platform (concrete slabs, gravel and grass), rendered masonry shelter"
+    name_cs: "Nízké nástupiště (betonové desky, štěrk a tráva), zděný omítnutý přístřešek"
+    card: {name: "Low platform", Surface: "Slabs and grass", Roof: "Masonry", Furniture: "Benches", Track crossing: "No crossing"}
+    fields: {level: 3, enables_pax: 1, intro_year: 1955}
+
+  - id: Low-Platform-Slabs-GlassBlue
+    sprite: low_island_slabs_glass_blue
+    generate: {model: low_island_slabs_glass_blue}
+    name_en: "Low platform (concrete slabs, gravel and grass), light blue glass shelter"
+    name_cs: "Nízké nástupiště (betonové desky, štěrk a tráva), světle modrý skleněný přístřešek"
+    card: {name: "Low platform", Surface: "Slabs and grass", Roof: "Glass, light blue", Furniture: "Benches", Track crossing: "No crossing"}
+    fields: {level: 3, enables_pax: 1, intro_year: 2012}
+
+  - id: Low-Platform-Gravel
+    sprite: low_island_gravel
+    generate: {model: low_island_gravel}
+    name_en: "Low platform (gravel, concrete edge)"
+    name_cs: "Nízké nástupiště (štěrk, betonová hrana)"
+    card: {name: "Low platform", Surface: "Gravel", Roof: "No roof", Furniture: "Lamps", Track crossing: "No crossing"}
+    fields: {level: 2, enables_pax: 1, intro_year: 1930}
+
+  - id: Low-Platform-Gravel-Bench
+    sprite: low_island_gravel_bench
+    generate: {model: low_island_gravel_bench}
+    name_en: "Low platform (gravel, concrete edge), benches"
+    name_cs: "Nízké nástupiště (štěrk, betonová hrana), lavičky"
+    card: {name: "Low platform", Surface: "Gravel", Roof: "No roof", Furniture: "Benches", Track crossing: "No crossing"}
+    fields: {level: 2, enables_pax: 1, intro_year: 1930}
+
+  - id: Low-Platform-Gravel-Crossing
+    sprite: low_island_gravel_front
+    generate: {model: low_island_gravel_front}
+    name_en: "Low platform (gravel, concrete edge), track crossing up to its edge"
+    name_cs: "Nízké nástupiště (štěrk, betonová hrana), přechod k hraně"
+    card: {name: "Low platform", Surface: "Gravel", Roof: "No roof", Furniture: "Lamps", Track crossing: "At the platform edge"}
+    fields: {level: 2, enables_pax: 1, enables_post: 1, intro_year: 1930}
+
+  - id: Low-Platform-Gravel-CrossingThrough
+    sprite: low_island_gravel_through
+    generate: {model: low_island_gravel_through}
+    name_en: "Low platform (gravel, concrete edge), track crossing through it"
+    name_cs: "Nízké nástupiště (štěrk, betonová hrana), přechod skrz"
+    card: {name: "Low platform", Surface: "Gravel", Roof: "No roof", Furniture: "Lamps", Track crossing: "Through the platform"}
+    fields: {level: 2, enables_pax: 1, enables_post: 1, intro_year: 1930}
+
+  - id: Low-Platform-Gravel-CrossingEnd
+    sprite: low_island_gravel_end
+    generate: {model: low_island_gravel_end}
+    name_en: "Low platform (gravel, concrete edge), end of the track crossing"
+    name_cs: "Nízké nástupiště (štěrk, betonová hrana), konec přechodu"
+    card: {name: "Low platform", Surface: "Gravel", Roof: "No roof", Furniture: "Lamps", Track crossing: "End of the crossing"}
+    fields: {level: 2, enables_pax: 1, intro_year: 1930}
+
+  - id: Low-Platform-Gravel-PrecastGrey
+    sprite: low_island_gravel_precast_grey
+    generate: {model: low_island_gravel_precast_grey}
+    name_en: "Low platform (gravel, concrete edge), grey precast concrete shelter"
+    name_cs: "Nízké nástupiště (štěrk, betonová hrana), šedý panelový přístřešek"
+    card: {name: "Low platform", Surface: "Gravel", Roof: "Precast concrete, grey", Furniture: "Benches", Track crossing: "No crossing"}
+    fields: {level: 3, enables_pax: 1, intro_year: 1975}
+
+  - id: Low-Platform-Gravel-PrecastLight
+    sprite: low_island_gravel_precast_light
+    generate: {model: low_island_gravel_precast_light}
+    name_en: "Low platform (gravel, concrete edge), repainted precast concrete shelter"
+    name_cs: "Nízké nástupiště (štěrk, betonová hrana), natřený panelový přístřešek"
+    card: {name: "Low platform", Surface: "Gravel", Roof: "Precast concrete, light", Furniture: "Benches", Track crossing: "No crossing"}
+    fields: {level: 3, enables_pax: 1, intro_year: 2020}
+
+  - id: Low-Platform-Gravel-Boards
+    sprite: low_island_gravel_boards
+    generate: {model: low_island_gravel_boards}
+    name_en: "Low platform (gravel, concrete edge), waiting hut of brown boards"
+    name_cs: "Nízké nástupiště (štěrk, betonová hrana), čekárna z hnědých prken"
+    card: {name: "Low platform", Surface: "Gravel", Roof: "Hut of boards", Furniture: "Benches", Track crossing: "No crossing"}
+    fields: {level: 3, enables_pax: 1, intro_year: 1970}
+
+  - id: Low-Platform-Gravel-Masonry
+    sprite: low_island_gravel_masonry
+    generate: {model: low_island_gravel_masonry}
+    name_en: "Low platform (gravel, concrete edge), rendered masonry shelter"
+    name_cs: "Nízké nástupiště (štěrk, betonová hrana), zděný omítnutý přístřešek"
+    card: {name: "Low platform", Surface: "Gravel", Roof: "Masonry", Furniture: "Benches", Track crossing: "No crossing"}
+    fields: {level: 3, enables_pax: 1, intro_year: 1950}
+
+  - id: Low-Platform-Gravel-GlassBlue
+    sprite: low_island_gravel_glass_blue
+    generate: {model: low_island_gravel_glass_blue}
+    name_en: "Low platform (gravel, concrete edge), light blue glass shelter"
+    name_cs: "Nízké nástupiště (štěrk, betonová hrana), světle modrý skleněný přístřešek"
+    card: {name: "Low platform", Surface: "Gravel", Roof: "Glass, light blue", Furniture: "Benches", Track crossing: "No crossing"}
+    fields: {level: 3, enables_pax: 1, intro_year: 2012}
+
+  - id: Low-Platform-Paving
+    sprite: low_island_paving
+    generate: {model: low_island_paving}
+    name_en: "Low platform (paving blocks)"
+    name_cs: "Nízké nástupiště (zámková dlažba)"
+    card: {name: "Low platform", Surface: "Paving", Roof: "No roof", Furniture: "Lamps", Track crossing: "No crossing"}
+    fields: {level: 2, enables_pax: 1, intro_year: 2000}
+
+  - id: Low-Platform-Paving-Bench
+    sprite: low_island_paving_bench
+    generate: {model: low_island_paving_bench}
+    name_en: "Low platform (paving blocks), benches"
+    name_cs: "Nízké nástupiště (zámková dlažba), lavičky"
+    card: {name: "Low platform", Surface: "Paving", Roof: "No roof", Furniture: "Benches", Track crossing: "No crossing"}
+    fields: {level: 2, enables_pax: 1, intro_year: 2000}
+
+  - id: Low-Platform-Paving-Crossing
+    sprite: low_island_paving_front
+    generate: {model: low_island_paving_front}
+    name_en: "Low platform (paving blocks), track crossing up to its edge"
+    name_cs: "Nízké nástupiště (zámková dlažba), přechod k hraně"
+    card: {name: "Low platform", Surface: "Paving", Roof: "No roof", Furniture: "Lamps", Track crossing: "At the platform edge"}
+    fields: {level: 2, enables_pax: 1, enables_post: 1, intro_year: 2000}
+
+  - id: Low-Platform-Paving-CrossingThrough
+    sprite: low_island_paving_through
+    generate: {model: low_island_paving_through}
+    name_en: "Low platform (paving blocks), track crossing through it"
+    name_cs: "Nízké nástupiště (zámková dlažba), přechod skrz"
+    card: {name: "Low platform", Surface: "Paving", Roof: "No roof", Furniture: "Lamps", Track crossing: "Through the platform"}
+    fields: {level: 2, enables_pax: 1, enables_post: 1, intro_year: 2000}
+
+  - id: Low-Platform-Paving-CrossingEnd
+    sprite: low_island_paving_end
+    generate: {model: low_island_paving_end}
+    name_en: "Low platform (paving blocks), end of the track crossing"
+    name_cs: "Nízké nástupiště (zámková dlažba), konec přechodu"
+    card: {name: "Low platform", Surface: "Paving", Roof: "No roof", Furniture: "Lamps", Track crossing: "End of the crossing"}
+    fields: {level: 2, enables_pax: 1, intro_year: 2000}
+
+  - id: Low-Platform-Paving-PrecastGrey
+    sprite: low_island_paving_precast_grey
+    generate: {model: low_island_paving_precast_grey}
+    name_en: "Low platform (paving blocks), grey precast concrete shelter"
+    name_cs: "Nízké nástupiště (zámková dlažba), šedý panelový přístřešek"
+    card: {name: "Low platform", Surface: "Paving", Roof: "Precast concrete, grey", Furniture: "Benches", Track crossing: "No crossing"}
+    fields: {level: 3, enables_pax: 1, intro_year: 2000}
+
+  - id: Low-Platform-Paving-PrecastLight
+    sprite: low_island_paving_precast_light
+    generate: {model: low_island_paving_precast_light}
+    name_en: "Low platform (paving blocks), repainted precast concrete shelter"
+    name_cs: "Nízké nástupiště (zámková dlažba), natřený panelový přístřešek"
+    card: {name: "Low platform", Surface: "Paving", Roof: "Precast concrete, light", Furniture: "Benches", Track crossing: "No crossing"}
+    fields: {level: 3, enables_pax: 1, intro_year: 2020}
+
+  - id: Low-Platform-Paving-Boards
+    sprite: low_island_paving_boards
+    generate: {model: low_island_paving_boards}
+    name_en: "Low platform (paving blocks), waiting hut of brown boards"
+    name_cs: "Nízké nástupiště (zámková dlažba), čekárna z hnědých prken"
+    card: {name: "Low platform", Surface: "Paving", Roof: "Hut of boards", Furniture: "Benches", Track crossing: "No crossing"}
+    fields: {level: 3, enables_pax: 1, intro_year: 2000}
+
+  - id: Low-Platform-Paving-Masonry
+    sprite: low_island_paving_masonry
+    generate: {model: low_island_paving_masonry}
+    name_en: "Low platform (paving blocks), rendered masonry shelter"
+    name_cs: "Nízké nástupiště (zámková dlažba), zděný omítnutý přístřešek"
+    card: {name: "Low platform", Surface: "Paving", Roof: "Masonry", Furniture: "Benches", Track crossing: "No crossing"}
+    fields: {level: 3, enables_pax: 1, intro_year: 2000}
+
+  - id: Low-Platform-Paving-GlassBlue
+    sprite: low_island_paving_glass_blue
+    generate: {model: low_island_paving_glass_blue}
+    name_en: "Low platform (paving blocks), light blue glass shelter"
+    name_cs: "Nízké nástupiště (zámková dlažba), světle modrý skleněný přístřešek"
+    card: {name: "Low platform", Surface: "Paving", Roof: "Glass, light blue", Furniture: "Benches", Track crossing: "No crossing"}
+    fields: {level: 3, enables_pax: 1, intro_year: 2012}
+
+  - id: Low-Platform-Asphalt
+    sprite: low_island_strip
+    generate: {model: low_island_strip}
+    name_en: "Low platform (asphalt strip and grass)"
+    name_cs: "Nízké nástupiště (pruh asfaltu a tráva)"
+    card: {name: "Low platform", Surface: "Asphalt and grass", Roof: "No roof", Furniture: "Lamps", Track crossing: "No crossing"}
+    fields: {level: 2, enables_pax: 1, intro_year: 1950}
+
+  - id: Low-Platform-Asphalt-Bench
+    sprite: low_island_strip_bench
+    generate: {model: low_island_strip_bench}
+    name_en: "Low platform (asphalt strip and grass), benches"
+    name_cs: "Nízké nástupiště (pruh asfaltu a tráva), lavičky"
+    card: {name: "Low platform", Surface: "Asphalt and grass", Roof: "No roof", Furniture: "Benches", Track crossing: "No crossing"}
+    fields: {level: 2, enables_pax: 1, intro_year: 1950}
+
+  - id: Low-Platform-Asphalt-Crossing
+    sprite: low_island_strip_front
+    generate: {model: low_island_strip_front}
+    name_en: "Low platform (asphalt strip and grass), track crossing up to its edge"
+    name_cs: "Nízké nástupiště (pruh asfaltu a tráva), přechod k hraně"
+    card: {name: "Low platform", Surface: "Asphalt and grass", Roof: "No roof", Furniture: "Lamps", Track crossing: "At the platform edge"}
+    fields: {level: 2, enables_pax: 1, enables_post: 1, intro_year: 1950}
+
+  - id: Low-Platform-Asphalt-CrossingThrough
+    sprite: low_island_strip_through
+    generate: {model: low_island_strip_through}
+    name_en: "Low platform (asphalt strip and grass), track crossing through it"
+    name_cs: "Nízké nástupiště (pruh asfaltu a tráva), přechod skrz"
+    card: {name: "Low platform", Surface: "Asphalt and grass", Roof: "No roof", Furniture: "Lamps", Track crossing: "Through the platform"}
+    fields: {level: 2, enables_pax: 1, enables_post: 1, intro_year: 1950}
+
+  - id: Low-Platform-Asphalt-CrossingEnd
+    sprite: low_island_strip_end
+    generate: {model: low_island_strip_end}
+    name_en: "Low platform (asphalt strip and grass), end of the track crossing"
+    name_cs: "Nízké nástupiště (pruh asfaltu a tráva), konec přechodu"
+    card: {name: "Low platform", Surface: "Asphalt and grass", Roof: "No roof", Furniture: "Lamps", Track crossing: "End of the crossing"}
+    fields: {level: 2, enables_pax: 1, intro_year: 1950}
+
+  - id: Low-Platform-Asphalt-PrecastGrey
+    sprite: low_island_strip_precast_grey
+    generate: {model: low_island_strip_precast_grey}
+    name_en: "Low platform (asphalt strip and grass), grey precast concrete shelter"
+    name_cs: "Nízké nástupiště (pruh asfaltu a tráva), šedý panelový přístřešek"
+    card: {name: "Low platform", Surface: "Asphalt and grass", Roof: "Precast concrete, grey", Furniture: "Benches", Track crossing: "No crossing"}
+    fields: {level: 3, enables_pax: 1, intro_year: 1975}
+
+  - id: Low-Platform-Asphalt-PrecastLight
+    sprite: low_island_strip_precast_light
+    generate: {model: low_island_strip_precast_light}
+    name_en: "Low platform (asphalt strip and grass), repainted precast concrete shelter"
+    name_cs: "Nízké nástupiště (pruh asfaltu a tráva), natřený panelový přístřešek"
+    card: {name: "Low platform", Surface: "Asphalt and grass", Roof: "Precast concrete, light", Furniture: "Benches", Track crossing: "No crossing"}
+    fields: {level: 3, enables_pax: 1, intro_year: 2020}
+
+  - id: Low-Platform-Asphalt-Boards
+    sprite: low_island_strip_boards
+    generate: {model: low_island_strip_boards}
+    name_en: "Low platform (asphalt strip and grass), waiting hut of brown boards"
+    name_cs: "Nízké nástupiště (pruh asfaltu a tráva), čekárna z hnědých prken"
+    card: {name: "Low platform", Surface: "Asphalt and grass", Roof: "Hut of boards", Furniture: "Benches", Track crossing: "No crossing"}
+    fields: {level: 3, enables_pax: 1, intro_year: 1970}
+
+  - id: Low-Platform-Asphalt-Masonry
+    sprite: low_island_strip_masonry
+    generate: {model: low_island_strip_masonry}
+    name_en: "Low platform (asphalt strip and grass), rendered masonry shelter"
+    name_cs: "Nízké nástupiště (pruh asfaltu a tráva), zděný omítnutý přístřešek"
+    card: {name: "Low platform", Surface: "Asphalt and grass", Roof: "Masonry", Furniture: "Benches", Track crossing: "No crossing"}
+    fields: {level: 3, enables_pax: 1, intro_year: 1950}
+
+  - id: Low-Platform-Asphalt-GlassBlue
+    sprite: low_island_strip_glass_blue
+    generate: {model: low_island_strip_glass_blue}
+    name_en: "Low platform (asphalt strip and grass), light blue glass shelter"
+    name_cs: "Nízké nástupiště (pruh asfaltu a tráva), světle modrý skleněný přístřešek"
+    card: {name: "Low platform", Surface: "Asphalt and grass", Roof: "Glass, light blue", Furniture: "Benches", Track crossing: "No crossing"}
+    fields: {level: 3, enables_pax: 1, intro_year: 2012}
+
+  - id: Yard-Grey
+    sprite: yard_new
+    generate: {model: yard_new}
+    name_en: "Stabling yard (grey asphalt), service path"
+    name_cs: "Odstavné nádraží (šedý asfalt), služební cesta"
+    card: {name: "Stabling yard", Surface: "Grey asphalt", Fitting: "Path only"}
+    fields: {level: 2, enables_pax: 1, intro_year: 1985}
+
+  - id: Yard-Grey-Crossing
+    sprite: yard_new_crossing
+    generate: {model: yard_new_crossing}
+    name_en: "Stabling yard (grey asphalt), staff crossing"
+    name_cs: "Odstavné nádraží (šedý asfalt), přechod pro personál"
+    card: {name: "Stabling yard", Surface: "Grey asphalt", Fitting: "Staff crossing"}
+    fields: {level: 2, enables_pax: 1, enables_post: 1, intro_year: 1985}
+
+  - id: Yard-Grey-Power
+    sprite: yard_new_power
+    generate: {model: yard_new_power}
+    name_en: "Stabling yard (grey asphalt), power stand and water tap"
+    name_cs: "Odstavné nádraží (šedý asfalt), předtápěcí stojan a voda"
+    card: {name: "Stabling yard", Surface: "Grey asphalt", Fitting: "Power and water"}
+    fields: {level: 2, enables_pax: 1, intro_year: 1985}
+
+  - id: Yard-Grey-Mast
+    sprite: yard_new_mast
+    generate: {model: yard_new_mast}
+    name_en: "Stabling yard (grey asphalt), light mast"
+    name_cs: "Odstavné nádraží (šedý asfalt), osvětlovací stožár"
+    card: {name: "Stabling yard", Surface: "Grey asphalt", Fitting: "Light mast"}
+    fields: {level: 2, enables_pax: 1, intro_year: 1985}
+
+  - id: Yard-Grey-Walkway
+    sprite: yard_new_deck
+    generate: {model: yard_new_deck}
+    name_en: "Stabling yard (grey asphalt), raised cleaning walkway"
+    name_cs: "Odstavné nádraží (šedý asfalt), lávka na čištění vlaků"
+    card: {name: "Stabling yard", Surface: "Grey asphalt", Fitting: "Cleaning walkway"}
+    fields: {level: 2, enables_pax: 1, intro_year: 1985}
+
+  - id: Yard-Cinder
+    sprite: yard_old
+    generate: {model: yard_old}
+    name_en: "Stabling yard (cinder and weeds), service path"
+    name_cs: "Odstavné nádraží (škvára a plevel), služební cesta"
+    card: {name: "Stabling yard", Surface: "Cinder and weeds", Fitting: "Path only"}
+    fields: {level: 2, enables_pax: 1, intro_year: 1900}
+
+  - id: Yard-Cinder-Crossing
+    sprite: yard_old_crossing
+    generate: {model: yard_old_crossing}
+    name_en: "Stabling yard (cinder and weeds), staff crossing"
+    name_cs: "Odstavné nádraží (škvára a plevel), přechod pro personál"
+    card: {name: "Stabling yard", Surface: "Cinder and weeds", Fitting: "Staff crossing"}
+    fields: {level: 2, enables_pax: 1, enables_post: 1, intro_year: 1900}
+
+  - id: Yard-Cinder-Power
+    sprite: yard_old_power
+    generate: {model: yard_old_power}
+    name_en: "Stabling yard (cinder and weeds), power stand and water tap"
+    name_cs: "Odstavné nádraží (škvára a plevel), předtápěcí stojan a voda"
+    card: {name: "Stabling yard", Surface: "Cinder and weeds", Fitting: "Power and water"}
+    fields: {level: 2, enables_pax: 1, intro_year: 1900}
+
+  - id: Yard-Cinder-Mast
+    sprite: yard_old_mast
+    generate: {model: yard_old_mast}
+    name_en: "Stabling yard (cinder and weeds), light mast"
+    name_cs: "Odstavné nádraží (škvára a plevel), osvětlovací stožár"
+    card: {name: "Stabling yard", Surface: "Cinder and weeds", Fitting: "Light mast"}
+    fields: {level: 2, enables_pax: 1, intro_year: 1900}
+
+  - id: Yard-Cinder-Walkway
+    sprite: yard_old_deck
+    generate: {model: yard_old_deck}
+    name_en: "Stabling yard (cinder and weeds), raised cleaning walkway"
+    name_cs: "Odstavné nádraží (škvára a plevel), lávka na čištění vlaků"
+    card: {name: "Stabling yard", Surface: "Cinder and weeds", Fitting: "Cleaning walkway"}
+    fields: {level: 2, enables_pax: 1, intro_year: 1900}

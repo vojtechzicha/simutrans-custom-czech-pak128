@@ -20,9 +20,11 @@ Art deco metro entrance building	Vstupní budova metra ve stylu art deco
 Art deco station entrance	Vstup do nádraží ve stylu art deco
 Art deco terminal	Terminál ve stylu art deco
 Aspects	Počet návěstí
+Asphalt and grass	Asfalt a tráva
 Asphalt loading ramp	Asfaltová nakládací rampa
 Asphalt platform	Asfaltové nástupiště
 Asphalt road	Asfaltová silnice
+At the platform edge	K hraně nástupiště
 Automatic block signal	Návěstidlo automatického bloku
 AŽD 70	AŽD 70
 Back side	Zadní strana
@@ -32,12 +34,14 @@ Basic platform	Základní nástupiště
 Bays	Uspořádání
 Bays on both sides	Stání po obou stranách
 Bays on one side	Stání po jedné straně
+Benches	Lavičky
 Benešov bus station	Autobusové nádraží Benešov
 Benešov u Prahy	Benešov u Prahy
 Beroun	Beroun
 Beroun bus station	Autobusové nádraží Beroun
 Big, gable in the middle	Velká se štítem uprostřed
 Bike tower	Cyklověž (Biketower)
+Black canopy	Černý přístřešek
 Black pillar	Černý sloup
 Block post (hradlo)	Hradlo
 Boards	Návěstní tabule
@@ -98,9 +102,11 @@ Chrudim	Chrudim
 Chrudim bus station	Autobusové nádraží Chrudim
 Chrudim town stop	Zastávka MHD Chrudim
 Chrudim, transport terminal	Chrudim, dopravní terminál
+Cinder and weeds	Škvára a plevel
 City road	Městská silnice
 Classic	Klasická
 Classic catenary	Klasické trakční vedení
+Cleaning walkway	Lávka na čištění
 Clock pavilion	Hodinový pavilon
 Coaching inn	Zájezdní hostinec
 Coal station	Překladiště uhlí
@@ -159,6 +165,7 @@ Fanta hall, right	Fantova hala, pravá část
 Fenced loading yard	Oplocený nákladový dvůr
 Field track	Polní cesta
 Finish	Provedení
+Fitting	Zařízení
 Flat canopy	Plochá střecha
 Flat glass	Skleněný, plochá střecha
 For freight	Pro náklad
@@ -169,6 +176,7 @@ Freight warehouse	Nákladní sklad
 Front side	Přední strana
 Front with pilasters	Průčelí s pilastry
 Fully covered platform	Zcela zastřešené nástupiště
+Furniture	Vybavení
 Gable at both ends	Štít na obou koncích
 Gable in the middle	Štít uprostřed
 Gas tank	Zásobník plynu
@@ -188,11 +196,14 @@ Goods store	Sklad zboží
 Goods warehouse	Skladiště
 Grass runway	Travnatá dráha
 Grass taxiway	Travnatá pojezdová dráha
+Gravel	Štěrk
 Gravel road	Štěrková cesta
 Gravel, Sudop edge	Štěrk, hrana Sudop
 Green light	Zelené světlo
 Green name plate	Zelená tabule s názvem
 Grey IDS stop	Šedá zastávka IDS
+Grey asphalt	Šedý asfalt
+Grey canopy	Šedý přístřešek
 Grey catenary	Šedé trakční vedení
 Grey city transport stop	Šedá zastávka MHD
 Grey pole	Šedý sloupek
@@ -254,6 +265,7 @@ Kroměříž bus station	Autobusové nádraží Kroměříž
 Kutná Hora hl.n.	Kutná Hora hl.n.
 Kyjov	Kyjov
 Kyjov bus station	Autobusové nádraží Kyjov
+Lamps	Lampy
 Lanškroun	Lanškroun
 Large	Velká
 Large modern passenger terminal	Velký moderní terminál
@@ -273,6 +285,7 @@ Light	Světlý
 Light colour	Barva světla
 Light green	Světle zelená
 Light grey	Světle šedá
+Light mast	Osvětlovací stožár
 Liquid storage station	Překladiště kapalin
 Liquid tank	Zásobník na kapaliny
 Lit stop post with a globe lamp	Světelný staniční sloupek s koulí
@@ -293,6 +306,8 @@ Lorry loading bay	Nákladová rampa pro nákladní auta
 Lorry stop with canopies	Zastávka nákladních aut s přístřešky
 Low	Nízké
 Low link	Nízká spojka
+Low platform	Nízké nástupiště
+Low platform by the station house	Nízké nástupiště u budovy
 Low, gravel	Nízké, štěrk
 Luhačovice	Luhačovice
 Lysá nad Labem	Lysá nad Labem
@@ -430,6 +445,7 @@ Nádraží Veleslavín	Nádraží Veleslavín
 ODIS bus stop	Autobusová zastávka ODIS
 ODIS city stop	Městská zastávka ODIS
 Ochre	Okrová
+Old asphalt	Starý asfalt
 Old post office with a shop front	Stará pošta s výkladem
 Old shelter	Starý přístřešek
 Old times	Stará
@@ -478,6 +494,7 @@ Passenger dock	Osobní přístav
 Passenger harbour	Osobní přístav s budovou
 Passenger quay	Osobní nábřeží
 Passenger terminal of 1920	Odbavovací hala z roku 1920
+Path only	Jen cesta
 Paved road	Dlážděná silnice
 Pavilion	Pavilon
 Paving	Dlažba
@@ -496,6 +513,7 @@ Poliklinika Barrandov	Poliklinika Barrandov
 Polička bus station	Autobusové nádraží Polička
 Post office villa	Poštovní vila
 Post only	Jen označník
+Power and water	Elektřina a voda
 Praha Masarykovo n.	Praha Masarykovo n.
 Praha hl.n.	Praha hl.n.
 Praha-Bubny	Praha-Bubny
@@ -602,6 +620,7 @@ Since 2026	Od roku 2026
 Size	Velikost
 Skalka	Skalka
 Slabs	Betonové desky
+Slabs and grass	Desky a tráva
 Slabs on consoles	Desky na konzolách
 Slaný bus station	Autobusové nádraží Slaný
 Sloping	Šikmá
@@ -622,6 +641,8 @@ Small tram shed	Malá tramvajová remíza
 Small, gable in the middle	Malá se štítem uprostřed
 Smiřice	Smiřice
 Speed	Rychlost
+Stabling yard	Odstavné nádraží
+Staff crossing	Přechod pro personál
 Stand sign	Označení stání
 Standard	Standardní
 Standard catenary mast	Standardní trakční stožár
@@ -670,6 +691,8 @@ Terminal of the 1950s	Terminál z 50. let
 Third rail	Přívodní kolejnice
 Three arms	Tři ramena
 Three aspects	Tři návěsti
+Through the platform	Skrz nástupiště
+Tiles	Dlaždice
 Tilted roof	Zvednutá střecha
 Timber cabin	Dřevěná chatka
 Toll gate	Mýtnice
