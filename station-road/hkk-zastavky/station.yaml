@@ -1,0 +1,132 @@
+# Bus stations of the Královéhradecký kraj
+# (tools/stoprender/hkk.py), after the list of the Hradec timetable session of 2026-12-22 (stations.md) and the
+# photographs named in the models.
+# -L is the far kerb (north or west of the road), -P the near one. Svoboda-Arch covers the lane and has no stands.
+#
+# Not drawn: Náchod (no free photo of the arc of 2014), Dvůr Králové (being rebuilt), Pec pod Sněžkou (no photo).
+#
+# Sprites are generated: python tools/gen_stops.py station-road/hkk-zastavky
+#                        [--only SPRITE] [--preview DIR]
+
+group: StationsHKK
+stretch: 1.8
+
+preview_vehicle: {sheet: ../../vehicle-bus/dpmhk/sor_ns_12/sprites/dpmhkcervenozlutobila.png, row: 0, yoff: 0}
+
+objects:
+  - id: Bus-HradecKralove-Terminal-L
+    sprite: hradec_terminal-l
+    layouts: 8
+    generate: {model: hkkr_hradec_terminal, side: L}
+    name_en: "Hradec Králové Terminal, white shells, left side"
+    name_cs: "Terminál HD Hradec Králové, bílé skořepiny, vlevo"
+    card: {name: "Hradec Králové Terminal", place: "Královéhradecký kraj", Side: "Left side", section: "Bus stations"}
+    fields: {level: 7, enables_pax: 1, intro_year: 2008}
+
+  - id: Bus-HradecKralove-Terminal-P
+    sprite: hradec_terminal-p
+    layouts: 8
+    generate: {model: hkkr_hradec_terminal, side: P}
+    name_en: "Hradec Králové Terminal, white shells, right side"
+    name_cs: "Terminál HD Hradec Králové, bílé skořepiny, vpravo"
+    card: {name: "Hradec Králové Terminal", place: "Královéhradecký kraj", Side: "Right side", section: "Bus stations"}
+    fields: {level: 7, enables_pax: 1, intro_year: 2008}
+
+  - id: Bus-HradecKralove-Nadrazi-L
+    sprite: hradec_square-l
+    layouts: 8
+    generate: {model: hkkr_hradec_square, side: L}
+    name_en: "Hradec Králové main station stands, glass shelter, left side"
+    name_cs: "Zastávky Hradec Králové, Hlavní nádraží, skleněný přístřešek, vlevo"
+    card: {name: "Hradec Králové main station stands", place: "Královéhradecký kraj", Side: "Left side"}
+    fields: {level: 5, enables_pax: 1, intro_year: 2010}
+
+  - id: Bus-HradecKralove-Nadrazi-P
+    sprite: hradec_square-p
+    layouts: 8
+    generate: {model: hkkr_hradec_square, side: P}
+    name_en: "Hradec Králové main station stands, glass shelter, right side"
+    name_cs: "Zastávky Hradec Králové, Hlavní nádraží, skleněný přístřešek, vpravo"
+    card: {name: "Hradec Králové main station stands", place: "Královéhradecký kraj", Side: "Right side"}
+    fields: {level: 5, enables_pax: 1, intro_year: 2010}
+
+  - id: Bus-Trutnov-L
+    sprite: trutnov-l
+    layouts: 8
+    generate: {model: hkkr_trutnov, side: L}
+    name_en: "Trutnov bus station, tilted glass wings, left side"
+    name_cs: "Autobusové nádraží Trutnov, skleněná křídla, vlevo"
+    card: {name: "Trutnov bus station", place: "Královéhradecký kraj", Side: "Left side", section: "Bus stations"}
+    fields: {level: 6, enables_pax: 1, intro_year: 2010}
+
+  - id: Bus-Trutnov-P
+    sprite: trutnov-p
+    layouts: 8
+    generate: {model: hkkr_trutnov, side: P}
+    name_en: "Trutnov bus station, tilted glass wings, right side"
+    name_cs: "Autobusové nádraží Trutnov, skleněná křídla, vpravo"
+    card: {name: "Trutnov bus station", place: "Královéhradecký kraj", Side: "Right side", section: "Bus stations"}
+    fields: {level: 6, enables_pax: 1, intro_year: 2010}
+
+  - id: Bus-Jaromer-L
+    sprite: jaromer-l
+    layouts: 8
+    generate: {model: hkkr_jaromer, side: L}
+    name_en: "Jaroměř bus terminal, timber fins under glass, left side"
+    name_cs: "Autobusový terminál Jaroměř, dřevěná žebra pod sklem, vlevo"
+    card: {name: "Jaroměř bus terminal", place: "Královéhradecký kraj", Side: "Left side", section: "Bus stations"}
+    fields: {level: 6, enables_pax: 1, intro_year: 2020}
+
+  - id: Bus-Jaromer-P
+    sprite: jaromer-p
+    layouts: 8
+    generate: {model: hkkr_jaromer, side: P}
+    name_en: "Jaroměř bus terminal, timber fins under glass, right side"
+    name_cs: "Autobusový terminál Jaroměř, dřevěná žebra pod sklem, vpravo"
+    card: {name: "Jaroměř bus terminal", place: "Královéhradecký kraj", Side: "Right side", section: "Bus stations"}
+    fields: {level: 6, enables_pax: 1, intro_year: 2020}
+
+  - id: Bus-NovaPaka-L
+    sprite: nova_paka-l
+    layouts: 8
+    generate: {model: hkkr_nova_paka, side: L}
+    name_en: "Nová Paka bus terminal, pointed concrete roof, left side"
+    name_cs: "Autobusový terminál Nová Paka, betonový hrot, vlevo"
+    card: {name: "Nová Paka bus terminal", place: "Královéhradecký kraj", Side: "Left side", section: "Bus stations"}
+    fields: {level: 5, enables_pax: 1, intro_year: 2021}
+
+  - id: Bus-NovaPaka-P
+    sprite: nova_paka-p
+    layouts: 8
+    generate: {model: hkkr_nova_paka, side: P}
+    name_en: "Nová Paka bus terminal, pointed concrete roof, right side"
+    name_cs: "Autobusový terminál Nová Paka, betonový hrot, vpravo"
+    card: {name: "Nová Paka bus terminal", place: "Královéhradecký kraj", Side: "Right side", section: "Bus stations"}
+    fields: {level: 5, enables_pax: 1, intro_year: 2021}
+
+  - id: Bus-Svoboda-L
+    sprite: svoboda-l
+    layouts: 8
+    generate: {model: hkkr_svoboda, side: L}
+    name_en: "Svoboda nad Úpou terminal, timber wave, left side"
+    name_cs: "Terminál Svoboda nad Úpou, dřevěná vlna, vlevo"
+    card: {name: "Svoboda nad Úpou terminal", place: "Královéhradecký kraj", Side: "Left side", section: "Bus stations"}
+    fields: {level: 5, enables_pax: 1, intro_year: 2009}
+
+  - id: Bus-Svoboda-P
+    sprite: svoboda-p
+    layouts: 8
+    generate: {model: hkkr_svoboda, side: P}
+    name_en: "Svoboda nad Úpou terminal, timber wave, right side"
+    name_cs: "Terminál Svoboda nad Úpou, dřevěná vlna, vpravo"
+    card: {name: "Svoboda nad Úpou terminal", place: "Královéhradecký kraj", Side: "Right side", section: "Bus stations"}
+    fields: {level: 5, enables_pax: 1, intro_year: 2009}
+
+  - id: Bus-Svoboda-Arch
+    sprite: svoboda-arch
+    layouts: 8
+    generate: {model: hkkr_svoboda_arch}
+    name_en: "Svoboda nad Úpou terminal, timber arch over the lane"
+    name_cs: "Terminál Svoboda nad Úpou, dřevěný oblouk nad vozovkou"
+    card: {name: "Svoboda nad Úpou terminal", place: "Královéhradecký kraj", Side: "Arch over the lane", section: "Bus stations"}
+    fields: {level: 4, enables_pax: 1, intro_year: 2009}

@@ -4,6 +4,7 @@
 1950s	50. léta
 AMT maglev track	Trať maglevu AMT
 Access ramp	Nájezdová rampa
+Adršpach	Adršpach
 Aircraft loading area	Stojánka
 Airmail building of 1920	Letecká pošta z roku 1920
 Airmail office of 1930	Letecká pošta z roku 1930
@@ -12,6 +13,7 @@ Airport tower of 1920	Letištní věž z roku 1920
 Approach lights (ALSF-2)	Přibližovací světla (ALSF-2)
 Approach lights (PAPI)	Přibližovací světla (PAPI)
 Apron with jet bridges	Odbavovací plocha s nástupními mosty
+Arch over the lane	Oblouk nad vozovkou
 Arms	Ramena
 Art deco	Art deco
 Art deco metro entrance building	Vstupní budova metra ve stylu art deco
@@ -49,6 +51,7 @@ Brick trim	Cihlové pruhy
 Brno hl.n.	Brno hl.n.
 Brno-Královo Pole	Brno-Královo Pole
 Brno-Židenice	Brno-Židenice
+Broumov	Broumov
 Bulk cargo dock	Přístav na sypké materiály
 Bulk goods bunker	Zásobník sypkých hmot
 Bulk goods store	Sklad sypkých hmot
@@ -140,6 +143,8 @@ Elektrosvit cone lamp stop	Zastávka Elektrosvit Kužel
 Elektrosvit globe lamp stop	Zastávka Elektrosvit Sadovka
 End of choosing	Konec volby
 End of the crossing	Konec přechodu
+End of the veranda	Konec verandy
+End of the wing	Konec křídla
 End of the wire (sign)	Konec trolejového vedení (návěst)
 End pavilion	Krajní pavilon
 Entrance	Vstup
@@ -160,6 +165,7 @@ Freight line track 85 km/h	Trať pro nákladní provoz 85 km/h
 Freight train stop	Nákladové nádraží
 Freight warehouse	Nákladní sklad
 Front side	Přední strana
+Front with pilasters	Průčelí s pilastry
 Fully covered platform	Zcela zastřešené nástupiště
 Gable at both ends	Štít na obou koncích
 Gable in the middle	Štít uprostřed
@@ -193,6 +199,7 @@ Ground power supply (APS)	Napájení ze země (APS)
 Grygov	Grygov
 Hairpin stop post	Vlásenkový označník
 Hall	Hala
+Hall with the clock tower	Hala s hodinovou věží
 Hanušovice	Hanušovice
 Heřmanův Městec bus terminal	Autobusový terminál Heřmanův Městec
 High	Vysoká
@@ -206,15 +213,24 @@ Hlinsko bus station	Autobusové nádraží Hlinsko
 Hlinsko v Čechách	Hlinsko v Čechách
 Hlubočepy	Hlubočepy
 Hodonín bus station	Autobusové nádraží Hodonín
+Hostinné	Hostinné
 Housing estate pavement	Sídlištní chodník
+Hořice v Podkrkonoší	Hořice v Podkrkonoší
+Hradec Králové Terminal	Hradec Králové, Terminál HD
 Hradec Králové city stop	Zastávka MHD Hradec Králové
+Hradec Králové hl.n.	Hradec Králové hl.n.
+Hradec Králové main station stands	Zastávky Hradec Králové, Hlavní nádraží
 Hranice na Moravě	Hranice na Moravě
+Hronov	Hronov
 Hut of boards	Prkenná čekárna
 Hut of sheet metal	Plechová čekárna
 ICOM	ICOM
 Industrial siding in the road 30 km/h	Železniční vlečka ve vozovce 30 km/h
 Inner hall	Vnitřek haly
 International mail terminal	Mezinárodní poštovní terminál
+Jaroměř	Jaroměř
+Jaroměř bus terminal	Autobusový terminál Jaroměř
+Jičín	Jičín
 Jírova	Jírova
 K Barrandovu	K Barrandovu
 Karlštejn	Karlštejn
@@ -268,6 +284,7 @@ Look 5	Vzhled 5
 Lorry loading bay	Nákladová rampa pro nákladní auta
 Lorry stop with canopies	Zastávka nákladních aut s přístřešky
 Low	Nízké
+Low link	Nízká spojka
 Low, gravel	Nízké, štěrk
 Lysá nad Labem	Lysá nad Labem
 MLM maglev track	Trať maglevu MLM
@@ -336,6 +353,8 @@ Metro Želivského	Metro Želivského
 Metro, ceramic hall	Metro, keramická hala
 Metro, marble hall	Metro, mramorová hala
 Metro, plain station	Metro, obyčejná stanice
+Meziměstí	Meziměstí
+Middle part	Střední část
 Minimum speed	Minimální rychlost
 Modern	Moderní
 Modern airmail office	Moderní letecká pošta
@@ -394,7 +413,10 @@ No letter box	Bez schránky
 No pillars	Bez pilířů
 No roof	Bez střechy
 No street signs	Bez směrových tabulí
+Nová Paka bus terminal	Autobusový terminál Nová Paka
+Nový Bydžov	Nový Bydžov
 Nymburk hl.n.	Nymburk hl.n.
+Náchod	Náchod
 Nádraží Veleslavín	Nádraží Veleslavín
 ODIS bus stop	Autobusová zastávka ODIS
 ODIS city stop	Městská zastávka ODIS
@@ -425,6 +447,7 @@ Open shelter	Otevřený přístřešek
 Orange tiled ground	Oranžová dlažba
 Ornamental cast-iron stop	Označník s ozdobným litinovým rámem
 Ostrava tram stop	Tramvajová zastávka Ostrava
+Ostroměř	Ostroměř
 Overhead conductor rail	Pevná trolej
 PID bus stop	Autobusová zastávka PID
 Paint	Nátěr
@@ -445,6 +468,7 @@ Passenger harbour	Osobní přístav s budovou
 Passenger quay	Osobní nábřeží
 Passenger terminal of 1920	Odbavovací hala z roku 1920
 Paved road	Dlážděná silnice
+Pavilion	Pavilon
 Paving	Dlažba
 Pillars	Pilíře
 Plain block	Prostý patrový blok
@@ -502,6 +526,7 @@ Red and yellow tube stop	Označník s červeno-žlutým trubkovým rámem
 Red brick	Červené cihly
 Red electronic stop with a display	Červený elektronický označník s displejem
 Red metro entrance building (Yerkes)	Červená vstupní budova metra (Yerkes)
+Red stone block	Blok z červeného kamene
 Regional mail terminal	Regionální poštovní terminál
 Ribbed concrete	Žebrový beton
 Right side	Pravá strana
@@ -518,6 +543,7 @@ Road 90 km/h	Silnice 90 km/h
 Road barrier	Silniční závora
 Road closed	Uzavírka
 Road depot	Silniční depo
+Rokytnice v Orlických horách	Rokytnice v Orlických horách
 Roof	Zastřešení
 Rotunda	Rotunda
 Roundabout	Kruhový objezd
@@ -525,6 +551,7 @@ Rounded roof	Zaoblená střecha
 Rubber panels	Pryžové panely
 Rudoltice v Čechách	Rudoltice v Čechách
 Runway markings and lights	Značení a světla dráhy
+Rychnov nad Kněžnou	Rychnov nad Kněžnou
 SNFOS arrow tower	Věž SNFOS se šipkou
 SNFOS curved glass roof	Oblá skleněná střecha SNFOS
 SNFOS flat glass roof	Plochá skleněná střecha SNFOS
@@ -580,10 +607,12 @@ Small street signs	Malé směrové tabule
 Small terminal hall	Malá odbavovací hala
 Small tram shed	Malá tramvajová remíza
 Small, gable in the middle	Malá se štítem uprostřed
+Smiřice	Smiřice
 Speed	Rychlost
 Stand sign	Označení stání
 Standard	Standardní
 Standard catenary mast	Standardní trakční stožár
+Starkoč	Starkoč
 Station boundary (LT)	Hranice stanice (LT)
 Station building	Nádražní budova
 Station building of the 1950s	Nádražní budova z 50. let
@@ -612,6 +641,8 @@ Suspended monorail	Visutá dráha
 Suspended monorail stop	Zastávka visuté dráhy
 Svitavy	Svitavy
 Svitavy bus station	Autobusové nádraží Svitavy
+Svoboda nad Úpou	Svoboda nad Úpou
+Svoboda nad Úpou terminal	Terminál Svoboda nad Úpou
 Sídliště Barrandov	Sídliště Barrandov
 TSK stop	Označník TSK
 TSK stop for regional buses	Označník TSK, linková doprava
@@ -664,11 +695,14 @@ Transrapid track	Trať Transrapid
 Trolleybus masts without wire	Trolejbusové stožáry bez trolejí
 Trolleybus wire	Trolejbusové vedení
 Trolleybus wire, crossed spans	Trolejové vedení s křížovými převěsy
+Trutnov bus station	Autobusové nádraží Trutnov
+Trutnov hl.n.	Trutnov hl.n.
 Two arches	Dva oblouky
 Two aspects	Dvě návěsti
 Two storeys	Patrová
 Two-legged arch	Dvounohý oblouk
 Two-storey Czech station	Patrová česká stanice
+Týniště nad Orlicí	Týniště nad Orlicí
 Uncovered	Bez krytu
 Underground maglev station	Podzemní stanice maglevu
 Underground metro station	Podzemní stanice metra
@@ -679,6 +713,7 @@ Unrepaired grey	Neopravená šedá
 Use	Určení
 Variant	Varianta
 Vault	Klenba
+Veranda	Veranda
 Veranda along the front	Veranda po celé délce
 Verge	Tráva
 Victorian station	Viktoriánská stanice
@@ -691,6 +726,7 @@ Výstaviště, main entrance	Výstaviště, hlavní vstup
 Waiting hall	Čekárna
 Warehouse	Se skladem
 White and red	Bílo-červená
+White block	Bílý blok
 White light	Bílé světlo
 White lines	Bílé čáry
 White paint	Bílá
@@ -714,6 +750,7 @@ Wooden planks	Dřevěná prkna
 Wooden platform	Dřevěné nástupiště
 Wooden station building	Dřevěná nádražní budova
 Yellow hoop	Žlutá hůl
+Yellow house	Žlutý dům
 Yellow light	Žluté světlo
 Yellow lines	Žluté čáry
 Yellow paint	Žlutá
@@ -728,7 +765,9 @@ Zábřeh na Moravě	Zábřeh na Moravě
 Úvaly	Úvaly
 ČSD	ČSD
 Čelákovice	Čelákovice
+Červený Kostelec	Červený Kostelec
 Čerčany	Čerčany
+Česká Skalice	Česká Skalice
 Česká Třebová	Česká Třebová
 Česká Třebová town stop	Zastávka MHD Česká Třebová
 Česká Třebová, Terminál Jana Pernera	Česká Třebová, Terminál Jana Pernera

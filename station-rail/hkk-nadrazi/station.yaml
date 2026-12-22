@@ -1,0 +1,363 @@
+# Railway stations of the Královéhradecký kraj
+# (tools/stoprender/hkk.py, tools/buildingrender/stations_hkk.py), after the list of the Hradec timetable session of 2026-12-22 (stations.md) and the
+# photographs named in the models.
+#
+# Order of the pieces, from left to right as seen from the street:
+#   Hradec Králové  Front (1-3x), Tower, Wing (0-2x), End
+#   Trutnov         Red, Link, White, Link
+#   Náchod          Side, Middle, Side
+#   Jaroměř         Block, Middle (1-2x), Block
+#   Jičín           Block, Hall, Wing
+#   Meziměstí       Pavilion, Veranda (2-4x), End
+#
+# Sprites are generated: python tools/gen_stops.py station-rail/hkk-nadrazi
+#                        [--only SPRITE] [--preview DIR]
+
+group: StationsHKK
+stretch: 1.8
+
+preview_vehicle: {sheet: ../../vehicle-rail/ceske-drahy/814_0/sprites/najbrt2.png, row: 1, yoff: 4}
+
+objects:
+  - id: Rail-HradecKralove
+    sprite: hradec
+    generate: {model: hkk_hradec}
+    name_en: "Hradec Králové main station platform, turquoise roof"
+    name_cs: "Nástupiště Hradec Králové hl.n., tyrkysová střecha"
+    card: {name: "Hradec Králové hl.n.", place: "Královéhradecký kraj", Roof: "Canopy"}
+    fields: {level: 8, enables_pax: 1, intro_year: 1935}
+
+  - id: Rail-HradecKralove-Open
+    sprite: hradec-open
+    generate: {model: hkk_hradec_open}
+    name_en: "Hradec Králové main station platform, uncovered"
+    name_cs: "Nástupiště Hradec Králové hl.n., nekryté"
+    card: {name: "Hradec Králové hl.n.", place: "Královéhradecký kraj", Roof: "No roof"}
+    fields: {level: 6, enables_pax: 1, intro_year: 1935}
+
+  - id: Rail-Jaromer
+    sprite: jaromer
+    generate: {model: hkk_jaromer}
+    name_en: "Jaroměř platform, butterfly roof with a yellow edge"
+    name_cs: "Nástupiště Jaroměř, motýlová střecha se žlutou hranou"
+    card: {name: "Jaroměř", place: "Královéhradecký kraj", Roof: "Canopy"}
+    fields: {level: 8, enables_pax: 1, intro_year: 2021}
+
+  - id: Rail-Jaromer-Open
+    sprite: jaromer-open
+    generate: {model: hkk_jaromer_open}
+    name_en: "Jaroměř platform, uncovered"
+    name_cs: "Nástupiště Jaroměř, nekryté"
+    card: {name: "Jaroměř", place: "Královéhradecký kraj", Roof: "No roof"}
+    fields: {level: 6, enables_pax: 1, intro_year: 2021}
+
+  - id: Rail-Tyniste
+    sprite: tyniste
+    generate: {model: hkk_tyniste}
+    name_en: "Týniště nad Orlicí platform, dark blue steel roof"
+    name_cs: "Nástupiště Týniště nad Orlicí, tmavě modrá ocelová střecha"
+    card: {name: "Týniště nad Orlicí", place: "Královéhradecký kraj", Roof: "Canopy"}
+    fields: {level: 8, enables_pax: 1, intro_year: 2004}
+
+  - id: Rail-Tyniste-Open
+    sprite: tyniste-open
+    generate: {model: hkk_tyniste_open}
+    name_en: "Týniště nad Orlicí platform, uncovered"
+    name_cs: "Nástupiště Týniště nad Orlicí, nekryté"
+    card: {name: "Týniště nad Orlicí", place: "Královéhradecký kraj", Roof: "No roof"}
+    fields: {level: 6, enables_pax: 1, intro_year: 2004}
+
+  - id: Rail-Svoboda
+    sprite: svoboda
+    generate: {model: hkk_svoboda}
+    name_en: "Svoboda nad Úpou platform, timber wave roof"
+    name_cs: "Nástupiště Svoboda nad Úpou, dřevěná vlna"
+    card: {name: "Svoboda nad Úpou", place: "Královéhradecký kraj", Roof: "Canopy"}
+    fields: {level: 6, enables_pax: 1, intro_year: 2009}
+
+  - id: Rail-Svoboda-Open
+    sprite: svoboda-open
+    generate: {model: hkk_svoboda_open}
+    name_en: "Svoboda nad Úpou platform, uncovered"
+    name_cs: "Nástupiště Svoboda nad Úpou, nekryté"
+    card: {name: "Svoboda nad Úpou", place: "Královéhradecký kraj", Roof: "No roof"}
+    fields: {level: 4, enables_pax: 1, intro_year: 2009}
+
+  - id: Building-HradecKralove-Front
+    sprite: b-hradec-front
+    layouts: 4
+    generate: {building: hkk_hradec_front, stretch: 1.0}
+    name_en: "Hradec Králové hl.n. station building, front with pilasters"
+    name_cs: "Nádražní budova Hradec Králové hl.n., průčelí s pilastry"
+    card: {name: "Hradec Králové hl.n.", place: "Královéhradecký kraj", Part: "Front with pilasters"}
+    fields: {type: extension, level: 8, enables_pax: 1, intro_year: 1935}
+
+  - id: Building-HradecKralove-Tower
+    sprite: b-hradec-tower
+    layouts: 4
+    generate: {building: hkk_hradec_tower, stretch: 1.0}
+    name_en: "Hradec Králové hl.n. station building, hall with the clock tower"
+    name_cs: "Nádražní budova Hradec Králové hl.n., hala s hodinovou věží"
+    card: {name: "Hradec Králové hl.n.", place: "Královéhradecký kraj", Part: "Hall with the clock tower"}
+    fields: {type: extension, level: 12, enables_pax: 1, intro_year: 1935}
+
+  - id: Building-HradecKralove-Wing
+    sprite: b-hradec-wing
+    layouts: 4
+    generate: {building: hkk_hradec_wing, stretch: 1.0}
+    name_en: "Hradec Králové hl.n. station building, wing"
+    name_cs: "Nádražní budova Hradec Králové hl.n., křídlo"
+    card: {name: "Hradec Králové hl.n.", place: "Královéhradecký kraj", Part: "Wing"}
+    fields: {type: extension, level: 9, enables_pax: 1, intro_year: 1935}
+
+  - id: Building-HradecKralove-End
+    sprite: b-hradec-end
+    layouts: 4
+    generate: {building: hkk_hradec_end, stretch: 1.0}
+    name_en: "Hradec Králové hl.n. station building, end of the wing"
+    name_cs: "Nádražní budova Hradec Králové hl.n., konec křídla"
+    card: {name: "Hradec Králové hl.n.", place: "Královéhradecký kraj", Part: "End of the wing"}
+    fields: {type: extension, level: 9, enables_pax: 1, intro_year: 1935}
+
+  - id: Building-HradecKralove-Terminal
+    sprite: b-hradec-terminal
+    layouts: 4
+    generate: {building: hkk_hradec_terminal, stretch: 1.1}
+    name_en: "Hradec Králové Terminal, hall under the white shell"
+    name_cs: "Terminál HD Hradec Králové, hala pod bílou skořepinou"
+    card: {name: "Hradec Králové Terminal", place: "Královéhradecký kraj", Part: "Hall"}
+    fields: {type: extension, level: 10, enables_pax: 1, intro_year: 2008}
+
+  - id: Building-Trutnov-Red
+    sprite: b-trutnov-red
+    layouts: 4
+    generate: {building: hkk_trutnov_red, stretch: 1.1}
+    name_en: "Trutnov hl.n. station building, red stone block"
+    name_cs: "Nádražní budova Trutnov hl.n., blok z červeného kamene"
+    card: {name: "Trutnov hl.n.", place: "Královéhradecký kraj", Part: "Red stone block"}
+    fields: {type: extension, level: 7, enables_pax: 1, intro_year: 1870}
+
+  - id: Building-Trutnov-Link
+    sprite: b-trutnov-link
+    layouts: 4
+    generate: {building: hkk_trutnov_link, stretch: 1.1}
+    name_en: "Trutnov hl.n. station building, low link"
+    name_cs: "Nádražní budova Trutnov hl.n., nízká spojka"
+    card: {name: "Trutnov hl.n.", place: "Královéhradecký kraj", Part: "Low link"}
+    fields: {type: extension, level: 5, enables_pax: 1, intro_year: 1870}
+
+  - id: Building-Trutnov-White
+    sprite: b-trutnov-white
+    layouts: 4
+    generate: {building: hkk_trutnov_white, stretch: 1.1}
+    name_en: "Trutnov hl.n. station building, white block"
+    name_cs: "Nádražní budova Trutnov hl.n., bílý blok"
+    card: {name: "Trutnov hl.n.", place: "Královéhradecký kraj", Part: "White block"}
+    fields: {type: extension, level: 7, enables_pax: 1, intro_year: 1870}
+
+  - id: Building-Nachod-Middle
+    sprite: b-nachod-middle
+    layouts: 4
+    generate: {building: hkk_nachod_middle, stretch: 1.1}
+    name_en: "Náchod station building, middle part"
+    name_cs: "Nádražní budova Náchod, střední část"
+    card: {name: "Náchod", place: "Královéhradecký kraj", Part: "Middle part"}
+    fields: {type: extension, level: 7, enables_pax: 1, intro_year: 1875}
+
+  - id: Building-Nachod-Side
+    sprite: b-nachod-side
+    layouts: 4
+    generate: {building: hkk_nachod_side, stretch: 1.1}
+    name_en: "Náchod station building, wing"
+    name_cs: "Nádražní budova Náchod, křídlo"
+    card: {name: "Náchod", place: "Královéhradecký kraj", Part: "Wing"}
+    fields: {type: extension, level: 6, enables_pax: 1, intro_year: 1875}
+
+  - id: Building-Jaromer-Block
+    sprite: b-jaromer-block
+    layouts: 4
+    generate: {building: hkk_jaromer_block, stretch: 1.1}
+    name_en: "Jaroměř station building, main block"
+    name_cs: "Nádražní budova Jaroměř, hlavní blok"
+    card: {name: "Jaroměř", place: "Královéhradecký kraj", Part: "Main block"}
+    fields: {type: extension, level: 7, enables_pax: 1, intro_year: 1857}
+
+  - id: Building-Jaromer-Middle
+    sprite: b-jaromer-middle
+    layouts: 4
+    generate: {building: hkk_jaromer_middle, stretch: 1.1}
+    name_en: "Jaroměř station building, middle part"
+    name_cs: "Nádražní budova Jaroměř, střední část"
+    card: {name: "Jaroměř", place: "Královéhradecký kraj", Part: "Middle part"}
+    fields: {type: extension, level: 5, enables_pax: 1, intro_year: 1857}
+
+  - id: Building-Jicin-Block
+    sprite: b-jicin-block
+    layouts: 4
+    generate: {building: hkk_jicin_block, stretch: 1.1}
+    name_en: "Jičín station building, yellow house"
+    name_cs: "Nádražní budova Jičín, žlutý dům"
+    card: {name: "Jičín", place: "Královéhradecký kraj", Part: "Yellow house"}
+    fields: {type: extension, level: 6, enables_pax: 1, intro_year: 1903}
+
+  - id: Building-Jicin-Hall
+    sprite: b-jicin-hall
+    layouts: 4
+    generate: {building: hkk_jicin_hall, stretch: 1.3}
+    name_en: "Jičín station building, entrance hall"
+    name_cs: "Nádražní budova Jičín, vstupní hala"
+    card: {name: "Jičín", place: "Královéhradecký kraj", Part: "Entrance hall"}
+    fields: {type: extension, level: 7, enables_pax: 1, intro_year: 1936}
+
+  - id: Building-Jicin-Wing
+    sprite: b-jicin-wing
+    layouts: 4
+    generate: {building: hkk_jicin_wing, stretch: 1.3}
+    name_en: "Jičín station building, wing"
+    name_cs: "Nádražní budova Jičín, křídlo"
+    card: {name: "Jičín", place: "Královéhradecký kraj", Part: "Wing"}
+    fields: {type: extension, level: 4, enables_pax: 1, intro_year: 1936}
+
+  - id: Building-Mezimesti-Pavilion
+    sprite: b-mezimesti-pavilion
+    layouts: 4
+    generate: {building: hkk_mezimesti_pavilion, stretch: 1.2}
+    name_en: "Meziměstí station building, pavilion"
+    name_cs: "Nádražní budova Meziměstí, pavilon"
+    card: {name: "Meziměstí", place: "Královéhradecký kraj", Part: "Pavilion"}
+    fields: {type: extension, level: 7, enables_pax: 1, intro_year: 1875}
+
+  - id: Building-Mezimesti-Veranda
+    sprite: b-mezimesti-veranda
+    layouts: 4
+    generate: {building: hkk_mezimesti_veranda, stretch: 1.2}
+    name_en: "Meziměstí station building, veranda"
+    name_cs: "Nádražní budova Meziměstí, veranda"
+    card: {name: "Meziměstí", place: "Královéhradecký kraj", Part: "Veranda"}
+    fields: {type: extension, level: 5, enables_pax: 1, intro_year: 1875}
+
+  - id: Building-Mezimesti-End
+    sprite: b-mezimesti-end
+    layouts: 4
+    generate: {building: hkk_mezimesti_end, stretch: 1.2}
+    name_en: "Meziměstí station building, end of the veranda"
+    name_cs: "Nádražní budova Meziměstí, konec verandy"
+    card: {name: "Meziměstí", place: "Královéhradecký kraj", Part: "End of the veranda"}
+    fields: {type: extension, level: 5, enables_pax: 1, intro_year: 1875}
+
+  - id: Building-Ostromer
+    sprite: b-ostromer
+    layouts: 4
+    generate: {building: hkk_ostromer, stretch: 1.1}
+    name_en: "Ostroměř station building"
+    name_cs: "Nádražní budova Ostroměř"
+    card: {name: "Ostroměř", place: "Královéhradecký kraj", Part: "Station building"}
+    fields: {type: extension, level: 7, enables_pax: 1, intro_year: 1871}
+
+  - id: Building-NovyBydzov
+    sprite: b-novy-bydzov
+    layouts: 4
+    generate: {building: hkk_novy_bydzov, stretch: 1.1}
+    name_en: "Nový Bydžov station building"
+    name_cs: "Nádražní budova Nový Bydžov"
+    card: {name: "Nový Bydžov", place: "Královéhradecký kraj", Part: "Station building"}
+    fields: {type: extension, level: 7, enables_pax: 1, intro_year: 1873}
+
+  - id: Building-CeskaSkalice
+    sprite: b-skalice
+    layouts: 4
+    generate: {building: hkk_skalice, stretch: 1.1}
+    name_en: "Česká Skalice station building"
+    name_cs: "Nádražní budova Česká Skalice"
+    card: {name: "Česká Skalice", place: "Královéhradecký kraj", Part: "Station building"}
+    fields: {type: extension, level: 7, enables_pax: 1, intro_year: 1859}
+
+  - id: Building-Smirice
+    sprite: b-smirice
+    layouts: 4
+    generate: {building: hkk_smirice, stretch: 1.1}
+    name_en: "Smiřice station building"
+    name_cs: "Nádražní budova Smiřice"
+    card: {name: "Smiřice", place: "Královéhradecký kraj", Part: "Station building"}
+    fields: {type: extension, level: 6, enables_pax: 1, intro_year: 1863}
+
+  - id: Building-Rychnov
+    sprite: b-rychnov
+    layouts: 4
+    generate: {building: hkk_rychnov, stretch: 1.1}
+    name_en: "Rychnov nad Kněžnou station building"
+    name_cs: "Nádražní budova Rychnov nad Kněžnou"
+    card: {name: "Rychnov nad Kněžnou", place: "Královéhradecký kraj", Part: "Station building"}
+    fields: {type: extension, level: 7, enables_pax: 1, intro_year: 1893}
+
+  - id: Building-Hronov
+    sprite: b-hronov
+    layouts: 4
+    generate: {building: hkk_hronov, stretch: 1.1}
+    name_en: "Hronov station building"
+    name_cs: "Nádražní budova Hronov"
+    card: {name: "Hronov", place: "Královéhradecký kraj", Part: "Station building"}
+    fields: {type: extension, level: 7, enables_pax: 1, intro_year: 1875}
+
+  - id: Building-Horice
+    sprite: b-horice
+    layouts: 4
+    generate: {building: hkk_horice, stretch: 1.1}
+    name_en: "Hořice v Podkrkonoší station building"
+    name_cs: "Nádražní budova Hořice v Podkrkonoší"
+    card: {name: "Hořice v Podkrkonoší", place: "Královéhradecký kraj", Part: "Station building"}
+    fields: {type: extension, level: 7, enables_pax: 1, intro_year: 1882}
+
+  - id: Building-Broumov
+    sprite: b-broumov
+    layouts: 4
+    generate: {building: hkk_broumov, stretch: 1.1}
+    name_en: "Broumov station building"
+    name_cs: "Nádražní budova Broumov"
+    card: {name: "Broumov", place: "Královéhradecký kraj", Part: "Station building"}
+    fields: {type: extension, level: 7, enables_pax: 1, intro_year: 1875}
+
+  - id: Building-CervenyKostelec
+    sprite: b-kostelec
+    layouts: 4
+    generate: {building: hkk_kostelec, stretch: 1.1}
+    name_en: "Červený Kostelec station building"
+    name_cs: "Nádražní budova Červený Kostelec"
+    card: {name: "Červený Kostelec", place: "Královéhradecký kraj", Part: "Station building"}
+    fields: {type: extension, level: 7, enables_pax: 1, intro_year: 1910}
+
+  - id: Building-Starkoc
+    sprite: b-starkoc
+    layouts: 4
+    generate: {building: hkk_starkoc, stretch: 1.1}
+    name_en: "Starkoč station building"
+    name_cs: "Nádražní budova Starkoč"
+    card: {name: "Starkoč", place: "Královéhradecký kraj", Part: "Station building"}
+    fields: {type: extension, level: 6, enables_pax: 1, intro_year: 1875}
+
+  - id: Building-Hostinne
+    sprite: b-hostinne
+    layouts: 4
+    generate: {building: hkk_hostinne, stretch: 1.1}
+    name_en: "Hostinné station building"
+    name_cs: "Nádražní budova Hostinné"
+    card: {name: "Hostinné", place: "Královéhradecký kraj", Part: "Station building"}
+    fields: {type: extension, level: 7, enables_pax: 1, intro_year: 1870}
+
+  - id: Building-Adrspach
+    sprite: b-adrspach
+    layouts: 4
+    generate: {building: hkk_adrspach, stretch: 1.3}
+    name_en: "Adršpach station building"
+    name_cs: "Nádražní budova Adršpach"
+    card: {name: "Adršpach", place: "Královéhradecký kraj", Part: "Station building"}
+    fields: {type: extension, level: 4, enables_pax: 1, intro_year: 1875}
+
+  - id: Building-Rokytnice
+    sprite: b-rokytnice
+    layouts: 4
+    generate: {building: hkk_rokytnice, stretch: 1.3}
+    name_en: "Rokytnice v Orlických horách station building"
+    name_cs: "Nádražní budova Rokytnice v Orlických horách"
+    card: {name: "Rokytnice v Orlických horách", place: "Královéhradecký kraj", Part: "Station building"}
+    fields: {type: extension, level: 4, enables_pax: 1, intro_year: 1906}

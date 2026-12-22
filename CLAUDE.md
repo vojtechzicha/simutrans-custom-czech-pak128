@@ -635,6 +635,16 @@ A station whose every platform tile has a roof is wrong: real roofs end after a 
 - **Terminals and bus stations**: Pardubice Terminál A, B and Univerzita (`pointed_roof`), Česká Třebová, Chrudim (two), Litomyšl, Hlinsko, Heřmanův Městec, Polička, Svitavy with the ICOM building. Česká Třebová and Heřmanův Městec differ by side; `-P` above and `-L` below make the whole island. A roof over the far kerb that rises towards the road shows only its edge, so keep its rise small.
 - **Left out**: the 290 m footbridge of Pardubice hl.n. and the roof of Přelouč's island platform (no photo seen); the bus stations of Králíky, Lanškroun, Moravská Třebová and Ústí nad Orlicí (no free photo).
 
+### Královéhradecký kraj (`station-rail/hkk-nadrazi/`, `station-road/hkk-zastavky/`)
+
+`group: StationsHKK`, made on 2026-12-22 from the Hradec timetable session's list (`stations.md` in its registers folder) and Wikimedia Commons photographs. Platforms and bus stations are in `tools/stoprender/hkk.py`, buildings in `tools/buildingrender/stations_hkk.py`.
+
+- **Platforms** with their open partners: Hradec Králové hl.n. (the turquoise roofs, to be replaced by 2031), Jaroměř, Týniště nad Orlicí, Svoboda nad Úpou (the timber wave of the terminal).
+- **Buildings** in pieces: Hradec Králové hl.n. (Front, Tower, Wing, End), Trutnov, Náchod, Jaroměř, Jičín, Meziměstí; the order, seen from the street, is at the top of `station.yaml`. The hall of the Terminál HD in Hradec stands beside its road stops. Thirteen more are one tile each. `towers` (Ostroměř, Nový Bydžov, Česká Skalice), `long_house` (Hronov, Hořice, Broumov), `_trutnov` (also Hostinné) and `small_house` (Adršpach, Rokytnice) are one shape in several skins.
+- **Bus stations** (`-L` / `-P`): Hradec Králové Terminál HD and the stands before its main station, Trutnov, Jaroměř, Nová Paka, Svoboda nad Úpou, and `Bus-Svoboda-Arch`, the timber barrel over the lane. On the near kerb the back walls are low or clear, so the bus shows.
+- **Assumed, not seen**: the street side of Náchod, the colour of Meziměstí's pavilion after the repair, the roof of Hronov.
+- **Left out**: the bus stations of Náchod (no free photo of the arc of 2014), Dvůr Králové (being rebuilt) and Pec pod Sněžkou (no photo); Chlumec nad Cidlinou (to be rebuilt from 2027).
+
 ### Village stops of the IREDO area (`station-road/iredo-zastavky/`)
 
 `group: StationsIREDO` (`VZ-StationsIREDO-road.pak`), the ordinary stops of the Královéhradecký and Pardubický kraj, made on 2026-12-22 from the Hradec timetable session's list (`stations_regular_bus.md`, 200 stops looked at). `tools/stoprender/iredo_road.py` puts them together from parts, `village(sign, shelter, ground, across)`: the round sign of either kraj (`KHK` with the dark blue name band, `PAK` all white) alone in the verge or on paving, or with one of nine shelters; Hradec Králové's city stop (`DPMHK`); two older tube posts (`Old`). `-BS` has the shelter on the far kerb and only the sign on the other, as most villages do. To add a shelter write one function and one line in `SHELTERS`.
