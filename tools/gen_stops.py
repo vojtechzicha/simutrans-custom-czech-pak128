@@ -38,6 +38,7 @@ sys.path.insert(0, str(HERE / "stoprender"))
 import gen_platforms as gp  # noqa: E402
 import core  # noqa: E402
 import metro  # noqa: E402
+import metro_ug  # noqa: E402
 import bus  # noqa: E402
 import tram  # noqa: E402
 import rail  # noqa: E402
@@ -51,7 +52,7 @@ import stations_olk  # noqa: E402
 import stations_stc  # noqa: E402
 import stations_praha  # noqa: E402
 
-MODELS = {**metro.MODELS, **bus.MODELS, **tram.MODELS, **rail.MODELS, **brno.MODELS, **olk.MODELS, **stc.MODELS}
+MODELS = {**metro.MODELS, **metro_ug.MODELS, **bus.MODELS, **tram.MODELS, **rail.MODELS, **brno.MODELS, **olk.MODELS, **stc.MODELS}
 BUILDINGS = {**stations.MODELS, **stations_olk.MODELS, **stations_stc.MODELS, **stations_praha.MODELS}
 TILE = core.TILE
 KEY = core.KEY
@@ -85,7 +86,7 @@ def build_sheet(model, name, layouts=16, side=None, params=None):
     The cache is keyed by the full 4-bit layout either way."""
     sheet = Image.new("RGBA", (TILE * 8, TILE * 9), (*KEY, 0))
     cache = {}
-    for season in SEASONS:
+    for season in SEASONS[:1] if getattr(model, "underground", False) else SEASONS:
         for layout in range(layouts):
             full = layout
             if layouts == 8:
@@ -221,10 +222,10 @@ def vehicle_cell(spec, direction):
     return out
 
 
-def preview(model, cache, vspec, snow=False):
+def preview(model, cache, vspec, snow=False, island=None):
     """Two tracks x three tiles, side platforms or island as the model wants,
     in both orientations, a vehicle on the first track's middle tile."""
-    island = getattr(model, "island", False)
+    island = getattr(model, "island", False) if island is None else island
     W, H = TILE * 8, TILE * 4
     canvas = Image.new("RGBA", (W, H), (60, 60, 60, 255))
     for orient, ox in ((0, 0), (1, W // 2)):
@@ -345,11 +346,14 @@ def make(job):
     sheet.save(out / f"{name}.png", optimize=True)
     if prev:
         prev.mkdir(parents=True, exist_ok=True)
-        for snow in (False, True)[:len(SEASONS)]:
+        island = metro_ug.island(params["style"]) if "style" in params else None
+        if obj.get("layouts", 16) == 8 and not getattr(model, "road", False):     # -L / -P rail stops: the other side too
+            cache = build_sheet(model, name, 16, None, params)[1]
+        for snow in (False, True)[:1 if getattr(model, "underground", False) else len(SEASONS)]:
             if getattr(model, "road", False):
                 pv = preview_road(model, cache, vspec, gen.get("side", "L"), snow)
             else:
-                pv = preview(model, cache, vspec, snow)
+                pv = preview(model, cache, vspec, snow, island)
             pv.save(prev / f"{name}{'-snow' if snow else ''}.png")
     return out / f"{name}.png"
 

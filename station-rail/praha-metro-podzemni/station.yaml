@@ -1,0 +1,893 @@
+# Prague metro stations below ground, and the three above it that praha-metro does not have
+# (Hůrka, Lužiny, Vyšehrad): cutaway stops for the metro's tunnel tiles, tools/stoprender/metro_ug.py.
+#
+# One card a station (or a group of stations that look alike), each a pair like the native
+# Metro_CP_Z3 / _Z4: -L has the platform north or west of its track, -P south or east of it.
+#   island platform (all but the next line): -P on the north / west track, -L on the south / east one
+#   side platforms (Hlavní nádraží, Prosek, Vyšehrad): -L on the north / west track, -P on the other
+# With "By the mouse" in the Build window, point at the side of the track the platform should be on.
+# The pairs have 8 layouts, so they can be built over any other stop without taking it down first; a
+# 16-layout stop copies its side from the old stop beside it.
+#
+# capacity 257 on the half without the coloured wall: the game sorts stops by capacity, so the
+# Build window's card opens with the half that shows it.
+#
+# allow_underground 1: only below ground, so the cards show in the underground view (U) alone. Level 8 (256) is more than the native 160, which an
+# upgrade needs; Hůrka and Lužiny 10 (320), more than the SNFOS halls they replace. Zličín and others have daylight in reality; in the owner's game they are in tunnels.
+#
+# Rajská zahrada and Černý Most are praha-metro's halls again (metro.py) as such a pair: over the
+# stops that stand there in the owner's game the 16-layout object comes out with both halves facing
+# the same way, and one tile of Černý Most cannot be taken down. The other four halls build right.
+#
+# Sprites are generated: python tools/gen_stops.py station-rail/praha-metro-podzemni
+#                        [--only SPRITE] [--preview DIR]
+
+group: StationsPrahaMetro
+stretch: 1.8
+
+preview_vehicle: {sheet: ../../vehicle-rail/dpp/81_71m/sprites/sedocervena.png, row: 0, yoff: 4}
+
+objects:
+  - id: Dejvicka-L
+    sprite: dejvicka-l
+    layouts: 8
+    generate: {model: metro_ug, style: dejvicka, side: L}
+    name_en: "Metro station Dejvická (coloured ceramic staves), platform north or west of the track"
+    name_cs: "Stanice metra Dejvická (barevné keramické lamely), nástupiště na sever či západ od koleje"
+    card: {name: "Metro Dejvická", place: "Praha", Side: "Left side"}
+    fields: {level: 8, capacity: 257, enables_pax: 1, intro_year: 1978, allow_underground: 1}
+
+  - id: Dejvicka-P
+    sprite: dejvicka-p
+    layouts: 8
+    generate: {model: metro_ug, style: dejvicka, side: P}
+    name_en: "Metro station Dejvická (coloured ceramic staves), platform south or east of the track"
+    name_cs: "Stanice metra Dejvická (barevné keramické lamely), nástupiště na jih či východ od koleje"
+    card: {name: "Metro Dejvická", place: "Praha", Side: "Right side"}
+    fields: {level: 8, enables_pax: 1, intro_year: 1978, allow_underground: 1}
+
+  - id: Hradcanska-L
+    sprite: hradcanska-l
+    layouts: 8
+    generate: {model: metro_ug, style: hradcanska, side: L}
+    name_en: "Metro station Hradčanská (orange and gold aluminium), platform north or west of the track"
+    name_cs: "Stanice metra Hradčanská (oranžový a zlatý hliník), nástupiště na sever či západ od koleje"
+    card: {name: "Metro Hradčanská", place: "Praha", Side: "Left side"}
+    fields: {level: 8, capacity: 257, enables_pax: 1, intro_year: 1978, allow_underground: 1}
+
+  - id: Hradcanska-P
+    sprite: hradcanska-p
+    layouts: 8
+    generate: {model: metro_ug, style: hradcanska, side: P}
+    name_en: "Metro station Hradčanská (orange and gold aluminium), platform south or east of the track"
+    name_cs: "Stanice metra Hradčanská (oranžový a zlatý hliník), nástupiště na jih či východ od koleje"
+    card: {name: "Metro Hradčanská", place: "Praha", Side: "Right side"}
+    fields: {level: 8, enables_pax: 1, intro_year: 1978, allow_underground: 1}
+
+  - id: Malostranska-L
+    sprite: malostranska-l
+    layouts: 8
+    generate: {model: metro_ug, style: malostranska, side: L}
+    name_en: "Metro station Malostranská (green aluminium, dark stone), platform north or west of the track"
+    name_cs: "Stanice metra Malostranská (zelený hliník, tmavý kámen), nástupiště na sever či západ od koleje"
+    card: {name: "Metro Malostranská", place: "Praha", Side: "Left side"}
+    fields: {level: 8, capacity: 257, enables_pax: 1, intro_year: 1978, allow_underground: 1}
+
+  - id: Malostranska-P
+    sprite: malostranska-p
+    layouts: 8
+    generate: {model: metro_ug, style: malostranska, side: P}
+    name_en: "Metro station Malostranská (green aluminium, dark stone), platform south or east of the track"
+    name_cs: "Stanice metra Malostranská (zelený hliník, tmavý kámen), nástupiště na jih či východ od koleje"
+    card: {name: "Metro Malostranská", place: "Praha", Side: "Right side"}
+    fields: {level: 8, enables_pax: 1, intro_year: 1978, allow_underground: 1}
+
+  - id: Staromestska-L
+    sprite: staromestska-l
+    layouts: 8
+    generate: {model: metro_ug, style: staromestska, side: L}
+    name_en: "Metro station Staroměstská (red aluminium, white stone), platform north or west of the track"
+    name_cs: "Stanice metra Staroměstská (červený hliník, bílý kámen), nástupiště na sever či západ od koleje"
+    card: {name: "Metro Staroměstská", place: "Praha", Side: "Left side"}
+    fields: {level: 8, capacity: 257, enables_pax: 1, intro_year: 1978, allow_underground: 1}
+
+  - id: Staromestska-P
+    sprite: staromestska-p
+    layouts: 8
+    generate: {model: metro_ug, style: staromestska, side: P}
+    name_en: "Metro station Staroměstská (red aluminium, white stone), platform south or east of the track"
+    name_cs: "Stanice metra Staroměstská (červený hliník, bílý kámen), nástupiště na jih či východ od koleje"
+    card: {name: "Metro Staroměstská", place: "Praha", Side: "Right side"}
+    fields: {level: 8, enables_pax: 1, intro_year: 1978, allow_underground: 1}
+
+  - id: MustekA-L
+    sprite: mustek_a-l
+    layouts: 8
+    generate: {model: metro_ug, style: mustek_a, side: L}
+    name_en: "Metro station Můstek, line A (yellow aluminium, brown columns), platform north or west of the track"
+    name_cs: "Stanice metra Můstek, linka A (žlutý hliník, hnědé sloupy), nástupiště na sever či západ od koleje"
+    card: {name: "Metro Můstek A", place: "Praha", Side: "Left side"}
+    fields: {level: 8, capacity: 257, enables_pax: 1, intro_year: 1978, allow_underground: 1}
+
+  - id: MustekA-P
+    sprite: mustek_a-p
+    layouts: 8
+    generate: {model: metro_ug, style: mustek_a, side: P}
+    name_en: "Metro station Můstek, line A (yellow aluminium, brown columns), platform south or east of the track"
+    name_cs: "Stanice metra Můstek, linka A (žlutý hliník, hnědé sloupy), nástupiště na jih či východ od koleje"
+    card: {name: "Metro Můstek A", place: "Praha", Side: "Right side"}
+    fields: {level: 8, enables_pax: 1, intro_year: 1978, allow_underground: 1}
+
+  - id: MuzeumA-L
+    sprite: muzeum_a-l
+    layouts: 8
+    generate: {model: metro_ug, style: muzeum_a, side: L}
+    name_en: "Metro station Muzeum, line A (brown aluminium, marble), platform north or west of the track"
+    name_cs: "Stanice metra Muzeum, linka A (hnědý hliník, mramor), nástupiště na sever či západ od koleje"
+    card: {name: "Metro Muzeum A", place: "Praha", Side: "Left side"}
+    fields: {level: 8, capacity: 257, enables_pax: 1, intro_year: 1978, allow_underground: 1}
+
+  - id: MuzeumA-P
+    sprite: muzeum_a-p
+    layouts: 8
+    generate: {model: metro_ug, style: muzeum_a, side: P}
+    name_en: "Metro station Muzeum, line A (brown aluminium, marble), platform south or east of the track"
+    name_cs: "Stanice metra Muzeum, linka A (hnědý hliník, mramor), nástupiště na jih či východ od koleje"
+    card: {name: "Metro Muzeum A", place: "Praha", Side: "Right side"}
+    fields: {level: 8, enables_pax: 1, intro_year: 1978, allow_underground: 1}
+
+  - id: NamestiMiru-L
+    sprite: namesti_miru-l
+    layouts: 8
+    generate: {model: metro_ug, style: namesti_miru, side: L}
+    name_en: "Metro station Náměstí Míru (blue aluminium, dark pylons), platform north or west of the track"
+    name_cs: "Stanice metra Náměstí Míru (modrý hliník, tmavé pilíře), nástupiště na sever či západ od koleje"
+    card: {name: "Metro Náměstí Míru", place: "Praha", Side: "Left side"}
+    fields: {level: 8, capacity: 257, enables_pax: 1, intro_year: 1978, allow_underground: 1}
+
+  - id: NamestiMiru-P
+    sprite: namesti_miru-p
+    layouts: 8
+    generate: {model: metro_ug, style: namesti_miru, side: P}
+    name_en: "Metro station Náměstí Míru (blue aluminium, dark pylons), platform south or east of the track"
+    name_cs: "Stanice metra Náměstí Míru (modrý hliník, tmavé pilíře), nástupiště na jih či východ od koleje"
+    card: {name: "Metro Náměstí Míru", place: "Praha", Side: "Right side"}
+    fields: {level: 8, enables_pax: 1, intro_year: 1978, allow_underground: 1}
+
+  - id: JirihoZPodebrad-L
+    sprite: jiriho_z_podebrad-l
+    layouts: 8
+    generate: {model: metro_ug, style: jiriho_z_podebrad, side: L}
+    name_en: "Metro station Jiřího z Poděbrad (turquoise aluminium, sandstone), platform north or west of the track"
+    name_cs: "Stanice metra Jiřího z Poděbrad (tyrkysový hliník, pískovec), nástupiště na sever či západ od koleje"
+    card: {name: "Metro Jiřího z Poděbrad", place: "Praha", Side: "Left side"}
+    fields: {level: 8, capacity: 257, enables_pax: 1, intro_year: 1980, allow_underground: 1}
+
+  - id: JirihoZPodebrad-P
+    sprite: jiriho_z_podebrad-p
+    layouts: 8
+    generate: {model: metro_ug, style: jiriho_z_podebrad, side: P}
+    name_en: "Metro station Jiřího z Poděbrad (turquoise aluminium, sandstone), platform south or east of the track"
+    name_cs: "Stanice metra Jiřího z Poděbrad (tyrkysový hliník, pískovec), nástupiště na jih či východ od koleje"
+    card: {name: "Metro Jiřího z Poděbrad", place: "Praha", Side: "Right side"}
+    fields: {level: 8, enables_pax: 1, intro_year: 1980, allow_underground: 1}
+
+  - id: Flora-L
+    sprite: flora-l
+    layouts: 8
+    generate: {model: metro_ug, style: flora, side: L}
+    name_en: "Metro station Flora (wine-red aluminium, grey stone), platform north or west of the track"
+    name_cs: "Stanice metra Flora (vínový hliník, šedý kámen), nástupiště na sever či západ od koleje"
+    card: {name: "Metro Flora", place: "Praha", Side: "Left side"}
+    fields: {level: 8, capacity: 257, enables_pax: 1, intro_year: 1980, allow_underground: 1}
+
+  - id: Flora-P
+    sprite: flora-p
+    layouts: 8
+    generate: {model: metro_ug, style: flora, side: P}
+    name_en: "Metro station Flora (wine-red aluminium, grey stone), platform south or east of the track"
+    name_cs: "Stanice metra Flora (vínový hliník, šedý kámen), nástupiště na jih či východ od koleje"
+    card: {name: "Metro Flora", place: "Praha", Side: "Right side"}
+    fields: {level: 8, enables_pax: 1, intro_year: 1980, allow_underground: 1}
+
+  - id: Zelivskeho-L
+    sprite: zelivskeho-l
+    layouts: 8
+    generate: {model: metro_ug, style: zelivskeho, side: L}
+    name_en: "Metro station Želivského (copper-brown aluminium), platform north or west of the track"
+    name_cs: "Stanice metra Želivského (měděně hnědý hliník), nástupiště na sever či západ od koleje"
+    card: {name: "Metro Želivského", place: "Praha", Side: "Left side"}
+    fields: {level: 8, capacity: 257, enables_pax: 1, intro_year: 1980, allow_underground: 1}
+
+  - id: Zelivskeho-P
+    sprite: zelivskeho-p
+    layouts: 8
+    generate: {model: metro_ug, style: zelivskeho, side: P}
+    name_en: "Metro station Želivského (copper-brown aluminium), platform south or east of the track"
+    name_cs: "Stanice metra Želivského (měděně hnědý hliník), nástupiště na jih či východ od koleje"
+    card: {name: "Metro Želivského", place: "Praha", Side: "Right side"}
+    fields: {level: 8, enables_pax: 1, intro_year: 1980, allow_underground: 1}
+
+  - id: Strasnicka-L
+    sprite: strasnicka-l
+    layouts: 8
+    generate: {model: metro_ug, style: strasnicka, side: L}
+    name_en: "Metro station Strašnická (dark brown ceramic staves), platform north or west of the track"
+    name_cs: "Stanice metra Strašnická (tmavě hnědé keramické lamely), nástupiště na sever či západ od koleje"
+    card: {name: "Metro Strašnická", place: "Praha", Side: "Left side"}
+    fields: {level: 8, capacity: 257, enables_pax: 1, intro_year: 1987, allow_underground: 1}
+
+  - id: Strasnicka-P
+    sprite: strasnicka-p
+    layouts: 8
+    generate: {model: metro_ug, style: strasnicka, side: P}
+    name_en: "Metro station Strašnická (dark brown ceramic staves), platform south or east of the track"
+    name_cs: "Stanice metra Strašnická (tmavě hnědé keramické lamely), nástupiště na jih či východ od koleje"
+    card: {name: "Metro Strašnická", place: "Praha", Side: "Right side"}
+    fields: {level: 8, enables_pax: 1, intro_year: 1987, allow_underground: 1}
+
+  - id: Skalka-L
+    sprite: skalka-l
+    layouts: 8
+    generate: {model: metro_ug, style: skalka, side: L}
+    name_en: "Metro station Skalka (white, blue and brown staves, steel columns), platform north or west of the track"
+    name_cs: "Stanice metra Skalka (bílé, modré a hnědé lamely, ocelové sloupy), nástupiště na sever či západ od koleje"
+    card: {name: "Metro Skalka", place: "Praha", Side: "Left side"}
+    fields: {level: 8, capacity: 257, enables_pax: 1, intro_year: 1990, allow_underground: 1}
+
+  - id: Skalka-P
+    sprite: skalka-p
+    layouts: 8
+    generate: {model: metro_ug, style: skalka, side: P}
+    name_en: "Metro station Skalka (white, blue and brown staves, steel columns), platform south or east of the track"
+    name_cs: "Stanice metra Skalka (bílé, modré a hnědé lamely, ocelové sloupy), nástupiště na jih či východ od koleje"
+    card: {name: "Metro Skalka", place: "Praha", Side: "Right side"}
+    fields: {level: 8, enables_pax: 1, intro_year: 1990, allow_underground: 1}
+
+  - id: Veleslavin-L
+    sprite: veleslavin-l
+    layouts: 8
+    generate: {model: metro_ug, style: veleslavin, side: L}
+    name_en: "Metro station Nádraží Veleslavín (red panels, steel columns), platform north or west of the track"
+    name_cs: "Stanice metra Nádraží Veleslavín (červené panely, ocelové sloupy), nástupiště na sever či západ od koleje"
+    card: {name: "Metro Nádraží Veleslavín", place: "Praha", Side: "Left side"}
+    fields: {level: 8, capacity: 257, enables_pax: 1, intro_year: 2015, allow_underground: 1}
+
+  - id: Veleslavin-P
+    sprite: veleslavin-p
+    layouts: 8
+    generate: {model: metro_ug, style: veleslavin, side: P}
+    name_en: "Metro station Nádraží Veleslavín (red panels, steel columns), platform south or east of the track"
+    name_cs: "Stanice metra Nádraží Veleslavín (červené panely, ocelové sloupy), nástupiště na jih či východ od koleje"
+    card: {name: "Metro Nádraží Veleslavín", place: "Praha", Side: "Right side"}
+    fields: {level: 8, enables_pax: 1, intro_year: 2015, allow_underground: 1}
+
+  - id: Petriny-L
+    sprite: petriny-l
+    layouts: 8
+    generate: {model: metro_ug, style: petriny, side: L}
+    name_en: "Metro stations Petřiny and Bořislavka (one wide vault, red panels), platform north or west of the track"
+    name_cs: "Stanice metra Petřiny a Bořislavka (jedna široká klenba, červené panely), nástupiště na sever či západ od koleje"
+    card: {name: "Metro Petřiny, Bořislavka", place: "Praha", Side: "Left side"}
+    fields: {level: 8, capacity: 257, enables_pax: 1, intro_year: 2015, allow_underground: 1}
+
+  - id: Petriny-P
+    sprite: petriny-p
+    layouts: 8
+    generate: {model: metro_ug, style: petriny, side: P}
+    name_en: "Metro stations Petřiny and Bořislavka (one wide vault, red panels), platform south or east of the track"
+    name_cs: "Stanice metra Petřiny a Bořislavka (jedna široká klenba, červené panely), nástupiště na jih či východ od koleje"
+    card: {name: "Metro Petřiny, Bořislavka", place: "Praha", Side: "Right side"}
+    fields: {level: 8, enables_pax: 1, intro_year: 2015, allow_underground: 1}
+
+  - id: Andel-L
+    sprite: andel-l
+    layouts: 8
+    generate: {model: metro_ug, style: andel, side: L}
+    name_en: "Metro station Anděl (white marble, red stone), platform north or west of the track"
+    name_cs: "Stanice metra Anděl (bílý mramor, červený kámen), nástupiště na sever či západ od koleje"
+    card: {name: "Metro Anděl", place: "Praha", Side: "Left side"}
+    fields: {level: 8, capacity: 257, enables_pax: 1, intro_year: 1985, allow_underground: 1}
+
+  - id: Andel-P
+    sprite: andel-p
+    layouts: 8
+    generate: {model: metro_ug, style: andel, side: P}
+    name_en: "Metro station Anděl (white marble, red stone), platform south or east of the track"
+    name_cs: "Stanice metra Anděl (bílý mramor, červený kámen), nástupiště na jih či východ od koleje"
+    card: {name: "Metro Anděl", place: "Praha", Side: "Right side"}
+    fields: {level: 8, enables_pax: 1, intro_year: 1985, allow_underground: 1}
+
+  - id: KarlovoNamesti-L
+    sprite: karlovo_namesti-l
+    layouts: 8
+    generate: {model: metro_ug, style: karlovo_namesti, side: L}
+    name_en: "Metro station Karlovo náměstí (pressed glass), platform north or west of the track"
+    name_cs: "Stanice metra Karlovo náměstí (lisované sklo), nástupiště na sever či západ od koleje"
+    card: {name: "Metro Karlovo náměstí", place: "Praha", Side: "Left side"}
+    fields: {level: 8, capacity: 257, enables_pax: 1, intro_year: 1985, allow_underground: 1}
+
+  - id: KarlovoNamesti-P
+    sprite: karlovo_namesti-p
+    layouts: 8
+    generate: {model: metro_ug, style: karlovo_namesti, side: P}
+    name_en: "Metro station Karlovo náměstí (pressed glass), platform south or east of the track"
+    name_cs: "Stanice metra Karlovo náměstí (lisované sklo), nástupiště na jih či východ od koleje"
+    card: {name: "Metro Karlovo náměstí", place: "Praha", Side: "Right side"}
+    fields: {level: 8, enables_pax: 1, intro_year: 1985, allow_underground: 1}
+
+  - id: NarodniTrida-L
+    sprite: narodni_trida-l
+    layouts: 8
+    generate: {model: metro_ug, style: narodni_trida, side: L}
+    name_en: "Metro station Národní třída (yellow glass), platform north or west of the track"
+    name_cs: "Stanice metra Národní třída (žluté sklo), nástupiště na sever či západ od koleje"
+    card: {name: "Metro Národní třída", place: "Praha", Side: "Left side"}
+    fields: {level: 8, capacity: 257, enables_pax: 1, intro_year: 1985, allow_underground: 1}
+
+  - id: NarodniTrida-P
+    sprite: narodni_trida-p
+    layouts: 8
+    generate: {model: metro_ug, style: narodni_trida, side: P}
+    name_en: "Metro station Národní třída (yellow glass), platform south or east of the track"
+    name_cs: "Stanice metra Národní třída (žluté sklo), nástupiště na jih či východ od koleje"
+    card: {name: "Metro Národní třída", place: "Praha", Side: "Right side"}
+    fields: {level: 8, enables_pax: 1, intro_year: 1985, allow_underground: 1}
+
+  - id: MustekB-L
+    sprite: mustek_b-l
+    layouts: 8
+    generate: {model: metro_ug, style: mustek_b, side: L}
+    name_en: "Metro station Můstek, line B (beige ceramic columns), platform north or west of the track"
+    name_cs: "Stanice metra Můstek, linka B (béžové keramické sloupy), nástupiště na sever či západ od koleje"
+    card: {name: "Metro Můstek B", place: "Praha", Side: "Left side"}
+    fields: {level: 8, capacity: 257, enables_pax: 1, intro_year: 1985, allow_underground: 1}
+
+  - id: MustekB-P
+    sprite: mustek_b-p
+    layouts: 8
+    generate: {model: metro_ug, style: mustek_b, side: P}
+    name_en: "Metro station Můstek, line B (beige ceramic columns), platform south or east of the track"
+    name_cs: "Stanice metra Můstek, linka B (béžové keramické sloupy), nástupiště na jih či východ od koleje"
+    card: {name: "Metro Můstek B", place: "Praha", Side: "Right side"}
+    fields: {level: 8, enables_pax: 1, intro_year: 1985, allow_underground: 1}
+
+  - id: FlorencB-L
+    sprite: florenc_b-l
+    layouts: 8
+    generate: {model: metro_ug, style: florenc_b, side: L}
+    name_en: "Metro station Florenc, line B (brown ceramic tiles, columns), platform north or west of the track"
+    name_cs: "Stanice metra Florenc, linka B (hnědé keramické obklady, sloupy), nástupiště na sever či západ od koleje"
+    card: {name: "Metro Florenc B", place: "Praha", Side: "Left side"}
+    fields: {level: 8, capacity: 257, enables_pax: 1, intro_year: 1985, allow_underground: 1}
+
+  - id: FlorencB-P
+    sprite: florenc_b-p
+    layouts: 8
+    generate: {model: metro_ug, style: florenc_b, side: P}
+    name_en: "Metro station Florenc, line B (brown ceramic tiles, columns), platform south or east of the track"
+    name_cs: "Stanice metra Florenc, linka B (hnědé keramické obklady, sloupy), nástupiště na jih či východ od koleje"
+    card: {name: "Metro Florenc B", place: "Praha", Side: "Right side"}
+    fields: {level: 8, enables_pax: 1, intro_year: 1985, allow_underground: 1}
+
+  - id: NamestiRepubliky-L
+    sprite: namesti_republiky-l
+    layouts: 8
+    generate: {model: metro_ug, style: namesti_republiky, side: L}
+    name_en: "Metro station Náměstí Republiky (brown glass lenses), platform north or west of the track"
+    name_cs: "Stanice metra Náměstí Republiky (hnědé skleněné čočky), nástupiště na sever či západ od koleje"
+    card: {name: "Metro Náměstí Republiky", place: "Praha", Side: "Left side"}
+    fields: {level: 8, capacity: 257, enables_pax: 1, intro_year: 1985, allow_underground: 1}
+
+  - id: NamestiRepubliky-P
+    sprite: namesti_republiky-p
+    layouts: 8
+    generate: {model: metro_ug, style: namesti_republiky, side: P}
+    name_en: "Metro station Náměstí Republiky (brown glass lenses), platform south or east of the track"
+    name_cs: "Stanice metra Náměstí Republiky (hnědé skleněné čočky), nástupiště na jih či východ od koleje"
+    card: {name: "Metro Náměstí Republiky", place: "Praha", Side: "Right side"}
+    fields: {level: 8, enables_pax: 1, intro_year: 1985, allow_underground: 1}
+
+  - id: SmichovskeNadrazi-L
+    sprite: smichovske_nadrazi-l
+    layouts: 8
+    generate: {model: metro_ug, style: smichovske_nadrazi, side: L}
+    name_en: "Metro station Smíchovské nádraží (high hall with a gallery), platform north or west of the track"
+    name_cs: "Stanice metra Smíchovské nádraží (vysoká hala s ochozem), nástupiště na sever či západ od koleje"
+    card: {name: "Metro Smíchovské nádraží", place: "Praha", Side: "Left side"}
+    fields: {level: 8, capacity: 257, enables_pax: 1, intro_year: 1985, allow_underground: 1}
+
+  - id: SmichovskeNadrazi-P
+    sprite: smichovske_nadrazi-p
+    layouts: 8
+    generate: {model: metro_ug, style: smichovske_nadrazi, side: P}
+    name_en: "Metro station Smíchovské nádraží (high hall with a gallery), platform south or east of the track"
+    name_cs: "Stanice metra Smíchovské nádraží (vysoká hala s ochozem), nástupiště na jih či východ od koleje"
+    card: {name: "Metro Smíchovské nádraží", place: "Praha", Side: "Right side"}
+    fields: {level: 8, enables_pax: 1, intro_year: 1985, allow_underground: 1}
+
+  - id: Radlicka-L
+    sprite: radlicka-l
+    layouts: 8
+    generate: {model: metro_ug, style: radlicka, side: L}
+    name_en: "Metro station Radlická (green glass, golden ceiling), platform north or west of the track"
+    name_cs: "Stanice metra Radlická (zelené sklo, zlatý strop), nástupiště na sever či západ od koleje"
+    card: {name: "Metro Radlická", place: "Praha", Side: "Left side"}
+    fields: {level: 8, capacity: 257, enables_pax: 1, intro_year: 1988, allow_underground: 1}
+
+  - id: Radlicka-P
+    sprite: radlicka-p
+    layouts: 8
+    generate: {model: metro_ug, style: radlicka, side: P}
+    name_en: "Metro station Radlická (green glass, golden ceiling), platform south or east of the track"
+    name_cs: "Stanice metra Radlická (zelené sklo, zlatý strop), nástupiště na jih či východ od koleje"
+    card: {name: "Metro Radlická", place: "Praha", Side: "Right side"}
+    fields: {level: 8, enables_pax: 1, intro_year: 1988, allow_underground: 1}
+
+  - id: Jinonice-L
+    sprite: jinonice-l
+    layouts: 8
+    generate: {model: metro_ug, style: jinonice, side: L}
+    name_en: "Metro station Jinonice (dark ribbed glass, yellow edges), platform north or west of the track"
+    name_cs: "Stanice metra Jinonice (tmavé žebrované sklo, žluté hrany), nástupiště na sever či západ od koleje"
+    card: {name: "Metro Jinonice", place: "Praha", Side: "Left side"}
+    fields: {level: 8, capacity: 257, enables_pax: 1, intro_year: 1988, allow_underground: 1}
+
+  - id: Jinonice-P
+    sprite: jinonice-p
+    layouts: 8
+    generate: {model: metro_ug, style: jinonice, side: P}
+    name_en: "Metro station Jinonice (dark ribbed glass, yellow edges), platform south or east of the track"
+    name_cs: "Stanice metra Jinonice (tmavé žebrované sklo, žluté hrany), nástupiště na jih či východ od koleje"
+    card: {name: "Metro Jinonice", place: "Praha", Side: "Right side"}
+    fields: {level: 8, enables_pax: 1, intro_year: 1988, allow_underground: 1}
+
+  - id: NoveButovice-L
+    sprite: nove_butovice-l
+    layouts: 8
+    generate: {model: metro_ug, style: nove_butovice, side: L}
+    name_en: "Metro station Nové Butovice (brown ceramic, orange light), platform north or west of the track"
+    name_cs: "Stanice metra Nové Butovice (hnědá keramika, oranžové světlo), nástupiště na sever či západ od koleje"
+    card: {name: "Metro Nové Butovice", place: "Praha", Side: "Left side"}
+    fields: {level: 8, capacity: 257, enables_pax: 1, intro_year: 1988, allow_underground: 1}
+
+  - id: NoveButovice-P
+    sprite: nove_butovice-p
+    layouts: 8
+    generate: {model: metro_ug, style: nove_butovice, side: P}
+    name_en: "Metro station Nové Butovice (brown ceramic, orange light), platform south or east of the track"
+    name_cs: "Stanice metra Nové Butovice (hnědá keramika, oranžové světlo), nástupiště na jih či východ od koleje"
+    card: {name: "Metro Nové Butovice", place: "Praha", Side: "Right side"}
+    fields: {level: 8, enables_pax: 1, intro_year: 1988, allow_underground: 1}
+
+  - id: Krizikova-L
+    sprite: krizikova-l
+    layouts: 8
+    generate: {model: metro_ug, style: krizikova, side: L}
+    name_en: "Metro station Křižíkova (dark red glass), platform north or west of the track"
+    name_cs: "Stanice metra Křižíkova (tmavě červené sklo), nástupiště na sever či západ od koleje"
+    card: {name: "Metro Křižíkova", place: "Praha", Side: "Left side"}
+    fields: {level: 8, capacity: 257, enables_pax: 1, intro_year: 1990, allow_underground: 1}
+
+  - id: Krizikova-P
+    sprite: krizikova-p
+    layouts: 8
+    generate: {model: metro_ug, style: krizikova, side: P}
+    name_en: "Metro station Křižíkova (dark red glass), platform south or east of the track"
+    name_cs: "Stanice metra Křižíkova (tmavě červené sklo), nástupiště na jih či východ od koleje"
+    card: {name: "Metro Křižíkova", place: "Praha", Side: "Right side"}
+    fields: {level: 8, enables_pax: 1, intro_year: 1990, allow_underground: 1}
+
+  - id: Invalidovna-L
+    sprite: invalidovna-l
+    layouts: 8
+    generate: {model: metro_ug, style: invalidovna, side: L}
+    name_en: "Metro station Invalidovna (pearl-white glass), platform north or west of the track"
+    name_cs: "Stanice metra Invalidovna (perleťově bílé sklo), nástupiště na sever či západ od koleje"
+    card: {name: "Metro Invalidovna", place: "Praha", Side: "Left side"}
+    fields: {level: 8, capacity: 257, enables_pax: 1, intro_year: 1990, allow_underground: 1}
+
+  - id: Invalidovna-P
+    sprite: invalidovna-p
+    layouts: 8
+    generate: {model: metro_ug, style: invalidovna, side: P}
+    name_en: "Metro station Invalidovna (pearl-white glass), platform south or east of the track"
+    name_cs: "Stanice metra Invalidovna (perleťově bílé sklo), nástupiště na jih či východ od koleje"
+    card: {name: "Metro Invalidovna", place: "Praha", Side: "Right side"}
+    fields: {level: 8, enables_pax: 1, intro_year: 1990, allow_underground: 1}
+
+  - id: Palmovka-L
+    sprite: palmovka-l
+    layouts: 8
+    generate: {model: metro_ug, style: palmovka, side: L}
+    name_en: "Metro station Palmovka (white glass hall, red stripes), platform north or west of the track"
+    name_cs: "Stanice metra Palmovka (hala s bílým sklem a červenými pruhy), nástupiště na sever či západ od koleje"
+    card: {name: "Metro Palmovka", place: "Praha", Side: "Left side"}
+    fields: {level: 8, capacity: 257, enables_pax: 1, intro_year: 1990, allow_underground: 1}
+
+  - id: Palmovka-P
+    sprite: palmovka-p
+    layouts: 8
+    generate: {model: metro_ug, style: palmovka, side: P}
+    name_en: "Metro station Palmovka (white glass hall, red stripes), platform south or east of the track"
+    name_cs: "Stanice metra Palmovka (hala s bílým sklem a červenými pruhy), nástupiště na jih či východ od koleje"
+    card: {name: "Metro Palmovka", place: "Praha", Side: "Right side"}
+    fields: {level: 8, enables_pax: 1, intro_year: 1990, allow_underground: 1}
+
+  - id: Ceskomoravska-L
+    sprite: ceskomoravska-l
+    layouts: 8
+    generate: {model: metro_ug, style: ceskomoravska, side: L}
+    name_en: "Metro station Českomoravská (black glass and steel), platform north or west of the track"
+    name_cs: "Stanice metra Českomoravská (černé sklo a ocel), nástupiště na sever či západ od koleje"
+    card: {name: "Metro Českomoravská", place: "Praha", Side: "Left side"}
+    fields: {level: 8, capacity: 257, enables_pax: 1, intro_year: 2026, allow_underground: 1}
+
+  - id: Ceskomoravska-P
+    sprite: ceskomoravska-p
+    layouts: 8
+    generate: {model: metro_ug, style: ceskomoravska, side: P}
+    name_en: "Metro station Českomoravská (black glass and steel), platform south or east of the track"
+    name_cs: "Stanice metra Českomoravská (černé sklo a ocel), nástupiště na jih či východ od koleje"
+    card: {name: "Metro Českomoravská", place: "Praha", Side: "Right side"}
+    fields: {level: 8, enables_pax: 1, intro_year: 2026, allow_underground: 1}
+
+  - id: Vysocanska-L
+    sprite: vysocanska-l
+    layouts: 8
+    generate: {model: metro_ug, style: vysocanska, side: L}
+    name_en: "Metro stations Vysočanská and Kolbenova (blue panels), platform north or west of the track"
+    name_cs: "Stanice metra Vysočanská a Kolbenova (modré panely), nástupiště na sever či západ od koleje"
+    card: {name: "Metro Vysočanská, Kolbenova", place: "Praha", Side: "Left side"}
+    fields: {level: 8, capacity: 257, enables_pax: 1, intro_year: 1998, allow_underground: 1}
+
+  - id: Vysocanska-P
+    sprite: vysocanska-p
+    layouts: 8
+    generate: {model: metro_ug, style: vysocanska, side: P}
+    name_en: "Metro stations Vysočanská and Kolbenova (blue panels), platform south or east of the track"
+    name_cs: "Stanice metra Vysočanská a Kolbenova (modré panely), nástupiště na jih či východ od koleje"
+    card: {name: "Metro Vysočanská, Kolbenova", place: "Praha", Side: "Right side"}
+    fields: {level: 8, enables_pax: 1, intro_year: 1998, allow_underground: 1}
+
+  - id: Hloubetin-L
+    sprite: hloubetin-l
+    layouts: 8
+    generate: {model: metro_ug, style: hloubetin, side: L}
+    name_en: "Metro station Hloubětín (blue, green and yellow enamel), platform north or west of the track"
+    name_cs: "Stanice metra Hloubětín (modrý, zelený a žlutý smalt), nástupiště na sever či západ od koleje"
+    card: {name: "Metro Hloubětín", place: "Praha", Side: "Left side"}
+    fields: {level: 8, capacity: 257, enables_pax: 1, intro_year: 1999, allow_underground: 1}
+
+  - id: Hloubetin-P
+    sprite: hloubetin-p
+    layouts: 8
+    generate: {model: metro_ug, style: hloubetin, side: P}
+    name_en: "Metro station Hloubětín (blue, green and yellow enamel), platform south or east of the track"
+    name_cs: "Stanice metra Hloubětín (modrý, zelený a žlutý smalt), nástupiště na jih či východ od koleje"
+    card: {name: "Metro Hloubětín", place: "Praha", Side: "Right side"}
+    fields: {level: 8, enables_pax: 1, intro_year: 1999, allow_underground: 1}
+
+  - id: Stodulky-L
+    sprite: stodulky-l
+    layouts: 8
+    generate: {model: metro_ug, style: stodulky, side: L}
+    name_en: "Metro station Stodůlky (dark blue columns), platform north or west of the track"
+    name_cs: "Stanice metra Stodůlky (tmavě modré sloupy), nástupiště na sever či západ od koleje"
+    card: {name: "Metro Stodůlky", place: "Praha", Side: "Left side"}
+    fields: {level: 8, capacity: 257, enables_pax: 1, intro_year: 1994, allow_underground: 1}
+
+  - id: Stodulky-P
+    sprite: stodulky-p
+    layouts: 8
+    generate: {model: metro_ug, style: stodulky, side: P}
+    name_en: "Metro station Stodůlky (dark blue columns), platform south or east of the track"
+    name_cs: "Stanice metra Stodůlky (tmavě modré sloupy), nástupiště na jih či východ od koleje"
+    card: {name: "Metro Stodůlky", place: "Praha", Side: "Right side"}
+    fields: {level: 8, enables_pax: 1, intro_year: 1994, allow_underground: 1}
+
+  - id: Zlicin-L
+    sprite: zlicin-l
+    layouts: 8
+    generate: {model: metro_ug, style: zlicin, side: L}
+    name_en: "Metro station Zličín (purple columns, brick and windows), platform north or west of the track"
+    name_cs: "Stanice metra Zličín (fialové sloupy, cihly a okna), nástupiště na sever či západ od koleje"
+    card: {name: "Metro Zličín", place: "Praha", Side: "Left side"}
+    fields: {level: 8, capacity: 257, enables_pax: 1, intro_year: 1994, allow_underground: 1}
+
+  - id: Zlicin-P
+    sprite: zlicin-p
+    layouts: 8
+    generate: {model: metro_ug, style: zlicin, side: P}
+    name_en: "Metro station Zličín (purple columns, brick and windows), platform south or east of the track"
+    name_cs: "Stanice metra Zličín (fialové sloupy, cihly a okna), nástupiště na jih či východ od koleje"
+    card: {name: "Metro Zličín", place: "Praha", Side: "Right side"}
+    fields: {level: 8, enables_pax: 1, intro_year: 1994, allow_underground: 1}
+
+  - id: MramorovaHala-L
+    sprite: mramor-l
+    layouts: 8
+    generate: {model: metro_ug, style: mramor, side: L}
+    name_en: "Metro stations Muzeum C, Florenc C, Pražského povstání, Budějovická, Háje (marble hall), platform north or west of the track"
+    name_cs: "Stanice metra Muzeum C, Florenc C, Pražského povstání, Budějovická, Háje (mramorová hala), nástupiště na sever či západ od koleje"
+    card: {name: "Metro, marble hall", place: "Praha", Side: "Left side"}
+    fields: {level: 8, capacity: 257, enables_pax: 1, intro_year: 1974, allow_underground: 1}
+
+  - id: MramorovaHala-P
+    sprite: mramor-p
+    layouts: 8
+    generate: {model: metro_ug, style: mramor, side: P}
+    name_en: "Metro stations Muzeum C, Florenc C, Pražského povstání, Budějovická, Háje (marble hall), platform south or east of the track"
+    name_cs: "Stanice metra Muzeum C, Florenc C, Pražského povstání, Budějovická, Háje (mramorová hala), nástupiště na jih či východ od koleje"
+    card: {name: "Metro, marble hall", place: "Praha", Side: "Right side"}
+    fields: {level: 8, enables_pax: 1, intro_year: 1974, allow_underground: 1}
+
+  - id: Kacerov-L
+    sprite: kacerov-l
+    layouts: 8
+    generate: {model: metro_ug, style: kacerov, side: L}
+    name_en: "Metro station Kačerov (white marble columns), platform north or west of the track"
+    name_cs: "Stanice metra Kačerov (bílé mramorové sloupy), nástupiště na sever či západ od koleje"
+    card: {name: "Metro Kačerov", place: "Praha", Side: "Left side"}
+    fields: {level: 8, capacity: 257, enables_pax: 1, intro_year: 1974, allow_underground: 1}
+
+  - id: Kacerov-P
+    sprite: kacerov-p
+    layouts: 8
+    generate: {model: metro_ug, style: kacerov, side: P}
+    name_en: "Metro station Kačerov (white marble columns), platform south or east of the track"
+    name_cs: "Stanice metra Kačerov (bílé mramorové sloupy), nástupiště na jih či východ od koleje"
+    card: {name: "Metro Kačerov", place: "Praha", Side: "Right side"}
+    fields: {level: 8, enables_pax: 1, intro_year: 1974, allow_underground: 1}
+
+  - id: KeramickaHala-L
+    sprite: keramika-l
+    layouts: 8
+    generate: {model: metro_ug, style: keramika, side: L}
+    name_en: "Metro stations Vltavská, Roztyly, Chodov, Opatov (ochre ceramic hall), platform north or west of the track"
+    name_cs: "Stanice metra Vltavská, Roztyly, Chodov, Opatov (hala s okrovou keramikou), nástupiště na sever či západ od koleje"
+    card: {name: "Metro, ceramic hall", place: "Praha", Side: "Left side"}
+    fields: {level: 8, capacity: 257, enables_pax: 1, intro_year: 1980, allow_underground: 1}
+
+  - id: KeramickaHala-P
+    sprite: keramika-p
+    layouts: 8
+    generate: {model: metro_ug, style: keramika, side: P}
+    name_en: "Metro stations Vltavská, Roztyly, Chodov, Opatov (ochre ceramic hall), platform south or east of the track"
+    name_cs: "Stanice metra Vltavská, Roztyly, Chodov, Opatov (hala s okrovou keramikou), nástupiště na jih či východ od koleje"
+    card: {name: "Metro, ceramic hall", place: "Praha", Side: "Right side"}
+    fields: {level: 8, enables_pax: 1, intro_year: 1980, allow_underground: 1}
+
+  - id: IPPavlova-L
+    sprite: ip_pavlova-l
+    layouts: 8
+    generate: {model: metro_ug, style: ip_pavlova, side: L}
+    name_en: "Metro stations I. P. Pavlova and Pankrác (dark stone columns), platform north or west of the track"
+    name_cs: "Stanice metra I. P. Pavlova a Pankrác (tmavé kamenné sloupy), nástupiště na sever či západ od koleje"
+    card: {name: "Metro I. P. Pavlova, Pankrác", place: "Praha", Side: "Left side"}
+    fields: {level: 8, capacity: 257, enables_pax: 1, intro_year: 1974, allow_underground: 1}
+
+  - id: IPPavlova-P
+    sprite: ip_pavlova-p
+    layouts: 8
+    generate: {model: metro_ug, style: ip_pavlova, side: P}
+    name_en: "Metro stations I. P. Pavlova and Pankrác (dark stone columns), platform south or east of the track"
+    name_cs: "Stanice metra I. P. Pavlova a Pankrác (tmavé kamenné sloupy), nástupiště na jih či východ od koleje"
+    card: {name: "Metro I. P. Pavlova, Pankrác", place: "Praha", Side: "Right side"}
+    fields: {level: 8, enables_pax: 1, intro_year: 1974, allow_underground: 1}
+
+  - id: HlavniNadrazi-L
+    sprite: hlavni_nadrazi-l
+    layouts: 8
+    generate: {model: metro_ug, style: hlavni_nadrazi, side: L}
+    name_en: "Metro station Hlavní nádraží (side platforms, columns between the tracks), platform north or west of the track"
+    name_cs: "Stanice metra Hlavní nádraží (boční nástupiště, sloupy mezi kolejemi), nástupiště na sever či západ od koleje"
+    card: {name: "Metro Hlavní nádraží", place: "Praha", Side: "Left side"}
+    fields: {level: 8, enables_pax: 1, intro_year: 1974, allow_underground: 1}
+
+  - id: HlavniNadrazi-P
+    sprite: hlavni_nadrazi-p
+    layouts: 8
+    generate: {model: metro_ug, style: hlavni_nadrazi, side: P}
+    name_en: "Metro station Hlavní nádraží (side platforms, columns between the tracks), platform south or east of the track"
+    name_cs: "Stanice metra Hlavní nádraží (boční nástupiště, sloupy mezi kolejemi), nástupiště na jih či východ od koleje"
+    card: {name: "Metro Hlavní nádraží", place: "Praha", Side: "Right side"}
+    fields: {level: 8, capacity: 257, enables_pax: 1, intro_year: 1974, allow_underground: 1}
+
+  - id: NadraziHolesovice-L
+    sprite: holesovice-l
+    layouts: 8
+    generate: {model: metro_ug, style: holesovice, side: L}
+    name_en: "Metro station Nádraží Holešovice (slanting ceramic strips), platform north or west of the track"
+    name_cs: "Stanice metra Nádraží Holešovice (šikmé keramické pásy), nástupiště na sever či západ od koleje"
+    card: {name: "Metro Nádraží Holešovice", place: "Praha", Side: "Left side"}
+    fields: {level: 8, capacity: 257, enables_pax: 1, intro_year: 1984, allow_underground: 1}
+
+  - id: NadraziHolesovice-P
+    sprite: holesovice-p
+    layouts: 8
+    generate: {model: metro_ug, style: holesovice, side: P}
+    name_en: "Metro station Nádraží Holešovice (slanting ceramic strips), platform south or east of the track"
+    name_cs: "Stanice metra Nádraží Holešovice (šikmé keramické pásy), nástupiště na jih či východ od koleje"
+    card: {name: "Metro Nádraží Holešovice", place: "Praha", Side: "Right side"}
+    fields: {level: 8, enables_pax: 1, intro_year: 1984, allow_underground: 1}
+
+  - id: Kobylisy-L
+    sprite: kobylisy-l
+    layouts: 8
+    generate: {model: metro_ug, style: kobylisy, side: L}
+    name_en: "Metro station Kobylisy (one wide vault, orange band), platform north or west of the track"
+    name_cs: "Stanice metra Kobylisy (jedna široká klenba, oranžový pás), nástupiště na sever či západ od koleje"
+    card: {name: "Metro Kobylisy", place: "Praha", Side: "Left side"}
+    fields: {level: 8, capacity: 257, enables_pax: 1, intro_year: 2004, allow_underground: 1}
+
+  - id: Kobylisy-P
+    sprite: kobylisy-p
+    layouts: 8
+    generate: {model: metro_ug, style: kobylisy, side: P}
+    name_en: "Metro station Kobylisy (one wide vault, orange band), platform south or east of the track"
+    name_cs: "Stanice metra Kobylisy (jedna široká klenba, oranžový pás), nástupiště na jih či východ od koleje"
+    card: {name: "Metro Kobylisy", place: "Praha", Side: "Right side"}
+    fields: {level: 8, enables_pax: 1, intro_year: 2004, allow_underground: 1}
+
+  - id: Ladvi-L
+    sprite: ladvi-l
+    layouts: 8
+    generate: {model: metro_ug, style: ladvi, side: L}
+    name_en: "Metro station Ládví (steel columns, red light), platform north or west of the track"
+    name_cs: "Stanice metra Ládví (ocelové sloupy, červené světlo), nástupiště na sever či západ od koleje"
+    card: {name: "Metro Ládví", place: "Praha", Side: "Left side"}
+    fields: {level: 8, capacity: 257, enables_pax: 1, intro_year: 2004, allow_underground: 1}
+
+  - id: Ladvi-P
+    sprite: ladvi-p
+    layouts: 8
+    generate: {model: metro_ug, style: ladvi, side: P}
+    name_en: "Metro station Ládví (steel columns, red light), platform south or east of the track"
+    name_cs: "Stanice metra Ládví (ocelové sloupy, červené světlo), nástupiště na jih či východ od koleje"
+    card: {name: "Metro Ládví", place: "Praha", Side: "Right side"}
+    fields: {level: 8, enables_pax: 1, intro_year: 2004, allow_underground: 1}
+
+  - id: Prosek-L
+    sprite: prosek-l
+    layouts: 8
+    generate: {model: metro_ug, style: prosek, side: L}
+    name_en: "Metro station Prosek (side platforms, blue walls), platform north or west of the track"
+    name_cs: "Stanice metra Prosek (boční nástupiště, modré stěny), nástupiště na sever či západ od koleje"
+    card: {name: "Metro Prosek", place: "Praha", Side: "Left side"}
+    fields: {level: 8, enables_pax: 1, intro_year: 2008, allow_underground: 1}
+
+  - id: Prosek-P
+    sprite: prosek-p
+    layouts: 8
+    generate: {model: metro_ug, style: prosek, side: P}
+    name_en: "Metro station Prosek (side platforms, blue walls), platform south or east of the track"
+    name_cs: "Stanice metra Prosek (boční nástupiště, modré stěny), nástupiště na jih či východ od koleje"
+    card: {name: "Metro Prosek", place: "Praha", Side: "Right side"}
+    fields: {level: 8, capacity: 257, enables_pax: 1, intro_year: 2008, allow_underground: 1}
+
+  - id: Letnany-L
+    sprite: letnany-l
+    layouts: 8
+    generate: {model: metro_ug, style: letnany, side: L}
+    name_en: "Metro station Letňany (silver columns, red stripes), platform north or west of the track"
+    name_cs: "Stanice metra Letňany (stříbrné sloupy, červené pruhy), nástupiště na sever či západ od koleje"
+    card: {name: "Metro Letňany", place: "Praha", Side: "Left side"}
+    fields: {level: 8, capacity: 257, enables_pax: 1, intro_year: 2008, allow_underground: 1}
+
+  - id: Letnany-P
+    sprite: letnany-p
+    layouts: 8
+    generate: {model: metro_ug, style: letnany, side: P}
+    name_en: "Metro station Letňany (silver columns, red stripes), platform south or east of the track"
+    name_cs: "Stanice metra Letňany (stříbrné sloupy, červené pruhy), nástupiště na jih či východ od koleje"
+    card: {name: "Metro Letňany", place: "Praha", Side: "Right side"}
+    fields: {level: 8, enables_pax: 1, intro_year: 2008, allow_underground: 1}
+
+  - id: Obecna-L
+    sprite: obecna-l
+    layouts: 8
+    generate: {model: metro_ug, style: obecna, side: L}
+    name_en: "Metro station, plain (sidings, technical stops, any line), platform north or west of the track"
+    name_cs: "Stanice metra, obyčejná (odstavy, technické zastávky, jakákoli linka), nástupiště na sever či západ od koleje"
+    card: {name: "Metro, plain station", place: "Praha", Side: "Left side"}
+    fields: {level: 8, capacity: 257, enables_pax: 1, intro_year: 1974, allow_underground: 1}
+
+  - id: Obecna-P
+    sprite: obecna-p
+    layouts: 8
+    generate: {model: metro_ug, style: obecna, side: P}
+    name_en: "Metro station, plain (sidings, technical stops, any line), platform south or east of the track"
+    name_cs: "Stanice metra, obyčejná (odstavy, technické zastávky, jakákoli linka), nástupiště na jih či východ od koleje"
+    card: {name: "Metro, plain station", place: "Praha", Side: "Right side"}
+    fields: {level: 8, enables_pax: 1, intro_year: 1974, allow_underground: 1}
+
+  - id: Hurka-L
+    sprite: hurka-l
+    layouts: 8
+    generate: {model: metro_hurka, side: L}
+    name_en: "Metro station Hůrka (above ground, red arched skylights), platform north or west of the track"
+    name_cs: "Stanice metra Hůrka (povrchová, červené obloukové světlíky), nástupiště na sever či západ od koleje"
+    card: {name: "Metro Hůrka", place: "Praha", Side: "Left side"}
+    fields: {level: 10, enables_pax: 1, intro_year: 1994}
+
+  - id: Hurka-P
+    sprite: hurka-p
+    layouts: 8
+    generate: {model: metro_hurka, side: P}
+    name_en: "Metro station Hůrka (above ground, red arched skylights), platform south or east of the track"
+    name_cs: "Stanice metra Hůrka (povrchová, červené obloukové světlíky), nástupiště na jih či východ od koleje"
+    card: {name: "Metro Hůrka", place: "Praha", Side: "Right side"}
+    fields: {level: 10, enables_pax: 1, intro_year: 1994}
+
+  - id: Luziny-L
+    sprite: luziny-l
+    layouts: 8
+    generate: {model: metro_luziny, stretch: 1.5, side: L}
+    name_en: "Metro station Lužiny (above ground, glass vault on red arches), platform north or west of the track"
+    name_cs: "Stanice metra Lužiny (povrchová, skleněná klenba na červených obloucích), nástupiště na sever či západ od koleje"
+    card: {name: "Metro Lužiny", place: "Praha", Side: "Left side"}
+    fields: {level: 10, enables_pax: 1, intro_year: 1994}
+
+  - id: Luziny-P
+    sprite: luziny-p
+    layouts: 8
+    generate: {model: metro_luziny, stretch: 1.5, side: P}
+    name_en: "Metro station Lužiny (above ground, glass vault on red arches), platform south or east of the track"
+    name_cs: "Stanice metra Lužiny (povrchová, skleněná klenba na červených obloucích), nástupiště na jih či východ od koleje"
+    card: {name: "Metro Lužiny", place: "Praha", Side: "Right side"}
+    fields: {level: 10, enables_pax: 1, intro_year: 1994}
+
+  - id: Vysehrad-L
+    sprite: vysehrad-l
+    layouts: 8
+    generate: {model: metro_vysehrad, side: L}
+    name_en: "Metro station Vyšehrad (above ground, glass walls, side platforms), platform north or west of the track"
+    name_cs: "Stanice metra Vyšehrad (povrchová, prosklené stěny, boční nástupiště), nástupiště na sever či západ od koleje"
+    card: {name: "Metro Vyšehrad", place: "Praha", Side: "Left side"}
+    fields: {level: 8, enables_pax: 1, intro_year: 1974}
+
+  - id: Vysehrad-P
+    sprite: vysehrad-p
+    layouts: 8
+    generate: {model: metro_vysehrad, side: P}
+    name_en: "Metro station Vyšehrad (above ground, glass walls, side platforms), platform south or east of the track"
+    name_cs: "Stanice metra Vyšehrad (povrchová, prosklené stěny, boční nástupiště), nástupiště na jih či východ od koleje"
+    card: {name: "Metro Vyšehrad", place: "Praha", Side: "Right side"}
+    fields: {level: 8, enables_pax: 1, intro_year: 1974}
+
+  - id: RajskaZahrada-L
+    sprite: rajska_zahrada-l
+    layouts: 8
+    generate: {model: rajska_zahrada, stretch: 1.2, side: L}
+    name_en: "Metro station Rajská zahrada (above ground, blue glass vault, side platforms), platform north or west of the track"
+    name_cs: "Stanice metra Rajská zahrada (povrchová, modrá skleněná klenba, boční nástupiště), nástupiště na sever či západ od koleje"
+    card: {name: "Metro Rajská zahrada", place: "Praha", Side: "Left side"}
+    fields: {level: 8, enables_pax: 1, intro_year: 1998}
+
+  - id: RajskaZahrada-P
+    sprite: rajska_zahrada-p
+    layouts: 8
+    generate: {model: rajska_zahrada, stretch: 1.2, side: P}
+    name_en: "Metro station Rajská zahrada (above ground, blue glass vault, side platforms), platform south or east of the track"
+    name_cs: "Stanice metra Rajská zahrada (povrchová, modrá skleněná klenba, boční nástupiště), nástupiště na jih či východ od koleje"
+    card: {name: "Metro Rajská zahrada", place: "Praha", Side: "Right side"}
+    fields: {level: 8, enables_pax: 1, intro_year: 1998}
+
+  - id: CernyMost-L
+    sprite: cerny_most-l
+    layouts: 8
+    generate: {model: cerny_most, stretch: 1.5, side: L}
+    name_en: "Metro station Černý Most (above ground, closed hall, side platforms), platform north or west of the track"
+    name_cs: "Stanice metra Černý Most (povrchová, uzavřená hala, boční nástupiště), nástupiště na sever či západ od koleje"
+    card: {name: "Metro Černý Most", place: "Praha", Side: "Left side"}
+    fields: {level: 8, enables_pax: 1, intro_year: 1998}
+
+  - id: CernyMost-P
+    sprite: cerny_most-p
+    layouts: 8
+    generate: {model: cerny_most, stretch: 1.5, side: P}
+    name_en: "Metro station Černý Most (above ground, closed hall, side platforms), platform south or east of the track"
+    name_cs: "Stanice metra Černý Most (povrchová, uzavřená hala, boční nástupiště), nástupiště na jih či východ od koleje"
+    card: {name: "Metro Černý Most", place: "Praha", Side: "Right side"}
+    fields: {level: 8, enables_pax: 1, intro_year: 1998}
