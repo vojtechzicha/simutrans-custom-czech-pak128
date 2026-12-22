@@ -56,6 +56,7 @@ class CoachBus(RegioBus):
     FAIRING       (x0, x1, inset, height) raised roof cap in the livery's
                   A/C colour (Evadys H) or roof colour (FAIRING_ROOF)."""
     WRAP_K0 = 4
+    TAIL_W = 0.30                  # at 0.22 the lamps fell between two pixels of the diagonal rear views; 0.36 is one pixel
     HUB_COVER = False
     FAIRING = None
     FAIRING_ROOF = False
@@ -706,6 +707,7 @@ class SorICN(IcnFace, CoachBus):
     Photos 425211 (BusLine, rear-right 3/4 with the KHK sticker), 450544
     (front 3/4), 422941 / 437294 (ICN 10,5 KAD, left side, front)."""
     real_len = 12.33
+    TAIL_W = 0.36
     axles = (2.60, 9.10)
     R_TOP = 12
     R_BAND0 = 5                    # livery reference: CDS lettering rows 0-3
@@ -747,7 +749,7 @@ class SorICN(IcnFace, CoachBus):
             return super().rear(v, z)
         if k >= self.top_row(self.real_len - 0.1):
             return Sh(self.lv.roof)
-        if 2 <= k <= 5 and self.W2 - 0.20 < av < self.W2 - 0.06:
+        if 2 <= k <= 5 and self.W2 - self.TAIL_W < av < self.W2 - 0.06 * (self.TAIL_W < 0.3):
             return TAIL                                   # slim vertical lamps
         if k in (5, 6) and av < self.W2 - 0.38:
             return Sh(GRILLE) if k == 6 else Sh(GRILLE_DK)   # louvres
@@ -770,6 +772,7 @@ class SorICN(IcnFace, CoachBus):
 class SorICN105(SorICN):
     """SOR ICN 10,5: 10.6 m, middle door ahead of the rear axle."""
     real_len = 10.6
+    TAIL_W = 0.20
     axles = (2.55, 8.00)
     BAND = ((0.0, 10.6, 4, 11),)
     DOORS = ((0.30, 1.25, "le"), (6.25, 7.45, "le"))
@@ -785,6 +788,7 @@ class SorICN105(SorICN):
 class SorICN95(SorICN):
     """SOR ICN 9,5: 9.55 x 2.525 x 3.12 m (as the DPP / Praha ICN 9,5)."""
     real_len = 9.55
+    TAIL_W = 0.20
     axles = (2.45, 7.05)
     BAND = ((0.0, 9.55, 4, 11),)
     DOORS = ((0.30, 1.25, "le"), (5.35, 6.55, "le"))

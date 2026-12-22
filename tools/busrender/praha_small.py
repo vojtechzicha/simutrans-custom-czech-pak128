@@ -372,7 +372,7 @@ class Bus:
         if z < 0.30:
             return BLACK
         if rr == "van":
-            if a > HW - 0.18 and inr(z, 0.75, 1.55):
+            if a > HW - self.sp.get("wtail", 0.18) and inr(z, 0.75, 1.55):
                 return TAILL
             if a < 0.04:
                 return FRAME                                   # split of the rear doors
@@ -384,7 +384,7 @@ class Bus:
                 return col(RED, "rear")
             return col(GREY, "rear")
         zt = self.sp.get("ztail", (0.70, 1.30))
-        if a > HW - 0.24 and inr(z, *zt):
+        if a > HW - self.sp.get("wtail", 0.24) and inr(z, *zt):
             return TAILL
         ztop = self.sp.get("zrear_black", 1.35)                # black upper rear (window / engine grille)
         if z >= ztop:
@@ -478,7 +478,7 @@ SPRINTER = dict(
     engine=None, glass=(0.85, 7.10), pitch=1.10,
     pods=[(0.80, 1.10, 0.34, 1.02, "disp"), (5.20, 6.80, 0.20, 0.70, "ac")],
     mirror_u=0.85, mirror_z=(1.45, 1.90),
-    front="van", rear="van",
+    front="van", rear="van", wtail=0.36,             # wtail: tail-lamp width; at 0.18 this length lost it between two pixels
     livery=dict(kind="A", blocks_r=[(2.60, 3.60)], blocks_l=[(3.20, 4.80)],
                 bands=[(3.20, 4.60)], rub=None, zcant=2.40),
 )
@@ -489,7 +489,7 @@ SPRINTER = dict(
 # Iveco Daily-based Vehixel Cytios 4 with its shorter, steeper bonnet.
 # KHMC Mercedes-Benz Sprinter 519 CDI (Lutan 1817, 2024; photos 439986, 413332):
 # the taller low-floor box body, 7.7 m, the A/C over the rear
-SPR_KHMC = mk(SPRINTER, L=7.70, glass=(0.85, 7.45),
+SPR_KHMC = mk(SPRINTER, L=7.70, wtail=0.18, glass=(0.85, 7.45),
               pods=[(0.80, 1.10, 0.34, 1.02, "disp"), (5.40, 7.10, 0.22, 0.72, "ac")])
 # KHMC Sprinter 519 CDI City (Kokořínský SOK 1358 / 1359, 2018, the W906 front;
 # photos 266172, 276086, before the grey-red repaint)
@@ -498,11 +498,11 @@ SPR_KHMC_CITY = SPR_KHMC
 SPR_CMS = SPRINTER
 # Mercedes-Benz Sprinter II City 35 (Martin Uher 1105, 2017, the W906 front;
 # photos 391129, 367748): 7.7 m, the door behind the front axle
-SPR_CITY35 = mk(SPRINTER, L=7.67, glass=(0.85, 7.42),
+SPR_CITY35 = mk(SPRINTER, L=7.67, wtail=0.18, glass=(0.85, 7.42),
                 pods=[(0.80, 1.10, 0.34, 1.02, "disp"), (5.30, 7.00, 0.20, 0.70, "ac")])
 # Irisbus Vehixel Cytios 4 (Martin Uher 1107, 2012, Iveco Daily 65C; photos
 # 428239, 398388): the box body over a short steep Daily bonnet, 7.6 m
-CYTIOS = mk(SPRINTER, L=7.60, axles=[0.95, 4.70], hood=1.05,
+CYTIOS = mk(SPRINTER, L=7.60, wtail=0.18, axles=[0.95, 4.70], hood=1.05,
             rake=[(0.35, 1.40), (0.50, 1.85), (0.60, 2.82)], glass=(0.75, 7.35),
             pods=[(0.60, 0.90, 0.34, 1.02, "disp"), (5.20, 6.90, 0.20, 0.70, "ac")])
 # the Erduman in plain white (ČSAD AUTOBUSY České Budějovice 17212, 2024,

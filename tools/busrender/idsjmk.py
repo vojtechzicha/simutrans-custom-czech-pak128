@@ -1786,6 +1786,11 @@ FAMILIES = {
         "(photos 123539, 123540). The register names the engine (OM 457 hLA), not its power;\n"
         "260 kW is an assumption.",
         coach(JC.TourismoRH), role=COACH, intro=2010, power=260),
+    "idzk/tourismo_16_rhd": fam(IDZK, "Tourismo_16_RHD", "Mercedes-Benz Tourismo 16 RHD/2", "dpp/tourismo_rhd",
+        [("bila", "Z-Group bus", "bila-idsok")],
+        "Mercedes-Benz Tourismo 16 RHD/2, 13.0 m, two axles, doors 1-1-0: Z-Group bus, Kroměříž 7Z4 0230\n"
+        "(2018), white by the register's word (vuz/113298); no photo of the bus seen.",
+        coach(JC.TourismoRHD16), role=COACH, intro=2014, length=9),
     "idsjmk/evadys_h_12_8m": fam(JMK, "Evadys_H_12_8M", "Irisbus Evadys H 12,8M", "jikord/evadys_13m",
         [("bila", "PG-BUS")],
         "Irisbus Evadys H 12,8M, doors 1-1-0: PG-BUS 2BU 6531 (2012, from France in 2023) on line\n"

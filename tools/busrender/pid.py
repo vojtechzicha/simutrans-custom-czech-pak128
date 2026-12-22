@@ -305,6 +305,7 @@ class _SetraS515LE(Setra500Face, CM.SetraS415LE):
 class _SetraS510LE(Setra500Face, CM.SetraS415LE):
     """Setra S 510 LE, 10.9 m: the S 515 LE with the wheelbase shortened"""
     real_len = 10.9
+    TAIL_W = 0.36
     axles = (2.72, 7.60)
     BAND = ((0.0, 10.9, 4, 11),)
     RISE = (7.10, 8.70)

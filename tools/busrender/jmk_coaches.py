@@ -253,6 +253,23 @@ class TourismoRH(TourismoRHFace, CM.CoachBus):
         return (4.2, 5.7, 10.3) if right else (4.2, 5.7, 7.2, 10.3)
 
 
+class TourismoRHD16(TourismoRH):
+    """Mercedes-Benz Tourismo 16 RHD/2: the 13.0 m two-axle body of the same generation, one more window (7Z4 0230,
+    vuz/113298, white; dimensions of the type, no photo of the bus)"""
+    real_len = 13.0
+    axles = (2.76, 9.70)
+    BAND = ((0.0, 13.0, 7, 13),)
+    DOORS = ((0.32, 1.22, "hf"), (8.10, 8.95, "hf"))
+    AC = (4.8, 8.0)
+    HATCHES = (3.0, 11.0)
+
+    def pillars(self, right):
+        return (2.45, 4.35, 6.25, 9.95, 11.60) if right else (2.45, 4.35, 6.25, 8.15, 10.05, 11.75)
+
+    def seams(self, right):
+        return (4.2, 5.9, 11.1) if right else (4.2, 5.9, 7.6, 11.1)
+
+
 class FuturaFace:
     """VDL Futura FHD2 front: the tall windscreen with the display behind its top,
     a black apron under it, lamps drawn up the corners"""

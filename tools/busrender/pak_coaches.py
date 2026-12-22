@@ -57,7 +57,6 @@ class SetraS415H(CM.SetraS418LE):
     AC = (4.2, 7.6)
     HATCHES = (3.0, 10.0)
     KHK_STICKER = False
-    TAIL_W = 0.30
 
     def band_k0(self, x):
         return None

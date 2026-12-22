@@ -593,7 +593,7 @@ class ValmezBmc(PS.Bus):
 def neocity9():
     """BMC Neocity 9 CNG 2TE 5644 (/vuz/109048): the Neocity 8.5 half a metre longer, red all
     over, the A/C at the front and the tall CNG housing over the rear half of the roof"""
-    sp = PS.mk(PS.NEOCITY, L=8.98, axles=[2.25, 6.95], doors=[(0.40, 1.45), (4.20, 5.55)],
+    sp = PS.mk(PS.NEOCITY, L=8.98, wtail=0.30, axles=[2.25, 6.95], doors=[(0.40, 1.45), (4.20, 5.55)],
                engine=(7.75, 8.98), glass=(0.20, 8.98),
                pods=[(1.60, 3.40, 0.16, 0.80, "tower"), (4.10, 7.90, 0.40, 0.92, "tower")],
                livery=dict(kind="A", blocks_r=[], blocks_l=[], bands=[], rub=None, zcant=2.60))
