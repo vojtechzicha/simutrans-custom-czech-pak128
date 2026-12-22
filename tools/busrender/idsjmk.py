@@ -969,6 +969,7 @@ CONECTO = "vehicle-bus/mhd-kolin/conecto_lf/sprites/bila.png"
 CITYWIDE_LF = "vehicle-bus/mhd-frydek-mistek/scania_citywide_lf_12m_cng/sprites/3csadbilozelena.png"
 ZRED, ZROOF = ZnojmoRed.body, ZnojmoRed.roof
 WHITE_POD = ((0xEC, 0xEC, 0xEA), (0xF4, 0xF4, 0xF2))
+PMDP_RED, PMDP_CRIMSON = ST.PMDP_RED, ST.PMDP_CRIMSON
 DSZO_YEL, DSZO_ROOF, DSZO_BLUE = (0xF6, 0xA6, 0x1C), (0xFA, 0xB4, 0x34), (0x1C, 0x50, 0xB4)   # as sor_town.py
 
 
@@ -1010,8 +1011,25 @@ class RZnojmo(KS.RLivery):
         return ZRED if px.h >= 0.80 or px.h < 0.08 else None
 
 
-def novociti():
-    tiles = KS.repaint(KS.load_row(KS.NOVO_BASE), KS.NOVO_SPEC, RZnojmo(), sticker=False)
+class RPmdp(RZnojmo):
+    """PMDP Plzeň on the NovoCiti: as on its SOR NB 12, the crimson roof edge, the white band under the windows, the red lower
+    body (register's words "červeno-bílá", no photo of 643, 644 or 658 seen)"""
+    roof = (0xF2, 0xF2, 0xF0)
+
+    def side(self, px):
+        if px.rk < 1:
+            return PMDP_CRIMSON if int(round(px.h * px.H)) == 0 else BLACK
+        return WHITE if px.rk == 1 else PMDP_RED
+
+    def front(self, px):
+        return PMDP_RED if px.h >= 0.80 else None
+
+    def rear(self, px):
+        return PMDP_RED if px.h >= 0.80 else None
+
+
+def novociti(paint=None):
+    tiles = KS.repaint(KS.load_row(KS.NOVO_BASE), KS.NOVO_SPEC, paint or RZnojmo(), sticker=False)
     out = []
     for t in tiles:
         t = t.copy()
@@ -1069,6 +1087,7 @@ UHRADISTE = ("MHDUherskeHradiste", "MHD Uherské Hradiště", "MHD Uherské Hrad
 KROMERIZ = ("MHDKromeriz", "MHD Kroměříž", "MHD Kroměříž", "vehicle-bus/mhd-kromeriz")
 IREDO = ("IREDO", "IREDO", "IREDO", "vehicle-bus/iredo")
 PRAHA = ("Praha", "Praha", "Praha", "vehicle-bus/praha")
+PMDP = ("PMDP", "PMDP", "PMDP", "vehicle-bus/pmdp")
 CDBUS = ("CDBus", "ČD Bus", "ČD Bus", "vehicle-bus/cd-bus")
 COACH = ("coach", "zájezdový autobus")
 VAN = ("minibus", "mikrobus")
@@ -1137,6 +1156,7 @@ LIVERY = {
     "girardotzelena": ("pc-girardot", "Girardot green", "Girardot zelená"),
     "vinovametaliza": (None, "wine red metallic", "vínová metalíza"),
     "fialovametaliza": (None, "violet metallic", "fialová metalíza"),
+    "pmdpcervenobila": (None, "PMDP red-white", "PMDP červeno-bílá"),
     "zelenoseda": ("pc-cartour-zelena", "green-grey", "zeleno-šedá"),
     "modra": ("pc-modra", "blue", "modrá"),
     "bezovametaliza": ("pc-bezova", "beige metallic", "béžová metalíza"),
@@ -1550,6 +1570,18 @@ FAMILIES = {
         copyright="VTPsim",
         sprite="VTPsim's Rošero First (the white Prague sheet) repainted by\n"
                "tools/busrender/idsjmk.py (odis_town.repaint)."),
+    # ------------------------------------------------------------ PMDP Plzeň (the big buses: sor_town.py, solaris_town.py)
+    "pmdp/novociti_life": fam(PMDP, "NovoCiti_Life", "Isuzu NOVO Citi Life", "mhd-kolin/novociti_life", [("pmdpcervenobila", "")],
+        "Isuzu NOVO Citi Life low-floor midibus: PMDP Plzeň 643, 644 and 658, Karlov (list of 22 Dec 2026).", role=MIDI, intro=2019,
+        rows={"pmdpcervenobila": lambda: novociti(RPmdp())}, copyright="VTPsim",
+        sprite="VTPsim's NovoCiti Life (the DPMP sheet) repainted by khk_small.repaint in\ntools/busrender/idsjmk.py."),
+    "pmdp/rosero_first": fam(PMDP, "RoseroFirst", "Rošero First FCLLI", "jikord/rosero_first", [("pmdpcervenobila", "")],
+        "ROŠERO-P First FCLLI low-entry midibus: PMDP Plzeň 634 and 635, Karlov (list of 22 Dec 2026).\n"
+        "Red-white by the register's words, drawn like the other PMDP buses; no photo seen.", role=MIDI, intro=2020,
+        rows={"pmdpcervenobila": sheet("vehicle-bus/praha/rosero_first/sprites/bila.png", WHITE, (0xF2, 0xF2, 0xF0),
+              chain(area(PMDP_RED, 0.0, 0.80), area(PMDP_CRIMSON, 2.38, 2.62, faces=("right", "left"))), Ls=[[7.0, 7.5, 8.0]])},
+        copyright="VTPsim",
+        sprite="VTPsim's Rošero First (the white Prague sheet) repainted by\ntools/busrender/idsjmk.py (odis_town.repaint)."),
     # ------------------------------------------------------------ ČD Bus
     "cd-bus/irisbus_crossway_le_12_8m": fam(CDBUS, "Irisbus_Crossway_LE_12_8M", "Irisbus Crossway LE 12,8M",
         "pid/irisbus_crossway_le_12_8m", [("cdbusbilomodra", "ČD Bus")],

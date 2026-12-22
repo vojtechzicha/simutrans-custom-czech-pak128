@@ -362,7 +362,7 @@ Agency `DSZO` builds `VZ-DSZO-bus.pak` and `VZ-DSZO-trolleybus.pak`: every type 
 
 - Buses are red-white, the SOR NS red-black-white; trolleybuses white over dark green, on the Urbino IV body (26TrNU, 27TrNU) lime with dark green arches.
 - Cars with a traction battery are `engine_type: battery` (26TrNU, 27TrNU and the second object `26Tr-Bat` for 565-582); the others need the wire.
-- **Not seen on a photo**: a red-white Urbino 18, the NS 18, the battery boxes of the 26Tr. The midibuses (NOVO Citi Life 658, Rošero First 634) are not drawn yet.
+- **Not seen on a photo**: a red-white Urbino 18, the NS 18, the battery boxes of the 26Tr. The midibuses (NOVO Citi Life 643, 644, 658 and Rošero First 634, 635) are repaints in `idsjmk.py`, red-white by the register's words only.
 
 ### Královéhradecký kraj (`vehicle-bus/iredo/`, `vehicle-bus/mhd-<town>/`)
 
