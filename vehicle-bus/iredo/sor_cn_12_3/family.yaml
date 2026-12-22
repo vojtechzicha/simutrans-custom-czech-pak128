@@ -59,3 +59,6 @@ liveries:
   - color: bilapk
     name_en: "white, Pardubický kraj · BusLine Pardubicko, ARRIVA autobusy, Hnát-BUS, BD Trans"
     name_cs: "bílá, Pardubický kraj · BusLine Pardubicko, ARRIVA autobusy, Hnát-BUS, BD Trans"
+  - color: zdarbilomodra
+    name_en: "white-blue-red · ZDAR"
+    name_cs: "bílo-modro-červená · ZDAR"

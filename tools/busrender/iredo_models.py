@@ -478,6 +478,7 @@ class RegioBus(Coach):
     glazing rows k0..k1-1 per stretch; R_TOP side-wall top row; ROOF_STEP
     (x, rows) a raised rear roof from x backwards; RUB a black rub-strip row
     (or None); AC (x0, x1) the roof A/C pod."""
+    TAIL_W = 0.22                  # width of the tail-lamp column (m); too narrow for some lengths: it falls between two pixels
     Z0 = 0.30
     wheel_r = 0.50
     arch_rows = 4
@@ -699,7 +700,7 @@ class RegioBus(Coach):
         d = self.lv.rear(self, v, k)
         if d is not None:
             return Sh(d)
-        if 1 <= k <= 3 and av > self.W2 - 0.22:
+        if 1 <= k <= 3 and av > self.W2 - self.TAIL_W:
             return TAIL
         if k == 1 and av < 0.28:
             return PLATE

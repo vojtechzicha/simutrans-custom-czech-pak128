@@ -362,7 +362,7 @@ def svoboda_bus(tile):
         return np.where(on[:, None], np.array((226, 226, 216), float), out)
     S = [bus.platform(tile, SV_BASE, joints=0.03),
          Solid(lambda p: sd_profile(p, a0, a1, 0.0, EDGE, lambda c: _wave(c, EDGE, 12.0, 4.6), 0.9), mat=top, part=sp),
-         _ribs(tile, EDGE, 17.0, 2.4, 1 / 14), bar(tile, (a0, 0.0, bus.PLAT_Z), (a1, 0.018, 3.4 if tile.near else 10.0), (96, 78, 74), mat=cases)]
+         _ribs(tile, EDGE, 17.0, 0.9 if tile.near else 2.4, 1 / 14), bar(tile, (a0, 0.0, bus.PLAT_Z), (a1, 0.018, 3.4 if tile.near else 10.0), (96, 78, 74), mat=cases)]
     for a in every(tile, 1 / 2, 1 / 4):
         S.append(Solid(lambda p, a=a: sd_cyl_z(p, a, 0.100, 0.014, bus.PLAT_Z, 14.4), SV_ZINC, part=sp))
         S += nocut([bar(tile, (a - 0.016, 0.112, 10.4), (a + 0.016, 0.118, 12.6), (188, 40, 48))])
@@ -402,7 +402,7 @@ svoboda_arch.rooflights = {"lo": 0.06, "hi": 0.60, "zmin": 14.0}
 
 for _m in (hradec_terminal, hradec_square, trutnov_bus, jaromer_bus, nova_paka, svoboda_bus):
     road(_m)
-svoboda_bus.rooflights = {"lo": 0.28, "hi": 0.60, "zmin": 14.0, "tint": (206, 178, 150)}       # the wave stands low over the bus
+svoboda_bus.rooflights = {"lo": 0.28, "hi": 0.60, "zmin": 14.0, "glass": 0.70, "tint": (206, 178, 150)}       # the wave stands low over the bus
 
 MODELS = {
     "hkk_hradec": hradec_canopy, "hkk_hradec_open": hradec_open, "hkk_jaromer": jaromer, "hkk_jaromer_open": jaromer_open,

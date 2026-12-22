@@ -165,10 +165,13 @@ hulin_open = open_platform(base=HU_BASE, line=(226, 182, 96), post=(168, 168, 16
 
 
 # ----------------------------------------------------------------- bus stations with V roofs of corrugated sheet
-def clear(model, colour):
-    """a wide rooflight band in the roof's own colour: on the near kerb the bus stands right under the roof"""
+def clear(model, colour, panes=False):
+    """a wide rooflight band in the roof's own colour: on the near kerb the bus stands right under the roof; panes: a roof of
+    small pieces, which core.rooflights would otherwise take for ribs and leave as they are"""
     road(model)
     model.rooflights = {"lo": 0.28, "hi": 0.57, "zmin": 14.0, "tint": tuple(int(v + (255 - v) * 0.30) for v in colour)}
+    if panes:
+        model.rooflights["min_area"] = 0.008
     return model
 
 
@@ -233,7 +236,7 @@ def brod_bus(tile):
     strip along the lane, blue number signs (photos Uherský Brod, autobusové nádraží (1), (3))"""
     sp, rz = side(tile), vz(12.6, 4.2)
     a0, a1 = ends(tile, 0.02)
-    S = [bus.platform(tile, UB_BASE, joints=0.03), setts(tile, KERB, 0.31, (126, 62, 58))] + _brod_panes(tile, lambda c: rz(c) + 1.0, EDGE)
+    S = [bus.platform(tile, UB_BASE, joints=0.03), setts(tile, KERB, 0.31, (126, 62, 58))] + _brod_panes(tile, lambda c: rz(c) + 1.0, EDGE, alpha=0.55 if tile.near else 0.28)
     for a in every(tile, 1 / 6, 0.0):
         S.append(Solid(lambda p, a=a: sd_profile(p, a - 0.005, a + 0.005, 0.0, EDGE, lambda c: rz(c) - 0.4, 1.3), UB_FRAME, part=sp, snow=False))
     S += [bar(tile, (a0, EDGE - 0.006, 16.6), (a1, EDGE, 18.6), UB_FRAME), bar(tile, (a0, 0.0, 12.0), (a1, 0.018, 13.8), UB_FRAME)]
@@ -292,9 +295,9 @@ def otrokovice_bus(tile):
     return S + _post(tile, 0.12, (120, 124, 128)) + bus.furniture(tile, bench=(96, 100, 106))
 
 
-clear(brod_bus, UB_GLASS)
-clear(holesov_bus, (150, 154, 158))
-clear(otrokovice_bus, (40, 142, 172))
+clear(brod_bus, UB_GLASS, True)
+clear(holesov_bus, (150, 154, 158), True)
+clear(otrokovice_bus, (40, 142, 172), True)
 
 MODELS = {
     "zlk_vsetin": vsetin, "zlk_vsetin_open": vsetin_open, "zlk_brod": brod_rail, "zlk_brod_open": brod_open, "zlk_otrokovice": otrokovice, "zlk_otrokovice_open": otrokovice_open,

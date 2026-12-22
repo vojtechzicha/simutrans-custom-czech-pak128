@@ -85,7 +85,7 @@ FAMILIES = {
     # ------------------------------------------------------------ SOR
     "sor_cn_12_3": fam("SorCN", "SOR_CN_12_3", "SOR CN 12,3", BUS,
         [("bila", "BusLine KHK, KAD"), ("transdev", "Transdev Čechy, KAD"),
-         ("bilapk", "BusLine Pardubicko, ARRIVA autobusy, Hnát-BUS, BD Trans")],
+         ("bilapk", "BusLine Pardubicko, ARRIVA autobusy, Hnát-BUS, BD Trans"), ("zdarbilomodra", "ZDAR")],
         fields(620000, 90, 100, 11, 235, 8, 2020),
         "SOR CN 12,3 low-entry interurban, 12.3 m, doors 1-2-0, ~49 seats + standing,\n"
         "Cummins 6.7 l ~235 kW. KHK 2026: BusLine KHK 28 (white), Transdev Čechy 32\n"
@@ -135,10 +135,10 @@ FAMILIES = {
         "is drawn as the BusLine green."),
     "crossway_le_line_10_8m": fam("CrosswayLELine108", "Crossway_LE_Line_10_8M", "Iveco Crossway LE LINE 10,8M", BUS,
         [("bila", "BusLine KHK"), ("cds", "CDS Náchod"), ("ptransport", "P-transport"),
-         ("bilapk", "ZDAR")],
+         ("bilapk", "ZDAR"), ("buslinezelena", "BusLine Pardubicko")],
         fields(590000, 80, 100, 10, 210, 7, 2014),
         "Iveco Crossway LE LINE 10,8M. KHK 2026: BusLine KHK 4, CDS Náchod 2,\n"
-        "P-transport 1. Pardubický kraj 2026: ZDAR 2 (white)."),
+        "P-transport 1. Pardubický kraj 2026: ZDAR 2 (white), BusLine Pardubicko 5L1 1169 (green)."),
     "crossway_le_line_14_5m": fam("CrosswayLELine145", "Crossway_LE_Line_14_5M", "Iveco Crossway LE LINE 14,5M", BUS,
         [("bila", "BusLine KHK"), ("transdev", "Transdev Čechy"), ("cds", "CDS Náchod"),
          ("bilapk", "CAR-TOUR")],

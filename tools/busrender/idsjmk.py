@@ -53,7 +53,8 @@ import khk_small as KS                                                  # noqa: 
 import sor_town as ST                                                   # noqa: E402
 import praha_man as PM                                                  # noqa: E402
 import praha_busair as BA                                               # noqa: E402
-import jmk_coaches as JC                                                # noqa: E402
+import jmk_coaches as JC
+import pak_coaches as PC                                                # noqa: E402
 import zlk as Z                                                         # noqa: E402  (its paints)
 import praha_small as PS                                                # noqa: E402
 from iredo_models import BLACK                                          # noqa: E402
@@ -1066,6 +1067,8 @@ VSETIN = ("MHDVsetin", "MHD Vsetín", "MHD Vsetín", "vehicle-bus/mhd-vsetin")
 VALMEZ = ("MHDValasskeMezirici", "MHD Valašské Meziříčí", "MHD Valašské Meziříčí", "vehicle-bus/mhd-valasske-mezirici")
 UHRADISTE = ("MHDUherskeHradiste", "MHD Uherské Hradiště", "MHD Uherské Hradiště", "vehicle-bus/mhd-uherske-hradiste")
 KROMERIZ = ("MHDKromeriz", "MHD Kroměříž", "MHD Kroměříž", "vehicle-bus/mhd-kromeriz")
+IREDO = ("IREDO", "IREDO", "IREDO", "vehicle-bus/iredo")
+PRAHA = ("Praha", "Praha", "Praha", "vehicle-bus/praha")
 CDBUS = ("CDBus", "ČD Bus", "ČD Bus", "vehicle-bus/cd-bus")
 COACH = ("coach", "zájezdový autobus")
 VAN = ("minibus", "mikrobus")
@@ -1129,6 +1132,11 @@ LIVERY = {
     "stibsedohneda": (None, "STIB grey-brown metallic", "STIB šedo-hnědá metalíza"),
     "ekobus": (None, "white with green-blue graphics, Ekobus", "bílá se zeleno-modrou grafikou, Ekobus"),
     "zelena-sor": ("zlk-zelena-sor", "green", "zelená"),
+    # pak_coaches.py
+    "transisere": ("pc-transisere", "Transisère white-yellow-blue", "Transisère bílo-žluto-modrá"),
+    "girardotzelena": ("pc-girardot", "Girardot green", "Girardot zelená"),
+    "vinovametaliza": (None, "wine red metallic", "vínová metalíza"),
+    "fialovametaliza": (None, "violet metallic", "fialová metalíza"),
     "retrobus-le": ("retrobus-le", "RETROBUS yellow-black", "RETROBUS žluto-černá"),
 }
 
@@ -1711,6 +1719,31 @@ FAMILIES = {
         rows={"ekobus": Z.man_centred(Z.EkobusMan)}, intro=2007, power=200, smoke=None,
         sprite="original box-model render (vojtechzicha): class EkobusMan of\n"
                "tools/busrender/zlk.py on the boxes of praha_man.py; regenerate with tools/busrender/idsjmk.py."),
+    # ------------------------------------------------------------ pak_coaches.py (Pardubický kraj, Prague)
+    "iredo/karosa_axer": fam(IREDO, "Karosa_Axer", "Karosa Axer", "mhd-nova-paka/karosa_axer", [("transisere", "POASS")],
+        "Karosa Axer 12,8M (C 956.1076), high floor, drawn as the 12M like the one of Nová Paka: POASS\n"
+        "Technologies 9AB 0088 on line 680075 Polička - Chrudim - Praha, still in the paint of the\n"
+        "French Transisère network (Commons photo of its sister no. 811).", PC.AxerTransisere),
+    "iredo/setra_s_415_h": fam(IREDO, "Setra_S_415_H", "Setra S 415 H", "iredo/mercedes_intouro", [("bila", "CAR-TOUR", "bila-idsok")],
+        "Setra S 415 H high-floor intercity, 12.2 m, two axles, doors 1-1-0 (assumed): 7AD 2324 on the\n"
+        "Holicko lines (650612, 650615, 650680), white by the register's word. Shape after Commons\n"
+        "photos of the type; figures as the Intouro of the same size.", PC.SetraS415H, intro=2006),
+    "iredo/setra_s_416_gt_hd_2": fam(IREDO, "Setra_S_416_GT_HD_2", "Setra S 416 GT-HD/2", "idzk/setra_s_415_gt_hd",
+        [("girardotzelena", "VOVA AD")],
+        "Setra S 416 GT-HD/2, 13.02 m, two axles: VOVA AD 1AA Y544 on line 000174, green with white\n"
+        "stripes by the register's words; the green from a Commons photo of a Girardot coach, the place\n"
+        "of the stripes assumed.", PC.SetraS416GTHD2, role=COACH, intro=2008, length=9),
+    "iredo/lions_intercity_le_12": fam(IREDO, "Lions_Intercity_LE_12", "MAN Lion's Intercity LE 12", "praha/lions_intercity_le_12",
+        [("bila", "ZDAR")],
+        "MAN Lion's Intercity LE 12: ZDAR 7J4 4443, white by the register's word.", rows={"bila": man_rows(PC.WhiteIntercityLE, "A")},
+        sprite="original box-model render (vojtechzicha): WhiteIntercityLE of\ntools/busrender/pak_coaches.py on the praha_man.py body."),
+    "praha/setra_s531dt": fam(PRAHA, "Setra_S531DT", "Setra S 531 DT", "regiojet/setra_s531dt",
+        [("vinovametaliza", "REGABUS"), ("fialovametaliza", "Katev")],
+        "Setra S 531 DT double-decker on the long lines through Prague: REGABUS 1AH S737 (000063 Plzeň -\n"
+        "Praha - Brno - Rachiv), Katev 9AS 3218 and 9AT 3276 (000329 Plzeň - Praha - Brno - Chişinău). One\n"
+        "metallic colour each by the register's words, no photo seen; the shades are assumptions.",
+        role=COACH, rows={"vinovametaliza": PC.REGABUS, "fialovametaliza": PC.KATEV},
+        sprite="original box-model render (vojtechzicha): the RegioJet body of rj_busmodels.py without\nRegioJet's graphics (tools/busrender/pak_coaches.py)."),
     "idzk/lions_coach_l": fam(IDZK, "Lions_Coach_L", "MAN Lion's Coach L", "odis/lions_coach_l",
         [("bila", "BOBOSPED")],
         "MAN RHC 444 Lion's Coach L, 13.9 m, tag axle: BOBOSPED BUS B0B04 (2015) on line 802\n"
