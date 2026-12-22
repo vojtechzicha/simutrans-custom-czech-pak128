@@ -35,11 +35,13 @@ Benešov u Prahy	Benešov u Prahy
 Beroun	Beroun
 Beroun bus station	Autobusové nádraží Beroun
 Bike tower	Cyklověž (Biketower)
+Black pillar	Černý sloup
 Block post (hradlo)	Hradlo
 Boards	Návěstní tabule
 Boskovice	Boskovice
 Both sides	Obě strany
 Bracket masts	Konzolové stožáry
+Brandýs nad Orlicí	Brandýs nad Orlicí
 Brick country station	Cihlová venkovská stanice
 Brick platform	Cihlové nástupiště
 Brno hl.n.	Brno hl.n.
@@ -83,8 +85,13 @@ Catenary on pointed arches	Trakční vedení na lomených obloucích
 Catenary on steel gantries	Trakční vedení na ocelových branách
 Catenary on wooden gantries	Trakční vedení na dřevěných branách
 Chaplinovo náměstí	Chaplinovo náměstí
+Choceň	Choceň
 Choose a free stand	Volba volného stání
 Choose platform	Volba koleje
+Chrudim	Chrudim
+Chrudim bus station	Autobusové nádraží Chrudim
+Chrudim town stop	Zastávka MHD Chrudim
+Chrudim, transport terminal	Chrudim, dopravní terminál
 City road	Městská silnice
 Classic	Klasická
 Classic catenary	Klasické trakční vedení
@@ -114,6 +121,7 @@ Depo Hostivař	Depo Hostivař
 Deutsche Reichsbahn	Deutsche Reichsbahn
 Distant signal	Předvěst
 Disused track	Nepoužívaná kolej
+Dlouhá Třebová	Dlouhá Třebová
 Door	Dveře
 Drawing	Kresba
 Drawing A	Kresba A
@@ -127,6 +135,7 @@ Elektrosvit globe lamp stop	Zastávka Elektrosvit Sadovka
 End of choosing	Konec volby
 End of the crossing	Konec přechodu
 End of the wire (sign)	Konec trolejového vedení (návěst)
+End pavilion	Krajní pavilon
 Entrance	Vstup
 Entrance hall	Vstupní hala
 Era	Období
@@ -171,6 +180,7 @@ Grygov	Grygov
 Hairpin stop post	Vlásenkový označník
 Hall	Hala
 Hanušovice	Hanušovice
+Heřmanův Městec bus terminal	Autobusový terminál Heřmanův Městec
 High	Vysoká
 High-speed catenary	Vysokorychlostní trakční vedení
 High-speed catenary, curved masts	Vysokorychlostní trakční vedení, zahnuté stožáry
@@ -178,6 +188,8 @@ High-voltage line	Vedení vysokého napětí
 Historic city lamp	Historická městská lampa
 Historic park lamp	Historická parková lampa
 Historic village lamp	Historická vesnická lampa
+Hlinsko bus station	Autobusové nádraží Hlinsko
+Hlinsko v Čechách	Hlinsko v Čechách
 Hlubočepy	Hlubočepy
 Hodonín bus station	Autobusové nádraží Hodonín
 Housing estate pavement	Sídlištní chodník
@@ -201,6 +213,7 @@ Kralupy nad Vltavou	Kralupy nad Vltavou
 Kutná Hora hl.n.	Kutná Hora hl.n.
 Kyjov	Kyjov
 Kyjov bus station	Autobusové nádraží Kyjov
+Lanškroun	Lanškroun
 Large	Velká
 Large modern passenger terminal	Velký moderní terminál
 Large passenger building	Velká nádražní budova
@@ -210,6 +223,7 @@ Large round station hall	Velká kruhová nádražní hala
 Large street signs	Velké směrové tabule
 Lednice	Lednice
 Left side	Levá strana
+Letohrad	Letohrad
 Letter box	Poštovní schránka
 Letter box at the kerb	Poštovní schránka u chodníku
 Letňany	Letňany
@@ -219,6 +233,7 @@ Liquid storage station	Překladiště kapalin
 Liquid tank	Zásobník na kapaliny
 Lit stop post with a globe lamp	Světelný staniční sloupek s koulí
 Lit stop post with a mushroom lamp	Světelný staniční sloupek s hříbkem
+Litomyšl bus station	Autobusové nádraží Litomyšl
 Livestock pen	Ohrada pro dobytek
 Local line track 45 km/h	Trať pro lokální provoz 45 km/h
 Long block	Dlouhý blok
@@ -240,6 +255,7 @@ Maglev goods platform	Nákladní nástupiště maglevu
 Maglev track 550 km/h	Trať maglevu 550 km/h
 Mail dock	Přístav s poštou
 Mail stop with letter boxes	Poštovní zastávka se schránkami
+Main block	Hlavní blok
 Main building	Hlavní budova
 Main line track 130 km/h	Trať pro koridor 130 km/h
 Main signal	Hlavní návěstidlo
@@ -386,6 +402,14 @@ PID bus stop	Autobusová zastávka PID
 Paint	Nátěr
 Painted	Barevný
 Pakset style	Původní z paku
+Panel post	Panelový označník
+Pardubice city stop	Zastávka MHD Pardubice
+Pardubice hl.n.	Pardubice hl.n.
+Pardubice, Terminál A	Pardubice, Terminál A
+Pardubice, Terminál B	Pardubice, Terminál B
+Pardubice, Terminál Univerzita	Pardubice, Terminál Univerzita
+Pardubice, Třída Míru stop	Zastávka z třídy Míru, Pardubice
+Pardubice-Rosice nad Labem	Pardubice-Rosice nad Labem
 Part	Část
 Passenger crossing over the track	Přechod přes kolej
 Passenger dock	Osobní přístav
@@ -405,6 +429,7 @@ Poděbrady	Poděbrady
 Pole	Sloupek
 Policeman at a crossroads	Policista na křižovatce
 Poliklinika Barrandov	Poliklinika Barrandov
+Polička bus station	Autobusové nádraží Polička
 Post office villa	Poštovní vila
 Post only	Jen označník
 Praha Masarykovo n.	Praha Masarykovo n.
@@ -422,6 +447,7 @@ Praha-Výstaviště	Praha-Výstaviště
 Praha-Zahradní Město	Praha-Zahradní Město
 Priority signal	Přednostní návěstidlo
 Prostějov hl.n.	Prostějov hl.n.
+Přelouč	Přelouč
 Přerov	Přerov
 Přerov bus station	Autobusové nádraží Přerov
 Příbram	Příbram
@@ -463,6 +489,7 @@ Roof	Zastřešení
 Rotunda	Rotunda
 Roundabout	Kruhový objezd
 Rubber panels	Pryžové panely
+Rudoltice v Čechách	Rudoltice v Čechách
 Runway markings and lights	Značení a světla dráhy
 SNFOS arrow tower	Věž SNFOS se šipkou
 SNFOS curved glass roof	Oblá skleněná střecha SNFOS
@@ -518,6 +545,7 @@ Stand sign	Označení stání
 Standard	Standardní
 Standard catenary mast	Standardní trakční stožár
 Station boundary (LT)	Hranice stanice (LT)
+Station building	Nádražní budova
 Station building of the 1950s	Nádražní budova z 50. let
 Station car park	Parkoviště u nádraží
 Station control building	Nádražní velín
@@ -542,6 +570,8 @@ Style	Provedení
 Surface	Povrch
 Suspended monorail	Visutá dráha
 Suspended monorail stop	Zastávka visuté dráhy
+Svitavy	Svitavy
+Svitavy bus station	Autobusové nádraží Svitavy
 Sídliště Barrandov	Sídliště Barrandov
 TSK stop	Označník TSK
 TSK stop for regional buses	Označník TSK, linková doprava
@@ -608,6 +638,7 @@ Village platform	Vesnické nástupiště
 Village station building	Vesnická nádražní budova
 Vltavská	Vltavská
 Výstaviště, main entrance	Výstaviště, hlavní vstup
+Waiting hall	Čekárna
 Warehouse	Se skladem
 White light	Bílé světlo
 White lines	Bílé čáry
@@ -615,6 +646,7 @@ White pole	Bílý sloupek
 Whole platform	Celé nástupiště
 Wing	Křídlo
 Wing bar lights	Boční příčková světla
+Winter garden	Zimní zahrada
 With a crane	S jeřábem
 With a crossing	S přechodem
 With a shelter	S přístřeškem
@@ -637,10 +669,15 @@ Znojmo bus station	Autobusové nádraží Znojmo
 Zábřeh na Moravě	Zábřeh na Moravě
 ÚAN Zvonařka	ÚAN Zvonařka
 ÚAN Zvonařka, stands	ÚAN Zvonařka, stanoviště
+Ústí nad Orlicí	Ústí nad Orlicí
+Ústí nad Orlicí město	Ústí nad Orlicí město
 Úvaly	Úvaly
 ČSD	ČSD
 Čelákovice	Čelákovice
 Čerčany	Čerčany
+Česká Třebová	Česká Třebová
+Česká Třebová town stop	Zastávka MHD Česká Třebová
+Česká Třebová, Terminál Jana Pernera	Česká Třebová, Terminál Jana Pernera
 Český Brod	Český Brod
 Čáslav station building	Nádražní budova Čáslav
 Říčany	Říčany

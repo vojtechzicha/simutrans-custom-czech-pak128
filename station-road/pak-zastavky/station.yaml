@@ -1,0 +1,388 @@
+# Road stops of the Pardubický kraj (tools/stoprender/pak_road.py), after the list of the Pardubický
+# timetable session of 2026-12-22 (stops_town.md) and the photographs named in the models: the everyday
+# stops of the Pardubice transit company (DPMP) and Česká Třebová, the Pardubice terminals and the bus
+# stations. -L is the far kerb (north or west of the road), -P the near one, -BS both.
+#
+# Česká Třebová's terminal and Heřmanův Městec differ by side: an island between two roads is -P of the
+# road above it and -L of the one below, which makes the whole roof (turquoise and clear glass) or the
+# pair of roofs, one with the rust-brown building.
+#
+# Not drawn: Králíky, Moravská Třebová, Ústí nad Orlicí and Lanškroun (no free photo seen).
+#
+# Sprites are generated: python tools/gen_stops.py station-road/pak-zastavky
+#                        [--only SPRITE] [--preview DIR]
+
+group: StationsPAK
+stretch: 1.8
+
+preview_vehicle: {sheet: ../../vehicle-bus/dpmp/sor_bn_9_5/sprites/bila.png, row: 0, yoff: 0}
+
+objects:
+  - id: Stop-DPMP-Shelter-L
+    sprite: dpmp_shelter-l
+    layouts: 8
+    generate: {model: pakr_dpmp_shelter, side: L}
+    name_en: "Pardubice city stop, shelter with arched bays, left side"
+    name_cs: "Zastávka MHD Pardubice, přístřešek s oblouky, vlevo"
+    card: {name: "Pardubice city stop", place: "Pardubický kraj", Side: "Left side", Shelter: "New shelter"}
+    fields: {level: 4, enables_pax: 1, intro_year: 1995}
+
+  - id: Stop-DPMP-Shelter-P
+    sprite: dpmp_shelter-p
+    layouts: 8
+    generate: {model: pakr_dpmp_shelter, side: P}
+    name_en: "Pardubice city stop, shelter with arched bays, right side"
+    name_cs: "Zastávka MHD Pardubice, přístřešek s oblouky, vpravo"
+    card: {name: "Pardubice city stop", place: "Pardubický kraj", Side: "Right side", Shelter: "New shelter"}
+    fields: {level: 4, enables_pax: 1, intro_year: 1995}
+
+  - id: Stop-DPMP-Shelter-BS
+    sprite: dpmp_shelter-bs
+    layouts: 8
+    generate: {model: pakr_dpmp_shelter_bs, side: L}
+    name_en: "Pardubice city stop, shelter with arched bays, both sides"
+    name_cs: "Zastávka MHD Pardubice, přístřešek s oblouky, obě strany"
+    card: {name: "Pardubice city stop", place: "Pardubický kraj", Side: "Both sides", Shelter: "New shelter"}
+    fields: {level: 4, enables_pax: 1, intro_year: 1995}
+
+  - id: Stop-DPMP-Sign-L
+    sprite: dpmp_sign-l
+    layouts: 8
+    generate: {model: pakr_dpmp_sign, side: L}
+    name_en: "Pardubice city stop, sign with a green bin, left side"
+    name_cs: "Zastávka MHD Pardubice, označník se zeleným košem, vlevo"
+    card: {name: "Pardubice city stop", place: "Pardubický kraj", Side: "Left side", Shelter: "Post only"}
+    fields: {level: 2, enables_pax: 1, intro_year: 1990}
+
+  - id: Stop-DPMP-Sign-P
+    sprite: dpmp_sign-p
+    layouts: 8
+    generate: {model: pakr_dpmp_sign, side: P}
+    name_en: "Pardubice city stop, sign with a green bin, right side"
+    name_cs: "Zastávka MHD Pardubice, označník se zeleným košem, vpravo"
+    card: {name: "Pardubice city stop", place: "Pardubický kraj", Side: "Right side", Shelter: "Post only"}
+    fields: {level: 2, enables_pax: 1, intro_year: 1990}
+
+  - id: Stop-DPMP-Sign-BS
+    sprite: dpmp_sign-bs
+    layouts: 8
+    generate: {model: pakr_dpmp_sign_bs, side: L}
+    name_en: "Pardubice city stop, sign with a green bin, both sides"
+    name_cs: "Zastávka MHD Pardubice, označník se zeleným košem, obě strany"
+    card: {name: "Pardubice city stop", place: "Pardubický kraj", Side: "Both sides", Shelter: "Post only"}
+    fields: {level: 2, enables_pax: 1, intro_year: 1990}
+
+  - id: Stop-DPMP-Panel-L
+    sprite: dpmp_panel-l
+    layouts: 8
+    generate: {model: pakr_dpmp_panel, side: L}
+    name_en: "Pardubice city stop, panel post, left side"
+    name_cs: "Zastávka MHD Pardubice, panelový označník, vlevo"
+    card: {name: "Pardubice city stop", place: "Pardubický kraj", Side: "Left side", Shelter: "Panel post"}
+    fields: {level: 2, enables_pax: 1, intro_year: 2005}
+
+  - id: Stop-DPMP-Panel-P
+    sprite: dpmp_panel-p
+    layouts: 8
+    generate: {model: pakr_dpmp_panel, side: P}
+    name_en: "Pardubice city stop, panel post, right side"
+    name_cs: "Zastávka MHD Pardubice, panelový označník, vpravo"
+    card: {name: "Pardubice city stop", place: "Pardubický kraj", Side: "Right side", Shelter: "Panel post"}
+    fields: {level: 2, enables_pax: 1, intro_year: 2005}
+
+  - id: Stop-DPMP-Pillar-L
+    sprite: dpmp_pillar-l
+    layouts: 8
+    generate: {model: pakr_dpmp_pillar, side: L}
+    name_en: "Pardubice city stop, black pillar with the stand number, left side"
+    name_cs: "Zastávka MHD Pardubice, černý sloup s číslem stanoviště, vlevo"
+    card: {name: "Pardubice city stop", place: "Pardubický kraj", Side: "Left side", Shelter: "Black pillar"}
+    fields: {level: 2, enables_pax: 1, intro_year: 2017}
+
+  - id: Stop-DPMP-Pillar-P
+    sprite: dpmp_pillar-p
+    layouts: 8
+    generate: {model: pakr_dpmp_pillar, side: P}
+    name_en: "Pardubice city stop, black pillar with the stand number, right side"
+    name_cs: "Zastávka MHD Pardubice, černý sloup s číslem stanoviště, vpravo"
+    card: {name: "Pardubice city stop", place: "Pardubický kraj", Side: "Right side", Shelter: "Black pillar"}
+    fields: {level: 2, enables_pax: 1, intro_year: 2017}
+
+  - id: Stop-TridaMiru-Shelter-L
+    sprite: mir_shelter-l
+    layouts: 8
+    generate: {model: pakr_mir_shelter, side: L}
+    name_en: "Pardubice, black shelter of Třída Míru, left side"
+    name_cs: "Pardubice, černý přístřešek z třídy Míru, vlevo"
+    card: {name: "Pardubice, Třída Míru stop", place: "Pardubický kraj", Side: "Left side", Shelter: "New shelter"}
+    fields: {level: 4, enables_pax: 1, intro_year: 2014}
+
+  - id: Stop-TridaMiru-Shelter-P
+    sprite: mir_shelter-p
+    layouts: 8
+    generate: {model: pakr_mir_shelter, side: P}
+    name_en: "Pardubice, black shelter of Třída Míru, right side"
+    name_cs: "Pardubice, černý přístřešek z třídy Míru, vpravo"
+    card: {name: "Pardubice, Třída Míru stop", place: "Pardubický kraj", Side: "Right side", Shelter: "New shelter"}
+    fields: {level: 4, enables_pax: 1, intro_year: 2014}
+
+  - id: Stop-TridaMiru-Sign-L
+    sprite: flag_dark-l
+    layouts: 8
+    generate: {model: pakr_flag_dark, side: L}
+    name_en: "Pardubice, black flag sign of Třída Míru, left side"
+    name_cs: "Pardubice, černý praporový označník z třídy Míru, vlevo"
+    card: {name: "Pardubice, Třída Míru stop", place: "Pardubický kraj", Side: "Left side", Shelter: "Post only"}
+    fields: {level: 2, enables_pax: 1, intro_year: 2014}
+
+  - id: Stop-TridaMiru-Sign-P
+    sprite: flag_dark-p
+    layouts: 8
+    generate: {model: pakr_flag_dark, side: P}
+    name_en: "Pardubice, black flag sign of Třída Míru, right side"
+    name_cs: "Pardubice, černý praporový označník z třídy Míru, vpravo"
+    card: {name: "Pardubice, Třída Míru stop", place: "Pardubický kraj", Side: "Right side", Shelter: "Post only"}
+    fields: {level: 2, enables_pax: 1, intro_year: 2014}
+
+  - id: Stop-CeskaTrebova-Shelter-L
+    sprite: trebova_shelter-l
+    layouts: 8
+    generate: {model: pakr_trebova_shelter, side: L}
+    name_en: "Česká Třebová town stop, shelter with the name board, left side"
+    name_cs: "Zastávka MHD Česká Třebová, přístřešek s názvem, vlevo"
+    card: {name: "Česká Třebová town stop", place: "Pardubický kraj", Side: "Left side", Shelter: "New shelter"}
+    fields: {level: 4, enables_pax: 1, intro_year: 2005}
+
+  - id: Stop-CeskaTrebova-Shelter-P
+    sprite: trebova_shelter-p
+    layouts: 8
+    generate: {model: pakr_trebova_shelter, side: P}
+    name_en: "Česká Třebová town stop, shelter with the name board, right side"
+    name_cs: "Zastávka MHD Česká Třebová, přístřešek s názvem, vpravo"
+    card: {name: "Česká Třebová town stop", place: "Pardubický kraj", Side: "Right side", Shelter: "New shelter"}
+    fields: {level: 4, enables_pax: 1, intro_year: 2005}
+
+  - id: Stop-Chrudim-Sign-L
+    sprite: flag_blue-l
+    layouts: 8
+    generate: {model: pakr_flag_blue, side: L}
+    name_en: "Flag sign with a blue plate (Chrudim, Jevíčko), left side"
+    name_cs: "Praporový označník s modrou tabulkou (Chrudim, Jevíčko), vlevo"
+    card: {name: "Chrudim town stop", place: "Pardubický kraj", Side: "Left side", Shelter: "Post only"}
+    fields: {level: 2, enables_pax: 1, intro_year: 2020}
+
+  - id: Stop-Chrudim-Sign-P
+    sprite: flag_blue-p
+    layouts: 8
+    generate: {model: pakr_flag_blue, side: P}
+    name_en: "Flag sign with a blue plate (Chrudim, Jevíčko), right side"
+    name_cs: "Praporový označník s modrou tabulkou (Chrudim, Jevíčko), vpravo"
+    card: {name: "Chrudim town stop", place: "Pardubický kraj", Side: "Right side", Shelter: "Post only"}
+    fields: {level: 2, enables_pax: 1, intro_year: 2020}
+
+  - id: Bus-Pardubice-TerminalA-L
+    sprite: terminal_a-l
+    layouts: 8
+    generate: {model: pakr_terminal_a, side: L}
+    name_en: "Pardubice hl.n., Terminál A (city buses and trolleybuses), left side"
+    name_cs: "Pardubice hl.n., Terminál A (MHD), vlevo"
+    card: {name: "Pardubice, Terminál A", place: "Pardubický kraj", Side: "Left side", section: "Bus stations"}
+    fields: {level: 6, enables_pax: 1, intro_year: 2017}
+
+  - id: Bus-Pardubice-TerminalA-P
+    sprite: terminal_a-p
+    layouts: 8
+    generate: {model: pakr_terminal_a, side: P}
+    name_en: "Pardubice hl.n., Terminál A (city buses and trolleybuses), right side"
+    name_cs: "Pardubice hl.n., Terminál A (MHD), vpravo"
+    card: {name: "Pardubice, Terminál A", place: "Pardubický kraj", Side: "Right side", section: "Bus stations"}
+    fields: {level: 6, enables_pax: 1, intro_year: 2017}
+
+  - id: Bus-Pardubice-TerminalB-L
+    sprite: terminal_b-l
+    layouts: 8
+    generate: {model: pakr_terminal_b, side: L}
+    name_en: "Pardubice hl.n., Terminál B (regional buses), left side"
+    name_cs: "Pardubice hl.n., Terminál B (regionální autobusy), vlevo"
+    card: {name: "Pardubice, Terminál B", place: "Pardubický kraj", Side: "Left side", section: "Bus stations"}
+    fields: {level: 6, enables_pax: 1, intro_year: 2023}
+
+  - id: Bus-Pardubice-TerminalB-P
+    sprite: terminal_b-p
+    layouts: 8
+    generate: {model: pakr_terminal_b, side: P}
+    name_en: "Pardubice hl.n., Terminál B (regional buses), right side"
+    name_cs: "Pardubice hl.n., Terminál B (regionální autobusy), vpravo"
+    card: {name: "Pardubice, Terminál B", place: "Pardubický kraj", Side: "Right side", section: "Bus stations"}
+    fields: {level: 6, enables_pax: 1, intro_year: 2023}
+
+  - id: Bus-Pardubice-Univerzita-L
+    sprite: univerzita-l
+    layouts: 8
+    generate: {model: pakr_univerzita, side: L}
+    name_en: "Pardubice, Terminál Univerzita, left side"
+    name_cs: "Pardubice, Terminál Univerzita, vlevo"
+    card: {name: "Pardubice, Terminál Univerzita", place: "Pardubický kraj", Side: "Left side", section: "Bus stations"}
+    fields: {level: 5, enables_pax: 1, intro_year: 2023}
+
+  - id: Bus-Pardubice-Univerzita-P
+    sprite: univerzita-p
+    layouts: 8
+    generate: {model: pakr_univerzita, side: P}
+    name_en: "Pardubice, Terminál Univerzita, right side"
+    name_cs: "Pardubice, Terminál Univerzita, vpravo"
+    card: {name: "Pardubice, Terminál Univerzita", place: "Pardubický kraj", Side: "Right side", section: "Bus stations"}
+    fields: {level: 5, enables_pax: 1, intro_year: 2023}
+
+  - id: Bus-CeskaTrebova-L
+    sprite: trebova_terminal-l
+    layouts: 8
+    generate: {model: pakr_trebova_terminal_l, side: L}
+    name_en: "Česká Třebová, Terminál Jana Pernera, left side"
+    name_cs: "Česká Třebová, Terminál Jana Pernera, vlevo"
+    card: {name: "Česká Třebová, Terminál Jana Pernera", place: "Pardubický kraj", Side: "Left side", section: "Bus stations"}
+    fields: {level: 5, enables_pax: 1, intro_year: 2010}
+
+  - id: Bus-CeskaTrebova-P
+    sprite: trebova_terminal-p
+    layouts: 8
+    generate: {model: pakr_trebova_terminal_p, side: P}
+    name_en: "Česká Třebová, Terminál Jana Pernera, right side"
+    name_cs: "Česká Třebová, Terminál Jana Pernera, vpravo"
+    card: {name: "Česká Třebová, Terminál Jana Pernera", place: "Pardubický kraj", Side: "Right side", section: "Bus stations"}
+    fields: {level: 5, enables_pax: 1, intro_year: 2010}
+
+  - id: Bus-Chrudim-L
+    sprite: chrudim_bus-l
+    layouts: 8
+    generate: {model: pakr_chrudim_bus, side: L}
+    name_en: "Chrudim bus station, butterfly roofs, left side"
+    name_cs: "Autobusové nádraží Chrudim, motýlové střechy, vlevo"
+    card: {name: "Chrudim bus station", place: "Pardubický kraj", Side: "Left side", section: "Bus stations"}
+    fields: {level: 4, enables_pax: 1, intro_year: 1980}
+
+  - id: Bus-Chrudim-P
+    sprite: chrudim_bus-p
+    layouts: 8
+    generate: {model: pakr_chrudim_bus, side: P}
+    name_en: "Chrudim bus station, butterfly roofs, right side"
+    name_cs: "Autobusové nádraží Chrudim, motýlové střechy, vpravo"
+    card: {name: "Chrudim bus station", place: "Pardubický kraj", Side: "Right side", section: "Bus stations"}
+    fields: {level: 4, enables_pax: 1, intro_year: 1980}
+
+  - id: Bus-Chrudim-Terminal-L
+    sprite: chrudim_terminal-l
+    layouts: 8
+    generate: {model: pakr_chrudim_terminal, side: L}
+    name_en: "Chrudim, transport terminal under the glass roof, left side"
+    name_cs: "Chrudim, dopravní terminál pod skleněnou střechou, vlevo"
+    card: {name: "Chrudim, transport terminal", place: "Pardubický kraj", Side: "Left side", section: "Bus stations"}
+    fields: {level: 4, enables_pax: 1, intro_year: 2020}
+
+  - id: Bus-Chrudim-Terminal-P
+    sprite: chrudim_terminal-p
+    layouts: 8
+    generate: {model: pakr_chrudim_terminal, side: P}
+    name_en: "Chrudim, transport terminal under the glass roof, right side"
+    name_cs: "Chrudim, dopravní terminál pod skleněnou střechou, vpravo"
+    card: {name: "Chrudim, transport terminal", place: "Pardubický kraj", Side: "Right side", section: "Bus stations"}
+    fields: {level: 4, enables_pax: 1, intro_year: 2020}
+
+  - id: Bus-Litomysl-L
+    sprite: litomysl-l
+    layouts: 8
+    generate: {model: pakr_litomysl, side: L}
+    name_en: "Litomyšl bus station, timber roof, left side"
+    name_cs: "Autobusové nádraží Litomyšl, dřevěná střecha, vlevo"
+    card: {name: "Litomyšl bus station", place: "Pardubický kraj", Side: "Left side", section: "Bus stations"}
+    fields: {level: 5, enables_pax: 1, intro_year: 2008}
+
+  - id: Bus-Litomysl-P
+    sprite: litomysl-p
+    layouts: 8
+    generate: {model: pakr_litomysl, side: P}
+    name_en: "Litomyšl bus station, timber roof, right side"
+    name_cs: "Autobusové nádraží Litomyšl, dřevěná střecha, vpravo"
+    card: {name: "Litomyšl bus station", place: "Pardubický kraj", Side: "Right side", section: "Bus stations"}
+    fields: {level: 5, enables_pax: 1, intro_year: 2008}
+
+  - id: Bus-Hlinsko-L
+    sprite: hlinsko_bus-l
+    layouts: 8
+    generate: {model: pakr_hlinsko_bus, side: L}
+    name_en: "Hlinsko bus station, left side"
+    name_cs: "Autobusové nádraží Hlinsko, vlevo"
+    card: {name: "Hlinsko bus station", place: "Pardubický kraj", Side: "Left side", section: "Bus stations"}
+    fields: {level: 4, enables_pax: 1, intro_year: 2019}
+
+  - id: Bus-Hlinsko-P
+    sprite: hlinsko_bus-p
+    layouts: 8
+    generate: {model: pakr_hlinsko_bus, side: P}
+    name_en: "Hlinsko bus station, right side"
+    name_cs: "Autobusové nádraží Hlinsko, vpravo"
+    card: {name: "Hlinsko bus station", place: "Pardubický kraj", Side: "Right side", section: "Bus stations"}
+    fields: {level: 4, enables_pax: 1, intro_year: 2019}
+
+  - id: Bus-HermanuvMestec-L
+    sprite: hermanuv-l
+    layouts: 8
+    generate: {model: pakr_hermanuv_l, side: L}
+    name_en: "Heřmanův Městec bus terminal, concrete roofs, left side"
+    name_cs: "Autobusový terminál Heřmanův Městec, betonové střechy, vlevo"
+    card: {name: "Heřmanův Městec bus terminal", place: "Pardubický kraj", Side: "Left side", section: "Bus stations"}
+    fields: {level: 4, enables_pax: 1, intro_year: 2023}
+
+  - id: Bus-HermanuvMestec-P
+    sprite: hermanuv-p
+    layouts: 8
+    generate: {model: pakr_hermanuv_p, side: P}
+    name_en: "Heřmanův Městec bus terminal, concrete roofs, right side"
+    name_cs: "Autobusový terminál Heřmanův Městec, betonové střechy, vpravo"
+    card: {name: "Heřmanův Městec bus terminal", place: "Pardubický kraj", Side: "Right side", section: "Bus stations"}
+    fields: {level: 4, enables_pax: 1, intro_year: 2023}
+
+  - id: Bus-Policka-L
+    sprite: policka-l
+    layouts: 8
+    generate: {model: pakr_policka, side: L}
+    name_en: "Polička bus station, left side"
+    name_cs: "Autobusové nádraží Polička, vlevo"
+    card: {name: "Polička bus station", place: "Pardubický kraj", Side: "Left side", section: "Bus stations"}
+    fields: {level: 4, enables_pax: 1, intro_year: 2011}
+
+  - id: Bus-Policka-P
+    sprite: policka-p
+    layouts: 8
+    generate: {model: pakr_policka, side: P}
+    name_en: "Polička bus station, right side"
+    name_cs: "Autobusové nádraží Polička, vpravo"
+    card: {name: "Polička bus station", place: "Pardubický kraj", Side: "Right side", section: "Bus stations"}
+    fields: {level: 4, enables_pax: 1, intro_year: 2011}
+
+  - id: Bus-Svitavy-L
+    sprite: svitavy_bus-l
+    layouts: 8
+    generate: {model: pakr_svitavy_bus, side: L}
+    name_en: "Svitavy bus station, waiting roof, left side"
+    name_cs: "Autobusové nádraží Svitavy, čekací přístřešek, vlevo"
+    card: {name: "Svitavy bus station", place: "Pardubický kraj", Side: "Left side", section: "Bus stations"}
+    fields: {level: 4, enables_pax: 1, intro_year: 1990}
+
+  - id: Bus-Svitavy-P
+    sprite: svitavy_bus-p
+    layouts: 8
+    generate: {model: pakr_svitavy_bus, side: P}
+    name_en: "Svitavy bus station, waiting roof, right side"
+    name_cs: "Autobusové nádraží Svitavy, čekací přístřešek, vpravo"
+    card: {name: "Svitavy bus station", place: "Pardubický kraj", Side: "Right side", section: "Bus stations"}
+    fields: {level: 4, enables_pax: 1, intro_year: 1990}
+
+  - id: Building-Svitavy-Bus
+    sprite: b_svitavy_icom
+    layouts: 4
+    generate: {building: pak_svitavy_icom, stretch: 1.3}
+    name_en: "Svitavy bus station, the white and blue ICOM building"
+    name_cs: "Autobusové nádraží Svitavy, bílo-modrá budova ICOM"
+    card: {name: "Svitavy bus station", place: "Pardubický kraj", Part: "Station building", section: "Bus stations"}
+    fields: {type: extension, level: 6, enables_pax: 1, intro_year: 2017}

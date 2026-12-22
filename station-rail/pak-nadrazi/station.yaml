@@ -1,0 +1,406 @@
+# Railway stations of the Pardubický kraj (tools/stoprender/pak.py,
+# tools/buildingrender/stations_pak.py), after the list of the Pardubický timetable session of
+# 2026-12-22 (stations.md) and the photographs named in the models. Every platform roof has its
+# uncovered platform. Long buildings are pieces in a row along the track, given from left to right as
+# seen from the street:
+#   Pardubice hl.n.        Wing, Hall (clock at its left), Tower, Wing
+#   Česká Třebová          Pavilion, Wing, Hall, Wing, Pavilion
+#   Choceň                 Block, Wing, Block, End
+#   Ústí nad Orlicí        Wing, Main (the show front looks along the track)
+#   Ústí nad Orlicí město  Garden, Wing, Tower, Wing
+#   Svitavy                Wing, Hall, Wing, End
+#   Brandýs nad Orlicí     Main, Hall
+#   Letohrad               Main, Wing
+#   Chrudim                Wing, Hall, Wing
+# The others are one tile. The sides come from the photos: seen from the tracks the order is the
+# reverse. Not drawn: the 290 m footbridge of Pardubice hl.n. (it spans the whole station) and the roof
+# of Přelouč's island platform (no photo of it seen).
+#
+# Sprites are generated: python tools/gen_stops.py station-rail/pak-nadrazi
+#                        [--only SPRITE] [--preview DIR]
+
+group: StationsPAK
+stretch: 1.8
+
+preview_vehicle: {sheet: ../../vehicle-rail/ceske-drahy/640/sprites/najbrt2.png, row: 0, yoff: 4}
+
+objects:
+  - id: Rail-Pardubice
+    sprite: pardubice
+    generate: {model: pak_pardubice}
+    name_en: "Pardubice hl.n. platform canopy (folded white roof, teal posts)"
+    name_cs: "Pardubice hl.n., zastřešení nástupiště (lomená bílá střecha, tyrkysové sloupy)"
+    card: {name: "Pardubice hl.n.", place: "Pardubický kraj", Roof: "Canopy"}
+    fields: {level: 8, enables_pax: 1, intro_year: 2023}
+
+  - id: Rail-Pardubice-Open
+    sprite: pardubice_open
+    generate: {model: pak_pardubice_open}
+    name_en: "Pardubice hl.n. platform, uncovered"
+    name_cs: "Pardubice hl.n., nekryté nástupiště"
+    card: {name: "Pardubice hl.n.", place: "Pardubický kraj", Roof: "No roof"}
+    fields: {level: 6, enables_pax: 1, intro_year: 2023}
+
+  - id: Rail-Rosice
+    sprite: rosice
+    generate: {model: pak_rosice}
+    name_en: "Pardubice-Rosice nad Labem platform canopy (folded grey roof)"
+    name_cs: "Pardubice-Rosice nad Labem, zastřešení nástupiště (lomená šedá střecha)"
+    card: {name: "Pardubice-Rosice nad Labem", place: "Pardubický kraj", Roof: "Canopy"}
+    fields: {level: 8, enables_pax: 1, intro_year: 2023}
+
+  - id: Rail-Rosice-Open
+    sprite: rosice_open
+    generate: {model: pak_rosice_open}
+    name_en: "Pardubice-Rosice nad Labem platform, uncovered"
+    name_cs: "Pardubice-Rosice nad Labem, nekryté nástupiště"
+    card: {name: "Pardubice-Rosice nad Labem", place: "Pardubický kraj", Roof: "No roof"}
+    fields: {level: 6, enables_pax: 1, intro_year: 2023}
+
+  - id: Rail-CeskaTrebova
+    sprite: ceska_trebova
+    generate: {model: pak_ceska_trebova}
+    name_en: "Česká Třebová platform canopy (riveted teal steel of 1924)"
+    name_cs: "Česká Třebová, zastřešení nástupiště (nýtovaná modrozelená ocel z roku 1924)"
+    card: {name: "Česká Třebová", place: "Pardubický kraj", Roof: "Canopy"}
+    fields: {level: 8, enables_pax: 1, intro_year: 1924}
+
+  - id: Rail-CeskaTrebova-Open
+    sprite: ceska_trebova_open
+    generate: {model: pak_ceska_trebova_open}
+    name_en: "Česká Třebová platform, uncovered"
+    name_cs: "Česká Třebová, nekryté nástupiště"
+    card: {name: "Česká Třebová", place: "Pardubický kraj", Roof: "No roof"}
+    fields: {level: 6, enables_pax: 1, intro_year: 1924}
+
+  - id: Rail-Chocen
+    sprite: chocen
+    generate: {model: pak_chocen}
+    name_en: "Choceň platform canopy (curved wings on a blue beam)"
+    name_cs: "Choceň, zastřešení nástupiště (prohnutá křídla na modrém nosníku)"
+    card: {name: "Choceň", place: "Pardubický kraj", Roof: "Canopy"}
+    fields: {level: 8, enables_pax: 1, intro_year: 2005}
+
+  - id: Rail-Chocen-Open
+    sprite: chocen_open
+    generate: {model: pak_chocen_open}
+    name_en: "Choceň platform, uncovered"
+    name_cs: "Choceň, nekryté nástupiště"
+    card: {name: "Choceň", place: "Pardubický kraj", Roof: "No roof"}
+    fields: {level: 6, enables_pax: 1, intro_year: 2005}
+
+  - id: Rail-Svitavy
+    sprite: svitavy
+    generate: {model: pak_svitavy}
+    name_en: "Svitavy platform canopy (orange-brown barrel vault)"
+    name_cs: "Svitavy, zastřešení nástupiště (oranžovohnědá valená klenba)"
+    card: {name: "Svitavy", place: "Pardubický kraj", Roof: "Canopy"}
+    fields: {level: 8, enables_pax: 1, intro_year: 1995}
+
+  - id: Rail-Svitavy-Open
+    sprite: svitavy_open
+    generate: {model: pak_svitavy_open}
+    name_en: "Svitavy platform, uncovered"
+    name_cs: "Svitavy, nekryté nástupiště"
+    card: {name: "Svitavy", place: "Pardubický kraj", Roof: "No roof"}
+    fields: {level: 6, enables_pax: 1, intro_year: 1995}
+
+  - id: Rail-UstiNadOrlici
+    sprite: usti
+    generate: {model: pak_usti}
+    name_en: "Ústí nad Orlicí platform canopy (flat roof, white edge)"
+    name_cs: "Ústí nad Orlicí, zastřešení nástupiště (plochá střecha s bílým okrajem)"
+    card: {name: "Ústí nad Orlicí", place: "Pardubický kraj", Roof: "Canopy"}
+    fields: {level: 8, enables_pax: 1, intro_year: 2014}
+
+  - id: Rail-UstiNadOrlici-Open
+    sprite: usti_open
+    generate: {model: pak_usti_open}
+    name_en: "Ústí nad Orlicí platform, uncovered"
+    name_cs: "Ústí nad Orlicí, nekryté nástupiště"
+    card: {name: "Ústí nad Orlicí", place: "Pardubický kraj", Roof: "No roof"}
+    fields: {level: 6, enables_pax: 1, intro_year: 2014}
+
+  - id: Rail-BrandysNadOrlici
+    sprite: brandys
+    generate: {model: pak_brandys}
+    name_en: "Brandýs nad Orlicí platform shelter (timber shelter)"
+    name_cs: "Brandýs nad Orlicí, přístřešek na nástupišti (dřevěný přístřešek)"
+    card: {name: "Brandýs nad Orlicí", place: "Pardubický kraj", Roof: "Shelter"}
+    fields: {level: 8, enables_pax: 1, intro_year: 2023}
+
+  - id: Rail-BrandysNadOrlici-Open
+    sprite: brandys_open
+    generate: {model: pak_brandys_open}
+    name_en: "Brandýs nad Orlicí platform, uncovered"
+    name_cs: "Brandýs nad Orlicí, nekryté nástupiště"
+    card: {name: "Brandýs nad Orlicí", place: "Pardubický kraj", Roof: "No roof"}
+    fields: {level: 6, enables_pax: 1, intro_year: 2023}
+
+  - id: Rail-Letohrad
+    sprite: letohrad
+    generate: {model: pak_letohrad}
+    name_en: "Letohrad platform canopy (V roof on dark steel, timber underneath)"
+    name_cs: "Letohrad, zastřešení nástupiště (střecha do V na tmavé oceli, dřevěný podhled)"
+    card: {name: "Letohrad", place: "Pardubický kraj", Roof: "Canopy"}
+    fields: {level: 8, enables_pax: 1, intro_year: 2019}
+
+  - id: Rail-Letohrad-Open
+    sprite: letohrad_open
+    generate: {model: pak_letohrad_open}
+    name_en: "Letohrad platform, uncovered"
+    name_cs: "Letohrad, nekryté nástupiště"
+    card: {name: "Letohrad", place: "Pardubický kraj", Roof: "No roof"}
+    fields: {level: 6, enables_pax: 1, intro_year: 2019}
+
+  - id: Building-Pardubice-Hall
+    sprite: b_pardubice_hall
+    layouts: 4
+    generate: {building: pak_pardubice_hall, stretch: 1.0}
+    name_en: "Pardubice hl.n. station building, hall with the letters PARDUBICE and the clock"
+    name_cs: "Pardubice hl.n., nádražní budova, hala s nápisem PARDUBICE a hodinami"
+    card: {name: "Pardubice hl.n.", place: "Pardubický kraj", Part: "Entrance hall"}
+    fields: {type: extension, level: 16, enables_pax: 1, intro_year: 1958}
+
+  - id: Building-Pardubice-Tower
+    sprite: b_pardubice_tower
+    layouts: 4
+    generate: {building: pak_pardubice_tower, stretch: 1.0}
+    name_en: "Pardubice hl.n. station building, tower of the former hotel"
+    name_cs: "Pardubice hl.n., nádražní budova, věž bývalého hotelu"
+    card: {name: "Pardubice hl.n.", place: "Pardubický kraj", Part: "Tower"}
+    fields: {type: extension, level: 14, enables_pax: 1, intro_year: 1958}
+
+  - id: Building-Pardubice-Wing
+    sprite: b_pardubice_wing
+    layouts: 4
+    generate: {building: pak_pardubice_wing, stretch: 1.0}
+    name_en: "Pardubice hl.n. station building, wing"
+    name_cs: "Pardubice hl.n., nádražní budova, křídlo"
+    card: {name: "Pardubice hl.n.", place: "Pardubický kraj", Part: "Wing"}
+    fields: {type: extension, level: 8, enables_pax: 1, intro_year: 1958}
+
+  - id: Building-CeskaTrebova-Hall
+    sprite: b_trebova_hall
+    layouts: 4
+    generate: {building: pak_trebova_hall, stretch: 1.0}
+    name_en: "Česká Třebová station building, hall with the winged wheel"
+    name_cs: "Česká Třebová, nádražní budova, hala s okřídleným kolem"
+    card: {name: "Česká Třebová", place: "Pardubický kraj", Part: "Entrance hall"}
+    fields: {type: extension, level: 14, enables_pax: 1, intro_year: 1924}
+
+  - id: Building-CeskaTrebova-Wing
+    sprite: b_trebova_wing
+    layouts: 4
+    generate: {building: pak_trebova_wing, stretch: 1.0}
+    name_en: "Česká Třebová station building, wing"
+    name_cs: "Česká Třebová, nádražní budova, křídlo"
+    card: {name: "Česká Třebová", place: "Pardubický kraj", Part: "Wing"}
+    fields: {type: extension, level: 8, enables_pax: 1, intro_year: 1924}
+
+  - id: Building-CeskaTrebova-Pavilion
+    sprite: b_trebova_pavilion
+    layouts: 4
+    generate: {building: pak_trebova_pavilion, stretch: 1.0}
+    name_en: "Česká Třebová station building, end pavilion"
+    name_cs: "Česká Třebová, nádražní budova, krajní pavilon"
+    card: {name: "Česká Třebová", place: "Pardubický kraj", Part: "End pavilion"}
+    fields: {type: extension, level: 8, enables_pax: 1, intro_year: 1924}
+
+  - id: Building-Chocen-Block
+    sprite: b_chocen_block
+    layouts: 4
+    generate: {building: pak_chocen_block, stretch: 1.0}
+    name_en: "Choceň station building, three-storey block"
+    name_cs: "Choceň, nádražní budova, třípatrový blok"
+    card: {name: "Choceň", place: "Pardubický kraj", Part: "Main block"}
+    fields: {type: extension, level: 10, enables_pax: 1, intro_year: 1875}
+
+  - id: Building-Chocen-Wing
+    sprite: b_chocen_wing
+    layouts: 4
+    generate: {building: pak_chocen_wing, stretch: 1.2}
+    name_en: "Choceň station building, long low wing with the veranda"
+    name_cs: "Choceň, nádražní budova, dlouhé nízké křídlo s verandou"
+    card: {name: "Choceň", place: "Pardubický kraj", Part: "Wing"}
+    fields: {type: extension, level: 6, enables_pax: 1, intro_year: 1875}
+
+  - id: Building-Chocen-End
+    sprite: b_chocen_end
+    layouts: 4
+    generate: {building: pak_chocen_end, stretch: 1.2}
+    name_en: "Choceň station building, corner pavilion"
+    name_cs: "Choceň, nádražní budova, nárožní pavilon"
+    card: {name: "Choceň", place: "Pardubický kraj", Part: "End pavilion"}
+    fields: {type: extension, level: 6, enables_pax: 1, intro_year: 1875}
+
+  - id: Building-UstiNadOrlici-Main
+    sprite: b_usti_main
+    layouts: 4
+    generate: {building: pak_usti_main, stretch: 1.0}
+    name_en: "Ústí nad Orlicí station building, old station building of 1874"
+    name_cs: "Ústí nad Orlicí, nádražní budova, stará nádražní budova z roku 1874"
+    card: {name: "Ústí nad Orlicí", place: "Pardubický kraj", Part: "Main block"}
+    fields: {type: extension, level: 10, enables_pax: 1, intro_year: 1874}
+
+  - id: Building-UstiNadOrlici-Wing
+    sprite: b_usti_wing
+    layouts: 4
+    generate: {building: pak_usti_wing, stretch: 1.0}
+    name_en: "Ústí nad Orlicí station building, old station building, wing with the wooden veranda"
+    name_cs: "Ústí nad Orlicí, nádražní budova, stará nádražní budova, křídlo s dřevěnou verandou"
+    card: {name: "Ústí nad Orlicí", place: "Pardubický kraj", Part: "Wing"}
+    fields: {type: extension, level: 5, enables_pax: 1, intro_year: 1874}
+
+  - id: Building-UstiMesto-Tower
+    sprite: b_mesto_tower
+    layouts: 4
+    generate: {building: pak_mesto_tower, stretch: 1.0}
+    name_en: "Ústí nad Orlicí město station building, water tower of 1845"
+    name_cs: "Ústí nad Orlicí město, nádražní budova, vodárenská věž z roku 1845"
+    card: {name: "Ústí nad Orlicí město", place: "Pardubický kraj", Part: "Tower"}
+    fields: {type: extension, level: 6, enables_pax: 1, intro_year: 1845}
+
+  - id: Building-UstiMesto-Wing
+    sprite: b_mesto_wing
+    layouts: 4
+    generate: {building: pak_mesto_wing, stretch: 1.0}
+    name_en: "Ústí nad Orlicí město station building, low part with arched windows"
+    name_cs: "Ústí nad Orlicí město, nádražní budova, nízká část s obloukovými okny"
+    card: {name: "Ústí nad Orlicí město", place: "Pardubický kraj", Part: "Wing"}
+    fields: {type: extension, level: 4, enables_pax: 1, intro_year: 1845}
+
+  - id: Building-UstiMesto-Garden
+    sprite: b_mesto_garden
+    layouts: 4
+    generate: {building: pak_mesto_garden, stretch: 1.0}
+    name_en: "Ústí nad Orlicí město station building, glazed wooden winter garden"
+    name_cs: "Ústí nad Orlicí město, nádražní budova, prosklená dřevěná zimní zahrada"
+    card: {name: "Ústí nad Orlicí město", place: "Pardubický kraj", Part: "Winter garden"}
+    fields: {type: extension, level: 5, enables_pax: 1, intro_year: 1905}
+
+  - id: Building-Svitavy-Hall
+    sprite: b_svitavy_hall
+    layouts: 4
+    generate: {building: pak_svitavy_hall, stretch: 1.2}
+    name_en: "Svitavy station building, middle with the raised attic"
+    name_cs: "Svitavy, nádražní budova, střed s atikou"
+    card: {name: "Svitavy", place: "Pardubický kraj", Part: "Entrance hall"}
+    fields: {type: extension, level: 8, enables_pax: 1, intro_year: 1849}
+
+  - id: Building-Svitavy-Wing
+    sprite: b_svitavy_wing
+    layouts: 4
+    generate: {building: pak_svitavy_wing, stretch: 1.2}
+    name_en: "Svitavy station building, piece with the red veranda"
+    name_cs: "Svitavy, nádražní budova, díl s červenou verandou"
+    card: {name: "Svitavy", place: "Pardubický kraj", Part: "Wing"}
+    fields: {type: extension, level: 6, enables_pax: 1, intro_year: 1849}
+
+  - id: Building-Svitavy-End
+    sprite: b_svitavy_end
+    layouts: 4
+    generate: {building: pak_svitavy_end, stretch: 1.2}
+    name_en: "Svitavy station building, end under the hipped roof"
+    name_cs: "Svitavy, nádražní budova, zakončení pod valbovou střechou"
+    card: {name: "Svitavy", place: "Pardubický kraj", Part: "End pavilion"}
+    fields: {type: extension, level: 6, enables_pax: 1, intro_year: 1849}
+
+  - id: Building-BrandysNadOrlici-Main
+    sprite: b_brandys_main
+    layouts: 4
+    generate: {building: pak_brandys_main, stretch: 1.2}
+    name_en: "Brandýs nad Orlicí station building, main building with the gables"
+    name_cs: "Brandýs nad Orlicí, nádražní budova, hlavní budova se štíty"
+    card: {name: "Brandýs nad Orlicí", place: "Pardubický kraj", Part: "Main block"}
+    fields: {type: extension, level: 7, enables_pax: 1, intro_year: 1910}
+
+  - id: Building-BrandysNadOrlici-Hall
+    sprite: b_brandys_hall
+    layouts: 4
+    generate: {building: pak_brandys_hall, stretch: 1.2}
+    name_en: "Brandýs nad Orlicí station building, wooden waiting hall and the smaller house"
+    name_cs: "Brandýs nad Orlicí, nádražní budova, dřevěná čekárna a menší dům"
+    card: {name: "Brandýs nad Orlicí", place: "Pardubický kraj", Part: "Waiting hall"}
+    fields: {type: extension, level: 5, enables_pax: 1, intro_year: 1910}
+
+  - id: Building-Prelouc
+    sprite: b_prelouc
+    layouts: 4
+    generate: {building: pak_prelouc, stretch: 1.2}
+    name_en: "Přelouč station building"
+    name_cs: "Přelouč, nádražní budova"
+    card: {name: "Přelouč", place: "Pardubický kraj", Part: "Station building"}
+    fields: {type: extension, level: 10, enables_pax: 1, intro_year: 1930}
+
+  - id: Building-DlouhaTrebova
+    sprite: b_dlouha_trebova
+    layouts: 4
+    generate: {building: pak_dlouha_trebova, stretch: 1.4}
+    name_en: "Dlouhá Třebová station building, with the glass waiting room"
+    name_cs: "Dlouhá Třebová, nádražní budova, s prosklenou čekárnou"
+    card: {name: "Dlouhá Třebová", place: "Pardubický kraj", Part: "Station building"}
+    fields: {type: extension, level: 6, enables_pax: 1, intro_year: 1971}
+
+  - id: Building-Lanskroun
+    sprite: b_lanskroun
+    layouts: 4
+    generate: {building: pak_lanskroun, stretch: 1.2}
+    name_en: "Lanškroun station building"
+    name_cs: "Lanškroun, nádražní budova"
+    card: {name: "Lanškroun", place: "Pardubický kraj", Part: "Station building"}
+    fields: {type: extension, level: 7, enables_pax: 1, intro_year: 1885}
+
+  - id: Building-Rudoltice
+    sprite: b_rudoltice
+    layouts: 4
+    generate: {building: pak_rudoltice, stretch: 1.1}
+    name_en: "Rudoltice v Čechách station building"
+    name_cs: "Rudoltice v Čechách, nádražní budova"
+    card: {name: "Rudoltice v Čechách", place: "Pardubický kraj", Part: "Station building"}
+    fields: {type: extension, level: 6, enables_pax: 1, intro_year: 1930}
+
+  - id: Building-Letohrad-Main
+    sprite: b_letohrad_main
+    layouts: 4
+    generate: {building: pak_letohrad_main, stretch: 1.1}
+    name_en: "Letohrad station building, three-storey block"
+    name_cs: "Letohrad, nádražní budova, třípodlažní blok"
+    card: {name: "Letohrad", place: "Pardubický kraj", Part: "Main block"}
+    fields: {type: extension, level: 8, enables_pax: 1, intro_year: 1874}
+
+  - id: Building-Letohrad-Wing
+    sprite: b_letohrad_wing
+    layouts: 4
+    generate: {building: pak_letohrad_wing, stretch: 1.1}
+    name_en: "Letohrad station building, piece of the long row"
+    name_cs: "Letohrad, nádražní budova, díl dlouhé řady"
+    card: {name: "Letohrad", place: "Pardubický kraj", Part: "Wing"}
+    fields: {type: extension, level: 6, enables_pax: 1, intro_year: 1874}
+
+  - id: Building-Hlinsko
+    sprite: b_hlinsko
+    layouts: 4
+    generate: {building: pak_hlinsko, stretch: 1.1}
+    name_en: "Hlinsko v Čechách station building, rebuilt in 2026"
+    name_cs: "Hlinsko v Čechách, nádražní budova, po přestavbě 2026"
+    card: {name: "Hlinsko v Čechách", place: "Pardubický kraj", Part: "Station building"}
+    fields: {type: extension, level: 8, enables_pax: 1, intro_year: 2026}
+
+  - id: Building-Chrudim-Hall
+    sprite: b_chrudim_hall
+    layouts: 4
+    generate: {building: pak_chrudim_hall, stretch: 1.2}
+    name_en: "Chrudim station building, middle with the glass canopy and the letters CHRUDIM"
+    name_cs: "Chrudim, nádražní budova, střed se skleněným přístřeškem a nápisem CHRUDIM"
+    card: {name: "Chrudim", place: "Pardubický kraj", Part: "Entrance hall"}
+    fields: {type: extension, level: 9, enables_pax: 1, intro_year: 2016}
+
+  - id: Building-Chrudim-Wing
+    sprite: b_chrudim_wing
+    layouts: 4
+    generate: {building: pak_chrudim_wing, stretch: 1.2}
+    name_en: "Chrudim station building, piece of the long yellow building"
+    name_cs: "Chrudim, nádražní budova, díl dlouhé žluté budovy"
+    card: {name: "Chrudim", place: "Pardubický kraj", Part: "Wing"}
+    fields: {type: extension, level: 6, enables_pax: 1, intro_year: 1871}

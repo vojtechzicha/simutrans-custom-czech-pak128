@@ -625,6 +625,16 @@ A station whose every platform tile has a roof is wrong: real roofs end after a 
 - **Bus stations** (`-L` / `-P`): Kolín, Příbram, Mělník, Beroun, Benešov (the rust-red roof), Slaný, with the buildings of Příbram and Mělník.
 - **Still wanted, no current photographs found**: the bus stations Kladno (rebuilt after 2012), Mladá Boleslav, Vlašim, Rakovník, Kutná Hora, Čáslav; the station buildings of Kladno, Rakovník and Mladá Boleslav hl.n. (a new one is being built). Benešov, Čerčany, Úvaly, Karlštejn and Příbram have a building but no platform of their own.
 
+### Pardubický kraj (`station-rail/pak-nadrazi/`, `station-road/pak-zastavky/`)
+
+`group: StationsPAK`, made on 2026-12-22 from the Pardubický timetable session's list (`stations.md` in its registers folder) and Wikimedia Commons photographs. Platforms are in `tools/stoprender/pak.py`, buildings in `tools/buildingrender/stations_pak.py` (on `stationkit.py`).
+
+- **Platforms** with their open partners: Pardubice hl.n. (`folded`, also in grey for Pardubice-Rosice), Česká Třebová (its lift house only on the end tiles), Choceň, Svitavy (the rooflight band takes the sheet's own colour through `tint`), Ústí nad Orlicí, Letohrad, and the timber shelter of Brandýs nad Orlicí on an outer platform.
+- **Buildings** for 13 stations; the order of the pieces, seen from the street, is at the top of `station.yaml`.
+- **Everyday stops** (`tools/stoprender/pak_road.py`): the Pardubice city stop as shelter or sign, each also for both kerbs (`-BS`, model wrapped in `both`), panel post, black pillar, Třída Míru, Česká Třebová, the flag sign with a blue plate. `arched_shelter` is one drawing in several looks (frame, bays, poster case, name board).
+- **Terminals and bus stations**: Pardubice Terminál A, B and Univerzita (`pointed_roof`), Česká Třebová, Chrudim (two), Litomyšl, Hlinsko, Heřmanův Městec, Polička, Svitavy with the ICOM building. Česká Třebová and Heřmanův Městec differ by side; `-P` above and `-L` below make the whole island. A roof over the far kerb that rises towards the road shows only its edge, so keep its rise small.
+- **Left out**: the 290 m footbridge of Pardubice hl.n. and the roof of Přelouč's island platform (no photo seen); the bus stations of Králíky, Lanškroun, Moravská Třebová and Ústí nad Orlicí (no free photo).
+
 ### Bus layover bays (`station-road/odstavne-stani/`)
 
 `VZ-Stations-road.pak` holds three road stops where buses wait out their layover beside the road: `BusLayover-DeadEnd` (`layover=3`, 4 layouts in stock terminal order, two bays at ±0.25 tile and a paved turning area), `BusLayover-OneSide` (`layover=1`, 4 layouts: N-S bays east, E-W bays north, N-S bays west, E-W bays south, two bays at 0.275 / 0.415) and `BusLayover-BothSides` (`layover=2`, 2 layouts, bays at ±0.40). An object sets `layouts:` in station.yaml when it has fewer than 16. The `layover` key exists only in the simutrans-122.0 fork, so the set is `makeobj: fork`; installed since 2026-10-10 with fork exe d2dd317. The engine parks buses at these bay centres (map frame, tile units from the road centre line; native asphalt ±0.335, lanes ±0.135), so keep `tools/gen_layover.py` and the engine in step. Regenerate with `python tools/gen_layover.py station-road/odstavne-stani`.
