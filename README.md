@@ -291,11 +291,18 @@ ComfortJet coaches are CZR art ported 1:1.
   Hybrid / 14,5M, LE CITY 13M, LINE 12M / 13M and PRO 12M; Setra S 415 / S 418 LE business,
   S 515 LE and hybrid; SOR CN 9,5 / 10,5 / 12 / 12,3, CNG 12, ICN 12, C 9,5 / 10,5 / 12, CG 12
   and NSG 12; MAN Lion's Intercity LE 12 and EfficientHybrid, Lion's City LE (EL 293), Lion's
-  City 12C EfficientHybrid and Lion's Regio L; Scania Citywide LF 12M CNG, Citywide Suburban
+  City 12C EfficientHybrid and Lion's Regio L; Scania Citywide LF 12M CNG, Citywide II LF 11,5M CNG, Citywide Suburban
   LE 12,6M CNG and Interlink LD 14,7M; Rošero First, Urbanway 12M CNG, Citelis 12M, Conecto LF
   and Citaro O 530. **MHD Znojmo** (`VZ-MHDZnojmo-bus.pak`): Conecto LF II, NOVO Citi Life, SOR
   BNG 10,5, BN 9,5 and BN 8,5 in the town's red. **MHD Vyškov** (`VZ-MHDVyskov-bus.pak`): the
   VYDOSbus Crossway LE LINE 12M.
+- **Coaches of long-distance lines in Jihomoravský kraj** — in the pak of the operator's kraj:
+  `VZ-IDSOK-bus.pak` (Olomoucký: Irizar i6S, MAN Lion's Coach L, Iveco Magelys PRO 12,8M,
+  Irisbus Evadys H 12M), `VZ-IDZK-bus.pak` (Zlínský:
+  Iveco Evadys 13M, Mercedes-Benz Tourismo RH, Setra S 415 GT-HD, MAN Lion's Coach and Lion's Coach L,
+  Neoplan Tourliner, Cityliner and Jetliner C), and in
+  `VZ-IDSJMK-bus.pak` the Irisbus Evadys H and Crossway, VDL Futura2 and Peugeot Expert;
+  STUDENT AGENCY's Mercedes-Benz Sprinter Tourer is in `VZ-RegioJet-bus.pak`.
 - **Other city (MHD) fleets** — the active September 2026 rosters of 16 more
   towns, imported from the older pak128_czr sets and completed. Placeholder and
   wrong-livery art was repainted, missing types were drawn from the closest body,

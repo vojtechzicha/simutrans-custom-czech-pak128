@@ -25,7 +25,9 @@ display:
 # Z-Group emblem over the rear overhang (green circle from the roof edge to the
 # skirt, the navy tree on the glass, green and navy halves below), a green
 # swoosh and a navy panel low on the rear (photos of 6Z9 6480 / 6491 / 6492 and
-# 7Z6 4793, 2021-2024).
+# 7Z6 4793, 2021-2024). Transdev Slezsko 624 (9T8 1243, 2015, Frýdek-Místek,
+# line 980 in 2026): 3ČSAD white-green without the kraj ring, amber displays,
+# again since February 2021 (photos 131404, 315240, 317019).
 # Sprite: original box-model render (vojtechzicha): OCrosswayLELine of
 # tools/busrender/odis.py (on the CrosswayLELine body of
 # iredo_models.py) with the livery of odis.py.
@@ -65,3 +67,6 @@ liveries:
   - color: bilazelenomodra
     name_en: "white with green-blue graphic · Z-Group bus"
     name_cs: "bílá se zeleno-modrou grafikou · Z-Group bus"
+  - color: 3csadbilozelena
+    name_en: "3ČSAD white-green · Transdev Slezsko"
+    name_cs: "3ČSAD bílo-zelená · Transdev Slezsko"

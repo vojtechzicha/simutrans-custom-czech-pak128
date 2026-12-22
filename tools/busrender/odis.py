@@ -535,6 +535,15 @@ class OCrosswayLELineAmber(OCrosswayLELine):
     DISP = M.LED
 
 
+class OCrosswayLELine624(M.CrosswayLELine):
+    """the Crossway LE LINE 12M of 2015 at Frýdek-Místek (624, 9T8 1243; photos
+    131404, 315240, 317019): double front door (2-2-0), amber displays, the 3ČSAD
+    green straight along the side (as tall as the white at most, CsadWG), no kraj
+    ring"""
+    KHK_STICKER = False
+    CSAD_SWEEP = False
+
+
 class OCrosswayLELineNP(OCrosswayLELine):
     """Iveco Crossway LE LINE 12M NP (CNG, 2020): the long flat CNG fairing
     over most of the roof"""
@@ -1017,9 +1026,13 @@ FAMILIES = dict([
         one("Crossway_LE_Line_12M", "Crossway LE LINE 12M", BUS,
             f_(640000, 92, 100, 11, 26, 131, 2014, 8, "diesel", 243, 54, smoke="Diesel_small")),
         [("transdev", *TD, model(OCrosswayLELine, "odis-transdev")),
-         ("bilazelenomodra", *ZGG, model(OCrosswayLELineAmber, "odis-zgroup"))],
+         ("bilazelenomodra", *ZGG, model(OCrosswayLELineAmber, "odis-zgroup")),
+         ("3csadbilozelena", *WG, model(OCrosswayLELine624, "3csadbilozelena"))],
         "Iveco Crossway LE LINE 12M (2013+ front), doors 2-2. Transdev Morava 23 (2019):\n"
-        "64-0001 to 0004, 64-1001 to 1019 (Bílovecko). " + TD_NOTE + " " + ZGG_NOTE,
+        "64-0001 to 0004, 64-1001 to 1019 (Bílovecko). " + TD_NOTE + " " + ZGG_NOTE +
+        " Transdev Slezsko 624 (9T8 1243, 2015, Frýdek-Místek, line 980 in 2026): 3ČSAD"
+        " white-green without the kraj ring, amber displays, again since February 2021"
+        " (photos 131404, 315240, 317019).",
         rendered(OCrosswayLELine)),
     fam("sor_icng_12", "SOR_ICNG_12", "SOR ICNG 12",
         one("SOR_ICNG_12", "ICNG 12", BUS,

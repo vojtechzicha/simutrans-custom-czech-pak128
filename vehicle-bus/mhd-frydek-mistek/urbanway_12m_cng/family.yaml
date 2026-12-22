@@ -55,3 +55,6 @@ liveries:
   - color: frydekmistekpolep     # Transdev Slezsko 717 (2TD 4158)
     name_en: "Frýdek-Místek city wrap"
     name_cs: "polep města Frýdek-Místek"
+  - color: 3csadzelena           # Transdev Slezsko 631 (5E5 9098), the Iveco demonstrator of 2016
+    name_en: "3ČSAD green metallic"
+    name_cs: "3ČSAD zelená metalíza"

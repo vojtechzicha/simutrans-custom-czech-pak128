@@ -10,6 +10,12 @@ operator that runs it; the operator appears only in the livery display name.
     mhd-znojmo/    agency MHDZnojmo  -> VZ-MHDZnojmo-bus   MHD Znojmo (AKV bus, ZDS Psota)
     mhd-vyskov/    agency MHDVyskov  -> VZ-MHDVyskov-bus   MHD Vyškov (VYDOSbus)
 
+The coaches of the long-distance lines (jmk_coaches.py) go into the pak of their
+operator's kraj, as VZ-ODIS and VZ-VDV do:
+    idsok/         agency IDSOK      -> VZ-IDSOK-bus       Olomoucký kraj
+    idzk/          agency IDZK       -> VZ-IDZK-bus        Zlínský kraj
+    regiojet/      agency RegioJet   -> VZ-RegioJet-bus    STUDENT AGENCY's vans
+
 The Brno city lines of BDS-BUS keep their own pak (VZ-Brno-bus): its SOR CN 12
 and Crossway LE CITY 12M in the IDS JMK scheme serve the regional lines too and
 have no copy here. They are painted with this module's IdsJmk (sor_city.py,
@@ -41,6 +47,7 @@ import khk_small as KS                                                  # noqa: 
 import sor_town as ST                                                   # noqa: E402
 import praha_man as PM                                                  # noqa: E402
 import praha_busair as BA                                               # noqa: E402
+import jmk_coaches as JC                                                # noqa: E402
 from iredo_models import BLACK                                          # noqa: E402
 from rj_vrender import Sh                                               # noqa: E402
 from rj_buses import row_for                                            # noqa: E402
@@ -149,6 +156,24 @@ class BorsJmk(Paint):
     def rear(self, bus, v, k):
         g0 = bus.REAR_GLASS[0]
         return self.BLUE if k <= 2 or (k < g0 - 1 and -1.0 <= v < -0.45) else None
+
+
+class BorsTown(BorsJmk):
+    """BORS on the Břeclav town buses: amber, the blue band under the windows from
+    behind the front axle and round the rear, the blue bumper under the amber front
+    (Citywide II 2BI 9571, photos 318614, 331218, 414932)"""
+    slug = "bors-breclav"
+
+    def side(self, bus, x, k, right):
+        if x < bus.axles[0] + 0.55:
+            return None
+        return self.BLUE if k == bus.R_BAND0 - 1 else None
+
+    def front(self, bus, v, k):
+        return self.BLUE if k <= 2 and not lamp_or_plate(bus, v, k) else None
+
+    def rear(self, bus, v, k):
+        return self.BLUE if k == bus.R_BAND0 - 1 or (k <= bus.SKIRT and abs(v) >= 0.28) else None
 
 
 class Psota(Paint):
@@ -388,7 +413,7 @@ class Vydos(Paint):
         return self.NAVY if k == g0 - 3 and abs(v) < 0.50 else None
 
 
-for _lv in (Bila, IdsJmk, BorsJmk, Psota, Adosa, Tisnov, Kyjov, Dopaz, Sebus, BdsYellow, Zelena, ZnojmoRed,
+for _lv in (Bila, IdsJmk, BorsJmk, BorsTown, Psota, Adosa, Tisnov, Kyjov, Dopaz, Sebus, BdsYellow, Zelena, ZnojmoRed,
             Vydos):
     M.LIVERIES[_lv.slug] = _lv
 
@@ -475,6 +500,55 @@ JSorBN95 = body("JSorBN95", M.SorBN95)
 
 
 # ---------------------------------------------------------------- new coach bodies
+class ScaniaCitywide2LF115(Jmk, CM.ScaniaCW2Face, CM.CoachBus):
+    """Scania Citywide II LF 11,5M CNG: low floor, doors 2-2-2, the black glazing up
+    to the roof edge, the CNG hump over the front half with black sides and the top
+    in body colour, a low box over the rear. BORS 2BI 9571 is named Orchidej and
+    wears an orchid on its middle door (photos 318614, 331218, 414932)."""
+    real_len = 11.5
+    axles = (2.72, 8.20)
+    R_TOP = 12
+    R_BAND0 = 5
+    BAND = ((0.0, 11.5, 5, 12),)
+    DOORS = ((0.32, 1.52, "le"), (4.75, 5.95, "le"), (9.05, 10.25, "le"))
+    REAR_GLASS = (7, 10)
+    GLASS_HI_ROWS = 2
+    LAMP_ROW = 3
+    AC = None
+    FAIRING = (1.60, 6.60, 0.24, 0.40)
+    REAR_AC = (8.60, 10.60, 0.18)
+    ENGINE_GRILLE = False
+    ORCHID = ("GPPG", "PWPG", "GPPP", "GGPG", "GPGG", "PPPG", "GPWP", "GGPG", "GGGG", "GPGG")
+
+    def front_face(self, v, av, k, d):
+        if k == 4 and av < self.W2 - 0.07:
+            return Sh(M.CHROME) if av < 0.30 else Sh(self.lv.body)      # SCANIA on the body colour
+        return super().front_face(v, av, k, d)
+
+    def fairing(self, face, u, v, z):
+        return self.lv.ac if face == "+z" else BLACK
+
+    def roof(self, u, v):
+        return BLACK if 0.15 < self.X(u) < 1.35 and abs(v) < 0.85 else super().roof(u, v)
+
+    def door(self, x, k):
+        c = super().door(x, k)
+        d0, d1 = self.DOORS[1][:2]
+        if c in (M.GLASS, M.GLASS_HI) and d0 <= x < d1:
+            row = self.ORCHID[k % len(self.ORCHID)]
+            return Sh({"G": (0x62, 0x9C, 0x46), "P": (0xD6, 0x48, 0x96), "W": (0xF0, 0xC4, 0xDC)}[
+                row[min(3, int((x - d0) / (d1 - d0) * 4))]])
+        return c
+
+    def pillars(self, right):
+        if right:
+            return (2.62, 4.60, 7.40, 8.85)
+        return (2.62, 4.20, 5.80, 7.40, 9.00, 10.40)
+
+    def seams(self, right):
+        return (4.0, 6.9) if right else (4.0, 5.6, 6.9, 9.6)
+
+
 class InterlinkFace:
     """Scania Interlink LD front: the tall windscreen with the display behind
     its top, the body-colour panel with the SCANIA letters between the lamps,
@@ -897,6 +971,11 @@ JMK_TOWNS = {
 JMK = ("IDSJMK", "IDS JMK", "IDS JMK", "vehicle-bus/idsjmk")
 ZNOJMO = ("MHDZnojmo", "MHD Znojmo", "MHD Znojmo", "vehicle-bus/mhd-znojmo")
 VYSKOV = ("MHDVyskov", "MHD Vyškov", "MHD Vyškov", "vehicle-bus/mhd-vyskov")
+IDSOK = ("IDSOK", "IDSOK", "IDSOK", "vehicle-bus/idsok")
+IDZK = ("IDZK", "IDZK", "IDZK", "vehicle-bus/idzk")
+REGIOJET = ("RegioJet", "RegioJet", "RegioJet", "vehicle-bus/regiojet")
+COACH = ("coach", "zájezdový autobus")
+VAN = ("minibus", "mikrobus")
 
 # yaml colour -> (M.LIVERIES key, name_en, name_cs)
 LIVERY = {
@@ -915,6 +994,24 @@ LIVERY = {
     "znojmocervena": ("znojmocervena-sor", "Znojmo red", "Znojmo červená"),
     "znojmocervenobila": ("znojmocervena-pruh", "Znojmo red with a white stripe", "Znojmo červená s bílým pruhem"),
     "vydosbilomodra": ("vydosbilomodra", "VYDOSbus white-blue", "VYDOSbus bílo-modrá"),
+    "bors-breclav": ("bors-breclav", "BORS yellow-blue", "BORS žluto-modrá"),
+    # jmk_coaches.py
+    "arrivamodra": ("jc-arrivamodra", "Arriva light blue", "Arriva světle modrá"),
+    "arrivaexpress": ("jc-arrivaexpress", "white, Arriva Express", "bílá, Arriva Express"),
+    "tisnov-crossway": ("jc-tisnov", "ČSAD Tišnov white-blue", "ČSAD Tišnov bílo-modrá"),
+    "zgroupzelena": ("jc-zgroup", "Z-Group bus white with a green landscape", "Z-Group bus bílá se zelenou krajinou"),
+    "csadvsetin": ("jc-csadvsetin", "ČSAD Vsetín white with green and grey stripes",
+                   "ČSAD Vsetín bílá se zeleným a šedým pruhem"),
+    "autoexpres": ("jc-autoexpres", "Autoexpres white-green", "Autoexpres bílo-zelená"),
+    "tyrkysova": ("jc-tyrkysova", "turquoise metallic", "tyrkysová metalíza"),
+    "modrametaliza": ("jc-modra", "blue metallic", "modrá metalíza"),
+    "retrobuszluta": ("jc-retrobus", "RETROBUS yellow", "RETROBUS žlutá"),
+    "retrobuszlutocerna": ("jc-retrobus-cerna", "RETROBUS yellow, black roof", "RETROBUS žlutá s černou střechou"),
+    "autokaremoranzova": ("jc-autokarem", "Autokarem.cz orange", "Autokarem.cz oranžová"),
+    "boboexpress": ("jc-boboexpress", "red, boboexpress", "červená, boboexpress"),
+    "stribrnametaliza": ("jc-stribrna", "silver metallic", "stříbrná metalíza"),
+    "cervena": (None, "red", "červená"),
+    "tmaveseda": (None, "dark grey", "tmavě šedá"),
 }
 
 
@@ -930,6 +1027,14 @@ def fam(region, type_, name, like, liveries, note, model=None, rows=None, intro=
     return dict(region=region, type=type_, name=name, like=like, liveries=liveries, note=note, model=model,
                 rows=rows or {}, role=role, copyright=copyright, sprite=sprite, over=over)
 
+
+def coach(cls):
+    """a jmk_coaches.py / regions.py body as it is, without the IDS JMK mixin"""
+    return type("J" + cls.__name__, (cls,), {})
+
+
+VAN_SPRITE = "original box-model render (vojtechzicha), body Van of\ntools/busrender/jmk_coaches.py; " \
+             "regenerate with tools/busrender/idsjmk.py."
 
 FAMILIES = {
     # ------------------------------------------------------------ Iveco Crossway
@@ -1099,6 +1204,13 @@ FAMILIES = {
         copyright="Lubak91",
         sprite="the Frýdek-Místek Citywide LF 12M CNG sheet repainted by\n"
                "tools/busrender/idsjmk.py (odis_town.repaint)."),
+    "idsjmk/citywide_ii_lf_11_5m_cng": fam(JMK, "Citywide_II_LF_11_5M_CNG", "Scania Citywide II LF 11,5M CNG",
+        "idsjmk/citywide_lf_12m_cng", [("borszlutomodra", "BORS Břeclav", "bors-breclav")],
+        "Scania Citywide II LF 11,5M CNG low-floor city bus, doors 2-2-2 (CNG; engine_type\n"
+        "diesel, no smoke): BORS Břeclav 2BI 9571 Orchidej (2021), the Břeclav town lines 561-569,\n"
+        "amber with the blue band and bumper, the orchid on the middle door (photos 318614,\n"
+        "331218, 397534, 414932).",
+        ScaniaCitywide2LF115, intro=2021, payload=90),
     "idsjmk/citywide_suburban_le_12_6m_cng": fam(JMK, "Citywide_Suburban_LE_12_6M_CNG",
         "Scania Citywide Suburban LE 12,6M CNG", "odis/scania_citywide_suburban_le_12_6m_cng",
         [("psotabilozluta", "ZDS Psota")],
@@ -1193,6 +1305,112 @@ FAMILIES = {
         copyright="VTPsim",
         sprite="VTPsim's NovoCiti Life (the DPMP sheet) repainted by khk_small.repaint in\n"
                "tools/busrender/idsjmk.py."),
+    # ------------------------------------------- coaches of the long-distance lines
+    "idsok/irizar_i6s_15_4m": fam(IDSOK, "Irizar_i6S_15_4M", "Irizar i6S Efficient 15,4M", "iredo/irizar_i4_14m",
+        [("arrivamodra", "ARRIVA autobusy")],
+        "Irizar i6S Efficient 15.37 on Scania, 15.37 m, three axles, doors 1-1-0: ARRIVA autobusy,\n"
+        "Olomouc 2TL 6292, 2TK 5958 and 2TK 7956 (2023) on line 721341 Brno - Olomouc in Arriva's\n"
+        "light blue (photos seznam-autobusu.cz, 25 March 2024 and 12 October 2025). The register\n"
+        "gives no engine; 302 kW as the i4 on the same Scania chassis is an assumption.",
+        coach(JC.IrizarI6S), role=COACH, intro=2023, cost=1000000, payload=65, weight=18, runningcost=35,
+        fixed_cost=185),
+    "idsok/lions_coach_l": fam(IDSOK, "Lions_Coach_L", "MAN Lion's Coach L", "odis/lions_coach_l",
+        [("arrivaexpress", "ARRIVA autobusy")],
+        "MAN RHC 444 Lion's Coach L, 13.9 m, tag axle: ARRIVA autobusy, Olomouc 1TC 5692 (2016) on\n"
+        "line 721341 Brno - Olomouc. The register calls the paint a turquoise Arriva Express wrap;\n"
+        "the photos (373829, 442404) show the white coach with the big turquoise lettering.",
+        coach(R.LionsCoachL), role=COACH, intro=2016, power=324),
+    "idsok/magelys_pro_12_8m": fam(IDSOK, "Magelys_Pro_12_8M", "Iveco Magelys PRO 12,8M", "odis/magelys_pro_12_2m",
+        [("retrobuszluta", "RETROBUS", "retrobuszlutocerna")],
+        "Iveco Magelys PRO 12,8M, doors 1-1-0, 55 seats: RETROBUS 7M9 98000 (2015) on line 870107\n"
+        "Karviná - Ostrava - Olomouc - Brno, yellow under black glazing and a black roof since\n"
+        "September 2026 (photos 452498, 456641). The operator is seated in Olomoucký kraj.",
+        coach(JC.MagelysPro128), role=COACH, intro=2015, payload=55, length=9, power=294),
+    "idsok/evadys_h_12m": fam(IDSOK, "Evadys_H_12M", "Irisbus Evadys H 12M", "iredo/evadys_12m",
+        [("retrobuszluta", "RETROBUS")],
+        "Irisbus Evadys H 12M, doors 1-2-0: RETROBUS 1TD 1432 (2008) on line 870107 Karviná -\n"
+        "Ostrava - Olomouc - Brno, yellow since May 2024 (photos 456396, 425980).",
+        coach(JC.EvadysH12), intro=2008, power=280),
+    "idzk/lions_coach_l": fam(IDZK, "Lions_Coach_L", "MAN Lion's Coach L", "odis/lions_coach_l",
+        [("bila", "BOBOSPED")],
+        "MAN RHC 444 Lion's Coach L, 13.9 m, tag axle: BOBOSPED BUS B0B04 (2015) on line 802\n"
+        "Brno - Zlín - Valašské Klobouky, plain white.",
+        coach(R.LionsCoachL), role=COACH, intro=2015, power=324),
+    "idzk/tourliner_n2216_3_shdl": fam(IDZK, "Tourliner_N2216_3_SHDL", "Neoplan Tourliner N 2216/3 SHDL",
+        "odis/lions_coach_l", [("bila", "BOBOSPED")],
+        "Neoplan N 2216/3 SHDL Tourliner, 13.9 m, tag axle: BOBOSPED BUS B0B05 (2019) on line 802\n"
+        "Brno - Zlín - Valašské Klobouky, plain white. No photo of it on the register; the body\n"
+        "follows the two-axle Tourliner 4SD 4198 (photo 455860), its engine (338 kW) too.",
+        coach(JC.TourlinerSHDL), role=COACH, intro=2019, power=338),
+    "idzk/cityliner_n1216_hd": fam(IDZK, "Cityliner_N1216_HD", "Neoplan Cityliner N 1216 HD",
+        "odis/magelys_pro_12_2m", [("modrametaliza", "BOBOSPED, Express Line")],
+        "Neoplan N 1216 HD Cityliner, 12.24 m, two axles: B0B 0BUS5 (2008) of BOBOSPED, since\n"
+        "August 2025 of Express Line, on line 802 Brno - Zlín - Valašské Klobouky (last recorded\n"
+        "20 November 2025), blue metallic (photos 301775, 228762). The register gives no engine;\n"
+        "324 kW is an assumption.",
+        coach(JC.CitylinerHD), role=COACH, intro=2008, power=324),
+    "idzk/jetliner_c": fam(IDZK, "Jetliner_C", "Neoplan Jetliner C", "odis/magelys_pro_12_2m",
+        [("cervena", "BOBOSPED", "boboexpress")],
+        "Neoplan Jetliner C, 13.1 m, two axles, doors 1-1-0: BOBOSPED B0B 0BUS3 (2016, ex Slovak\n"
+        "Lines) on line 802 Brno - Zlín - Valašské Klobouky, red with the black boboexpress\n"
+        "lettering (photo vhdfoto 40209). The register gives no engine or length; 294 kW as the\n"
+        "Magelys and 13.1 m are assumptions.",
+        coach(JC.JetlinerC), role=COACH, intro=2016, payload=57, length=9),
+    "idzk/lions_coach": fam(IDZK, "Lions_Coach", "MAN Lion's Coach", "odis/magelys_pro_12_2m",
+        [("autokaremoranzova", "BOBOSPED")],
+        "MAN RHC 444 Lion's Coach, the 12 m two-axle body, doors 1-1-0: BOBOSPED B0B 0BUS2 (2016,\n"
+        "ex Autokarem.cz) on line 802 Brno - Zlín - Valašské Klobouky, still in the Autokarem.cz\n"
+        "orange (photos 454807, 452613).",
+        coach(JC.LionsCoach12), role=COACH, intro=2016, power=324),
+    "idzk/setra_s_415_gt_hd": fam(IDZK, "Setra_S_415_GT_HD", "Setra S 415 GT-HD", "dpp/tourismo_rhd",
+        [("stribrnametaliza", "Z-Group bus")],
+        "Setra S 415 GT-HD, 12.2 m, two axles, doors 1-1-0: Z-Group bus, Vsetín 2Z6 1844 (2006),\n"
+        "the through coach Brno - Zlín - Vsetín, silver metallic (photos 409349, 316636). The\n"
+        "register names the engine (OM 457 LA), not its power; 315 kW is an assumption.",
+        coach(JC.SetraS415GTHD), role=COACH, intro=2006),
+    "idzk/evadys_13m": fam(IDZK, "Evadys_13M", "Iveco Evadys 13M", "jikord/evadys_13m",
+        [("zgroupzelena", "Z-Group bus")],
+        "Iveco Evadys 13M of the 2025 model, doors 1-0-1: Z-Group bus, Vsetín 7Z9 6869 on line\n"
+        "721380, white with the green landscape of July 2026 (photos 441380, 451396).",
+        coach(JC.Evadys13R), power=294),
+    "idzk/tourismo_rh": fam(IDZK, "Tourismo_RH", "Mercedes-Benz Tourismo RH", "dpp/tourismo_rhd",
+        [("csadvsetin", "Z-Group bus")],
+        "Mercedes-Benz Tourismo RH, the generation before the RHD, 12.14 m, doors 1-1-0: Z-Group\n"
+        "bus (ČSAD Vsetín) 4Z3 1951 (2010) on line 721380, still in the ČSAD Vsetín paint\n"
+        "(photos 123539, 123540). The register names the engine (OM 457 hLA), not its power;\n"
+        "260 kW is an assumption.",
+        coach(JC.TourismoRH), role=COACH, intro=2010, power=260),
+    "idsjmk/evadys_h_12_8m": fam(JMK, "Evadys_H_12_8M", "Irisbus Evadys H 12,8M", "jikord/evadys_13m",
+        [("bila", "PG-BUS")],
+        "Irisbus Evadys H 12,8M, doors 1-1-0: PG-BUS 2BU 6531 (2012, from France in 2023) on line\n"
+        "721370, white (photos 373817, 439604).",
+        coach(JC.EvadysH), intro=2012),
+    "idsjmk/irisbus_crossway_12m": fam(JMK, "Irisbus_Crossway_12M", "Irisbus Crossway 12M", "pid/irisbus_crossway_12m",
+        [("tisnovbilomodra", "ex ČSAD Tišnov", "tisnov-crossway")],
+        "Irisbus Crossway 12M with the wide second door, 2-2-0: 5B3 4315 (2008), ČSAD Tišnov's\n"
+        "until 2021, on line 721371 in 2026 and still in the Tišnov paint (photos 138532, 71737).",
+        coach(JC.CrosswayDoubleDoor), intro=2008),
+    "idsjmk/futura_fhd2_129": fam(JMK, "Futura_FHD2_129", "VDL Futura2 FHD2-129", "odis/magelys_pro_12_2m",
+        [("tyrkysova", "Autoexpres CZ"), ("autoexpres", "Autoexpres CZ")],
+        "VDL Futura2 FHD2-129, 12.9 m, two axles, doors 1-1-0: Autoexpres CZ on line 721330, BUB\n"
+        "UBUS6 in turquoise metallic and 2BV 5544 (2016) in white with green graphics. No photo of\n"
+        "either on the register: both paints follow its words, the greens those of the operator's\n"
+        "BUBUBUS coach (photo 330617).",
+        coach(JC.FuturaFHD2), role=COACH, intro=2016, payload=57, length=9, power=271),
+    "idsjmk/peugeot_expert": fam(JMK, "Peugeot_Expert", "Peugeot Expert", "praha/sprinter_519_erduman",
+        [("tmaveseda", "Štěpán Kučák")],
+        "Peugeot Expert van, 5.13 m, 8 passengers: Štěpán Kučák, Pohořelice 1TX 6965 (2012) on\n"
+        "line 721375, dark grey. No photo on the register.", role=VAN, intro=2012,
+        rows={"tmaveseda": JC.van_rows(JC.PEUGEOT_EXPERT)}, sprite=VAN_SPRITE,
+        cost=70000, payload=8, weight=2, runningcost=7, fixed_cost=45, length=4, power=94),
+    "regiojet/sprinter_tourer": fam(REGIOJET, "Sprinter_Tourer", "Mercedes-Benz Sprinter Tourer",
+        "praha/sprinter_519_erduman", [("cervena", "STUDENT AGENCY")],
+        "Mercedes-Benz Sprinter Tourer 211 CDI, a factory van with 8 passenger seats: STUDENT\n"
+        "AGENCY 3BC 1057 and 3BH 3219 (from Gepard Express, August 2025) on line 721310 Brno -\n"
+        "Praha airport. Plain red since December 2025 by the register; the photos (388123,\n"
+        "427441) show the same red with the Gepard Express lettering.", role=VAN, intro=2023,
+        rows={"cervena": JC.van_rows(JC.SPRINTER_TOURER)}, sprite=VAN_SPRITE,
+        cost=110000, payload=8, weight=3, runningcost=8, fixed_cost=50, length=4, power=84),
 }
 
 

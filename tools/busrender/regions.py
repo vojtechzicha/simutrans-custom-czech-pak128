@@ -415,7 +415,8 @@ class VectioULE(VectioFace, M.CrosswayLELine108):
 class MagelysPro(CM.IvecoEvadys):
     """Iveco Magelys PRO 12,2M: high-floor touring coach, 12.2 x 2.55 x 3.46 m, two
     axles, doors 1-1-0; the Evadys body (the Evadys took its front from the
-    Magelys) without the black swoosh, with one long run of glazing. No photo of
+    Magelys) without the black swoosh, with one long run of glazing that slopes down to the
+    front corner (7M9 98000, photos seznam-autobusu 452498, 456641). No photo of
     2TU 6746 on its register page (2026-12-22)."""
     KHK_STICKER = False
     real_len = 12.2
@@ -426,6 +427,9 @@ class MagelysPro(CM.IvecoEvadys):
     HATCHES = (3.2, 10.4)
 
     def deco(self, x, k, right):
+        # the glazing falls in one slope to the lamps at the front corner
+        if self.SKIRT + 1 < k < self.R_BAND0 and 0.14 < x < 0.50 + (k - 2) * 0.45:
+            return BLACK
         return None
 
     def pillars(self, right):
@@ -437,7 +441,9 @@ class MagelysPro(CM.IvecoEvadys):
 class LionsCoachL(BA.LionsRegioFace, CM.CoachBus):
     """MAN Lion's Coach L: high-floor touring coach, 13.9 x 2.55 x 3.87 m, tag axle,
     doors 1-1-0 with the middle door ahead of the drive axle, the glazing high
-    over the luggage bays, the black dome over the cab"""
+    over the luggage bays, the black dome over the cab and the black sweep behind the
+    driver's window and the front door down to the skirt (1TC 5692, photo
+    seznam-autobusu 373829)"""
     KHK_STICKER = False
     real_len = 13.9
     axles = (2.78, 9.40, 10.85)
@@ -456,6 +462,10 @@ class LionsCoachL(BA.LionsRegioFace, CM.CoachBus):
         return dict(super().low(), hub_color=(0x9C, 0xA0, 0xA4))
 
     def deco(self, x, k, right):
+        if self.SKIRT <= k < self.R_BAND0 and x >= 1.24:     # the black sweep behind the cab
+            t = (k - 1) / (self.R_BAND0 - 2)
+            if x < 1.54 + 0.95 * t * t:
+                return BLACK
         a, b = self.LOUVRE
         L = self.real_len
         if not right and L - a <= x < L - b and 2 <= k < 5:

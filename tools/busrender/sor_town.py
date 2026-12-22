@@ -75,6 +75,8 @@ FM_GREEN = (0x17, 0x7B, 0x35)      # zelená metalíza (F-M / Havířov e-buses)
 FM_GREEN_ROOF = (0x22, 0x8E, 0x45)
 FM_GREEN_LOW = (0x22, 0xB1, 0x4C)  # its bright green lower body (VTPsim's sheet)
 FM_GREEN_DK = (0x10, 0x52, 0x24)
+FM_UW_GREEN = (0x2A, 0x80, 0x3C)   # the Urbanway 631's lighter green metallic
+FM_UW_ROOF = (0x34, 0x92, 0x48)
 FM_SKY = (0x8E, 0xC3, 0xE6)        # the Frýdek-Místek wrap: light blue
 FM_BLUE = (0x3C, 0x7F, 0xB0)
 FM_NSG_GREY = (0xC3, 0xC3, 0xC3)
@@ -330,6 +332,14 @@ def fm_bricks(v, p, u, right):
     return (None, FM_NAVY, FM_SKY_BRICK, FM_NAVY, None)[_hash(r, k, right, 3) % 5]
 
 
+def csad_mark(v, p, u, right):
+    """the white ČSAD emblem on the left side ahead of the front wheel"""
+    if right or not 0.95 <= u < 2.05:
+        return None
+    r = lower_row(v, p)
+    return WHITE if r == 0 or (r == 1 and u >= 1.60) else None
+
+
 def dark_line(u0, u1):
     """a dark line along the middle of the lower body from u0 to u1 (VTPsim's
     F-M sheets: the NSG 12 wrap, the green e-bus)"""
@@ -556,6 +566,13 @@ TOWNS = {
     "fm_uw": dict(body=WHITE, roof=ROOFW, lower=WHITE, skirt=(0.25, CSAD_GREEN), disp=(0xEC, 0xEE, 0xE4),
                   front=dict(bumper=CSAD_GREEN, mask=WHITE, corner=CSAD_GREEN),
                   rear=dict(bumper=CSAD_GREEN, panel=WHITE, upper=WHITE)),
+    # Urbanway 631 (5E5 9098, the Iveco demonstrator of 2016): green metallic all
+    # over with the CNG fairing, black upper rear and bumper, the white emblem
+    # (photos 170330, 170176)
+    "fm_zelena_uw": dict(body=FM_UW_GREEN, roof=FM_UW_ROOF, pod=FM_UW_ROOF, lower=FM_UW_GREEN, decal=csad_mark,
+                         disp=AMBER,
+                         front=dict(bumper=FM_UW_GREEN, mask=FM_UW_GREEN, corner=FM_UW_GREEN, trim=FM_UW_GREEN),
+                         rear=dict(bumper=BLACK, panel=FM_UW_GREEN, upper=BLACK)),
     "fm_polep_uw": dict(body=WHITE, roof=ROOFW, lower=WHITE, decal=fm_bricks, disp=(0xEC, 0xEE, 0xE4),
                         front=dict(bumper=WHITE, mask=WHITE), rear=dict(bumper=WHITE, panel=WHITE, upper=WHITE)),
     # DP Most a Litvínova: the yellow lower body to the wheel-arch tops; the
@@ -1106,7 +1123,8 @@ FAMILIES = {
     "vehicle-bus/mdpo/urbanway_12m": {"mdpobilocervena": [(UW12, "mdpo_uw")]},
     "vehicle-bus/mdpo/urbanway_10_5m": {"mdpobilocervena": [(UW105, "mdpo_uw")]},
     "vehicle-bus/mhd-frydek-mistek/urbanway_12m_cng": {"3csadbilozelena": [(UW12_CNG, "fm_uw")],
-                                                       "frydekmistekpolep": [(UW12_CNG, "fm_polep_uw")]},
+                                                       "frydekmistekpolep": [(UW12_CNG, "fm_polep_uw")],
+                                                       "3csadzelena": [(UW12_CNG, "fm_zelena_uw")]},
     "vehicle-bus/mhd-tabor/urbanway_12m_cng": {"comettbila": [(UW12_CNG, "tabor_uwc")]},
     "vehicle-bus/mhd-trinec/urbanway_12m": {"trinecbilozelena": [(UW12, "trinec_uw")]},
     "vehicle-bus/dp-most-litvinov/citelis_12m": {"mostzlutocervena": [(CIT12, "most_cit")]},
