@@ -12,7 +12,11 @@ operator that runs it; the operator appears only in the livery display name.
 
 The coaches of the long-distance lines (jmk_coaches.py) go into the pak of their
 operator's kraj, as VZ-ODIS and VZ-VDV do:
-    idsok/         agency IDSOK      -> VZ-IDSOK-bus       Olomoucký kraj
+    idsok/         agency IDSOK      -> VZ-IDSOK-bus       Olomoucký kraj, coaches and
+                                                           the regional types no pak had
+    mhd-zabreh/    agency MHDZabreh  -> VZ-MHDZabreh-bus   MHD Zábřeh
+    mhd-hranice/   agency MHDHranice -> VZ-MHDHranice-bus  MHD Hranice, the Irisbus
+    flixbus/       agency FlixBus    -> VZ-FlixBus-bus     FlixBus coaches of any partner
     idzk/          agency IDZK       -> VZ-IDZK-bus        Zlínský kraj
     regiojet/      agency RegioJet   -> VZ-RegioJet-bus    STUDENT AGENCY's vans
     cd-bus/        agency CDBus      -> VZ-CDBus-bus       ČD Bus, whose replacement
@@ -50,6 +54,7 @@ import sor_town as ST                                                   # noqa: 
 import praha_man as PM                                                  # noqa: E402
 import praha_busair as BA                                               # noqa: E402
 import jmk_coaches as JC                                                # noqa: E402
+import praha_small as PS                                                # noqa: E402
 from iredo_models import BLACK                                          # noqa: E402
 from rj_vrender import Sh                                               # noqa: E402
 from rj_buses import row_for                                            # noqa: E402
@@ -595,6 +600,11 @@ class ScaniaCitywide2LF115(Jmk, CM.ScaniaCW2Face, CM.CoachBus):
         return (4.0, 6.9) if right else (4.0, 5.6, 6.9, 9.6)
 
 
+class CrosswayLECity108Zabreh(M.CrosswayLECity108):
+    """Iveco Crossway LE CITY 10,8M with a single rear door, 2-2-1 (MHD Zábřeh)"""
+    DOORS = ((0.32, 1.32, "le"), (4.40, 5.60, "le"), (8.85, 9.60, "le"))
+
+
 class IrisbusLE128Regio(M.IrisbusCrosswayLE128):
     """Irisbus Crossway LE 12,8M interurban, doors 1-2-0 (ČD Bus, ex VYDOS BUS)"""
     DOORS = ((0.32, 1.10, "le"), (5.10, 6.30, "le"))
@@ -959,6 +969,17 @@ ZRED, ZROOF = ZnojmoRed.body, ZnojmoRed.roof
 WHITE_POD = ((0xEC, 0xEC, 0xEA), (0xF4, 0xF4, 0xF2))
 
 
+L15 = [[13.5, 14.5, 15.5]]
+
+
+def citywide_suburban_15m():
+    """the three-axle Citywide Suburban LE 15M in plain white, amber displays"""
+    rows = P.scania_port("CZ-ODIS-ScaniaCitywideLE15M_Suburban-Green", L15)()
+    white = (WHITE, (0xEE, 0xEE, 0xEC))
+    return T.repaint(rows, z_light(()), {"white": white, "green": white}, L15, None, None, None,
+                     T.disp(M.LED, frm=(T.LEDW,)))
+
+
 def citywide_suburban():
     rows, _ = T.port_native("CZ-ODIS-ScaniaCitywideLE128M_Suburban-Green", L12[0], LEDG, T.CSAD_GREEN)
     return O.strip_marks(rows, L12)
@@ -1035,6 +1056,9 @@ VYSKOV = ("MHDVyskov", "MHD Vyškov", "MHD Vyškov", "vehicle-bus/mhd-vyskov")
 IDSOK = ("IDSOK", "IDSOK", "IDSOK", "vehicle-bus/idsok")
 IDZK = ("IDZK", "IDZK", "IDZK", "vehicle-bus/idzk")
 REGIOJET = ("RegioJet", "RegioJet", "RegioJet", "vehicle-bus/regiojet")
+ZABREH = ("MHDZabreh", "MHD Zábřeh", "MHD Zábřeh", "vehicle-bus/mhd-zabreh")
+HRANICE = ("MHDHranice", "MHD Hranice", "MHD Hranice", "vehicle-bus/mhd-hranice")
+FLIXBUS = ("FlixBus", "FlixBus", "FlixBus", "vehicle-bus/flixbus")
 CDBUS = ("CDBus", "ČD Bus", "ČD Bus", "vehicle-bus/cd-bus")
 COACH = ("coach", "zájezdový autobus")
 VAN = ("minibus", "mikrobus")
@@ -1059,6 +1083,7 @@ LIVERY = {
     "bors-breclav": ("bors-breclav", "BORS yellow-blue", "BORS žluto-modrá"),
     "cdbusbilomodra": ("cdbusbilomodra", "ČD Bus white-blue", "ČD Bus bílo-modrá"),
     # jmk_coaches.py
+    "bila-idsok": ("jc-bila", "white", "bílá"),
     "arrivamodra": ("jc-arrivamodra", "Arriva light blue", "Arriva světle modrá"),
     "arrivaexpress": ("jc-arrivaexpress", "white, Arriva Express", "bílá, Arriva Express"),
     "tisnov-crossway": ("jc-tisnov", "ČSAD Tišnov white-blue", "ČSAD Tišnov bílo-modrá"),
@@ -1072,6 +1097,12 @@ LIVERY = {
     "autokaremoranzova": ("jc-autokarem", "Autokarem.cz orange", "Autokarem.cz oranžová"),
     "boboexpress": ("jc-boboexpress", "red, boboexpress", "červená, boboexpress"),
     "stribrnametaliza": ("jc-stribrna", "silver metallic", "stříbrná metalíza"),
+    "retrobus-modra": ("jc-retrobus-modra", "RETROBUS yellow, blue roof", "RETROBUS žlutá s modrou střechou"),
+    "retrobus-maska": ("jc-retrobus-maska", "RETROBUS yellow, black mask", "RETROBUS žlutá s černou maskou"),
+    "3csad-hranice": ("jc-3csad", "3ČSAD white-green", "3ČSAD bílo-zelená"),
+    "olympia": ("jc-olympia", "Olympia Olomouc, pink", "Olympia Olomouc, růžová"),
+    "vvautobusymodra": ("jc-vvautobusy", "VV autobusy navy-white", "VV autobusy modro-bílá"),
+    "flixbuszelena": (None, "FlixBus green, black roof", "FlixBus zelená s černou střechou"),
     "cervena": (None, "red", "červená"),
     "tmaveseda": (None, "dark grey", "tmavě šedá"),
 }
@@ -1367,6 +1398,95 @@ FAMILIES = {
         copyright="VTPsim",
         sprite="VTPsim's NovoCiti Life (the DPMP sheet) repainted by khk_small.repaint in\n"
                "tools/busrender/idsjmk.py."),
+    # ------------------------------------------- Olomoucký kraj, regional (request of
+    # the Olomoucký timetable session, 2026-12-22; every other plain white type of the
+    # kraj is an object of another pak)
+    "idsok/crossway_le_line_12m_np": fam(IDSOK, "Crossway_LE_Line_12M_NP", "Iveco Crossway LE LINE 12M NP",
+        "pid/crossway_le_line_12m_np", [("bila", "FTL", "bila-idsok")],
+        "Iveco Crossway LE LINE 12M NP (CNG; engine_type diesel, no smoke), the long flat CNG\n"
+        "fairing: 10 of FTL, the regional lines of Prostějov (7M9 1036, 6M9 8692), white.",
+        coach(O.OCrosswayLELineNP)),
+    "idsok/crossway_le_city_14_5m": fam(IDSOK, "Crossway_LE_City_14_5M", "Iveco Crossway LE CITY 14,5M",
+        "dpp/crossway_le_city_14_5m", [("bila", "ARRIVA autobusy", "bila-idsok")],
+        "Iveco Crossway LE CITY 14,5M, three axles, doors 2-2-1: 7 of ARRIVA autobusy at Olomouc and\n"
+        "Litovel on the busiest lines from Olomouc, 302, 345, 346 and 364 (2TD 3133), white. The\n"
+        "doors are those of the type's other cars; the register gives none.",
+        coach(M.CrosswayLECity145)),
+    "idsok/citywide_suburban_le_15m": fam(IDSOK, "Citywide_Suburban_LE_15M", "Scania Citywide Suburban LE 15M",
+        "pid/scania_citywide_le_15m", [("bila", "ARRIVA autobusy", "bila-idsok")],
+        "Scania Citywide Suburban LE 15M (diesel), three axles: 3 of ARRIVA autobusy, Olomouc, lines\n"
+        "302, 345 and 364 (1TM 7404), white with the black window band.",
+        rows={"bila": citywide_suburban_15m}, copyright="VTPsim",
+        sprite="VTPsim's pak128.cs Citywide LE 15M suburban (frozen in\ntools/busrender/src/odis/) ported and "
+               "repainted by tools/busrender/idsjmk.py."),
+    "idsok/crossway_le_line_13m": fam(IDSOK, "Crossway_LE_Line_13M", "Iveco Crossway LE LINE 13M",
+        "pid/crossway_le_line_13m", [("bila", "ARRIVA autobusy", "bila-idsok")],
+        "Iveco Crossway LE LINE 13M, tag axle: 3 of ARRIVA autobusy, Olomouc, lines 340, 343 and 351\n"
+        "(2TA 3355), white.", coach(P._CrosswayLELine13)),
+    "idsok/crossway_le_city_12m_np": fam(IDSOK, "Crossway_LE_City_12M_NP", "Iveco Crossway LE CITY 12M NP",
+        "pid/crossway_le_city_12m_np", [("bila", "FTL", "bila-idsok")],
+        "Iveco Crossway LE CITY 12M NP (CNG; engine_type diesel, no smoke), doors 2-2-0: 3 of FTL,\n"
+        "Prostějov - Olomouc 400, 401 and 411 (6M5 7842), white.", coach(O.OCrosswayLECity)),
+    "idsok/sor_cng_12_3": fam(IDSOK, "SOR_CNG_12_3", "SOR CNG 12,3", "pid/sor_cng_12_3",
+        [("bila", "FTL", "bila-idsok")],
+        "SOR CNG 12,3 (CNG; engine_type diesel, no smoke): 2 of FTL, lines 401, 405, 931 and 932\n"
+        "(5M9 3035), white. Drawn as the SOR CNG 12, like the PID one.", coach(O.OSorCNG12)),
+    "idsok/sor_cn_12": fam(IDSOK, "SOR_CN_12", "SOR CN 12", "idsjmk/sor_cn_12",
+        [("olympia", "ARRIVA autobusy")],
+        "SOR CN 12 of ARRIVA autobusy, 9T2 8711 (2013), in the whole-body paint of the shopping\n"
+        "centre Olympia, whose shuttle is line 61 Olomouc, Tržnice - Velký Týnec: pink with the\n"
+        "film over the side windows, magenta front and bumpers, since August 2024 (photos 444235,\n"
+        "443245). A shopping shuttle's own paint gets an object, like IKEA and Fashion Arena.",
+        coach(JC.SorCN12Film), intro=2013),
+    "idsok/irisbus_crossway_12m": fam(IDSOK, "Irisbus_Crossway_12M", "Irisbus Crossway 12M",
+        "pid/irisbus_crossway_12m", [("retrobuszluta", "RETROBUS", "retrobus-maska"),
+                                     ("vvautobusymodra", "HEXIBUS")],
+        "Irisbus Crossway 12M: RETROBUS 4H3 5533 (2008), doors 1-1-0, on coach line 332001 Olomouc -\n"
+        "České Budějovice, yellow with the black mask, rebuilt in 2022 with the front of the Iveco\n"
+        "Crossway (vhdfoto 42073); HEXIBUS 8M1 4599 (2012), doors 2-2-0, on coach line 853, in the\n"
+        "navy-white of VV autobusy (photos 387320 and 394225 of two others in that paint).",
+        rows={"retrobuszluta": lambda: [row_for(JC.CrosswayLineRetro, "jc-retrobus-maska")],
+              "vvautobusymodra": lambda: [row_for(JC.CrosswayDoubleDoor, "jc-vvautobusy")]},
+        sprite="original box-model render (vojtechzicha), bodies CrosswayLineRetro and\nCrosswayDoubleDoor of "
+               "tools/busrender/jmk_coaches.py; regenerate with\ntools/busrender/idsjmk.py.", intro=2008),
+    "idsok/beulas_aura": fam(IDSOK, "Beulas_Aura", "Irisbus Beulas Aura", "odis/lions_coach_l",
+        [("retrobuszluta", "RETROBUS", "retrobus-modra")],
+        "Irisbus Beulas Aura, three axles, 67 seats: RETROBUS 7U5 8558 (2008) on coach line 332001\n"
+        "Olomouc - Brno - České Budějovice, yellow under black glazing since August 2026, the roof\n"
+        "still light blue (photos 450260, 451987). The register gives no length; 15 m is an\n"
+        "assumption from the seats.", coach(JC.BeulasAura), role=COACH, intro=2008, payload=67,
+        weight=17, length=10, power=331),
+    "idsok/karosa_c955_recreo": fam(IDSOK, "Karosa_C955_Recreo", "Karosa C 955 Récréo",
+        "mhd-nova-paka/karosa_axer", [("bila", "HEXIBUS", "bila-idsok")],
+        "Karosa C 955.1071 Récréo, doors 2-2-0: HEXIBUS 2TX 4291 (2006, from France), the last\n"
+        "Karosa in line service of the kraj, coach line 853 Konice - Hanušovice, August 2026,\n"
+        "white (photo 450267).", coach(JC.KarosaRecreo), intro=2006, power=228),
+    "idsok/daily_70c21_erduman": fam(IDSOK, "Daily_70C21_Erduman", "Erduman Iveco Daily 70C21",
+        "jikord/sprinter_519_erduman", [("bila", "VOJTILA TRANS")],
+        "Erduman Iveco Daily 70C21 minibus: VOJTILA TRANS 8M2 4610 (2024) and one more, lines around\n"
+        "Uničov and Moravský Beroun, white since February 2026 (photos 442802, 455223). The\n"
+        "register gives no length or capacity; 8 m and 27 are assumptions.",
+        role=("minibus", "minibus"), intro=2024, length=6, payload=27, weight=5, power=152,
+        rows={"bila": lambda: [PS.build(JC.DAILY_ERDUMAN)]},
+        sprite="original box-model render (vojtechzicha), spec DAILY_ERDUMAN of\ntools/busrender/jmk_coaches.py "
+               "on the minibus model of praha_small.py;\nregenerate with tools/busrender/idsjmk.py."),
+    "mhd-hranice/irisbus_crossway_le_10_8m": fam(HRANICE, "Irisbus_Crossway_LE_10_8M", "Irisbus Crossway LE 10,8M",
+        "pid/irisbus_crossway_le_10_8m", [("3csadbilozelena", "Transdev Slezsko", "3csad-hranice")],
+        "Irisbus Crossway LE 10,8M, doors 2-2-1: Transdev Slezsko 408 (8T3 0334, 2013) on line 2 of\n"
+        "MHD Hranice, 3ČSAD white-green, green displays (photos 448566, 327660).",
+        coach(JC.IrisbusLE108Hranice), intro=2013),
+    "flixbus/tourismo_rhd_m2": fam(FLIXBUS, "Tourismo_RHD_M2", "Mercedes-Benz Tourismo RHD M/2", "dpp/tourismo_rhd",
+        [("flixbuszelena", "FlixBus")],
+        "Mercedes-Benz Tourismo RHD M/2, two axles: H+S BUSSI 1AB J177, 1AB J277 and 1AA Y724\n"
+        "(2023) for FlixBus, green with the black roof by the register's words; no photo there.\n"
+        "One pak for FlixBus, whose partners run in every kraj.",
+        role=COACH, intro=2017, rows={"flixbuszelena": lambda: [row_for(JC.FlixTourismo, "bila")]},
+        sprite="original box-model render (vojtechzicha), body FlixTourismo of\ntools/busrender/jmk_coaches.py "
+               "(the DPP Tourismo); regenerate with\ntools/busrender/idsjmk.py."),
+    "mhd-zabreh/crossway_le_city_10_8m": fam(ZABREH, "Crossway_LE_City_10_8M", "Iveco Crossway LE CITY 10,8M",
+        "iredo/crossway_le_city_10_8m", [("bila", "ARRIVA autobusy", "bila-idsok")],
+        "Iveco Crossway LE CITY 10,8M, doors 2-2-1: the 3 buses of MHD Zábřeh, ARRIVA autobusy (1TH\n"
+        "9641 - 9643), white.", coach(CrosswayLECity108Zabreh)),
     # ------------------------------------------------------------ ČD Bus
     "cd-bus/irisbus_crossway_le_12_8m": fam(CDBUS, "Irisbus_Crossway_LE_12_8M", "Irisbus Crossway LE 12,8M",
         "pid/irisbus_crossway_le_12_8m", [("cdbusbilomodra", "ČD Bus")],

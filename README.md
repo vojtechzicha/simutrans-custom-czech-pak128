@@ -303,6 +303,12 @@ ComfortJet coaches are CZR art ported 1:1.
   Neoplan Tourliner and Jetliner C), and in
   `VZ-IDSJMK-bus.pak` the Irisbus Evadys H and Crossway, VDL Futura2 and Peugeot Expert;
   STUDENT AGENCY's Mercedes-Benz Sprinter Tourer is in `VZ-RegioJet-bus.pak`.
+- **Olomoucký kraj (`VZ-IDSOK-bus.pak`)** — besides the coaches the regional types no other
+  pak has: Iveco Crossway LE LINE 12M NP / 13M, LE CITY 12M NP / 14,5M, Scania Citywide
+  Suburban LE 15M, SOR CNG 12,3, SOR CN 12 in the pink of Olympia Olomouc, Irisbus Crossway
+  12M, Beulas Aura, Karosa C 955 Récréo and an Erduman Iveco Daily. **MHD Zábřeh**
+  (`VZ-MHDZabreh-bus.pak`): Crossway LE CITY 10,8M.
+- **FlixBus (`VZ-FlixBus-bus.pak`)** — Mercedes-Benz Tourismo RHD M/2.
 - **ČD Bus (`VZ-CDBus-bus.pak`)** — buses that replace trains, white with the light-blue
   ribbon: Irisbus Crossway LE 12M and 12,8M, SOR C 12.
 - **Other city (MHD) fleets** — the active September 2026 rosters of 16 more

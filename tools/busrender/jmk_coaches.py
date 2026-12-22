@@ -11,6 +11,9 @@ import numpy as np
 
 import iredo_models as M
 import iredo_coachmodels as CM
+import dpp_coaches as DC
+import odis as O
+import odis_town as T
 import praha_small as PS
 import regions as R
 from iredo_models import BLACK, HEAD, PLATE, CHROME, GRILLE, GRILLE_DK, SCREEN, SCREEN_HI
@@ -495,6 +498,135 @@ class SetraS415GTHD(SetraGTFace, CM.CoachBus):
         return (4.2, 5.7, 10.4) if right else (4.2, 5.7, 7.2, 10.4)
 
 
+class BeulasAura(CM.CoachBus):
+    """Irisbus Beulas Aura: 15.0 x 2.55 m (67 seats; the length is an assumption),
+    three axles, doors 1-1-0. The body colour rises from the front corner in one long
+    curve to the high window line; black from there up (7U5 8558, photos 450260,
+    451987)"""
+    real_len = 15.0
+    axles = (2.85, 10.05, 11.45)
+    R_TOP = 14
+    R_BAND0 = 8
+    BAND = ((0.0, 15.0, 8, 14),)
+    DOORS = ((0.35, 1.25, "hf"), (8.05, 8.90, "hf"))
+    WRAP_K0 = 6
+    REAR_GLASS = (9, 12)
+    AC = (6.4, 9.4)
+    AC_H = 0.16
+    HATCHES = (4.0, 12.6)
+    ENGINE_GRILLE = False
+
+    def deco(self, x, k, right):
+        if 3 <= k < self.R_BAND0 and 1.24 <= x < 1.30 + 2.1 * ((k - 2) / 5) ** 2.4:
+            return BLACK                                  # the curve behind the cab
+        L = self.real_len
+        if L - 1.20 <= x < L - 0.35 and 3 <= k < 7:
+            return Sh(GRILLE) if k % 2 else Sh(GRILLE_DK)
+        return None
+
+    def front_face(self, v, av, k, d):
+        top = self.R_TOP
+        if k >= top:
+            return Sh(self.lv.roof)
+        if k == top - 1:
+            return BLACK
+        if k >= 6:
+            if av > self.W2 - 0.07:
+                return BLACK
+            return SCREEN_HI if k == top - 2 else SCREEN
+        if k in (4, 5):
+            return BLACK
+        if k == 3:
+            return HEAD if av > self.W2 - 0.55 else BLACK
+        if k == 1 and av < 0.28:
+            return PLATE
+        if d is not None:
+            return Sh(d)
+        if k == 2 and av < 0.50:
+            return Sh(SILVER)
+        return Sh(self.lv.body if k else self.lv.seam)
+
+    def pillars(self, right):
+        if right:
+            return (4.60, 6.70, 9.70, 11.70, 13.50)
+        return (4.60, 6.70, 8.80, 10.90, 13.00)
+
+    def seams(self, right):
+        return (4.4, 6.0, 12.6) if right else (4.4, 6.0, 7.6, 12.6)
+
+
+class CrosswayLineRetro(M.CrosswayLine):
+    """the Irisbus Crossway 12M 4H3 5533 (2008), rebuilt in 2022 with the front of the
+    Iveco Crossway; doors 1-1-0 (vhdfoto 42073)"""
+
+
+class IrisbusLE108Hranice(M.IrisbusCrosswayLE108):
+    """Irisbus Crossway LE 10,8M with a single rear door, 2-2-1 (8T3 0334, photos
+    448566, 327660)"""
+    DOORS = ((0.32, 1.32, "le"), (4.55, 5.75, "le"), (8.85, 9.60, "le"))
+    KHK_STICKER = False
+    CSAD_SWEEP = False
+
+    def pillars(self, right):
+        if right:
+            return (2.62, 4.0, 6.30, 7.70)
+        return super().pillars(right)
+
+
+class SorCN12Film(O.OSorCN12):
+    """SOR CN 12 with a film over the side windows (9T2 8711, photos 444235, 443245):
+    the panes show the paint's film colour and never light up"""
+
+    def side(self, u, z, right):
+        c = super().side(u, z, right)
+        x, k = self.X(u), self.row(z)
+        if c in (M.GLASS, M.GLASS_HI) and not (right and self.door(x, k) is not None):
+            return Sh(self.lv.FILM_HI if c is M.GLASS_HI else self.lv.FILM)
+        return c
+
+
+class FlixTourismo(DC.TourismoNew):
+    """the DPP Tourismo RHD M/2 body in FlixBus green with the black roof and the white
+    FLIXBUS on the sides (register of 1AB J177; no photo of the bus there)"""
+    GREEN = (0x6E, 0xCC, 0x14)
+
+    def body(self):
+        return self.GREEN
+
+    def roofc(self):
+        return (0x22, 0x24, 0x22)
+
+    def seamc(self):
+        return (0x58, 0xA8, 0x0E)
+
+    def over_band(self, x, k, right):
+        return Sh(self.roofc())
+
+    def ac(self, face, u, v, z):
+        return (0x2E, 0x30, 0x2E) if face == "+z" else Sh((0x1C, 0x1E, 0x1C))
+
+    def decor(self, x, k, right):
+        c = word(self, x, k, right, 5.4, 5, ["##.#.##.#.##", "#..#..#.#.##"])
+        return Sh((0xF4, 0xF6, 0xF2)) if c else None
+
+    def rear_decor(self, v, k):
+        return Sh((0xF4, 0xF6, 0xF2)) if k == 6 and abs(v) < 0.55 else None
+
+
+class KarosaRecreo(CM.KarosaAxer):
+    """Karosa C 955.1071 Récréo (2006), the Axer body with the lamps in body colour
+    over a grey bumper, doors 2-2-0 (2TX 4291, photo 450267)"""
+
+    def front_face(self, v, av, k, d):
+        if k == 2:
+            return HEAD if self.W2 - 0.62 < av < self.W2 - 0.12 else Sh(self.lv.body)
+        if k == 5:
+            return Sh(self.lv.body) if av > self.W2 - 0.10 else BLACK
+        if k <= 1 and not (k == 1 and av < 0.28):
+            return Sh((0x8E, 0x90, 0x92))
+        return super().front_face(v, av, k, d)
+
+
 # ====================================================================== liveries
 class Paint(M.Livery):
     sticker = False
@@ -704,13 +836,107 @@ class RetrobusBlackRoof(RetrobusYellow):
         return BLACK if k >= bus.REAR_GLASS[0] else None
 
 
+class RetrobusBlueRoof(RetrobusYellow):
+    """yellow under black glazing, the light blue roof of the coach's earlier paint
+    (Beulas Aura 7U5 8558 since August 2026, photos 450260, 451987)"""
+    slug = "jc-retrobus-modra"
+    roof = (0x5A, 0x98, 0xD6)
+    ac = (0x6A, 0xA4, 0xDC)
+
+    def side(self, bus, x, k, right):
+        return BLACK if k >= bus.R_BAND0 else None
+
+    def rear(self, bus, v, k):
+        return BLACK if k >= bus.REAR_GLASS[0] else None
+
+
+class RetrobusMask(RetrobusYellow):
+    """yellow all over with the black mask under the windscreen (Crossway 4H3 5533,
+    vhdfoto 42073)"""
+    slug = "jc-retrobus-maska"
+
+    def front(self, bus, v, k):
+        return BLACK if k == 4 else None
+
+
+class CsadGreenLed(T.CsadWG):
+    """3ČSAD white-green with green LED displays"""
+    slug = "jc-3csad"
+    disp = (0x62, 0xD6, 0x4A)
+
+
+class Olympia(Paint):
+    """the shopping centre Olympia Olomouc: pink all over, the film over the windows
+    included, a magenta front and rear bumper, light blue and magenta graphics (SOR CN
+    12 9T2 8711, photos 444235, 443245)"""
+    slug = "jc-olympia"
+    PINK = (0xE6, 0x86, 0xBA)
+    MAGENTA = (0xC4, 0x2A, 0x90)
+    FILM = (0xC0, 0x6C, 0x9C)
+    FILM_HI = (0xCC, 0x7A, 0xAA)
+    SKY = (0x8E, 0xC4, 0xE4)
+    body = PINK
+    roof = (0xEE, 0xE2, 0xEA)
+    ac = (0xEE, 0xE8, 0xEC)
+    seam = (0xD0, 0x72, 0xA6)
+    bumper = MAGENTA
+    disp = (0x62, 0xD6, 0x4A)
+
+    def side(self, bus, x, k, right):
+        band = bus.band_at(x)
+        if band and k >= band[1]:
+            return self.MAGENTA if x < 1.2 else None
+        if x < 0.55 and k < 5:
+            return self.MAGENTA                           # the front's colour round the corner
+        d = x - 7.6 - 0.30 * k
+        if 0 <= d < 0.55:
+            return self.SKY                               # the figure over the rear half
+        if k in (2, 4) and int(x / 0.54) % 3 == 0 and 1.6 < x < 7.0:
+            return self.MAGENTA                           # the thin line drawing
+        return None
+
+    def front(self, bus, v, k):
+        return self.MAGENTA if k <= 4 else None
+
+    def rear(self, bus, v, k):
+        if k <= 1:
+            return self.MAGENTA
+        return self.MAGENTA if k in (3, 4) and -0.95 <= v < -0.45 else None
+
+
+class VvAutobusy(Paint):
+    """VV autobusy: navy lower body rising to the roof at the rear, a white belt under
+    the windows that takes the whole front, the light blue stripe in it (Crossway 12M
+    of the same paint, photos 387320, 394225)"""
+    slug = "jc-vvautobusy"
+    NAVY = (0x24, 0x2A, 0x6C)
+    SKY = (0x3C, 0x82, 0xD0)
+
+    def side(self, bus, x, k, right):
+        band = bus.band_at(x)
+        b0 = band[0] if band else bus.R_BAND0
+        L = bus.real_len
+        if x > L - 1.55 - 0.45 * (b0 - 1 - min(k, b0 - 1)):
+            return self.NAVY
+        if k <= b0 - 4 or (k == b0 - 3 and x > 0.55):
+            return self.NAVY if x > 0.20 else None
+        return self.SKY if k == b0 - 2 and 3.0 <= x < L - 2.6 else None
+
+    def front(self, bus, v, k):
+        return self.NAVY if k <= 2 and abs(v) > 0.72 else None
+
+    def rear(self, bus, v, k):
+        return self.NAVY
+
+
 def av_between(v, a, b):
     return a <= abs(v) < b
 
 
 for _lv in (ArrivaTurquoise, ArrivaExpress, White, TisnovLow, ZGroupGreen, CsadVsetin, Autoexpres,
             TurquoiseMetallic, RetrobusYellow, RetrobusBlackRoof,
-            AutokaremOrange, BoboexpressRed, SilverMetallic):
+            AutokaremOrange, BoboexpressRed, SilverMetallic, RetrobusBlueRoof, RetrobusMask, CsadGreenLed,
+            Olympia, VvAutobusy):
     M.LIVERIES[_lv.slug] = _lv
 
 
@@ -791,6 +1017,15 @@ PEUGEOT_EXPERT = PS.mk(
     ldoors=[(1.15, 2.00)], drv=(1.15, 2.00), glass=(1.20, 4.98), pods=[],
     mirror_u=1.10, mirror_z=(1.05, 1.35), lamp=(0.72, 0.95), grille=(0.38, 0.62), bumper_z=0.0, trim_z=0.0,
     split=False, paint=((0x5C, 0x60, 0x66), (0x52, 0x55, 0x5A)))
+
+
+# Erduman Iveco Daily 70C21 (2024), about 8.0 x 2.3 m: the converted minibus body behind
+# the Daily's own bonnet, plain white (8M2 4610, photos 442802, 455223); the length is an
+# assumption
+DAILY_ERDUMAN = PS.mk(
+    PS.SPRINTER_W, L=8.00, axles=[1.00, 5.55], hood=1.20, glass=(0.85, 7.75),
+    rake=[(0.40, 1.55), (0.60, 1.95), (0.72, 2.82)],
+    pods=[(5.40, 7.20, 0.22, 0.72, "ac")])
 
 
 def van_rows(spec):
