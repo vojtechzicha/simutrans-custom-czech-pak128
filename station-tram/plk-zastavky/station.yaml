@@ -1,0 +1,138 @@
+# Tram stops of Plzeň (tools/stoprender/plk_tram.py), after the list of the Plzeň timetable session of 2026-12-23 (stations_road.md, entries 2-5).
+# -L is the far side (north or west of the track), -P the near one. The post stands on the tile with the platform's head. Street is for
+# tracks laid in a road, where an island would lie in the car lane.
+#
+# Sprites are generated: python tools/gen_stops.py station-tram/plk-zastavky
+#                        [--only SPRITE] [--preview DIR]
+
+group: StationsPLK
+stretch: 1.8
+
+preview_vehicle: {sheet: ../../vehicle-tram/pmdp/03t_astra/sprites/pmdpzlutoseda.png, row: 0, yoff: 0}
+
+objects:
+  - id: Tram-Plzen-Island-L
+    sprite: island-l
+    layouts: 8
+    generate: {model: pltr_island, side: L}
+    name_en: "Plzeň tram stop, island with a railing, left side"
+    name_cs: "Tramvajová zastávka Plzeň, ostrůvek se zábradlím, vlevo"
+    card: {name: "Plzeň tram stop", place: "Plzeň", Side: "Left side", Ground: "Island", Shelter: "Post only"}
+    fields: {level: 2, enables_pax: 1, intro_year: 1990}
+
+  - id: Tram-Plzen-Island-P
+    sprite: island-p
+    layouts: 8
+    generate: {model: pltr_island, side: P}
+    name_en: "Plzeň tram stop, island with a railing, right side"
+    name_cs: "Tramvajová zastávka Plzeň, ostrůvek se zábradlím, vpravo"
+    card: {name: "Plzeň tram stop", place: "Plzeň", Side: "Right side", Ground: "Island", Shelter: "Post only"}
+    fields: {level: 2, enables_pax: 1, intro_year: 1990}
+
+  - id: Tram-Plzen-Island-Red-L
+    sprite: island-red-l
+    layouts: 8
+    generate: {model: pltr_island_red, side: L}
+    name_en: "Plzeň tram stop, island, black shelter with a red frame, left side"
+    name_cs: "Tramvajová zastávka Plzeň, ostrůvek, černý přístřešek s červeným rámem, vlevo"
+    card: {name: "Plzeň tram stop", place: "Plzeň", Side: "Left side", Ground: "Island", Shelter: "Black, red frame"}
+    fields: {level: 4, enables_pax: 1, intro_year: 2015}
+
+  - id: Tram-Plzen-Island-Red-P
+    sprite: island-red-p
+    layouts: 8
+    generate: {model: pltr_island_red, side: P}
+    name_en: "Plzeň tram stop, island, black shelter with a red frame, right side"
+    name_cs: "Tramvajová zastávka Plzeň, ostrůvek, černý přístřešek s červeným rámem, vpravo"
+    card: {name: "Plzeň tram stop", place: "Plzeň", Side: "Right side", Ground: "Island", Shelter: "Black, red frame"}
+    fields: {level: 4, enables_pax: 1, intro_year: 2015}
+
+  - id: Tram-Plzen-Island-Green-L
+    sprite: island-green-l
+    layouts: 8
+    generate: {model: pltr_island_green, side: L}
+    name_en: "Plzeň tram stop, island, long green shelter, left side"
+    name_cs: "Tramvajová zastávka Plzeň, ostrůvek, dlouhý zelený přístřešek, vlevo"
+    card: {name: "Plzeň tram stop", place: "Plzeň", Side: "Left side", Ground: "Island", Shelter: "Long green"}
+    fields: {level: 4, enables_pax: 1, intro_year: 1995}
+
+  - id: Tram-Plzen-Island-Green-P
+    sprite: island-green-p
+    layouts: 8
+    generate: {model: pltr_island_green, side: P}
+    name_en: "Plzeň tram stop, island, long green shelter, right side"
+    name_cs: "Tramvajová zastávka Plzeň, ostrůvek, dlouhý zelený přístřešek, vpravo"
+    card: {name: "Plzeň tram stop", place: "Plzeň", Side: "Right side", Ground: "Island", Shelter: "Long green"}
+    fields: {level: 4, enables_pax: 1, intro_year: 1995}
+
+  - id: Tram-Plzen-Street-L
+    sprite: street-l
+    layouts: 8
+    generate: {model: pltr_street, side: L}
+    name_en: "Plzeň tram stop, at the kerb, left side"
+    name_cs: "Tramvajová zastávka Plzeň, u chodníku, vlevo"
+    card: {name: "Plzeň tram stop", place: "Plzeň", Side: "Left side", Ground: "Pavement", Shelter: "Post only"}
+    fields: {level: 2, enables_pax: 1, intro_year: 1990}
+
+  - id: Tram-Plzen-Street-P
+    sprite: street-p
+    layouts: 8
+    generate: {model: pltr_street, side: P}
+    name_en: "Plzeň tram stop, at the kerb, right side"
+    name_cs: "Tramvajová zastávka Plzeň, u chodníku, vpravo"
+    card: {name: "Plzeň tram stop", place: "Plzeň", Side: "Right side", Ground: "Pavement", Shelter: "Post only"}
+    fields: {level: 2, enables_pax: 1, intro_year: 1990}
+
+  - id: Tram-Plzen-Street-Green-L
+    sprite: street-green-l
+    layouts: 8
+    generate: {model: pltr_street_green, side: L}
+    name_en: "Plzeň tram stop, at the kerb, long green shelter, left side"
+    name_cs: "Tramvajová zastávka Plzeň, u chodníku, dlouhý zelený přístřešek, vlevo"
+    card: {name: "Plzeň tram stop", place: "Plzeň", Side: "Left side", Ground: "Pavement", Shelter: "Long green"}
+    fields: {level: 4, enables_pax: 1, intro_year: 1995}
+
+  - id: Tram-Plzen-Street-Green-P
+    sprite: street-green-p
+    layouts: 8
+    generate: {model: pltr_street_green, side: P}
+    name_en: "Plzeň tram stop, at the kerb, long green shelter, right side"
+    name_cs: "Tramvajová zastávka Plzeň, u chodníku, dlouhý zelený přístřešek, vpravo"
+    card: {name: "Plzeň tram stop", place: "Plzeň", Side: "Right side", Ground: "Pavement", Shelter: "Long green"}
+    fields: {level: 4, enables_pax: 1, intro_year: 1995}
+
+  - id: Tram-Plzen-Univerzita-L
+    sprite: uni-l
+    layouts: 8
+    generate: {model: pltr_uni, side: L}
+    name_en: "Plzeň tram stop, university line, painted wall, left side"
+    name_cs: "Tramvajová zastávka Plzeň, trať k univerzitě, malovaná stěna, vlevo"
+    card: {name: "Plzeň tram stop", place: "Plzeň", Side: "Left side", Ground: "University line", Shelter: "Painted wall"}
+    fields: {level: 4, enables_pax: 1, intro_year: 2019}
+
+  - id: Tram-Plzen-Univerzita-P
+    sprite: uni-p
+    layouts: 8
+    generate: {model: pltr_uni, side: P}
+    name_en: "Plzeň tram stop, university line, painted wall, right side"
+    name_cs: "Tramvajová zastávka Plzeň, trať k univerzitě, malovaná stěna, vpravo"
+    card: {name: "Plzeň tram stop", place: "Plzeň", Side: "Right side", Ground: "University line", Shelter: "Painted wall"}
+    fields: {level: 4, enables_pax: 1, intro_year: 2019}
+
+  - id: Tram-Plzen-Univerzita-Open-L
+    sprite: uni-open-l
+    layouts: 8
+    generate: {model: pltr_uni_open, side: L}
+    name_en: "Plzeň tram stop, university line, post, left side"
+    name_cs: "Tramvajová zastávka Plzeň, trať k univerzitě, označník, vlevo"
+    card: {name: "Plzeň tram stop", place: "Plzeň", Side: "Left side", Ground: "University line", Shelter: "Post only"}
+    fields: {level: 2, enables_pax: 1, intro_year: 2019}
+
+  - id: Tram-Plzen-Univerzita-Open-P
+    sprite: uni-open-p
+    layouts: 8
+    generate: {model: pltr_uni_open, side: P}
+    name_en: "Plzeň tram stop, university line, post, right side"
+    name_cs: "Tramvajová zastávka Plzeň, trať k univerzitě, označník, vpravo"
+    card: {name: "Plzeň tram stop", place: "Plzeň", Side: "Right side", Ground: "University line", Shelter: "Post only"}
+    fields: {level: 2, enables_pax: 1, intro_year: 2019}

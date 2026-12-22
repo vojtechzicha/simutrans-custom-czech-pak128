@@ -14,7 +14,7 @@ import bus
 from bus import EDGE, KERB, SIGN_C, every, setts
 from core import Solid, TW, ZW, sd_box, sd_capsule, sd_profile
 from hkk import bar
-from iredo_road import GLASS, TUBE, box, inside, masonry, part, plastered, timber, village
+from iredo_road import GLASS, TUBE, box, inside, masonry, part, patch, plastered, timber, village
 from metro import ends, noisy, side
 from pak_road import INK, PAVE_Z, SIGNW, arched_shelter, nocut, road, square
 from zlk_st import clear, number_post
@@ -284,10 +284,46 @@ def can(tile):
     return S + number_post(tile, 0.36, (120, 126, 130))
 
 
-SHELTERS = {"green": green, "steel": steel, "citylight": city_light}
+def city_arches(tile):
+    """The commonest shelter of Plzeň: a dark green frame, a row of three small barrel vaults of milky plastic, a back of green upright bars instead of glass, a poster case at one end
+    (the list's count of the street view: about half of all shelters)"""
+    S = arched_shelter(tile, (34, 78, 58), b0=0.33, bays=3, w=0.155, sheet=(222, 222, 206), poster=True, bench=(120, 88, 62))
+    return S + nocut([box(tile, (a - 0.0016, 0.022, 1.6), (a + 0.0016, 0.026, 9.2), (52, 104, 78)) for a in np.arange(0.345, 0.79, 0.0165)]) if S else []
+
+
+def folded(tile):
+    """The hut of folded steel sheet, typical for the west of the kraj: dark green panels narrow at the floor and wide at the top, so the side walls lean outwards and the doorway between the
+    two front panels is a trapezium, a flat slope of corrugated sheet rising to the road (photo Krašov (Bezvěrov), zastávka)"""
+    b0, b1, col = 0.38, 0.76, (46, 104, 66)
+    if not inside(tile, b0 - 0.04, b1 + 0.04):
+        return []
+    m0 = (b0 + b1) / 2
+
+    def rz(c):
+        return 9.6 + 1.7 * np.clip(np.asarray(c) / 0.13, 0, 1)
+
+    def hut(p):                                           # leaning outwards by 0.03 on every side
+        a, c, z = p[0] / TW, p[1] / TW, p[2] / ZW
+        k = 0.030 * np.clip(z / 10, 0, 1.1)
+        d = np.maximum(np.abs(a - m0) - (b1 - b0) / 2 - k, np.maximum(0.018 - c, c - 0.100 - k))
+        return np.maximum(d * TW * 0.8, np.maximum(-z, z - rz(c)) * ZW * 0.7)
+
+    def sheet(ctx):
+        out = noisy(col, ctx, 7)
+        out = np.where((np.mod(ctx.a, 0.075) < 0.004)[:, None], out - 16, out)
+        door = (ctx.c > 0.060) & (np.abs(ctx.n[:, 1]) > 0.6) & (np.abs(ctx.a - m0) < 0.062 - 0.026 * np.clip(ctx.z / 9.0, 0, 1)) & (ctx.z < 9.4)
+        return np.where(door[:, None], np.array((40, 34, 30), float), out)
+
+    def roof(ctx):
+        out = noisy((74, 128, 92), ctx, 6)
+        return np.where((np.mod(ctx.a, 0.10) < 0.022)[:, None], np.array((206, 196, 128), float), np.where((np.mod(ctx.a, 0.017) < 0.006)[:, None], out - 18, out))
+    return nocut([patch(tile, b0 - 0.05, b1 + 0.05), Solid(hut, mat=sheet, **part(tile)), Solid(lambda p: sd_profile(p, b0 - 0.045, b1 + 0.045, 0.0, EDGE, rz, 0.8), mat=roof, part=side(tile))])
+
+
+SHELTERS = {"arches": city_arches, "green": green, "steel": steel, "citylight": city_light}
 VILLAGE = {"glass": (idpk_legs, dark_glass, "paving"), "plastered": (idpk_legs, plastered, "verge"), "masonry": (idpk_legs, masonry, "verge"),
            "timber": (idpk_legs, timber, "verge"), "curved": (idpk_legs, curved, "paving"), "barrels": (idpk_legs, barrels, "paving"),
-           "wing": (idpk_tube, wing, "paving")}
+           "wing": (idpk_tube, wing, "paving"), "folded": (idpk_legs, folded, "verge")}
 MODELS = {"plk_hlavni": clear(hlavni, (232, 235, 238)), "plk_can": clear(can, (150, 152, 150))}
 for _x in (False, True):
     _e = "_bs" if _x else ""

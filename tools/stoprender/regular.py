@@ -203,9 +203,54 @@ def hut(kind):
     return model
 
 
+def teal_sheet(tile, z):
+    """The shelter of the line Plzeň - Klatovy: a frame of teal-green square tubes, back and sides of light grey corrugated sheet laid flat with a gap below, one thin roof
+    sloping to the back, a teal bench, the big blue name board on the front edge and a small one over it (atlasdrah.net 12174 and 12169 in the list of the Plzeň
+    timetable session)"""
+    b0, b1, c0, c1, col = 0.28, 0.72, 0.024, 0.130, (40, 142, 132)
+    if not fits(tile, b0 - 0.02, b1 + 0.02):
+        return []
+
+    def rz(c):
+        return z + 8.6 + 1.5 * np.clip((c - c0) / (c1 - c0), 0, 1.2)
+
+    def sheet(ctx):
+        return np.where((np.mod(ctx.z - z, 0.66) < 0.26)[:, None], noisy((196, 202, 202), ctx, 5) - 26, noisy((196, 202, 202), ctx, 5))
+    S = [Solid(lambda p: sd_profile(p, b0 - 0.018, b1 + 0.018, c0 - 0.014, c1 + 0.026, rz, 0.7), mat=lambda ctx: np.where((np.mod(ctx.a, 0.018) < 0.007)[:, None], np.array((158, 166, 168), float), noisy((184, 190, 192), ctx, 5)), part=side(tile)),
+         box(tile, (b0, c0 - 0.003, z + 1.3), (b1, c0 + 0.003, z + 8.4), mat=sheet)]
+    for a in (b0, b1):
+        S += [box(tile, (a - 0.003, c0, z + 1.3), (a + 0.003, c1 - 0.03, z + 8.6), mat=sheet), box(tile, (a - 0.006, c1 - 0.006, z), (a + 0.006, c1 + 0.006, z + 10.0), col)]
+    for a in np.linspace(b0, b1, 4):
+        S.append(box(tile, (a - 0.006, c0 - 0.007, z), (a + 0.006, c0 + 0.006, z + 8.8), col))
+    return S + [box(tile, (b0, c1 - 0.005, z + 9.4), (b1, c1 + 0.005, z + 10.1), col), box(tile, (b0 + 0.05, c0 + 0.014, z + 1.8), (b1 - 0.05, c0 + 0.042, z + 2.4), col),
+                sign(tile, 0.50, 0.150, c1 + 0.020, z + 10.8, z + 13.4), sign(tile, 0.42, 0.055, c1 + 0.020, z + 13.7, z + 15.0)]
+
+
+def blue_edge(tile, z):
+    """The shelter of the corridor halts west of Prague: light grey posts, a back of corrugated sheet with a band of glass, a wind break in front, a low roof with a deep royal
+    blue edge all round, blue seats, the name board on the roof (atlasdrah.net 12113 Klabava and 12117 Doubravka in the same list)"""
+    b0, b1, c0, c1, col, blue = 0.20, 0.80, 0.024, 0.150, (190, 194, 196), (32, 66, 170)
+    if not fits(tile, b0 - 0.02, b1 + 0.02):
+        return []
+
+    def back(ctx):
+        out = noisy((206, 210, 210), ctx, 4)
+        out = np.where((np.mod(ctx.a, 0.014) < 0.005)[:, None], out - 24, out)
+        return np.where((np.abs(ctx.z - z - 5.4) < 1.5)[:, None], np.array((120, 146, 160), float), out)
+    S = [box(tile, (b0 - 0.02, c0 - 0.014, z + 9.4), (b1 + 0.02, c1 + 0.026, z + 11.2), mat=lambda ctx: np.where((ctx.n[:, 2] > 0.5)[:, None], noisy((176, 182, 186), ctx, 5), np.array(blue, float)), snow=True),
+         box(tile, (b0, c0 - 0.003, z + 0.6), (b1, c0 + 0.003, z + 9.4), mat=back), box(tile, (b0 - 0.003, c0, z + 0.6), (b0 + 0.003, c1, z + 9.4), mat=back), box(tile, (b0, c1 - 0.003, z + 0.6), (b0 + 0.12, c1 + 0.003, z + 9.4), mat=back)]
+    for a in np.linspace(b0, b1, 6):
+        S.append(box(tile, (a - 0.005, c0 - 0.006, z), (a + 0.005, c0 + 0.005, z + 9.5), col))
+    for a in (b0, b0 + 0.12, 0.56, b1):
+        S.append(box(tile, (a - 0.005, c1 - 0.005, z), (a + 0.005, c1 + 0.005, z + 9.5), col))
+    for a in np.arange(0.40, 0.72, 0.040):
+        S.append(box(tile, (a - 0.013, c0 + 0.016, z + 1.8), (a + 0.013, c0 + 0.040, z + 2.6), blue))
+    return S + [sign(tile, 0.56, 0.150, c1 + 0.020, z + 11.5, z + 14.0)]
+
+
 SHELTERS = {"open": None, "precast_grey": precast("grey"), "precast_light": precast("light"),
             "glass_blue": glazed((66, 160, 216), (206, 224, 232), True), "glass_brown": glazed((70, 76, 86), (222, 166, 134), False),
-            "masonry": masonry, "boards": hut("boards"), "sheet": hut("sheet")}
+            "masonry": masonry, "boards": hut("boards"), "sheet": hut("sheet"), "teal": teal_sheet, "blue_edge": blue_edge}
 
 
 def stop(kind, shelter):
@@ -224,6 +269,6 @@ def stop(kind, shelter):
     return model
 
 
-COMBOS = ([("ribbed", s) for s in SHELTERS if s not in ("boards", "sheet")] + [("console", s) for s in SHELTERS]
-          + [("low", s) for s in ("open", "precast_grey", "precast_light", "masonry", "boards", "sheet")])
+COMBOS = ([("ribbed", s) for s in SHELTERS if s not in ("boards", "sheet", "teal")] + [("console", s) for s in SHELTERS]
+          + [("low", s) for s in ("open", "precast_grey", "precast_light", "masonry", "boards", "sheet", "teal")])
 MODELS = {f"reg_{k}_{s}": stop(k, s) for k, s in COMBOS}

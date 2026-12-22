@@ -665,12 +665,15 @@ A station whose every platform tile has a roof is wrong: real roofs end after a 
 - **Bus stations** (`-L` / `-P`): Zlín, Uherské Hradiště, Kroměříž and Rožnov are one model in four outfits (`v_bus`); Uherský Brod, Holešov, Otrokovice. `clear` gives them a wider rooflight band in the roof's own colour (`hi` 0.57), so the bus on the near kerb shows.
 - **Left out**: Zlín střed (no photo of the house, to be pulled down), the bus stations of Vsetín (new since 30 August 2026, no photo), Luhačovice, Valašské Klobouky and Valašské Meziříčí. The street side of Valašské Meziříčí is assumed.
 
-### Plzeňský kraj (`station-road/plk-zastavky/`)
+### Plzeňský kraj (`station-*/plk-*`)
 
-`group: StationsPLK`, begun on 2026-12-22 from Wikimedia Commons photographs; more follows from the Plzeň timetable session's lists. Models are in `tools/stoprender/plk_road.py`.
+`group: StationsPLK`, made on 2026-12-22 and 23 from the Plzeň timetable session's lists (`stations_rail.md`, `stops_regular.md`, `stations_road.md`) and Commons photographs.
 
-- **City stop** (`Stop-PMDP-*`): the PMDP sign on two posts (blue square, name plate with the lines, green-framed timetable case), alone or with the green, steel or dark shelter. It is a `village(...)` of `iredo_road.py`; `_shelter` draws all three from a frame colour and a roof profile.
-- **Village stops** (`Stop-IDPK-*`): the round IDPK sign on two legs joined by an arch or on one tube (`idpk_head`), alone or with seven shelters: dark green glass (the commonest), turquoise with a bent roof, four small barrels, the grey one of 2026 with white rings on the glass, and the plastered, masonry and timber huts of the IREDO set.
+- **Railway** (`plk-nadrazi`, `tools/stoprender/plk_rail.py`, `tools/buildingrender/stations_plk.py`): Plzeň hl.n. (the dome with two towers, the folded roof on two rows of columns, the head platform), Klatovy, Rokycany, Domažlice, Horažďovice předměstí, Plzeň-Jižní Předměstí, Plzeň-Slovany, Sušice, Horšovský Týn, Plzeň zastávka and both stops of Železná Ruda. What repeats along the lines went into the ordinary stations: five skins of `House-MiddleGable-…` and the shelters `Teal` and `BlueEdge`.
+- **Tram stops** (`plk-zastavky`, `tools/stoprender/plk_tram.py`) on the grounds of `msk_tram.py`: island, kerb and the university line with its painted wall.
+- **Road stops** (`station-road/plk-zastavky/`, `tools/stoprender/plk_road.py`):
+- **City stop** (`Stop-PMDP-*`): the PMDP sign on two posts (blue square, name plate with the lines, green-framed timetable case), alone or with four shelters; `Arches`, dark green with three small vaults, is the commonest. It is a `village(...)` of `iredo_road.py`; `_shelter` draws all three from a frame colour and a roof profile.
+- **Village stops** (`Stop-IDPK-*`): the round IDPK sign on two legs joined by an arch or on one tube (`idpk_head`), alone or with eight shelters: dark green glass (the commonest), the folded steel hut of the west (`Folded`), turquoise with a bent roof, four small barrels, the grey one of 2026 with white rings on the glass, and the plastered, masonry and timber huts of the IREDO set.
 - **Bus stations** (`-L` / `-P`): Hlavní nádraží (the broad white roof of 2017) and the Centrální autobusové nádraží, whose roofs go up and down along the island.
 
 ### Moravskoslezský kraj (`station-*/msk-*`)

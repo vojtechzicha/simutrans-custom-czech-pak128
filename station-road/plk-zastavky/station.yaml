@@ -451,3 +451,57 @@ objects:
     name_cs: "Zastávka na vsi, Plzeňský kraj, nový šedý přístřešek, obě strany"
     card: {name: "Village stop, Plzeňský kraj", place: "Plzeňský kraj", Side: "Both sides", Shelter: "New, grey"}
     fields: {level: 3, enables_pax: 1, intro_year: 2025}
+
+  - id: Stop-PMDP-Arches-L
+    sprite: pmdp-arches-l
+    layouts: 8
+    generate: {model: plk_city_arches, side: L}
+    name_en: "Plzeň city stop, green shelter with small arches, left side"
+    name_cs: "Zastávka MHD Plzeň, zelený přístřešek s obloučky, vlevo"
+    card: {name: "Plzeň city stop", place: "Plzeň", Side: "Left side", Shelter: "Green, small arches"}
+    fields: {level: 4, enables_pax: 1, intro_year: 2000}
+
+  - id: Stop-PMDP-Arches-P
+    sprite: pmdp-arches-p
+    layouts: 8
+    generate: {model: plk_city_arches, side: P}
+    name_en: "Plzeň city stop, green shelter with small arches, right side"
+    name_cs: "Zastávka MHD Plzeň, zelený přístřešek s obloučky, vpravo"
+    card: {name: "Plzeň city stop", place: "Plzeň", Side: "Right side", Shelter: "Green, small arches"}
+    fields: {level: 4, enables_pax: 1, intro_year: 2000}
+
+  - id: Stop-PMDP-Arches-BS
+    sprite: pmdp-arches-bs
+    layouts: 8
+    generate: {model: plk_city_arches_bs, side: L}
+    name_en: "Plzeň city stop, green shelter with small arches, both sides"
+    name_cs: "Zastávka MHD Plzeň, zelený přístřešek s obloučky, obě strany"
+    card: {name: "Plzeň city stop", place: "Plzeň", Side: "Both sides", Shelter: "Green, small arches"}
+    fields: {level: 4, enables_pax: 1, intro_year: 2000}
+
+  - id: Stop-IDPK-Folded-L
+    sprite: idpk-folded-l
+    layouts: 8
+    generate: {model: idpk_folded, side: L}
+    name_en: "Village stop, Plzeňský kraj, folded steel hut, left side"
+    name_cs: "Zastávka na vsi, Plzeňský kraj, skládaná plechová čekárna, vlevo"
+    card: {name: "Village stop, Plzeňský kraj", place: "Plzeňský kraj", Side: "Left side", Shelter: "Folded steel hut"}
+    fields: {level: 3, enables_pax: 1, intro_year: 1975}
+
+  - id: Stop-IDPK-Folded-P
+    sprite: idpk-folded-p
+    layouts: 8
+    generate: {model: idpk_folded, side: P}
+    name_en: "Village stop, Plzeňský kraj, folded steel hut, right side"
+    name_cs: "Zastávka na vsi, Plzeňský kraj, skládaná plechová čekárna, vpravo"
+    card: {name: "Village stop, Plzeňský kraj", place: "Plzeňský kraj", Side: "Right side", Shelter: "Folded steel hut"}
+    fields: {level: 3, enables_pax: 1, intro_year: 1975}
+
+  - id: Stop-IDPK-Folded-BS
+    sprite: idpk-folded-bs
+    layouts: 8
+    generate: {model: idpk_folded_bs, side: L}
+    name_en: "Village stop, Plzeňský kraj, folded steel hut, both sides"
+    name_cs: "Zastávka na vsi, Plzeňský kraj, skládaná plechová čekárna, obě strany"
+    card: {name: "Village stop, Plzeňský kraj", place: "Plzeňský kraj", Side: "Both sides", Shelter: "Folded steel hut"}
+    fields: {level: 3, enables_pax: 1, intro_year: 1975}

@@ -256,6 +256,66 @@ def middle_gable(wall, roof, trim, wings=True, veranda=None, quoins=True):
     return model
 
 
+def brick_rows(base, d=8):
+    """rows of bricks on what still has the wall's own colour"""
+    def f(ctx, out):
+        body = (np.abs(ctx.n[:, 2]) < 0.5) & (np.linalg.norm(out - np.array(base, float), axis=1) < 24)
+        return np.where((body & (np.mod(ctx.z, 0.9) < 0.26))[:, None], out + d, out)
+    return f
+
+
+def boarded_gable(rot, snow):
+    """Kind 15 in dark wine-red brick with cream and ochre corner blocks, the middle gable clad in ochre boards with dark red timber framing: the houses
+    of 1888 along Horažďovice - Klatovy - Domažlice (Běšiny and Pocinovice in the Plzeňský kraj's presentation of September 2025)"""
+    B, Q, Y, T, roof = (128, 44, 50), (236, 212, 156), (206, 156, 84), (92, 46, 44), _roofs[ANTHRACITE]
+    y0, y1, H, G = 0.32, 0.70, m(7.2), m(7.8)
+    fl = ((m(1.2), m(2.9)), (m(4.6), m(6.2)))
+
+    def q(xa, xb, side):
+        def f(ctx, out):
+            out = brick_rows(B)(ctx, out)
+            s = np.where(np.abs(ctx.n[:, 1]) > 0.7, np.minimum(np.abs(ctx.x - xa), np.abs(ctx.x - xb)), np.minimum(np.abs(ctx.y - y0), np.abs(ctx.y - y1)) if side else 9)
+            return paint(out, (np.abs(ctx.n[:, 2]) < 0.5) & (s < 0.018) & (np.mod(ctx.z, m(0.9)) < m(0.62)) & (ctx.z > m(0.9)), Q)
+        return f
+
+    def wood(ctx, out):
+        out = flat(Y, 6)(ctx)
+        out = paint(out, (np.mod(ctx.x - 0.315, 0.058) < 0.010) | (np.mod(ctx.z - G, m(1.3)) < 0.9), T)
+        w = (np.abs(ctx.z - G - m(1.2)) < m(0.55)) & (np.abs(ctx.x - 0.5) < 0.036) & (np.abs(ctx.n[:, 1]) > 0.7)
+        return paint(paint(out, w, (244, 244, 240)), w & (np.abs(np.abs(ctx.x - 0.5) - 0.017) < 0.011) & (np.abs(ctx.z - G - m(1.2)) < m(0.4)), PANE)
+    S = block(rot, snow, 0.12, 0.88, y0, y1, H, B, roof, trim=(246, 244, 238), glass=PANE, floors=fl, xs=(0.17, 0.26, 0.74, 0.83), nside=2, w=0.044, socle=(150, 140, 126), socle_z=m(0.9),
+              bands=((m(3.8), m(4.1), (232, 222, 196)),), shape=None, extra=q(0.12, 0.88, True))
+    S += end_gables(rot, snow, 0.12, 0.88, y0, y1, H, m(2.8), B, roof, 0.036, side_attic(0.51, H + m(1.0)))
+    S += block(rot, snow, 0.315, 0.685, y0 - 0.04, y1 + 0.04, G, B, roof, trim=(246, 244, 238), glass=PANE, floors=fl, xs=(0.42, 0.58), nside=0, w=0.044, socle=(150, 140, 126), socle_z=m(0.9),
+               bands=((m(3.8), m(4.1), (232, 222, 196)),), shape="y", rise=m(2.7), over=0.044, extra=q(0.315, 0.685, False), gable=wood)
+    S += [track_board(rot, 0.41, 0.59, y0 - 0.041, m(3.4), m(4.2)), chimney(rot, 0.26, 0.51, m(8.6), m(11.0), (150, 60, 56)), chimney(rot, 0.74, 0.51, m(8.6), m(11.0), (150, 60, 56))]
+    return S + apron(rot, y0, y1, STREET, TRACK)
+
+
+def brick_gable(brick, quoin, roof, passage):
+    def model(rot, snow):
+        """Kind 15, small, in brick: one storey with an attic, a narrow two-storey middle with a steep gable to the track, corner blocks and window arches in another
+        colour, a plinth of grey stone (photos Kdyne Bahnhof; Luby u Klatov - nádraží)"""
+        y0, y1, H, G = 0.33, 0.68, m(4.6), m(6.6)
+
+        def q(xa, xb, side):
+            def f(ctx, out):
+                out = brick_rows(brick)(ctx, out)
+                s = np.where(np.abs(ctx.n[:, 1]) > 0.7, np.minimum(np.abs(ctx.x - xa), np.abs(ctx.x - xb)), np.minimum(np.abs(ctx.y - y0), np.abs(ctx.y - y1)) if side else 9)
+                out = paint(out, (np.abs(ctx.n[:, 2]) < 0.5) & (s < 0.020) & (np.mod(ctx.z, m(0.9)) < m(0.62)) & (ctx.z > m(1.0)), quoin)
+                return paint(out, (np.abs(ctx.n[:, 2]) < 0.5) & (np.abs(ctx.z - m(4.0)) < 0.7), (214, 216, 218))
+            return f
+        kw = dict(trim=quoin, glass=(196, 204, 210), socle=(150, 144, 136), socle_z=m(1.0), frame=0.012, mullion=0.005)
+        S = block(rot, snow, 0.14, 0.86, y0, y1, H, brick, roof, floors=((m(1.2), m(2.9)),), xs=(0.23, 0.77), nside=1, w=0.056, shape=None, extra=q(0.14, 0.86, True), **kw)
+        S += end_gables(rot, snow, 0.14, 0.86, y0, y1, H, m(3.0), brick, roof, 0.036, side_attic(0.505, H + m(0.9)))
+        S += block(rot, snow, 0.36, 0.64, y0 - 0.045, y1 + 0.045, G, brick, roof, floors=((m(1.2), m(2.9)), (m(4.9), m(6.3))), xs=(0.50,), nside=0, w=0.060, shape="y", rise=m(3.4), over=0.044, extra=q(0.36, 0.64, False), **kw)
+        if passage:                                     # the glazed passage with its little pavilion
+            S += block(rot, snow, 0.02, 0.14, y0 + 0.05, y1 - 0.05, m(3.2), brick, roof, floors=((m(1.1), m(2.5)),), n=1, nside=1, w=0.050, shape="y", rise=m(1.8), over=0.026, extra=q(0.02, 0.14, False), **kw)
+        S += [track_board(rot, 0.41, 0.59, y0 - 0.046, m(3.4), m(4.2)), chimney(rot, 0.72, 0.5, m(6.4), m(8.8), (150, 72, 60))]
+        return S + apron(rot, y0, y1, STREET, TRACK)
+    return model
+
+
 def small_gable(rot, snow):
     """Kind 15, the small size: one storey and an attic in the broad middle gable, grey render, a brown wooden goods shed at
     its side (photo Cerekvice nad Loučnou, železniční stanice)"""
@@ -401,6 +461,12 @@ MODELS = {
     "reg_middle_grey": middle_gable((230, 230, 226), _roofs[ANTHRACITE], (152, 166, 184), wings=False, veranda=(92, 62, 58), quoins=False),
     "reg_middle_ochre": middle_gable((222, 172, 92), _roofs[REDBROWN], (198, 148, 78)),
     "reg_middle_small": small_gable, "reg_middle_big": big_gable,
+    # the Plzeň lines: Špičák, Nýrsko, Dobřany; Přeštice; Běšiny, Pocinovice; Kdyně; Luby, Malonice
+    "reg_middle_white_quoins": middle_gable((240, 206, 126), _roofs[BROWN], (248, 248, 246), wings=False),
+    "reg_middle_slate": middle_gable((146, 148, 152), tiles((122, 52, 50), dark=0.86), (244, 244, 244), wings=False, veranda=(66, 68, 72)),
+    "reg_middle_boarded": boarded_gable,
+    "reg_small_brick_red": brick_gable((158, 48, 50), (238, 212, 130), tiles((98, 100, 106), dark=0.86), True),
+    "reg_small_brick_dark": brick_gable((112, 52, 48), (214, 192, 140), _roofs[BROWN], False),
     # kind 11
     "reg_veranda_salmon": veranda_front((240, 182, 122), _roofs[(98, 94, 94)], (150, 82, 56), (160, 172, 176), (104, 72, 60), low=(246, 208, 178)),
     "reg_veranda_green": veranda_front((178, 208, 180), _roofs[(104, 74, 74)], (122, 146, 126), (110, 74, 72), (96, 70, 66)),

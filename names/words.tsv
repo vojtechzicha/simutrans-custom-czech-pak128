@@ -29,6 +29,7 @@ Automatic block signal	Návěstidlo automatického bloku
 AŽD 70	AŽD 70
 Back side	Zadní strana
 Bare post	Holý sloupek
+Barrel roof	Valená střecha
 Basic apron	Základní odbavovací plocha
 Basic platform	Základní nástupiště
 Bays	Uspořádání
@@ -43,6 +44,7 @@ Big, gable in the middle	Velká se štítem uprostřed
 Bike tower	Cyklověž (Biketower)
 Black canopy	Černý přístřešek
 Black pillar	Černý sloup
+Black, red frame	Černý, červený rám
 Block post (hradlo)	Hradlo
 Blue steel	Modrý ocelový
 Boards	Návěstní tabule
@@ -110,6 +112,7 @@ Classic	Klasická
 Classic catenary	Klasické trakční vedení
 Cleaning walkway	Lávka na čištění
 Clock pavilion	Hodinový pavilon
+Clock tower	Hodinová věž
 Coaching inn	Zájezdní hostinec
 Coal station	Překladiště uhlí
 Cobbled road	Silnice z kočičích hlav
@@ -126,11 +129,14 @@ Country platform	Venkovské nástupiště
 Country station	Venkovská stanice
 Country station house	Venkovská nádražní budova
 Cover	Kryt
+Covered walk	Krytý chodník
 Crane	Jeřáb
 Cream	Krémová
+Cream wing	Krémové křídlo
 Customs gate	Celnice
 DPMB stop	Zastávka DPMB
 Dark	Tmavý
+Dark red brick	Tmavě červené cihly
 Dark, poster	Tmavý, s plakátem
 Dead end	Koncové
 Delivery bay	Zásobování
@@ -140,6 +146,8 @@ Deutsche Reichsbahn	Deutsche Reichsbahn
 Distant signal	Předvěst
 Disused track	Nepoužívaná kolej
 Dlouhá Třebová	Dlouhá Třebová
+Domažlice station building	Výpravní budova Domažlice
+Dome	Kupole
 Door	Dveře
 Drawing	Kresba
 Drawing A	Kresba A
@@ -151,6 +159,7 @@ Early	Raná
 Edge	Hrana
 Elektrosvit cone lamp stop	Zastávka Elektrosvit Kužel
 Elektrosvit globe lamp stop	Zastávka Elektrosvit Sadovka
+End	Konec
 End of choosing	Konec volby
 End of the crossing	Konec přechodu
 End of the veranda	Konec verandy
@@ -173,6 +182,7 @@ Fitting	Zařízení
 Flat canopy	Plochá střecha
 Flat glass	Skleněný, plochá střecha
 Flat-roofed house	Domek s plochou střechou
+Folded steel hut	Skládaná plechová čekárna
 For freight	Pro náklad
 For passengers	Pro cestující
 Four arches	Čtyři oblouky
@@ -214,12 +224,15 @@ Green light	Zelené světlo
 Green name plate	Zelená tabule s názvem
 Green steel	Zelený ocelový
 Green, bent roof	Zelený, ohnutá střecha
+Green, small arches	Zelený, malé oblouky
 Grey IDS stop	Šedá zastávka IDS
+Grey and white	Šedá a bílá
 Grey asphalt	Šedý asfalt
 Grey canopy	Šedý přístřešek
 Grey catenary	Šedé trakční vedení
 Grey city transport stop	Šedá zastávka MHD
 Grey pole	Šedý sloupek
+Grey, blue edge	Šedý, modrá hrana
 Ground	Povrch
 Ground power supply (APS)	Napájení ze země (APS)
 Grygov	Grygov
@@ -242,6 +255,9 @@ Hlubočepy	Hlubočepy
 Hodonín bus station	Autobusové nádraží Hodonín
 Holešov	Holešov
 Holešov bus terminal	Autobusový terminál Holešov
+Horažďovice předměstí	Horažďovice předměstí
+Horažďovice předměstí station building	Výpravní budova Horažďovice předměstí
+Horšovský Týn station building	Výpravní budova Horšovský Týn
 Hostinné	Hostinné
 House	Dům
 Housing estate pavement	Sídlištní chodník
@@ -270,6 +286,8 @@ Karolinka	Karolinka
 Karviná city stop	Městská zastávka Karviná
 Kerbside loading bay	Nakládání u chodníku
 Kerbside parking	Parkování u chodníku
+Klatovy	Klatovy
+Klatovy station building	Výpravní budova Klatovy
 Kolovec stop with a "beran"	Kolovec s beranem
 Kolovec stop, plain	Kolovec bez berana
 Kolovec stop, updated	Inovovaný kolovec, nový IS
@@ -292,12 +310,14 @@ Large round station hall	Velká kruhová nádražní hala
 Large street signs	Velké směrové tabule
 Leaning timber hut	Bouda se šikmými stěnami
 Lednice	Lednice
+Left end	Levý konec
 Left low wing	Levé nízké křídlo
 Left side	Levá strana
 Letohrad	Letohrad
 Letter box	Poštovní schránka
 Letter box at the kerb	Poštovní schránka u chodníku
 Letňany	Letňany
+Lift tower	Výtahová věž
 Light	Světlý
 Light colour	Barva světla
 Light green	Světle zelená
@@ -314,6 +334,7 @@ Local line track 45 km/h	Trať pro lokální provoz 45 km/h
 Long and low	Dlouhá přízemní
 Long block	Dlouhý blok
 Long cargo dock	Dlouhý nákladní přístav
+Long green	Dlouhý zelený
 Look	Vzhled
 Look 1	Vzhled 1
 Look 2	Vzhled 2
@@ -468,8 +489,10 @@ Nádraží Veleslavín	Nádraží Veleslavín
 ODIS bus stop	Autobusová zastávka ODIS
 ODIS city stop	Městská zastávka ODIS
 Ochre	Okrová
+Ochre and white	Okrová a bílá
 Old	Staré
 Old asphalt	Starý asfalt
+Old brown brick	Staré hnědé cihly
 Old hall	Stará hala
 Old post office with a shop front	Stará pošta s výkladem
 Old shelter	Starý přístřešek
@@ -497,6 +520,7 @@ Opava východ station building	Výpravní budova Opava východ
 Open plastered	Otevřený omítnutý
 Open platform	Volné nástupiště
 Open shelter	Otevřený přístřešek
+Orange block	Oranžový blok
 Orange tiled ground	Oranžová dlažba
 Ornamental cast-iron stop	Označník s ozdobným litinovým rámem
 Ostrava střed station building	Výpravní budova Ostrava střed
@@ -511,6 +535,7 @@ Overhead conductor rail	Pevná trolej
 PID bus stop	Autobusová zastávka PID
 Paint	Nátěr
 Painted	Barevný
+Painted wall	Malovaná stěna
 Pakset style	Původní z paku
 Panel post	Panelový označník
 Pardubice city stop	Zastávka MHD Pardubice
@@ -534,6 +559,7 @@ Paving	Dlažba
 Pillars	Pilíře
 Plain block	Prostý patrový blok
 Plain pillars	Jednoduché pilíře
+Planted shelter	Osázený přístřešek
 Plastic cover	Plastový kryt
 Platform display	Nástupištní tabule
 Platform exit signal (P)	Odjezdové návěstidlo (P)
@@ -542,6 +568,13 @@ Platform with buildings	Nástupiště s budovami
 Plzeň Hlavní nádraží bus terminal	Terminál Plzeň, Hlavní nádraží
 Plzeň central bus station	Plzeň, Centrální autobusové nádraží
 Plzeň city stop	Zastávka MHD Plzeň
+Plzeň hl.n.	Plzeň hl.n.
+Plzeň hl.n. station building	Výpravní budova Plzeň hl.n.
+Plzeň tram stop	Tramvajová zastávka Plzeň
+Plzeň zastávka station building	Výpravní budova Plzeň zastávka
+Plzeň-Jižní Předměstí station building	Výpravní budova Plzeň-Jižní Předměstí
+Plzeň-Slovany	Plzeň-Slovany
+Plzeň-Slovany station building	Výpravní budova Plzeň-Slovany
 Poděbrady	Poděbrady
 Pole	Sloupek
 Policeman at a crossroads	Policista na křižovatce
@@ -594,6 +627,7 @@ Red metro entrance building (Yerkes)	Červená vstupní budova metra (Yerkes)
 Red stone block	Blok z červeného kamene
 Regional mail terminal	Regionální poštovní terminál
 Ribbed concrete	Žebrový beton
+Right end	Pravý konec
 Right low wing	Pravé nízké křídlo
 Right side	Pravá strana
 Rising bollards	Výsuvné sloupky
@@ -611,6 +645,8 @@ Road closed	Uzavírka
 Road depot	Silniční depo
 Road for motor vehicles end	Konec silnice pro motorová vozidla
 Road for motor vehicles start	Začátek silnice pro motorová vozidla
+Rokycany	Rokycany
+Rokycany station building	Výpravní budova Rokycany
 Rokytnice v Orlických horách	Rokytnice v Orlických horách
 Roof	Zastřešení
 Rotunda	Rotunda
@@ -715,6 +751,7 @@ Style	Provedení
 Surface	Povrch
 Suspended monorail	Visutá dráha
 Suspended monorail stop	Zastávka visuté dráhy
+Sušice station building	Výpravní budova Sušice
 Svitavy	Svitavy
 Svitavy bus station	Autobusové nádraží Svitavy
 Svoboda nad Úpou	Svoboda nad Úpou
@@ -728,6 +765,7 @@ TSK stop, new signs	Označník TSK, nový IS
 TSK stop, newer design	Označník TSK, nové provedení
 TSK stop, older design	Označník TSK, staré provedení
 Tarmac taxiway	Asfaltová pojezdová dráha
+Teal, corrugated sheet	Zelenomodrý, vlnitý plech
 Terminal of the 1950s	Terminál z 50. let
 Third rail	Přívodní kolejnice
 Three arms	Tři ramena
@@ -793,6 +831,7 @@ Uncovered	Bez krytu
 Underground maglev station	Podzemní stanice maglevu
 Underground metro station	Podzemní stanice metra
 Underground monorail station	Podzemní stanice jednokolejky
+University line	Trať k univerzitě
 Unnavigable river	Nesplavná řeka
 Unpainted	Bez barvy
 Unrepaired grey	Neopravená šedá
@@ -824,6 +863,7 @@ White light	Bílé světlo
 White lines	Bílé čáry
 White paint	Bílá
 White pole	Bílý sloupek
+White wing	Bílé křídlo
 Whole platform	Celé nástupiště
 Wing	Křídlo
 Wing bar lights	Boční příčková světla
@@ -842,6 +882,7 @@ Wooden masts	Dřevěné stožáry
 Wooden planks	Dřevěná prkna
 Wooden platform	Dřevěné nástupiště
 Wooden station building	Dřevěná nádražní budova
+Yellow gable	Žlutý štít
 Yellow hoop	Žlutá hůl
 Yellow house	Žlutý dům
 Yellow light	Žluté světlo
@@ -873,4 +914,6 @@ Zábřeh na Moravě	Zábřeh na Moravě
 Štěpánov	Štěpánov
 Šumperk	Šumperk
 Šumperk bus station	Autobusové nádraží Šumperk
+Železná Ruda centrum station building	Výpravní budova Železná Ruda centrum
+Železná Ruda město station building	Výpravní budova Železná Ruda město
 Židlochovice	Židlochovice
