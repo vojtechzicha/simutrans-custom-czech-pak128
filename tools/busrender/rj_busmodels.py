@@ -475,7 +475,7 @@ class IrizarPB(IrizarI8):
         k = self.row(z)
         if 10 <= k <= 12 and av < W2 - 0.35:
             return GLASS_HI if k == 12 else GLASS
-        if 2 <= k <= 5 and av > W2 - 0.26:
+        if 2 <= k <= 5 and (av > W2 - 0.26 or 0.36 < W2 - av < 0.45):   # the second strip is what the diagonal views sample
             return TAIL
         if k in (6, 7) and av < 0.70:
             return GRILLE if k == 7 else Sh(YEL)

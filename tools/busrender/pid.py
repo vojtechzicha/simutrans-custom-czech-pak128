@@ -170,6 +170,7 @@ PIrisbusCrossway = body("PIrisbusCrossway", M.IrisbusCrossway)
 PIrisbusCrosswayLE128 = body("PIrisbusCrosswayLE128", M.IrisbusCrosswayLE128)
 PSetra415 = body("PSetra415", CM.SetraS415LE)
 PSetra418 = body("PSetra418", CM.SetraS418LE)
+PSetra418.TAIL_W = 0.45           # the diagonal rear views sample the corner at about 0.40 m, as for the two below
 PSorCN12 = body("PSorCN12", O.OSorCN12)
 PSorCN123 = body("PSorCN123", M.SorCN)
 PSorCN105 = body("PSorCN105", O.OSorCN105)
@@ -345,6 +346,7 @@ PSetra515 = body("PSetra515", _SetraS515LE)
 PSetra510 = body("PSetra510", _SetraS510LE)
 PSetra419UL = body("PSetra419UL", _SetraS419UL)
 PIntegroL = body("PIntegroL", CM.MercedesIntegroL)
+PSetra419UL.TAIL_W = PIntegroL.TAIL_W = 0.45
 PCitywide2LE = body("PCitywide2LE", CM.ScaniaCitywide2LE)
 
 

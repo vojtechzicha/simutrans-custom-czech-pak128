@@ -383,6 +383,7 @@ class CrosswayPro12(CrosswayPro):
 # ====================================================================== Tourismo
 class Tourismo(Coach):
     """Mercedes-Benz Tourismo RHD coaches (common helpers)."""
+    TAIL_DIAG = (0.36, 0.45)       # the strip of the rear corner that the diagonal views sample, lamp too; no pixel of the straight view
     Z0 = 0.30
     wheel_r = 0.52
     arch_rows = 4
@@ -524,7 +525,7 @@ class Tourismo(Coach):
             return BLACK
         if 10 <= k <= 12 and av < W2 - 0.25:
             return GLASS_HI if k == 12 else GLASS
-        if 2 <= k <= 5 and av > W2 - 0.22:
+        if 2 <= k <= 5 and (av > W2 - 0.22 or self.TAIL_DIAG[0] < W2 - av < self.TAIL_DIAG[1]):
             return TAIL
         if 2 <= k <= 5 and 0.55 <= av < W2 - 0.35:
             return Sh(GRILLE) if k % 2 == 0 else Sh(GRILLE_DK)  # engine louvres
@@ -571,6 +572,7 @@ class Tourismo15(Tourismo):
     """Tourismo 15 RHD (2nd generation, 2014): 13.99 x 2.55 x 3.68 m, 3 axles
     (tag axle), front door + middle door; DPP #4AJ 7335: white with the large
     red DPP emblem over the rear quarter of both sides."""
+    TAIL_DIAG = (0.0, 0.0)
     real_len = 13.99
     axles = (2.62, 9.10, 10.45)
     DOOR_M = (6.10, 6.95)

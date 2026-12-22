@@ -391,7 +391,7 @@ Every box body with a `low()` takes the body shape `iredo_models.SHAPE`, and so 
 - 1 px roof pods, and the livery's own (white) roof;
 - the SOR rear as photographed (`SOR_REAR "photo"`): rear window under the roof cap, red marker lamps at its corners, a louvre line, tall lamp clusters, the plate, the bumper.
 
-A rear lamp narrower than about 0.30 m can fall between two pixels of the diagonal rear views and vanish there; on 2026-12-22 that was fixed on 33 sheets (`TAIL_W` of the coach bodies, `wtail` in praha_small.py). After adding a body, check that columns 0 and 2 of its sheet hold `FF211D` as column 1 does.
+A rear lamp narrower than about 0.45 m can fall between two pixels of the diagonal rear views and vanish there; on 2026-12-22 that was fixed on 42 sheets (`TAIL_W` of the coach bodies, `TAIL_DIAG` of the Tourismo, `wtail` in praha_small.py, `wlamp` in khk_small.py). After adding a body, check that columns 0 and 2 of its sheet hold `FF211D` as column 1 does.
 
 The owner turned down a raised body on bigger wheels with the rub strip (shape `raised`): the front wheel became a black block. The first draft (`low1`: grey roofs, a plain block rear) and the shape before 2026-10-22 (`orig`) also stay selectable. Use `odis.py --shape NAME [--out DIR]`, or set `iredo_models.SHAPE[0]` before running another driver. A body's `low()` returns its own rows (wall top, glazing, rear window) and can read the shape's common keys.
 

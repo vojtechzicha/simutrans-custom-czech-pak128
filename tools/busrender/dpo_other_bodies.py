@@ -245,7 +245,7 @@ class Ebn105(Veh):
         f = "rear"
         if z < 0.37:
             return K.MASK
-        if a > HW - 0.28 and inr(z, 0.95, 1.62):
+        if a > HW - 0.36 and inr(z, 0.95, 1.62):     # one pixel of the diagonal rear views
             return K.TAILL
         if z < 0.95:
             return sh(EBN_BLUE, f)

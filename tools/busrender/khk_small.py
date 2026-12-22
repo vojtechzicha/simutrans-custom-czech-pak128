@@ -934,12 +934,12 @@ class Van(Bus):
             return col(self.lv.bumper, "rear") if not isinstance(self.lv.bumper[0], int) else self.lv.bumper
         g0, g1 = self.sp.get("rear_glass", (1.55, 2.35))
         if rr == "van":
-            if a > HW - 0.18 and inr(z, 0.75, 1.55):
+            if a > HW - self.sp.get("wlamp", 0.18) and inr(z, 0.75, 1.55):
                 return TAILL
             if a < 0.04 and z < g1:
                 return FRAME
         else:
-            if a > HW - 0.16 and inr(z, 0.70, 1.45):
+            if a > HW - self.sp.get("wlamp", 0.16) and inr(z, 0.70, 1.45):
                 return TAILL
         if inr(z, g0, g1) and a < HW - 0.18:
             if self.lv.sticker and z >= g1 - 0.22:
@@ -957,7 +957,7 @@ class Van(Bus):
 # wide with a 2.82 m roof) as the high-roof van conversion: passenger door
 # right behind the cab, roof A/C pod at the front, LED display behind the top
 # of the windscreen (no roof display box), van rear doors.
-SPRINTER_CDS = mk(PS.SPRINTER, doors=[(1.45, 2.35)],
+SPRINTER_CDS = mk(PS.SPRINTER, wlamp=0.36, doors=[(1.45, 2.35)],
                   pods=[(1.05, 2.45, 0.20, 0.80, "ac")], led_screen=True,
                   glass=(0.85, 7.10))
 # Mercus Mercedes-Benz Sprinter (Fejfar Bus, MHD Jicin, 2019, 7H4 2992): the
@@ -985,7 +985,7 @@ STRATOS_L = dict(
 # 1-1 (behind the cab and a single leaf ahead of the rear axle), bus rear with the
 # big rear window, a small A/C dome at the rear of the roof (photo
 # seznam-autobusu 450844).
-FENIKS = mk(STRATOS_L, L=8.00, axles=[0.95, 5.65], doors=[(1.45, 2.35), (4.45, 5.15)],
+FENIKS = mk(STRATOS_L, wlamp=0.36, L=8.00, axles=[0.95, 5.65], doors=[(1.45, 2.35), (4.45, 5.15)],
             glass=(0.88, 7.80), pods=[(5.90, 7.10, 0.18, 0.70, "ac")])
 # Iveco Daily 50C13 minibus (L&Z Line, MHD Nova Paka, 2001, 9AT 4244): the
 # 1999-2006 Daily van with the raised roof, one folding door behind the cab,
