@@ -43,8 +43,8 @@ WHITE = (0xF2, 0xF2, 0xF0)
 DPMB_RED = (0xD8, 0x24, 0x1C)
 DPMP_RED = (0xD2, 0x1E, 0x2B)
 DPP_RED = (0xCF, 0x0B, 0x15)
-JMK_RED = (0xD4, 0x1F, 0x26)
-JMK_GREY = (0xA8, 0xAC, 0xB0)
+JMK_RED = (0xE1, 0x1B, 0x22)      # as idsjmk.py
+JMK_GREY = (0x9A, 0x98, 0x94)
 TESIN_YEL = (0xF0, 0xC0, 0x20)
 ARRIVA_BLUE = (0x1E, 0x9C, 0xD7)
 ARRIVA_ROOF = (0x2A, 0xA8, 0xE0)
@@ -133,8 +133,9 @@ town("t-dpp", [("sill", 1, DPP_RED), ("lower", 2, DPP_RED)], bumper=DPP_RED, fro
 # stripe under the windows, the red lower front (photo 440456)
 town("t-dpp-nosill", [("lower", 2, DPP_RED)], bumper=DPP_RED, front={2: DPP_RED, 1: DPP_RED})
 # IDS JMK (Brno BDS-BUS): red roof over the black glazing, white band, the
-# silver-grey lower body, green displays
-town("t-idsjmk", [("skirt", 2, JMK_GREY)], roof=JMK_RED, ac=WHITE, bumper=JMK_GREY, disp=LEDG)
+# metallic grey lower body, green displays (the paint of idsjmk.py, which
+# draws the regional buses)
+town("t-idsjmk", [("lower", 2, JMK_GREY)], roof=JMK_RED, ac=WHITE, bumper=JMK_GREY, disp=LEDG)
 # COMETT Tábor: white; the COMETT swoosh, black and orange, across the lower
 # front (photos of 25, 41)
 town("t-comett", front={3: lambda v: BLACK if v < 0 else COMETT_ORANGE})

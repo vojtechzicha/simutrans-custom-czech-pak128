@@ -14,19 +14,18 @@ display:
 # doors 1-2-0, about 45 seats / 95 total, Iveco Tector / Cursor about 194 kW;
 # built from 2004.
 # On Brno city line 74: BDS-BUS 7J1 5363 (IDS JMK scheme).
-# Livery: IDS JMK regional scheme: light grey roof with a red line along the
-# roof edges (the red cant rail down to the window tops and the red cap over
-# the windscreen; the roof reads grey from above, photos of the BDS-BUS MAN
-# 6J9 519x cars), a white A/C unit on the front roof section, black glazing band, white
-# band under the windows, dark belt line at the wheel-arch tops, silver-grey
-# lower body; front: white mask under the windscreen, grey bumper with the
-# lamps; green LED destination displays (seznam-autobusu photo of 7J1 5363,
-# 2025). The red and grey are the ones of the pak128_czr IDS JMK buses.
-# Sprite: original box-model render (vojtechzicha) on the common SOR base
-# (iredo_models.SHAPE low, the owner's pick of 2026-10-24): SorCN (the CN 12,3
-# body, like every CN 12 of the repo) in the IDS JMK livery, red roof edges
-# and windscreen cap, green LED displays; regenerate with
-# tools/busrender/sor_city.py.
+# Livery: IDS JMK regional scheme: red roof (the raised rear part too), its red
+# edge down to the window tops and the red cap over the windscreen, a white A/C
+# unit on the front roof section, black glazing band, white band under the
+# windows, dark belt line at the wheel-arch tops, metallic grey lower body;
+# front: white mask under the windscreen, grey bumper with the lamps; green LED
+# displays (seznam-autobusu photos of 7J1 5363, 2BN 8515, 2BN 8527). Until
+# 2026-12-22 the roof was drawn light grey after the BDS-BUS MANs, whose roof
+# has only a red edge strip; on the SORs and Crossways the whole roof is red.
+# The object serves the regional lines too (ČSAD Hodonín, ČSAD Tišnov, Tourbus).
+# Sprite: original box-model render (vojtechzicha): body and paint of
+# tools/busrender/idsjmk.py (JSorCN12, IdsJmk), the SorCN of iredo_models.py;
+# regenerate with tools/busrender/sor_city.py.
 
 vehicles:
   - id: "SOR_CN_12"
@@ -57,5 +56,5 @@ vehicles:
 
 liveries:
   - color: idsjmk
-    name_en: "IDS JMK white-grey · BDS-BUS"
-    name_cs: "IDS JMK bílo-šedá · BDS-BUS"
+    name_en: "IDS JMK white-grey, red roof · BDS-BUS, ČSAD Hodonín, ČSAD Tišnov, Tourbus"
+    name_cs: "IDS JMK bílo-šedá s červenou střechou · BDS-BUS, ČSAD Hodonín, ČSAD Tišnov, Tourbus"

@@ -9,9 +9,8 @@ A family is named by its path under vehicle-bus/ (brno/sor_cn_12) or by its
 folder name alone. Bodies keep the length scale of the IREDO families (12 m =
 8, about 9.5 m = 7). The PID cars take the liveries and roof bands of pid.py;
 the others are painted here:
-    idsjmk          IDS JMK (BDS-BUS, Brno line 74): white, the red cant rail
-                    over the windows, a dark belt line at the arch tops, a
-                    silver-grey lower body, grey bumpers, green LED displays
+    idsjmk          IDS JMK (BDS-BUS, Brno line 74): the paint and body of
+                    idsjmk.py, which serves the regional lines
     stenbus         Stenbus turquoise, a thin yellow line along the sides at
                     the arch tops, amber LED displays
     dpmb            DPMB white-red: the red lower third under a white strip,
@@ -42,11 +41,10 @@ import iredo_coachmodels as CM                                          # noqa: 
 import khk_town as K                                                    # noqa: E402
 import pid as P                                                         # noqa: E402  (registers pid-a / pid-b)
 import odis as O                                                        # noqa: E402
+import idsjmk as J                                                      # noqa: E402  (registers idsjmk)
 from rj_buses import row_for                                            # noqa: E402
 from rj_vrender import Sh                                               # noqa: E402
 
-GREY_LOW = (0xC6, 0xC6, 0xC4)      # IDS JMK silver-grey lower body (the pak128_czr IDS JMK grey)
-JMK_RED = (0xE1, 0x1B, 0x22)       # IDS JMK red
 BELT = (0x3A, 0x3C, 0x3F)          # dark belt line
 TURQ = (0x08, 0xAA, 0xAA)          # Stenbus turquoise (as the repainted VTPsim sheet)
 TURQ_ROOF = (0x14, 0xB4, 0xB4)
@@ -62,38 +60,6 @@ DPMP_AC = (0xE0, 0x40, 0x18)       # DPMP red roof A/C units
 
 
 # ====================================================================== liveries
-class IdsJmk(M.Livery):
-    """IDS JMK (BDS-BUS SOR CN 12 on Brno line 74): white, the red cant rail
-    over the windows (the red line along the roof edges), a white band under
-    the windows, a dark belt line at the arch tops, the silver-grey lower body
-    and grey bumpers, the white A/C pod, light grey roof"""
-    slug = "idsjmk"
-    sticker = False
-    cant = True
-    body = (0xEC, 0xEC, 0xEA)
-    roof = (0xD8, 0xD8, 0xD6)
-    ac = (0xEC, 0xEC, 0xEA)
-    seam = (0xB4, 0xB4, 0xB2)
-    bumper = GREY_LOW
-    BELT_ROW = 3
-
-    def side(self, bus, x, k, right):
-        band = bus.band_at(x)
-        if band and k >= band[1]:
-            return JMK_RED                               # the cant rail
-        if k == self.BELT_ROW:
-            return BELT
-        if k < self.BELT_ROW:
-            return GREY_LOW
-        return None
-
-    def front(self, bus, v, k):
-        return GREY_LOW if k <= 1 else None
-
-    def rear(self, bus, v, k):
-        return GREY_LOW if k < self.BELT_ROW else None
-
-
 class Stenbus(M.Livery):
     """Stenbus 1700 (Prague X221, 2026): turquoise all over, roof and front
     too, a thin yellow line low along both sides at the arch tops, none on the
@@ -244,7 +210,7 @@ class Dpmp(M.Livery):
         return Sh(tuple(c * 0.85 for c in DPMP_AC))
 
 
-for _lv in (IdsJmk, Stenbus, Dpmb, DppCity, Veolia, WhiteBelt, TransdevBelt, Krnov, Dpmp):
+for _lv in (Stenbus, Dpmb, DppCity, Veolia, WhiteBelt, TransdevBelt, Krnov, Dpmp):
     M.LIVERIES[_lv.slug] = _lv
 
 
@@ -255,21 +221,6 @@ class GreenLED(T.TownBus):
 
 class AmberLED(T.TownBus):
     DISP = M.LED
-
-
-class BrnoCN12(GreenLED, M.SorCN):
-    """SOR CN 12 (BDS-BUS, IDS JMK): drawn on the CN 12,3 body like every CN 12;
-    the red line along both roof edges and the red cap over the windscreen,
-    as the IDS JMK buses wear them"""
-    def roof(self, u, v):
-        if abs(v) > self.W2 - 0.30:
-            return JMK_RED
-        return super().roof(u, v)
-
-    def front_face(self, v, av, k, d):
-        if k >= self.R_TOP:
-            return Sh(JMK_RED)
-        return super().front_face(v, av, k, d)
 
 
 class StenbusCN95(AmberLED, M.SorCN95):
@@ -326,7 +277,7 @@ PSorBN85 = P.body("PSorBN85", M.SorBN85)
 
 # family (path under vehicle-bus/) -> [(livery file, body class, M.LIVERIES key)]
 FAMILIES = {
-    "brno/sor_cn_12": [("idsjmk", BrnoCN12, "idsjmk")],
+    "brno/sor_cn_12": [("idsjmk", J.JSorCN12, "idsjmk")],
     "praha/sor_cn_9_5": [("pidcervenomodrobila", P.PSorCN95, "pid-b"),
                          ("tyrkysovozluta", StenbusCN95, "stenbus")],
     "praha/sor_icn_9_5": [("pidsedocervena", PSorICN95, "pid-a")],
