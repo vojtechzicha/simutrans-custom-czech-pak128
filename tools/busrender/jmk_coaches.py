@@ -402,86 +402,6 @@ class JetlinerC(TourlinerSHDL):
         return (4.3, 5.9, 11.4) if right else (4.3, 5.9, 7.5, 11.4)
 
 
-class CitylinerFace:
-    """Neoplan Cityliner front: the windscreen in two storeys with a bar in body
-    colour between them, wide lamps drawn up the corners (photos 301775, 228762)"""
-    BAR = 9                        # the bar's row, on the front and along the cab
-
-    def front_face(self, v, av, k, d):
-        top = self.R_TOP
-        if k >= top:
-            return Sh(self.lv.roof)
-        if k > self.BAR:
-            if av > self.W2 - 0.07:
-                return Sh(self.lv.body)                   # the frame of the panorama screen
-            return BLACK if k == top - 1 else SCREEN
-        if k == self.BAR:
-            return Sh(self.lv.body)
-        if k >= 6:
-            if av > self.W2 - 0.07:
-                return BLACK
-            return SCREEN_HI if k == self.BAR - 1 else SCREEN
-        if k == 3 and av > self.W2 - 0.62:
-            return HEAD
-        if k == 1 and av < 0.28:
-            return PLATE
-        if d is not None:
-            return Sh(d)
-        if k == 2 and av < 0.45:
-            return Sh(CHROME)
-        return Sh(self.lv.body if k else self.lv.seam)
-
-
-class CitylinerHD(CitylinerFace, CM.CoachBus):
-    """Neoplan N 1216 HD Cityliner: 12.24 x 2.55 m, two axles, doors 1-1-0. The
-    passenger glazing is a storey higher than the cab: it runs over the driver's
-    window and the front door to the panorama screen (B0B 0BUS5)"""
-    real_len = 12.24
-    axles = (2.78, 8.85)
-    R_TOP = 14
-    R_BAND0 = 9
-    BAND = ((0.0, 12.24, 9, 14),)
-    DOORS = ((0.35, 1.20, "hf"), (7.15, 7.95, "hf"))
-    WRAP_K0 = 6
-    REAR_GLASS = (10, 12)
-    GLASS_HI_ROWS = 1
-    AC = (6.2, 8.8)
-    AC_H = 0.14
-    HATCHES = (3.6, 10.4)
-    ENGINE_GRILLE = False
-    CAB = 1.95                     # how far the cab glass reaches back
-
-    def deco(self, x, k, right):
-        if x < self.CAB:
-            if k == self.BAR:
-                return Sh(self.lv.body)
-            if 6 <= k < self.BAR and x < self.CAB - 0.30 * (self.BAR - 1 - k):
-                return SCREEN if x < 1.30 else BLACK
-        if not right and self.real_len - 0.95 <= x < self.real_len - 0.35 and 3 <= k < 7:
-            return Sh(GRILLE) if k % 2 else Sh(GRILLE_DK)
-        return None
-
-    def door(self, x, k):
-        if x < self.CAB:
-            if k >= self.BAR:
-                return None                               # the glazing passes over the front door
-            d0, d1, _ = self.DOORS[0]
-            if d0 <= x < d1 and k >= 6:
-                return BLACK if self.vline(x, d0) or x >= d1 - self.pw() else SCREEN
-        return super().door(x, k)
-
-    def roof(self, u, v):
-        return BLACK if 0.12 < self.X(u) < 1.30 else super().roof(u, v)
-
-    def pillars(self, right):
-        if right:
-            return (2.30, 4.30, 6.30, 8.60, 10.40)
-        return (2.30, 4.30, 6.30, 8.30, 10.30)
-
-    def seams(self, right):
-        return (4.3, 5.8, 10.6) if right else (4.3, 5.8, 7.2, 10.6)
-
-
 class LionsCoach12(R.LionsCoachL):
     """MAN RHC 444 Lion's Coach: the 12 m two-axle body, the raised cap over the front
     of the roof in body colour, louvres on both rear corners (B0B 0BUS2, photos
@@ -716,19 +636,6 @@ class TurquoiseMetallic(Paint):
     seam = (0x18, 0x78, 0x82)
 
 
-class BlueMetallic(Paint):
-    """blue metallic all over with the dark bobosped emblem on the front (B0B 0BUS5,
-    photos 301775, 228762)"""
-    slug = "jc-modra"
-    body = (0x42, 0x6C, 0xB8)
-    roof = (0x54, 0x80, 0xCA)
-    ac = (0x54, 0x80, 0xCA)
-    seam = (0x34, 0x58, 0x9A)
-
-    def front(self, bus, v, k):
-        return BLACK if k == 4 and abs(v) < 0.34 else None
-
-
 class AutokaremOrange(Paint):
     """Autokarem.cz orange all over, the black bobosped emblem low by the front door
     (B0B 0BUS2, photos 454807, 452613)"""
@@ -802,7 +709,7 @@ def av_between(v, a, b):
 
 
 for _lv in (ArrivaTurquoise, ArrivaExpress, White, TisnovLow, ZGroupGreen, CsadVsetin, Autoexpres,
-            TurquoiseMetallic, BlueMetallic, RetrobusYellow, RetrobusBlackRoof,
+            TurquoiseMetallic, RetrobusYellow, RetrobusBlackRoof,
             AutokaremOrange, BoboexpressRed, SilverMetallic):
     M.LIVERIES[_lv.slug] = _lv
 

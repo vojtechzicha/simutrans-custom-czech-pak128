@@ -15,8 +15,8 @@
 # stops and the pak128.cs station art; a building sets its own.
 #
 # Intro years: as generally given for Brno hl.n. (1905), Zvonařka (1988, 2021), Jírova
-# (1998), Nemocnice Bohunice (2022), Židlochovice (2019) and the country stations
-# (the opening of their line); the others are estimates.
+# (1998), Nemocnice Bohunice (2022), Židlochovice (2019) and Lednice (1901); the
+# others are estimates.
 #
 # Sprites are generated: python tools/gen_stops.py station-rail/brno-nadrazi
 #                        [--only SPRITE] [--preview DIR]

@@ -353,7 +353,7 @@ def zvonarka_side(tile, steel, soffit):
 
 
 def zvonarka(steel, chord, deck=(168, 162, 152)):
-    """ÚAN Zvonařka (Radúz Russ, 1984-88): the stands under a steel space
+    """ÚAN Zvonařka (Radúz Russ, 1980s): the stands under a steel space
     frame that carries a car park; concrete parapet panels round the deck. The
     renewal by Chybik + Kristof (2021) painted the steel light beige; before, it
     was rust brown on blue columns (photos UAN Zvonařka 010, 020, 030 and ÚAN

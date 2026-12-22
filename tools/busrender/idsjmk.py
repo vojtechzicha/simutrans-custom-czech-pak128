@@ -1004,7 +1004,6 @@ LIVERY = {
                    "ČSAD Vsetín bílá se zeleným a šedým pruhem"),
     "autoexpres": ("jc-autoexpres", "Autoexpres white-green", "Autoexpres bílo-zelená"),
     "tyrkysova": ("jc-tyrkysova", "turquoise metallic", "tyrkysová metalíza"),
-    "modrametaliza": ("jc-modra", "blue metallic", "modrá metalíza"),
     "retrobuszluta": ("jc-retrobus", "RETROBUS yellow", "RETROBUS žlutá"),
     "retrobuszlutocerna": ("jc-retrobus-cerna", "RETROBUS yellow, black roof", "RETROBUS žlutá s černou střechou"),
     "autokaremoranzova": ("jc-autokarem", "Autokarem.cz orange", "Autokarem.cz oranžová"),
@@ -1342,13 +1341,6 @@ FAMILIES = {
         "Brno - Zlín - Valašské Klobouky, plain white. No photo of it on the register; the body\n"
         "follows the two-axle Tourliner 4SD 4198 (photo 455860), its engine (338 kW) too.",
         coach(JC.TourlinerSHDL), role=COACH, intro=2019, power=338),
-    "idzk/cityliner_n1216_hd": fam(IDZK, "Cityliner_N1216_HD", "Neoplan Cityliner N 1216 HD",
-        "odis/magelys_pro_12_2m", [("modrametaliza", "BOBOSPED, Express Line")],
-        "Neoplan N 1216 HD Cityliner, 12.24 m, two axles: B0B 0BUS5 (2008) of BOBOSPED, since\n"
-        "August 2025 of Express Line, on line 802 Brno - Zlín - Valašské Klobouky (last recorded\n"
-        "20 November 2025), blue metallic (photos 301775, 228762). The register gives no engine;\n"
-        "324 kW is an assumption.",
-        coach(JC.CitylinerHD), role=COACH, intro=2008, power=324),
     "idzk/jetliner_c": fam(IDZK, "Jetliner_C", "Neoplan Jetliner C", "odis/magelys_pro_12_2m",
         [("cervena", "BOBOSPED", "boboexpress")],
         "Neoplan Jetliner C, 13.1 m, two axles, doors 1-1-0: BOBOSPED B0B 0BUS3 (2016, ex Slovak\n"

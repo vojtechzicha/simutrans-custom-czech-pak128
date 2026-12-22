@@ -78,8 +78,7 @@ def hln_wing(rot, snow):
 
 
 def hln_hall(rot, snow):
-    """Brno hl.n., the entrance pavilion of 1905 (Josef Nebehosteny, Josef
-    Oehm): a tall white Art Nouveau block with three high windows between paired
+    """Brno hl.n., the Art Nouveau entrance pavilion of the rebuilding of 1902-1905: a tall white Art Nouveau block with three high windows between paired
     columns, an attic with a balustrade, the dark mansard with its iron cresting
     and corner figures, the glass awning over the doors, and the clock tower on
     its left (photos průčelí hlavní budovy, main facade of station concours)"""
@@ -402,7 +401,7 @@ def inter_y(fn, y0, y1):
 
 
 def boskovice(rot, snow):
-    """Boskovice: the low grey country station of 1908: a gabled house at each
+    """Boskovice: the low grey country station (its year is an estimate): a gabled house at each
     end, the long middle between them with a veranda on green posts towards the
     platform, brown tiles with green barge boards, the BOSKOVICE boards
     (photos nádraží stav říjen 2024, Železniční stanice Boskovice)"""

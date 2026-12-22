@@ -300,7 +300,7 @@ ComfortJet coaches are CZR art ported 1:1.
   `VZ-IDSOK-bus.pak` (Olomoucký: Irizar i6S, MAN Lion's Coach L, Iveco Magelys PRO 12,8M,
   Irisbus Evadys H 12M), `VZ-IDZK-bus.pak` (Zlínský:
   Iveco Evadys 13M, Mercedes-Benz Tourismo RH, Setra S 415 GT-HD, MAN Lion's Coach and Lion's Coach L,
-  Neoplan Tourliner, Cityliner and Jetliner C), and in
+  Neoplan Tourliner and Jetliner C), and in
   `VZ-IDSJMK-bus.pak` the Irisbus Evadys H and Crossway, VDL Futura2 and Peugeot Expert;
   STUDENT AGENCY's Mercedes-Benz Sprinter Tourer is in `VZ-RegioJet-bus.pak`.
 - **Other city (MHD) fleets** — the active September 2026 rosters of 16 more
