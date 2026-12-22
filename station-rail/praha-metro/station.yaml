@@ -14,6 +14,10 @@
 # track, north of an east-west one), so the two platforms meet between the
 # tracks. Checked both ways in the fork's harness with a 5-car 81-71M.
 #
+# Rajská zahrada and Černý Most are not here any more (removed on 2026-12-22 at the owner's
+# request, no save used them): built over old stops both halves came out facing the same way.
+# Use their -L / -P pairs in ../praha-metro-podzemni, drawn from the same models of metro.py.
+#
 # Sprites are generated: python tools/gen_stops.py station-rail/praha-metro
 #                        [--only SPRITE] [--preview DIR]
 
@@ -34,14 +38,6 @@ objects:
     card: {name: "Metro Střížkov", place: "Praha"}
     fields: {level: 8, enables_pax: 1, intro_year: 2008}
 
-  - id: Metro-RajskaZahrada
-    sprite: rajska_zahrada
-    generate: {model: rajska_zahrada, stretch: 1.2}
-    name_en: "Metro station Rajská zahrada (blue glass vault, side platforms)"
-    name_cs: "Stanice metra Rajská zahrada (modrá skleněná klenba, boční nástupiště)"
-    card: {name: "Metro Rajská zahrada", place: "Praha"}
-    fields: {level: 8, enables_pax: 1, intro_year: 1998}
-
   - id: Metro-NemocniceMotol
     sprite: nemocnice_motol
     generate: {model: nemocnice_motol}
@@ -49,14 +45,6 @@ objects:
     name_cs: "Stanice metra Nemocnice Motol (skleněná klenba, boční nástupiště)"
     card: {name: "Metro Nemocnice Motol", place: "Praha"}
     fields: {level: 8, enables_pax: 1, intro_year: 2015}
-
-  - id: Metro-CernyMost
-    sprite: cerny_most
-    generate: {model: cerny_most, stretch: 1.5}
-    name_en: "Metro station Černý Most (closed hall, side platforms)"
-    name_cs: "Stanice metra Černý Most (uzavřená hala, boční nástupiště)"
-    card: {name: "Metro Černý Most", place: "Praha"}
-    fields: {level: 8, enables_pax: 1, intro_year: 1998}
 
   - id: Metro-Luka
     sprite: luka
