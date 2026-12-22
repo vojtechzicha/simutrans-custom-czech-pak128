@@ -1688,11 +1688,12 @@ FAMILIES = {
                "in a palette of zlk.py; regenerate with tools/busrender/idsjmk.py."),
     "idzk/crossway_le_line_12m": fam(IDZK, "Crossway_LE_Line_12M", "Iveco Crossway LE LINE 12M",
         "pid/crossway_le_line_12m",
-        [("tqmzluta", "TQM - holding"), ("rvskremovomodra", "ARRIVA autobusy")],
+        [("tqmzluta", "TQM - holding"), ("rvskremovomodra", "ARRIVA autobusy"), ("arrivatyrkysova", "ARRIVA autobusy")],
         "Iveco Crossway LE LINE 12M low-entry interurban: 42 of TQM - holding (Valašské Meziříčí,\n"
         "Rožnov) in the operator's yellow with the red and blue stripe (1TX 9346, /vuz/95950, doors\n"
         "1-2-0) and ARRIVA autobusy 6E0 6513 (Zlín, line 250) still in the cream-blue of RVS\n"
-        "(/vuz/65799). The white ones are the VZ-IREDO object, Z-Group's graphic the VZ-ODIS one.",
+        "(/vuz/65799); ARRIVA's 2TU 0870 (line 160, /vuz/53228) in the old turquoise-cream. The white\n"
+        "ones are the VZ-IREDO object, Z-Group's graphic the VZ-ODIS one.",
         coach(Z.TqmLE12)),
     "idzk/crossway_le_line_14_5m": fam(IDZK, "Crossway_LE_Line_14_5M", "Iveco Crossway LE LINE 14,5M",
         "pid/crossway_le_line_14_5m", [("tqmzluta", "TQM - holding")],

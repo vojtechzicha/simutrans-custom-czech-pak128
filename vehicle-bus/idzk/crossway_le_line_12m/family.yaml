@@ -16,7 +16,8 @@ display:
 # Iveco Crossway LE LINE 12M low-entry interurban: 42 of TQM - holding (Valašské Meziříčí,
 # Rožnov) in the operator's yellow with the red and blue stripe (1TX 9346, /vuz/95950, doors
 # 1-2-0) and ARRIVA autobusy 6E0 6513 (Zlín, line 250) still in the cream-blue of RVS
-# (/vuz/65799). The white ones are the VZ-IREDO object, Z-Group's graphic the VZ-ODIS one.
+# (/vuz/65799); ARRIVA's 2TU 0870 (line 160, /vuz/53228) in the old turquoise-cream. The white
+# ones are the VZ-IREDO object, Z-Group's graphic the VZ-ODIS one.
 # Sprite: original box-model render (vojtechzicha), body CrosswayLELineOne of
 # tools/busrender/zlk.py; regenerate with tools/busrender/idsjmk.py.
 # Figures as vehicle-bus/pid/crossway_le_line_12m.
@@ -56,3 +57,6 @@ liveries:
   - color: rvskremovomodra
     name_en: "RVS cream-blue · ARRIVA autobusy"
     name_cs: "RVS krémovo-modrá · ARRIVA autobusy"
+  - color: arrivatyrkysova
+    name_en: "turquoise-cream · ARRIVA autobusy"
+    name_cs: "tyrkysovo-krémová · ARRIVA autobusy"
