@@ -17,10 +17,10 @@ display:
 # Zlín-Otrokovice: 6 cars, doors 2-2-2, 217 (2014) with the Kirsch diesel
 # generator (register, photo 406675); engine_type diesel, so it can leave the
 # wire like the other VZ generator trolleybuses. 216, 219 and 220 carry adverts.
-# Payload 95 is an assumption (the register gives none). Sprite: original
-# box-model render (vojtechzicha): the dpmhk.py Citelis body with the traction
-# fairing and poles in the DSZO palette painted by tools/busrender/sor_town.py;
-# regenerate with it.
+# The register gives no capacity: 66 as the other generator trolleybuses (DPMHK
+# 30TrDG, MDPO 26TrDG). Sprite: original box-model render (vojtechzicha): the
+# dpmhk.py Citelis body with the traction fairing and poles in the DSZO palette
+# painted by tools/busrender/sor_town.py; regenerate with it.
 
 vehicles:
   - id: "24Tr"
@@ -31,7 +31,7 @@ vehicles:
     next: []
     fields:
       cost: 1000000
-      payload: 95
+      payload: 66
       speed: 65
       weight: 13
       runningcost: 20
