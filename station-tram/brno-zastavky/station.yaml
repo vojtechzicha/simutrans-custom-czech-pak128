@@ -2,7 +2,10 @@
 # platforms, built like the Barrandov stops: the second track's stop on the first
 # one's near side (east or south). Výstaviště-Tower is one tile of the
 # Výstaviště platforms, with the dispatcher's cabin; use it once.
-# Every stop exists twice: with Brno's plain post and, as -LED, with the departure
+# The stops from Mendlovo náměstí on (tools/stoprender/brno_own.py, 2026-12-28) are pairs with 8 layouts: -L the far platform
+# (north or west of the track), -P the near one; their post is the one their real stop has. Mendlovo náměstí, Železniční and Tylova
+# keep to the kerb, their tracks lie in a road.
+# Of the first five every stop exists twice: with Brno's plain post and, as -LED, with the departure
 # board on top of it, which about half of the real tram stops have.
 #
 # stretch: heights drawn this many times the vehicles' 4 px/m, like the Prague
@@ -74,7 +77,7 @@ objects:
     generate: {model: brno_vystaviste}
     name_en: "Výstaviště - hlavní vstup"
     name_cs: "Výstaviště - hlavní vstup"
-    card: {name: "Výstaviště, main entrance", place: "Brno", Look: "With a shelter", Sign: "Post only"}
+    card: {name: "Výstaviště, main entrance", place: "Brno", Look: "Open platform", Sign: "Post only"}
     fields: {level: 3, enables_pax: 1, intro_year: 1956}
 
   - id: Tram-Vystaviste-LED
@@ -82,7 +85,7 @@ objects:
     generate: {model: brno_vystaviste_led}
     name_en: "Výstaviště - hlavní vstup, departure board"
     name_cs: "Výstaviště - hlavní vstup, tabule odjezdů"
-    card: {name: "Výstaviště, main entrance", place: "Brno", Look: "With a shelter", Sign: "With a departure board"}
+    card: {name: "Výstaviště, main entrance", place: "Brno", Look: "Open platform", Sign: "With a departure board"}
     fields: {level: 3, enables_pax: 1, intro_year: 1956}
 
   - id: Tram-Vystaviste-Tower
@@ -92,3 +95,163 @@ objects:
     name_cs: "Výstaviště - hlavní vstup, dispečerská věž"
     card: {name: "Výstaviště, main entrance", place: "Brno", Look: "With the cabin", Sign: "Post only"}
     fields: {level: 3, enables_pax: 1, intro_year: 1956}
+
+  - id: Tram-Vystaviste-Shelter
+    sprite: vystaviste-shelter
+    generate: {model: brno_vystaviste_shelter}
+    name_en: "Výstaviště - hlavní vstup, black shelter"
+    name_cs: "Výstaviště - hlavní vstup, černý přístřešek"
+    card: {name: "Výstaviště, main entrance", place: "Brno", Look: "Black shelter", Sign: "Post only"}
+    fields: {level: 4, enables_pax: 1, intro_year: 2019}
+
+  - id: Tram-Vystaviste-Shelter-LED
+    sprite: vystaviste-shelter-led
+    generate: {model: brno_vystaviste_shelter_led}
+    name_en: "Výstaviště - hlavní vstup, black shelter, departure board"
+    name_cs: "Výstaviště - hlavní vstup, černý přístřešek, tabule odjezdů"
+    card: {name: "Výstaviště, main entrance", place: "Brno", Look: "Black shelter", Sign: "With a departure board"}
+    fields: {level: 4, enables_pax: 1, intro_year: 2019}
+
+  - id: Tram-Mendlovo-L
+    sprite: mendlovo-l
+    layouts: 8
+    generate: {model: brno_mendlovo_tram, side: L}
+    name_en: "Mendlovo náměstí (white slab roofs, red masts), left side"
+    name_cs: "Mendlovo náměstí (bílé deskové stříšky, červené stožáry), vlevo"
+    card: {name: "Mendlovo náměstí", place: "Brno", Side: "Left side"}
+    fields: {level: 4, enables_pax: 1, intro_year: 2022}
+
+  - id: Tram-Mendlovo-P
+    sprite: mendlovo-p
+    layouts: 8
+    generate: {model: brno_mendlovo_tram, side: P}
+    name_en: "Mendlovo náměstí (white slab roofs, red masts), right side"
+    name_cs: "Mendlovo náměstí (bílé deskové stříšky, červené stožáry), vpravo"
+    card: {name: "Mendlovo náměstí", place: "Brno", Side: "Right side"}
+    fields: {level: 4, enables_pax: 1, intro_year: 2022}
+
+  - id: Tram-Zeleznicni-L
+    sprite: zeleznicni-l
+    layouts: 8
+    generate: {model: brno_zeleznicni, side: L}
+    name_en: "Železniční (long steel and glass canopy), left side"
+    name_cs: "Železniční (dlouhé zastřešení z oceli a skla), vlevo"
+    card: {name: "Železniční", place: "Brno", Side: "Left side"}
+    fields: {level: 4, enables_pax: 1, intro_year: 2021}
+
+  - id: Tram-Zeleznicni-P
+    sprite: zeleznicni-p
+    layouts: 8
+    generate: {model: brno_zeleznicni, side: P}
+    name_en: "Železniční (long steel and glass canopy), right side"
+    name_cs: "Železniční (dlouhé zastřešení z oceli a skla), vpravo"
+    card: {name: "Železniční", place: "Brno", Side: "Right side"}
+    fields: {level: 4, enables_pax: 1, intro_year: 2021}
+
+  - id: Tram-Tylova-L
+    sprite: tylova-l
+    layouts: 8
+    generate: {model: brno_tylova, side: L}
+    name_en: "Tylova (steep dark red roof), left side"
+    name_cs: "Tylova (strmá tmavě červená střecha), vlevo"
+    card: {name: "Tylova", place: "Brno", Side: "Left side"}
+    fields: {level: 4, enables_pax: 1, intro_year: 1995}
+
+  - id: Tram-Tylova-P
+    sprite: tylova-p
+    layouts: 8
+    generate: {model: brno_tylova, side: P}
+    name_en: "Tylova (steep dark red roof), right side"
+    name_cs: "Tylova (strmá tmavě červená střecha), vpravo"
+    card: {name: "Tylova", place: "Brno", Side: "Right side"}
+    fields: {level: 4, enables_pax: 1, intro_year: 1995}
+
+  - id: Tram-ModriceSmycka-L
+    sprite: modrice-l
+    layouts: 8
+    generate: {model: brno_modrice, side: L}
+    name_en: "Modřice, smyčka (curved roof on Y columns), left side"
+    name_cs: "Modřice, smyčka (oblá střecha na sloupech do Y), vlevo"
+    card: {name: "Modřice loop", place: "Brno", Side: "Left side"}
+    fields: {level: 4, enables_pax: 1, intro_year: 2005}
+
+  - id: Tram-ModriceSmycka-P
+    sprite: modrice-p
+    layouts: 8
+    generate: {model: brno_modrice, side: P}
+    name_en: "Modřice, smyčka (curved roof on Y columns), right side"
+    name_cs: "Modřice, smyčka (oblá střecha na sloupech do Y), vpravo"
+    card: {name: "Modřice loop", place: "Brno", Side: "Right side"}
+    fields: {level: 4, enables_pax: 1, intro_year: 2005}
+
+  - id: Tram-Babicka-L
+    sprite: babicka-l
+    layouts: 8
+    generate: {model: brno_babicka, side: L}
+    name_en: "Obřany, Babická (white pavilion with an orange edge), left side"
+    name_cs: "Obřany, Babická (bílý pavilon s oranžovou hranou), vlevo"
+    card: {name: "Obřany, Babická", place: "Brno", Side: "Left side"}
+    fields: {level: 4, enables_pax: 1, intro_year: 2010}
+
+  - id: Tram-Babicka-P
+    sprite: babicka-p
+    layouts: 8
+    generate: {model: brno_babicka, side: P}
+    name_en: "Obřany, Babická (white pavilion with an orange edge), right side"
+    name_cs: "Obřany, Babická (bílý pavilon s oranžovou hranou), vpravo"
+    card: {name: "Obřany, Babická", place: "Brno", Side: "Right side"}
+    fields: {level: 4, enables_pax: 1, intro_year: 2010}
+
+  - id: Tram-StefanikovaCtvrt-L
+    sprite: stefanikova-l
+    layouts: 8
+    generate: {model: brno_stefanikova, side: L}
+    name_en: "Štefánikova čtvrť (dark grey pavilion with an orange band), left side"
+    name_cs: "Štefánikova čtvrť (tmavě šedý pavilon s oranžovým pruhem), vlevo"
+    card: {name: "Štefánikova čtvrť", place: "Brno", Side: "Left side"}
+    fields: {level: 4, enables_pax: 1, intro_year: 2010}
+
+  - id: Tram-StefanikovaCtvrt-P
+    sprite: stefanikova-p
+    layouts: 8
+    generate: {model: brno_stefanikova, side: P}
+    name_en: "Štefánikova čtvrť (dark grey pavilion with an orange band), right side"
+    name_cs: "Štefánikova čtvrť (tmavě šedý pavilon s oranžovým pruhem), vpravo"
+    card: {name: "Štefánikova čtvrť", place: "Brno", Side: "Right side"}
+    fields: {level: 4, enables_pax: 1, intro_year: 2010}
+
+  - id: Tram-CertovaRokle-L
+    sprite: certova-rokle-l
+    layouts: 8
+    generate: {model: brno_certova_rokle, side: L}
+    name_en: "Lesná, Čertova rokle (long pavilion with a painted wall), left side"
+    name_cs: "Lesná, Čertova rokle (dlouhý pavilon s malovanou stěnou), vlevo"
+    card: {name: "Lesná, Čertova rokle", place: "Brno", Side: "Left side"}
+    fields: {level: 4, enables_pax: 1, intro_year: 1970}
+
+  - id: Tram-CertovaRokle-P
+    sprite: certova-rokle-p
+    layouts: 8
+    generate: {model: brno_certova_rokle, side: P}
+    name_en: "Lesná, Čertova rokle (long pavilion with a painted wall), right side"
+    name_cs: "Lesná, Čertova rokle (dlouhý pavilon s malovanou stěnou), vpravo"
+    card: {name: "Lesná, Čertova rokle", place: "Brno", Side: "Right side"}
+    fields: {level: 4, enables_pax: 1, intro_year: 1970}
+
+  - id: Tram-Pisarky-L
+    sprite: pisarky-l
+    layouts: 8
+    generate: {model: brno_pisarky, side: L}
+    name_en: "Pisárky (under the road bridge, blue columns), left side"
+    name_cs: "Pisárky (pod silničním mostem, modré sloupy), vlevo"
+    card: {name: "Pisárky", place: "Brno", Side: "Left side"}
+    fields: {level: 4, enables_pax: 1, intro_year: 1998}
+
+  - id: Tram-Pisarky-P
+    sprite: pisarky-p
+    layouts: 8
+    generate: {model: brno_pisarky, side: P}
+    name_en: "Pisárky (under the road bridge, blue columns), right side"
+    name_cs: "Pisárky (pod silničním mostem, modré sloupy), vpravo"
+    card: {name: "Pisárky", place: "Brno", Side: "Right side"}
+    fields: {level: 4, enables_pax: 1, intro_year: 1998}

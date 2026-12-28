@@ -45,6 +45,7 @@ import tram  # noqa: E402
 import rail  # noqa: E402
 import brno  # noqa: E402
 import brno_city  # noqa: E402
+import brno_own  # noqa: E402
 import olk  # noqa: E402
 import pak  # noqa: E402
 import pak_road  # noqa: E402
@@ -77,7 +78,7 @@ import stations_stc  # noqa: E402
 import stations_praha  # noqa: E402
 import stations_vys  # noqa: E402
 
-MODELS = {**metro.MODELS, **metro_ug.MODELS, **bus.MODELS, **tram.MODELS, **rail.MODELS, **brno.MODELS, **brno_city.MODELS, **olk.MODELS, **pak.MODELS, **pak_road.MODELS, **iredo_road.MODELS, **regular.MODELS, **low.MODELS, **hkk.MODELS, **zlk_st.MODELS, **stc.MODELS, **plk_road.MODELS, **plk_bus.MODELS, **zlk_road.MODELS, **vys_road.MODELS, **vys.MODELS, **msk_tram.MODELS, **msk.MODELS, **plk_rail.MODELS, **plk_tram.MODELS}
+MODELS = {**metro.MODELS, **metro_ug.MODELS, **bus.MODELS, **tram.MODELS, **rail.MODELS, **brno.MODELS, **brno_city.MODELS, **brno_own.MODELS, **olk.MODELS, **pak.MODELS, **pak_road.MODELS, **iredo_road.MODELS, **regular.MODELS, **low.MODELS, **hkk.MODELS, **zlk_st.MODELS, **stc.MODELS, **plk_road.MODELS, **plk_bus.MODELS, **zlk_road.MODELS, **vys_road.MODELS, **vys.MODELS, **msk_tram.MODELS, **msk.MODELS, **plk_rail.MODELS, **plk_tram.MODELS}
 BUILDINGS = {**stations.MODELS, **stations_olk.MODELS, **stations_pak.MODELS, **stations_regular.MODELS, **stations_hkk.MODELS, **stations_zlk.MODELS, **stations_stc.MODELS, **stations_praha.MODELS, **stations_msk.MODELS, **stations_plk.MODELS, **stations_vys.MODELS}
 TILE = core.TILE
 KEY = core.KEY

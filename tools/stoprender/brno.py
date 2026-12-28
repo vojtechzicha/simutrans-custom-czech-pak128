@@ -239,9 +239,34 @@ def stranska_skala(tile):
     return S + ids_sign(tile)
 
 
-def vystaviste(tower):
+def portal_shelter(tile, b0, b1):
+    """the black shelter of Výstaviště: a small glass one under a flat black roof, and at one end a black portal frame as high as a door again (photos on the stop's card, May 2025 and 2026)"""
+    a0, a1 = ends(tile, 0.02)
+    if not (a0 <= b0 - 0.02 and b1 + 0.02 <= a1):
+        return []
+    sp, blk, z = side(tile), (40, 42, 46), tram.PLAT_Z
+    c0, c1 = 0.062, 0.190
+
+    def bx(lo, hi, col=blk, glass=0.0):
+        return Solid(lambda p: sd_box(p, lo, hi), col, sp, glass, None, False)
+    S = [bx((b0, c0, 10.4), (b1, c1, 11.5)), bx((b0, c0 + 0.004, z + 0.6), (b1, c0 + 0.008, 10.4), (196, 212, 214), 0.55), bx((b0, c0 + 0.002, 5.6), (b1, c0 + 0.010, 6.1), (206, 70, 62)),
+         bx((b1 - 0.006, c0, z + 0.6), (b1 - 0.002, c1 - 0.03, 10.4), (196, 212, 214), 0.55), bx((b0 + 0.06, c0 + 0.024, 3.2), (b1 - 0.05, c0 + 0.056, 3.9), (150, 100, 64))]
+    for a in (b0 + 0.10, (b0 + b1) / 2 + 0.05, b1 - 0.006):
+        S.append(bx((a - 0.005, c0, z), (a + 0.005, c0 + 0.010, 10.4)))
+    S.append(bx((b1 - 0.011, c1 - 0.012, z), (b1 - 0.001, c1 - 0.002, 10.4)))
+    # the portal
+    for c in (c0 - 0.022, c1 + 0.006):
+        S.append(bx((b0 - 0.014, c, z), (b0 + 0.014, c + 0.022, 15.6)))
+    S.append(bx((b0 - 0.014, c0 - 0.022, 14.0), (b0 + 0.014, c1 + 0.028, 15.8)))
+    for s in S:
+        s.nocut = True
+    return S
+
+
+def vystaviste(tower, shelter=False):
     """Výstaviště - hlavní vstup: the long pale concrete platforms before the
-    trade fair with grey railings and mushroom lamps; tower: the round
+    trade fair with grey railings and mushroom lamps; shelter: the black one in its
+    portal frame; tower: beside it the round
     dispatcher's cabin on its concrete stem with the steel stairs (photo
     Dispečink na zastávce tramvají Výstaviště)"""
     conc, steel = (206, 208, 206), (150, 156, 160)
@@ -254,8 +279,11 @@ def vystaviste(tower):
             S.append(Solid(lambda p, z=z: sd_box(p, (a0, 0.006, z - 0.25), (a1, 0.014, z + 0.25)), steel, part=sp, snow=False))
         for ar in every(tile, 1 / 6):
             S.append(Solid(lambda p, ar=ar: sd_box(p, (ar - 0.005, 0.004, 0), (ar + 0.005, 0.016, 4.9)), steel, part=sp, snow=False))
-        if tower and a0 <= 0.4 and 0.75 <= a1:
-            ta, tc = 0.52, 0.17
+        if shelter:
+            S += portal_shelter(tile, 0.30, 0.68)
+        if tower and a0 <= 0.14 and 0.86 <= a1:
+            ta, tc = 0.74, 0.17
+            S += portal_shelter(tile, 0.16, 0.50)
             S.append(Solid(lambda p: sd_cyl_z(p, ta, tc, 0.030, 0, 9.0), conc, part=sp))
             S.append(Solid(lambda p: sd_cyl_z(p, ta, tc, 0.052, 8.2, 9.6), conc, part=sp))
 
@@ -268,12 +296,12 @@ def vystaviste(tower):
             S.append(Solid(lambda p: sd_cyl_z(p, ta, tc, 0.098, 9.6, 17.6), mat=cabin, part=sp))
             S.append(Solid(lambda p: sd_cyl_z(p, ta, tc, 0.118, 17.6, 18.7), (168, 176, 172), part=sp))
             for dc in (0.10, 0.145):
-                S.append(Solid(lambda p, dc=dc: sd_capsule(p, (0.90, dc + 0.02, tram.PLAT_Z), (0.61, dc + 0.02, 10.0), 0.4), steel, part=sp,
+                S.append(Solid(lambda p, dc=dc: sd_capsule(p, (0.98, dc + 0.02, tram.PLAT_Z), (0.83, dc + 0.02, 10.0), 0.4), steel, part=sp,
                                snow=False))
             for k in range(7):
                 t = (k + 0.5) / 7
-                S.append(Solid(lambda p, t=t: sd_box(p, (0.90 - 0.29 * t - 0.012, 0.12, tram.PLAT_Z + 8.6 * t),
-                                                     (0.90 - 0.29 * t + 0.012, 0.165, tram.PLAT_Z + 8.6 * t + 0.4)), steel, part=sp))
+                S.append(Solid(lambda p, t=t: sd_box(p, (0.98 - 0.15 * t - 0.012, 0.12, tram.PLAT_Z + 8.6 * t),
+                                                     (0.98 - 0.15 * t + 0.012, 0.165, tram.PLAT_Z + 8.6 * t + 0.4)), steel, part=sp))
         else:
             S += rail.lamps(tile, steel, rail.LED, "mushroom", at=(0.6,), h=14.0)
         return S + ids_sign(tile, short=False)
@@ -484,6 +512,7 @@ MODELS = {
     "brno_stranska_skala": stranska_skala,
     "brno_vystaviste": vystaviste(False),
     "brno_vystaviste_tower": vystaviste(True),
+    "brno_vystaviste_shelter": vystaviste(False, True),
     "brno_zvonarka": zvonarka((222, 214, 198), (214, 206, 190)),
     "brno_zvonarka_1988": zvonarka((84, 128, 178), (142, 86, 54)),
     "jmk_hodonin_bus": hodonin,
@@ -494,5 +523,5 @@ MODELS = {
 MODELS["jmk_zidlochovice"].island = True
 for _k in ("brno_zvonarka", "brno_zvonarka_1988"):
     MODELS[_k] = signs.signed(MODELS[_k], "brno", both=True)
-for _k in ("brno_bohunice", "brno_jirova", "brno_stranska_skala", "brno_vystaviste"):
+for _k in ("brno_bohunice", "brno_jirova", "brno_stranska_skala", "brno_vystaviste", "brno_vystaviste_shelter"):
     MODELS[_k + "_led"] = signs.renamed(MODELS[_k], {"brno_tram": "brno_tram_led"})        # with the LED board on the post

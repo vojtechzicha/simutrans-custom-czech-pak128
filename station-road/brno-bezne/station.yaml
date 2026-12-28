@@ -2,6 +2,8 @@
 # stops_brno.md: 246 stops looked at on street views).
 # -L is the far kerb (north or west of the road), -P the near one, -BS has the shelter on the far kerb and the sign alone on the other.
 #
+# Mendlovo náměstí has a look of its own (tools/stoprender/brno_own.py).
+#
 # Intro years are estimates: today's post is on photographs since 2016.
 #
 # Sprites are generated: python tools/gen_stops.py station-road/brno-bezne [--only SPRITE] [--preview DIR]
@@ -254,3 +256,30 @@ objects:
     name_cs: "Zastávka MHD Brno, starší otevřený ocelový přístřešek, obě strany"
     card: {name: "Brno city stop", place: "Brno", Side: "Both sides", Shelter: "Open steel frame"}
     fields: {level: 4, enables_pax: 1, intro_year: 1985}
+
+  - id: Stop-Mendlovo-L
+    sprite: mendlovo-l
+    layouts: 8
+    generate: {model: brno_mendlovo_road, side: L}
+    name_en: "Mendlovo náměstí, bus stop (white slab roofs, red masts), left side"
+    name_cs: "Mendlovo náměstí, zastávka autobusů (bílé deskové stříšky, červené stožáry), vlevo"
+    card: {name: "Mendlovo náměstí, bus stop", place: "Brno", Side: "Left side"}
+    fields: {level: 4, enables_pax: 1, intro_year: 2022}
+
+  - id: Stop-Mendlovo-P
+    sprite: mendlovo-p
+    layouts: 8
+    generate: {model: brno_mendlovo_road, side: P}
+    name_en: "Mendlovo náměstí, bus stop (white slab roofs, red masts), right side"
+    name_cs: "Mendlovo náměstí, zastávka autobusů (bílé deskové stříšky, červené stožáry), vpravo"
+    card: {name: "Mendlovo náměstí, bus stop", place: "Brno", Side: "Right side"}
+    fields: {level: 4, enables_pax: 1, intro_year: 2022}
+
+  - id: Stop-Mendlovo-BS
+    sprite: mendlovo-bs
+    layouts: 8
+    generate: {model: brno_mendlovo_road_bs, side: L}
+    name_en: "Mendlovo náměstí, bus stop (white slab roofs, red masts), both sides"
+    name_cs: "Mendlovo náměstí, zastávka autobusů (bílé deskové stříšky, červené stožáry), obě strany"
+    card: {name: "Mendlovo náměstí, bus stop", place: "Brno", Side: "Both sides"}
+    fields: {level: 4, enables_pax: 1, intro_year: 2022}

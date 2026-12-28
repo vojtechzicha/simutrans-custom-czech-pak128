@@ -1,0 +1,50 @@
+# Brno's two tram stops below ground as railway stops, for the owner's map, where they stand on railway tiles (tools/stoprender/brno_own.py):
+# cutaways without a ceiling like Prague's metro stations (station-rail/praha-metro-podzemni). Tram-Jirova is the same stop for tram track.
+#
+# Pairs with 8 layouts: -L has the platform north or west of its track, -P south or east of it.
+#   Západní brána, an island platform: -P on the north / west track, -L on the south / east one
+#   Líšeň, Jírova, two side platforms: -L on the north / west track, -P on the other
+#
+# Sprites are generated: python tools/gen_stops.py station-rail/brno-podzemni [--only SPRITE] [--preview DIR]
+
+group: StationsBrno
+stretch: 1.8
+
+preview_vehicle: {sheet: ../../vehicle-tram/dpmb/45t/sprites/dpmbbilocervena.png, row: 0, yoff: 0}
+
+objects:
+  - id: Rail-ZapadniBrana-L
+    sprite: zapadni-brana-l
+    layouts: 8
+    generate: {model: brno_zapadni_brana, side: L}
+    name_en: "Západní brána (concrete pit, island platform), railway stop, platform north or west of the track"
+    name_cs: "Západní brána (betonová jáma, ostrovní nástupiště), železniční zastávka, nástupiště na sever či západ od koleje"
+    card: {name: "Západní brána", place: "Brno", Side: "Left side"}
+    fields: {level: 8, enables_pax: 1, intro_year: 2022, allow_underground: 2}
+
+  - id: Rail-ZapadniBrana-P
+    sprite: zapadni-brana-p
+    layouts: 8
+    generate: {model: brno_zapadni_brana, side: P}
+    name_en: "Západní brána (concrete pit, island platform), railway stop, platform south or east of the track"
+    name_cs: "Západní brána (betonová jáma, ostrovní nástupiště), železniční zastávka, nástupiště na jih či východ od koleje"
+    card: {name: "Západní brána", place: "Brno", Side: "Right side"}
+    fields: {level: 8, enables_pax: 1, intro_year: 2022, allow_underground: 2}
+
+  - id: Rail-Jirova-L
+    sprite: jirova-l
+    layouts: 8
+    generate: {model: brno_jirova_below, side: L}
+    name_en: "Líšeň, Jírova (below ground, side platforms), railway stop, platform north or west of the track"
+    name_cs: "Líšeň, Jírova (podzemní, boční nástupiště), železniční zastávka, nástupiště na sever či západ od koleje"
+    card: {name: "Líšeň, Jírova", place: "Brno", Side: "Left side"}
+    fields: {level: 8, enables_pax: 1, intro_year: 1998, allow_underground: 2}
+
+  - id: Rail-Jirova-P
+    sprite: jirova-p
+    layouts: 8
+    generate: {model: brno_jirova_below, side: P}
+    name_en: "Líšeň, Jírova (below ground, side platforms), railway stop, platform south or east of the track"
+    name_cs: "Líšeň, Jírova (podzemní, boční nástupiště), železniční zastávka, nástupiště na jih či východ od koleje"
+    card: {name: "Líšeň, Jírova", place: "Brno", Side: "Right side"}
+    fields: {level: 8, enables_pax: 1, intro_year: 1998, allow_underground: 2}
