@@ -1,4 +1,5 @@
-# Footbridges over tracks and platforms (tools/stoprender/footbridge.py), at the owner's request: Pardubice hl.n. and Skalice nad Svitavou.
+# Footbridges over tracks and platforms (tools/stoprender/footbridge.py), at the owner's request: Pardubice hl.n. and Skalice nad Svitavou; Osová Bítýška after
+# the list of the Vysočina timetable session (order 36).
 #
 # In the game they are road bridges of any length, two levels up. Build one from a free flat tile on one side of the station to a free flat tile on the other. The engine lays a piece of road in
 # front of each end; remove it, then no city car finds its way up.
@@ -24,3 +25,11 @@ objects:
     name_cs: "Lávka Skalice nad Svitavou, šedá ocelová"
     card: {name: "Footbridge", Look: "Grey steel, open"}
     fields: {intro_year: 1965}
+
+  - id: OsovaBityska
+    sprite: osova-bityska
+    generate: {model: bityska}
+    name_en: "Osová Bítýška footbridge, covered blue-grey steel, brick-red lift towers"
+    name_cs: "Lávka Osová Bítýška, krytá modrošedá ocelová, cihlově červené výtahové věže"
+    card: {name: "Footbridge", Look: "Blue-grey, covered, red lift towers"}
+    fields: {intro_year: 2024}

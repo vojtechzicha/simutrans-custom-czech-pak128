@@ -11,6 +11,10 @@
 #   Pelhřimov         Block, Hall
 #   Golčův Jeníkov    Signal, house
 #   Okrouhlice        Signal, house
+#   Horní Cerekev     End, Middle, End
+#   Velké Meziříčí    Hall, Canopy, Block
+#   Kostelec u Jihl.  House, Hall
+#   Křižanov          House, Hall
 # Přibyslav's roof has one slope over the whole island; build the second track on the first one's far side (west or north) here too.
 # The platform of Jihlava město is an island: build the second track on the first one's far side (west or north).
 #
@@ -362,3 +366,147 @@ objects:
     name_cs: "Výpravní budova Okrouhlice, stará budova s mansardou"
     card: {name: "Okrouhlice station building", place: "Kraj Vysočina", Part: "House"}
     fields: {type: extension, level: 7, enables_pax: 1, enables_post: 1, intro_year: 1870}
+
+  - id: Building-HorniCerekev-Middle
+    sprite: b-hornicerekev-middle
+    layouts: 4
+    generate: {building: vys_cerekev_middle, stretch: 1.3}
+    name_en: "Horní Cerekev station building, middle"
+    name_cs: "Výpravní budova Horní Cerekev, střed"
+    card: {name: "Horní Cerekev station building", place: "Kraj Vysočina", Part: "Middle"}
+    fields: {type: extension, level: 9, enables_pax: 1, enables_post: 1, intro_year: 1888}
+
+  - id: Building-HorniCerekev-End
+    sprite: b-hornicerekev-end
+    layouts: 4
+    generate: {building: vys_cerekev_end, stretch: 1.3}
+    name_en: "Horní Cerekev station building, one-storey end"
+    name_cs: "Výpravní budova Horní Cerekev, přízemní konec"
+    card: {name: "Horní Cerekev station building", place: "Kraj Vysočina", Part: "End"}
+    fields: {type: extension, level: 5, enables_pax: 1, enables_post: 1, intro_year: 1888}
+
+  - id: Building-VelkeMezirici-Hall
+    sprite: b-velkemezirici-hall
+    layouts: 4
+    generate: {building: vys_mezirici_hall, stretch: 1.3}
+    name_en: "Velké Meziříčí station building, hall to the street"
+    name_cs: "Výpravní budova Velké Meziříčí, hala do ulice"
+    card: {name: "Velké Meziříčí station building", place: "Kraj Vysočina", Part: "Hall"}
+    fields: {type: extension, level: 7, enables_pax: 1, enables_post: 1, intro_year: 1953}
+
+  - id: Building-VelkeMezirici-Canopy
+    sprite: b-velkemezirici-canopy
+    layouts: 4
+    generate: {building: vys_mezirici_canopy, stretch: 1.3}
+    name_en: "Velké Meziříčí station building, concrete canopy"
+    name_cs: "Výpravní budova Velké Meziříčí, betonový přístřešek"
+    card: {name: "Velké Meziříčí station building", place: "Kraj Vysočina", Part: "Canopy"}
+    fields: {type: extension, level: 5, enables_pax: 1, enables_post: 1, intro_year: 1953}
+
+  - id: Building-VelkeMezirici-Block
+    sprite: b-velkemezirici-block
+    layouts: 4
+    generate: {building: vys_mezirici_block, stretch: 1.3}
+    name_en: "Velké Meziříčí station building, block of three storeys"
+    name_cs: "Výpravní budova Velké Meziříčí, třípodlažní blok"
+    card: {name: "Velké Meziříčí station building", place: "Kraj Vysočina", Part: "Block"}
+    fields: {type: extension, level: 7, enables_pax: 1, enables_post: 1, intro_year: 1953}
+
+  - id: Building-Okrisky
+    sprite: b-okrisky
+    layouts: 4
+    generate: {building: vys_okrisky, stretch: 1.15}
+    name_en: "Okříšky station building"
+    name_cs: "Výpravní budova Okříšky"
+    card: {name: "Okříšky station building", place: "Kraj Vysočina"}
+    fields: {type: extension, level: 9, enables_pax: 1, enables_post: 1, intro_year: 1950}
+
+  - id: Building-Kostelec-House
+    sprite: b-kostelec-house
+    layouts: 4
+    generate: {building: vys_kostelec_house, stretch: 1.3}
+    name_en: "Kostelec u Jihlavy station building, old house"
+    name_cs: "Výpravní budova Kostelec u Jihlavy, stará budova"
+    card: {name: "Kostelec u Jihlavy station building", place: "Kraj Vysočina", Part: "House"}
+    fields: {type: extension, level: 7, enables_pax: 1, enables_post: 1, intro_year: 1887}
+
+  - id: Building-Kostelec-Hall
+    sprite: b-kostelec-hall
+    layouts: 4
+    generate: {building: vys_kostelec_hall, stretch: 1.3}
+    name_en: "Kostelec u Jihlavy station building, clinker hall"
+    name_cs: "Výpravní budova Kostelec u Jihlavy, hala z tmavých cihel"
+    card: {name: "Kostelec u Jihlavy station building", place: "Kraj Vysočina", Part: "Hall"}
+    fields: {type: extension, level: 6, enables_pax: 1, enables_post: 1, intro_year: 1955}
+
+  - id: Building-Krizanov-House
+    sprite: b-krizanov-house
+    layouts: 4
+    generate: {building: vys_krizanov_house, stretch: 1.1}
+    name_en: "Křižanov station building, house of four floors"
+    name_cs: "Výpravní budova Křižanov, čtyřpodlažní dům"
+    card: {name: "Křižanov station building", place: "Kraj Vysočina", Part: "House"}
+    fields: {type: extension, level: 8, enables_pax: 1, enables_post: 1, intro_year: 1953}
+
+  - id: Building-Krizanov-Hall
+    sprite: b-krizanov-hall
+    layouts: 4
+    generate: {building: vys_krizanov_hall, stretch: 1.3}
+    name_en: "Křižanov station building, glass hall"
+    name_cs: "Výpravní budova Křižanov, prosklená hala"
+    card: {name: "Křižanov station building", place: "Kraj Vysočina", Part: "Hall"}
+    fields: {type: extension, level: 6, enables_pax: 1, enables_post: 1, intro_year: 2021}
+
+  - id: Building-MoravskeBudejovice
+    sprite: b-moravskebudejovice
+    layouts: 4
+    generate: {building: vys_budejovice, stretch: 1.3}
+    name_en: "Moravské Budějovice station building"
+    name_cs: "Výpravní budova Moravské Budějovice"
+    card: {name: "Moravské Budějovice station building", place: "Kraj Vysočina"}
+    fields: {type: extension, level: 7, enables_pax: 1, enables_post: 1, intro_year: 1871}
+
+  - id: Building-Chotebor
+    sprite: b-chotebor
+    layouts: 4
+    generate: {building: vys_chotebor, stretch: 1.3}
+    name_en: "Chotěboř station building"
+    name_cs: "Výpravní budova Chotěboř"
+    card: {name: "Chotěboř station building", place: "Kraj Vysočina"}
+    fields: {type: extension, level: 7, enables_pax: 1, enables_post: 1, intro_year: 1871}
+
+  - id: Building-Bystrice
+    sprite: b-bystrice
+    layouts: 4
+    generate: {building: vys_bystrice, stretch: 1.3}
+    name_en: "Bystřice nad Pernštejnem station building"
+    name_cs: "Výpravní budova Bystřice nad Pernštejnem"
+    card: {name: "Bystřice nad Pernštejnem station building", place: "Kraj Vysočina"}
+    fields: {type: extension, level: 7, enables_pax: 1, enables_post: 1, intro_year: 1905}
+
+  - id: Building-Namest
+    sprite: b-namest
+    layouts: 4
+    generate: {building: vys_namest, stretch: 1.3}
+    name_en: "Náměšť nad Oslavou station building"
+    name_cs: "Výpravní budova Náměšť nad Oslavou"
+    card: {name: "Náměšť nad Oslavou station building", place: "Kraj Vysočina"}
+    fields: {type: extension, level: 7, enables_pax: 1, enables_post: 1, intro_year: 1886}
+
+  - id: Building-Starec
+    sprite: b-starec
+    layouts: 4
+    generate: {building: vys_starec, stretch: 1.3}
+    name_en: "Stařeč station building"
+    name_cs: "Výpravní budova Stařeč"
+    card: {name: "Stařeč station building", place: "Kraj Vysočina"}
+    fields: {type: extension, level: 7, enables_pax: 1, enables_post: 1, intro_year: 1871}
+
+  - id: Building-StareHory
+    sprite: b-starehory
+    layouts: 4
+    generate: {building: vys_stare_hory, stretch: 1.3}
+    name_en: "Jihlava-Staré Hory station building"
+    name_cs: "Výpravní budova Jihlava-Staré Hory"
+    card: {name: "Jihlava-Staré Hory station building", place: "Kraj Vysočina"}
+    fields: {type: extension, level: 5, enables_pax: 1, enables_post: 1, intro_year: 2019}

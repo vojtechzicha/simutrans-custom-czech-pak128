@@ -1515,3 +1515,20 @@ objects:
     name_cs: "Zvýšené nástupiště (desky na konzolách), kryté schodiště, šedá kamenná podezdívka, mléčné sklo"
     card: {name: "Country platform", Edge: "Slabs on consoles", Roof: "Roofed stairs, stone foot"}
     fields: {level: 7, enables_pax: 1, intro_year: 2000}
+
+  - id: Platform-Ribbed-TimberBrick
+    sprite: p_ribbed_timber_brick
+    generate: {model: reg_ribbed_timber_brick}
+    name_en: "Raised platform (ribbed concrete edge), timber shelter with a brick-red wall"
+    name_cs: "Zvýšené nástupiště (s žebrovou betonovou hranou), dřevěný přístřešek s cihlovou stěnou"
+    card: {name: "Country platform", Edge: "Ribbed concrete", Roof: "Timber, brick-red wall"}
+    fields: {level: 7, enables_pax: 1, intro_year: 2024}
+
+  - id: House-PillarHall-White
+    sprite: b_pillar_hall_white
+    layouts: 4
+    generate: {building: reg_pillar_hall, stretch: 1.4}
+    name_en: "Country station house, waiting hall of 1953 with a row of pillars, white-grey"
+    name_cs: "Venkovská nádražní budova, čekárna z roku 1953 s řadou sloupů, bílošedá"
+    card: {name: "Country station house", Shape: "Pillar hall", Finish: "White-grey"}
+    fields: {type: extension, level: 6, enables_pax: 1, enables_post: 1, intro_year: 1953}

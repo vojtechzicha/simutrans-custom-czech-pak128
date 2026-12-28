@@ -1,4 +1,4 @@
-"""Footbridges over the tracks (group Footbridges, bridge.yaml): the red covered one of Pardubice hl.n. and the open grey steel one of Skalice nad Svitavou.
+"""Footbridges over the tracks (group Footbridges, bridge.yaml): the red covered one of Pardubice hl.n., the open grey steel one of Skalice nad Svitavou, the covered blue-grey one of Osová Bítýška.
 The closed one of Ostrava-Vítkovice is made of station pieces (msk_bridge.py).
 
 In the game a footbridge is a road bridge nobody needs to drive on: any number of tiles long, over tracks and platforms, its deck 32 px above the ground, just over the station roofs. Frame of
@@ -171,4 +171,56 @@ def skalice(kind, d, h=DECK):
     return S
 
 
-MODELS = {"pardubice": pardubice, "skalice": skalice}
+# ----------------------------------------------------------------- Osová Bítýška
+BLUEG, BLUEGD, BRICK_T = (74, 92, 122), (52, 66, 92), (160, 66, 52)
+
+
+def _lattice(d, x0, x1, base, roof=12.0):
+    """the covered way of dark blue-grey steel: a lattice of crossed bars at either side under a flat sheet roof; base(x) is the height of the walkway at x"""
+    a0, a1 = d.a(x0, x1)
+
+    def side_(c):
+        def f(p):
+            x, z = d.x(p), p[2] / ZW
+            h = z - base(x)
+            u = np.mod(x, 0.125) / 0.125
+            k = np.minimum(np.abs(h - roof * u), np.abs(h - roof * (1 - u))) * 0.62 - 0.40
+            m = np.minimum(np.minimum(np.abs(h - 0.4) - 1.0, np.abs(h - roof + 0.6) - 0.8), np.minimum(k, np.maximum((np.abs(np.mod(x + 0.0625, 0.125) - 0.0625) - 0.0040) * TW / ZW, -99)))
+            return np.maximum(np.maximum(np.maximum(x0 - x, x - x1) * TW, (np.abs(p[1] / TW - c) - 0.0045) * TW), np.maximum(m, np.maximum(-1.0 - h, h - roof - 0.4)) * ZW * 0.6)
+        return f
+
+    def slab(lo, hi, w):
+        def f(p):
+            x, z = d.x(p), p[2] / ZW
+            return np.maximum(np.maximum(np.maximum(x0 - x, x - x1) * TW, (np.abs(p[1] / TW - 0.5) - w) * TW), np.maximum(base(x) + lo - z, z - base(x) - hi) * ZW * 0.6)
+        return f
+
+    def sheet(ctx):
+        out = noisy((96, 112, 138), ctx, 5)
+        return np.where((np.mod(ctx.a, 0.042) < 0.006)[:, None], out - 14, out)
+    return [Solid(slab(-2.2, 0.0, W - 0.004), (150, 148, 144), "back", snow=False), Solid(slab(roof, roof + 1.1, W + 0.008), mat=sheet, part="back")] + [Solid(side_(c), BLUEG if c > 0.5 else BLUEGD, "back", snow=False) for c in (0.5 - W + 0.004, 0.5 + W - 0.004)]
+
+
+def bityska(kind, d, h=DECK):
+    """Osová Bítýška, rebuilt in 2024: a covered footbridge of dark blue-grey steel lattice, at each end covered stairs of the same lattice and a brick-red lift tower (vlakemjednoduse.cz, April 2025, 06, looked at only)"""
+    if kind == "span":
+        a = d.a(0.0, 0.0)[0]
+        a = 0.014 if a < 0.5 else 0.986
+        S = _lattice(d, 0.0, 1.0, lambda x: DECK + 0 * x)
+        S += [box((a - 0.010, c - 0.010, 0), (a + 0.010, c + 0.010, DECK - 2.0), BLUEGD) for c in (0.5 - W + 0.016, 0.5 + W - 0.016)]
+        return S + [box((a - 0.008, 0.5 - W + 0.016, z), (a + 0.008, 0.5 + W - 0.016, z + 1.2), BLUEGD) for z in (12.0, DECK - 4.0)]
+    if kind == "slope":
+        return on_slope(_lattice(d, 0.0, 1.0, lambda x: h + 0 * x), d, h)
+    x0, x1 = 0.05, 0.62
+    S = _lattice(d, x1, 1.0, lambda x: h + 0 * x) + _lattice(d, x0, x1, lambda x: h * np.clip((x - x0) / (x1 - x0), 0, 1)) + _stairs(d, x0, x1 - 0.02, h, BLUEG, (168, 164, 158))[:1]
+    t0, t1 = d.a(0.72, 0.92)
+
+    def tower(ctx):
+        out = noisy(BRICK_T, ctx, 7)
+        out = np.where((np.mod(ctx.z, 4.0) < 0.5)[:, None], out - 16, out)
+        g = (np.abs(ctx.n[:, 1]) > 0.7) & (np.abs(ctx.a - (t0 + t1) / 2) < 0.040) & (ctx.z < 11) | (np.abs(ctx.n[:, 0]) > 0.7) & (np.abs(ctx.c - (0.5 + W + 0.078)) < 0.012) & (ctx.z > 14) & (ctx.z < h + 12)
+        return np.where(g[:, None], np.array((112, 130, 146), float), out)
+    return S + [box((t0, 0.5 + W + 0.006, 0), (t1, 0.5 + W + 0.150, h + 18), mat=tower), box((t0 - 0.006, 0.5 + W + 0.000, h + 18), (t1 + 0.006, 0.5 + W + 0.156, h + 19.4), BLUEGD, snow=True)]
+
+
+MODELS = {"pardubice": pardubice, "skalice": skalice, "bityska": bityska}

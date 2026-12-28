@@ -1,5 +1,5 @@
 # Bus stations of the Kraj Vysočina (tools/stoprender/vys_bus.py), after the list of the Vysočina timetable session of 28 December 2026
-# (stations.md, orders 5, 12, 13, 16, 17) and the photographs named in the models. -L is the far kerb (north or west of the road), -P the near
+# (stations.md, orders 5, 12, 13, 16, 17; 37-40 and 47-51 are in tools/stoprender/vys_bus2.py) and the photographs named in the models. -L is the far kerb (north or west of the road), -P the near
 # one. Jihlava's bus station is a style of the lane tiles (station-road/autobusova-nadrazi).
 #
 # Sprites are generated: python tools/gen_stops.py station-road/vys-terminaly [--only SPRITE] [--preview DIR]
@@ -172,3 +172,210 @@ objects:
     name_cs: "Nové Město na Moravě, autobusové nádraží, plochá střecha na ocelovém rámu, obě strany"
     card: {name: "Nové Město na Moravě bus station", place: "Kraj Vysočina", Side: "Both sides", section: "Bus stations"}
     fields: {level: 6, enables_pax: 1, intro_year: 2012}
+
+  - id: Bus-VelkeMezirici-L
+    sprite: bus-velkemezirici-l
+    layouts: 8
+    generate: {model: vys_mezirici_bus, side: L}
+    name_en: "Velké Meziříčí, bus station, glass shelters with a pink roof, left side"
+    name_cs: "Velké Meziříčí, autobusové nádraží, prosklené přístřešky s růžovou střechou, vlevo"
+    card: {name: "Velké Meziříčí bus station", place: "Kraj Vysočina", Side: "Left side", section: "Bus stations"}
+    fields: {level: 6, enables_pax: 1, intro_year: 1995}
+
+  - id: Bus-VelkeMezirici-P
+    sprite: bus-velkemezirici-p
+    layouts: 8
+    generate: {model: vys_mezirici_bus, side: P}
+    name_en: "Velké Meziříčí, bus station, glass shelters with a pink roof, right side"
+    name_cs: "Velké Meziříčí, autobusové nádraží, prosklené přístřešky s růžovou střechou, vpravo"
+    card: {name: "Velké Meziříčí bus station", place: "Kraj Vysočina", Side: "Right side", section: "Bus stations"}
+    fields: {level: 6, enables_pax: 1, intro_year: 1995}
+
+  - id: Bus-VelkeMezirici-BS
+    sprite: bus-velkemezirici-bs
+    layouts: 8
+    generate: {model: vys_mezirici_bus_bs, side: L}
+    name_en: "Velké Meziříčí, bus station, glass shelters with a pink roof, both sides"
+    name_cs: "Velké Meziříčí, autobusové nádraží, prosklené přístřešky s růžovou střechou, obě strany"
+    card: {name: "Velké Meziříčí bus station", place: "Kraj Vysočina", Side: "Both sides", section: "Bus stations"}
+    fields: {level: 6, enables_pax: 1, intro_year: 1995}
+
+  - id: Bus-Zeletava-L
+    sprite: bus-zeletava-l
+    layouts: 8
+    generate: {model: vys_zeletava, side: L}
+    name_en: "Želetava, bus station, concrete shelter, left side"
+    name_cs: "Želetava, autobusové nádraží, betonový přístřešek, vlevo"
+    card: {name: "Želetava bus station", place: "Kraj Vysočina", Side: "Left side", section: "Bus stations"}
+    fields: {level: 5, enables_pax: 1, intro_year: 2024}
+
+  - id: Bus-Zeletava-P
+    sprite: bus-zeletava-p
+    layouts: 8
+    generate: {model: vys_zeletava, side: P}
+    name_en: "Želetava, bus station, concrete shelter, right side"
+    name_cs: "Želetava, autobusové nádraží, betonový přístřešek, vpravo"
+    card: {name: "Želetava bus station", place: "Kraj Vysočina", Side: "Right side", section: "Bus stations"}
+    fields: {level: 5, enables_pax: 1, intro_year: 2024}
+
+  - id: Bus-Zeletava-BS
+    sprite: bus-zeletava-bs
+    layouts: 8
+    generate: {model: vys_zeletava_bs, side: L}
+    name_en: "Želetava, bus station, concrete shelter, both sides"
+    name_cs: "Želetava, autobusové nádraží, betonový přístřešek, obě strany"
+    card: {name: "Želetava bus station", place: "Kraj Vysočina", Side: "Both sides", section: "Bus stations"}
+    fields: {level: 5, enables_pax: 1, intro_year: 2024}
+
+  - id: Bus-Telc-Skola-L
+    sprite: bus-telc-skola-l
+    layouts: 8
+    generate: {model: vys_telc, side: L}
+    name_en: "Telč, Hradecká škola stop, long white roof, left side"
+    name_cs: "Telč, zastávka Hradecká škola, dlouhá bílá střecha, vlevo"
+    card: {name: "Telč Hradecká škola stop", place: "Kraj Vysočina", Side: "Left side"}
+    fields: {level: 6, enables_pax: 1, intro_year: 2014}
+
+  - id: Bus-Telc-Skola-P
+    sprite: bus-telc-skola-p
+    layouts: 8
+    generate: {model: vys_telc, side: P}
+    name_en: "Telč, Hradecká škola stop, long white roof, right side"
+    name_cs: "Telč, zastávka Hradecká škola, dlouhá bílá střecha, vpravo"
+    card: {name: "Telč Hradecká škola stop", place: "Kraj Vysočina", Side: "Right side"}
+    fields: {level: 6, enables_pax: 1, intro_year: 2014}
+
+  - id: Bus-Telc-Skola-BS
+    sprite: bus-telc-skola-bs
+    layouts: 8
+    generate: {model: vys_telc, side: BS}
+    name_en: "Telč, Hradecká škola stop, long white roof, both sides"
+    name_cs: "Telč, zastávka Hradecká škola, dlouhá bílá střecha, obě strany"
+    card: {name: "Telč Hradecká škola stop", place: "Kraj Vysočina", Side: "Both sides"}
+    fields: {level: 6, enables_pax: 1, intro_year: 2014}
+
+  - id: Bus-Jemnice-L
+    sprite: bus-jemnice-l
+    layouts: 8
+    generate: {model: vys_jemnice, side: L}
+    name_en: "Jemnice, bus station, small roofs on blue posts, left side"
+    name_cs: "Jemnice, autobusové nádraží, malé stříšky na modrých sloupcích, vlevo"
+    card: {name: "Jemnice bus station", place: "Kraj Vysočina", Side: "Left side", section: "Bus stations"}
+    fields: {level: 6, enables_pax: 1, intro_year: 1990}
+
+  - id: Bus-Jemnice-P
+    sprite: bus-jemnice-p
+    layouts: 8
+    generate: {model: vys_jemnice, side: P}
+    name_en: "Jemnice, bus station, small roofs on blue posts, right side"
+    name_cs: "Jemnice, autobusové nádraží, malé stříšky na modrých sloupcích, vpravo"
+    card: {name: "Jemnice bus station", place: "Kraj Vysočina", Side: "Right side", section: "Bus stations"}
+    fields: {level: 6, enables_pax: 1, intro_year: 1990}
+
+  - id: Bus-Jemnice-BS
+    sprite: bus-jemnice-bs
+    layouts: 8
+    generate: {model: vys_jemnice, side: BS}
+    name_en: "Jemnice, bus station, small roofs on blue posts, both sides"
+    name_cs: "Jemnice, autobusové nádraží, malé stříšky na modrých sloupcích, obě strany"
+    card: {name: "Jemnice bus station", place: "Kraj Vysočina", Side: "Both sides", section: "Bus stations"}
+    fields: {level: 6, enables_pax: 1, intro_year: 1990}
+
+  - id: Bus-Ledec-L
+    sprite: bus-ledec-l
+    layouts: 8
+    generate: {model: vys_ledec_bus, side: L}
+    name_en: "Ledeč nad Sázavou, bus station, glass shelters with a red edge, left side"
+    name_cs: "Ledeč nad Sázavou, autobusové nádraží, prosklené přístřešky s červenou hranou, vlevo"
+    card: {name: "Ledeč nad Sázavou bus station", place: "Kraj Vysočina", Side: "Left side", section: "Bus stations"}
+    fields: {level: 6, enables_pax: 1, intro_year: 2010}
+
+  - id: Bus-Ledec-P
+    sprite: bus-ledec-p
+    layouts: 8
+    generate: {model: vys_ledec_bus, side: P}
+    name_en: "Ledeč nad Sázavou, bus station, glass shelters with a red edge, right side"
+    name_cs: "Ledeč nad Sázavou, autobusové nádraží, prosklené přístřešky s červenou hranou, vpravo"
+    card: {name: "Ledeč nad Sázavou bus station", place: "Kraj Vysočina", Side: "Right side", section: "Bus stations"}
+    fields: {level: 6, enables_pax: 1, intro_year: 2010}
+
+  - id: Bus-Ledec-BS
+    sprite: bus-ledec-bs
+    layouts: 8
+    generate: {model: vys_ledec_bus_bs, side: L}
+    name_en: "Ledeč nad Sázavou, bus station, glass shelters with a red edge, both sides"
+    name_cs: "Ledeč nad Sázavou, autobusové nádraží, prosklené přístřešky s červenou hranou, obě strany"
+    card: {name: "Ledeč nad Sázavou bus station", place: "Kraj Vysočina", Side: "Both sides", section: "Bus stations"}
+    fields: {level: 6, enables_pax: 1, intro_year: 2010}
+
+  - id: Stop-Luka-L
+    sprite: stop-luka-l
+    layouts: 8
+    generate: {model: vys_luka, side: L}
+    name_en: "Luka nad Jihlavou, village square stop, waiting hall with a tiled roof, left side"
+    name_cs: "Luka nad Jihlavou, zastávka na náměstí, čekárna s taškovou střechou, vlevo"
+    card: {name: "Luka nad Jihlavou village square stop", place: "Kraj Vysočina", Side: "Left side"}
+    fields: {level: 4, enables_pax: 1, intro_year: 1985}
+
+  - id: Stop-Luka-P
+    sprite: stop-luka-p
+    layouts: 8
+    generate: {model: vys_luka, side: P}
+    name_en: "Luka nad Jihlavou, village square stop, waiting hall with a tiled roof, right side"
+    name_cs: "Luka nad Jihlavou, zastávka na náměstí, čekárna s taškovou střechou, vpravo"
+    card: {name: "Luka nad Jihlavou village square stop", place: "Kraj Vysočina", Side: "Right side"}
+    fields: {level: 4, enables_pax: 1, intro_year: 1985}
+
+  - id: Stop-Luka-BS
+    sprite: stop-luka-bs
+    layouts: 8
+    generate: {model: vys_luka_bs, side: L}
+    name_en: "Luka nad Jihlavou, village square stop, waiting hall with a tiled roof, both sides"
+    name_cs: "Luka nad Jihlavou, zastávka na náměstí, čekárna s taškovou střechou, obě strany"
+    card: {name: "Luka nad Jihlavou village square stop", place: "Kraj Vysočina", Side: "Both sides"}
+    fields: {level: 4, enables_pax: 1, intro_year: 1985}
+
+  - id: Stop-Racice-L
+    sprite: stop-racice-l
+    layouts: 8
+    generate: {model: vys_racice, side: L}
+    name_en: "Račice, bus turning place, yellow hut under a big roof, left side"
+    name_cs: "Račice, točna autobusů, žlutá čekárna pod velkou střechou, vlevo"
+    card: {name: "Račice bus turning place", place: "Kraj Vysočina", Side: "Left side"}
+    fields: {level: 4, enables_pax: 1, intro_year: 2000}
+
+  - id: Stop-Racice-P
+    sprite: stop-racice-p
+    layouts: 8
+    generate: {model: vys_racice, side: P}
+    name_en: "Račice, bus turning place, yellow hut under a big roof, right side"
+    name_cs: "Račice, točna autobusů, žlutá čekárna pod velkou střechou, vpravo"
+    card: {name: "Račice bus turning place", place: "Kraj Vysočina", Side: "Right side"}
+    fields: {level: 4, enables_pax: 1, intro_year: 2000}
+
+  - id: Building-Trebic-Bus
+    sprite: b-trebic-bus
+    layouts: 4
+    generate: {building: vys_trebic_hall, stretch: 1.3}
+    name_en: "Třebíč bus station building, white hall with blue letters"
+    name_cs: "Budova autobusového nádraží Třebíč, bílá hala s modrými písmeny"
+    card: {name: "Třebíč bus station building", place: "Kraj Vysočina", Part: "Hall", section: "Bus stations"}
+    fields: {type: extension, level: 6, enables_pax: 1, intro_year: 1985}
+
+  - id: Building-Trebic-Bus-House
+    sprite: b-trebic-bus-house
+    layouts: 4
+    generate: {building: vys_trebic_house, stretch: 1.3}
+    name_en: "Třebíč bus station building, brick house"
+    name_cs: "Budova autobusového nádraží Třebíč, cihlový dům"
+    card: {name: "Třebíč bus station building", place: "Kraj Vysočina", Part: "House", section: "Bus stations"}
+    fields: {type: extension, level: 7, enables_pax: 1, intro_year: 1978}
+
+  - id: Building-Jaromerice-Bus
+    sprite: b-jaromerice-bus
+    layouts: 4
+    generate: {building: vys_jaromerice, stretch: 1.3}
+    name_en: "Jaroměřice nad Rokytnou bus station building"
+    name_cs: "Budova autobusového nádraží Jaroměřice nad Rokytnou"
+    card: {name: "Jaroměřice nad Rokytnou bus station building", place: "Kraj Vysočina", section: "Bus stations"}
+    fields: {type: extension, level: 5, enables_pax: 1, intro_year: 2018}
