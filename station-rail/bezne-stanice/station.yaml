@@ -551,3 +551,265 @@ objects:
     name_cs: "Venkovská nádražní budova, přízemní, staré hnědé cihly, vysoký střední štít"
     card: {name: "Country station house", Shape: "Small, gable in the middle", Finish: "Old brown brick"}
     fields: {type: extension, level: 4, enables_pax: 1, enables_post: 1, intro_year: 1885}
+
+  - id: Platform-Ribbed-RoofTeal
+    sprite: p_ribbed_roof_teal
+    generate: {model: reg_ribbed_roof_teal}
+    name_en: "Raised platform (ribbed edge), long V-shaped roof with a teal edge"
+    name_cs: "Zvýšené nástupiště (žebrovaná hrana), dlouhá střecha do V s zelenomodrou hranou"
+    card: {name: "Country platform", Edge: "Ribbed concrete", Roof: "Long roof, teal edge"}
+    fields: {level: 8, enables_pax: 1, intro_year: 2012}
+
+  - id: Platform-Console-RoofTeal
+    sprite: p_console_roof_teal
+    generate: {model: reg_console_roof_teal}
+    name_en: "Raised platform (slabs on consoles), long V-shaped roof with a teal edge"
+    name_cs: "Zvýšené nástupiště (desky na konzolách), dlouhá střecha do V s zelenomodrou hranou"
+    card: {name: "Country platform", Edge: "Slabs on consoles", Roof: "Long roof, teal edge"}
+    fields: {level: 8, enables_pax: 1, intro_year: 1990}
+
+  - id: Platform-Ribbed-RoofBlue
+    sprite: p_ribbed_roof_blue
+    generate: {model: reg_ribbed_roof_blue}
+    name_en: "Raised platform (ribbed edge), long V-shaped roof with a dark blue edge"
+    name_cs: "Zvýšené nástupiště (žebrovaná hrana), dlouhá střecha do V s tmavě modrou hranou"
+    card: {name: "Country platform", Edge: "Ribbed concrete", Roof: "Long roof, blue edge"}
+    fields: {level: 8, enables_pax: 1, intro_year: 2012}
+
+  - id: Platform-Console-RoofBlue
+    sprite: p_console_roof_blue
+    generate: {model: reg_console_roof_blue}
+    name_en: "Raised platform (slabs on consoles), long V-shaped roof with a dark blue edge"
+    name_cs: "Zvýšené nástupiště (desky na konzolách), dlouhá střecha do V s tmavě modrou hranou"
+    card: {name: "Country platform", Edge: "Slabs on consoles", Roof: "Long roof, blue edge"}
+    fields: {level: 8, enables_pax: 1, intro_year: 1990}
+
+  - id: Platform-Ribbed-RoofGrey
+    sprite: p_ribbed_roof_grey
+    generate: {model: reg_ribbed_roof_grey}
+    name_en: "Raised platform (ribbed edge), long V-shaped roof with a dark grey edge"
+    name_cs: "Zvýšené nástupiště (žebrovaná hrana), dlouhá střecha do V s tmavě šedou hranou"
+    card: {name: "Country platform", Edge: "Ribbed concrete", Roof: "Long roof, grey edge"}
+    fields: {level: 8, enables_pax: 1, intro_year: 2012}
+
+  - id: Platform-Console-RoofGrey
+    sprite: p_console_roof_grey
+    generate: {model: reg_console_roof_grey}
+    name_en: "Raised platform (slabs on consoles), long V-shaped roof with a dark grey edge"
+    name_cs: "Zvýšené nástupiště (desky na konzolách), dlouhá střecha do V s tmavě šedou hranou"
+    card: {name: "Country platform", Edge: "Slabs on consoles", Roof: "Long roof, grey edge"}
+    fields: {level: 8, enables_pax: 1, intro_year: 1990}
+
+  - id: Platform-Ribbed-RoofRed
+    sprite: p_ribbed_roof_red
+    generate: {model: reg_ribbed_roof_red}
+    name_en: "Raised platform (ribbed edge), long V-shaped roof with a dark red edge"
+    name_cs: "Zvýšené nástupiště (žebrovaná hrana), dlouhá střecha do V s tmavě červenou hranou"
+    card: {name: "Country platform", Edge: "Ribbed concrete", Roof: "Long roof, red edge"}
+    fields: {level: 8, enables_pax: 1, intro_year: 2012}
+
+  - id: Platform-Console-RoofRed
+    sprite: p_console_roof_red
+    generate: {model: reg_console_roof_red}
+    name_en: "Raised platform (slabs on consoles), long V-shaped roof with a dark red edge"
+    name_cs: "Zvýšené nástupiště (desky na konzolách), dlouhá střecha do V s tmavě červenou hranou"
+    card: {name: "Country platform", Edge: "Slabs on consoles", Roof: "Long roof, red edge"}
+    fields: {level: 8, enables_pax: 1, intro_year: 1990}
+
+  - id: Platform-Ribbed-Boards
+    sprite: p_ribbed_boards
+    generate: {model: reg_ribbed_boards}
+    name_en: "Raised platform (ribbed edge), waiting hut of brown boards"
+    name_cs: "Zvýšené nástupiště (žebrovaná hrana), čekárna z hnědých prken"
+    card: {name: "Country platform", Edge: "Ribbed concrete", Roof: "Hut of boards"}
+    fields: {level: 7, enables_pax: 1, intro_year: 2012}
+
+  - id: Platform-Ribbed-Anthracite
+    sprite: p_ribbed_anthracite
+    generate: {model: reg_ribbed_anthracite}
+    name_en: "Raised platform (ribbed edge), anthracite shelter with timber under the roof"
+    name_cs: "Zvýšené nástupiště (žebrovaná hrana), antracitový přístřešek s dřevěným podhledem"
+    card: {name: "Country platform", Edge: "Ribbed concrete", Roof: "Anthracite, timber underneath"}
+    fields: {level: 7, enables_pax: 1, intro_year: 2020}
+
+  - id: Platform-Console-SteelBlue
+    sprite: p_console_steel_blue
+    generate: {model: reg_console_steel_blue}
+    name_en: "Raised platform (slabs on consoles), blue shelter of corrugated sheet"
+    name_cs: "Zvýšené nástupiště (desky na konzolách), modrý přístřešek z vlnitého plechu"
+    card: {name: "Country platform", Edge: "Slabs on consoles", Roof: "Blue, corrugated sheet"}
+    fields: {level: 7, enables_pax: 1, intro_year: 2010}
+
+  - id: Platform-Low-SteelBlue
+    sprite: p_low_steel_blue
+    generate: {model: reg_low_steel_blue}
+    name_en: "Low platform, blue shelter of corrugated sheet"
+    name_cs: "Nízké nástupiště, modrý přístřešek z vlnitého plechu"
+    card: {name: "Country platform", Edge: "Low, gravel", Roof: "Blue, corrugated sheet"}
+    fields: {level: 5, enables_pax: 1, intro_year: 2010}
+
+  - id: Platform-Low-GlassBlue
+    sprite: p_low_glass_blue
+    generate: {model: reg_low_glass_blue}
+    name_en: "Low platform, light blue glass shelter"
+    name_cs: "Nízké nástupiště, světle modrý skleněný přístřešek"
+    card: {name: "Country platform", Edge: "Low, gravel", Roof: "Glass, light blue"}
+    fields: {level: 5, enables_pax: 1, intro_year: 2005}
+
+  - id: Platform-Console-PanelYellow
+    sprite: p_console_panel_yellow
+    generate: {model: reg_console_panel_yellow}
+    name_en: "Raised platform (slabs on consoles), pale yellow panel hut with a row of windows"
+    name_cs: "Zvýšené nástupiště (desky na konzolách), světle žlutá panelová čekárna s řadou oken"
+    card: {name: "Country platform", Edge: "Slabs on consoles", Roof: "Panel hut, yellow"}
+    fields: {level: 7, enables_pax: 1, intro_year: 1980}
+
+  - id: Platform-Low-PanelYellow
+    sprite: p_low_panel_yellow
+    generate: {model: reg_low_panel_yellow}
+    name_en: "Low platform, pale yellow panel hut with a row of windows"
+    name_cs: "Nízké nástupiště, světle žlutá panelová čekárna s řadou oken"
+    card: {name: "Country platform", Edge: "Low, gravel", Roof: "Panel hut, yellow"}
+    fields: {level: 5, enables_pax: 1, intro_year: 1980}
+
+  - id: Platform-Console-PanelWhite
+    sprite: p_console_panel_white
+    generate: {model: reg_console_panel_white}
+    name_en: "Raised platform (slabs on consoles), grey-white panel hut with a row of windows"
+    name_cs: "Zvýšené nástupiště (desky na konzolách), šedobílá panelová čekárna s řadou oken"
+    card: {name: "Country platform", Edge: "Slabs on consoles", Roof: "Panel hut, white"}
+    fields: {level: 7, enables_pax: 1, intro_year: 1980}
+
+  - id: Platform-Low-PanelWhite
+    sprite: p_low_panel_white
+    generate: {model: reg_low_panel_white}
+    name_en: "Low platform, grey-white panel hut with a row of windows"
+    name_cs: "Nízké nástupiště, šedobílá panelová čekárna s řadou oken"
+    card: {name: "Country platform", Edge: "Low, gravel", Roof: "Panel hut, white"}
+    fields: {level: 5, enables_pax: 1, intro_year: 1980}
+
+  - id: House-LongHut-Cream
+    sprite: b_long_cream
+    layouts: 4
+    generate: {building: reg_long_cream, stretch: 1.5}
+    name_en: "Country station house, short low hut with a plain gable roof, cream"
+    name_cs: "Venkovská nádražní budova, krátký nízký domek se sedlovou střechou, krémový"
+    card: {name: "Country station house", Shape: "Long low hut", Finish: "Cream"}
+    fields: {type: extension, level: 3, enables_pax: 1, enables_post: 1, intro_year: 1900}
+
+  - id: House-LongHut-Yellow
+    sprite: b_long_yellow
+    layouts: 4
+    generate: {building: reg_long_yellow, stretch: 1.5}
+    name_en: "Country station house, long low hut with a plain gable roof, yellow"
+    name_cs: "Venkovská nádražní budova, dlouhý nízký domek se sedlovou střechou, žlutý"
+    card: {name: "Country station house", Shape: "Long low hut", Finish: "Yellow paint"}
+    fields: {type: extension, level: 4, enables_pax: 1, enables_post: 1, intro_year: 1900}
+
+  - id: House-LongHut-Boards
+    sprite: b_long_carved
+    layouts: 4
+    generate: {building: reg_long_carved, stretch: 1.5}
+    name_en: "Country station house, long low hut, pale yellow with ochre boards and an open niche"
+    name_cs: "Venkovská nádražní budova, dlouhý nízký domek, světle žlutý s okrovým bedněním a otevřeným přístřeškem"
+    card: {name: "Country station house", Shape: "Long low hut", Finish: "Yellow with boards"}
+    fields: {type: extension, level: 4, enables_pax: 1, enables_post: 1, intro_year: 1900}
+
+  - id: House-HaltBoards-CreamRed
+    sprite: b_leaning_red
+    layouts: 4
+    generate: {building: reg_leaning_red, stretch: 1.5}
+    name_en: "Country station house, halt with a high edge of boards, cream, dark red boards"
+    name_cs: "Venkovská nádražní budova, zastávka s vysokou prkennou hranou střechy, krémová s tmavě červeným bedněním"
+    card: {name: "Country station house", Shape: "Halt with a board edge", Finish: "Cream"}
+    fields: {type: extension, level: 3, enables_pax: 1, enables_post: 1, intro_year: 1960}
+
+  - id: House-HaltBoards-YellowRed
+    sprite: b_leaning_yellow
+    layouts: 4
+    generate: {building: reg_leaning_yellow, stretch: 1.5}
+    name_en: "Country station house, halt with a high edge of boards, yellow and white, dark red boards"
+    name_cs: "Venkovská nádražní budova, zastávka s vysokou prkennou hranou střechy, žlutobílá s tmavě červeným bedněním"
+    card: {name: "Country station house", Shape: "Halt with a board edge", Finish: "Yellow paint"}
+    fields: {type: extension, level: 3, enables_pax: 1, enables_post: 1, intro_year: 1960}
+
+  - id: House-HaltBoards-OchreBrown
+    sprite: b_leaning_brown
+    layouts: 4
+    generate: {building: reg_leaning_brown, stretch: 1.5}
+    name_en: "Country station house, halt with a high edge of boards, ochre, brown boards"
+    name_cs: "Venkovská nádražní budova, zastávka s vysokou prkennou hranou střechy, okrová s hnědým bedněním"
+    card: {name: "Country station house", Shape: "Halt with a board edge", Finish: "Ochre"}
+    fields: {type: extension, level: 3, enables_pax: 1, enables_post: 1, intro_year: 1960}
+
+  - id: House-HaltStepped-Yellow
+    sprite: b_stepped_yellow
+    layouts: 4
+    generate: {building: reg_stepped_yellow, stretch: 1.5}
+    name_en: "Country station house, symmetrical halt of the 1930s, yellow on a stone foot"
+    name_cs: "Venkovská nádražní budova, souměrná zastávka z 30. let, žlutá s kamenným soklem"
+    card: {name: "Country station house", Shape: "Halt of the 1930s", Finish: "Yellow paint"}
+    fields: {type: extension, level: 3, enables_pax: 1, enables_post: 1, intro_year: 1932}
+
+  - id: House-HaltStepped-Cream
+    sprite: b_stepped_cream
+    layouts: 4
+    generate: {building: reg_stepped_cream, stretch: 1.5}
+    name_en: "Country station house, symmetrical halt of the 1930s, cream on a brick foot"
+    name_cs: "Venkovská nádražní budova, souměrná zastávka z 30. let, krémová s cihlovým soklem"
+    card: {name: "Country station house", Shape: "Halt of the 1930s", Finish: "Cream"}
+    fields: {type: extension, level: 3, enables_pax: 1, enables_post: 1, intro_year: 1932}
+
+  - id: House-Clipped-Yellow
+    sprite: b_one_clipped
+    layouts: 4
+    generate: {building: reg_one_clipped, stretch: 1.4}
+    name_en: "Country station house, one storey, yellow and white, clipped boarded gable, red roof"
+    name_cs: "Venkovská nádražní budova, přízemní, žlutobílá, zkosený bedněný štít, červená střecha"
+    card: {name: "Country station house", Shape: "One storey, clipped gable", Finish: "Yellow, red roof"}
+    fields: {type: extension, level: 4, enables_pax: 1, enables_post: 1, intro_year: 1900}
+
+  - id: House-Clipped-YellowBrown
+    sprite: b_one_clipped_brown
+    layouts: 4
+    generate: {building: reg_one_clipped_brown, stretch: 1.4}
+    name_en: "Country station house, one storey, yellow and white, clipped boarded gable, brown roof"
+    name_cs: "Venkovská nádražní budova, přízemní, žlutobílá, zkosený bedněný štít, hnědá střecha"
+    card: {name: "Country station house", Shape: "One storey, clipped gable", Finish: "Yellow, brown roof"}
+    fields: {type: extension, level: 4, enables_pax: 1, enables_post: 1, intro_year: 1900}
+
+  - id: House-OneStorey-Brick
+    sprite: b_one_brick
+    layouts: 4
+    generate: {building: reg_one_brick, stretch: 1.4}
+    name_en: "Country station house, one storey, dark red brick with white corners, boarded gables"
+    name_cs: "Venkovská nádražní budova, přízemní, tmavě červené cihly s bílými nárožími, bedněné štíty"
+    card: {name: "Country station house", Shape: "One storey", Finish: "Dark red brick"}
+    fields: {type: extension, level: 4, enables_pax: 1, enables_post: 1, intro_year: 1888}
+
+  - id: House-MiddleGable-SmallLemon
+    sprite: b_small_lemon
+    layouts: 4
+    generate: {building: reg_small_lemon, stretch: 1.3}
+    name_en: "Country station house, one storey, a broad gable in the middle, lemon yellow"
+    name_cs: "Venkovská nádražní budova, přízemní se širokým středním štítem, citronově žlutá"
+    card: {name: "Country station house", Shape: "Small, gable in the middle", Finish: "Yellow, red roof"}
+    fields: {type: extension, level: 4, enables_pax: 1, enables_post: 1, intro_year: 1885}
+
+  - id: House-MiddleGable-SmallPeach
+    sprite: b_small_peach
+    layouts: 4
+    generate: {building: reg_small_peach, stretch: 1.3}
+    name_en: "Country station house, one storey, a broad gable in the middle, peach"
+    name_cs: "Venkovská nádražní budova, přízemní se širokým středním štítem, broskvová"
+    card: {name: "Country station house", Shape: "Small, gable in the middle", Finish: "Peach"}
+    fields: {type: extension, level: 4, enables_pax: 1, enables_post: 1, intro_year: 1885}
+
+  - id: House-MiddleGable-BoardedGrey
+    sprite: b_middle_boarded_grey
+    layouts: 4
+    generate: {building: reg_middle_boarded_grey, stretch: 1.3}
+    name_en: "Country station house, two storeys, orange-red brick, gable of grey boards"
+    name_cs: "Venkovská nádražní budova, patrová, oranžovočervené cihly, štít ze šedých prken"
+    card: {name: "Country station house", Shape: "Gable in the middle", Finish: "Orange-red brick"}
+    fields: {type: extension, level: 6, enables_pax: 1, enables_post: 1, intro_year: 1885}

@@ -16,9 +16,10 @@ from stations_hkk import A0, A1, boards, chain, corners, doors, wall
 from stations_msk import bricks, stripes
 from stations_olk import arches, flat_roof
 from stations_pak import cone, track_board
-from stations_regular import attic, end_gables, side_attic
+from stations_regular import attic, end_gables, middle_gable, planks, side_attic, twin_gables
+from stations_regular import _roofs as RR
 from stations_zlk import roof_solid
-from village import flat, gable_prism, hip_prism, m, pyramid, season_snow, sd_ellipsoid, sheet_metal, tiles
+from village import flat, gable_prism, gable_roof, hip_prism, m, pyramid, season_snow, sd_ellipsoid, sheet_metal, tiles
 
 PANE, WHITE = (84, 98, 112), (246, 246, 242)
 STREET, TRACK = (164, 162, 158), (170, 164, 156)
@@ -584,7 +585,7 @@ def zr_centrum(rot, snow):
     """Železná Ruda centrum: a small yellow hut under a big dark shingled roof with two low pyramid tops, open corners with benches behind parapets of dark boards on
     dark timber posts, a very big blue board across the front (photos Železniční zastávka Železná Ruda centrum (srpen 2024); Železná Ruda centrum,
     zastávka od ulice)"""
-    D, Y, y0, y1 = (74, 54, 46), (240, 204, 116), 0.34, 0.66
+    D, Y, y0, y1 = (74, 54, 46), (248, 208, 140), 0.34, 0.66
 
     def sh(ctx):
         out = flat((84, 78, 78), 10)(ctx)
@@ -637,7 +638,105 @@ def slovany_lift(rot, snow):
     return S + apron(rot, 0.40, 0.60, STREET, (198, 192, 180))
 
 
+# ----------------------------------------------------------------- Železná Ruda-Alžbětín
+AL_STONE, AL_RED, AL_GREY, AL_MINT = (206, 200, 186), (182, 34, 50), (128, 126, 122), (120, 206, 172)
+
+
+def _granite(xa, xb, z1, door):
+    """walls of pale granite blocks, rows of windows in white frames, wide doors on the ground floor"""
+    def f(ctx):
+        out = flat(AL_STONE, 9)(ctx)
+        s = np.where(np.abs(ctx.n[:, 1]) > 0.7, ctx.x, ctx.y)
+        r = np.floor(ctx.z / m(0.75))
+        k = np.mod(np.floor((s + 0.021 * np.mod(r, 2)) / 0.042) * 7 + r * 5, 11)
+        out = out + (k[:, None] - 5) * 2.2
+        out = np.where((wall(ctx) & ((np.mod(ctx.z, m(0.75)) < 0.4) | (np.mod(s + 0.021 * np.mod(r, 2), 0.042) < 0.004)))[:, None], out - 20, out)
+        f_ = np.abs(ctx.n[:, 1]) > 0.7
+        u = np.mod(ctx.x - 0.02, 0.107) / 0.107
+        w = f_ & (np.abs(u - 0.5) < 0.20) & (ctx.x > xa) & (ctx.x < xb)
+        out = paint(out, w & (np.abs(u - 0.5) < 0.27) & (ctx.z < m(2.9)), door)
+        out = paint(out, w & (ctx.z < m(2.75)) & (np.abs(u - 0.5) < 0.12) & (ctx.z > m(1.0)), (96, 116, 116))
+        out = paint(out, w & (ctx.z > m(4.2)) & (ctx.z < m(5.8)), WHITE)
+        out = paint(out, w & (ctx.z > m(4.35)) & (ctx.z < m(5.65)) & (np.abs(u - 0.5) < 0.15) & (np.abs(u - 0.5) > 0.02), PANE)
+        g = (np.abs(ctx.n[:, 0]) > 0.7) & (np.abs(np.mod(ctx.y - 0.02, 0.10) - 0.05) < 0.022) & (((ctx.z > m(1.1)) & (ctx.z < m(2.7))) | ((ctx.z > m(4.2)) & (ctx.z < m(5.8))))
+        return paint(out, g, (120, 128, 132))
+    return f
+
+
+def _alzbetin_end(left, boards_, door):
+    def model(rot, snow):
+        """Železná Ruda-Alžbětín, one end of the border station: two floors of pale granite blocks, over them a floor and a huge gable of boards with rows of white windows, a low dark sheet roof
+        with wide eaves on brackets, a spike on the ridge, stone chimneys; the Czech end in bright brick red with mint green doors, the German one in grey with dark green doors (photos Železná
+        Ruda-Alžbětin staniční budova (říjen 2026); Bahnhof Bayerisch Eisenstein CZ 2012 06 18)"""
+        xa, xb, y0, y1, zs, H, rise = (0.10, A1, 0.28, 0.74, m(6.6), m(9.4), m(3.2)) if left else (A0, 0.90, 0.28, 0.74, m(6.6), m(9.4), m(3.2))
+        gx = xa if left else xb
+        stone = _granite(xa + 0.02, xb - 0.02, zs, door)
+
+        def red(ctx):
+            out = planks(boards_, 0.020)(ctx)
+            f_ = np.abs(ctx.n[:, 1]) > 0.7
+            u = np.abs(np.mod(ctx.x - 0.02, 0.107) - 0.0535)
+            w = f_ & (u < 0.022) & (ctx.z > m(7.3)) & (ctx.z < m(8.7)) & (ctx.x > xa + 0.02) & (ctx.x < xb - 0.02)
+            e = (np.abs(ctx.n[:, 0]) > 0.7) & (((np.abs(np.mod(ctx.y - 0.02, 0.10) - 0.05) < 0.020) & (ctx.z > m(7.3)) & (ctx.z < m(8.7))) |
+                                              ((np.abs(ctx.y - 0.51) < 0.10) & (np.abs(np.mod(ctx.y - 0.41, 0.042) - 0.021) < 0.011) & (ctx.z > m(10.4)) & (ctx.z < m(11.2))))
+            out = paint(out, w | e, WHITE)
+            return paint(out, (w & (u < 0.015) & (u > 0.003) & (ctx.z > m(7.45)) & (ctx.z < m(8.55))), PANE)
+        S = [rot.solid(box(xa, xb, y0, y1, 0, zs), mat=stone), rot.solid(box(xa - 0.006, xb + 0.006, y0 - 0.008, y1 + 0.008, zs, H), mat=red),
+             rot.solid(gable_prism(xa - 0.006, xb + 0.006, y0 - 0.008, y1 + 0.008, H - 0.2, H + rise - 0.6, "x"), mat=red)]
+        ov = 0.050
+        S.append(rot.solid(gable_roof(xa - (ov if left else 0.0), xb + (0.0 if left else ov), y0 - ov, y1 + ov, H - rise * ov / 0.23 + 1.6, H + rise + 2.4, 1.6, "x"), mat=season_snow(sheet_metal((92, 88, 90)), snow, 0.5)))
+        S.append(rot.solid(box(gx - (0.034 if left else -0.026), gx - (0.026 if left else -0.034), 0.502, 0.518, H + rise - 2, H + rise + m(1.4)), boards_))
+        for x in ((0.40, 0.72) if left else (0.28, 0.60)):
+            S.append(chimney(rot, x, 0.56, H + m(1.8), H + m(3.9), (186, 178, 162)))
+
+        def name(ctx):
+            on = (np.abs(ctx.z - m(9.75)) < 0.8) & (np.mod(ctx.y, 0.020) < 0.013) & (np.abs(ctx.y - 0.51) < 0.10)
+            return paint(np.tile(np.array((30, 62, 148), float), (ctx.z.size, 1)), on, WHITE)
+        S.append(rot.solid(box(gx - 0.014 if left else gx + 0.007, gx - 0.007 if left else gx + 0.014, 0.39, 0.63, m(9.2), m(10.2)), mat=name))
+        return S + apron(rot, y0, y1, STREET, TRACK)
+    return model
+
+
+def alzbetin_middle(rot, snow):
+    """Železná Ruda-Alžbětín, the long two-storey middle of the same granite under an orange-red roof, the canopy on posts along the tracks; the state border runs through it"""
+    H, y0, y1 = m(6.8), 0.32, 0.70
+    S = [rot.solid(box(A0, A1, y0, y1, 0, H), mat=_granite(0, 1, H, (112, 176, 150)))]
+    S.append(roof_solid(rot, snow, A0, A1, y0 - 0.03, y1 + 0.03, H, m(2.6), ORANGE))
+    S += track_roof(rot, A0, A1, y0, m(4.0), depth=0.19, sheet=(118, 112, 108), post=(110, 74, 58), n=5, drop=0.6)
+    S.append(chimney(rot, 0.5, 0.54, H + m(1.6), H + m(3.6), (186, 178, 162)))
+    return S + apron(rot, y0, y1, STREET, TRACK)
+
+
+# ----------------------------------------------------------------- Bezdružice, Stříbro, Tachov
+def bezdruzice_wing(rot, snow):
+    """Bezdružice, the low yellow wing with its gable beside the house (atlasdrah.net 12144, May 2023)"""
+    Y, y0, y1, H = (246, 226, 118), 0.36, 0.68, m(3.6)
+    S = block(rot, snow, 0.06, 0.62, y0, y1, H, Y, RR[(150, 78, 62)], trim=WHITE, glass=PANE, floors=((m(1.0), m(2.5)),), n=3, nside=1, w=0.050, socle=(170, 164, 150), socle_z=m(0.5), shape=None,
+              extra=corners(0.06, 0.62, WHITE, 0.018, ya=y0, yb=y1))
+    S += end_gables(rot, snow, 0.06, 0.62, y0, y1, H, m(2.3), Y, RR[(150, 78, 62)], 0.030, side_attic(0.52, H + m(0.9)))
+    return S + apron(rot, y0, y1, STREET, TRACK)
+
+
+def tachov(rot, snow):
+    """Tachov after the repair of 2023: a yellow two-storey block with cream corner strips under a hipped orange-red tile roof, a gable of dark red boards at its end, a wide wine-red canopy
+    round the ground floor on yellow posts, a low yellow wing under the same roof (the kraj's presentation of 2025, page 7; Tachov, nádraží, 2019, for the shape)"""
+    Y, C, y0, y1, H = (240, 204, 108), (250, 240, 208), 0.34, 0.70, m(7.2)
+    fl = ((m(1.0), m(2.7)), (m(4.7), m(6.2)))
+    S = block(rot, snow, 0.08, 0.66, y0, y1, H, Y, ORANGE, trim=C, glass=PANE, floors=fl, n=4, nside=2, w=0.042, socle=(168, 160, 146), socle_z=m(0.5), shape="hip", rise=m(2.8), ridge=0.4, over=0.04,
+              bands=((m(3.9), m(4.2), C),), extra=corners(0.08, 0.66, C, 0.020, ya=y0, yb=y1))
+    S += block(rot, snow, 0.10, 0.30, y0 - 0.035, y1 + 0.035, H + m(0.2), Y, ORANGE, trim=C, glass=PANE, floors=fl, xs=(0.20,), nside=0, w=0.060, shape="y", rise=m(2.6), over=0.036,
+               gable=lambda ctx, out: planks((126, 44, 48))(ctx), extra=corners(0.10, 0.30, C, 0.018))
+    S += block(rot, snow, 0.66, 0.95, y0 + 0.02, y1 - 0.03, m(3.6), Y, ORANGE, trim=C, glass=PANE, floors=((m(1.0), m(2.5)),), n=2, nside=1, w=0.050, socle=(168, 160, 146), socle_z=m(0.5), shape="x", rise=m(1.9))
+    S += track_roof(rot, 0.03, 0.71, y0 - 0.03, m(3.9), depth=0.12, sheet=(128, 44, 52), post=Y, n=5, drop=1.0)
+    S += [rot.solid(box(0.03, 0.70, y1, y1 + 0.10, m(3.3), m(3.6)), (128, 44, 52), snow=True)] + [rot.solid(box(x - 0.007, x + 0.007, y1 + 0.082, y1 + 0.096, 0, m(3.3)), Y) for x in (0.06, 0.26, 0.47, 0.67)]
+    S.append(track_board(rot, 0.36, 0.58, y0 - 0.152, m(3.0), m(3.8)))
+    return S + apron(rot, y0, y1, STREET, TRACK)
+
+
 MODELS = {
+    "plk_alzbetin_cz": _alzbetin_end(True, AL_RED, AL_MINT), "plk_alzbetin_middle": alzbetin_middle, "plk_alzbetin_de": _alzbetin_end(False, AL_GREY, (38, 84, 62)),
+    "plk_bezdruzice": middle_gable((246, 226, 118), RR[(150, 78, 62)], WHITE, wings=False, veranda=(124, 40, 44), quoins=False), "plk_bezdruzice_wing": bezdruzice_wing,
+    "plk_stribro": twin_gables((248, 234, 194), RR[(150, 78, 66)], (206, 158, 78), corner=(206, 158, 78), veranda=(66, 66, 70), vroof=(150, 152, 154), belt=(206, 158, 78)), "plk_tachov": tachov,
     "plk_slovany_lift": slovany_lift, "plk_plzen_dome": plzen_dome, "plk_plzen_tower": plzen_tower,
     "plk_klatovy_hall": klatovy_hall, "plk_klatovy_l": _klatovy_end(True), "plk_klatovy_r": _klatovy_end(False), "plk_klatovy_walk": klatovy_walk,
     "plk_domazlice_cream": domazlice_cream, "plk_domazlice_yellow": _domazlice_yellow((0.30, 0.74)), "plk_domazlice_orange": domazlice_orange, "plk_domazlice_white": domazlice_white,

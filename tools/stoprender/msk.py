@@ -10,7 +10,7 @@ from bus import EDGE, KERB, every, setts
 from core import STRETCH, Solid, TW, ZW, mirrored, sd_box, sd_capsule, sd_cyl_z, sd_profile
 from hkk import bar
 from metro import ends, noisy, side, wall_part
-from pak_road import nocut
+from pak_road import both, nocut
 from rail import CAN_C, PLAT_Z, YELLOW, benches, edge_sign, open_platform, platform, stairs
 from zlk_st import clear, number_post, v_bus
 
@@ -471,6 +471,8 @@ MODELS.update({
     "msk_jablunkov_b": clear(_jablunkov((((60, 150, 80), "4"), ((40, 84, 180), "5"))), (196, 198, 198)), "msk_rymarov": clear(rymarov, (112, 120, 130)), "msk_tesin": clear(tesin_bus, (74, 78, 84)), "msk_hranecnik": clear(hranecnik, (222, 230, 228)),
     "msk_ostrava_band": clear(ostrava_band, (150, 150, 148)),
 })
+for _k in ("msk_blue_v", "msk_uan", "msk_blue_v_plain", "msk_tesin", "msk_havirov", "msk_ostrava_band"):
+    MODELS[_k + "_bs"] = both(MODELS[_k])                                       # one road tile with a stand on each kerb
 for _k in ("msk_trinec", "msk_opava", "msk_frydek", "msk_opava_wing"):
     MODELS[_k].island = _k != "msk_opava_wing"
 trinec.rooflights = {}

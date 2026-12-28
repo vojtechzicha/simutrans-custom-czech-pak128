@@ -10,8 +10,9 @@ from __future__ import annotations
 
 import numpy as np
 
+from core import TW, ZW, sd_box
 from stationkit import apron, block, board, chimney, paint, seen, track_roof
-from stations import box, row
+from stations import box, gutter, row
 from stations_pak import track_board
 from village import flat, gable_prism, gable_roof, m, season_snow, sheet_metal, tiles
 
@@ -264,10 +265,10 @@ def brick_rows(base, d=8):
     return f
 
 
-def boarded_gable(rot, snow):
+def boarded_gable(rot, snow, B=(128, 44, 50), Q=(236, 212, 156), Y=(206, 156, 84), T=(92, 46, 44), roof=None):
     """Kind 15 in dark wine-red brick with cream and ochre corner blocks, the middle gable clad in ochre boards with dark red timber framing: the houses
     of 1888 along Horažďovice - Klatovy - Domažlice (Běšiny and Pocinovice in the Plzeňský kraj's presentation of September 2025)"""
-    B, Q, Y, T, roof = (128, 44, 50), (236, 212, 156), (206, 156, 84), (92, 46, 44), _roofs[ANTHRACITE]
+    roof = roof or _roofs[ANTHRACITE]
     y0, y1, H, G = 0.32, 0.70, m(7.2), m(7.8)
     fl = ((m(1.2), m(2.9)), (m(4.6), m(6.2)))
 
@@ -316,16 +317,23 @@ def brick_gable(brick, quoin, roof, passage):
     return model
 
 
-def small_gable(rot, snow):
+def small_gable(rot, snow, wall=(178, 174, 160), roof=None, white=(246, 246, 244), strips=False):
     """Kind 15, the small size: one storey and an attic in the broad middle gable, grey render, a brown wooden goods shed at
     its side (photo Cerekvice nad Loučnou, železniční stanice)"""
-    wall, roof, white = (178, 174, 160), _roofs[(98, 94, 94)], (246, 246, 244)
+    roof = roof or _roofs[(98, 94, 94)]
     y0, y1 = 0.32, 0.70
+
+    def edge(xa, xb):                                         # white strips at the corners
+        def f(ctx, out):
+            s = np.where(np.abs(ctx.n[:, 1]) > 0.7, np.minimum(np.abs(ctx.x - xa), np.abs(ctx.x - xb)), np.minimum(np.abs(ctx.y - y0), np.abs(ctx.y - y1)))
+            return paint(out, (np.abs(ctx.n[:, 2]) < 0.5) & (s < 0.018), white)
+        return f if strips else None
     S = block(rot, snow, 0.05, 0.72, y0, y1, m(4.4), wall, roof, trim=white, glass=PANE, floors=((m(1.0), m(2.8)),), xs=(0.125, 0.645), nside=2, w=0.052,
-              socle=(150, 144, 132), socle_z=m(0.5), shape=None)
+              socle=(150, 144, 132), socle_z=m(0.5), shape=None, extra=edge(0.05, 0.72))
     S += end_gables(rot, snow, 0.05, 0.72, y0, y1, m(4.4), m(2.8), wall, roof, 0.032)
     S += block(rot, snow, 0.215, 0.555, y0 - 0.045, y1 + 0.045, m(5.6), wall, roof, trim=white, glass=PANE, floors=((m(1.0), m(2.8)), (m(4.4), m(5.8))),
-               xs=(0.325, 0.445), nside=0, w=0.050, socle=(150, 144, 132), socle_z=m(0.5), shape="y", rise=m(2.8), over=0.038, doors=((0.385, 0.04, m(2.5)),))
+               xs=(0.325, 0.445), nside=0, w=0.050, socle=(150, 144, 132), socle_z=m(0.5), shape="y", rise=m(2.8), over=0.038, doors=((0.385, 0.04, m(2.5)),),
+               extra=edge(0.215, 0.555))
 
     def boards(ctx):
         out = flat((92, 68, 56), 8)(ctx)
@@ -418,6 +426,167 @@ def long_low(rot, snow):
     return S + apron(rot, y0, y1, STREET, TRACK)
 
 
+def planks(col, step=0.018):
+    """upright boards"""
+    def f(ctx):
+        out = flat(col, 6)(ctx)
+        return np.where((np.mod(ctx.x + ctx.y, step) < 0.005)[:, None], out - 20, out)
+    return f
+
+
+def long_hut(wall, roof, ends, short=False, eaves=None, niche=False, strips=None, socle=(150, 146, 138)):
+    def model(rot, snow):
+        """The long low hut of the Plzeň lines: one storey, no gable to the track, a plain gable roof with a small eave, doors, a few windows, or an open niche to
+        wait in; the end triangles rendered or of boards, boards under the eaves too (photos Chotěšov u Stoda, železniční zastávka (1); Vrhaveč - železniční stanice)"""
+        x0, x1, y0, y1, H, rise = (0.28, 0.72, 0.35, 0.65, m(3.0), m(2.0)) if short else (0.07, 0.93, 0.35, 0.65, m(3.0), m(2.1))
+        L = x1 - x0
+
+        def mat(ctx):
+            out = flat(wall, 6)(ctx)
+            n, s = seen(ctx, "N"), seen(ctx, "S")
+            if strips:
+                e = np.where(np.abs(ctx.n[:, 1]) > 0.7, np.minimum(ctx.x - x0, x1 - ctx.x), np.minimum(ctx.y - y0, y1 - ctx.y))
+                out = paint(out, (np.abs(ctx.n[:, 2]) < 0.5) & (e < 0.020), strips)
+            out = paint(out, (np.abs(ctx.n[:, 2]) < 0.5) & (ctx.z < m(0.35)), socle)
+            for c in ((0.36,) if short else (0.16, 0.42)):
+                d = n & (np.abs(ctx.x - x0 - c * L) < 0.026)
+                out = paint(out, d & (ctx.z < m(2.3)), (240, 240, 238) if eaves else (96, 58, 50))
+            if niche:
+                h = n & (np.abs(ctx.x - x0 - 0.62 * L) < 0.075)
+                out = paint(out, h & (ctx.z < m(2.2)), (66, 62, 58))
+                out = paint(out, h & (np.abs(ctx.z - m(0.6)) < 0.5) & (np.abs(ctx.x - x0 - 0.62 * L) < 0.05), (140, 100, 70))
+            for c in ((0.74,) if short else ((0.88,) if niche else (0.29, 0.62, 0.84))):
+                w = n & (np.abs(ctx.x - x0 - c * L) < 0.036) & (ctx.z > m(1.0)) & (ctx.z < m(2.2))
+                out = paint(paint(out, w, (246, 246, 242)), w & (np.abs(ctx.x - x0 - c * L) < 0.028) & (np.abs(ctx.x - x0 - c * L) > 0.003) & (ctx.z > m(1.15)) & (ctx.z < m(2.05)), PANE)
+            for c in ((0.5,) if short else (0.2, 0.5, 0.8)):
+                w = s & (np.abs(ctx.x - x0 - c * L) < 0.030) & (ctx.z > m(1.2)) & (ctx.z < m(2.1))
+                out = paint(out, w, PANE)
+            if eaves:                                                                             # the band of boards under the eaves
+                b = (np.abs(ctx.n[:, 2]) < 0.5) & (ctx.z > m(2.35))
+                out = np.where(b[:, None], planks(eaves)(ctx), out)
+            return out
+        S = [rot.solid(box(x0, x1, y0, y1, 0, H), mat=mat)]
+        S += end_gables(rot, snow, x0, x1, y0, y1, H, rise, planks(ends) if eaves else ends, roof, 0.030)
+        S += [track_board(rot, x0 + 0.44 * L, x0 + 0.44 * L + 0.17, y0 - 0.002, m(2.3), m(3.0)), chimney(rot, x0 + 0.24 * L, 0.52, H + m(1.0), H + m(3.0), (164, 96, 76))]
+        return S + apron(rot, y0, y1, STREET, TRACK)
+    return model
+
+
+def halt_boards(wall, boards_, all_round=False, strips=None):
+    def model(rot, snow):
+        """The halt with the leaning board edge: a plain box under a single roof that rises to the track and ends there in a high band of dark boards leaning outwards,
+        an open corner with a bench, a window or two, the blue board on the boards (photos Želvice (train station) 01; Srby (train station) 01)"""
+        x0, x1, y0, y1, zb, zf = 0.20, 0.80, 0.36, 0.66, m(2.7), m(3.9)
+
+        def top(y):
+            return zf - (zf - zb) * np.clip((y - y0 + 0.09) / (y1 - y0 + 0.11), 0, 1)
+
+        def body(p):
+            return np.maximum(sd_box(p, (x0, y0, 0), (x1, y1, zf)), (p[2] / ZW - top(p[1] / TW) + 1.0) * ZW * 0.9)
+
+        def sheet(p):
+            d = sd_box(p, (x0 - 0.025, y0 - 0.092, zb - 1), (x1 + 0.025, y1 + 0.022, zf + 1.5))
+            return np.maximum(d, (np.abs(p[2] / ZW - top(p[1] / TW)) - 0.7) * ZW * 0.9)
+
+        # the real band leans outwards; the camera would see nothing of it, so it hangs upright at the roof's edge
+        lean = box(x0 - 0.020, x1 + 0.020, y0 - 0.096, y0 - 0.084, m(2.55), zf + 0.4)
+
+        def mat(ctx):
+            out = flat(wall, 7)(ctx)
+            n, s = seen(ctx, "N"), seen(ctx, "S")
+            if strips:
+                e = np.where(np.abs(ctx.n[:, 1]) > 0.7, np.minimum(ctx.x - x0, x1 - ctx.x), np.minimum(ctx.y - y0, y1 - ctx.y))
+                out = paint(out, (np.abs(ctx.n[:, 2]) < 0.5) & (e < 0.018), strips)
+            out = paint(out, n & (ctx.x > 0.25) & (ctx.x < 0.50) & (ctx.z < m(2.3)), tuple(int(v * 0.62) for v in wall))
+            out = paint(out, n & (ctx.x > 0.44) & (ctx.x < 0.49) & (ctx.z < m(2.0)), (72, 66, 62))
+            for c in (0.60, 0.71):
+                out = paint(out, n & (np.abs(ctx.x - c) < 0.036) & (ctx.z > m(0.9)) & (ctx.z < m(2.0)), (84, 82, 84))
+            for c in (0.36, 0.62):
+                out = paint(out, s & (np.abs(ctx.x - c) < 0.035) & (ctx.z > m(1.3)) & (ctx.z < m(2.0)), PANE)
+            if all_round:
+                out = np.where(((np.abs(ctx.n[:, 2]) < 0.5) & (ctx.z > top(ctx.y) - m(0.9)))[:, None], planks(boards_)(ctx), out)
+            return out
+        return [rot.solid(body, mat=mat), rot.solid(sheet, mat=season_snow(flat((120, 118, 116), 6), snow, 0.6)), rot.solid(lean, mat=planks(boards_)),
+                rot.solid(box(0.29, 0.42, y0 - 0.030, y0 - 0.008, m(0.4), m(0.55)), (128, 88, 62)),
+                track_board(rot, 0.53, 0.75, y0 - 0.0975, m(2.75), m(3.55))] + apron(rot, y0, y1, STREET, TRACK)
+    return model
+
+
+def halt_stepped(wall, foot):
+    def model(rot, snow):
+        """The symmetrical little halt of the 1930s: a door in the middle, one big window on each side, a foot of stone or brick, the flat roof in two steps (Přeštice-Zastávka,
+        Hrádek u Rokycan in the list of the Plzeň timetable session)"""
+        x0, x1, y0, y1, H = 0.24, 0.76, 0.36, 0.64, m(3.1)
+
+        def mat(ctx):
+            out = paint(flat(wall, 6)(ctx), (np.abs(ctx.n[:, 2]) < 0.5) & (ctx.z < m(0.8)), foot)
+            f = np.abs(ctx.n[:, 1]) > 0.7
+            for c in (0.345, 0.655):
+                w = f & (np.abs(ctx.x - c) < 0.056) & (ctx.z > m(1.0)) & (ctx.z < m(2.3))
+                out = paint(paint(out, w, (240, 240, 236)), w & (np.mod(ctx.x - c + 0.056, 0.0373) > 0.007) & (ctx.z > m(1.12)) & (ctx.z < m(2.18)), PANE)
+            return paint(out, seen(ctx, "N") & (np.abs(ctx.x - 0.5) < 0.034) & (ctx.z < m(2.4)), (92, 62, 52))
+        S = [rot.solid(box(x0, x1, y0, y1, 0, H), mat=mat), rot.solid(box(x0 - 0.03, x1 + 0.03, y0 - 0.045, y1 + 0.03, H, H + m(0.32)), (226, 222, 210), snow=True),
+             rot.solid(box(0.38, 0.62, y0 - 0.020, y1 + 0.01, H + m(0.32), H + m(1.0)), wall), rot.solid(box(0.365, 0.635, y0 - 0.035, y1 + 0.025, H + m(1.0), H + m(1.25)), (226, 222, 210), snow=True)]
+        return S + [track_board(rot, 0.40, 0.60, y0 - 0.0215, H + m(0.38), H + m(0.95))] + apron(rot, y0, y1, STREET, TRACK)
+    return model
+
+
+def clipped_roof(rot, snow, x0, x1, y0, y1, H, rise, gable, roof, over=0.036, at=0.52, depth=0.11, t=1.6):
+    """a gable roof across the building (ridge along y) whose ends are cut off by a small slope; gable: the material of the end walls under it"""
+    hw = (x1 - x0) / 2
+    outer = gable_prism(x0 - over, x1 + over, y0 - over, y1 + over, H - rise * over / hw, H + rise + 1.0, "y")
+    shell = gable_roof(x0 - over, x1 + over, y0 - over, y1 + over, H - rise * over / hw, H + rise + 1.0, t, "y")
+    inner = gable_prism(x0, x1, y0, y1, H - 0.2, H + rise - 0.6, "y")
+
+    def cut(p):                                               # > 0 above the small slope
+        d = np.minimum(p[1] / TW - (y0 - over), (y1 + over) - p[1] / TW)
+        return (p[2] / ZW - H - rise * at - rise * (1.06 - at) * d / depth) * ZW * 0.55
+    return [rot.solid(lambda p: np.minimum(np.maximum(shell(p), cut(p)), np.maximum(outer(p), np.maximum(cut(p), -cut(p) - t * 0.6))), mat=season_snow(roof, snow, 0.5)),
+            rot.solid(lambda p: np.maximum(inner(p), cut(p) + t * 0.5), mat=gable)]
+
+
+def one_clipped(wall, roof, trim, boards_, post, socle=(146, 140, 130), clip=True, brick=False):
+    def model(rot, snow):
+        """The one-storey house of Domažlice - Tachov, the commonest of the Plzeň region: yellow fields framed in white over a foot of grey stone, the broad cross part
+        with its gable to the track clad in dark boards, the gable's top cut off by a small slope, a low wing with an open veranda on posts (photos Nádraží Hostouň
+        2023-07-30; Klenčí pod Čerchovem zastávka 2024 (1)); in brick, with whole gables, Klatovy město"""
+        y0, y1, H = 0.33, 0.69, m(3.9)
+        col = roof_colour[id(roof)]
+
+        def frame(xa, xb, ya, yb, h):
+            def f(ctx, out):
+                if brick:
+                    out = brick_rows(wall)(ctx, out)
+                v = np.abs(ctx.n[:, 2]) < 0.5
+                s = np.where(np.abs(ctx.n[:, 1]) > 0.7, np.minimum(np.abs(ctx.x - xa), np.abs(ctx.x - xb)), np.minimum(np.abs(ctx.y - ya), np.abs(ctx.y - yb)))
+                return paint(out, v & (((s < 0.028) & ((np.mod(ctx.z, m(0.9)) < m(0.62)) | (not brick))) | (ctx.z > h - m(0.45))) & (ctx.z > m(0.7)), trim)
+            return f
+
+        def clad(ctx):
+            out = planks(boards_)(ctx)
+            w = (np.abs(ctx.n[:, 1]) > 0.7) & (np.abs(ctx.x - 0.285) < 0.045) & (np.abs(ctx.z - H - m(1.15)) < m(0.42))
+            return paint(paint(out, w, (236, 232, 222)), w & (np.abs(ctx.x - 0.285) < 0.037) & (np.abs(ctx.x - 0.285) > 0.004) & (np.abs(ctx.z - H - m(1.15)) < m(0.3)), PANE)
+        kw = dict(trim=(250, 250, 248), glass=PANE, socle=socle, socle_z=m(0.7))
+        S = block(rot, snow, 0.44, 0.96, y0 + 0.03, y1 - 0.03, m(3.3), wall, roof, floors=((m(1.1), m(2.5)),), xs=(0.62, 0.88), w=0.046, nside=1, shape=None,
+                  extra=frame(0.40, 0.96, y0 + 0.03, y1 - 0.03, m(3.3)), doors=((0.75, 0.045, m(2.5)),), **kw)
+        S += end_gables(rot, snow, 0.36, 0.96, y0 + 0.03, y1 - 0.03, m(3.3), m(2.2), planks(boards_), roof, 0.030)
+        S += block(rot, snow, 0.07, 0.50, y0 - 0.05, y1 + 0.05, H, wall, roof, floors=((m(1.1), m(2.7)),), xs=(0.205, 0.365), w=0.052, nside=2, shape=None,
+                   extra=frame(0.07, 0.50, y0 - 0.05, y1 + 0.05, H), **kw)
+        if clip:
+            S += clipped_roof(rot, snow, 0.07, 0.50, y0 - 0.05, y1 + 0.05, H, m(3.2), clad, roof)
+        else:
+            S += [rot.solid(gable_prism(0.07, 0.50, y0 - 0.05, y1 + 0.05, H - 0.2, H + m(3.0) - 0.6, "y"), mat=clad),
+                  rot.solid(gable_roof(0.034, 0.536, y0 - 0.086, y1 + 0.086, H - m(3.0) * 0.036 / 0.215, H + m(3.0) + 1.0, 1.6, "y"), mat=season_snow(roof, snow, 0.5))]
+        S += track_roof(rot, 0.50, 0.98, y0 + 0.03, m(3.3), depth=0.15, sheet=col, post=post, n=4, drop=1.4)
+        return S + [track_board(rot, 0.19, 0.38, y0 - 0.0515, m(2.85), m(3.55)), chimney(rot, 0.60, 0.51, m(4.8), m(7.0), (178, 96, 72))] + apron(rot, y0, y1, STREET, TRACK)
+    return model
+
+
+def skin(model, **kw):
+    """the same house in other colours"""
+    return lambda rot, snow: model(rot, snow, **kw)
+
+
 # track_roof takes a plain colour, the blocks a material: the pairs
 _roofs = {k: sheet_metal(k) for k in (ANTHRACITE, REDBROWN)}
 _roofs[BROWN] = tiles(BROWN, dark=0.86)
@@ -425,6 +594,8 @@ _roofs[(152, 154, 156)] = sheet_metal((152, 154, 156))
 _roofs[(98, 94, 94)] = tiles((98, 94, 94), dark=0.86)
 _roofs[(178, 84, 80)] = sheet_metal((178, 84, 80))
 _roofs[(104, 74, 74)] = sheet_metal((104, 74, 74))
+_roofs[(150, 78, 62)] = tiles((150, 78, 62), dark=0.86)
+_roofs[(124, 52, 54)] = sheet_metal((124, 52, 54))
 roof_colour = {id(v): k for k, v in _roofs.items()}
 SAND = (208, 184, 138)
 
@@ -474,4 +645,15 @@ MODELS = {
     "reg_veranda_cream": veranda_front((242, 230, 194), _roofs[REDBROWN], (250, 248, 240), (146, 88, 76), (112, 74, 58), low=(150, 104, 74)),
     # kind 14
     "reg_long_grey": long_low,
+    # the Plzeň list, nos. 10, 26, 50, 54
+    "reg_middle_boarded_grey": skin(boarded_gable, B=(186, 84, 62), Q=(226, 226, 222), Y=(190, 190, 184), T=(116, 50, 48), roof=_roofs[(98, 94, 94)]),
+    "reg_long_cream": long_hut((240, 224, 180), _roofs[(98, 94, 94)], (240, 224, 180), short=True), "reg_long_yellow": long_hut((240, 210, 120), _roofs[(150, 78, 62)], (240, 210, 120), strips=(246, 244, 236)),
+    "reg_long_carved": long_hut((244, 230, 156), _roofs[BROWN], (206, 150, 62), eaves=(206, 150, 62), niche=True),
+    "reg_leaning_red": halt_boards((242, 228, 180), (122, 46, 42)), "reg_leaning_yellow": halt_boards((240, 208, 112), (124, 44, 42), strips=(246, 246, 242)),
+    "reg_leaning_brown": halt_boards((228, 190, 120), (92, 60, 46)),
+    "reg_stepped_yellow": halt_stepped((240, 212, 124), (142, 136, 126)), "reg_stepped_cream": halt_stepped((242, 232, 198), (160, 84, 64)),
+    "reg_one_clipped": one_clipped((244, 206, 92), _roofs[(150, 78, 62)], (248, 248, 246), (104, 46, 42), (120, 50, 44)),
+    "reg_one_clipped_brown": one_clipped((240, 214, 104), _roofs[BROWN], (248, 248, 246), (74, 52, 44), (56, 50, 50)),
+    "reg_one_brick": one_clipped((142, 52, 50), _roofs[(98, 94, 94)], (242, 240, 232), (150, 110, 70), (96, 52, 46), clip=False, brick=True),
+    "reg_small_lemon": skin(small_gable, wall=(246, 230, 130), roof=_roofs[(124, 52, 54)], strips=True), "reg_small_peach": skin(small_gable, wall=(246, 206, 164), roof=_roofs[(124, 52, 54)], strips=True),
 }

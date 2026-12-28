@@ -271,3 +271,57 @@ objects:
     name_cs: "Přednádraží Ostrava hl.n., plochá střecha se stříbrným okrajem, vpravo"
     card: {name: "Ostrava hl.n. forecourt", place: "Moravskoslezský kraj", Side: "Right side", section: "Bus stations"}
     fields: {level: 6, enables_pax: 1, intro_year: 2007}
+
+  - id: Bus-NovyJicin-BS
+    sprite: novy-jicin-bs
+    layouts: 8
+    generate: {model: msk_blue_v_bs, side: L}
+    name_en: "Nový Jičín bus station, roofs on blue posts, yellow railings, both sides"
+    name_cs: "Autobusové nádraží Nový Jičín, střechy na modrých sloupech, žlutá zábradlí, obě strany"
+    card: {name: "Nový Jičín bus station", place: "Moravskoslezský kraj", Side: "Both sides", section: "Bus stations"}
+    fields: {level: 8, enables_pax: 1, intro_year: 1985}
+
+  - id: Bus-Koprivnice-BS
+    sprite: koprivnice-bs
+    layouts: 8
+    generate: {model: msk_blue_v_plain_bs, side: L}
+    name_en: "Kopřivnice and Třinec bus stations, roofs on blue posts, both sides"
+    name_cs: "Autobusové nádraží Kopřivnice a Třinec, střechy na modrých sloupech, obě strany"
+    card: {name: "Kopřivnice and Třinec bus stations", place: "Moravskoslezský kraj", Side: "Both sides", section: "Bus stations"}
+    fields: {level: 8, enables_pax: 1, intro_year: 1985}
+
+  - id: Bus-OstravaUAN-BS
+    sprite: uan-bs
+    layouts: 8
+    generate: {model: msk_uan_bs, side: L}
+    name_en: "Ostrava ÚAN bus station, arched roof with a blue edge, both sides"
+    name_cs: "Autobusové nádraží Ostrava ÚAN, oblouková střecha s modrým okrajem, obě strany"
+    card: {name: "Ostrava ÚAN bus station", place: "Moravskoslezský kraj", Side: "Both sides", section: "Bus stations"}
+    fields: {level: 8, enables_pax: 1, intro_year: 1995}
+
+  - id: Bus-CeskyTesin-BS
+    sprite: tesin-bs
+    layouts: 8
+    generate: {model: msk_tesin_bs, side: L}
+    name_en: "Český Těšín bus terminal, flat roof over brick, both sides"
+    name_cs: "Terminál Český Těšín, plochá střecha nad cihlou, obě strany"
+    card: {name: "Český Těšín bus terminal", place: "Moravskoslezský kraj", Side: "Both sides", section: "Bus stations"}
+    fields: {level: 8, enables_pax: 1, intro_year: 2022}
+
+  - id: Bus-Havirov-BS
+    sprite: havirov-bs
+    layouts: 8
+    generate: {model: msk_havirov_bs, side: L}
+    name_en: "Havířov bus terminal, white roofs on leaning supports, both sides"
+    name_cs: "Terminál Havířov, bílé střechy na šikmých podpěrách, obě strany"
+    card: {name: "Havířov bus terminal", place: "Moravskoslezský kraj", Side: "Both sides", section: "Bus stations"}
+    fields: {level: 8, enables_pax: 1, intro_year: 2021}
+
+  - id: Bus-OstravaHlavni-BS
+    sprite: ostrava-band-bs
+    layouts: 8
+    generate: {model: msk_ostrava_band_bs, side: L}
+    name_en: "Ostrava hl.n. forecourt, flat roof with a silver edge, both sides"
+    name_cs: "Přednádraží Ostrava hl.n., plochá střecha se stříbrným okrajem, obě strany"
+    card: {name: "Ostrava hl.n. forecourt", place: "Moravskoslezský kraj", Side: "Both sides", section: "Bus stations"}
+    fields: {level: 8, enables_pax: 1, intro_year: 2007}

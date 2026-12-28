@@ -10,9 +10,10 @@ from __future__ import annotations
 
 import numpy as np
 
+from brno import v_canopy
 from core import Solid, TW, ZW, sd_box, sd_profile
 from metro import ends, noisy, side
-from rail import EDGE, PLAT_Z, SIGN_BLUE, SODIUM, YELLOW, every, lamps, name_board, platform_furniture
+from rail import EDGE, PLAT_Z, SIGN_BLUE, SODIUM, YELLOW, benches, every, lamps, name_board, platform_furniture
 
 C_EDGE = 0.5 - EDGE
 LOW_Z = 1.2
@@ -203,11 +204,11 @@ def hut(kind):
     return model
 
 
-def teal_sheet(tile, z):
+def teal_sheet(tile, z, col=(40, 142, 132)):
     """The shelter of the line Plzeň - Klatovy: a frame of teal-green square tubes, back and sides of light grey corrugated sheet laid flat with a gap below, one thin roof
     sloping to the back, a teal bench, the big blue name board on the front edge and a small one over it (atlasdrah.net 12174 and 12169 in the list of the Plzeň
     timetable session)"""
-    b0, b1, c0, c1, col = 0.28, 0.72, 0.024, 0.130, (40, 142, 132)
+    b0, b1, c0, c1 = 0.28, 0.72, 0.024, 0.130
     if not fits(tile, b0 - 0.02, b1 + 0.02):
         return []
 
@@ -248,9 +249,52 @@ def blue_edge(tile, z):
     return S + [sign(tile, 0.56, 0.150, c1 + 0.020, z + 11.5, z + 14.0)]
 
 
+def panel_hut(paint):
+    def model(tile, z):
+        """The light cabin of flat panels with a closed room: a thin flat roof that sticks out, a door between two rows of narrow upright windows, the name board on the roof's front
+        edge (Dubová Lhota, Lomnička, Všenice in the list of the Plzeň timetable session; photo Zastávka Lomnička)"""
+        b0, b1, c0, c1 = 0.26, 0.74, 0.008, 0.120
+        if not fits(tile, b0, b1):
+            return []
+
+        def wall(ctx):
+            out = noisy(paint, ctx, 6)
+            front, h, s = ctx.c > c1 - 0.004, ctx.z - z, np.abs(ctx.a - 0.5)
+            out = np.where((np.mod(ctx.a + ctx.c, 0.060) < 0.004)[:, None], out - 22, out)
+            out = np.where((front & (s < 0.028) & (h < 7.4))[:, None], np.array((92, 84, 78), float), out)
+            win = (front & (s > 0.046) & (s < 0.215) & (np.mod(s - 0.046, 0.034) < 0.022)) | ((np.abs(ctx.n[:, 0]) > 0.7) & (np.abs(ctx.c - 0.064) < 0.022))
+            return np.where((win & (h > 3.6) & (h < 7.2))[:, None], np.array((66, 76, 84), float), out)
+        return [box(tile, (b0, c0, z), (b1, c1, z + 9.0), mat=wall),
+                Solid(lambda p: sd_box(p, (b0 - 0.022, c0 - 0.012, z + 9.0), (b1 + 0.022, c1 + 0.034, z + 10.1)), (186, 184, 178), part=side(tile)), sign(tile, 0.5, 0.110, c1 + 0.036, z + 9.9, z + 12.5)]
+    return model
+
+
+def anthracite(tile, z):
+    """The newest shelter of the railway: anthracite steel, a flat roof with light timber boards underneath, clear glass, one bench, a railing of upright bars beside it, the dark blue
+    name board on two dark posts (Dýšina in the list of the Plzeň timetable session, atlasdrah.net 15298)"""
+    b0, b1, c0, c1, col = 0.27, 0.69, 0.020, 0.140, (62, 68, 76)
+    if not fits(tile, b0, 0.95):
+        return []
+
+    def slab_(ctx):
+        out = np.where((ctx.n[:, 2] > 0.5)[:, None], noisy((104, 110, 118), ctx, 5), np.array(col, float))
+        return np.where((ctx.z < z + 9.9)[:, None], np.array((204, 160, 104), float), out)
+    glass = (190, 208, 212)
+    S = [box(tile, (b0 - 0.022, c0 - 0.014, z + 9.2), (b1 + 0.022, c1 + 0.030, z + 11.2), mat=slab_, snow=True), box(tile, (b0, c0 - 0.002, z + 0.7), (b1, c0 + 0.002, z + 9.2), glass, glass=0.60)]
+    for a in (b0, b1):
+        S.append(box(tile, (a - 0.002, c0, z + 0.7), (a + 0.002, c1 - 0.02, z + 9.2), glass, glass=0.60))
+    for a in np.linspace(b0, b1, 4):
+        S.append(box(tile, (a - 0.006, c0 - 0.006, z), (a + 0.006, c0 + 0.006, z + 9.3), col))
+    for a in (b0, b1):
+        S.append(box(tile, (a - 0.006, c1 - 0.006, z), (a + 0.006, c1 + 0.006, z + 9.3), col))
+    S += [box(tile, (b0 + 0.06, c0 + 0.022, z + 1.8), (b1 - 0.14, c0 + 0.050, z + 2.4), (190, 146, 94)), sign(tile, 0.85, 0.085, 0.030, z + 6.4, z + 9.0, col=(26, 40, 92))]
+    return S + [box(tile, (a - 0.005, 0.025, z), (a + 0.005, 0.035, z + 9.2), col) for a in (0.785, 0.915)]
+
+
 SHELTERS = {"open": None, "precast_grey": precast("grey"), "precast_light": precast("light"),
             "glass_blue": glazed((66, 160, 216), (206, 224, 232), True), "glass_brown": glazed((70, 76, 86), (222, 166, 134), False),
-            "masonry": masonry, "boards": hut("boards"), "sheet": hut("sheet"), "teal": teal_sheet, "blue_edge": blue_edge}
+            "masonry": masonry, "boards": hut("boards"), "sheet": hut("sheet"), "teal": teal_sheet, "blue_edge": blue_edge,
+            "steel_blue": lambda t, z: teal_sheet(t, z, (36, 84, 176)), "panel_yellow": panel_hut((238, 220, 156)), "panel_white": panel_hut((212, 214, 210)), "anthracite": anthracite}
 
 
 def stop(kind, shelter):
@@ -269,6 +313,27 @@ def stop(kind, shelter):
     return model
 
 
-COMBOS = ([("ribbed", s) for s in SHELTERS if s not in ("boards", "sheet", "teal")] + [("console", s) for s in SHELTERS]
-          + [("low", s) for s in ("open", "precast_grey", "precast_light", "masonry", "boards", "sheet", "teal")])
+# post and beams, edge, top, underside
+BUTTERFLY = {"teal": ((158, 164, 166), (28, 132, 122), (112, 146, 142), (150, 156, 154)), "blue": ((176, 182, 186), (34, 62, 140), (134, 142, 152), (156, 160, 164)),
+             "grey": ((92, 96, 102), (84, 88, 94), (142, 146, 148), (150, 152, 152)), "red": ((150, 48, 44), (150, 48, 44), (156, 150, 144), (158, 152, 146))}
+
+
+def butterfly(kind, look):
+    """a long V-shaped roof of ribbed sheet over the ordinary platform, whole on an island, one tile after the other without a seam: the rebuilt main lines of the Plzeň region (Kozolupy
+    teal, Pňovany and Křimice blue, Holoubkov and Kařízek grey, Horažďovice předměstí red; photo Klatovy, nádraží, nástupiště (2)); its ends go on as Platform-Ribbed-Open or -Console-Open"""
+    post, edge, top, soffit = BUTTERFLY[look]
+    roof = v_canopy(post, post, soffit, top, (170, 170, 166), fascia=edge, rise=2.4, z0=13.2)
+
+    def model(tile):
+        S = slab(tile, kind) + roof(tile)[1:]                                     # without the canopy's own platform
+        return S + benches(tile, (134, 98, 70) if kind != "ribbed" else (96, 100, 104), (70, 74, 78), at=(0.5,), c=0.05)
+    model.island = True
+    model.rooflights = {}
+    return model
+
+
+_NEW = ("steel_blue", "panel_yellow", "panel_white", "anthracite")
+COMBOS = ([("ribbed", s) for s in SHELTERS if s not in ("sheet", "teal") + _NEW[:3]] + [("console", s) for s in SHELTERS if s != "anthracite"]
+          + [("low", s) for s in ("open", "precast_grey", "precast_light", "masonry", "boards", "sheet", "teal", "glass_blue", "steel_blue", "panel_yellow", "panel_white")])
 MODELS = {f"reg_{k}_{s}": stop(k, s) for k, s in COMBOS}
+MODELS.update({f"reg_{k}_roof_{c}": butterfly(k, c) for k in ("ribbed", "console") for c in BUTTERFLY})

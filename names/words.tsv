@@ -12,6 +12,7 @@ Airmail building of 1920	Letecká pošta z roku 1920
 Airmail office of 1930	Letecká pošta z roku 1930
 Airport post office of 1950	Letištní pošta z roku 1950
 Airport tower of 1920	Letištní věž z roku 1920
+Anthracite, timber underneath	Antracitový, dřevěný podhled
 Approach lights (ALSF-2)	Přibližovací světla (ALSF-2)
 Approach lights (PAPI)	Přibližovací světla (PAPI)
 Apron with jet bridges	Odbavovací plocha s nástupními mosty
@@ -42,6 +43,7 @@ Benešov bus station	Autobusové nádraží Benešov
 Benešov u Prahy	Benešov u Prahy
 Beroun	Beroun
 Beroun bus station	Autobusové nádraží Beroun
+Bezdružice station building	Výpravní budova Bezdružice
 Big, gable in the middle	Velká se štítem uprostřed
 Bike tower	Cyklověž (Biketower)
 Black canopy	Černý přístřešek
@@ -49,6 +51,7 @@ Black pillar	Černý sloup
 Black, red frame	Černý, červený rám
 Block post (hradlo)	Hradlo
 Blue steel	Modrý ocelový
+Blue, corrugated sheet	Modrý, vlnitý plech
 Boards	Návěstní tabule
 Bohumín	Bohumín
 Bohumín station building	Výpravní budova Bohumín
@@ -141,6 +144,7 @@ Crane	Jeřáb
 Cream	Krémová
 Cream wing	Krémové křídlo
 Customs gate	Celnice
+Czech end	Český konec
 DPMB stop	Zastávka DPMB
 Dark	Tmavý
 Dark red brick	Tmavě červené cihly
@@ -207,6 +211,7 @@ Gable in the middle	Štít uprostřed
 Gas tank	Zásobník plynu
 Gate	Brána
 Geologická	Geologická
+German end	Německý konec
 Gigantic terminal hall (3x3)	Gigantická odbavovací hala (3x3)
 Glass hall	Skleněná hala
 Glass wing	Skleněné křídlo
@@ -246,6 +251,8 @@ Grygov	Grygov
 Hairpin stop post	Vlásenkový označník
 Hall	Hala
 Hall with the clock tower	Hala s hodinovou věží
+Halt of the 1930s	Zastávka z 30. let
+Halt with a board edge	Zastávka s prkennou hranou
 Hanušovice	Hanušovice
 Havířov	Havířov
 Havířov bus terminal	Terminál Havířov
@@ -350,6 +357,11 @@ Long and low	Dlouhá přízemní
 Long block	Dlouhý blok
 Long cargo dock	Dlouhý nákladní přístav
 Long green	Dlouhý zelený
+Long low hut	Dlouhý nízký domek
+Long roof, blue edge	Dlouhá střecha, modrá hrana
+Long roof, grey edge	Dlouhá střecha, šedá hrana
+Long roof, red edge	Dlouhá střecha, červená hrana
+Long roof, teal edge	Dlouhá střecha, zelenomodrá hrana
 Look	Vzhled
 Look 1	Vzhled 1
 Look 2	Vzhled 2
@@ -528,6 +540,7 @@ On posts	Na sloupcích
 One arm	Jedno rameno
 One side	Jedna strana
 One storey	Přízemní
+One storey, clipped gable	Přízemní, zkosený štít
 One tube	Jedna trubka
 One way	Jednosměrný provoz
 One-way runway sign	Jednosměrná značka pro ranveje
@@ -542,6 +555,7 @@ Open platform	Volné nástupiště
 Open shelter	Otevřený přístřešek
 Orange block	Oranžový blok
 Orange tiled ground	Oranžová dlažba
+Orange-red brick	Oranžovočervené cihly
 Ornamental cast-iron stop	Označník s ozdobným litinovým rámem
 Ostrava hl.n.	Ostrava hl.n.
 Ostrava hl.n. forecourt	Přednádraží Ostrava hl.n.
@@ -564,6 +578,8 @@ Paint	Nátěr
 Painted	Barevný
 Painted wall	Malovaná stěna
 Pakset style	Původní z paku
+Panel hut, white	Panelová čekárna, bílá
+Panel hut, yellow	Panelová čekárna, žlutá
 Panel post	Panelový označník
 Pardubice city stop	Zastávka MHD Pardubice
 Pardubice hl.n.	Pardubice hl.n.
@@ -583,6 +599,7 @@ Paved road	Dlážděná silnice
 Pavement	Chodník
 Pavilion	Pavilon
 Paving	Dlažba
+Peach	Broskvová
 Pillars	Pilíře
 Plain block	Prostý patrový blok
 Plain pillars	Jednoduché pilíře
@@ -778,6 +795,7 @@ Stránská skála	Stránská skála
 Studénka	Studénka
 Studénka station building	Výpravní budova Studénka
 Style	Provedení
+Stříbro station building	Výpravní budova Stříbro
 Suchdol nad Odrou	Suchdol nad Odrou
 Suchdol nad Odrou station building	Výpravní budova Suchdol nad Odrou
 Surface	Povrch
@@ -796,6 +814,7 @@ TSK stop, curved, new signs	Zahnutý označník TSK, nový IS
 TSK stop, new signs	Označník TSK, nový IS
 TSK stop, newer design	Označník TSK, nové provedení
 TSK stop, older design	Označník TSK, staré provedení
+Tachov station building	Výpravní budova Tachov
 Tarmac taxiway	Asfaltová pojezdová dráha
 Teal, corrugated sheet	Zelenomodrý, vlnitý plech
 Terminal of the 1950s	Terminál z 50. let
@@ -921,7 +940,10 @@ Yellow light	Žluté světlo
 Yellow lines	Žluté čáry
 Yellow paint	Žlutá
 Yellow steel	Žlutý ocelový
+Yellow with boards	Žlutá s bedněním
 Yellow ČSAD stop	Žlutá zastávka ČSAD
+Yellow, brown roof	Žlutá, hnědá střecha
+Yellow, red roof	Žlutá, červená střecha
 Zlín bus station	Autobusové nádraží Zlín
 Zlín city stop	Zastávka MHD Zlín
 Znojmo	Znojmo
@@ -950,4 +972,5 @@ Zábřeh na Moravě	Zábřeh na Moravě
 Šumperk bus station	Autobusové nádraží Šumperk
 Železná Ruda centrum station building	Výpravní budova Železná Ruda centrum
 Železná Ruda město station building	Výpravní budova Železná Ruda město
+Železná Ruda-Alžbětín station building	Výpravní budova Železná Ruda-Alžbětín
 Židlochovice	Židlochovice

@@ -9,6 +9,8 @@
 #   Plzeň-Jižní Předměstí     Hall, Wing
 #   Horažďovice předměstí     End, Middle, End
 #   Železná Ruda město        Left, Middle, Right
+#   Železná Ruda-Alžbětín     Czech, Middle (1-3x), German
+#   Bezdružice                Bezdruzice, Wing
 #
 # Sprites are generated: python tools/gen_stops.py station-rail/plk-nadrazi
 #                        [--only SPRITE] [--preview DIR]
@@ -331,3 +333,66 @@ objects:
     name_cs: "Výpravní budova Plzeň-Slovany, výtahová věž"
     card: {name: "Plzeň-Slovany station building", place: "Plzeňský kraj", Part: "Lift tower"}
     fields: {type: extension, level: 3, enables_pax: 1, enables_post: 1, intro_year: 2023}
+
+  - id: Building-Alzbetin-Czech
+    sprite: b-alzbetin-cz
+    layouts: 4
+    generate: {building: plk_alzbetin_cz, stretch: 1.1}
+    name_en: "Železná Ruda-Alžbětín station building, Czech end in red boards"
+    name_cs: "Výpravní budova Železná Ruda-Alžbětín, český konec s červeným bedněním"
+    card: {name: "Železná Ruda-Alžbětín station building", place: "Plzeňský kraj", Part: "Czech end"}
+    fields: {type: extension, level: 8, enables_pax: 1, enables_post: 1, intro_year: 1877}
+
+  - id: Building-Alzbetin-Middle
+    sprite: b-alzbetin-middle
+    layouts: 4
+    generate: {building: plk_alzbetin_middle, stretch: 1.1}
+    name_en: "Železná Ruda-Alžbětín station building, middle on the state border"
+    name_cs: "Výpravní budova Železná Ruda-Alžbětín, střed na státní hranici"
+    card: {name: "Železná Ruda-Alžbětín station building", place: "Plzeňský kraj", Part: "Middle"}
+    fields: {type: extension, level: 8, enables_pax: 1, enables_post: 1, intro_year: 1877}
+
+  - id: Building-Alzbetin-German
+    sprite: b-alzbetin-de
+    layouts: 4
+    generate: {building: plk_alzbetin_de, stretch: 1.1}
+    name_en: "Železná Ruda-Alžbětín station building, German end in grey boards"
+    name_cs: "Výpravní budova Železná Ruda-Alžbětín, německý konec se šedým bedněním"
+    card: {name: "Železná Ruda-Alžbětín station building", place: "Plzeňský kraj", Part: "German end"}
+    fields: {type: extension, level: 8, enables_pax: 1, enables_post: 1, intro_year: 1877}
+
+  - id: Building-Bezdruzice
+    sprite: b-bezdruzice
+    layouts: 4
+    generate: {building: plk_bezdruzice, stretch: 1.3}
+    name_en: "Bezdružice station building, house"
+    name_cs: "Výpravní budova Bezdružice, dům"
+    card: {name: "Bezdružice station building", place: "Plzeňský kraj", Part: "House"}
+    fields: {type: extension, level: 8, enables_pax: 1, enables_post: 1, intro_year: 1901}
+
+  - id: Building-Bezdruzice-Wing
+    sprite: b-bezdruzice-wing
+    layouts: 4
+    generate: {building: plk_bezdruzice_wing, stretch: 1.3}
+    name_en: "Bezdružice station building, low wing"
+    name_cs: "Výpravní budova Bezdružice, nízké křídlo"
+    card: {name: "Bezdružice station building", place: "Plzeňský kraj", Part: "Low wing"}
+    fields: {type: extension, level: 8, enables_pax: 1, enables_post: 1, intro_year: 1901}
+
+  - id: Building-Stribro
+    sprite: b-stribro
+    layouts: 4
+    generate: {building: plk_stribro, stretch: 1.2}
+    name_en: "Stříbro station building"
+    name_cs: "Výpravní budova Stříbro"
+    card: {name: "Stříbro station building", place: "Plzeňský kraj"}
+    fields: {type: extension, level: 8, enables_pax: 1, enables_post: 1, intro_year: 1872}
+
+  - id: Building-Tachov
+    sprite: b-tachov
+    layouts: 4
+    generate: {building: plk_tachov, stretch: 1.3}
+    name_en: "Tachov station building"
+    name_cs: "Výpravní budova Tachov"
+    card: {name: "Tachov station building", place: "Plzeňský kraj"}
+    fields: {type: extension, level: 8, enables_pax: 1, enables_post: 1, intro_year: 1895}
