@@ -550,17 +550,11 @@ Minimum50	Minimum speed		Speed=50 km/h	Pole=White pole
 Minimum50_Zn	Minimum speed		Speed=50 km/h	Pole=Grey pole
 Minimum80	Minimum speed		Speed=80 km/h	Pole=White pole
 Minimum80_Zn	Minimum speed		Speed=80 km/h	Pole=Grey pole
-NoEntry	No entry		Pole=White pole
-NoEntry_Zn	No entry		Pole=Grey pole
-OneWay	One way		Pole=White pole
-OneWay_Zn	One way		Pole=Grey pole
 Policajt	Policeman at a crossroads	
 RisingBollards	Rising bollards	
 RoadGate	Road barrier	
 RoadClosed	Road closed		Pole=White pole
 RoadClosed_Zn	Road closed		Pole=Grey pole
-RoundAbout	Roundabout		Pole=White pole
-RoundAbout_Zn	Roundabout		Pole=Grey pole
 ForkStandSign-Road	Stand sign	
 TollGate	Toll gate	
 Traffic_Light	Traffic lights		Look=On posts

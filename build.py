@@ -408,7 +408,8 @@ def stage_station_set(station_yaml: Path, mode: str, out_dir: Path,
 # Signal sets (signal-<mode>/.../signal.yaml): roadsign objects on the sheet
 # layout of tools/sign_extract.py / gen_signals.py: 4 columns (images N, S, W,
 # E) by one row per state, Image[4 * row + col], plus a last row with the
-# cursor (col 0) and the 32x32 toolbar icon (col 1).
+# cursor (col 0) and the 32x32 toolbar icon (col 1). ``parts: N`` in the yaml: the
+# last N rows of pictures are part[] (street signs with two posts, fork only).
 def emit_signal_dat(spec: dict, obj: dict, mode: str, state_rows: int) -> str:
     bn = station_basename(spec, obj)
     credit = obj.get("copyright", spec.get("copyright"))
@@ -419,8 +420,10 @@ def emit_signal_dat(spec: dict, obj: dict, mode: str, state_rows: int) -> str:
         f"waytype={MODE_WAYTYPES[mode]}",
     ]
     lines += [f"{k}={v}" for k, v in obj.get("fields", {}).items()]
+    part_from = 4 * (state_rows - obj.get("parts", 0))
     for i in range(4 * state_rows):
-        lines.append(f"Image[{i}]={bn}.{i // 4}.{i % 4}")
+        key = f"Image[{i}]" if i < part_from else f"part[{i - part_from}]"
+        lines.append(f"{key}={bn}.{i // 4}.{i % 4}")
     lines.append(f"cursor={bn}.{state_rows}.0")
     lines.append(f"icon=> {bn}.{state_rows}.1")
     return "\n".join(lines) + "\n"

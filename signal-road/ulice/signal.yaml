@@ -1,0 +1,32 @@
+# Czech street signs (dist/VZ-Signs-road.pak), see CLAUDE.md "Road signs": one way, no entry, both on one tile and the roundabout. They replace OneWay, NoEntry
+# and RoundAbout (and their _Zn twins) of pak128.cs, which compat.tab turns into these when a save is loaded (legacy/pak128cs-road-signs/).
+# faces_exit and part[] are known only to the fork (simutrans-122.0 ebd58ac): the no entry sign goes by the way out of its tile.
+# Sheets are generated: python tools/gen_streetsigns.py signal-road/ulice/sprites
+group: Signs
+makeobj: fork
+objects:
+- id: OneWay
+  sprite: oneway
+  fields: {single_way: 1, cost: 500, offset_left: 0}
+  name_en: One way
+  name_cs: Jednosměrný provoz
+  card: {name: "One way"}
+- id: NoEntry
+  sprite: noentry
+  fields: {single_way: 1, faces_exit: 1, cost: 500, offset_left: 0}
+  name_en: No entry
+  name_cs: Zákaz vjezdu
+  card: {name: "No entry"}
+- id: OneWay-NoEntry
+  sprite: oneway-noentry
+  parts: 2                      # the last two rows of pictures: the one way sign alone, the no entry sign alone
+  fields: {single_way: 1, faces_exit: 1, cost: 500, offset_left: 0}
+  name_en: One way with no entry at the other end
+  name_cs: Jednosměrný provoz se zákazem vjezdu na druhém konci
+  card: {name: "One way and no entry"}
+- id: RoundAbout
+  sprite: roundabout
+  fields: {single_way: 1, cost: 500, offset_left: 0}
+  name_en: Roundabout, give way
+  name_cs: Kruhový objezd, dej přednost v jízdě
+  card: {name: "Roundabout"}

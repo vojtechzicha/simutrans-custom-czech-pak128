@@ -464,14 +464,9 @@ Minimum30_Zn	Minimum speed, 30 km/h, grey pole
 Minimum50	Minimum speed, 50 km/h, white pole	
 Minimum50_Zn	Minimum speed, 50 km/h, grey pole	
 Minimum80_Zn	Minimum speed, 80 km/h, grey pole	
-NoEntry_Zn	No entry, grey pole	
-OneWay	One way, white pole	
-OneWay_Zn	One way, grey pole	
 Policajt	Policeman at a crossroads	Policista na křižovatce
 RoadGate	Road barrier	
 RoadClosed_Zn	Road closed, grey pole	
-RoundAbout	Roundabout, white pole	Kruhový objezd, bílý sloupek
-RoundAbout_Zn	Roundabout, grey pole	Kruhový objezd, šedý sloupek
 ForkStandSign-Road	Stand sign	Označení stání
 TollGate	Toll gate	
 Traffic_Light	Traffic lights, on posts	Semafor, na sloupcích

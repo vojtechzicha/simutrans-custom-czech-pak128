@@ -860,6 +860,10 @@ The D1/D3 sheets are generated from the extracted pak128.cs art in `signal-rail/
 
 `signal-road/dalnice/` (`group: Signs` → `VZ-Signs-road.pak`) holds the Czech motorway signs IZ 1a, IZ 1b (green), IZ 2a and IZ 2b (blue): one-way signs, the start ones with a minimum speed of 80 and 50 km/h. `python tools/gen_roadsigns.py signal-road/dalnice/sprites` draws them pixel by pixel (variant C, the owner's pick of 2026-12-23) on the posts of the old `Autobahn_*` signs. Those twelve are out of the pakset: `tools/pak_drop.py` cuts objects out of an upstream pak and leaves the rest byte-identical, and `compat.tab` turns the old names into the new ones when a save is loaded (`legacy/pak128cs-road-signs/README.md`).
 
+`signal-road/ulice/` (same pak) holds the street signs one way (IP 4b), no entry (B 2), both on one tile and the roundabout with give way (C 1 under P 4), approved by the owner on 2026-12-28. `python tools/gen_streetsigns.py signal-road/ulice/sprites [--preview PNG]` sets them pixel by pixel like the stop signs: no white rim, no half tones, the arrow upright and even on a slanted plate. They replace pak128.cs's `OneWay`, `NoEntry`, `RoundAbout` and the `_Zn` twins, which are out of the two old paks (`legacy/pak128cs-road-signs/README.md`).
+- The game asks for the picture of the direction the traffic comes from (N, S, W, E). A one way sign faces that traffic; a no entry sign faces whoever would come in at the other end, so its pictures face S, N, E, W and it carries `faces_exit=1` (fork ebd58ac: on a bend the picture goes by the way out); the roundabout sign stands on the ring and faces the driver of the arm before it.
+- `parts: 2` in the yaml makes the last two picture rows `part[0..7]` (the one way and the no entry sign alone, for bends). More than four `Image`s would make a road sign a traffic light for older programs.
+
 ## Names and Build window cards (`names/`)
 
 The fork's Build window (owner, 2026-12-22) shows every buildable object as a picture card and keeps the versions of one thing on one card. The pakset supplies the names and the cards; every run of `build.py` writes them and the install copies them:
