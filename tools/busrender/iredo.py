@@ -47,6 +47,7 @@ LIVERY = {
     "zdarbilomodra": ("white-blue-red", "bílo-modro-červená"),
     "pidcervenomodrobila": ("PID red-blue-white", "PID červeno-modro-bílá"),
     "bors": ("BORS yellow-blue", "BORS žluto-modrá"),
+    "3csadbilozelena": ("3ČSAD white-green", "3ČSAD bílo-zelená"),
 }
 # yaml colour slug -> the iredo_models.LIVERIES key when they differ (registered on use)
 LIVERY_KEY = {"pidcervenomodrobila": "pid-b"}
@@ -136,10 +137,12 @@ FAMILIES = {
         "is drawn as the BusLine green."),
     "crossway_le_line_10_8m": fam("CrosswayLELine108", "Crossway_LE_Line_10_8M", "Iveco Crossway LE LINE 10,8M", BUS,
         [("bila", "BusLine KHK"), ("cds", "CDS Náchod"), ("ptransport", "P-transport"),
-         ("bilapk", "ZDAR"), ("buslinezelena", "BusLine Pardubicko")],
+         ("bilapk", "ZDAR"), ("buslinezelena", "BusLine Pardubicko"),
+         ("3csadbilozelena", "Transdev Čechy")],
         fields(590000, 80, 100, 10, 210, 7, 2014),
         "Iveco Crossway LE LINE 10,8M. KHK 2026: BusLine KHK 4, CDS Náchod 2,\n"
-        "P-transport 1. Pardubický kraj 2026: ZDAR 2 (white), BusLine Pardubicko 5L1 1169 (green)."),
+        "P-transport 1, Transdev Čechy 2 in the 3ČSAD white-green (9T4 5810, 9T8 4991, Rychnov nad\n"
+        "Kněžnou). Pardubický kraj 2026: ZDAR 2 (white), BusLine Pardubicko 5L1 1169 (green)."),
     "crossway_le_line_14_5m": fam("CrosswayLELine145", "Crossway_LE_Line_14_5M", "Iveco Crossway LE LINE 14,5M", BUS,
         [("bila", "BusLine KHK"), ("transdev", "Transdev Čechy"), ("cds", "CDS Náchod"),
          ("bilapk", "CAR-TOUR")],
@@ -169,10 +172,11 @@ FAMILIES = {
         "Iveco Crossway LE CITY 10,8M, doors 2-2-0. MHD Dvůr Králové nad Labem (KAD,\n"
         "7H7 2724, 2021, IREDO lines 481/482) in the town photo wrap."),
     "irisbus_crossway_le_12m": fam("IrisbusCrosswayLE", "Irisbus_Crossway_LE_12M", "Irisbus Crossway LE 12M", BUS,
-        [("transdev", "Transdev Čechy"), ("bila", "Transdev Čechy")],
+        [("transdev", "Transdev Čechy"), ("bila", "Transdev Čechy"), ("3csadbilozelena", "Transdev Čechy")],
         fields(600000, 92, 100, 11, 243, 8, 2007),
-        "Irisbus Crossway LE 12M (2007-2013 front). KHK 2026: Transdev Čechy 2 (one\n"
-        "with the figure, one white)."),
+        "Irisbus Crossway LE 12M (2007-2013 front). KHK 2026: Transdev Čechy 3 (one\n"
+        "with the figure, one white, 7T8 1557 at Nové Město nad Metují in the 3ČSAD\n"
+        "white-green)."),
     "irisbus_crossway_12_8m": fam("IrisbusCrossway128", "Irisbus_Crossway_12_8M", "Irisbus Crossway 12,8M", BUS,
         [("bila", "Transdev Čechy")],
         fields(590000, 86, 100, 12, 243, 9, 2006),
@@ -242,7 +246,7 @@ def main(argv):
         for slug, _ in f["liveries"]:
             key = LIVERY_KEY.get(slug, slug)
             if key not in M.LIVERIES:
-                import pid                             # noqa: F401  (registers pid-a / pid-b)
+                import odis_town, pid                  # noqa: F401,E401  (register 3csadbilozelena; pid-a / pid-b)
             rows = [row_for(cls, key)]
             rows_all += rows
             save_rows(rows, os.path.join(d, "sprites", f"{slug}.png"))
