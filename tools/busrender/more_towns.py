@@ -564,7 +564,7 @@ def f_sections(f):
 def yaml_text(f):
     slug, en, cs = f["livery"]
     src = "tools/busrender/" + ("dpo_solaris.py" if f["lens"] else "dpmhk.py")
-    note = ["# " + x for x in f["note"].split("\\n")]
+    note = ["# " + x for x in f["note"].replace("\\n", "\n").split("\n")]
     like = f'# Figures as {f["like"]}.'
     art = ([like, "# Sprite: " + f["sprite"] + "."] if f["sprite"] else
            [like + " Sprite: original box-model render (vojtechzicha), the body of",
