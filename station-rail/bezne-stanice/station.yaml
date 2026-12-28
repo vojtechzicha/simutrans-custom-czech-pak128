@@ -1190,3 +1190,11 @@ objects:
     name_cs: "Zvýšené nástupiště (světlé žebrované bloky), tyrkysový přístřešek"
     card: {name: "Country platform", Edge: "Ribbed concrete", Roof: "Teal, corrugated sheet"}
     fields: {level: 7, enables_pax: 1, intro_year: 2010}
+
+  - id: Platform-Ribbed-BlueBox
+    sprite: p_ribbed_blue_box
+    generate: {model: reg_ribbed_blue_box}
+    name_en: "Raised platform (light ribbed blocks), royal blue box shelter"
+    name_cs: "Zvýšené nástupiště (světlé žebrované bloky), sytě modrý přístřešek"
+    card: {name: "Country platform", Edge: "Ribbed concrete", Roof: "Blue box"}
+    fields: {level: 7, enables_pax: 1, intro_year: 2008}

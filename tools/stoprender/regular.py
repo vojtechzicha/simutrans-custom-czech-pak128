@@ -643,6 +643,6 @@ def butterfly(kind, look):
 _NEW = ("steel_blue", "panel_yellow", "panel_white", "anthracite")
 COMBOS = ([("ribbed", s) for s in SHELTERS if s != "sheet" and s not in _NEW[:3] + _ULK and s not in _ONE and s not in _KVK] + [("console", s) for s in SHELTERS if s != "anthracite" and s not in _ONE and s not in _KVK]
           + [("low", s) for s in ("open", "precast_grey", "precast_light", "masonry", "boards", "sheet", "teal", "glass_blue", "steel_blue", "panel_yellow", "panel_white")]
-          + [(k, s) for s, k in _ONE.items()] + [("narrow", s) for s in ("open",) + _KVK] + [("console", s) for s in ("white_box", "cut_corners", "split_blocks")] + [("low", s) for s in ("white_box", "cut_corners", "split_blocks", "braced_brown", "blue_box")] + [("white", "open")])
+          + [(k, s) for s, k in _ONE.items()] + [("narrow", s) for s in ("open",) + _KVK] + [("console", s) for s in ("white_box", "cut_corners", "split_blocks")] + [("low", s) for s in ("white_box", "cut_corners", "split_blocks", "braced_brown", "blue_box")] + [("white", "open"), ("ribbed", "blue_box")])
 MODELS = {f"reg_{k}_{s}": stop(k, s) for k, s in COMBOS}
 MODELS.update({f"reg_{k}_roof_{c}": butterfly(k, c) for k in ("ribbed", "console") for c in BUTTERFLY})
