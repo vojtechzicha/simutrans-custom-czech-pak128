@@ -1,0 +1,660 @@
+# The ordinary road stops of the Ústecký kraj (tools/stoprender/ulk_road.py), after the lists of the Ústecký timetable session of 28 December 2026
+# (stops_regular.md; stations_road.md nos. 1-5, 9, 10, 25): the villages with the plain old disc, the town stops of Ústí nad Labem, Teplice, Most and
+# Litvínov, Chomutov and Jirkov, Děčín. -L is the far kerb (north or west of the road), -P the near one, -BS has the shelter on the far kerb and the
+# sign alone on the other. Intro years are estimates.
+#
+# Sprites are generated: python tools/gen_stops.py station-road/ulk-zastavky [--only SPRITE] [--preview DIR]
+
+group: StationsULK
+stretch: 1.8
+
+preview_vehicle: {sheet: ../../vehicle-bus/duk/crossway_le_line_12m/sprites/dukzelena.png, row: 0, yoff: 0}
+
+objects:
+  - id: Stop-DUK-Sign-Verge-L
+    sprite: verge-l
+    layouts: 8
+    generate: {model: ulk_r_verge, side: L}
+    name_en: "Village stop, Ústecký kraj, round sign in the verge, left side"
+    name_cs: "Zastávka na vsi, Ústecký kraj, kulatý označník u krajnice, vlevo"
+    card: {name: "Village stop, Ústecký kraj", place: "Ústecký kraj", Side: "Left side", Ground: "Verge", Shelter: "Post only"}
+    fields: {level: 1, enables_pax: 1, intro_year: 1980}
+
+  - id: Stop-DUK-Sign-Verge-P
+    sprite: verge-p
+    layouts: 8
+    generate: {model: ulk_r_verge, side: P}
+    name_en: "Village stop, Ústecký kraj, round sign in the verge, right side"
+    name_cs: "Zastávka na vsi, Ústecký kraj, kulatý označník u krajnice, vpravo"
+    card: {name: "Village stop, Ústecký kraj", place: "Ústecký kraj", Side: "Right side", Ground: "Verge", Shelter: "Post only"}
+    fields: {level: 1, enables_pax: 1, intro_year: 1980}
+
+  - id: Stop-DUK-Sign-Verge-BS
+    sprite: verge-bs
+    layouts: 8
+    generate: {model: ulk_r_verge_bs, side: L}
+    name_en: "Village stop, Ústecký kraj, round sign in the verge, both sides"
+    name_cs: "Zastávka na vsi, Ústecký kraj, kulatý označník u krajnice, obě strany"
+    card: {name: "Village stop, Ústecký kraj", place: "Ústecký kraj", Side: "Both sides", Ground: "Verge", Shelter: "Post only"}
+    fields: {level: 1, enables_pax: 1, intro_year: 1980}
+
+  - id: Stop-DUK-Sign-Paving-L
+    sprite: paving-l
+    layouts: 8
+    generate: {model: ulk_r_paving, side: L}
+    name_en: "Village stop, Ústecký kraj, round sign on a pavement, left side"
+    name_cs: "Zastávka na vsi, Ústecký kraj, kulatý označník na chodníku, vlevo"
+    card: {name: "Village stop, Ústecký kraj", place: "Ústecký kraj", Side: "Left side", Ground: "Pavement", Shelter: "Post only"}
+    fields: {level: 1, enables_pax: 1, intro_year: 1980}
+
+  - id: Stop-DUK-Sign-Paving-P
+    sprite: paving-p
+    layouts: 8
+    generate: {model: ulk_r_paving, side: P}
+    name_en: "Village stop, Ústecký kraj, round sign on a pavement, right side"
+    name_cs: "Zastávka na vsi, Ústecký kraj, kulatý označník na chodníku, vpravo"
+    card: {name: "Village stop, Ústecký kraj", place: "Ústecký kraj", Side: "Right side", Ground: "Pavement", Shelter: "Post only"}
+    fields: {level: 1, enables_pax: 1, intro_year: 1980}
+
+  - id: Stop-DUK-Sign-Paving-BS
+    sprite: paving-bs
+    layouts: 8
+    generate: {model: ulk_r_paving_bs, side: L}
+    name_en: "Village stop, Ústecký kraj, round sign on a pavement, both sides"
+    name_cs: "Zastávka na vsi, Ústecký kraj, kulatý označník na chodníku, obě strany"
+    card: {name: "Village stop, Ústecký kraj", place: "Ústecký kraj", Side: "Both sides", Ground: "Pavement", Shelter: "Post only"}
+    fields: {level: 1, enables_pax: 1, intro_year: 1980}
+
+  - id: Stop-DUK-Masonry-L
+    sprite: hut-l
+    layouts: 8
+    generate: {model: ulk_r_hut, side: L}
+    name_en: "Village stop, Ústecký kraj, plastered hut, brown roof edge, left side"
+    name_cs: "Zastávka na vsi, Ústecký kraj, omítnutá čekárna s hnědým okrajem střechy, vlevo"
+    card: {name: "Village stop, Ústecký kraj", place: "Ústecký kraj", Side: "Left side", Ground: "Verge", Shelter: "Masonry hut"}
+    fields: {level: 3, enables_pax: 1, intro_year: 1975}
+
+  - id: Stop-DUK-Masonry-P
+    sprite: hut-p
+    layouts: 8
+    generate: {model: ulk_r_hut, side: P}
+    name_en: "Village stop, Ústecký kraj, plastered hut, brown roof edge, right side"
+    name_cs: "Zastávka na vsi, Ústecký kraj, omítnutá čekárna s hnědým okrajem střechy, vpravo"
+    card: {name: "Village stop, Ústecký kraj", place: "Ústecký kraj", Side: "Right side", Ground: "Verge", Shelter: "Masonry hut"}
+    fields: {level: 3, enables_pax: 1, intro_year: 1975}
+
+  - id: Stop-DUK-Masonry-BS
+    sprite: hut-bs
+    layouts: 8
+    generate: {model: ulk_r_hut_bs, side: L}
+    name_en: "Village stop, Ústecký kraj, plastered hut, brown roof edge, both sides"
+    name_cs: "Zastávka na vsi, Ústecký kraj, omítnutá čekárna s hnědým okrajem střechy, obě strany"
+    card: {name: "Village stop, Ústecký kraj", place: "Ústecký kraj", Side: "Both sides", Ground: "Verge", Shelter: "Masonry hut"}
+    fields: {level: 3, enables_pax: 1, intro_year: 1975}
+
+  - id: Stop-DUK-GreenEdge-L
+    sprite: greenhut-l
+    layouts: 8
+    generate: {model: ulk_r_greenhut, side: L}
+    name_en: "Village stop, Ústecký kraj, plastered hut, dark green roof edge, left side"
+    name_cs: "Zastávka na vsi, Ústecký kraj, omítnutá čekárna s tmavě zeleným okrajem střechy, vlevo"
+    card: {name: "Village stop, Ústecký kraj", place: "Ústecký kraj", Side: "Left side", Ground: "Verge", Shelter: "Masonry hut, green edge"}
+    fields: {level: 3, enables_pax: 1, intro_year: 1975}
+
+  - id: Stop-DUK-GreenEdge-P
+    sprite: greenhut-p
+    layouts: 8
+    generate: {model: ulk_r_greenhut, side: P}
+    name_en: "Village stop, Ústecký kraj, plastered hut, dark green roof edge, right side"
+    name_cs: "Zastávka na vsi, Ústecký kraj, omítnutá čekárna s tmavě zeleným okrajem střechy, vpravo"
+    card: {name: "Village stop, Ústecký kraj", place: "Ústecký kraj", Side: "Right side", Ground: "Verge", Shelter: "Masonry hut, green edge"}
+    fields: {level: 3, enables_pax: 1, intro_year: 1975}
+
+  - id: Stop-DUK-GreenEdge-BS
+    sprite: greenhut-bs
+    layouts: 8
+    generate: {model: ulk_r_greenhut_bs, side: L}
+    name_en: "Village stop, Ústecký kraj, plastered hut, dark green roof edge, both sides"
+    name_cs: "Zastávka na vsi, Ústecký kraj, omítnutá čekárna s tmavě zeleným okrajem střechy, obě strany"
+    card: {name: "Village stop, Ústecký kraj", place: "Ústecký kraj", Side: "Both sides", Ground: "Verge", Shelter: "Masonry hut, green edge"}
+    fields: {level: 3, enables_pax: 1, intro_year: 1975}
+
+  - id: Stop-DUK-Timber-L
+    sprite: timber-l
+    layouts: 8
+    generate: {model: ulk_r_timber, side: L}
+    name_en: "Village stop, Ústecký kraj, grey-brown timber cabin, left side"
+    name_cs: "Zastávka na vsi, Ústecký kraj, šedohnědá dřevěná čekárna, vlevo"
+    card: {name: "Village stop, Ústecký kraj", place: "Ústecký kraj", Side: "Left side", Ground: "Verge", Shelter: "Timber cabin"}
+    fields: {level: 3, enables_pax: 1, intro_year: 1985}
+
+  - id: Stop-DUK-Timber-P
+    sprite: timber-p
+    layouts: 8
+    generate: {model: ulk_r_timber, side: P}
+    name_en: "Village stop, Ústecký kraj, grey-brown timber cabin, right side"
+    name_cs: "Zastávka na vsi, Ústecký kraj, šedohnědá dřevěná čekárna, vpravo"
+    card: {name: "Village stop, Ústecký kraj", place: "Ústecký kraj", Side: "Right side", Ground: "Verge", Shelter: "Timber cabin"}
+    fields: {level: 3, enables_pax: 1, intro_year: 1985}
+
+  - id: Stop-DUK-Timber-BS
+    sprite: timber-bs
+    layouts: 8
+    generate: {model: ulk_r_timber_bs, side: L}
+    name_en: "Village stop, Ústecký kraj, grey-brown timber cabin, both sides"
+    name_cs: "Zastávka na vsi, Ústecký kraj, šedohnědá dřevěná čekárna, obě strany"
+    card: {name: "Village stop, Ústecký kraj", place: "Ústecký kraj", Side: "Both sides", Ground: "Verge", Shelter: "Timber cabin"}
+    fields: {level: 3, enables_pax: 1, intro_year: 1985}
+
+  - id: Stop-DUK-Glass-L
+    sprite: glass-l
+    layouts: 8
+    generate: {model: ulk_r_glass, side: L}
+    name_en: "Village stop, Ústecký kraj, light grey glass shelter, left side"
+    name_cs: "Zastávka na vsi, Ústecký kraj, světle šedý skleněný přístřešek, vlevo"
+    card: {name: "Village stop, Ústecký kraj", place: "Ústecký kraj", Side: "Left side", Ground: "Pavement", Shelter: "Glass, light grey"}
+    fields: {level: 3, enables_pax: 1, intro_year: 2005}
+
+  - id: Stop-DUK-Glass-P
+    sprite: glass-p
+    layouts: 8
+    generate: {model: ulk_r_glass, side: P}
+    name_en: "Village stop, Ústecký kraj, light grey glass shelter, right side"
+    name_cs: "Zastávka na vsi, Ústecký kraj, světle šedý skleněný přístřešek, vpravo"
+    card: {name: "Village stop, Ústecký kraj", place: "Ústecký kraj", Side: "Right side", Ground: "Pavement", Shelter: "Glass, light grey"}
+    fields: {level: 3, enables_pax: 1, intro_year: 2005}
+
+  - id: Stop-DUK-Glass-BS
+    sprite: glass-bs
+    layouts: 8
+    generate: {model: ulk_r_glass_bs, side: L}
+    name_en: "Village stop, Ústecký kraj, light grey glass shelter, both sides"
+    name_cs: "Zastávka na vsi, Ústecký kraj, světle šedý skleněný přístřešek, obě strany"
+    card: {name: "Village stop, Ústecký kraj", place: "Ústecký kraj", Side: "Both sides", Ground: "Pavement", Shelter: "Glass, light grey"}
+    fields: {level: 3, enables_pax: 1, intro_year: 2005}
+
+  - id: Stop-DUK-SheetHut-L
+    sprite: sheethut-l
+    layouts: 8
+    generate: {model: ulk_r_sheethut, side: L}
+    name_en: "Village stop, Ústecký kraj, green-grey sheet hut with the village's name, left side"
+    name_cs: "Zastávka na vsi, Ústecký kraj, šedozelená plechová čekárna s názvem obce, vlevo"
+    card: {name: "Village stop, Ústecký kraj", place: "Ústecký kraj", Side: "Left side", Ground: "Verge", Shelter: "Sheet hut"}
+    fields: {level: 3, enables_pax: 1, intro_year: 1985}
+
+  - id: Stop-DUK-SheetHut-P
+    sprite: sheethut-p
+    layouts: 8
+    generate: {model: ulk_r_sheethut, side: P}
+    name_en: "Village stop, Ústecký kraj, green-grey sheet hut with the village's name, right side"
+    name_cs: "Zastávka na vsi, Ústecký kraj, šedozelená plechová čekárna s názvem obce, vpravo"
+    card: {name: "Village stop, Ústecký kraj", place: "Ústecký kraj", Side: "Right side", Ground: "Verge", Shelter: "Sheet hut"}
+    fields: {level: 3, enables_pax: 1, intro_year: 1985}
+
+  - id: Stop-DUK-SheetHut-BS
+    sprite: sheethut-bs
+    layouts: 8
+    generate: {model: ulk_r_sheethut_bs, side: L}
+    name_en: "Village stop, Ústecký kraj, green-grey sheet hut with the village's name, both sides"
+    name_cs: "Zastávka na vsi, Ústecký kraj, šedozelená plechová čekárna s názvem obce, obě strany"
+    card: {name: "Village stop, Ústecký kraj", place: "Ústecký kraj", Side: "Both sides", Ground: "Verge", Shelter: "Sheet hut"}
+    fields: {level: 3, enables_pax: 1, intro_year: 1985}
+
+  - id: Stop-DUK-Shingle-L
+    sprite: shingle-l
+    layouts: 8
+    generate: {model: ulk_r_shingle, side: L}
+    name_en: "Village stop, Ústecký kraj, low hipped shingle roof, left side"
+    name_cs: "Zastávka na vsi, Ústecký kraj, nízká valbová šindelová střecha, vlevo"
+    card: {name: "Village stop, Ústecký kraj", place: "Ústecký kraj", Side: "Left side", Ground: "Pavement", Shelter: "Shingle roof"}
+    fields: {level: 3, enables_pax: 1, intro_year: 2005}
+
+  - id: Stop-DUK-Shingle-P
+    sprite: shingle-p
+    layouts: 8
+    generate: {model: ulk_r_shingle, side: P}
+    name_en: "Village stop, Ústecký kraj, low hipped shingle roof, right side"
+    name_cs: "Zastávka na vsi, Ústecký kraj, nízká valbová šindelová střecha, vpravo"
+    card: {name: "Village stop, Ústecký kraj", place: "Ústecký kraj", Side: "Right side", Ground: "Pavement", Shelter: "Shingle roof"}
+    fields: {level: 3, enables_pax: 1, intro_year: 2005}
+
+  - id: Stop-DUK-Shingle-BS
+    sprite: shingle-bs
+    layouts: 8
+    generate: {model: ulk_r_shingle_bs, side: L}
+    name_en: "Village stop, Ústecký kraj, low hipped shingle roof, both sides"
+    name_cs: "Zastávka na vsi, Ústecký kraj, nízká valbová šindelová střecha, obě strany"
+    card: {name: "Village stop, Ústecký kraj", place: "Ústecký kraj", Side: "Both sides", Ground: "Pavement", Shelter: "Shingle roof"}
+    fields: {level: 3, enables_pax: 1, intro_year: 2005}
+
+  - id: Stop-DUK-Barrels-L
+    sprite: barrels-l
+    layouts: 8
+    generate: {model: ulk_r_barrels, side: L}
+    name_en: "Village stop, Ústecký kraj, brown-violet shelter with small arches, left side"
+    name_cs: "Zastávka na vsi, Ústecký kraj, hnědofialový přístřešek s malými oblouky, vlevo"
+    card: {name: "Village stop, Ústecký kraj", place: "Ústecký kraj", Side: "Left side", Ground: "Pavement", Shelter: "Small arches"}
+    fields: {level: 3, enables_pax: 1, intro_year: 2000}
+
+  - id: Stop-DUK-Barrels-P
+    sprite: barrels-p
+    layouts: 8
+    generate: {model: ulk_r_barrels, side: P}
+    name_en: "Village stop, Ústecký kraj, brown-violet shelter with small arches, right side"
+    name_cs: "Zastávka na vsi, Ústecký kraj, hnědofialový přístřešek s malými oblouky, vpravo"
+    card: {name: "Village stop, Ústecký kraj", place: "Ústecký kraj", Side: "Right side", Ground: "Pavement", Shelter: "Small arches"}
+    fields: {level: 3, enables_pax: 1, intro_year: 2000}
+
+  - id: Stop-DUK-Barrels-BS
+    sprite: barrels-bs
+    layouts: 8
+    generate: {model: ulk_r_barrels_bs, side: L}
+    name_en: "Village stop, Ústecký kraj, brown-violet shelter with small arches, both sides"
+    name_cs: "Zastávka na vsi, Ústecký kraj, hnědofialový přístřešek s malými oblouky, obě strany"
+    card: {name: "Village stop, Ústecký kraj", place: "Ústecký kraj", Side: "Both sides", Ground: "Pavement", Shelter: "Small arches"}
+    fields: {level: 3, enables_pax: 1, intro_year: 2000}
+
+  - id: Stop-Usti-Sign-L
+    sprite: usti-l
+    layouts: 8
+    generate: {model: ulk_r_usti, side: L}
+    name_en: "City stop Ústí nad Labem, red pillar, left side"
+    name_cs: "Městská zastávka Ústí nad Labem, červený sloup, vlevo"
+    card: {name: "City stop Ústí nad Labem", place: "Ústecký kraj", Side: "Left side", Ground: "Pavement", Shelter: "Post only"}
+    fields: {level: 2, enables_pax: 1, intro_year: 2014}
+
+  - id: Stop-Usti-Sign-P
+    sprite: usti-p
+    layouts: 8
+    generate: {model: ulk_r_usti, side: P}
+    name_en: "City stop Ústí nad Labem, red pillar, right side"
+    name_cs: "Městská zastávka Ústí nad Labem, červený sloup, vpravo"
+    card: {name: "City stop Ústí nad Labem", place: "Ústecký kraj", Side: "Right side", Ground: "Pavement", Shelter: "Post only"}
+    fields: {level: 2, enables_pax: 1, intro_year: 2014}
+
+  - id: Stop-Usti-Sign-BS
+    sprite: usti-bs
+    layouts: 8
+    generate: {model: ulk_r_usti_bs, side: L}
+    name_en: "City stop Ústí nad Labem, red pillar, both sides"
+    name_cs: "Městská zastávka Ústí nad Labem, červený sloup, obě strany"
+    card: {name: "City stop Ústí nad Labem", place: "Ústecký kraj", Side: "Both sides", Ground: "Pavement", Shelter: "Post only"}
+    fields: {level: 2, enables_pax: 1, intro_year: 2014}
+
+  - id: Stop-Usti-Glass-L
+    sprite: usti-glass-l
+    layouts: 8
+    generate: {model: ulk_r_usti_glass, side: L}
+    name_en: "City stop Ústí nad Labem, grey glass shelter, red pillar, left side"
+    name_cs: "Městská zastávka Ústí nad Labem, šedý skleněný přístřešek, červený sloup, vlevo"
+    card: {name: "City stop Ústí nad Labem", place: "Ústecký kraj", Side: "Left side", Ground: "Pavement", Shelter: "Glass shelter"}
+    fields: {level: 4, enables_pax: 1, intro_year: 2014}
+
+  - id: Stop-Usti-Glass-P
+    sprite: usti-glass-p
+    layouts: 8
+    generate: {model: ulk_r_usti_glass, side: P}
+    name_en: "City stop Ústí nad Labem, grey glass shelter, red pillar, right side"
+    name_cs: "Městská zastávka Ústí nad Labem, šedý skleněný přístřešek, červený sloup, vpravo"
+    card: {name: "City stop Ústí nad Labem", place: "Ústecký kraj", Side: "Right side", Ground: "Pavement", Shelter: "Glass shelter"}
+    fields: {level: 4, enables_pax: 1, intro_year: 2014}
+
+  - id: Stop-Usti-Glass-BS
+    sprite: usti-glass-bs
+    layouts: 8
+    generate: {model: ulk_r_usti_glass_bs, side: L}
+    name_en: "City stop Ústí nad Labem, grey glass shelter, red pillar, both sides"
+    name_cs: "Městská zastávka Ústí nad Labem, šedý skleněný přístřešek, červený sloup, obě strany"
+    card: {name: "City stop Ústí nad Labem", place: "Ústecký kraj", Side: "Both sides", Ground: "Pavement", Shelter: "Glass shelter"}
+    fields: {level: 4, enables_pax: 1, intro_year: 2014}
+
+  - id: Stop-Usti-Curved-L
+    sprite: usti-curved-l
+    layouts: 8
+    generate: {model: ulk_r_usti_curved, side: L}
+    name_en: "City stop Ústí nad Labem, shelter with a curved roof, red pillar, left side"
+    name_cs: "Městská zastávka Ústí nad Labem, přístřešek s oblou střechou, červený sloup, vlevo"
+    card: {name: "City stop Ústí nad Labem", place: "Ústecký kraj", Side: "Left side", Ground: "Pavement", Shelter: "Rounded roof"}
+    fields: {level: 4, enables_pax: 1, intro_year: 2014}
+
+  - id: Stop-Usti-Curved-P
+    sprite: usti-curved-p
+    layouts: 8
+    generate: {model: ulk_r_usti_curved, side: P}
+    name_en: "City stop Ústí nad Labem, shelter with a curved roof, red pillar, right side"
+    name_cs: "Městská zastávka Ústí nad Labem, přístřešek s oblou střechou, červený sloup, vpravo"
+    card: {name: "City stop Ústí nad Labem", place: "Ústecký kraj", Side: "Right side", Ground: "Pavement", Shelter: "Rounded roof"}
+    fields: {level: 4, enables_pax: 1, intro_year: 2014}
+
+  - id: Stop-Usti-Curved-BS
+    sprite: usti-curved-bs
+    layouts: 8
+    generate: {model: ulk_r_usti_curved_bs, side: L}
+    name_en: "City stop Ústí nad Labem, shelter with a curved roof, red pillar, both sides"
+    name_cs: "Městská zastávka Ústí nad Labem, přístřešek s oblou střechou, červený sloup, obě strany"
+    card: {name: "City stop Ústí nad Labem", place: "Ústecký kraj", Side: "Both sides", Ground: "Pavement", Shelter: "Rounded roof"}
+    fields: {level: 4, enables_pax: 1, intro_year: 2014}
+
+  - id: Stop-Teplice-Sign-L
+    sprite: teplice-l
+    layouts: 8
+    generate: {model: ulk_r_teplice, side: L}
+    name_en: "City stop Teplice, dark blue post with a yellow back, left side"
+    name_cs: "Městská zastávka Teplice, tmavě modrý označník se žlutým rubem, vlevo"
+    card: {name: "City stop Teplice", place: "Ústecký kraj", Side: "Left side", Ground: "Pavement", Shelter: "Post only"}
+    fields: {level: 2, enables_pax: 1, intro_year: 2000}
+
+  - id: Stop-Teplice-Sign-P
+    sprite: teplice-p
+    layouts: 8
+    generate: {model: ulk_r_teplice, side: P}
+    name_en: "City stop Teplice, dark blue post with a yellow back, right side"
+    name_cs: "Městská zastávka Teplice, tmavě modrý označník se žlutým rubem, vpravo"
+    card: {name: "City stop Teplice", place: "Ústecký kraj", Side: "Right side", Ground: "Pavement", Shelter: "Post only"}
+    fields: {level: 2, enables_pax: 1, intro_year: 2000}
+
+  - id: Stop-Teplice-Sign-BS
+    sprite: teplice-bs
+    layouts: 8
+    generate: {model: ulk_r_teplice_bs, side: L}
+    name_en: "City stop Teplice, dark blue post with a yellow back, both sides"
+    name_cs: "Městská zastávka Teplice, tmavě modrý označník se žlutým rubem, obě strany"
+    card: {name: "City stop Teplice", place: "Ústecký kraj", Side: "Both sides", Ground: "Pavement", Shelter: "Post only"}
+    fields: {level: 2, enables_pax: 1, intro_year: 2000}
+
+  - id: Stop-Teplice-Arches-L
+    sprite: teplice-arches-l
+    layouts: 8
+    generate: {model: ulk_r_teplice_arches, side: L}
+    name_en: "City stop Teplice, blue arches, left side"
+    name_cs: "Městská zastávka Teplice, modré oblouky, vlevo"
+    card: {name: "City stop Teplice", place: "Ústecký kraj", Side: "Left side", Ground: "Pavement", Shelter: "Blue arches"}
+    fields: {level: 4, enables_pax: 1, intro_year: 2000}
+
+  - id: Stop-Teplice-Arches-P
+    sprite: teplice-arches-p
+    layouts: 8
+    generate: {model: ulk_r_teplice_arches, side: P}
+    name_en: "City stop Teplice, blue arches, right side"
+    name_cs: "Městská zastávka Teplice, modré oblouky, vpravo"
+    card: {name: "City stop Teplice", place: "Ústecký kraj", Side: "Right side", Ground: "Pavement", Shelter: "Blue arches"}
+    fields: {level: 4, enables_pax: 1, intro_year: 2000}
+
+  - id: Stop-Teplice-Arches-BS
+    sprite: teplice-arches-bs
+    layouts: 8
+    generate: {model: ulk_r_teplice_arches_bs, side: L}
+    name_en: "City stop Teplice, blue arches, both sides"
+    name_cs: "Městská zastávka Teplice, modré oblouky, obě strany"
+    card: {name: "City stop Teplice", place: "Ústecký kraj", Side: "Both sides", Ground: "Pavement", Shelter: "Blue arches"}
+    fields: {level: 4, enables_pax: 1, intro_year: 2000}
+
+  - id: Stop-Most-Sign-L
+    sprite: most-l
+    layouts: 8
+    generate: {model: ulk_r_most, side: L}
+    name_en: "City stop Most and Litvínov, plate with a yellow name strip, left side"
+    name_cs: "Městská zastávka Most a Litvínov, tabulka se žlutým pruhem s názvem, vlevo"
+    card: {name: "City stop Most and Litvínov", place: "Ústecký kraj", Side: "Left side", Ground: "Pavement", Shelter: "Post only", Sign: "Plain post"}
+    fields: {level: 1, enables_pax: 1, intro_year: 2005}
+
+  - id: Stop-Most-Sign-P
+    sprite: most-p
+    layouts: 8
+    generate: {model: ulk_r_most, side: P}
+    name_en: "City stop Most and Litvínov, plate with a yellow name strip, right side"
+    name_cs: "Městská zastávka Most a Litvínov, tabulka se žlutým pruhem s názvem, vpravo"
+    card: {name: "City stop Most and Litvínov", place: "Ústecký kraj", Side: "Right side", Ground: "Pavement", Shelter: "Post only", Sign: "Plain post"}
+    fields: {level: 1, enables_pax: 1, intro_year: 2005}
+
+  - id: Stop-Most-Sign-BS
+    sprite: most-bs
+    layouts: 8
+    generate: {model: ulk_r_most_bs, side: L}
+    name_en: "City stop Most and Litvínov, plate with a yellow name strip, both sides"
+    name_cs: "Městská zastávka Most a Litvínov, tabulka se žlutým pruhem s názvem, obě strany"
+    card: {name: "City stop Most and Litvínov", place: "Ústecký kraj", Side: "Both sides", Ground: "Pavement", Shelter: "Post only", Sign: "Plain post"}
+    fields: {level: 1, enables_pax: 1, intro_year: 2005}
+
+  - id: Stop-Most-Arches-L
+    sprite: most-arches-l
+    layouts: 8
+    generate: {model: ulk_r_most_arches, side: L}
+    name_en: "City stop Most and Litvínov, grey arches, left side"
+    name_cs: "Městská zastávka Most a Litvínov, šedé oblouky, vlevo"
+    card: {name: "City stop Most and Litvínov", place: "Ústecký kraj", Side: "Left side", Ground: "Pavement", Shelter: "Grey arches", Sign: "Plain post"}
+    fields: {level: 4, enables_pax: 1, intro_year: 2005}
+
+  - id: Stop-Most-Arches-P
+    sprite: most-arches-p
+    layouts: 8
+    generate: {model: ulk_r_most_arches, side: P}
+    name_en: "City stop Most and Litvínov, grey arches, right side"
+    name_cs: "Městská zastávka Most a Litvínov, šedé oblouky, vpravo"
+    card: {name: "City stop Most and Litvínov", place: "Ústecký kraj", Side: "Right side", Ground: "Pavement", Shelter: "Grey arches", Sign: "Plain post"}
+    fields: {level: 4, enables_pax: 1, intro_year: 2005}
+
+  - id: Stop-Most-Arches-BS
+    sprite: most-arches-bs
+    layouts: 8
+    generate: {model: ulk_r_most_arches_bs, side: L}
+    name_en: "City stop Most and Litvínov, grey arches, both sides"
+    name_cs: "Městská zastávka Most a Litvínov, šedé oblouky, obě strany"
+    card: {name: "City stop Most and Litvínov", place: "Ústecký kraj", Side: "Both sides", Ground: "Pavement", Shelter: "Grey arches", Sign: "Plain post"}
+    fields: {level: 4, enables_pax: 1, intro_year: 2005}
+
+  - id: Stop-Most-Curved-L
+    sprite: most-curved-l
+    layouts: 8
+    generate: {model: ulk_r_most_curved, side: L}
+    name_en: "City stop Most and Litvínov, one curved sheet, left side"
+    name_cs: "Městská zastávka Most a Litvínov, jeden oblý plech, vlevo"
+    card: {name: "City stop Most and Litvínov", place: "Ústecký kraj", Side: "Left side", Ground: "Pavement", Shelter: "Rounded roof", Sign: "Plain post"}
+    fields: {level: 3, enables_pax: 1, intro_year: 2005}
+
+  - id: Stop-Most-Curved-P
+    sprite: most-curved-p
+    layouts: 8
+    generate: {model: ulk_r_most_curved, side: P}
+    name_en: "City stop Most and Litvínov, one curved sheet, right side"
+    name_cs: "Městská zastávka Most a Litvínov, jeden oblý plech, vpravo"
+    card: {name: "City stop Most and Litvínov", place: "Ústecký kraj", Side: "Right side", Ground: "Pavement", Shelter: "Rounded roof", Sign: "Plain post"}
+    fields: {level: 3, enables_pax: 1, intro_year: 2005}
+
+  - id: Stop-Most-Curved-BS
+    sprite: most-curved-bs
+    layouts: 8
+    generate: {model: ulk_r_most_curved_bs, side: L}
+    name_en: "City stop Most and Litvínov, one curved sheet, both sides"
+    name_cs: "Městská zastávka Most a Litvínov, jeden oblý plech, obě strany"
+    card: {name: "City stop Most and Litvínov", place: "Ústecký kraj", Side: "Both sides", Ground: "Pavement", Shelter: "Rounded roof", Sign: "Plain post"}
+    fields: {level: 3, enables_pax: 1, intro_year: 2005}
+
+  - id: Stop-Most-Display-L
+    sprite: most-led-l
+    layouts: 8
+    generate: {model: ulk_r_most_led, side: L}
+    name_en: "City stop Most and Litvínov, post with a departure display, left side"
+    name_cs: "Městská zastávka Most a Litvínov, označník s odjezdovou tabulí, vlevo"
+    card: {name: "City stop Most and Litvínov", place: "Ústecký kraj", Side: "Left side", Ground: "Pavement", Shelter: "Post only", Sign: "Departure board"}
+    fields: {level: 2, enables_pax: 1, intro_year: 2020}
+
+  - id: Stop-Most-Display-P
+    sprite: most-led-p
+    layouts: 8
+    generate: {model: ulk_r_most_led, side: P}
+    name_en: "City stop Most and Litvínov, post with a departure display, right side"
+    name_cs: "Městská zastávka Most a Litvínov, označník s odjezdovou tabulí, vpravo"
+    card: {name: "City stop Most and Litvínov", place: "Ústecký kraj", Side: "Right side", Ground: "Pavement", Shelter: "Post only", Sign: "Departure board"}
+    fields: {level: 2, enables_pax: 1, intro_year: 2020}
+
+  - id: Stop-Most-Display-BS
+    sprite: most-led-bs
+    layouts: 8
+    generate: {model: ulk_r_most_led_bs, side: L}
+    name_en: "City stop Most and Litvínov, post with a departure display, both sides"
+    name_cs: "Městská zastávka Most a Litvínov, označník s odjezdovou tabulí, obě strany"
+    card: {name: "City stop Most and Litvínov", place: "Ústecký kraj", Side: "Both sides", Ground: "Pavement", Shelter: "Post only", Sign: "Departure board"}
+    fields: {level: 2, enables_pax: 1, intro_year: 2020}
+
+  - id: Stop-Most-Display-Arches-L
+    sprite: most-led-arches-l
+    layouts: 8
+    generate: {model: ulk_r_most_led_arches, side: L}
+    name_en: "City stop Most and Litvínov, grey arches, departure display, left side"
+    name_cs: "Městská zastávka Most a Litvínov, šedé oblouky, odjezdová tabule, vlevo"
+    card: {name: "City stop Most and Litvínov", place: "Ústecký kraj", Side: "Left side", Ground: "Pavement", Shelter: "Grey arches", Sign: "Departure board"}
+    fields: {level: 4, enables_pax: 1, intro_year: 2020}
+
+  - id: Stop-Most-Display-Arches-P
+    sprite: most-led-arches-p
+    layouts: 8
+    generate: {model: ulk_r_most_led_arches, side: P}
+    name_en: "City stop Most and Litvínov, grey arches, departure display, right side"
+    name_cs: "Městská zastávka Most a Litvínov, šedé oblouky, odjezdová tabule, vpravo"
+    card: {name: "City stop Most and Litvínov", place: "Ústecký kraj", Side: "Right side", Ground: "Pavement", Shelter: "Grey arches", Sign: "Departure board"}
+    fields: {level: 4, enables_pax: 1, intro_year: 2020}
+
+  - id: Stop-Most-Display-Arches-BS
+    sprite: most-led-arches-bs
+    layouts: 8
+    generate: {model: ulk_r_most_led_arches_bs, side: L}
+    name_en: "City stop Most and Litvínov, grey arches, departure display, both sides"
+    name_cs: "Městská zastávka Most a Litvínov, šedé oblouky, odjezdová tabule, obě strany"
+    card: {name: "City stop Most and Litvínov", place: "Ústecký kraj", Side: "Both sides", Ground: "Pavement", Shelter: "Grey arches", Sign: "Departure board"}
+    fields: {level: 4, enables_pax: 1, intro_year: 2020}
+
+  - id: Stop-Chomutov-Sign-L
+    sprite: chomutov-l
+    layouts: 8
+    generate: {model: ulk_r_chomutov, side: L}
+    name_en: "City stop Chomutov and Jirkov, blue square sign, left side"
+    name_cs: "Městská zastávka Chomutov a Jirkov, modrý čtvercový označník, vlevo"
+    card: {name: "City stop Chomutov and Jirkov", place: "Ústecký kraj", Side: "Left side", Ground: "Pavement", Shelter: "Post only"}
+    fields: {level: 1, enables_pax: 1, intro_year: 2000}
+
+  - id: Stop-Chomutov-Sign-P
+    sprite: chomutov-p
+    layouts: 8
+    generate: {model: ulk_r_chomutov, side: P}
+    name_en: "City stop Chomutov and Jirkov, blue square sign, right side"
+    name_cs: "Městská zastávka Chomutov a Jirkov, modrý čtvercový označník, vpravo"
+    card: {name: "City stop Chomutov and Jirkov", place: "Ústecký kraj", Side: "Right side", Ground: "Pavement", Shelter: "Post only"}
+    fields: {level: 1, enables_pax: 1, intro_year: 2000}
+
+  - id: Stop-Chomutov-Sign-BS
+    sprite: chomutov-bs
+    layouts: 8
+    generate: {model: ulk_r_chomutov_bs, side: L}
+    name_en: "City stop Chomutov and Jirkov, blue square sign, both sides"
+    name_cs: "Městská zastávka Chomutov a Jirkov, modrý čtvercový označník, obě strany"
+    card: {name: "City stop Chomutov and Jirkov", place: "Ústecký kraj", Side: "Both sides", Ground: "Pavement", Shelter: "Post only"}
+    fields: {level: 1, enables_pax: 1, intro_year: 2000}
+
+  - id: Stop-Chomutov-Barrels-L
+    sprite: chomutov-barrels-l
+    layouts: 8
+    generate: {model: ulk_r_chomutov_barrels, side: L}
+    name_en: "City stop Chomutov and Jirkov, blue shelter with small arches, left side"
+    name_cs: "Městská zastávka Chomutov a Jirkov, modrý přístřešek s malými oblouky, vlevo"
+    card: {name: "City stop Chomutov and Jirkov", place: "Ústecký kraj", Side: "Left side", Ground: "Pavement", Shelter: "Small arches, blue"}
+    fields: {level: 4, enables_pax: 1, intro_year: 2000}
+
+  - id: Stop-Chomutov-Barrels-P
+    sprite: chomutov-barrels-p
+    layouts: 8
+    generate: {model: ulk_r_chomutov_barrels, side: P}
+    name_en: "City stop Chomutov and Jirkov, blue shelter with small arches, right side"
+    name_cs: "Městská zastávka Chomutov a Jirkov, modrý přístřešek s malými oblouky, vpravo"
+    card: {name: "City stop Chomutov and Jirkov", place: "Ústecký kraj", Side: "Right side", Ground: "Pavement", Shelter: "Small arches, blue"}
+    fields: {level: 4, enables_pax: 1, intro_year: 2000}
+
+  - id: Stop-Chomutov-Barrels-BS
+    sprite: chomutov-barrels-bs
+    layouts: 8
+    generate: {model: ulk_r_chomutov_barrels_bs, side: L}
+    name_en: "City stop Chomutov and Jirkov, blue shelter with small arches, both sides"
+    name_cs: "Městská zastávka Chomutov a Jirkov, modrý přístřešek s malými oblouky, obě strany"
+    card: {name: "City stop Chomutov and Jirkov", place: "Ústecký kraj", Side: "Both sides", Ground: "Pavement", Shelter: "Small arches, blue"}
+    fields: {level: 4, enables_pax: 1, intro_year: 2000}
+
+  - id: Stop-Klasterec-Barrels-L
+    sprite: chomutov-green-l
+    layouts: 8
+    generate: {model: ulk_r_chomutov_green, side: L}
+    name_en: "City stop Chomutov and Jirkov, green shelter with small arches (Klášterec nad Ohří), left side"
+    name_cs: "Městská zastávka Chomutov a Jirkov, zelený přístřešek s malými oblouky (Klášterec nad Ohří), vlevo"
+    card: {name: "City stop Chomutov and Jirkov", place: "Ústecký kraj", Side: "Left side", Ground: "Pavement", Shelter: "Small arches, green"}
+    fields: {level: 4, enables_pax: 1, intro_year: 2000}
+
+  - id: Stop-Klasterec-Barrels-P
+    sprite: chomutov-green-p
+    layouts: 8
+    generate: {model: ulk_r_chomutov_green, side: P}
+    name_en: "City stop Chomutov and Jirkov, green shelter with small arches (Klášterec nad Ohří), right side"
+    name_cs: "Městská zastávka Chomutov a Jirkov, zelený přístřešek s malými oblouky (Klášterec nad Ohří), vpravo"
+    card: {name: "City stop Chomutov and Jirkov", place: "Ústecký kraj", Side: "Right side", Ground: "Pavement", Shelter: "Small arches, green"}
+    fields: {level: 4, enables_pax: 1, intro_year: 2000}
+
+  - id: Stop-Klasterec-Barrels-BS
+    sprite: chomutov-green-bs
+    layouts: 8
+    generate: {model: ulk_r_chomutov_green_bs, side: L}
+    name_en: "City stop Chomutov and Jirkov, green shelter with small arches (Klášterec nad Ohří), both sides"
+    name_cs: "Městská zastávka Chomutov a Jirkov, zelený přístřešek s malými oblouky (Klášterec nad Ohří), obě strany"
+    card: {name: "City stop Chomutov and Jirkov", place: "Ústecký kraj", Side: "Both sides", Ground: "Pavement", Shelter: "Small arches, green"}
+    fields: {level: 4, enables_pax: 1, intro_year: 2000}
+
+  - id: Stop-Decin-Sign-L
+    sprite: decin-l
+    layouts: 8
+    generate: {model: ulk_r_decin, side: L}
+    name_en: "City stop Děčín, pillar in an orange-red frame, left side"
+    name_cs: "Městská zastávka Děčín, sloup v oranžovočerveném rámu, vlevo"
+    card: {name: "City stop Děčín", place: "Ústecký kraj", Side: "Left side", Ground: "Pavement", Shelter: "Post only"}
+    fields: {level: 2, enables_pax: 1, intro_year: 2010}
+
+  - id: Stop-Decin-Sign-P
+    sprite: decin-p
+    layouts: 8
+    generate: {model: ulk_r_decin, side: P}
+    name_en: "City stop Děčín, pillar in an orange-red frame, right side"
+    name_cs: "Městská zastávka Děčín, sloup v oranžovočerveném rámu, vpravo"
+    card: {name: "City stop Děčín", place: "Ústecký kraj", Side: "Right side", Ground: "Pavement", Shelter: "Post only"}
+    fields: {level: 2, enables_pax: 1, intro_year: 2010}
+
+  - id: Stop-Decin-Sign-BS
+    sprite: decin-bs
+    layouts: 8
+    generate: {model: ulk_r_decin_bs, side: L}
+    name_en: "City stop Děčín, pillar in an orange-red frame, both sides"
+    name_cs: "Městská zastávka Děčín, sloup v oranžovočerveném rámu, obě strany"
+    card: {name: "City stop Děčín", place: "Ústecký kraj", Side: "Both sides", Ground: "Pavement", Shelter: "Post only"}
+    fields: {level: 2, enables_pax: 1, intro_year: 2010}
+
+  - id: Stop-Decin-Glass-L
+    sprite: decin-glass-l
+    layouts: 8
+    generate: {model: ulk_r_decin_glass, side: L}
+    name_en: "City stop Děčín, dark glass shelter with the name on its edge, left side"
+    name_cs: "Městská zastávka Děčín, tmavý skleněný přístřešek s názvem na okraji, vlevo"
+    card: {name: "City stop Děčín", place: "Ústecký kraj", Side: "Left side", Ground: "Pavement", Shelter: "Glass shelter"}
+    fields: {level: 4, enables_pax: 1, intro_year: 2010}
+
+  - id: Stop-Decin-Glass-P
+    sprite: decin-glass-p
+    layouts: 8
+    generate: {model: ulk_r_decin_glass, side: P}
+    name_en: "City stop Děčín, dark glass shelter with the name on its edge, right side"
+    name_cs: "Městská zastávka Děčín, tmavý skleněný přístřešek s názvem na okraji, vpravo"
+    card: {name: "City stop Děčín", place: "Ústecký kraj", Side: "Right side", Ground: "Pavement", Shelter: "Glass shelter"}
+    fields: {level: 4, enables_pax: 1, intro_year: 2010}
+
+  - id: Stop-Decin-Glass-BS
+    sprite: decin-glass-bs
+    layouts: 8
+    generate: {model: ulk_r_decin_glass_bs, side: L}
+    name_en: "City stop Děčín, dark glass shelter with the name on its edge, both sides"
+    name_cs: "Městská zastávka Děčín, tmavý skleněný přístřešek s názvem na okraji, obě strany"
+    card: {name: "City stop Děčín", place: "Ústecký kraj", Side: "Both sides", Ground: "Pavement", Shelter: "Glass shelter"}
+    fields: {level: 4, enables_pax: 1, intro_year: 2010}

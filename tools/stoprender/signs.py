@@ -15,7 +15,7 @@ import core
 
 INK = dict(B=(0x1C, 0x58, 0xC4), b=(0x1E, 0x7E, 0xC8), N=(0x24, 0x2C, 0x86), W=(0xF4, 0xF5, 0xF5), K=(0x1E, 0x20, 0x26), P=(0xB4, 0xBA, 0xBE), p=(0x8C, 0x92, 0x98), S=(0x9A, 0xA0, 0xA6),
            L=(0xC8, 0xCE, 0xD4), D=(0x3A, 0x40, 0x48), R=(0xD8, 0x28, 0x2E), r=(0xA8, 0x1E, 0x26), Y=(0xF4, 0xC8, 0x24), y=(0xC8, 0x9A, 0x2A), g=(0x2E, 0x86, 0x5A), O=(0x30, 0xA0, 0x46),
-           l=(0xC2, 0xD4, 0xE8), G=(0x5C, 0x62, 0x68), F=(0xE2, 0xE5, 0xE6), C=(0x1E, 0x34, 0xB4), o=(0xE4, 0x80, 0x22), E=(0x2F, 0x86, 0x4E), e=(0x22, 0x66, 0x3C))
+           l=(0xC2, 0xD4, 0xE8), G=(0x5C, 0x62, 0x68), F=(0xE2, 0xE5, 0xE6), C=(0x1E, 0x34, 0xB4), o=(0xE4, 0x80, 0x22), E=(0x2F, 0x86, 0x4E), e=(0x22, 0x66, 0x3C), A=(0xE4, 0x4C, 0x24))
 DISC = ["..BBBB..",
         ".BBBBBB.",
         "BBWWWWBB",
@@ -49,10 +49,10 @@ def n_(row, n):
 
 class Drawing:
     """up: what both sides show; low / back: the part under it from the front and from behind; post: the column that stands at the sign's place; disc: how many rows at the top stay upright;
-    short: the rows of the sign under a canopy (default: up on its post, 20 rows)"""
+    short: the rows of the sign under a canopy (default: up on its post, 20 rows); along: the part under `up` stands along the road, turned 90 degrees, and runs from the post back along the stop"""
 
-    def __init__(self, up, low, back=None, post=3, disc=0, flag=False, foot="...Pp...", short=None):
-        self.up, self.low, self.back, self.post, self.disc, self.flag = up, low, back or low, post, disc, flag
+    def __init__(self, up, low, back=None, post=3, disc=0, flag=False, foot="...Pp...", short=None, along=False):
+        self.up, self.low, self.back, self.post, self.disc, self.flag, self.along = up, low, back or low, post, disc, flag, along
         self.short = short or (up + n_(foot, max(3, 20 - len(up))))
         assert len({len(x) for x in self.up + self.low + self.back + self.short}) == 1 and len(self.low) == len(self.back), up
 
@@ -121,15 +121,32 @@ SIGNS = {
                     n_("RRRRRRRR", 1) + n_("RSSSSSSR", 5) + ["RRRRRRRR"] + n_("P.....P.", 7), foot="P.....P."),
     "dpkv_led": Drawing(["PSSSSSS.", "PBBBBBB.", "PBWWWWB.", "PBKKKKB.", "PBWWWWB.", "PBBBBBB.", "PWWWWWW.", "PWNNNOW.", "P.......", "PLLLLLLL", "PKKKKKKK", "PKooKooK", "PKKKKKKK", "PKooKoKK", "PLLLLLLL"], ["P.......", "PLLLLLL.", "PLWWWWL.", "PLSSWSL.", "PLWWWWL.", "PLSWSSL.", "PLWWWWL.", "PLLLLLL."] + n_("P.......", 5),
                         ["P......."] + n_("PLLLLLL.", 7) + n_("P.......", 5), post=0, flag=True, foot="P.......", short=["PBBBBBB.", "PBWWWWB.", "PBKKKKB.", "PBWWWWB.", "PBBBBBB.", "PWWWWWW.", "PWNNNOW."] + n_("P.......", 13)),
+    # Ústecký kraj, villages: the plain old disc with the black bus, a light grey case with a blue head strip (photos Rybniště 04-2023 (10); Zastávka Hřensko, střed, tři označníky)
+    "duk": Drawing(DISC, n_("...Pp...", 5) + ["bbbbbbb.", "LWWWWWL.", "LGGWGWL.", "LWWWWWL.", "LGWGGWL.", "LWWWWWL.", "LLLLLLL."] + n_("...Pp...", 7), n_("...Pp...", 5) + n_("LLLLLLL.", 7) + n_("...Pp...", 7), disc=8),
+    # Ústí nad Labem: the bright red pillar with the lamp box on top, the blue square, the name on red, white fields down to the ground (transphoto.org 2167682, Mírové náměstí, August 2025, looked at only)
+    "usti": Drawing(["RRRRRRRR", "RRRRRRRR", "rWWWWWWr", "RWBBBBWR", "RWBWWBWR", "RWBKKBWR", "RWBBBBWR", "RRRRRRRR", "RWWRWWWR", "RRRRRRRR"], ["RWWWWWWR", "RLLWLLWR", "RWWWWWWR", "RLWLLLWR", "RWWWWWWR", "RRRRRRRR", "RWWWWWWR", "RYYWbbWR", "RYYWbbWR", "RWWWWWWR", "RRRRRRRR", "RWWWWWWR", "RLLLWLWR", "RWWWWWWR", "RRRRRRRR"],
+                    n_("rRRRRRRr", 15), foot="RRRRRRRR"),
+    # Teplice: a dark blue frame on two tubes under a rounded hood, in front the blue square and white sheets, the back strong yellow panels (street pictures U Vlastního krbu and Divadlo, 2024 and 2026)
+    "teplice": Drawing([".NNNNNN.", "NNNNNNNN"], ["NBBBBBBN", "NBWWWWBN", "NBKKKKBN", "NBWWWWBN", "NBKKKKBN", "NBBBBBBN", "NWWWWWWN", "NLLWLLWN", "NWWWWWWN", "NLWLLLWN", "NWWWWWWN", "NNNNNNNN"] + n_("N......N", 11),
+                       n_("NYYYYYYN", 5) + ["NNNNNNNN"] + n_("NYYYYYYN", 5) + ["NNNNNNNN"] + n_("N......N", 11), foot="N......N"),
+    # Most and Litvínov: the white plate with the blue square, the name on a pale yellow strip, the lines, a dark grey case; at the busy stops the black display with red figures on top (street pictures 51ca859d, cac9a557; transphoto.org 1874722)
+    **{f"most{e}": Drawing(up + ["WWWWWWWW", "WBBBBBBW", "WBWWWWBW", "WBKKKKBW", "WBKWWKBW", "WBWWWWBW", "WBBBBBBW", "YYYYYYYY", "YKKYKKKY", "YYYYYYYY", "WKWKKWKW"], n_("...Pp...", 2) + ["DDDDDDDD", "DWWWWWWD", "DLLWLLWD", "DWWWWWWD", "DLWLLLWD", "DWWWWWWD", "DDDDDDDD"] + n_("...Pp...", 6),
+                           n_("...Pp...", 2) + n_("DDDDDDDD", 7) + n_("...Pp...", 6)) for e, up in (("", []), ("_led", ["DDDDDDDD", "KRRKRRRK", "KKKKKKKK", "...Pp..."]))},
+    # Chomutov and Jirkov: the blue square with a bus over a trolleybus, a white plate with a black rim, name and light blue line numbers, one grey tube (street picture Kadaňská kaplička, July 2024)
+    "chomutov": Drawing(["BBBBBBBB", "BWWWWWWB", "BWKKKKWB", "BWWWWWWB", "BWKKKKWB", "BWWWWWWB", "BBBBBBBB", "WWWWWWWW", "WKKKKKKW", "WbWbWWWW", "WWWWWWWW"], n_("...Pp...", 4) + [".LLLLLL.", ".LWWWWL.", ".LGGWGL.", ".LWWWWL.", ".LGWGGL.", ".LLLLLL."] + n_("...Pp...", 7),
+                        n_("...Pp...", 4) + n_(".LLLLLL.", 6) + n_("...Pp...", 7)),
+    # Děčín: a flat pillar in an orange-red frame, a white head with a small black bus, the timetable behind glass, a red foot (street view of Tyršova and Masarykovo náměstí, April 2023, looked at only)
+    "decin": Drawing(["AAAAAAAA", "AWWWWWWA", "AWKKKKWA", "AWKWWKWA", "AWWWWWWA", "AAAAAAAA"], ["AWWWWWWA", "ALLWLLWA", "AWWWWWWA", "ALWLLLWA", "AWWWWWWA", "ALLWLWWA", "AWWWWWWA", "AAAAAAAA"] + n_("ArrrrrrA", 6) + ["AAAAAAAA"], ["ASSSSSSA"] * 7 + ["AAAAAAAA"] + n_("ArrrrrrA", 6) + ["AAAAAAAA"], foot="AAAAAAAA"),
     # Liberecký kraj since 2019: the upright light plate with the blue square, the bus, under it the small blue disc of the stand, the name in blue and the line numbers in boxes, some of them red; a grey steel board with timetables
     # (photos Nedamov, zastávka 2 u koupaliště, zastávkový sloupek; Vrchovany, zastávka 2, označení, 2024)
     "idol": Drawing(["BBBBBBBB", "BWWWWWWB", "BWKKKKWB", "BWKKKKWB", "BWWWWWWB", "BWWBBWWB", "BBBBBBBB", "FFFFFFFF", "FBBBFBBF", "FKKFRRFF", "FFFFFFFF"],
                     n_("...Pp...", 2) + ["SSSSSSSS", "SWWSSWWS", "SWWSSWWS", "SSSSSSSS", "SWWSWWSS", "SWWSWWSS", "SSSSSSSS"] + n_("...Pp...", 8), n_("...Pp...", 2) + n_("SSSSSSSS", 7) + n_("...Pp...", 8)),
     # Liberec, DPMLJ: the red post with the white box on one side, a red frame with the timetable and a red box at its foot (photo Liberec I-Staré Město - čp. 59 v ulici 5. května, 2026); the grey frame of the bigger stops with the
     # blue square, the black name strip and the bin (photo Trams in Liberec (2), 2026); the same in light grey with the display on top (photo Liberec tram 2025 5)
-    **{f"dpmlj_red{e}": Drawing(["RFFFFFF.", "RFBBBBF.", "RFBWWBF.", v, "RFBWWBF.", "RFBBBBF.", "RFFFFFF.", "RFNNNNF.", "RFKKRKF.", "RFFFFFF."],
-                                ["R.......", "R.......", "RRRRRRR.", "RWWWWWR.", "RLLWLLR.", "RWWWWWR.", "RLLLWLR.", "RWWWWWR.", "RRRRRRR.", "R.......", "R......."] + n_("RRRRRRR.", 6) + ["R......."],
-                                ["R.......", "R......."] + n_("RRRRRRR.", 7) + ["R.......", "R......."] + n_("RRRRRRR.", 6) + ["R......."], post=0, flag=True, foot="R.......") for e, v in (("", "RFBKKBF."),)},
+    # the red post again: its plate stands across the road and points away from it, the timetable frame under it is turned along the road, from the pole back along the stop (photo Liberec I-Staré Město - náhradní autobusová doprava na zastávce
+    # Průmyslová škola (listopad 2026); the owner on 28 December 2026: "the top part has different orientation")
+    "dpmlj_red": Drawing(["RBBBBBB.", "RBWWWWB.", "RBWKKWB.", "RBKKKKB.", "RBWWWWB.", "RBBBBBB.", "RFFFFFF.", "RFNNNNF.", "RFKKRKF.", "RFFFFFF."],
+                         n_("R.......", 4) + ["RRRRRRR.", "RWWWWWR.", "RLLWLLR.", "RWWWWWR.", "RLLLWLR.", "RWWWWWR.", "RRRRRRR."] + n_("R.....R.", 3) + n_("RRRRRRR.", 6), post=0, flag=True, foot="R.......", along=True),
     **{f"dpmlj_{k}": Drawing(top + [e + r.replace("1", c) + e for r in ["1BBBBBB1", "1BWWWWB1", "1BKKKKB1", "1BKKKKB1", "1BWWWWB1", "1BBBBBB1", "1KKKKKK1", "1KWWKWK1", "1KKKKKK1"]],
                              [e + r.replace("1", c) + e for r in ["1WWWWWW1", "1LLWLLW1", "1WWWWWW1", "1LLLWLW1", "1WWWWWW1"] + n_("1SSSSSS1", 4) + ["111GG111"] + n_("1.GGGG.1", 3) + n_("1......1", 2)],
                              [e + r.replace("1", c) + e for r in n_("1SSSSSS1", 9) + ["111GG111"] + n_("1.GGGG.1", 3) + n_("1......1", 2)], post=3 + len(e), foot=e + f"{c}......{c}" + e)
@@ -275,9 +292,10 @@ class Mark(core.Solid):
         d, t = SIGNS[self.name], self.tile
         front = ew(t) != self.near                             # the viewer sees the front of the timetable
         rows = d.short if self.short else d.up + (d.low if front else d.back)
+        turned = len(d.up) if d.along and not self.short else len(rows)            # from this row on the part along the road
         post = d.post
         if d.flag and not front:                               # the flag always points away from the road
-            rows, post = [r[::-1] for r in rows], len(rows[0]) - 1 - post
+            rows, post = [r[::-1] if j < turned else r for j, r in enumerate(rows)], len(rows[0]) - 1 - post
         c = self.c
         if self.outside:
             c = 0.012
@@ -289,8 +307,12 @@ class Mark(core.Solid):
         for j, row in enumerate(rows):
             for i, ch in enumerate(row):
                 if ch != ".":
-                    s = 0 if j < d.disc else ((i - post) // 2) * (-1 if ew(t) else 1)
                     h = len(rows) - 1 - j
+                    if j >= turned:                                    # away from the head: to the right on the far kerb, to the left on the near one
+                        k = i - d.post
+                        out.append((X + (-k if self.near else k), Y - h + (k // 2) * (1 if ew(t) != self.near else -1), z0 + h, ink[ch]))
+                        continue
+                    s = 0 if j < d.disc else ((i - post) // 2) * (-1 if ew(t) else 1)
                     out.append((X + i - post, Y - h + s, z0 + h, ink[ch]))
         return out
 
