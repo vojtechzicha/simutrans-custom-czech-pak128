@@ -631,12 +631,12 @@ def stage_building_set(building_yaml: Path, out_dir: Path,
 # Bridge sets (bridge-<mode>/.../bridge.yaml): footbridges, drawn by
 # tools/gen_bridges.py. Sheet: row = season (0, 1 snow), columns 0-1 the span
 # north-south / east-west, 2-5 the end tile on flat ground for a bridge one
-# level up, 6-9 two levels up, each for a bridge that goes on to the north,
-# south, east and west; row 2 the cursor (col 0) and the icon (col 1). An end
-# on a slope takes the same picture. Everything is a back image: nobody drives
-# there.
+# level up, 6-9 two levels up, 10-13 the end on a slope one level high, 14-17
+# on one two levels high, each for a bridge that goes on to the north, south,
+# east and west; row 2 the cursor (col 0) and the icon (col 1). Everything is a
+# back image: nobody drives there.
 BRIDGE_IMAGES = ([("image", d, i) for i, d in enumerate(("ns", "ew"))]
-                 + [(k, d, c + i) for k, c in (("start", 2), ("ramp", 2), ("start2", 6), ("ramp2", 6))
+                 + [(k, d, c + i) for k, c in (("start", 10), ("ramp", 2), ("start2", 14), ("ramp2", 6))
                     for i, d in enumerate("nsew")])
 
 

@@ -817,7 +817,7 @@ The owner kept all four on 2026-12-02. Sheets are generated: `python tools/gen_b
 
 - To the game a footbridge is a road bridge (`obj=bridge`) of any length. It runs from a free flat tile to a free flat tile over tracks and platforms; only the two end tiles must hold no stop.
 - A bridge from flat ground stands two levels up, 32 px, just over the drawn station roofs. A span's tile is drawn at that height, so its picture is modelled from the ground up and moved down 32 px (`DECK`), pillars included; the engine's own pillars are not used. One pillar stands on each tile's northern or western edge, the middle of an island platform.
-- `build.py` writes `backimage[ns|ew]`, `backramp` / `backstart` (one level) and `backramp2` / `backstart2` (two levels) for `n s e w`, each with a snow picture; the direction is where the bridge goes on. Ends on a slope take the same picture; only flat ends were tried.
+- `build.py` writes `backimage[ns|ew]`, `backramp` / `backstart` (one level) and `backramp2` / `backstart2` (two levels) for `n s e w`, each with a snow picture; the direction is where the bridge goes on. An end on a slope (`backstart`) has a picture of its own (`on_slope`): the deck runs level into the hillside, without stairs or lift; the game draws it at the height of the slope's upper edge.
 - The engine lays a piece of road in front of each end. Remove it, or connect it to nothing: then no city car drives over the footbridge.
 
 ## Signals (`signal.yaml`)

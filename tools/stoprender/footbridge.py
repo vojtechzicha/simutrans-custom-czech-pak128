@@ -2,7 +2,7 @@
 
 In the game a footbridge is a road bridge nobody needs to drive on: any number of tiles long, over tracks and platforms, its deck 32 px above the ground, just over the station roofs. Frame of
 core.py: a along the bridge, c across it, z screen px from the ground (STRETCH is not used: the heights here are the drawn ones). The deck is modelled at DECK above the ground; the span's
-picture is moved down by that much, because the game draws a span's tile at its own height. A pillar stands on every tile's a = 0 edge: that is the middle of an island platform or the gap between
+picture is moved down by that much, because the game draws a span's tile at its own height, and so is the picture of an end on a slope. A pillar stands on every tile's a = 0 edge: that is the middle of an island platform or the gap between
 two tracks. The end tile holds the stairs, and at Pardubice the lift.
 
 Photographs: Pardubice hlavní nádraží, lávka v březnu 2024; Pardubice hlavní nádraží, uvnitř lávky; Pardubice, zastávka Vápenka s lávkou; Skalice n. Sv. 2017 (1); Skalice nad Svitavou (train
@@ -38,6 +38,16 @@ class Dir:
         return 1 - ctx.a if self.flip else ctx.a
 
 
+def on_slope(solids, d, h):
+    """An end on a hillside: the ground climbs from 0 at the side where the bridge goes on to the walkway at the far edge, so the last piece of the bridge runs level into it. What lies under
+    the ground is cut away; no stairs, no lift, no support."""
+    def cut(f):
+        return lambda p: np.maximum(f(p), (h * (1 - d.x(p)) - p[2] / ZW) * ZW * 0.7)
+    for s in solids:
+        s.fn = cut(s.fn)
+    return solids
+
+
 # ----------------------------------------------------------------- Pardubice
 RED, REDD, CONC, ROOFP = (206, 34, 42), (150, 26, 34), (206, 204, 198), (206, 210, 212)
 
@@ -71,6 +81,8 @@ def pardubice(kind, d, h=DECK):
     a glass front"""
     if kind == "span":
         return _tube(d, 0.0, 1.0, DECK) + _pillar(0.0, d, spread=0.055)
+    if kind == "slope":
+        return on_slope(_tube(d, 0.0, 1.0, h), d, h)
     x1 = 0.60                                                      # the stairs rise from x = 0.04 to x1
     S = _tube(d, x1 + 0.02, 1.0, h) + _stairs(d, 0.04, x1, h, RED, (176, 174, 170), solid=RED)
     a0, a1 = d.a(x1 + 0.02, x1 + 0.08)
@@ -149,6 +161,8 @@ def skalice(kind, d, h=DECK):
         for c in (0.5 - W + 0.014, 0.5 + W - 0.014):
             S.append(box((a - 0.009, c - 0.009, 0), (a + 0.009, c + 0.009, DECK - 1.2), STEELD))
         return S + [box((a - 0.007, 0.5 - W + 0.014, z), (a + 0.007, 0.5 + W - 0.014, z + 1.0), STEELD) for z in (9.0, 20.0)]
+    if kind == "slope":
+        return on_slope(_open_way(d, 0.0, 1.0, h), d, h)
     S = _open_way(d, 0.60, 1.0, h) + _stairs(d, 0.04, 0.60, h, STEEL, (150, 146, 140))
     a0, a1 = d.a(0.62, 0.64)
     for c in (0.5 - W + 0.014, 0.5 + W - 0.014):

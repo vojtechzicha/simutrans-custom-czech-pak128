@@ -3,7 +3,8 @@
 
 Usage: python tools/gen_bridges.py bridge-road/lavky [--only SPRITE] [--out DIR]
 
-The sheet is described at BRIDGE_IMAGES in build.py. A span's tile is drawn by the game at its own height, 32 px above the ground, so its picture, modelled from the ground up, is moved down by that.
+The sheet is described at BRIDGE_IMAGES in build.py. A span's tile is drawn by the game at its own height, 32 px above the ground, so its picture, modelled from the ground up, is moved down by that;
+an end on a slope is drawn at the height of its upper edge and moved down the same way.
 """
 from __future__ import annotations
 
@@ -21,6 +22,7 @@ import footbridge as F  # noqa: E402
 import gen_stops  # noqa: E402
 
 T, KEY = 128, (231, 255, 255)
+COLS = 18                                                           # the columns of BRIDGE_IMAGES
 # the bridge goes on towards: the tile's orientation (0 north-south) and whether its a axis is turned round
 TOWARDS = {"n": (0, True), "s": (0, False), "e": (1, False), "w": (1, True)}
 
@@ -30,6 +32,10 @@ def cell(job):
     core.STRETCH[0], core.STRETCH[1] = 0.0, 1.0
     if col < 2:
         solids, orient, drop = F.MODELS[style]("span", F.Dir(False)), col, int(F.DECK)
+    elif col >= 10:
+        orient, flip = TOWARDS["nsew"[(col - 2) % 4]]
+        h = F.DECK / 2 if col < 14 else F.DECK
+        solids, drop = F.MODELS[style]("slope", F.Dir(flip), h), int(h)
     else:
         orient, flip = TOWARDS["nsew"[(col - 2) % 4]]
         solids, drop = F.MODELS[style]("ramp", F.Dir(flip), F.DECK / 2 if col < 6 else F.DECK), 0
@@ -40,9 +46,9 @@ def cell(job):
 
 
 def sheet(style, ex):
-    jobs = [(style, c, s) for s in (False, True) for c in range(10)]
+    jobs = [(style, c, s) for s in (False, True) for c in range(COLS)]
     cells = list(ex.map(cell, jobs))
-    im = Image.new("RGBA", (T * 10, T * 3), (*KEY, 0))
+    im = Image.new("RGBA", (T * COLS, T * 3), (*KEY, 0))
     for (_, c, s), i in zip(jobs, cells):
         im.paste(i, (c * T, T if s else 0))
     im.paste(cells[1], (0, 2 * T))
