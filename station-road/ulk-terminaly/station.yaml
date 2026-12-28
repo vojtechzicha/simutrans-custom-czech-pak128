@@ -1,0 +1,236 @@
+# Bus stations of the Ústecký kraj (tools/stoprender/ulk_bus.py, ulk_tram.py, tools/buildingrender/stations_ulk.py), after the list of the Ústecký
+# timetable session of 28 December 2026 (stations_road.md nos. 6, 12-14, 20, 21). -L is a stand on the far kerb (north or west of the road), -P on the
+# near one, -BS on both. Louny's first islands are the wine-red ones, most are blue; Litoměřice has a yellow box on every third tile or so.
+#
+# Sprites are generated: python tools/gen_stops.py station-road/ulk-terminaly [--only SPRITE] [--preview DIR]
+
+group: StationsULK
+stretch: 1.8
+
+preview_vehicle: {sheet: ../../vehicle-bus/duk/crossway_le_line_12m/sprites/dukzelena.png, row: 0, yoff: 0}
+
+objects:
+  - id: Bus-Chomutov-L
+    sprite: chomutov-l
+    layouts: 8
+    generate: {model: ulk_chomutov, side: L}
+    name_en: "Chomutov bus station, honey-brown half-barrel on green steel, left side"
+    name_cs: "Autobusové nádraží Chomutov, medově hnědá půlvalba na zelené oceli, vlevo"
+    card: {name: "Chomutov bus station", place: "Ústecký kraj", Side: "Left side", section: "Bus stations"}
+    fields: {level: 6, enables_pax: 1, intro_year: 1995}
+
+  - id: Bus-Chomutov-P
+    sprite: chomutov-p
+    layouts: 8
+    generate: {model: ulk_chomutov, side: P}
+    name_en: "Chomutov bus station, honey-brown half-barrel on green steel, right side"
+    name_cs: "Autobusové nádraží Chomutov, medově hnědá půlvalba na zelené oceli, vpravo"
+    card: {name: "Chomutov bus station", place: "Ústecký kraj", Side: "Right side", section: "Bus stations"}
+    fields: {level: 6, enables_pax: 1, intro_year: 1995}
+
+  - id: Bus-Chomutov-BS
+    sprite: chomutov-bs
+    layouts: 8
+    generate: {model: ulk_chomutov, side: BS}
+    name_en: "Chomutov bus station, honey-brown half-barrel on green steel, both sides"
+    name_cs: "Autobusové nádraží Chomutov, medově hnědá půlvalba na zelené oceli, obě strany"
+    card: {name: "Chomutov bus station", place: "Ústecký kraj", Side: "Both sides", section: "Bus stations"}
+    fields: {level: 8, enables_pax: 1, intro_year: 1995}
+
+  - id: Bus-Louny-L
+    sprite: louny-l
+    layouts: 8
+    generate: {model: ulk_louny, side: L}
+    name_en: "Louny bus station, V roof with a blue edge, left side"
+    name_cs: "Autobusové nádraží Louny, střecha do V s modrým okrajem, vlevo"
+    card: {name: "Louny bus station", place: "Ústecký kraj", Side: "Left side", Look: "Blue edge", section: "Bus stations"}
+    fields: {level: 6, enables_pax: 1, intro_year: 1978}
+
+  - id: Bus-Louny-P
+    sprite: louny-p
+    layouts: 8
+    generate: {model: ulk_louny, side: P}
+    name_en: "Louny bus station, V roof with a blue edge, right side"
+    name_cs: "Autobusové nádraží Louny, střecha do V s modrým okrajem, vpravo"
+    card: {name: "Louny bus station", place: "Ústecký kraj", Side: "Right side", Look: "Blue edge", section: "Bus stations"}
+    fields: {level: 6, enables_pax: 1, intro_year: 1978}
+
+  - id: Bus-Louny-BS
+    sprite: louny-bs
+    layouts: 8
+    generate: {model: ulk_louny, side: BS}
+    name_en: "Louny bus station, V roof with a blue edge, both sides"
+    name_cs: "Autobusové nádraží Louny, střecha do V s modrým okrajem, obě strany"
+    card: {name: "Louny bus station", place: "Ústecký kraj", Side: "Both sides", Look: "Blue edge", section: "Bus stations"}
+    fields: {level: 8, enables_pax: 1, intro_year: 1978}
+
+  - id: Bus-Louny-Red-L
+    sprite: louny-red-l
+    layouts: 8
+    generate: {model: ulk_louny_red, side: L}
+    name_en: "Louny bus station, V roof with a wine-red edge, left side"
+    name_cs: "Autobusové nádraží Louny, střecha do V s vínovým okrajem, vlevo"
+    card: {name: "Louny bus station", place: "Ústecký kraj", Side: "Left side", Look: "Wine-red edge", section: "Bus stations"}
+    fields: {level: 6, enables_pax: 1, intro_year: 1978}
+
+  - id: Bus-Louny-Red-P
+    sprite: louny-red-p
+    layouts: 8
+    generate: {model: ulk_louny_red, side: P}
+    name_en: "Louny bus station, V roof with a wine-red edge, right side"
+    name_cs: "Autobusové nádraží Louny, střecha do V s vínovým okrajem, vpravo"
+    card: {name: "Louny bus station", place: "Ústecký kraj", Side: "Right side", Look: "Wine-red edge", section: "Bus stations"}
+    fields: {level: 6, enables_pax: 1, intro_year: 1978}
+
+  - id: Bus-Louny-Red-BS
+    sprite: louny-red-bs
+    layouts: 8
+    generate: {model: ulk_louny_red, side: BS}
+    name_en: "Louny bus station, V roof with a wine-red edge, both sides"
+    name_cs: "Autobusové nádraží Louny, střecha do V s vínovým okrajem, obě strany"
+    card: {name: "Louny bus station", place: "Ústecký kraj", Side: "Both sides", Look: "Wine-red edge", section: "Bus stations"}
+    fields: {level: 8, enables_pax: 1, intro_year: 1978}
+
+  - id: Bus-Lovosice-L
+    sprite: lovosice-l
+    layouts: 8
+    generate: {model: ulk_lovosice, side: L}
+    name_en: "Lovosice bus station, narrow island with a glass roof, left side"
+    name_cs: "Autobusové nádraží Lovosice, úzký ostrůvek se skleněnou střechou, vlevo"
+    card: {name: "Lovosice bus station", place: "Ústecký kraj", Side: "Left side", section: "Bus stations"}
+    fields: {level: 6, enables_pax: 1, intro_year: 2018}
+
+  - id: Bus-Lovosice-P
+    sprite: lovosice-p
+    layouts: 8
+    generate: {model: ulk_lovosice, side: P}
+    name_en: "Lovosice bus station, narrow island with a glass roof, right side"
+    name_cs: "Autobusové nádraží Lovosice, úzký ostrůvek se skleněnou střechou, vpravo"
+    card: {name: "Lovosice bus station", place: "Ústecký kraj", Side: "Right side", section: "Bus stations"}
+    fields: {level: 6, enables_pax: 1, intro_year: 2018}
+
+  - id: Bus-Lovosice-BS
+    sprite: lovosice-bs
+    layouts: 8
+    generate: {model: ulk_lovosice, side: BS}
+    name_en: "Lovosice bus station, narrow island with a glass roof, both sides"
+    name_cs: "Autobusové nádraží Lovosice, úzký ostrůvek se skleněnou střechou, obě strany"
+    card: {name: "Lovosice bus station", place: "Ústecký kraj", Side: "Both sides", section: "Bus stations"}
+    fields: {level: 8, enables_pax: 1, intro_year: 2018}
+
+  - id: Bus-Litomerice-L
+    sprite: litomerice-l
+    layouts: 8
+    generate: {model: ulk_litomerice, side: L}
+    name_en: "Litoměřice bus station, great glass roof, left side"
+    name_cs: "Autobusové nádraží Litoměřice, velká skleněná střecha, vlevo"
+    card: {name: "Litoměřice bus station", place: "Ústecký kraj", Side: "Left side", Part: "Roof", section: "Bus stations"}
+    fields: {level: 6, enables_pax: 1, intro_year: 2015}
+
+  - id: Bus-Litomerice-P
+    sprite: litomerice-p
+    layouts: 8
+    generate: {model: ulk_litomerice, side: P}
+    name_en: "Litoměřice bus station, great glass roof, right side"
+    name_cs: "Autobusové nádraží Litoměřice, velká skleněná střecha, vpravo"
+    card: {name: "Litoměřice bus station", place: "Ústecký kraj", Side: "Right side", Part: "Roof", section: "Bus stations"}
+    fields: {level: 6, enables_pax: 1, intro_year: 2015}
+
+  - id: Bus-Litomerice-BS
+    sprite: litomerice-bs
+    layouts: 8
+    generate: {model: ulk_litomerice, side: BS}
+    name_en: "Litoměřice bus station, great glass roof, both sides"
+    name_cs: "Autobusové nádraží Litoměřice, velká skleněná střecha, obě strany"
+    card: {name: "Litoměřice bus station", place: "Ústecký kraj", Side: "Both sides", Part: "Roof", section: "Bus stations"}
+    fields: {level: 8, enables_pax: 1, intro_year: 2015}
+
+  - id: Bus-Litomerice-Box-L
+    sprite: litomerice-box-l
+    layouts: 8
+    generate: {model: ulk_litomerice_box, side: L}
+    name_en: "Litoměřice bus station, great glass roof with a yellow box, left side"
+    name_cs: "Autobusové nádraží Litoměřice, velká skleněná střecha se žlutou budkou, vlevo"
+    card: {name: "Litoměřice bus station", place: "Ústecký kraj", Side: "Left side", Part: "Yellow box", section: "Bus stations"}
+    fields: {level: 6, enables_pax: 1, intro_year: 2015}
+
+  - id: Bus-Litomerice-Box-P
+    sprite: litomerice-box-p
+    layouts: 8
+    generate: {model: ulk_litomerice_box, side: P}
+    name_en: "Litoměřice bus station, great glass roof with a yellow box, right side"
+    name_cs: "Autobusové nádraží Litoměřice, velká skleněná střecha se žlutou budkou, vpravo"
+    card: {name: "Litoměřice bus station", place: "Ústecký kraj", Side: "Right side", Part: "Yellow box", section: "Bus stations"}
+    fields: {level: 6, enables_pax: 1, intro_year: 2015}
+
+  - id: Bus-Litomerice-Box-BS
+    sprite: litomerice-box-bs
+    layouts: 8
+    generate: {model: ulk_litomerice_box, side: BS}
+    name_en: "Litoměřice bus station, great glass roof with a yellow box, both sides"
+    name_cs: "Autobusové nádraží Litoměřice, velká skleněná střecha se žlutou budkou, obě strany"
+    card: {name: "Litoměřice bus station", place: "Ústecký kraj", Side: "Both sides", Part: "Yellow box", section: "Bus stations"}
+    fields: {level: 8, enables_pax: 1, intro_year: 2015}
+
+  - id: Bus-Zatec-L
+    sprite: zatec-l
+    layouts: 8
+    generate: {model: ulk_zatec, side: L}
+    name_en: "Žatec bus terminal, anthracite shelter, left side"
+    name_cs: "Autobusový terminál Žatec, antracitový přístřešek, vlevo"
+    card: {name: "Žatec bus terminal", place: "Ústecký kraj", Side: "Left side", section: "Bus stations"}
+    fields: {level: 6, enables_pax: 1, intro_year: 2015}
+
+  - id: Bus-Zatec-P
+    sprite: zatec-p
+    layouts: 8
+    generate: {model: ulk_zatec, side: P}
+    name_en: "Žatec bus terminal, anthracite shelter, right side"
+    name_cs: "Autobusový terminál Žatec, antracitový přístřešek, vpravo"
+    card: {name: "Žatec bus terminal", place: "Ústecký kraj", Side: "Right side", section: "Bus stations"}
+    fields: {level: 6, enables_pax: 1, intro_year: 2015}
+
+  - id: Bus-Zatec-BS
+    sprite: zatec-bs
+    layouts: 8
+    generate: {model: ulk_zatec, side: BS}
+    name_en: "Žatec bus terminal, anthracite shelter, both sides"
+    name_cs: "Autobusový terminál Žatec, antracitový přístřešek, obě strany"
+    card: {name: "Žatec bus terminal", place: "Ústecký kraj", Side: "Both sides", section: "Bus stations"}
+    fields: {level: 8, enables_pax: 1, intro_year: 2015}
+
+  - id: Bus-Litvinov-L
+    sprite: litvinov-l
+    layouts: 8
+    generate: {model: ulk_litvinov_bus, side: L}
+    name_en: "Litvínov terminal, bus stand, striped glass roof, left side"
+    name_cs: "Terminál Litvínov, autobusové stání, pruhovaná skleněná střecha, vlevo"
+    card: {name: "Litvínov terminal", place: "Ústecký kraj", Side: "Left side", section: "Bus stations"}
+    fields: {level: 6, enables_pax: 1, intro_year: 2022}
+
+  - id: Bus-Litvinov-P
+    sprite: litvinov-p
+    layouts: 8
+    generate: {model: ulk_litvinov_bus, side: P}
+    name_en: "Litvínov terminal, bus stand, striped glass roof, right side"
+    name_cs: "Terminál Litvínov, autobusové stání, pruhovaná skleněná střecha, vpravo"
+    card: {name: "Litvínov terminal", place: "Ústecký kraj", Side: "Right side", section: "Bus stations"}
+    fields: {level: 6, enables_pax: 1, intro_year: 2022}
+
+  - id: Bus-Litvinov-BS
+    sprite: litvinov-bs
+    layouts: 8
+    generate: {model: ulk_litvinov_bus, side: BS}
+    name_en: "Litvínov terminal, bus stand, striped glass roof, both sides"
+    name_cs: "Terminál Litvínov, autobusové stání, pruhovaná skleněná střecha, obě strany"
+    card: {name: "Litvínov terminal", place: "Ústecký kraj", Side: "Both sides", section: "Bus stations"}
+    fields: {level: 8, enables_pax: 1, intro_year: 2022}
+
+  - id: Building-Zatec-Bus
+    sprite: b-zatec-terminal
+    layouts: 4
+    generate: {building: ulk_zatec_terminal, stretch: 1.3}
+    name_en: "Žatec bus terminal building, sandstone with a round drum"
+    name_cs: "Budova autobusového terminálu Žatec, pískovec s kruhovou věží"
+    card: {name: "Žatec bus terminal building", place: "Ústecký kraj", section: "Bus stations"}
+    fields: {type: extension, level: 8, enables_pax: 1, enables_post: 1, intro_year: 2015}

@@ -1,0 +1,119 @@
+# Tram stops of Most and Litvínov (tools/stoprender/ulk_tram.py), after the list of the Ústecký timetable session of 28 December 2026 (stations_road.md
+# nos. 4, 6-8). -L is the far side (north or west of the track), -P the near one; the post stands on the tile with the platform's head. The other edge
+# of the terminal's common platform is VZ-StationsULK-Bus-Litvinov (road).
+#
+# Sprites are generated: python tools/gen_stops.py station-tram/ulk-zastavky [--only SPRITE] [--preview DIR]
+
+group: StationsULK
+stretch: 1.8
+
+preview_vehicle: {sheet: ../../vehicle-tram/pmdp/03t_astra/sprites/pmdpzlutoseda.png, row: 0, yoff: 0}
+
+objects:
+  - id: Tram-Most-Island-L
+    sprite: city-l
+    layouts: 8
+    generate: {model: ulk_t_city, side: L}
+    name_en: "Most tram stop, low platform with a railing, left side"
+    name_cs: "Tramvajová zastávka Most, nízké nástupiště se zábradlím, vlevo"
+    card: {name: "Most tram stop", place: "Ústecký kraj", Side: "Left side", Ground: "Island", Shelter: "Post only"}
+    fields: {level: 2, enables_pax: 1, intro_year: 1980}
+
+  - id: Tram-Most-Island-P
+    sprite: city-p
+    layouts: 8
+    generate: {model: ulk_t_city, side: P}
+    name_en: "Most tram stop, low platform with a railing, right side"
+    name_cs: "Tramvajová zastávka Most, nízké nástupiště se zábradlím, vpravo"
+    card: {name: "Most tram stop", place: "Ústecký kraj", Side: "Right side", Ground: "Island", Shelter: "Post only"}
+    fields: {level: 2, enables_pax: 1, intro_year: 1980}
+
+  - id: Tram-Most-Island-Shelter-L
+    sprite: city-flat-l
+    layouts: 8
+    generate: {model: ulk_t_city_flat, side: L}
+    name_en: "Most tram stop, low platform with a railing, flat shelter, departure display, left side"
+    name_cs: "Tramvajová zastávka Most, nízké nástupiště se zábradlím, plochý přístřešek, odjezdová tabule, vlevo"
+    card: {name: "Most tram stop", place: "Ústecký kraj", Side: "Left side", Ground: "Island", Shelter: "Glass shelter"}
+    fields: {level: 4, enables_pax: 1, intro_year: 2000}
+
+  - id: Tram-Most-Island-Shelter-P
+    sprite: city-flat-p
+    layouts: 8
+    generate: {model: ulk_t_city_flat, side: P}
+    name_en: "Most tram stop, low platform with a railing, flat shelter, departure display, right side"
+    name_cs: "Tramvajová zastávka Most, nízké nástupiště se zábradlím, plochý přístřešek, odjezdová tabule, vpravo"
+    card: {name: "Most tram stop", place: "Ústecký kraj", Side: "Right side", Ground: "Island", Shelter: "Glass shelter"}
+    fields: {level: 4, enables_pax: 1, intro_year: 2000}
+
+  - id: Tram-Most-Fast-L
+    sprite: fast-l
+    layouts: 8
+    generate: {model: ulk_t_fast, side: L}
+    name_en: "Most tram stop, fast line outside the town, left side"
+    name_cs: "Tramvajová zastávka Most, rychlodráha za městem, vlevo"
+    card: {name: "Most tram stop", place: "Ústecký kraj", Side: "Left side", Ground: "Fast track", Shelter: "Post only"}
+    fields: {level: 2, enables_pax: 1, intro_year: 1980}
+
+  - id: Tram-Most-Fast-P
+    sprite: fast-p
+    layouts: 8
+    generate: {model: ulk_t_fast, side: P}
+    name_en: "Most tram stop, fast line outside the town, right side"
+    name_cs: "Tramvajová zastávka Most, rychlodráha za městem, vpravo"
+    card: {name: "Most tram stop", place: "Ústecký kraj", Side: "Right side", Ground: "Fast track", Shelter: "Post only"}
+    fields: {level: 2, enables_pax: 1, intro_year: 1980}
+
+  - id: Tram-Most-Fast-Arches-L
+    sprite: fast-arches-l
+    layouts: 8
+    generate: {model: ulk_t_fast_arches, side: L}
+    name_en: "Most tram stop, fast line, shelter of three arches, left side"
+    name_cs: "Tramvajová zastávka Most, rychlodráha, přístřešek se třemi oblouky, vlevo"
+    card: {name: "Most tram stop", place: "Ústecký kraj", Side: "Left side", Ground: "Fast track", Shelter: "Three arches"}
+    fields: {level: 4, enables_pax: 1, intro_year: 1995}
+
+  - id: Tram-Most-Fast-Arches-P
+    sprite: fast-arches-p
+    layouts: 8
+    generate: {model: ulk_t_fast_arches, side: P}
+    name_en: "Most tram stop, fast line, shelter of three arches, right side"
+    name_cs: "Tramvajová zastávka Most, rychlodráha, přístřešek se třemi oblouky, vpravo"
+    card: {name: "Most tram stop", place: "Ústecký kraj", Side: "Right side", Ground: "Fast track", Shelter: "Three arches"}
+    fields: {level: 4, enables_pax: 1, intro_year: 1995}
+
+  - id: Tram-Litvinov-Terminal-L
+    sprite: litvinov-l
+    layouts: 8
+    generate: {model: ulk_t_litvinov, side: L}
+    name_en: "Litvínov terminal, tram platform, striped glass roof, left side"
+    name_cs: "Terminál Litvínov, tramvajové nástupiště, pruhovaná skleněná střecha, vlevo"
+    card: {name: "Litvínov terminal", place: "Ústecký kraj", Side: "Left side", Shelter: "Striped glass"}
+    fields: {level: 4, enables_pax: 1, intro_year: 2022}
+
+  - id: Tram-Litvinov-Terminal-P
+    sprite: litvinov-p
+    layouts: 8
+    generate: {model: ulk_t_litvinov, side: P}
+    name_en: "Litvínov terminal, tram platform, striped glass roof, right side"
+    name_cs: "Terminál Litvínov, tramvajové nástupiště, pruhovaná skleněná střecha, vpravo"
+    card: {name: "Litvínov terminal", place: "Ústecký kraj", Side: "Right side", Shelter: "Striped glass"}
+    fields: {level: 4, enables_pax: 1, intro_year: 2022}
+
+  - id: Tram-Litvinov-Terminal-Open-L
+    sprite: litvinov-open-l
+    layouts: 8
+    generate: {model: ulk_t_litvinov_open, side: L}
+    name_en: "Litvínov terminal, tram platform, uncovered, left side"
+    name_cs: "Terminál Litvínov, tramvajové nástupiště, nekryté, vlevo"
+    card: {name: "Litvínov terminal", place: "Ústecký kraj", Side: "Left side", Shelter: "Post only"}
+    fields: {level: 2, enables_pax: 1, intro_year: 2022}
+
+  - id: Tram-Litvinov-Terminal-Open-P
+    sprite: litvinov-open-p
+    layouts: 8
+    generate: {model: ulk_t_litvinov_open, side: P}
+    name_en: "Litvínov terminal, tram platform, uncovered, right side"
+    name_cs: "Terminál Litvínov, tramvajové nástupiště, nekryté, vpravo"
+    card: {name: "Litvínov terminal", place: "Ústecký kraj", Side: "Right side", Shelter: "Post only"}
+    fields: {level: 2, enables_pax: 1, intro_year: 2022}
