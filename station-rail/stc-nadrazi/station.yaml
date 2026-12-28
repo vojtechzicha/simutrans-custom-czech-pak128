@@ -358,8 +358,8 @@ objects:
   # Pieces from left to right, seen from the street: Roztoky Hall (repeats) + VillaLeft + VillaRight; Všetaty Small + Big;
   # Řevnice Gable + End; Čáslav Left + Right; Strančice End + House; Velim End + Middle (repeats) + Dome;
   # Stará Boleslav Cabin + Middle + End; Dobřichovice Left + Middle + Right; Lužná Left + Middle (repeats) + Right;
-  # Libčice Small + Big. Strančice's footbridge: one Rail-Strancice-Bridge on either outer platform, opposite each other,
-  # with exactly two tracks between them. Kladno's new house opens in 2027 and is still to be drawn.
+  # Libčice Small + Big. Strančice's footbridge starts at the house: Building-Strancice-EndBridge in place of End, and in one row
+  # across the tracks a Rail-Strancice-Bridge on every track it crosses; never only between two platforms (owner). Kladno's new house opens in 2027 and is still to be drawn.
 
   - id: Rail-Kladno
     sprite: kladno
@@ -522,6 +522,15 @@ objects:
     name_cs: "Strančice, nádražní budova, bílá s šedými nárožími, konec s přístavkem"
     card: {name: "Strančice", place: "Středočeský kraj", Part: "End"}
     fields: {type: extension, level: 7, enables_pax: 1, enables_post: 1, intro_year: 1871}
+
+  - id: Building-Strancice-EndBridge
+    sprite: b_strancice_end_bridge
+    layouts: 4
+    generate: {building: stc_strancice_end_bridge, stretch: 1.2}
+    name_en: "Strančice station building, end with the glass lift tower the footbridge starts from"
+    name_cs: "Strančice, nádražní budova, konec s proskleným výtahem, od kterého vede lávka"
+    card: {name: "Strančice", place: "Středočeský kraj", Part: "With the footbridge"}
+    fields: {type: extension, level: 8, enables_pax: 1, enables_post: 1, intro_year: 2008}
 
   - id: Building-Strancice-House
     sprite: b_strancice_house

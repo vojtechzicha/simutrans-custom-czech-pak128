@@ -98,7 +98,7 @@ RZ_Y, RZ_D, RZ_C = (246, 208, 28), (52, 54, 60), (186, 182, 170)
 
 
 def rajska_tower(rot, snow):
-    """Praha-Rajská zahrada, the tower between platform and road: bare light concrete for the lift, beside it a black steel frame with bright yellow stairs and railings, from which a black lattice footbridge with yellow sides goes towards the road (photo Praha-Rajská zahrada, z lávky přes Chlumeckou, May 2024)"""
+    """Praha-Rajská zahrada, the tower between platform and road: bare light concrete for the lift, beside it a black steel frame with bright yellow stairs and railings; its footbridge over the road is left out, because it would end in the air (photo Praha-Rajská zahrada, z lávky přes Chlumeckou, May 2024)"""
     x0, x1, x2, y0, y1, H, D = 0.24, 0.52, 0.76, 0.26, 0.56, m(13.4), m(5.4)
 
     def conc(ctx):
@@ -124,14 +124,6 @@ def rajska_tower(rot, snow):
         return rot.solid(f, RZ_Y)
     S += [flight(0.06, x0 + 0.02, 0.4, D, y0 + 0.06), flight(x0 + 0.02, x1 - 0.06, D, m(9.0), y0 + 0.05)]
 
-    def lattice(p):                                                       # the footbridge to the road
-        z, u = p[2] / ZW - D, np.mod((p[1] / TW - y1) / 0.146, 1)
-        at = np.minimum(np.abs(p[0] - (x0 + 0.012) * TW), np.abs(p[0] - (x1 - 0.045) * TW)) - 0.75
-        bars = np.minimum(np.minimum(np.abs(z), np.abs(z - m(3.4))) - 0.7, np.abs(np.abs(2 * u - 1) * m(3.4) - z) * 0.55 - 0.65)
-        return np.maximum(np.maximum(at, np.maximum(y1 * TW - p[1], p[1] - TW)), np.maximum(bars, np.maximum(-z - m(0.2), z - m(3.7))))
-    S += [rot.solid(box(x0 + 0.012, x1 - 0.045, y1, 1.0, D - m(0.2), D + m(0.15)), (150, 148, 142), snow=True), rot.solid(lattice, RZ_D)]
-    S += [rot.solid(box(x - 0.003, x + 0.003, y1, 1.0, D + m(0.2), D + m(1.5)), RZ_Y) for x in (x0 + 0.024, x1 - 0.057)]
-    S += [rot.solid(box(x - 0.010, x + 0.010, 0.90, 0.92, 0, D), RZ_D) for x in (x0 + 0.016, x1 - 0.049)]
     return S + apron(rot, 0.5, 0.5, (182, 178, 168), (186, 182, 174))
 
 

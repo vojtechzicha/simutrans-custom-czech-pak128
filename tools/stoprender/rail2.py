@@ -267,6 +267,35 @@ strancice.rooflights, strancice_island.rooflights, strancice_island.island = {},
 SB_DECK, SB_HW = 34.0, 0.105                    # the footbridge: drawn height of its deck in screen px, half its width
 
 
+def footbridge(c0, c1, add):
+    """The white lattice bridge of Strančice from c0 to c1 across the track, in the middle of the tile, at its drawn height; add(field, colour, mat, glass) takes its parts. Shared with the house it starts from (stations_stc2.strancice_end_bridge)"""
+    def zz(p):
+        return p[2] / ZW * core.STRETCH[1]
+
+    def across(p):
+        return np.maximum(c0 * TW - p[1], p[1] - c1 * TW)
+
+    def sides(p):
+        z, u = zz(p) - SB_DECK, np.mod(p[1] / TW, 1 / 8) * 8
+        at = np.abs(np.abs(p[0] - 0.5 * TW) - (SB_HW - 0.006) * TW) - 0.5
+        lat = np.minimum(np.minimum(np.abs(z - 0.4), np.abs(z - 11.6)) - 0.8, np.minimum(np.abs(np.abs(2 * u - 1) * 11.2 - z) * 0.55 - 0.7, np.abs(z - 5.2) - 0.45))
+        return np.maximum(np.maximum(across(p), at), np.maximum(lat, np.maximum(-z, z - 12.4)) * 0.5)
+
+    def hood(p, d=0.0, t=1.0):
+        s = np.clip(np.abs(p[0] / TW - 0.5) / (SB_HW + 0.016), 0, 1)
+        z = zz(p) - SB_DECK - 11.8 - 4.2 * (1 - s ** 2) - d
+        return np.maximum(np.maximum(across(p), np.abs(p[0] - 0.5 * TW) - (SB_HW + 0.016) * TW), np.maximum(-z, z - t) * 0.4)
+
+    def hood_mat(ctx):
+        out = noisy((150, 164, 164), ctx, 4)
+        return np.where((np.mod(ctx.c if hasattr(ctx, "c") else ctx.y, 1 / 8) < 0.018)[:, None], np.array(ST_W, float), out)
+    # the deck, the lattice sides with their mesh, the curved roof on hoops
+    add(lambda p: np.maximum(across(p), np.maximum(np.abs(p[0] - 0.5 * TW) - SB_HW * TW, np.abs(zz(p) - SB_DECK + 1.2) * 0.5 - 0.6)), (150, 152, 150), None, 0.0)
+    add(sides, ST_W, None, 0.0)
+    add(lambda p: np.maximum(across(p), np.maximum(np.abs(np.abs(p[0] - 0.5 * TW) - (SB_HW - 0.012) * TW) - 0.3, np.abs(zz(p) - SB_DECK - 2.9) * 0.5 - 1.2)), (176, 178, 172), None, 0.35)
+    add(hood, ST_W, hood_mat, 0.0)
+
+
 def strancice_bridge(tile):
     """Strančice, the footbridge at an outer platform: the lift tower all of glass, the slanting steel leg, and the white lattice bridge with its curved roof going over the track to the edge of the tile, where the other platform's half meets it (photos Strančice, nádraží (2); Strančice, nádraží, nadchod; Strančice, nádražní budova, z lávky)"""
     sp, b0, b1 = side(tile), 0.5 - SB_HW, 0.5 + SB_HW
@@ -280,33 +309,7 @@ def strancice_bridge(tile):
         out = np.tile(np.array(ST_G, float), (z.size, 1)) + 14 * (np.mod(np.floor(z / 6.0), 2) - 0.5)[:, None]
         return np.where(((np.mod(z, 6.0) < 1.0) | (np.mod(u + 0.004, 0.070) < 0.010))[:, None], np.array((104, 134, 134), float), out)
     S += [_box(tile, (t0, -0.012, PLAT_Z), (t1, c0, top), mat=pane), _box(tile, (t0 - 0.010, -0.016, top), (t1 + 0.010, c0 + 0.010, top + 0.8), ST_W, snow=True), _box(tile, (0.455, c0, PLAT_Z), (0.545, c0 + 0.004, px(18.0)), (92, 108, 112))]
-    zz = lambda p: p[2] / ZW * core.STRETCH[1]
-
-    def across(p):
-        return np.maximum(c0 * TW - p[1], p[1] - TW)
-    # the deck, the lattice sides and the curved roof on hoops
-    S.append(Solid(lambda p: np.maximum(across(p), np.maximum(np.abs(p[0] - 0.5 * TW) - SB_HW * TW, np.abs(zz(p) - SB_DECK + 1.2) * 0.5 - 0.6)), (150, 152, 150), part="front", snow=False))
-
-    def sides(p):
-        z, u = zz(p) - SB_DECK, np.mod(p[1] / TW, 1 / 8) * 8
-        at = np.abs(np.abs(p[0] - 0.5 * TW) - (SB_HW - 0.006) * TW) - 0.5
-        lat = np.minimum(np.minimum(np.abs(z - 0.4), np.abs(z - 11.6)) - 0.8, np.minimum(np.abs(np.abs(2 * u - 1) * 11.2 - z) * 0.55 - 0.7, np.abs(z - 5.2) - 0.45))
-        return np.maximum(np.maximum(across(p), at), np.maximum(lat, np.maximum(-z, z - 12.4)) * 0.5)
-    S.append(Solid(sides, ST_W, part="front", snow=False))
-
-    def mesh(p):
-        return np.maximum(across(p), np.maximum(np.abs(np.abs(p[0] - 0.5 * TW) - (SB_HW - 0.012) * TW) - 0.3, np.abs(zz(p) - SB_DECK - 2.9) * 0.5 - 1.2))
-    S.append(Solid(mesh, (176, 178, 172), part="front", glass=0.35, snow=False))
-
-    def hood(p, d=0.0, t=1.0):
-        s = np.clip(np.abs(p[0] / TW - 0.5) / (SB_HW + 0.016), 0, 1)
-        z = zz(p) - SB_DECK - 11.8 - 4.2 * (1 - s ** 2) - d
-        return np.maximum(np.maximum(across(p), np.abs(p[0] - 0.5 * TW) - (SB_HW + 0.016) * TW), np.maximum(-z, z - t) * 0.4)
-
-    def hood_mat(ctx):
-        out = noisy((150, 164, 164), ctx, 4)
-        return np.where((np.mod(ctx.c, 1 / 8) < 0.018)[:, None], np.array(ST_W, float), out)
-    S.append(Solid(hood, mat=hood_mat, part="front"))
+    footbridge(c0, 1.0, lambda fn, col, mat, glass: S.append(Solid(fn, col, "front", glass, mat, mat is not None)))
     # the slanting leg and its foot
     S += [Solid(lambda p, a=a: sd_capsule(p, (a, 0.20, PLAT_Z), (a, 0.36, px(SB_DECK - 2.0)), 0.9), ST_W, part=sp, snow=False) for a in (b0 + 0.02, b1 - 0.02)]
     return S

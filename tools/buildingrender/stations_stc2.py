@@ -643,7 +643,47 @@ def libcice_small(rot, snow):
     return S + _lb_veranda(rot, 0.06, 1.0, 5) + [chimney(rot, x, 0.57, H + m(z), H + m(z + 2.2), (190, 104, 84)) for x, z in ((0.22, 2.6), (0.60, 1.2), (0.90, 1.2))] + apron(rot, 0.5, 0.5, STREET, TRACK)
 
 
-MODELS = {"stc_roztoky_big": roztoky_big, "stc_roztoky_small": roztoky_small, "stc_roztoky_hall": roztoky_hall, "stc_vsetaty_big": vsetaty_big, "stc_vsetaty_small": vsetaty_small, "stc_revnice_gable": revnice_gable, "stc_revnice_end": revnice_end,
+def strancice_end_bridge(rot, snow):
+    """Strančice, the end of the house where the footbridge starts: beside the wall the lift tower all of glass, from it the white lattice bridge goes out over the first track (rail2.strancice_bridge goes on), towards the street the covered stairs come down, beside them the low annexe (photos Strančice, nádraží (2); nádraží, nadchod;
+    nádražní budova, z lávky; the tower stands at the house for the owner's map: "footbridge cannot be just between stations")"""
+    import core
+    import rail2 as B
+    from msk_bridge import px
+    rot = Clip(rot)
+    a, y0, y1, H = 0.62, 0.38, 0.76, m(7.8)
+    S = block(rot, snow, a, 1.5, y0, y1, H, SN_W, None, floors=TWO, xs=(0.71, 0.90), w=0.042, nside=3, extra=_sn(a, 3, y0, y1, H), **SN_KW)
+    S += [rot.solid(hip_prism(a - 0.046, 2.0, y0 - 0.046, y1 + 0.046, H, H + m(2.2), 0.94), mat=season_snow(SN_R, snow, 0.5))]
+    S += block(rot, snow, 0.04, 0.32, 0.44, 0.74, m(3.8), SN_W, None, floors=((m(1.1), m(2.6)),), n=2, w=0.040, nside=2, extra=toothed(0.04, 0.32, 0.44, 0.74, SN_T, 0.022), **SN_KW) + end_gables(rot, snow, 0.04, 0.32, 0.44, 0.74, m(3.8), m(2.4), SN_W, SN_R, 0.030)
+    x0, x1, c0, c1, top = 0.37, 0.63, 0.20, 0.46, px(B.SB_DECK + 19.0)
+
+    def pane(ctx):
+        z = ctx.z * core.STRETCH[1]
+        u = np.where(side_of(ctx), ctx.x - x0, ctx.y - c0)
+        out = np.tile(np.array(B.ST_G, float), (z.size, 1)) + 14 * (np.mod(np.floor(z / 6.0), 2) - 0.5)[:, None]
+        return paint(out, (np.mod(z, 6.0) < 1.0) | (np.mod(u + 0.004, 0.065) < 0.010), (104, 134, 134))
+    S += [rot.solid(box(x0, x1, c0, c1, 0, top), mat=pane), rot.solid(box(x0 - 0.010, x1 + 0.010, c0 - 0.010, c1 + 0.010, top, top + 0.9), B.ST_W, snow=True)]
+    B.footbridge(0.0, c0, lambda fn, col, mat, glass: S.append(rot.solid(fn, col, mat=mat, glass=glass, snow=mat is not None)))
+    foot, deck = 0.96, px(B.SB_DECK)                                                # the stairs to the street
+
+    def line(p):
+        return deck * np.clip((foot - p[1] / TW) / (foot - c1), 0, 1)
+
+    def stairs(lo, hi, w, inner=0.0):
+        def f(p):
+            z, u = p[2] / ZW - line(p), np.abs(p[0] - 0.475 * TW)
+            return np.maximum(np.maximum(np.maximum(c1 * TW - p[1], p[1] - foot * TW), np.maximum(u - w * TW, inner * TW - u)), np.maximum(np.maximum(lo - z, z - hi) * 0.6, -p[2]))
+        return f
+
+    def glazed(ctx):
+        out = np.tile(np.array(B.ST_G, float), (ctx.z.size, 1))
+        return paint(out, np.mod(ctx.y, 0.050) < 0.009, B.ST_W)
+    w = 0.088
+    S += [rot.solid(stairs(-1.6, 0.4, w), (168, 168, 164), snow=True), rot.solid(stairs(0.4, 1.2, w, w - 0.010), B.ST_W), rot.solid(stairs(1.2, m(2.3), w, w - 0.008), mat=glazed), rot.solid(stairs(m(2.3), m(2.3) + 0.9, w + 0.012), (150, 164, 164), snow=True)]
+    S += [rot.solid(box(x - 0.007, x + 0.007, 0.70, 0.714, 0, deck * (foot - 0.70) / (foot - c1) - 1.0), B.ST_W) for x in (0.40, 0.55)]
+    return S + [chimney(rot, 0.80, 0.57, H + m(1.6), H + m(3.2), (140, 134, 132)), chimney(rot, 0.18, 0.60, m(5.4), m(7.0), (140, 134, 132), 0.012)] + apron(rot, 0.5, 0.5, STREET, TRACK)
+
+
+MODELS = {"stc_strancice_end_bridge": strancice_end_bridge, "stc_roztoky_big": roztoky_big, "stc_roztoky_small": roztoky_small, "stc_roztoky_hall": roztoky_hall, "stc_vsetaty_big": vsetaty_big, "stc_vsetaty_small": vsetaty_small, "stc_revnice_gable": revnice_gable, "stc_revnice_end": revnice_end,
           "stc_caslav_left": caslav_left, "stc_caslav_right": flipped(caslav_left), "stc_strancice_house": strancice_house, "stc_strancice_end": strancice_end,
           "stc_velim_dome": velim_dome, "stc_velim_middle": velim_middle, "stc_velim_end": velim_end, "stc_boleslav_cabin": boleslav_cabin, "stc_boleslav_middle": boleslav_middle, "stc_boleslav_end": boleslav_end,
           "stc_dobrichovice_left": dobrichovice_side, "stc_dobrichovice_middle": dobrichovice_middle, "stc_dobrichovice_right": flipped(dobrichovice_side), "stc_luzna_left": flipped(luzna_end(False)), "stc_luzna_middle": luzna_middle, "stc_luzna_right": luzna_end(True),
