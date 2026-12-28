@@ -1475,3 +1475,43 @@ objects:
     name_cs: "Venkovská nádražní budova, tmavé cihly s dřevěným podkrovím, šedá plechová střecha"
     card: {name: "Country station house", Shape: "Dark brick, timber top storey", Finish: "Grey sheet roof"}
     fields: {type: extension, level: 7, enables_pax: 1, enables_post: 1, intro_year: 1900}
+
+  - id: Platform-Low-SheetBlue
+    sprite: p_low_sheet_blue
+    generate: {model: reg_low_sheet_blue}
+    name_en: "Low platform, dark blue steel hut"
+    name_cs: "Nízké nástupiště, tmavě modrá plechová bouda"
+    card: {name: "Country platform", Edge: "Low, gravel", Roof: "Dark blue steel hut"}
+    fields: {level: 5, enables_pax: 1, intro_year: 1980}
+
+  - id: Platform-Console-SheetBlue
+    sprite: p_console_sheet_blue
+    generate: {model: reg_console_sheet_blue}
+    name_en: "Raised platform (slabs on consoles), dark blue steel hut"
+    name_cs: "Zvýšené nástupiště (desky na konzolách), tmavě modrá plechová bouda"
+    card: {name: "Country platform", Edge: "Slabs on consoles", Roof: "Dark blue steel hut"}
+    fields: {level: 7, enables_pax: 1, intro_year: 1980}
+
+  - id: Platform-Ribbed-GlassGrey
+    sprite: p_ribbed_glass_grey
+    generate: {model: reg_ribbed_glass_grey}
+    name_en: "Raised platform (light ribbed blocks), anthracite glass shelter"
+    name_cs: "Zvýšené nástupiště (světlé žebrované bloky), antracitový prosklený přístřešek"
+    card: {name: "Country platform", Edge: "Ribbed concrete", Roof: "Anthracite glass shelter"}
+    fields: {level: 7, enables_pax: 1, intro_year: 2015}
+
+  - id: Platform-Ribbed-StairsStone
+    sprite: p_ribbed_stairs_stone_island
+    generate: {model: reg_ribbed_stairs_stone_island}
+    name_en: "Raised platform (light ribbed blocks), roofed stairs on an island, foot of grey stone, frosted glass"
+    name_cs: "Zvýšené nástupiště (světlé žebrované bloky), kryté schodiště na ostrůvku, šedá kamenná podezdívka, mléčné sklo"
+    card: {name: "Country platform", Edge: "Ribbed concrete", Roof: "Roofed stairs, stone foot"}
+    fields: {level: 7, enables_pax: 1, intro_year: 2000}
+
+  - id: Platform-Console-StairsStone
+    sprite: p_console_stairs_stone
+    generate: {model: reg_console_stairs_stone}
+    name_en: "Raised platform (slabs on consoles), roofed stairs, foot of grey stone, frosted glass"
+    name_cs: "Zvýšené nástupiště (desky na konzolách), kryté schodiště, šedá kamenná podezdívka, mléčné sklo"
+    card: {name: "Country platform", Edge: "Slabs on consoles", Roof: "Roofed stairs, stone foot"}
+    fields: {level: 7, enables_pax: 1, intro_year: 2000}

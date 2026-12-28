@@ -808,7 +808,8 @@ More station houses (nos. 9, 13-16, 18-20): Tanvald (two halves), Železný Brod
 - **Big stations** (orders 3-5, 8-14): Jihlava město (the orange building of June 2026, its free canopy with the round hole, the island platform), Havlíčkův Brod, Jihlava, Světlá nad Sázavou, Žďár nad Sázavou with the mosaic, Třebíč, Nové Město na Moravě. The order of the pieces, seen from the street, is at the top of `station.yaml`.
 - **Bus stations** (`station-road/vys-terminaly/`, `tools/stoprender/vys_bus.py`, `-L` / `-P`, orders 5, 12, 13, 16, 17): Žďár (`-Wall` under the concrete roof, `-Island`), the forecourt of Jihlava město, Třebíč's terminal, Havlíčkův Brod, Nové Město.
 - Jihlava's bus station is a style of the lane tiles (`station-road/autobusova-nadrazi`, order 18).
-- **Still to do**: the blue sheet hut (order 19), then the orders from 20 on.
+- **On the owner's map** (`stations_vys2.py`, orders 22, 23, 26, 30, 34, 44, 45): Přibyslav with its one-slope roof (`pribyslav`: the slope runs on over both halves of an island, by `tile.near`), Pelhřimov (Block, Hall), Ledeč nad Sázavou, Golčův Jeníkov and Okrouhlice, each with its signal house; the roofed stairs of Ostrov nad Oslavou are `Platform-Ribbed-StairsStone` (half of an island) in the ordinary stations, with `Platform-<Low|Console>-SheetBlue` and `Platform-Ribbed-GlassGrey` (orders 19 and 21). `Stop-VDV-Gabled` is order 20.
+- **Still to do**: the orders 24, 25, 27-29, 31-33, 35-43 and 46-51.
 
 ### Everyday railway stations (`station-rail/bezne-stanice/`)
 

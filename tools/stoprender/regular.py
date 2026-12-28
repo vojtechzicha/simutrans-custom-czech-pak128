@@ -518,6 +518,29 @@ def green_passage(tile, z):
     return S + [box(tile, (a0 + 0.02, c0 + 0.010, z), (a1 - 0.02, c1 - 0.010, z + 0.25), (74, 74, 72))]
 
 
+def blue_hut(tile, z):
+    """The plain box of strong dark blue steel sheet, wide open to the track, under a one-slope corrugated roof, the blue board beside it on two posts (photo Overview of train station Rácovice near Rácovice, Třebíč District, 2025)"""
+    b0, b1, c0, c1, B = 0.27, 0.57, 0.012, 0.112, (34, 74, 138)
+    if not fits(tile, b0, 0.92):
+        return []
+
+    def rz(c):
+        return z + 9.0 + 1.6 * np.clip(np.asarray(c) / 0.15, 0, 1)
+
+    def wall(ctx):
+        out = noisy(B, ctx, 5)
+        out = np.where((np.mod(ctx.a + ctx.c, 0.016) < 0.005)[:, None], out - 16, out)
+        front = (ctx.c > c1 - 0.004) & (np.abs(ctx.a - 0.42) < 0.100) & (ctx.z - z < 8.0)
+        return np.where(front[:, None], np.array((26, 38, 62), float), out)
+
+    def roof(ctx):
+        out = noisy((74, 98, 134), ctx, 6)
+        out = np.where((np.mod(ctx.a, 0.022) < 0.008)[:, None], out - 18, out)
+        return np.where((ctx.n[:, 2] < 0.5)[:, None], np.array((58, 100, 168), float), out)
+    return [Solid(lambda p: np.maximum(sd_box(p, (b0, c0, z), (b1, c1, z + 12)), (p[2] / ZW - rz(p[1] / TW)) * ZW * 0.8), mat=wall, part=side(tile)), Solid(lambda p: sd_profile(p, b0 - 0.014, b1 + 0.014, c0 - 0.008, c1 + 0.026, rz, 0.8), mat=roof, part=side(tile)),
+            sign(tile, 0.76, 0.090, 0.030, z + 6.0, z + 9.2)] + [box(tile, (a - 0.004, 0.028, z), (a + 0.004, 0.034, z + 6.2), (48, 96, 160)) for a in (0.70, 0.82)]
+
+
 def steel_hut(paint, windows=False, board=True):
     def model(tile, z):
         """The closed cabin of steel panels pressed into big flat pyramids: one doorway in the front, a one-slope roof rising to the track with a bent front edge; on the line Tábor - Bechyně a big blue name board on it and blue arrows beside the door, elsewhere dark red with a band of windows
@@ -564,7 +587,7 @@ def concrete_hood(paint):
     return model
 
 
-def stairs(flat=False, half=False):
+def stairs(flat=False, half=False, stone=False):
     def shelter(tile, z):
         """The roofed stairs and ramps of the corridor Tábor - Veselí: white-grey concrete foot walls, on them dark blue steel posts with clear glass and a white arched roof (Planá nad Lužnicí, Sezimovo Ústí) or a flat one with a strong blue edge
         (Chotoviny); the piece runs on from tile to tile. half: one half of it, whole on an island (atlasdrah.net 11760, 11759, 11756, looked at only)"""
@@ -579,7 +602,8 @@ def stairs(flat=False, half=False):
             return np.where((ctx.n[:, 2] < 0.35)[:, None], np.array((34, 70, 164) if flat else (214, 218, 220), float), out)
         S = [Solid(lambda p: sd_profile(p, a0 - 0.012, a1 + 0.012, max(0.0, mid - w), mid + w, rz, 1.5 if flat else 0.9), mat=sheet, part=side(tile))]
         for c in ((c1,) if half else (c0, c1)):
-            S += [box(tile, (a0, c - 0.006, z), (a1, c + 0.006, z + 2.8), (222, 220, 212)), box(tile, (a0, c - 0.002, z + 2.8), (a1, c + 0.002, top), (180, 202, 210), glass=0.62), box(tile, (a0, c - 0.004, top - 0.7), (a1, c + 0.004, top + 0.2), blue)]
+            foot = (lambda ctx: np.where(((np.mod(ctx.z, 1.0) < 0.2) | (np.mod(ctx.a + 0.022 * np.floor(ctx.z), 0.044) < 0.005))[:, None], np.array((116, 112, 106), float), noisy((156, 150, 142), ctx, 14))) if stone else (lambda ctx: noisy((222, 220, 212), ctx, 4))
+            S += [box(tile, (a0, c - 0.006, z), (a1, c + 0.006, z + (3.6 if stone else 2.8)), mat=foot), box(tile, (a0, c - 0.002, z + 2.8), (a1, c + 0.002, top), (206, 216, 218) if stone else (180, 202, 210), glass=0.40 if stone else 0.62), box(tile, (a0, c - 0.004, top - 0.7), (a1, c + 0.004, top + 0.2), blue)]   # stone: grey blocks under frosted glass (photo Ostrov nad Oslavou, nádraží, 2019)
             for a in np.arange(1 / 12, 1.0, 1 / 6):
                 if a0 < a < a1:
                     S.append(box(tile, (a - 0.006, c - 0.006, z + 2.4), (a + 0.006, c + 0.006, top + 0.1), blue))
@@ -667,11 +691,11 @@ SHELTERS = {"open": None, "blue_box": blue_box, "leaning_blue": leaning_hut((158
             "leaning_sheet": leaning_sheet, "arched_sheet": arched_sheet, "red_tiles": red_tiles, "long_canopy": long_canopy,
             "white_box": white_box(), "yellow_box": white_box(sides=(240, 206, 96), edge=(112, 128, 126)), "double_box": white_box(edge=(150, 74, 56), double=True), "cut_corners": cut_corners, "split_blocks": split_blocks,
             "braced_teal": braced((34, 134, 114), (238, 230, 204)), "braced_blue": braced((104, 126, 146), (238, 230, 204)), "braced_brown": braced((112, 76, 52), (214, 210, 200)), "green_passage": green_passage,
-            "stairs_arched": stairs(), "stairs_flat": stairs(flat=True), "stairs_island": stairs(half=True),
-            "railing_blue": None, "railing_blue_glass": glazed((52, 120, 200), (122, 172, 214), True), "steel_hut_grey": steel_hut((192, 196, 196)), "steel_hut_red": steel_hut((142, 54, 46), windows=True, board=False), "concrete_hood": concrete_hood((186, 184, 176)), "concrete_hood_green": concrete_hood((78, 146, 74))}
+            "stairs_arched": stairs(), "stairs_flat": stairs(flat=True), "stairs_island": stairs(half=True), "stairs_stone": stairs(stone=True), "stairs_stone_island": stairs(half=True, stone=True),
+            "glass_grey": glazed((64, 70, 80), (128, 134, 142), True), "sheet_blue": blue_hut, "railing_blue": None, "railing_blue_glass": glazed((52, 120, 200), (122, 172, 214), True), "steel_hut_grey": steel_hut((192, 196, 196)), "steel_hut_red": steel_hut((142, 54, 46), windows=True, board=False), "concrete_hood": concrete_hood((186, 184, 176)), "concrete_hood_green": concrete_hood((78, 146, 74))}
 _ULK = ("blue_box", "leaning_blue", "leaning_yellow", "azd_glass")
 _KVK = ("white_box", "yellow_box", "double_box", "cut_corners", "split_blocks", "braced_teal", "braced_blue", "braced_brown")
-_ONE = {"leaning_sheet": "low", "arched_sheet": "console", "red_tiles": "ribbed", "long_canopy": "ribbed", "green_passage": "console", "stairs_arched": "console", "stairs_flat": "console", "stairs_island": "ribbed", "railing_blue": "ribbed", "railing_blue_glass": "ribbed", "steel_hut_grey": "low", "steel_hut_red": "low", "concrete_hood": "low", "concrete_hood_green": "low", "leaning_blue": "low", "leaning_yellow": "low", "azd_glass": "white"}          # drawn on one slab only
+_ONE = {"leaning_sheet": "low", "arched_sheet": "console", "red_tiles": "ribbed", "long_canopy": "ribbed", "green_passage": "console", "stairs_arched": "console", "stairs_flat": "console", "stairs_island": "ribbed", "stairs_stone": "console", "stairs_stone_island": "ribbed", "glass_grey": "ribbed", "railing_blue": "ribbed", "railing_blue_glass": "ribbed", "steel_hut_grey": "low", "steel_hut_red": "low", "concrete_hood": "low", "concrete_hood_green": "low", "leaning_blue": "low", "leaning_yellow": "low", "azd_glass": "white"}          # drawn on one slab only
 
 
 def stop(kind, shelter):
@@ -689,7 +713,7 @@ def stop(kind, shelter):
         if shelter in ("railing_blue", "railing_blue_glass"):                     # the line Liberec - Tanvald - Železný Brod: a bright mid-blue tube railing with upright bars (photos Jablonec nad Nisou IMG 9044; Tanvald - stacja kolejowa)
             a0, a1 = ends(tile, 0.04)
             S += fence(tile, (62, 132, 206), z) + [box(tile, (a - 0.002, 0.005, z), (a + 0.002, 0.010, z + 3.9), (62, 132, 206)) for a in np.arange(1 / 42, 1.0, 1 / 21) if a0 < a < a1]
-        if shelter not in ("long_canopy", "green_passage", "stairs_arched", "stairs_flat", "stairs_island") and (kind != "narrow" or shelter == "open"):
+        if shelter not in ("long_canopy", "green_passage", "stairs_arched", "stairs_flat", "stairs_island", "stairs_stone", "stairs_stone_island") and (kind != "narrow" or shelter == "open"):
             S += lamps(tile, post, SODIUM, lamp, at=(0.12,)) if lamp == "cobra" else lamps(tile, post, kind=lamp, at=(0.12,))
         if SHELTERS[shelter] is not None:
             return S + SHELTERS[shelter](tile, z)
@@ -721,8 +745,8 @@ def butterfly(kind, look):
 
 
 _NEW = ("steel_blue", "panel_yellow", "panel_white", "anthracite")
-COMBOS = ([("ribbed", s) for s in SHELTERS if s != "sheet" and s not in _NEW[:3] + _ULK and s not in _ONE and s not in _KVK] + [("console", s) for s in SHELTERS if s != "anthracite" and s not in _ONE and s not in _KVK]
+COMBOS = ([("ribbed", s) for s in SHELTERS if s not in ("sheet", "sheet_blue") and s not in _NEW[:3] + _ULK and s not in _ONE and s not in _KVK] + [("console", s) for s in SHELTERS if s != "anthracite" and s not in _ONE and s not in _KVK]
           + [("low", s) for s in ("open", "precast_grey", "precast_light", "masonry", "boards", "sheet", "teal", "glass_blue", "steel_blue", "panel_yellow", "panel_white")]
-          + [(k, s) for s, k in _ONE.items()] + [("narrow", s) for s in ("open",) + _KVK] + [("console", s) for s in ("white_box", "cut_corners", "split_blocks")] + [("low", s) for s in ("white_box", "cut_corners", "split_blocks", "braced_brown", "blue_box")] + [("white", "open"), ("ribbed", "blue_box"), ("console", "concrete_hood"), ("ribbed", "concrete_hood")])
+          + [(k, s) for s, k in _ONE.items()] + [("narrow", s) for s in ("open",) + _KVK] + [("console", s) for s in ("white_box", "cut_corners", "split_blocks")] + [("low", s) for s in ("white_box", "cut_corners", "split_blocks", "braced_brown", "blue_box")] + [("white", "open"), ("ribbed", "blue_box"), ("console", "concrete_hood"), ("ribbed", "concrete_hood"), ("low", "sheet_blue")])
 MODELS = {f"reg_{k}_{s}": stop(k, s) for k, s in COMBOS}
 MODELS.update({f"reg_{k}_roof_{c}": butterfly(k, c) for k in ("ribbed", "console") for c in BUTTERFLY})

@@ -8,6 +8,10 @@
 #   Světlá n. Sáz.    Left, Right
 #   Žďár n. Sáz.      Wing, Hall, Wing (1-2x)
 #   Třebíč            Wing, Block, Wing
+#   Pelhřimov         Block, Hall
+#   Golčův Jeníkov    Signal, house
+#   Okrouhlice        Signal, house
+# Přibyslav's roof has one slope over the whole island; build the second track on the first one's far side (west or north) here too.
 # The platform of Jihlava město is an island: build the second track on the first one's far side (west or north).
 #
 # Sprites are generated: python tools/gen_stops.py station-rail/vys-nadrazi [--only SPRITE] [--preview DIR]
@@ -270,3 +274,91 @@ objects:
     name_cs: "Nástupiště Jihlava město, nekryté"
     card: {name: "Jihlava město", place: "Kraj Vysočina", Roof: "No roof"}
     fields: {level: 6, enables_pax: 1, intro_year: 2026}
+
+  - id: Rail-Pribyslav
+    sprite: pribyslav
+    generate: {model: vys_pribyslav}
+    name_en: "Přibyslav platform, anthracite one-slope roof"
+    name_cs: "Nástupiště Přibyslav, antracitová pultová střecha"
+    card: {name: "Přibyslav", place: "Kraj Vysočina", Roof: "Canopy"}
+    fields: {level: 8, enables_pax: 1, intro_year: 2026}
+
+  - id: Rail-Pribyslav-Open
+    sprite: pribyslav-open
+    generate: {model: vys_pribyslav_open}
+    name_en: "Přibyslav platform, uncovered"
+    name_cs: "Nástupiště Přibyslav, nekryté"
+    card: {name: "Přibyslav", place: "Kraj Vysočina", Roof: "No roof"}
+    fields: {level: 7, enables_pax: 1, intro_year: 2026}
+
+  - id: Building-Pribyslav
+    sprite: b-pribyslav
+    layouts: 4
+    generate: {building: vys_pribyslav_house, stretch: 1.3}
+    name_en: "Přibyslav station building"
+    name_cs: "Výpravní budova Přibyslav"
+    card: {name: "Přibyslav station building", place: "Kraj Vysočina"}
+    fields: {type: extension, level: 7, enables_pax: 1, enables_post: 1, intro_year: 1953}
+
+  - id: Building-Pelhrimov-Block
+    sprite: b-pelhrimov-block
+    layouts: 4
+    generate: {building: vys_pelhrimov_block, stretch: 1.3}
+    name_en: "Pelhřimov station building, block of three floors"
+    name_cs: "Výpravní budova Pelhřimov, třípatrový blok"
+    card: {name: "Pelhřimov station building", place: "Kraj Vysočina", Part: "Block"}
+    fields: {type: extension, level: 7, enables_pax: 1, enables_post: 1, intro_year: 1975}
+
+  - id: Building-Pelhrimov-Hall
+    sprite: b-pelhrimov-hall
+    layouts: 4
+    generate: {building: vys_pelhrimov_hall, stretch: 1.3}
+    name_en: "Pelhřimov station building, low hall"
+    name_cs: "Výpravní budova Pelhřimov, nízká hala"
+    card: {name: "Pelhřimov station building", place: "Kraj Vysočina", Part: "Hall"}
+    fields: {type: extension, level: 7, enables_pax: 1, enables_post: 1, intro_year: 1975}
+
+  - id: Building-Ledec
+    sprite: b-ledec
+    layouts: 4
+    generate: {building: vys_ledec, stretch: 1.3}
+    name_en: "Ledeč nad Sázavou station building"
+    name_cs: "Výpravní budova Ledeč nad Sázavou"
+    card: {name: "Ledeč nad Sázavou station building", place: "Kraj Vysočina"}
+    fields: {type: extension, level: 7, enables_pax: 1, enables_post: 1, intro_year: 1903}
+
+  - id: Building-GolcuvJenikov
+    sprite: b-golcuvjenikov
+    layouts: 4
+    generate: {building: vys_golcuv, stretch: 1.3}
+    name_en: "Golčův Jeníkov station building, brick house"
+    name_cs: "Výpravní budova Golčův Jeníkov, cihlový dům"
+    card: {name: "Golčův Jeníkov station building", place: "Kraj Vysočina", Part: "House"}
+    fields: {type: extension, level: 7, enables_pax: 1, enables_post: 1, intro_year: 1870}
+
+  - id: Building-GolcuvJenikov-Signal
+    sprite: b-golcuvjenikov-signal
+    layouts: 4
+    generate: {building: vys_golcuv_signal, stretch: 1.3}
+    name_en: "Golčův Jeníkov station building, grey signal house"
+    name_cs: "Výpravní budova Golčův Jeníkov, šedé stavědlo"
+    card: {name: "Golčův Jeníkov station building", place: "Kraj Vysočina", Part: "Signal box"}
+    fields: {type: extension, level: 4, enables_pax: 1, enables_post: 1, intro_year: 1970}
+
+  - id: Building-Okrouhlice-Signal
+    sprite: b-okrouhlice-signal
+    layouts: 4
+    generate: {building: vys_okrouhlice_signal, stretch: 1.3}
+    name_en: "Okrouhlice station building, signal house with a raised block"
+    name_cs: "Výpravní budova Okrouhlice, stavědlo s vyvýšenou částí"
+    card: {name: "Okrouhlice station building", place: "Kraj Vysočina", Part: "Signal box"}
+    fields: {type: extension, level: 4, enables_pax: 1, enables_post: 1, intro_year: 1970}
+
+  - id: Building-Okrouhlice
+    sprite: b-okrouhlice
+    layouts: 4
+    generate: {building: vys_okrouhlice, stretch: 1.3}
+    name_en: "Okrouhlice station building, old house with a mansard roof"
+    name_cs: "Výpravní budova Okrouhlice, stará budova s mansardou"
+    card: {name: "Okrouhlice station building", place: "Kraj Vysočina", Part: "House"}
+    fields: {type: extension, level: 7, enables_pax: 1, enables_post: 1, intro_year: 1870}

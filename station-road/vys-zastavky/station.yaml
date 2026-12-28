@@ -442,3 +442,30 @@ objects:
     name_cs: "Městská zastávka, Třebíč, skleněný přístřešek s plochou střechou, obě strany"
     card: {name: "Town stop, Třebíč", place: "Třebíč", Side: "Both sides", Shelter: "Flat glass"}
     fields: {level: 3, enables_pax: 1, intro_year: 2010}
+
+  - id: Stop-VDV-Gabled-L
+    sprite: vdv_gabled-l
+    layouts: 8
+    generate: {model: vdv_gabled, side: L}
+    name_en: "Village stop, Kraj Vysočina, closed hut with its gable to the road, left side"
+    name_cs: "Zastávka na vsi, Kraj Vysočina, zděná čekárna se štítem k silnici, vlevo"
+    card: {name: "Village stop, Kraj Vysočina", place: "Kraj Vysočina", Side: "Left side", Shelter: "Gable to the road"}
+    fields: {level: 3, enables_pax: 1, intro_year: 1980}
+
+  - id: Stop-VDV-Gabled-P
+    sprite: vdv_gabled-p
+    layouts: 8
+    generate: {model: vdv_gabled, side: P}
+    name_en: "Village stop, Kraj Vysočina, closed hut with its gable to the road, right side"
+    name_cs: "Zastávka na vsi, Kraj Vysočina, zděná čekárna se štítem k silnici, vpravo"
+    card: {name: "Village stop, Kraj Vysočina", place: "Kraj Vysočina", Side: "Right side", Shelter: "Gable to the road"}
+    fields: {level: 3, enables_pax: 1, intro_year: 1980}
+
+  - id: Stop-VDV-Gabled-BS
+    sprite: vdv_gabled-bs
+    layouts: 8
+    generate: {model: vdv_gabled_bs, side: L}
+    name_en: "Village stop, Kraj Vysočina, closed hut with its gable to the road, both sides"
+    name_cs: "Zastávka na vsi, Kraj Vysočina, zděná čekárna se štítem k silnici, obě strany"
+    card: {name: "Village stop, Kraj Vysočina", place: "Kraj Vysočina", Side: "Both sides", Shelter: "Gable to the road"}
+    fields: {level: 3, enables_pax: 1, intro_year: 1980}
