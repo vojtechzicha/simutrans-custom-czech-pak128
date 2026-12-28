@@ -71,14 +71,16 @@ def pid(vehicle):
     return Drawing(up, low, back, short=up + n_("R......R", 7) + ["RRRRRRRR"])
 
 
-def brno(vehicle, led=False):
+def brno(vehicle, led=False, mast=False):
     """Brno today, for buses, trolleybuses and trams (photo Brno, zastávka Faměrovo náměstí; the owner's choice of 28 December 2026 over the ochre post of 2010): one upright plate, the blue square,
     the blue band with the name and the red one below it (request stop), the lines, a light grey tube, a deep blue timetable case; led: the black board with red digits on top, at about half of the
-    tram stops"""
+    tram stops; mast: plate and case strapped to a lamp mast, whose arm reaches over the road"""
     v = n_("BWKKKKWB", 2) if vehicle == "bus" else ["BWKKKKWB", "BWKWWKWB", "BWKKKKWB"]        # the bus from the side, the tram from the front
     up = ["DDDDDDDD", "DRRDRRRD", "DDDDDDDD", "...Pp..."] * led + ["BBBBBBBB", "BWWWWWWB", *v, "BWWWWWWB", "BBBBBBBB", "WWWWWWWW", "NNNNNNNN", "RRRRRRRR", "WWWWWWWW", "WKWLLLLW", "WWWWWWWW"]
     low = n_("...Pp...", 3) + ["CCCCCCC.", "CWWCWWC.", "CLWCLWC.", "CWWCWWC.", "CWLCWLC.", "CWWCWWC.", "CCCCCCC."] + n_("...Pp...", 6)
-    return Drawing(up, low, n_("...Pp...", 3) + n_("CCCCCCC.", 7) + n_("...Pp...", 6))
+    if mast:
+        up = ["WWPPp...", "PP.Pp..."] + n_("...Pp...", 13) + up
+    return Drawing(up, low, n_("...Pp...", 3) + n_("CCCCCCC.", 7) + n_("...Pp...", 6), flag=mast)
 
 
 def flag_post(plate, text="W"):
@@ -133,7 +135,7 @@ SIGNS = {
     # Ostrava before: the yellow fork with the rounded frame (photo Ostrava, Nová Ves, vodárna, zastávky)
     "dpo_old": Drawing(["..YYYY..", ".YBBBBY.", "YBWWWWBY", "YBWKKWBY", "YBWKKWBY", "YBWWWWBY", "YBBBBBBY", "YWWWWWWY", "YBBBBBBY", "YWWWWWWY", ".Y....Y.", "..YYYY.."],
                        n_("...Yy...", 2) + [".YYYYYY.", ".YWWWWY.", ".YLLLWY.", ".YWWWWY.", ".YLLLWY.", ".YYYYYY."] + n_("...Yy...", 8), n_("...Yy...", 2) + n_(".YYYYYY.", 6) + n_("...Yy...", 8), foot="...Yy..."),
-    "pid": pid("bus"), "pid_tram": pid("tram"), "brno": brno("bus"), "brno_tram": brno("tram"), "brno_tram_led": brno("tram", led=True),
+    "pid": pid("bus"), "pid_tram": pid("tram"), "brno": brno("bus"), "brno_mast": brno("bus", mast=True), "brno_tram": brno("tram"), "brno_tram_led": brno("tram", led=True),
     # the bus stations of the Jihomoravský kraj, each with its own posts (pictures of 2021-2023 looked up by the Pardubice timetable session, posts_bus_stations.md): Kyjov, the orange timetable case on
     # two legs under a white cube with the number; Znojmo, a grey post with the blue plate, the bus in a white oval, over the number and a white board; Hodonín, the same oval over the red strip with
     # the stand, which really hangs from the roof; Břeclav, the black board with the yellow number over grey timetable boards

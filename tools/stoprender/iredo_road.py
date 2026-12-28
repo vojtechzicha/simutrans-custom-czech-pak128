@@ -343,17 +343,18 @@ def plastered(tile):
 
 # ----------------------------------------------------------------- stops
 def village(sign, shelter=None, ground="verge", across=False):
-    """a stop of the parts; across: the sign alone on the other kerb too"""
+    """a stop of the parts; across: the sign alone on the other kerb too; ground: verge (a small paved patch), paving (a pavement and a bay of setts), kerb (a pavement along the plain road), grass"""
     def model(tile):
         S = []
-        if ground == "paving":
-            S += [pavement(tile), setts(tile)]
-        elif shelter is None:
+        paved = lambda: [pavement(tile)] + ([setts(tile)] if ground == "paving" else [])          # noqa: E731
+        if ground in ("paving", "kerb"):
+            S += paved()
+        elif shelter is None and ground != "grass":
             S.append(patch(tile, *signs.span(tile, 0.0, 0.20)))
         post = sign(tile)
         S += (shelter(tile) if shelter else []) + post
         if across:
-            other = ([pavement(tile), setts(tile)] if ground == "paving" else [patch(tile, *signs.span(tile, 0.80, 1.0))]) + signs.across(sign, tile)
+            other = (paved() if ground in ("paving", "kerb") else [] if ground == "grass" else [patch(tile, *signs.span(tile, 0.80, 1.0))]) + signs.across(sign, tile)
             S += mirrored(other, part="front")
         return S
     return road(model, lights=False)

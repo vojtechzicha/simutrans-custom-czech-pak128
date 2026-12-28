@@ -1,0 +1,256 @@
+# The ordinary bus and trolleybus stops of Brno (tools/stoprender/brno_city.py), after the list of the timetable session of 2026-12-28 (order_art_brno.md,
+# stops_brno.md: 246 stops looked at on street views).
+# -L is the far kerb (north or west of the road), -P the near one, -BS has the shelter on the far kerb and the sign alone on the other.
+#
+# Intro years are estimates: today's post is on photographs since 2016.
+#
+# Sprites are generated: python tools/gen_stops.py station-road/brno-bezne [--only SPRITE] [--preview DIR]
+
+group: StationsBrno
+stretch: 1.8
+
+preview_vehicle: {sheet: ../../vehicle-bus/dpmb/sor_ns_12/sprites/dpmbbilocervena.png, row: 0, yoff: 0}
+
+objects:
+  - id: Stop-DPMB-Sign-L
+    sprite: dpmb-sign-l
+    layouts: 8
+    generate: {model: brno_r_sign, side: L}
+    name_en: "Brno city stop, post, left side"
+    name_cs: "Zastávka MHD Brno, označník, vlevo"
+    card: {name: "Brno city stop", place: "Brno", Side: "Left side", Shelter: "Post only"}
+    fields: {level: 2, enables_pax: 1, intro_year: 2012}
+
+  - id: Stop-DPMB-Sign-P
+    sprite: dpmb-sign-p
+    layouts: 8
+    generate: {model: brno_r_sign, side: P}
+    name_en: "Brno city stop, post, right side"
+    name_cs: "Zastávka MHD Brno, označník, vpravo"
+    card: {name: "Brno city stop", place: "Brno", Side: "Right side", Shelter: "Post only"}
+    fields: {level: 2, enables_pax: 1, intro_year: 2012}
+
+  - id: Stop-DPMB-Sign-BS
+    sprite: dpmb-sign-bs
+    layouts: 8
+    generate: {model: brno_r_sign_bs, side: L}
+    name_en: "Brno city stop, post, both sides"
+    name_cs: "Zastávka MHD Brno, označník, obě strany"
+    card: {name: "Brno city stop", place: "Brno", Side: "Both sides", Shelter: "Post only"}
+    fields: {level: 2, enables_pax: 1, intro_year: 2012}
+
+  - id: Stop-DPMB-Sign-Mast-L
+    sprite: dpmb-mast-l
+    layouts: 8
+    generate: {model: brno_r_mast, side: L}
+    name_en: "Brno city stop, sign on a lamp mast, left side"
+    name_cs: "Zastávka MHD Brno, označník na stožáru lampy, vlevo"
+    card: {name: "Brno city stop", place: "Brno", Side: "Left side", Shelter: "On a lamp mast"}
+    fields: {level: 2, enables_pax: 1, intro_year: 2012}
+
+  - id: Stop-DPMB-Sign-Mast-P
+    sprite: dpmb-mast-p
+    layouts: 8
+    generate: {model: brno_r_mast, side: P}
+    name_en: "Brno city stop, sign on a lamp mast, right side"
+    name_cs: "Zastávka MHD Brno, označník na stožáru lampy, vpravo"
+    card: {name: "Brno city stop", place: "Brno", Side: "Right side", Shelter: "On a lamp mast"}
+    fields: {level: 2, enables_pax: 1, intro_year: 2012}
+
+  - id: Stop-DPMB-Sign-Mast-BS
+    sprite: dpmb-mast-bs
+    layouts: 8
+    generate: {model: brno_r_mast_bs, side: L}
+    name_en: "Brno city stop, sign on a lamp mast, both sides"
+    name_cs: "Zastávka MHD Brno, označník na stožáru lampy, obě strany"
+    card: {name: "Brno city stop", place: "Brno", Side: "Both sides", Shelter: "On a lamp mast"}
+    fields: {level: 2, enables_pax: 1, intro_year: 2012}
+
+  - id: Stop-DPMB-Sign-Verge-L
+    sprite: dpmb-verge-l
+    layouts: 8
+    generate: {model: brno_r_verge, side: L}
+    name_en: "Brno city stop, post in the grass, no pavement, left side"
+    name_cs: "Zastávka MHD Brno, označník v trávě bez chodníku, vlevo"
+    card: {name: "Brno city stop", place: "Brno", Side: "Left side", Shelter: "Post in the grass"}
+    fields: {level: 2, enables_pax: 1, intro_year: 2012}
+
+  - id: Stop-DPMB-Sign-Verge-P
+    sprite: dpmb-verge-p
+    layouts: 8
+    generate: {model: brno_r_verge, side: P}
+    name_en: "Brno city stop, post in the grass, no pavement, right side"
+    name_cs: "Zastávka MHD Brno, označník v trávě bez chodníku, vpravo"
+    card: {name: "Brno city stop", place: "Brno", Side: "Right side", Shelter: "Post in the grass"}
+    fields: {level: 2, enables_pax: 1, intro_year: 2012}
+
+  - id: Stop-DPMB-Sign-Verge-BS
+    sprite: dpmb-verge-bs
+    layouts: 8
+    generate: {model: brno_r_verge_bs, side: L}
+    name_en: "Brno city stop, post in the grass, no pavement, both sides"
+    name_cs: "Zastávka MHD Brno, označník v trávě bez chodníku, obě strany"
+    card: {name: "Brno city stop", place: "Brno", Side: "Both sides", Shelter: "Post in the grass"}
+    fields: {level: 2, enables_pax: 1, intro_year: 2012}
+
+  - id: Stop-DPMB-Arched-L
+    sprite: dpmb-arched-l
+    layouts: 8
+    generate: {model: brno_r_arched, side: L}
+    name_en: "Brno city stop, shelter with arched bays, left side"
+    name_cs: "Zastávka MHD Brno, přístřešek s obloučky, vlevo"
+    card: {name: "Brno city stop", place: "Brno", Side: "Left side", Shelter: "Small vaults, bronze"}
+    fields: {level: 4, enables_pax: 1, intro_year: 2000}
+
+  - id: Stop-DPMB-Arched-P
+    sprite: dpmb-arched-p
+    layouts: 8
+    generate: {model: brno_r_arched, side: P}
+    name_en: "Brno city stop, shelter with arched bays, right side"
+    name_cs: "Zastávka MHD Brno, přístřešek s obloučky, vpravo"
+    card: {name: "Brno city stop", place: "Brno", Side: "Right side", Shelter: "Small vaults, bronze"}
+    fields: {level: 4, enables_pax: 1, intro_year: 2000}
+
+  - id: Stop-DPMB-Arched-BS
+    sprite: dpmb-arched-bs
+    layouts: 8
+    generate: {model: brno_r_arched_bs, side: L}
+    name_en: "Brno city stop, shelter with arched bays, both sides"
+    name_cs: "Zastávka MHD Brno, přístřešek s obloučky, obě strany"
+    card: {name: "Brno city stop", place: "Brno", Side: "Both sides", Shelter: "Small vaults, bronze"}
+    fields: {level: 4, enables_pax: 1, intro_year: 2000}
+
+  - id: Stop-DPMB-Dark-L
+    sprite: dpmb-dark-l
+    layouts: 8
+    generate: {model: brno_r_dark, side: L}
+    name_en: "Brno city stop, dark shelter with a tilted roof, left side"
+    name_cs: "Zastávka MHD Brno, tmavý přístřešek se šikmou střechou, vlevo"
+    card: {name: "Brno city stop", place: "Brno", Side: "Left side", Shelter: "Dark, tilted roof"}
+    fields: {level: 4, enables_pax: 1, intro_year: 2019}
+
+  - id: Stop-DPMB-Dark-P
+    sprite: dpmb-dark-p
+    layouts: 8
+    generate: {model: brno_r_dark, side: P}
+    name_en: "Brno city stop, dark shelter with a tilted roof, right side"
+    name_cs: "Zastávka MHD Brno, tmavý přístřešek se šikmou střechou, vpravo"
+    card: {name: "Brno city stop", place: "Brno", Side: "Right side", Shelter: "Dark, tilted roof"}
+    fields: {level: 4, enables_pax: 1, intro_year: 2019}
+
+  - id: Stop-DPMB-Dark-BS
+    sprite: dpmb-dark-bs
+    layouts: 8
+    generate: {model: brno_r_dark_bs, side: L}
+    name_en: "Brno city stop, dark shelter with a tilted roof, both sides"
+    name_cs: "Zastávka MHD Brno, tmavý přístřešek se šikmou střechou, obě strany"
+    card: {name: "Brno city stop", place: "Brno", Side: "Both sides", Shelter: "Dark, tilted roof"}
+    fields: {level: 4, enables_pax: 1, intro_year: 2019}
+
+  - id: Stop-DPMB-Silver-L
+    sprite: dpmb-silver-l
+    layouts: 8
+    generate: {model: brno_r_silver, side: L}
+    name_en: "Brno city stop, silver shelter with a tilted roof, left side"
+    name_cs: "Zastávka MHD Brno, stříbrný přístřešek se šikmou střechou, vlevo"
+    card: {name: "Brno city stop", place: "Brno", Side: "Left side", Shelter: "Silver, tilted roof"}
+    fields: {level: 4, enables_pax: 1, intro_year: 2015}
+
+  - id: Stop-DPMB-Silver-P
+    sprite: dpmb-silver-p
+    layouts: 8
+    generate: {model: brno_r_silver, side: P}
+    name_en: "Brno city stop, silver shelter with a tilted roof, right side"
+    name_cs: "Zastávka MHD Brno, stříbrný přístřešek se šikmou střechou, vpravo"
+    card: {name: "Brno city stop", place: "Brno", Side: "Right side", Shelter: "Silver, tilted roof"}
+    fields: {level: 4, enables_pax: 1, intro_year: 2015}
+
+  - id: Stop-DPMB-Silver-BS
+    sprite: dpmb-silver-bs
+    layouts: 8
+    generate: {model: brno_r_silver_bs, side: L}
+    name_en: "Brno city stop, silver shelter with a tilted roof, both sides"
+    name_cs: "Zastávka MHD Brno, stříbrný přístřešek se šikmou střechou, obě strany"
+    card: {name: "Brno city stop", place: "Brno", Side: "Both sides", Shelter: "Silver, tilted roof"}
+    fields: {level: 4, enables_pax: 1, intro_year: 2015}
+
+  - id: Stop-DPMB-Barrel-L
+    sprite: dpmb-barrel-l
+    layouts: 8
+    generate: {model: brno_r_barrel, side: L}
+    name_en: "Brno city stop, shelter with a half-barrel roof, left side"
+    name_cs: "Zastávka MHD Brno, přístřešek s půlkruhovou střechou, vlevo"
+    card: {name: "Brno city stop", place: "Brno", Side: "Left side", Shelter: "Half barrel"}
+    fields: {level: 4, enables_pax: 1, intro_year: 2000}
+
+  - id: Stop-DPMB-Barrel-P
+    sprite: dpmb-barrel-p
+    layouts: 8
+    generate: {model: brno_r_barrel, side: P}
+    name_en: "Brno city stop, shelter with a half-barrel roof, right side"
+    name_cs: "Zastávka MHD Brno, přístřešek s půlkruhovou střechou, vpravo"
+    card: {name: "Brno city stop", place: "Brno", Side: "Right side", Shelter: "Half barrel"}
+    fields: {level: 4, enables_pax: 1, intro_year: 2000}
+
+  - id: Stop-DPMB-Barrel-BS
+    sprite: dpmb-barrel-bs
+    layouts: 8
+    generate: {model: brno_r_barrel_bs, side: L}
+    name_en: "Brno city stop, shelter with a half-barrel roof, both sides"
+    name_cs: "Zastávka MHD Brno, přístřešek s půlkruhovou střechou, obě strany"
+    card: {name: "Brno city stop", place: "Brno", Side: "Both sides", Shelter: "Half barrel"}
+    fields: {level: 4, enables_pax: 1, intro_year: 2000}
+
+  - id: Stop-DPMB-Blue-L
+    sprite: dpmb-blue-l
+    layouts: 8
+    generate: {model: brno_r_blue, side: L}
+    name_en: "Brno city stop, blue shelter with a tilted roof, left side"
+    name_cs: "Zastávka MHD Brno, modrý přístřešek se šikmou střechou, vlevo"
+    card: {name: "Brno city stop", place: "Brno", Side: "Left side", Shelter: "Blue, tilted roof"}
+    fields: {level: 4, enables_pax: 1, intro_year: 2012}
+
+  - id: Stop-DPMB-Blue-P
+    sprite: dpmb-blue-p
+    layouts: 8
+    generate: {model: brno_r_blue, side: P}
+    name_en: "Brno city stop, blue shelter with a tilted roof, right side"
+    name_cs: "Zastávka MHD Brno, modrý přístřešek se šikmou střechou, vpravo"
+    card: {name: "Brno city stop", place: "Brno", Side: "Right side", Shelter: "Blue, tilted roof"}
+    fields: {level: 4, enables_pax: 1, intro_year: 2012}
+
+  - id: Stop-DPMB-Blue-BS
+    sprite: dpmb-blue-bs
+    layouts: 8
+    generate: {model: brno_r_blue_bs, side: L}
+    name_en: "Brno city stop, blue shelter with a tilted roof, both sides"
+    name_cs: "Zastávka MHD Brno, modrý přístřešek se šikmou střechou, obě strany"
+    card: {name: "Brno city stop", place: "Brno", Side: "Both sides", Shelter: "Blue, tilted roof"}
+    fields: {level: 4, enables_pax: 1, intro_year: 2012}
+
+  - id: Stop-DPMB-Steel-L
+    sprite: dpmb-steel-l
+    layouts: 8
+    generate: {model: brno_r_steel, side: L}
+    name_en: "Brno city stop, older open steel shelter, left side"
+    name_cs: "Zastávka MHD Brno, starší otevřený ocelový přístřešek, vlevo"
+    card: {name: "Brno city stop", place: "Brno", Side: "Left side", Shelter: "Open steel frame"}
+    fields: {level: 4, enables_pax: 1, intro_year: 1985}
+
+  - id: Stop-DPMB-Steel-P
+    sprite: dpmb-steel-p
+    layouts: 8
+    generate: {model: brno_r_steel, side: P}
+    name_en: "Brno city stop, older open steel shelter, right side"
+    name_cs: "Zastávka MHD Brno, starší otevřený ocelový přístřešek, vpravo"
+    card: {name: "Brno city stop", place: "Brno", Side: "Right side", Shelter: "Open steel frame"}
+    fields: {level: 4, enables_pax: 1, intro_year: 1985}
+
+  - id: Stop-DPMB-Steel-BS
+    sprite: dpmb-steel-bs
+    layouts: 8
+    generate: {model: brno_r_steel_bs, side: L}
+    name_en: "Brno city stop, older open steel shelter, both sides"
+    name_cs: "Zastávka MHD Brno, starší otevřený ocelový přístřešek, obě strany"
+    card: {name: "Brno city stop", place: "Brno", Side: "Both sides", Shelter: "Open steel frame"}
+    fields: {level: 4, enables_pax: 1, intro_year: 1985}

@@ -1,0 +1,664 @@
+# The ordinary tram stops of Brno (tools/stoprender/brno_city.py), after the list of the timetable session of 2026-12-28 (order_art_brno.md,
+# stops_brno.md: 246 stops looked at on street views).
+# -L is the far side (north or west of the track), -P the near one. The post stands on the tile where the platform's head is, so -LED (the departure
+# board on the post) differs only there.
+# Ground: Track (raised platform beside the track's own ballast), Street (at the kerb, for tracks laid in a road), StreetRail (the same with a railing
+# behind the waiting people).
+#
+# Intro years are estimates: today's post is on photographs since 2016.
+#
+# Sprites are generated: python tools/gen_stops.py station-tram/brno-bezne [--only SPRITE] [--preview DIR]
+
+group: StationsBrno
+stretch: 1.8
+
+preview_vehicle: {sheet: ../../vehicle-tram/dpmb/45t/sprites/dpmbbilocervena.png, row: 0, yoff: 0}
+
+objects:
+  - id: Tram-Brno-Track-Post-L
+    sprite: track-post-l
+    layouts: 8
+    generate: {model: brno_t_track_post, side: L}
+    name_en: "Brno tram stop, platform beside its own track, post, left side"
+    name_cs: "Tramvajová zastávka Brno, nástupiště u vlastní trati, označník, vlevo"
+    card: {name: "Brno tram stop", place: "Brno", Side: "Left side", Ground: "Own track", Shelter: "Post only", Sign: "Post only"}
+    fields: {level: 2, enables_pax: 1, intro_year: 2012}
+
+  - id: Tram-Brno-Track-Post-P
+    sprite: track-post-p
+    layouts: 8
+    generate: {model: brno_t_track_post, side: P}
+    name_en: "Brno tram stop, platform beside its own track, post, right side"
+    name_cs: "Tramvajová zastávka Brno, nástupiště u vlastní trati, označník, vpravo"
+    card: {name: "Brno tram stop", place: "Brno", Side: "Right side", Ground: "Own track", Shelter: "Post only", Sign: "Post only"}
+    fields: {level: 2, enables_pax: 1, intro_year: 2012}
+
+  - id: Tram-Brno-Track-Post-LED-L
+    sprite: track-post-led-l
+    layouts: 8
+    generate: {model: brno_t_track_post_led, side: L}
+    name_en: "Brno tram stop, platform beside its own track, post, departure board, left side"
+    name_cs: "Tramvajová zastávka Brno, nástupiště u vlastní trati, označník, tabule odjezdů, vlevo"
+    card: {name: "Brno tram stop", place: "Brno", Side: "Left side", Ground: "Own track", Shelter: "Post only", Sign: "With a departure board"}
+    fields: {level: 2, enables_pax: 1, intro_year: 2012}
+
+  - id: Tram-Brno-Track-Post-LED-P
+    sprite: track-post-led-p
+    layouts: 8
+    generate: {model: brno_t_track_post_led, side: P}
+    name_en: "Brno tram stop, platform beside its own track, post, departure board, right side"
+    name_cs: "Tramvajová zastávka Brno, nástupiště u vlastní trati, označník, tabule odjezdů, vpravo"
+    card: {name: "Brno tram stop", place: "Brno", Side: "Right side", Ground: "Own track", Shelter: "Post only", Sign: "With a departure board"}
+    fields: {level: 2, enables_pax: 1, intro_year: 2012}
+
+  - id: Tram-Brno-Track-Dark-L
+    sprite: track-dark-l
+    layouts: 8
+    generate: {model: brno_t_track_dark, side: L}
+    name_en: "Brno tram stop, platform beside its own track, dark shelter with a tilted roof, left side"
+    name_cs: "Tramvajová zastávka Brno, nástupiště u vlastní trati, tmavý přístřešek se šikmou střechou, vlevo"
+    card: {name: "Brno tram stop", place: "Brno", Side: "Left side", Ground: "Own track", Shelter: "Dark, tilted roof", Sign: "Post only"}
+    fields: {level: 4, enables_pax: 1, intro_year: 2019}
+
+  - id: Tram-Brno-Track-Dark-P
+    sprite: track-dark-p
+    layouts: 8
+    generate: {model: brno_t_track_dark, side: P}
+    name_en: "Brno tram stop, platform beside its own track, dark shelter with a tilted roof, right side"
+    name_cs: "Tramvajová zastávka Brno, nástupiště u vlastní trati, tmavý přístřešek se šikmou střechou, vpravo"
+    card: {name: "Brno tram stop", place: "Brno", Side: "Right side", Ground: "Own track", Shelter: "Dark, tilted roof", Sign: "Post only"}
+    fields: {level: 4, enables_pax: 1, intro_year: 2019}
+
+  - id: Tram-Brno-Track-Dark-LED-L
+    sprite: track-dark-led-l
+    layouts: 8
+    generate: {model: brno_t_track_dark_led, side: L}
+    name_en: "Brno tram stop, platform beside its own track, dark shelter with a tilted roof, departure board, left side"
+    name_cs: "Tramvajová zastávka Brno, nástupiště u vlastní trati, tmavý přístřešek se šikmou střechou, tabule odjezdů, vlevo"
+    card: {name: "Brno tram stop", place: "Brno", Side: "Left side", Ground: "Own track", Shelter: "Dark, tilted roof", Sign: "With a departure board"}
+    fields: {level: 4, enables_pax: 1, intro_year: 2019}
+
+  - id: Tram-Brno-Track-Dark-LED-P
+    sprite: track-dark-led-p
+    layouts: 8
+    generate: {model: brno_t_track_dark_led, side: P}
+    name_en: "Brno tram stop, platform beside its own track, dark shelter with a tilted roof, departure board, right side"
+    name_cs: "Tramvajová zastávka Brno, nástupiště u vlastní trati, tmavý přístřešek se šikmou střechou, tabule odjezdů, vpravo"
+    card: {name: "Brno tram stop", place: "Brno", Side: "Right side", Ground: "Own track", Shelter: "Dark, tilted roof", Sign: "With a departure board"}
+    fields: {level: 4, enables_pax: 1, intro_year: 2019}
+
+  - id: Tram-Brno-Track-Arched-L
+    sprite: track-arched-l
+    layouts: 8
+    generate: {model: brno_t_track_arched, side: L}
+    name_en: "Brno tram stop, platform beside its own track, shelter with arched bays, left side"
+    name_cs: "Tramvajová zastávka Brno, nástupiště u vlastní trati, přístřešek s obloučky, vlevo"
+    card: {name: "Brno tram stop", place: "Brno", Side: "Left side", Ground: "Own track", Shelter: "Small vaults, bronze", Sign: "Post only"}
+    fields: {level: 4, enables_pax: 1, intro_year: 2000}
+
+  - id: Tram-Brno-Track-Arched-P
+    sprite: track-arched-p
+    layouts: 8
+    generate: {model: brno_t_track_arched, side: P}
+    name_en: "Brno tram stop, platform beside its own track, shelter with arched bays, right side"
+    name_cs: "Tramvajová zastávka Brno, nástupiště u vlastní trati, přístřešek s obloučky, vpravo"
+    card: {name: "Brno tram stop", place: "Brno", Side: "Right side", Ground: "Own track", Shelter: "Small vaults, bronze", Sign: "Post only"}
+    fields: {level: 4, enables_pax: 1, intro_year: 2000}
+
+  - id: Tram-Brno-Track-Arched-LED-L
+    sprite: track-arched-led-l
+    layouts: 8
+    generate: {model: brno_t_track_arched_led, side: L}
+    name_en: "Brno tram stop, platform beside its own track, shelter with arched bays, departure board, left side"
+    name_cs: "Tramvajová zastávka Brno, nástupiště u vlastní trati, přístřešek s obloučky, tabule odjezdů, vlevo"
+    card: {name: "Brno tram stop", place: "Brno", Side: "Left side", Ground: "Own track", Shelter: "Small vaults, bronze", Sign: "With a departure board"}
+    fields: {level: 4, enables_pax: 1, intro_year: 2000}
+
+  - id: Tram-Brno-Track-Arched-LED-P
+    sprite: track-arched-led-p
+    layouts: 8
+    generate: {model: brno_t_track_arched_led, side: P}
+    name_en: "Brno tram stop, platform beside its own track, shelter with arched bays, departure board, right side"
+    name_cs: "Tramvajová zastávka Brno, nástupiště u vlastní trati, přístřešek s obloučky, tabule odjezdů, vpravo"
+    card: {name: "Brno tram stop", place: "Brno", Side: "Right side", Ground: "Own track", Shelter: "Small vaults, bronze", Sign: "With a departure board"}
+    fields: {level: 4, enables_pax: 1, intro_year: 2000}
+
+  - id: Tram-Brno-Track-Barrel-L
+    sprite: track-barrel-l
+    layouts: 8
+    generate: {model: brno_t_track_barrel, side: L}
+    name_en: "Brno tram stop, platform beside its own track, shelter with a half-barrel roof, left side"
+    name_cs: "Tramvajová zastávka Brno, nástupiště u vlastní trati, přístřešek s půlkruhovou střechou, vlevo"
+    card: {name: "Brno tram stop", place: "Brno", Side: "Left side", Ground: "Own track", Shelter: "Half barrel", Sign: "Post only"}
+    fields: {level: 4, enables_pax: 1, intro_year: 2000}
+
+  - id: Tram-Brno-Track-Barrel-P
+    sprite: track-barrel-p
+    layouts: 8
+    generate: {model: brno_t_track_barrel, side: P}
+    name_en: "Brno tram stop, platform beside its own track, shelter with a half-barrel roof, right side"
+    name_cs: "Tramvajová zastávka Brno, nástupiště u vlastní trati, přístřešek s půlkruhovou střechou, vpravo"
+    card: {name: "Brno tram stop", place: "Brno", Side: "Right side", Ground: "Own track", Shelter: "Half barrel", Sign: "Post only"}
+    fields: {level: 4, enables_pax: 1, intro_year: 2000}
+
+  - id: Tram-Brno-Track-Barrel-LED-L
+    sprite: track-barrel-led-l
+    layouts: 8
+    generate: {model: brno_t_track_barrel_led, side: L}
+    name_en: "Brno tram stop, platform beside its own track, shelter with a half-barrel roof, departure board, left side"
+    name_cs: "Tramvajová zastávka Brno, nástupiště u vlastní trati, přístřešek s půlkruhovou střechou, tabule odjezdů, vlevo"
+    card: {name: "Brno tram stop", place: "Brno", Side: "Left side", Ground: "Own track", Shelter: "Half barrel", Sign: "With a departure board"}
+    fields: {level: 4, enables_pax: 1, intro_year: 2000}
+
+  - id: Tram-Brno-Track-Barrel-LED-P
+    sprite: track-barrel-led-p
+    layouts: 8
+    generate: {model: brno_t_track_barrel_led, side: P}
+    name_en: "Brno tram stop, platform beside its own track, shelter with a half-barrel roof, departure board, right side"
+    name_cs: "Tramvajová zastávka Brno, nástupiště u vlastní trati, přístřešek s půlkruhovou střechou, tabule odjezdů, vpravo"
+    card: {name: "Brno tram stop", place: "Brno", Side: "Right side", Ground: "Own track", Shelter: "Half barrel", Sign: "With a departure board"}
+    fields: {level: 4, enables_pax: 1, intro_year: 2000}
+
+  - id: Tram-Brno-Track-Silver-L
+    sprite: track-silver-l
+    layouts: 8
+    generate: {model: brno_t_track_silver, side: L}
+    name_en: "Brno tram stop, platform beside its own track, silver shelter with a tilted roof, left side"
+    name_cs: "Tramvajová zastávka Brno, nástupiště u vlastní trati, stříbrný přístřešek se šikmou střechou, vlevo"
+    card: {name: "Brno tram stop", place: "Brno", Side: "Left side", Ground: "Own track", Shelter: "Silver, tilted roof", Sign: "Post only"}
+    fields: {level: 4, enables_pax: 1, intro_year: 2015}
+
+  - id: Tram-Brno-Track-Silver-P
+    sprite: track-silver-p
+    layouts: 8
+    generate: {model: brno_t_track_silver, side: P}
+    name_en: "Brno tram stop, platform beside its own track, silver shelter with a tilted roof, right side"
+    name_cs: "Tramvajová zastávka Brno, nástupiště u vlastní trati, stříbrný přístřešek se šikmou střechou, vpravo"
+    card: {name: "Brno tram stop", place: "Brno", Side: "Right side", Ground: "Own track", Shelter: "Silver, tilted roof", Sign: "Post only"}
+    fields: {level: 4, enables_pax: 1, intro_year: 2015}
+
+  - id: Tram-Brno-Track-Silver-LED-L
+    sprite: track-silver-led-l
+    layouts: 8
+    generate: {model: brno_t_track_silver_led, side: L}
+    name_en: "Brno tram stop, platform beside its own track, silver shelter with a tilted roof, departure board, left side"
+    name_cs: "Tramvajová zastávka Brno, nástupiště u vlastní trati, stříbrný přístřešek se šikmou střechou, tabule odjezdů, vlevo"
+    card: {name: "Brno tram stop", place: "Brno", Side: "Left side", Ground: "Own track", Shelter: "Silver, tilted roof", Sign: "With a departure board"}
+    fields: {level: 4, enables_pax: 1, intro_year: 2015}
+
+  - id: Tram-Brno-Track-Silver-LED-P
+    sprite: track-silver-led-p
+    layouts: 8
+    generate: {model: brno_t_track_silver_led, side: P}
+    name_en: "Brno tram stop, platform beside its own track, silver shelter with a tilted roof, departure board, right side"
+    name_cs: "Tramvajová zastávka Brno, nástupiště u vlastní trati, stříbrný přístřešek se šikmou střechou, tabule odjezdů, vpravo"
+    card: {name: "Brno tram stop", place: "Brno", Side: "Right side", Ground: "Own track", Shelter: "Silver, tilted roof", Sign: "With a departure board"}
+    fields: {level: 4, enables_pax: 1, intro_year: 2015}
+
+  - id: Tram-Brno-Track-Blue-L
+    sprite: track-blue-l
+    layouts: 8
+    generate: {model: brno_t_track_blue, side: L}
+    name_en: "Brno tram stop, platform beside its own track, blue shelter with a tilted roof, left side"
+    name_cs: "Tramvajová zastávka Brno, nástupiště u vlastní trati, modrý přístřešek se šikmou střechou, vlevo"
+    card: {name: "Brno tram stop", place: "Brno", Side: "Left side", Ground: "Own track", Shelter: "Blue, tilted roof", Sign: "Post only"}
+    fields: {level: 4, enables_pax: 1, intro_year: 2012}
+
+  - id: Tram-Brno-Track-Blue-P
+    sprite: track-blue-p
+    layouts: 8
+    generate: {model: brno_t_track_blue, side: P}
+    name_en: "Brno tram stop, platform beside its own track, blue shelter with a tilted roof, right side"
+    name_cs: "Tramvajová zastávka Brno, nástupiště u vlastní trati, modrý přístřešek se šikmou střechou, vpravo"
+    card: {name: "Brno tram stop", place: "Brno", Side: "Right side", Ground: "Own track", Shelter: "Blue, tilted roof", Sign: "Post only"}
+    fields: {level: 4, enables_pax: 1, intro_year: 2012}
+
+  - id: Tram-Brno-Track-Blue-LED-L
+    sprite: track-blue-led-l
+    layouts: 8
+    generate: {model: brno_t_track_blue_led, side: L}
+    name_en: "Brno tram stop, platform beside its own track, blue shelter with a tilted roof, departure board, left side"
+    name_cs: "Tramvajová zastávka Brno, nástupiště u vlastní trati, modrý přístřešek se šikmou střechou, tabule odjezdů, vlevo"
+    card: {name: "Brno tram stop", place: "Brno", Side: "Left side", Ground: "Own track", Shelter: "Blue, tilted roof", Sign: "With a departure board"}
+    fields: {level: 4, enables_pax: 1, intro_year: 2012}
+
+  - id: Tram-Brno-Track-Blue-LED-P
+    sprite: track-blue-led-p
+    layouts: 8
+    generate: {model: brno_t_track_blue_led, side: P}
+    name_en: "Brno tram stop, platform beside its own track, blue shelter with a tilted roof, departure board, right side"
+    name_cs: "Tramvajová zastávka Brno, nástupiště u vlastní trati, modrý přístřešek se šikmou střechou, tabule odjezdů, vpravo"
+    card: {name: "Brno tram stop", place: "Brno", Side: "Right side", Ground: "Own track", Shelter: "Blue, tilted roof", Sign: "With a departure board"}
+    fields: {level: 4, enables_pax: 1, intro_year: 2012}
+
+  - id: Tram-Brno-Track-Slats-L
+    sprite: track-slats-l
+    layouts: 8
+    generate: {model: brno_t_track_slats, side: L}
+    name_en: "Brno tram stop, platform beside its own track, shelter of the Modřice line, orange slats, left side"
+    name_cs: "Tramvajová zastávka Brno, nástupiště u vlastní trati, přístřešek modřické trati, oranžové latě, vlevo"
+    card: {name: "Brno tram stop", place: "Brno", Side: "Left side", Ground: "Own track", Shelter: "Orange slats", Sign: "Post only"}
+    fields: {level: 4, enables_pax: 1, intro_year: 2000}
+
+  - id: Tram-Brno-Track-Slats-P
+    sprite: track-slats-p
+    layouts: 8
+    generate: {model: brno_t_track_slats, side: P}
+    name_en: "Brno tram stop, platform beside its own track, shelter of the Modřice line, orange slats, right side"
+    name_cs: "Tramvajová zastávka Brno, nástupiště u vlastní trati, přístřešek modřické trati, oranžové latě, vpravo"
+    card: {name: "Brno tram stop", place: "Brno", Side: "Right side", Ground: "Own track", Shelter: "Orange slats", Sign: "Post only"}
+    fields: {level: 4, enables_pax: 1, intro_year: 2000}
+
+  - id: Tram-Brno-Track-Slats-LED-L
+    sprite: track-slats-led-l
+    layouts: 8
+    generate: {model: brno_t_track_slats_led, side: L}
+    name_en: "Brno tram stop, platform beside its own track, shelter of the Modřice line, orange slats, departure board, left side"
+    name_cs: "Tramvajová zastávka Brno, nástupiště u vlastní trati, přístřešek modřické trati, oranžové latě, tabule odjezdů, vlevo"
+    card: {name: "Brno tram stop", place: "Brno", Side: "Left side", Ground: "Own track", Shelter: "Orange slats", Sign: "With a departure board"}
+    fields: {level: 4, enables_pax: 1, intro_year: 2000}
+
+  - id: Tram-Brno-Track-Slats-LED-P
+    sprite: track-slats-led-p
+    layouts: 8
+    generate: {model: brno_t_track_slats_led, side: P}
+    name_en: "Brno tram stop, platform beside its own track, shelter of the Modřice line, orange slats, departure board, right side"
+    name_cs: "Tramvajová zastávka Brno, nástupiště u vlastní trati, přístřešek modřické trati, oranžové latě, tabule odjezdů, vpravo"
+    card: {name: "Brno tram stop", place: "Brno", Side: "Right side", Ground: "Own track", Shelter: "Orange slats", Sign: "With a departure board"}
+    fields: {level: 4, enables_pax: 1, intro_year: 2000}
+
+  - id: Tram-Brno-StreetRail-Post-L
+    sprite: streetrail-post-l
+    layouts: 8
+    generate: {model: brno_t_streetrail_post, side: L}
+    name_en: "Brno tram stop, pavement with a railing, for tracks in the road, post, left side"
+    name_cs: "Tramvajová zastávka Brno, chodník se zábradlím, pro koleje ve vozovce, označník, vlevo"
+    card: {name: "Brno tram stop", place: "Brno", Side: "Left side", Ground: "In the road, with a railing", Shelter: "Post only", Sign: "Post only"}
+    fields: {level: 2, enables_pax: 1, intro_year: 2012}
+
+  - id: Tram-Brno-StreetRail-Post-P
+    sprite: streetrail-post-p
+    layouts: 8
+    generate: {model: brno_t_streetrail_post, side: P}
+    name_en: "Brno tram stop, pavement with a railing, for tracks in the road, post, right side"
+    name_cs: "Tramvajová zastávka Brno, chodník se zábradlím, pro koleje ve vozovce, označník, vpravo"
+    card: {name: "Brno tram stop", place: "Brno", Side: "Right side", Ground: "In the road, with a railing", Shelter: "Post only", Sign: "Post only"}
+    fields: {level: 2, enables_pax: 1, intro_year: 2012}
+
+  - id: Tram-Brno-StreetRail-Post-LED-L
+    sprite: streetrail-post-led-l
+    layouts: 8
+    generate: {model: brno_t_streetrail_post_led, side: L}
+    name_en: "Brno tram stop, pavement with a railing, for tracks in the road, post, departure board, left side"
+    name_cs: "Tramvajová zastávka Brno, chodník se zábradlím, pro koleje ve vozovce, označník, tabule odjezdů, vlevo"
+    card: {name: "Brno tram stop", place: "Brno", Side: "Left side", Ground: "In the road, with a railing", Shelter: "Post only", Sign: "With a departure board"}
+    fields: {level: 2, enables_pax: 1, intro_year: 2012}
+
+  - id: Tram-Brno-StreetRail-Post-LED-P
+    sprite: streetrail-post-led-p
+    layouts: 8
+    generate: {model: brno_t_streetrail_post_led, side: P}
+    name_en: "Brno tram stop, pavement with a railing, for tracks in the road, post, departure board, right side"
+    name_cs: "Tramvajová zastávka Brno, chodník se zábradlím, pro koleje ve vozovce, označník, tabule odjezdů, vpravo"
+    card: {name: "Brno tram stop", place: "Brno", Side: "Right side", Ground: "In the road, with a railing", Shelter: "Post only", Sign: "With a departure board"}
+    fields: {level: 2, enables_pax: 1, intro_year: 2012}
+
+  - id: Tram-Brno-StreetRail-Dark-L
+    sprite: streetrail-dark-l
+    layouts: 8
+    generate: {model: brno_t_streetrail_dark, side: L}
+    name_en: "Brno tram stop, pavement with a railing, for tracks in the road, dark shelter with a tilted roof, left side"
+    name_cs: "Tramvajová zastávka Brno, chodník se zábradlím, pro koleje ve vozovce, tmavý přístřešek se šikmou střechou, vlevo"
+    card: {name: "Brno tram stop", place: "Brno", Side: "Left side", Ground: "In the road, with a railing", Shelter: "Dark, tilted roof", Sign: "Post only"}
+    fields: {level: 4, enables_pax: 1, intro_year: 2019}
+
+  - id: Tram-Brno-StreetRail-Dark-P
+    sprite: streetrail-dark-p
+    layouts: 8
+    generate: {model: brno_t_streetrail_dark, side: P}
+    name_en: "Brno tram stop, pavement with a railing, for tracks in the road, dark shelter with a tilted roof, right side"
+    name_cs: "Tramvajová zastávka Brno, chodník se zábradlím, pro koleje ve vozovce, tmavý přístřešek se šikmou střechou, vpravo"
+    card: {name: "Brno tram stop", place: "Brno", Side: "Right side", Ground: "In the road, with a railing", Shelter: "Dark, tilted roof", Sign: "Post only"}
+    fields: {level: 4, enables_pax: 1, intro_year: 2019}
+
+  - id: Tram-Brno-StreetRail-Dark-LED-L
+    sprite: streetrail-dark-led-l
+    layouts: 8
+    generate: {model: brno_t_streetrail_dark_led, side: L}
+    name_en: "Brno tram stop, pavement with a railing, for tracks in the road, dark shelter with a tilted roof, departure board, left side"
+    name_cs: "Tramvajová zastávka Brno, chodník se zábradlím, pro koleje ve vozovce, tmavý přístřešek se šikmou střechou, tabule odjezdů, vlevo"
+    card: {name: "Brno tram stop", place: "Brno", Side: "Left side", Ground: "In the road, with a railing", Shelter: "Dark, tilted roof", Sign: "With a departure board"}
+    fields: {level: 4, enables_pax: 1, intro_year: 2019}
+
+  - id: Tram-Brno-StreetRail-Dark-LED-P
+    sprite: streetrail-dark-led-p
+    layouts: 8
+    generate: {model: brno_t_streetrail_dark_led, side: P}
+    name_en: "Brno tram stop, pavement with a railing, for tracks in the road, dark shelter with a tilted roof, departure board, right side"
+    name_cs: "Tramvajová zastávka Brno, chodník se zábradlím, pro koleje ve vozovce, tmavý přístřešek se šikmou střechou, tabule odjezdů, vpravo"
+    card: {name: "Brno tram stop", place: "Brno", Side: "Right side", Ground: "In the road, with a railing", Shelter: "Dark, tilted roof", Sign: "With a departure board"}
+    fields: {level: 4, enables_pax: 1, intro_year: 2019}
+
+  - id: Tram-Brno-StreetRail-Arched-L
+    sprite: streetrail-arched-l
+    layouts: 8
+    generate: {model: brno_t_streetrail_arched, side: L}
+    name_en: "Brno tram stop, pavement with a railing, for tracks in the road, shelter with arched bays, left side"
+    name_cs: "Tramvajová zastávka Brno, chodník se zábradlím, pro koleje ve vozovce, přístřešek s obloučky, vlevo"
+    card: {name: "Brno tram stop", place: "Brno", Side: "Left side", Ground: "In the road, with a railing", Shelter: "Small vaults, bronze", Sign: "Post only"}
+    fields: {level: 4, enables_pax: 1, intro_year: 2000}
+
+  - id: Tram-Brno-StreetRail-Arched-P
+    sprite: streetrail-arched-p
+    layouts: 8
+    generate: {model: brno_t_streetrail_arched, side: P}
+    name_en: "Brno tram stop, pavement with a railing, for tracks in the road, shelter with arched bays, right side"
+    name_cs: "Tramvajová zastávka Brno, chodník se zábradlím, pro koleje ve vozovce, přístřešek s obloučky, vpravo"
+    card: {name: "Brno tram stop", place: "Brno", Side: "Right side", Ground: "In the road, with a railing", Shelter: "Small vaults, bronze", Sign: "Post only"}
+    fields: {level: 4, enables_pax: 1, intro_year: 2000}
+
+  - id: Tram-Brno-StreetRail-Arched-LED-L
+    sprite: streetrail-arched-led-l
+    layouts: 8
+    generate: {model: brno_t_streetrail_arched_led, side: L}
+    name_en: "Brno tram stop, pavement with a railing, for tracks in the road, shelter with arched bays, departure board, left side"
+    name_cs: "Tramvajová zastávka Brno, chodník se zábradlím, pro koleje ve vozovce, přístřešek s obloučky, tabule odjezdů, vlevo"
+    card: {name: "Brno tram stop", place: "Brno", Side: "Left side", Ground: "In the road, with a railing", Shelter: "Small vaults, bronze", Sign: "With a departure board"}
+    fields: {level: 4, enables_pax: 1, intro_year: 2000}
+
+  - id: Tram-Brno-StreetRail-Arched-LED-P
+    sprite: streetrail-arched-led-p
+    layouts: 8
+    generate: {model: brno_t_streetrail_arched_led, side: P}
+    name_en: "Brno tram stop, pavement with a railing, for tracks in the road, shelter with arched bays, departure board, right side"
+    name_cs: "Tramvajová zastávka Brno, chodník se zábradlím, pro koleje ve vozovce, přístřešek s obloučky, tabule odjezdů, vpravo"
+    card: {name: "Brno tram stop", place: "Brno", Side: "Right side", Ground: "In the road, with a railing", Shelter: "Small vaults, bronze", Sign: "With a departure board"}
+    fields: {level: 4, enables_pax: 1, intro_year: 2000}
+
+  - id: Tram-Brno-StreetRail-Barrel-L
+    sprite: streetrail-barrel-l
+    layouts: 8
+    generate: {model: brno_t_streetrail_barrel, side: L}
+    name_en: "Brno tram stop, pavement with a railing, for tracks in the road, shelter with a half-barrel roof, left side"
+    name_cs: "Tramvajová zastávka Brno, chodník se zábradlím, pro koleje ve vozovce, přístřešek s půlkruhovou střechou, vlevo"
+    card: {name: "Brno tram stop", place: "Brno", Side: "Left side", Ground: "In the road, with a railing", Shelter: "Half barrel", Sign: "Post only"}
+    fields: {level: 4, enables_pax: 1, intro_year: 2000}
+
+  - id: Tram-Brno-StreetRail-Barrel-P
+    sprite: streetrail-barrel-p
+    layouts: 8
+    generate: {model: brno_t_streetrail_barrel, side: P}
+    name_en: "Brno tram stop, pavement with a railing, for tracks in the road, shelter with a half-barrel roof, right side"
+    name_cs: "Tramvajová zastávka Brno, chodník se zábradlím, pro koleje ve vozovce, přístřešek s půlkruhovou střechou, vpravo"
+    card: {name: "Brno tram stop", place: "Brno", Side: "Right side", Ground: "In the road, with a railing", Shelter: "Half barrel", Sign: "Post only"}
+    fields: {level: 4, enables_pax: 1, intro_year: 2000}
+
+  - id: Tram-Brno-StreetRail-Barrel-LED-L
+    sprite: streetrail-barrel-led-l
+    layouts: 8
+    generate: {model: brno_t_streetrail_barrel_led, side: L}
+    name_en: "Brno tram stop, pavement with a railing, for tracks in the road, shelter with a half-barrel roof, departure board, left side"
+    name_cs: "Tramvajová zastávka Brno, chodník se zábradlím, pro koleje ve vozovce, přístřešek s půlkruhovou střechou, tabule odjezdů, vlevo"
+    card: {name: "Brno tram stop", place: "Brno", Side: "Left side", Ground: "In the road, with a railing", Shelter: "Half barrel", Sign: "With a departure board"}
+    fields: {level: 4, enables_pax: 1, intro_year: 2000}
+
+  - id: Tram-Brno-StreetRail-Barrel-LED-P
+    sprite: streetrail-barrel-led-p
+    layouts: 8
+    generate: {model: brno_t_streetrail_barrel_led, side: P}
+    name_en: "Brno tram stop, pavement with a railing, for tracks in the road, shelter with a half-barrel roof, departure board, right side"
+    name_cs: "Tramvajová zastávka Brno, chodník se zábradlím, pro koleje ve vozovce, přístřešek s půlkruhovou střechou, tabule odjezdů, vpravo"
+    card: {name: "Brno tram stop", place: "Brno", Side: "Right side", Ground: "In the road, with a railing", Shelter: "Half barrel", Sign: "With a departure board"}
+    fields: {level: 4, enables_pax: 1, intro_year: 2000}
+
+  - id: Tram-Brno-StreetRail-Blue-L
+    sprite: streetrail-blue-l
+    layouts: 8
+    generate: {model: brno_t_streetrail_blue, side: L}
+    name_en: "Brno tram stop, pavement with a railing, for tracks in the road, blue shelter with a tilted roof, left side"
+    name_cs: "Tramvajová zastávka Brno, chodník se zábradlím, pro koleje ve vozovce, modrý přístřešek se šikmou střechou, vlevo"
+    card: {name: "Brno tram stop", place: "Brno", Side: "Left side", Ground: "In the road, with a railing", Shelter: "Blue, tilted roof", Sign: "Post only"}
+    fields: {level: 4, enables_pax: 1, intro_year: 2012}
+
+  - id: Tram-Brno-StreetRail-Blue-P
+    sprite: streetrail-blue-p
+    layouts: 8
+    generate: {model: brno_t_streetrail_blue, side: P}
+    name_en: "Brno tram stop, pavement with a railing, for tracks in the road, blue shelter with a tilted roof, right side"
+    name_cs: "Tramvajová zastávka Brno, chodník se zábradlím, pro koleje ve vozovce, modrý přístřešek se šikmou střechou, vpravo"
+    card: {name: "Brno tram stop", place: "Brno", Side: "Right side", Ground: "In the road, with a railing", Shelter: "Blue, tilted roof", Sign: "Post only"}
+    fields: {level: 4, enables_pax: 1, intro_year: 2012}
+
+  - id: Tram-Brno-StreetRail-Blue-LED-L
+    sprite: streetrail-blue-led-l
+    layouts: 8
+    generate: {model: brno_t_streetrail_blue_led, side: L}
+    name_en: "Brno tram stop, pavement with a railing, for tracks in the road, blue shelter with a tilted roof, departure board, left side"
+    name_cs: "Tramvajová zastávka Brno, chodník se zábradlím, pro koleje ve vozovce, modrý přístřešek se šikmou střechou, tabule odjezdů, vlevo"
+    card: {name: "Brno tram stop", place: "Brno", Side: "Left side", Ground: "In the road, with a railing", Shelter: "Blue, tilted roof", Sign: "With a departure board"}
+    fields: {level: 4, enables_pax: 1, intro_year: 2012}
+
+  - id: Tram-Brno-StreetRail-Blue-LED-P
+    sprite: streetrail-blue-led-p
+    layouts: 8
+    generate: {model: brno_t_streetrail_blue_led, side: P}
+    name_en: "Brno tram stop, pavement with a railing, for tracks in the road, blue shelter with a tilted roof, departure board, right side"
+    name_cs: "Tramvajová zastávka Brno, chodník se zábradlím, pro koleje ve vozovce, modrý přístřešek se šikmou střechou, tabule odjezdů, vpravo"
+    card: {name: "Brno tram stop", place: "Brno", Side: "Right side", Ground: "In the road, with a railing", Shelter: "Blue, tilted roof", Sign: "With a departure board"}
+    fields: {level: 4, enables_pax: 1, intro_year: 2012}
+
+  - id: Tram-Brno-StreetRail-Slats-L
+    sprite: streetrail-slats-l
+    layouts: 8
+    generate: {model: brno_t_streetrail_slats, side: L}
+    name_en: "Brno tram stop, pavement with a railing, for tracks in the road, shelter of the Modřice line, orange slats, left side"
+    name_cs: "Tramvajová zastávka Brno, chodník se zábradlím, pro koleje ve vozovce, přístřešek modřické trati, oranžové latě, vlevo"
+    card: {name: "Brno tram stop", place: "Brno", Side: "Left side", Ground: "In the road, with a railing", Shelter: "Orange slats", Sign: "Post only"}
+    fields: {level: 4, enables_pax: 1, intro_year: 2000}
+
+  - id: Tram-Brno-StreetRail-Slats-P
+    sprite: streetrail-slats-p
+    layouts: 8
+    generate: {model: brno_t_streetrail_slats, side: P}
+    name_en: "Brno tram stop, pavement with a railing, for tracks in the road, shelter of the Modřice line, orange slats, right side"
+    name_cs: "Tramvajová zastávka Brno, chodník se zábradlím, pro koleje ve vozovce, přístřešek modřické trati, oranžové latě, vpravo"
+    card: {name: "Brno tram stop", place: "Brno", Side: "Right side", Ground: "In the road, with a railing", Shelter: "Orange slats", Sign: "Post only"}
+    fields: {level: 4, enables_pax: 1, intro_year: 2000}
+
+  - id: Tram-Brno-StreetRail-Slats-LED-L
+    sprite: streetrail-slats-led-l
+    layouts: 8
+    generate: {model: brno_t_streetrail_slats_led, side: L}
+    name_en: "Brno tram stop, pavement with a railing, for tracks in the road, shelter of the Modřice line, orange slats, departure board, left side"
+    name_cs: "Tramvajová zastávka Brno, chodník se zábradlím, pro koleje ve vozovce, přístřešek modřické trati, oranžové latě, tabule odjezdů, vlevo"
+    card: {name: "Brno tram stop", place: "Brno", Side: "Left side", Ground: "In the road, with a railing", Shelter: "Orange slats", Sign: "With a departure board"}
+    fields: {level: 4, enables_pax: 1, intro_year: 2000}
+
+  - id: Tram-Brno-StreetRail-Slats-LED-P
+    sprite: streetrail-slats-led-p
+    layouts: 8
+    generate: {model: brno_t_streetrail_slats_led, side: P}
+    name_en: "Brno tram stop, pavement with a railing, for tracks in the road, shelter of the Modřice line, orange slats, departure board, right side"
+    name_cs: "Tramvajová zastávka Brno, chodník se zábradlím, pro koleje ve vozovce, přístřešek modřické trati, oranžové latě, tabule odjezdů, vpravo"
+    card: {name: "Brno tram stop", place: "Brno", Side: "Right side", Ground: "In the road, with a railing", Shelter: "Orange slats", Sign: "With a departure board"}
+    fields: {level: 4, enables_pax: 1, intro_year: 2000}
+
+  - id: Tram-Brno-Street-Post-L
+    sprite: street-post-l
+    layouts: 8
+    generate: {model: brno_t_street_post, side: L}
+    name_en: "Brno tram stop, pavement, for tracks in the road, post, left side"
+    name_cs: "Tramvajová zastávka Brno, chodník, pro koleje ve vozovce, označník, vlevo"
+    card: {name: "Brno tram stop", place: "Brno", Side: "Left side", Ground: "In the road", Shelter: "Post only", Sign: "Post only"}
+    fields: {level: 2, enables_pax: 1, intro_year: 2012}
+
+  - id: Tram-Brno-Street-Post-P
+    sprite: street-post-p
+    layouts: 8
+    generate: {model: brno_t_street_post, side: P}
+    name_en: "Brno tram stop, pavement, for tracks in the road, post, right side"
+    name_cs: "Tramvajová zastávka Brno, chodník, pro koleje ve vozovce, označník, vpravo"
+    card: {name: "Brno tram stop", place: "Brno", Side: "Right side", Ground: "In the road", Shelter: "Post only", Sign: "Post only"}
+    fields: {level: 2, enables_pax: 1, intro_year: 2012}
+
+  - id: Tram-Brno-Street-Post-LED-L
+    sprite: street-post-led-l
+    layouts: 8
+    generate: {model: brno_t_street_post_led, side: L}
+    name_en: "Brno tram stop, pavement, for tracks in the road, post, departure board, left side"
+    name_cs: "Tramvajová zastávka Brno, chodník, pro koleje ve vozovce, označník, tabule odjezdů, vlevo"
+    card: {name: "Brno tram stop", place: "Brno", Side: "Left side", Ground: "In the road", Shelter: "Post only", Sign: "With a departure board"}
+    fields: {level: 2, enables_pax: 1, intro_year: 2012}
+
+  - id: Tram-Brno-Street-Post-LED-P
+    sprite: street-post-led-p
+    layouts: 8
+    generate: {model: brno_t_street_post_led, side: P}
+    name_en: "Brno tram stop, pavement, for tracks in the road, post, departure board, right side"
+    name_cs: "Tramvajová zastávka Brno, chodník, pro koleje ve vozovce, označník, tabule odjezdů, vpravo"
+    card: {name: "Brno tram stop", place: "Brno", Side: "Right side", Ground: "In the road", Shelter: "Post only", Sign: "With a departure board"}
+    fields: {level: 2, enables_pax: 1, intro_year: 2012}
+
+  - id: Tram-Brno-Street-Dark-L
+    sprite: street-dark-l
+    layouts: 8
+    generate: {model: brno_t_street_dark, side: L}
+    name_en: "Brno tram stop, pavement, for tracks in the road, dark shelter with a tilted roof, left side"
+    name_cs: "Tramvajová zastávka Brno, chodník, pro koleje ve vozovce, tmavý přístřešek se šikmou střechou, vlevo"
+    card: {name: "Brno tram stop", place: "Brno", Side: "Left side", Ground: "In the road", Shelter: "Dark, tilted roof", Sign: "Post only"}
+    fields: {level: 4, enables_pax: 1, intro_year: 2019}
+
+  - id: Tram-Brno-Street-Dark-P
+    sprite: street-dark-p
+    layouts: 8
+    generate: {model: brno_t_street_dark, side: P}
+    name_en: "Brno tram stop, pavement, for tracks in the road, dark shelter with a tilted roof, right side"
+    name_cs: "Tramvajová zastávka Brno, chodník, pro koleje ve vozovce, tmavý přístřešek se šikmou střechou, vpravo"
+    card: {name: "Brno tram stop", place: "Brno", Side: "Right side", Ground: "In the road", Shelter: "Dark, tilted roof", Sign: "Post only"}
+    fields: {level: 4, enables_pax: 1, intro_year: 2019}
+
+  - id: Tram-Brno-Street-Dark-LED-L
+    sprite: street-dark-led-l
+    layouts: 8
+    generate: {model: brno_t_street_dark_led, side: L}
+    name_en: "Brno tram stop, pavement, for tracks in the road, dark shelter with a tilted roof, departure board, left side"
+    name_cs: "Tramvajová zastávka Brno, chodník, pro koleje ve vozovce, tmavý přístřešek se šikmou střechou, tabule odjezdů, vlevo"
+    card: {name: "Brno tram stop", place: "Brno", Side: "Left side", Ground: "In the road", Shelter: "Dark, tilted roof", Sign: "With a departure board"}
+    fields: {level: 4, enables_pax: 1, intro_year: 2019}
+
+  - id: Tram-Brno-Street-Dark-LED-P
+    sprite: street-dark-led-p
+    layouts: 8
+    generate: {model: brno_t_street_dark_led, side: P}
+    name_en: "Brno tram stop, pavement, for tracks in the road, dark shelter with a tilted roof, departure board, right side"
+    name_cs: "Tramvajová zastávka Brno, chodník, pro koleje ve vozovce, tmavý přístřešek se šikmou střechou, tabule odjezdů, vpravo"
+    card: {name: "Brno tram stop", place: "Brno", Side: "Right side", Ground: "In the road", Shelter: "Dark, tilted roof", Sign: "With a departure board"}
+    fields: {level: 4, enables_pax: 1, intro_year: 2019}
+
+  - id: Tram-Brno-Street-Arched-L
+    sprite: street-arched-l
+    layouts: 8
+    generate: {model: brno_t_street_arched, side: L}
+    name_en: "Brno tram stop, pavement, for tracks in the road, shelter with arched bays, left side"
+    name_cs: "Tramvajová zastávka Brno, chodník, pro koleje ve vozovce, přístřešek s obloučky, vlevo"
+    card: {name: "Brno tram stop", place: "Brno", Side: "Left side", Ground: "In the road", Shelter: "Small vaults, bronze", Sign: "Post only"}
+    fields: {level: 4, enables_pax: 1, intro_year: 2000}
+
+  - id: Tram-Brno-Street-Arched-P
+    sprite: street-arched-p
+    layouts: 8
+    generate: {model: brno_t_street_arched, side: P}
+    name_en: "Brno tram stop, pavement, for tracks in the road, shelter with arched bays, right side"
+    name_cs: "Tramvajová zastávka Brno, chodník, pro koleje ve vozovce, přístřešek s obloučky, vpravo"
+    card: {name: "Brno tram stop", place: "Brno", Side: "Right side", Ground: "In the road", Shelter: "Small vaults, bronze", Sign: "Post only"}
+    fields: {level: 4, enables_pax: 1, intro_year: 2000}
+
+  - id: Tram-Brno-Street-Arched-LED-L
+    sprite: street-arched-led-l
+    layouts: 8
+    generate: {model: brno_t_street_arched_led, side: L}
+    name_en: "Brno tram stop, pavement, for tracks in the road, shelter with arched bays, departure board, left side"
+    name_cs: "Tramvajová zastávka Brno, chodník, pro koleje ve vozovce, přístřešek s obloučky, tabule odjezdů, vlevo"
+    card: {name: "Brno tram stop", place: "Brno", Side: "Left side", Ground: "In the road", Shelter: "Small vaults, bronze", Sign: "With a departure board"}
+    fields: {level: 4, enables_pax: 1, intro_year: 2000}
+
+  - id: Tram-Brno-Street-Arched-LED-P
+    sprite: street-arched-led-p
+    layouts: 8
+    generate: {model: brno_t_street_arched_led, side: P}
+    name_en: "Brno tram stop, pavement, for tracks in the road, shelter with arched bays, departure board, right side"
+    name_cs: "Tramvajová zastávka Brno, chodník, pro koleje ve vozovce, přístřešek s obloučky, tabule odjezdů, vpravo"
+    card: {name: "Brno tram stop", place: "Brno", Side: "Right side", Ground: "In the road", Shelter: "Small vaults, bronze", Sign: "With a departure board"}
+    fields: {level: 4, enables_pax: 1, intro_year: 2000}
+
+  - id: Tram-Brno-Street-Barrel-L
+    sprite: street-barrel-l
+    layouts: 8
+    generate: {model: brno_t_street_barrel, side: L}
+    name_en: "Brno tram stop, pavement, for tracks in the road, shelter with a half-barrel roof, left side"
+    name_cs: "Tramvajová zastávka Brno, chodník, pro koleje ve vozovce, přístřešek s půlkruhovou střechou, vlevo"
+    card: {name: "Brno tram stop", place: "Brno", Side: "Left side", Ground: "In the road", Shelter: "Half barrel", Sign: "Post only"}
+    fields: {level: 4, enables_pax: 1, intro_year: 2000}
+
+  - id: Tram-Brno-Street-Barrel-P
+    sprite: street-barrel-p
+    layouts: 8
+    generate: {model: brno_t_street_barrel, side: P}
+    name_en: "Brno tram stop, pavement, for tracks in the road, shelter with a half-barrel roof, right side"
+    name_cs: "Tramvajová zastávka Brno, chodník, pro koleje ve vozovce, přístřešek s půlkruhovou střechou, vpravo"
+    card: {name: "Brno tram stop", place: "Brno", Side: "Right side", Ground: "In the road", Shelter: "Half barrel", Sign: "Post only"}
+    fields: {level: 4, enables_pax: 1, intro_year: 2000}
+
+  - id: Tram-Brno-Street-Barrel-LED-L
+    sprite: street-barrel-led-l
+    layouts: 8
+    generate: {model: brno_t_street_barrel_led, side: L}
+    name_en: "Brno tram stop, pavement, for tracks in the road, shelter with a half-barrel roof, departure board, left side"
+    name_cs: "Tramvajová zastávka Brno, chodník, pro koleje ve vozovce, přístřešek s půlkruhovou střechou, tabule odjezdů, vlevo"
+    card: {name: "Brno tram stop", place: "Brno", Side: "Left side", Ground: "In the road", Shelter: "Half barrel", Sign: "With a departure board"}
+    fields: {level: 4, enables_pax: 1, intro_year: 2000}
+
+  - id: Tram-Brno-Street-Barrel-LED-P
+    sprite: street-barrel-led-p
+    layouts: 8
+    generate: {model: brno_t_street_barrel_led, side: P}
+    name_en: "Brno tram stop, pavement, for tracks in the road, shelter with a half-barrel roof, departure board, right side"
+    name_cs: "Tramvajová zastávka Brno, chodník, pro koleje ve vozovce, přístřešek s půlkruhovou střechou, tabule odjezdů, vpravo"
+    card: {name: "Brno tram stop", place: "Brno", Side: "Right side", Ground: "In the road", Shelter: "Half barrel", Sign: "With a departure board"}
+    fields: {level: 4, enables_pax: 1, intro_year: 2000}
+
+  - id: Tram-Brno-Street-Blue-L
+    sprite: street-blue-l
+    layouts: 8
+    generate: {model: brno_t_street_blue, side: L}
+    name_en: "Brno tram stop, pavement, for tracks in the road, blue shelter with a tilted roof, left side"
+    name_cs: "Tramvajová zastávka Brno, chodník, pro koleje ve vozovce, modrý přístřešek se šikmou střechou, vlevo"
+    card: {name: "Brno tram stop", place: "Brno", Side: "Left side", Ground: "In the road", Shelter: "Blue, tilted roof", Sign: "Post only"}
+    fields: {level: 4, enables_pax: 1, intro_year: 2012}
+
+  - id: Tram-Brno-Street-Blue-P
+    sprite: street-blue-p
+    layouts: 8
+    generate: {model: brno_t_street_blue, side: P}
+    name_en: "Brno tram stop, pavement, for tracks in the road, blue shelter with a tilted roof, right side"
+    name_cs: "Tramvajová zastávka Brno, chodník, pro koleje ve vozovce, modrý přístřešek se šikmou střechou, vpravo"
+    card: {name: "Brno tram stop", place: "Brno", Side: "Right side", Ground: "In the road", Shelter: "Blue, tilted roof", Sign: "Post only"}
+    fields: {level: 4, enables_pax: 1, intro_year: 2012}
+
+  - id: Tram-Brno-Street-Blue-LED-L
+    sprite: street-blue-led-l
+    layouts: 8
+    generate: {model: brno_t_street_blue_led, side: L}
+    name_en: "Brno tram stop, pavement, for tracks in the road, blue shelter with a tilted roof, departure board, left side"
+    name_cs: "Tramvajová zastávka Brno, chodník, pro koleje ve vozovce, modrý přístřešek se šikmou střechou, tabule odjezdů, vlevo"
+    card: {name: "Brno tram stop", place: "Brno", Side: "Left side", Ground: "In the road", Shelter: "Blue, tilted roof", Sign: "With a departure board"}
+    fields: {level: 4, enables_pax: 1, intro_year: 2012}
+
+  - id: Tram-Brno-Street-Blue-LED-P
+    sprite: street-blue-led-p
+    layouts: 8
+    generate: {model: brno_t_street_blue_led, side: P}
+    name_en: "Brno tram stop, pavement, for tracks in the road, blue shelter with a tilted roof, departure board, right side"
+    name_cs: "Tramvajová zastávka Brno, chodník, pro koleje ve vozovce, modrý přístřešek se šikmou střechou, tabule odjezdů, vpravo"
+    card: {name: "Brno tram stop", place: "Brno", Side: "Right side", Ground: "In the road", Shelter: "Blue, tilted roof", Sign: "With a departure board"}
+    fields: {level: 4, enables_pax: 1, intro_year: 2012}
