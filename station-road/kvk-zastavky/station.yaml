@@ -149,28 +149,28 @@ objects:
   - id: Stop-IDOK-LeaningBox-Pink-L
     sprite: mouthpink-l
     layouts: 8
-    generate: {model: kvk_r_mouthpink, side: L}
-    name_en: "Village stop, Karlovarský kraj, pink box leaning out to the road, left side"
-    name_cs: "Zastávka na vsi, Karlovarský kraj, růžová čekárna rozevřená k silnici, vlevo"
-    card: {name: "Village stop, Karlovarský kraj", place: "Karlovarský kraj", Side: "Left side", Ground: "Verge", Shelter: "Leaning box, pink"}
+    generate: {model: kvb_pink, side: L}
+    name_en: "Village stop, Karlovarský kraj, pink concrete box with rounded corners inside, left side"
+    name_cs: "Zastávka na vsi, Karlovarský kraj, růžová betonová čekárna s oblými vnitřními rohy, vlevo"
+    card: {name: "Village stop, Karlovarský kraj", place: "Karlovarský kraj", Side: "Left side", Ground: "Verge", Shelter: "Pink concrete box"}
     fields: {level: 3, enables_pax: 1, intro_year: 1975}
 
   - id: Stop-IDOK-LeaningBox-Pink-P
     sprite: mouthpink-p
     layouts: 8
-    generate: {model: kvk_r_mouthpink, side: P}
-    name_en: "Village stop, Karlovarský kraj, pink box leaning out to the road, right side"
-    name_cs: "Zastávka na vsi, Karlovarský kraj, růžová čekárna rozevřená k silnici, vpravo"
-    card: {name: "Village stop, Karlovarský kraj", place: "Karlovarský kraj", Side: "Right side", Ground: "Verge", Shelter: "Leaning box, pink"}
+    generate: {model: kvb_pink, side: P}
+    name_en: "Village stop, Karlovarský kraj, pink concrete box with rounded corners inside, right side"
+    name_cs: "Zastávka na vsi, Karlovarský kraj, růžová betonová čekárna s oblými vnitřními rohy, vpravo"
+    card: {name: "Village stop, Karlovarský kraj", place: "Karlovarský kraj", Side: "Right side", Ground: "Verge", Shelter: "Pink concrete box"}
     fields: {level: 3, enables_pax: 1, intro_year: 1975}
 
   - id: Stop-IDOK-LeaningBox-Pink-BS
     sprite: mouthpink-bs
     layouts: 8
-    generate: {model: kvk_r_mouthpink_bs, side: L}
-    name_en: "Village stop, Karlovarský kraj, pink box leaning out to the road, both sides"
-    name_cs: "Zastávka na vsi, Karlovarský kraj, růžová čekárna rozevřená k silnici, obě strany"
-    card: {name: "Village stop, Karlovarský kraj", place: "Karlovarský kraj", Side: "Both sides", Ground: "Verge", Shelter: "Leaning box, pink"}
+    generate: {model: kvb_pink_bs, side: L}
+    name_en: "Village stop, Karlovarský kraj, pink concrete box with rounded corners inside, both sides"
+    name_cs: "Zastávka na vsi, Karlovarský kraj, růžová betonová čekárna s oblými vnitřními rohy, obě strany"
+    card: {name: "Village stop, Karlovarský kraj", place: "Karlovarský kraj", Side: "Both sides", Ground: "Verge", Shelter: "Pink concrete box"}
     fields: {level: 3, enables_pax: 1, intro_year: 1975}
 
   - id: Stop-IDOK-LeaningBox-Red-L
@@ -469,3 +469,165 @@ objects:
     name_cs: "Městská zastávka Karlovy Vary, přístřešek se třemi oblouky, odjezdová tabule, obě strany"
     card: {name: "City stop Karlovy Vary", place: "Karlovarský kraj", Side: "Both sides", Ground: "Pavement", Shelter: "Three arches", Sign: "Departure board"}
     fields: {level: 4, enables_pax: 1, intro_year: 2022}
+
+  - id: Stop-FrantiskovyLazne-Sady-L
+    sprite: sady-l
+    layouts: 8
+    generate: {model: kvb_sady, side: L}
+    name_en: "Františkovy Lázně, Sady stop, pavilion with a temple front, left side"
+    name_cs: "Františkovy Lázně, zastávka Sady, pavilon s chrámovým průčelím, vlevo"
+    card: {name: "Františkovy Lázně, Sady stop", place: "Karlovarský kraj", Side: "Left side"}
+    fields: {level: 5, enables_pax: 1, intro_year: 1995}
+
+  - id: Stop-FrantiskovyLazne-Sady-P
+    sprite: sady-p
+    layouts: 8
+    generate: {model: kvb_sady, side: P}
+    name_en: "Františkovy Lázně, Sady stop, pavilion with a temple front, right side"
+    name_cs: "Františkovy Lázně, zastávka Sady, pavilon s chrámovým průčelím, vpravo"
+    card: {name: "Františkovy Lázně, Sady stop", place: "Karlovarský kraj", Side: "Right side"}
+    fields: {level: 5, enables_pax: 1, intro_year: 1995}
+
+  - id: Stop-FrantiskovyLazne-Sady-BS
+    sprite: sady-bs
+    layouts: 8
+    generate: {model: kvb_sady_bs, side: L}
+    name_en: "Františkovy Lázně, Sady stop, pavilion with a temple front, both sides"
+    name_cs: "Františkovy Lázně, zastávka Sady, pavilon s chrámovým průčelím, obě strany"
+    card: {name: "Františkovy Lázně, Sady stop", place: "Karlovarský kraj", Side: "Both sides"}
+    fields: {level: 5, enables_pax: 1, intro_year: 1995}
+
+  - id: Stop-Cheb-Sign-L
+    sprite: chebpost-l
+    layouts: 8
+    generate: {model: kvb_cheb_sign, side: L}
+    name_en: "Cheb town stop, sign only, left side"
+    name_cs: "Městská zastávka Cheb, jen označník, vlevo"
+    card: {name: "Town stop, Cheb", place: "Karlovarský kraj", Side: "Left side", Shelter: "Sign only"}
+    fields: {level: 3, enables_pax: 1, intro_year: 2005}
+
+  - id: Stop-Cheb-Sign-P
+    sprite: chebpost-p
+    layouts: 8
+    generate: {model: kvb_cheb_sign, side: P}
+    name_en: "Cheb town stop, sign only, right side"
+    name_cs: "Městská zastávka Cheb, jen označník, vpravo"
+    card: {name: "Town stop, Cheb", place: "Karlovarský kraj", Side: "Right side", Shelter: "Sign only"}
+    fields: {level: 3, enables_pax: 1, intro_year: 2005}
+
+  - id: Stop-Cheb-Sign-BS
+    sprite: chebpost-bs
+    layouts: 8
+    generate: {model: kvb_cheb_sign_bs, side: L}
+    name_en: "Cheb town stop, sign only, both sides"
+    name_cs: "Městská zastávka Cheb, jen označník, obě strany"
+    card: {name: "Town stop, Cheb", place: "Karlovarský kraj", Side: "Both sides", Shelter: "Sign only"}
+    fields: {level: 3, enables_pax: 1, intro_year: 2005}
+
+  - id: Stop-Cheb-Yellow-L
+    sprite: chebyellow-l
+    layouts: 8
+    generate: {model: kvb_cheb_yellow, side: L}
+    name_en: "Cheb town stop, yellow shelter with three waves, left side"
+    name_cs: "Městská zastávka Cheb, žlutý přístřešek se třemi vlnami, vlevo"
+    card: {name: "Town stop, Cheb", place: "Karlovarský kraj", Side: "Left side", Shelter: "Yellow, three waves"}
+    fields: {level: 4, enables_pax: 1, intro_year: 2005}
+
+  - id: Stop-Cheb-Yellow-P
+    sprite: chebyellow-p
+    layouts: 8
+    generate: {model: kvb_cheb_yellow, side: P}
+    name_en: "Cheb town stop, yellow shelter with three waves, right side"
+    name_cs: "Městská zastávka Cheb, žlutý přístřešek se třemi vlnami, vpravo"
+    card: {name: "Town stop, Cheb", place: "Karlovarský kraj", Side: "Right side", Shelter: "Yellow, three waves"}
+    fields: {level: 4, enables_pax: 1, intro_year: 2005}
+
+  - id: Stop-Cheb-Yellow-BS
+    sprite: chebyellow-bs
+    layouts: 8
+    generate: {model: kvb_cheb_yellow_bs, side: L}
+    name_en: "Cheb town stop, yellow shelter with three waves, both sides"
+    name_cs: "Městská zastávka Cheb, žlutý přístřešek se třemi vlnami, obě strany"
+    card: {name: "Town stop, Cheb", place: "Karlovarský kraj", Side: "Both sides", Shelter: "Yellow, three waves"}
+    fields: {level: 4, enables_pax: 1, intro_year: 2005}
+
+  - id: Stop-MarianskeLazne-Sign-L
+    sprite: mlpost-l
+    layouts: 8
+    generate: {model: kvb_mlazne_sign, side: L}
+    name_en: "Mariánské Lázně town stop, sign only, left side"
+    name_cs: "Městská zastávka Mariánské Lázně, jen označník, vlevo"
+    card: {name: "Town stop, Mariánské Lázně", place: "Karlovarský kraj", Side: "Left side", Shelter: "Sign only"}
+    fields: {level: 3, enables_pax: 1, intro_year: 2005}
+
+  - id: Stop-MarianskeLazne-Sign-P
+    sprite: mlpost-p
+    layouts: 8
+    generate: {model: kvb_mlazne_sign, side: P}
+    name_en: "Mariánské Lázně town stop, sign only, right side"
+    name_cs: "Městská zastávka Mariánské Lázně, jen označník, vpravo"
+    card: {name: "Town stop, Mariánské Lázně", place: "Karlovarský kraj", Side: "Right side", Shelter: "Sign only"}
+    fields: {level: 3, enables_pax: 1, intro_year: 2005}
+
+  - id: Stop-MarianskeLazne-Sign-BS
+    sprite: mlpost-bs
+    layouts: 8
+    generate: {model: kvb_mlazne_sign_bs, side: L}
+    name_en: "Mariánské Lázně town stop, sign only, both sides"
+    name_cs: "Městská zastávka Mariánské Lázně, jen označník, obě strany"
+    card: {name: "Town stop, Mariánské Lázně", place: "Karlovarský kraj", Side: "Both sides", Shelter: "Sign only"}
+    fields: {level: 3, enables_pax: 1, intro_year: 2005}
+
+  - id: Stop-MarianskeLazne-Glass-L
+    sprite: mlglass-l
+    layouts: 8
+    generate: {model: kvb_mlazne_glass, side: L}
+    name_en: "Mariánské Lázně town stop, grey glass shelter, left side"
+    name_cs: "Městská zastávka Mariánské Lázně, šedý prosklený přístřešek, vlevo"
+    card: {name: "Town stop, Mariánské Lázně", place: "Karlovarský kraj", Side: "Left side", Shelter: "Grey glass"}
+    fields: {level: 4, enables_pax: 1, intro_year: 2005}
+
+  - id: Stop-MarianskeLazne-Glass-P
+    sprite: mlglass-p
+    layouts: 8
+    generate: {model: kvb_mlazne_glass, side: P}
+    name_en: "Mariánské Lázně town stop, grey glass shelter, right side"
+    name_cs: "Městská zastávka Mariánské Lázně, šedý prosklený přístřešek, vpravo"
+    card: {name: "Town stop, Mariánské Lázně", place: "Karlovarský kraj", Side: "Right side", Shelter: "Grey glass"}
+    fields: {level: 4, enables_pax: 1, intro_year: 2005}
+
+  - id: Stop-MarianskeLazne-Glass-BS
+    sprite: mlglass-bs
+    layouts: 8
+    generate: {model: kvb_mlazne_glass_bs, side: L}
+    name_en: "Mariánské Lázně town stop, grey glass shelter, both sides"
+    name_cs: "Městská zastávka Mariánské Lázně, šedý prosklený přístřešek, obě strany"
+    card: {name: "Town stop, Mariánské Lázně", place: "Karlovarský kraj", Side: "Both sides", Shelter: "Grey glass"}
+    fields: {level: 4, enables_pax: 1, intro_year: 2005}
+
+  - id: Stop-IDOK-NamePlate-L
+    sprite: nameplate-l
+    layouts: 8
+    generate: {model: kvk_r_nameplate, side: L}
+    name_en: "Village stop, Karlovarský kraj, hipped shingle roof with a name plate, left side"
+    name_cs: "Zastávka na vsi, Karlovarský kraj, šindelová valbová střecha s cedulí, vlevo"
+    card: {name: "Village stop, Karlovarský kraj", place: "Karlovarský kraj", Side: "Left side", Ground: "Verge", Shelter: "Shingle roof, name plate"}
+    fields: {level: 3, enables_pax: 1, intro_year: 1995}
+
+  - id: Stop-IDOK-NamePlate-P
+    sprite: nameplate-p
+    layouts: 8
+    generate: {model: kvk_r_nameplate, side: P}
+    name_en: "Village stop, Karlovarský kraj, hipped shingle roof with a name plate, right side"
+    name_cs: "Zastávka na vsi, Karlovarský kraj, šindelová valbová střecha s cedulí, vpravo"
+    card: {name: "Village stop, Karlovarský kraj", place: "Karlovarský kraj", Side: "Right side", Ground: "Verge", Shelter: "Shingle roof, name plate"}
+    fields: {level: 3, enables_pax: 1, intro_year: 1995}
+
+  - id: Stop-IDOK-NamePlate-BS
+    sprite: nameplate-bs
+    layouts: 8
+    generate: {model: kvk_r_nameplate_bs, side: L}
+    name_en: "Village stop, Karlovarský kraj, hipped shingle roof with a name plate, both sides"
+    name_cs: "Zastávka na vsi, Karlovarský kraj, šindelová valbová střecha s cedulí, obě strany"
+    card: {name: "Village stop, Karlovarský kraj", place: "Karlovarský kraj", Side: "Both sides", Ground: "Verge", Shelter: "Shingle roof, name plate"}
+    fields: {level: 3, enables_pax: 1, intro_year: 1995}

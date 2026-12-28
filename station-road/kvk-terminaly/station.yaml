@@ -1,0 +1,420 @@
+# Terminals and bus stations of the Karlovarský kraj (tools/stoprender/kvk_bus.py), after the list of the Karlovarský timetable session of 28 December 2026
+# (stations_road.md) and the photographs named in the models. -L is the far kerb (north or west of the road), -P the near one, -BS both.
+#
+#   Karlovy Vary, terminál   Umbrella on the island side, Bent on the other
+#   Cheb                     Island in the middle of the yard, Kerb round it
+#   Aš                       As, once As-Clock near the end
+#   Horní Slavkov            five of Kynšperk in a row
+#
+# Sprites are generated: python tools/gen_stops.py station-road/kvk-terminaly [--only SPRITE] [--preview DIR]
+
+group: StationsKVK
+stretch: 1.8
+
+preview_vehicle: {sheet: ../../vehicle-bus/vdv/setra_s_515_le/sprites/icom.png, row: 0, yoff: 0}
+
+objects:
+  - id: Bus-KarlovyVary-Trznice-L
+    sprite: karlovyvary-trznice-l
+    layouts: 8
+    generate: {model: kvb_trznice, side: L}
+    name_en: "Karlovy Vary, bus station, Tržnice, one long flat roof, left side"
+    name_cs: "Karlovy Vary, autobusové nádraží, Tržnice, jedna dlouhá plochá střecha, vlevo"
+    card: {name: "Karlovy Vary bus station", place: "Karlovarský kraj", Side: "Left side", Roof: "Tržnice, flat roof", section: "Bus stations"}
+    fields: {level: 10, enables_pax: 1, intro_year: 2005}
+
+  - id: Bus-KarlovyVary-Trznice-P
+    sprite: karlovyvary-trznice-p
+    layouts: 8
+    generate: {model: kvb_trznice, side: P}
+    name_en: "Karlovy Vary, bus station, Tržnice, one long flat roof, right side"
+    name_cs: "Karlovy Vary, autobusové nádraží, Tržnice, jedna dlouhá plochá střecha, vpravo"
+    card: {name: "Karlovy Vary bus station", place: "Karlovarský kraj", Side: "Right side", Roof: "Tržnice, flat roof", section: "Bus stations"}
+    fields: {level: 10, enables_pax: 1, intro_year: 2005}
+
+  - id: Bus-KarlovyVary-Trznice-BS
+    sprite: karlovyvary-trznice-bs
+    layouts: 8
+    generate: {model: kvb_trznice, side: BS}
+    name_en: "Karlovy Vary, bus station, Tržnice, one long flat roof, both sides"
+    name_cs: "Karlovy Vary, autobusové nádraží, Tržnice, jedna dlouhá plochá střecha, obě strany"
+    card: {name: "Karlovy Vary bus station", place: "Karlovarský kraj", Side: "Both sides", Roof: "Tržnice, flat roof", section: "Bus stations"}
+    fields: {level: 10, enables_pax: 1, intro_year: 2005}
+
+  - id: Bus-KarlovyVary-Umbrella-L
+    sprite: karlovyvary-umbrella-l
+    layouts: 8
+    generate: {model: kvb_umbrella, side: L}
+    name_en: "Karlovy Vary, bus station, terminal, green umbrella shelters, left side"
+    name_cs: "Karlovy Vary, autobusové nádraží, terminál, zelené deštníkové přístřešky, vlevo"
+    card: {name: "Karlovy Vary bus station", place: "Karlovarský kraj", Side: "Left side", Roof: "Terminal, green umbrellas", section: "Bus stations"}
+    fields: {level: 8, enables_pax: 1, intro_year: 1995}
+
+  - id: Bus-KarlovyVary-Umbrella-P
+    sprite: karlovyvary-umbrella-p
+    layouts: 8
+    generate: {model: kvb_umbrella, side: P}
+    name_en: "Karlovy Vary, bus station, terminal, green umbrella shelters, right side"
+    name_cs: "Karlovy Vary, autobusové nádraží, terminál, zelené deštníkové přístřešky, vpravo"
+    card: {name: "Karlovy Vary bus station", place: "Karlovarský kraj", Side: "Right side", Roof: "Terminal, green umbrellas", section: "Bus stations"}
+    fields: {level: 8, enables_pax: 1, intro_year: 1995}
+
+  - id: Bus-KarlovyVary-Umbrella-BS
+    sprite: karlovyvary-umbrella-bs
+    layouts: 8
+    generate: {model: kvb_umbrella, side: BS}
+    name_en: "Karlovy Vary, bus station, terminal, green umbrella shelters, both sides"
+    name_cs: "Karlovy Vary, autobusové nádraží, terminál, zelené deštníkové přístřešky, obě strany"
+    card: {name: "Karlovy Vary bus station", place: "Karlovarský kraj", Side: "Both sides", Roof: "Terminal, green umbrellas", section: "Bus stations"}
+    fields: {level: 8, enables_pax: 1, intro_year: 1995}
+
+  - id: Bus-KarlovyVary-Bent-L
+    sprite: karlovyvary-bent-l
+    layouts: 8
+    generate: {model: kvb_bent, side: L}
+    name_en: "Karlovy Vary, bus station, terminal, long bent shelter, left side"
+    name_cs: "Karlovy Vary, autobusové nádraží, terminál, dlouhý ohnutý přístřešek, vlevo"
+    card: {name: "Karlovy Vary bus station", place: "Karlovarský kraj", Side: "Left side", Roof: "Terminal, bent shelter", section: "Bus stations"}
+    fields: {level: 7, enables_pax: 1, intro_year: 1990}
+
+  - id: Bus-KarlovyVary-Bent-P
+    sprite: karlovyvary-bent-p
+    layouts: 8
+    generate: {model: kvb_bent, side: P}
+    name_en: "Karlovy Vary, bus station, terminal, long bent shelter, right side"
+    name_cs: "Karlovy Vary, autobusové nádraží, terminál, dlouhý ohnutý přístřešek, vpravo"
+    card: {name: "Karlovy Vary bus station", place: "Karlovarský kraj", Side: "Right side", Roof: "Terminal, bent shelter", section: "Bus stations"}
+    fields: {level: 7, enables_pax: 1, intro_year: 1990}
+
+  - id: Bus-KarlovyVary-Bent-BS
+    sprite: karlovyvary-bent-bs
+    layouts: 8
+    generate: {model: kvb_bent, side: BS}
+    name_en: "Karlovy Vary, bus station, terminal, long bent shelter, both sides"
+    name_cs: "Karlovy Vary, autobusové nádraží, terminál, dlouhý ohnutý přístřešek, obě strany"
+    card: {name: "Karlovy Vary bus station", place: "Karlovarský kraj", Side: "Both sides", Roof: "Terminal, bent shelter", section: "Bus stations"}
+    fields: {level: 7, enables_pax: 1, intro_year: 1990}
+
+  - id: Bus-KarlovyVary-HorniNadrazi-L
+    sprite: karlovyvary-horninadrazi-l
+    layouts: 8
+    generate: {model: kvb_horni, side: L}
+    name_en: "Karlovy Vary, bus station, upper railway station, glass roof on slanting fins, left side"
+    name_cs: "Karlovy Vary, autobusové nádraží, Horní nádraží, skleněná střecha na šikmých žebrech, vlevo"
+    card: {name: "Karlovy Vary bus station", place: "Karlovarský kraj", Side: "Left side", Roof: "Upper station, glass roof", section: "Bus stations"}
+    fields: {level: 8, enables_pax: 1, intro_year: 2017}
+
+  - id: Bus-KarlovyVary-HorniNadrazi-P
+    sprite: karlovyvary-horninadrazi-p
+    layouts: 8
+    generate: {model: kvb_horni, side: P}
+    name_en: "Karlovy Vary, bus station, upper railway station, glass roof on slanting fins, right side"
+    name_cs: "Karlovy Vary, autobusové nádraží, Horní nádraží, skleněná střecha na šikmých žebrech, vpravo"
+    card: {name: "Karlovy Vary bus station", place: "Karlovarský kraj", Side: "Right side", Roof: "Upper station, glass roof", section: "Bus stations"}
+    fields: {level: 8, enables_pax: 1, intro_year: 2017}
+
+  - id: Bus-KarlovyVary-HorniNadrazi-BS
+    sprite: karlovyvary-horninadrazi-bs
+    layouts: 8
+    generate: {model: kvb_horni, side: BS}
+    name_en: "Karlovy Vary, bus station, upper railway station, glass roof on slanting fins, both sides"
+    name_cs: "Karlovy Vary, autobusové nádraží, Horní nádraží, skleněná střecha na šikmých žebrech, obě strany"
+    card: {name: "Karlovy Vary bus station", place: "Karlovarský kraj", Side: "Both sides", Roof: "Upper station, glass roof", section: "Bus stations"}
+    fields: {level: 8, enables_pax: 1, intro_year: 2017}
+
+  - id: Bus-Cheb-Kerb-L
+    sprite: cheb-kerb-l
+    layouts: 8
+    generate: {model: kvb_cheb, side: L}
+    name_en: "Cheb, bus station, outer kerb, blue glass on concrete pillars, left side"
+    name_cs: "Cheb, autobusové nádraží, vnější hrana, modré sklo na betonových pilířích, vlevo"
+    card: {name: "Cheb bus station", place: "Karlovarský kraj", Side: "Left side", Roof: "Outer kerb, blue glass", section: "Bus stations"}
+    fields: {level: 9, enables_pax: 1, intro_year: 2012}
+
+  - id: Bus-Cheb-Kerb-P
+    sprite: cheb-kerb-p
+    layouts: 8
+    generate: {model: kvb_cheb, side: P}
+    name_en: "Cheb, bus station, outer kerb, blue glass on concrete pillars, right side"
+    name_cs: "Cheb, autobusové nádraží, vnější hrana, modré sklo na betonových pilířích, vpravo"
+    card: {name: "Cheb bus station", place: "Karlovarský kraj", Side: "Right side", Roof: "Outer kerb, blue glass", section: "Bus stations"}
+    fields: {level: 9, enables_pax: 1, intro_year: 2012}
+
+  - id: Bus-Cheb-Kerb-BS
+    sprite: cheb-kerb-bs
+    layouts: 8
+    generate: {model: kvb_cheb, side: BS}
+    name_en: "Cheb, bus station, outer kerb, blue glass on concrete pillars, both sides"
+    name_cs: "Cheb, autobusové nádraží, vnější hrana, modré sklo na betonových pilířích, obě strany"
+    card: {name: "Cheb bus station", place: "Karlovarský kraj", Side: "Both sides", Roof: "Outer kerb, blue glass", section: "Bus stations"}
+    fields: {level: 9, enables_pax: 1, intro_year: 2012}
+
+  - id: Bus-Cheb-Island-L
+    sprite: cheb-island-l
+    layouts: 8
+    generate: {model: kvb_cheb_island, side: L}
+    name_en: "Cheb, bus station, island with the red spikes, left side"
+    name_cs: "Cheb, autobusové nádraží, ostrov s červenými hroty, vlevo"
+    card: {name: "Cheb bus station", place: "Karlovarský kraj", Side: "Left side", Roof: "Island, red spikes", section: "Bus stations"}
+    fields: {level: 10, enables_pax: 1, intro_year: 2012}
+
+  - id: Bus-Cheb-Island-P
+    sprite: cheb-island-p
+    layouts: 8
+    generate: {model: kvb_cheb_island, side: P}
+    name_en: "Cheb, bus station, island with the red spikes, right side"
+    name_cs: "Cheb, autobusové nádraží, ostrov s červenými hroty, vpravo"
+    card: {name: "Cheb bus station", place: "Karlovarský kraj", Side: "Right side", Roof: "Island, red spikes", section: "Bus stations"}
+    fields: {level: 10, enables_pax: 1, intro_year: 2012}
+
+  - id: Bus-Cheb-Island-BS
+    sprite: cheb-island-bs
+    layouts: 8
+    generate: {model: kvb_cheb_island, side: BS}
+    name_en: "Cheb, bus station, island with the red spikes, both sides"
+    name_cs: "Cheb, autobusové nádraží, ostrov s červenými hroty, obě strany"
+    card: {name: "Cheb bus station", place: "Karlovarský kraj", Side: "Both sides", Roof: "Island, red spikes", section: "Bus stations"}
+    fields: {level: 10, enables_pax: 1, intro_year: 2012}
+
+  - id: Bus-Sokolov-L
+    sprite: sokolov-l
+    layouts: 8
+    generate: {model: kvb_sokolov, side: L}
+    name_en: "Sokolov, bus station, thin glass roof, left side"
+    name_cs: "Sokolov, autobusové nádraží, tenká skleněná střecha, vlevo"
+    card: {name: "Sokolov bus station", place: "Karlovarský kraj", Side: "Left side", section: "Bus stations"}
+    fields: {level: 8, enables_pax: 1, intro_year: 2011}
+
+  - id: Bus-Sokolov-P
+    sprite: sokolov-p
+    layouts: 8
+    generate: {model: kvb_sokolov, side: P}
+    name_en: "Sokolov, bus station, thin glass roof, right side"
+    name_cs: "Sokolov, autobusové nádraží, tenká skleněná střecha, vpravo"
+    card: {name: "Sokolov bus station", place: "Karlovarský kraj", Side: "Right side", section: "Bus stations"}
+    fields: {level: 8, enables_pax: 1, intro_year: 2011}
+
+  - id: Bus-Sokolov-BS
+    sprite: sokolov-bs
+    layouts: 8
+    generate: {model: kvb_sokolov, side: BS}
+    name_en: "Sokolov, bus station, thin glass roof, both sides"
+    name_cs: "Sokolov, autobusové nádraží, tenká skleněná střecha, obě strany"
+    card: {name: "Sokolov bus station", place: "Karlovarský kraj", Side: "Both sides", section: "Bus stations"}
+    fields: {level: 8, enables_pax: 1, intro_year: 2011}
+
+  - id: Bus-MarianskeLazne-L
+    sprite: marianskelazne-l
+    layouts: 8
+    generate: {model: kvb_lazne, side: L}
+    name_en: "Mariánské Lázně, bus station, white roof in waves, left side"
+    name_cs: "Mariánské Lázně, autobusové nádraží, bílá zvlněná střecha, vlevo"
+    card: {name: "Mariánské Lázně bus station", place: "Karlovarský kraj", Side: "Left side", section: "Bus stations"}
+    fields: {level: 8, enables_pax: 1, intro_year: 2012}
+
+  - id: Bus-MarianskeLazne-P
+    sprite: marianskelazne-p
+    layouts: 8
+    generate: {model: kvb_lazne, side: P}
+    name_en: "Mariánské Lázně, bus station, white roof in waves, right side"
+    name_cs: "Mariánské Lázně, autobusové nádraží, bílá zvlněná střecha, vpravo"
+    card: {name: "Mariánské Lázně bus station", place: "Karlovarský kraj", Side: "Right side", section: "Bus stations"}
+    fields: {level: 8, enables_pax: 1, intro_year: 2012}
+
+  - id: Bus-MarianskeLazne-BS
+    sprite: marianskelazne-bs
+    layouts: 8
+    generate: {model: kvb_lazne, side: BS}
+    name_en: "Mariánské Lázně, bus station, white roof in waves, both sides"
+    name_cs: "Mariánské Lázně, autobusové nádraží, bílá zvlněná střecha, obě strany"
+    card: {name: "Mariánské Lázně bus station", place: "Karlovarský kraj", Side: "Both sides", section: "Bus stations"}
+    fields: {level: 8, enables_pax: 1, intro_year: 2012}
+
+  - id: Bus-As-L
+    sprite: as-l
+    layouts: 8
+    generate: {model: kvb_as, side: L}
+    name_en: "Aš, bus station, long thin roof, left side"
+    name_cs: "Aš, autobusové nádraží, dlouhá tenká střecha, vlevo"
+    card: {name: "Aš bus station", place: "Karlovarský kraj", Side: "Left side", Roof: "Long thin roof", section: "Bus stations"}
+    fields: {level: 8, enables_pax: 1, intro_year: 2024}
+
+  - id: Bus-As-P
+    sprite: as-p
+    layouts: 8
+    generate: {model: kvb_as, side: P}
+    name_en: "Aš, bus station, long thin roof, right side"
+    name_cs: "Aš, autobusové nádraží, dlouhá tenká střecha, vpravo"
+    card: {name: "Aš bus station", place: "Karlovarský kraj", Side: "Right side", Roof: "Long thin roof", section: "Bus stations"}
+    fields: {level: 8, enables_pax: 1, intro_year: 2024}
+
+  - id: Bus-As-BS
+    sprite: as-bs
+    layouts: 8
+    generate: {model: kvb_as, side: BS}
+    name_en: "Aš, bus station, long thin roof, both sides"
+    name_cs: "Aš, autobusové nádraží, dlouhá tenká střecha, obě strany"
+    card: {name: "Aš bus station", place: "Karlovarský kraj", Side: "Both sides", Roof: "Long thin roof", section: "Bus stations"}
+    fields: {level: 8, enables_pax: 1, intro_year: 2024}
+
+  - id: Bus-As-Clock-L
+    sprite: as-clock-l
+    layouts: 8
+    generate: {model: kvb_as_clock, side: L}
+    name_en: "Aš, bus station, roof with the clock tower, left side"
+    name_cs: "Aš, autobusové nádraží, střecha s hodinovou věží, vlevo"
+    card: {name: "Aš bus station", place: "Karlovarský kraj", Side: "Left side", Roof: "Roof with the clock tower", section: "Bus stations"}
+    fields: {level: 9, enables_pax: 1, intro_year: 2024}
+
+  - id: Bus-As-Clock-P
+    sprite: as-clock-p
+    layouts: 8
+    generate: {model: kvb_as_clock, side: P}
+    name_en: "Aš, bus station, roof with the clock tower, right side"
+    name_cs: "Aš, autobusové nádraží, střecha s hodinovou věží, vpravo"
+    card: {name: "Aš bus station", place: "Karlovarský kraj", Side: "Right side", Roof: "Roof with the clock tower", section: "Bus stations"}
+    fields: {level: 9, enables_pax: 1, intro_year: 2024}
+
+  - id: Bus-As-Clock-BS
+    sprite: as-clock-bs
+    layouts: 8
+    generate: {model: kvb_as_clock, side: BS}
+    name_en: "Aš, bus station, roof with the clock tower, both sides"
+    name_cs: "Aš, autobusové nádraží, střecha s hodinovou věží, obě strany"
+    card: {name: "Aš bus station", place: "Karlovarský kraj", Side: "Both sides", Roof: "Roof with the clock tower", section: "Bus stations"}
+    fields: {level: 9, enables_pax: 1, intro_year: 2024}
+
+  - id: Bus-Kynsperk-L
+    sprite: kynsperk-l
+    layouts: 8
+    generate: {model: kvb_kynsperk, side: L}
+    name_en: "Kynšperk nad Ohří, bus station, milky roof on timber beams, left side"
+    name_cs: "Kynšperk nad Ohří, autobusové nádraží, mléčná střecha na dřevěných nosnících, vlevo"
+    card: {name: "Kynšperk nad Ohří bus station", place: "Karlovarský kraj", Side: "Left side", section: "Bus stations"}
+    fields: {level: 7, enables_pax: 1, intro_year: 2010}
+
+  - id: Bus-Kynsperk-P
+    sprite: kynsperk-p
+    layouts: 8
+    generate: {model: kvb_kynsperk, side: P}
+    name_en: "Kynšperk nad Ohří, bus station, milky roof on timber beams, right side"
+    name_cs: "Kynšperk nad Ohří, autobusové nádraží, mléčná střecha na dřevěných nosnících, vpravo"
+    card: {name: "Kynšperk nad Ohří bus station", place: "Karlovarský kraj", Side: "Right side", section: "Bus stations"}
+    fields: {level: 7, enables_pax: 1, intro_year: 2010}
+
+  - id: Bus-Kynsperk-BS
+    sprite: kynsperk-bs
+    layouts: 8
+    generate: {model: kvb_kynsperk, side: BS}
+    name_en: "Kynšperk nad Ohří, bus station, milky roof on timber beams, both sides"
+    name_cs: "Kynšperk nad Ohří, autobusové nádraží, mléčná střecha na dřevěných nosnících, obě strany"
+    card: {name: "Kynšperk nad Ohří bus station", place: "Karlovarský kraj", Side: "Both sides", section: "Bus stations"}
+    fields: {level: 7, enables_pax: 1, intro_year: 2010}
+
+  - id: Bus-Habartov-L
+    sprite: habartov-l
+    layouts: 8
+    generate: {model: kvb_habartov, side: L}
+    name_en: "Habartov, bus station, folded roof on rust-red posts, left side"
+    name_cs: "Habartov, autobusové nádraží, lomená střecha na rezavých sloupcích, vlevo"
+    card: {name: "Habartov bus station", place: "Karlovarský kraj", Side: "Left side", section: "Bus stations"}
+    fields: {level: 6, enables_pax: 1, intro_year: 1980}
+
+  - id: Bus-Habartov-P
+    sprite: habartov-p
+    layouts: 8
+    generate: {model: kvb_habartov, side: P}
+    name_en: "Habartov, bus station, folded roof on rust-red posts, right side"
+    name_cs: "Habartov, autobusové nádraží, lomená střecha na rezavých sloupcích, vpravo"
+    card: {name: "Habartov bus station", place: "Karlovarský kraj", Side: "Right side", section: "Bus stations"}
+    fields: {level: 6, enables_pax: 1, intro_year: 1980}
+
+  - id: Bus-Habartov-BS
+    sprite: habartov-bs
+    layouts: 8
+    generate: {model: kvb_habartov, side: BS}
+    name_en: "Habartov, bus station, folded roof on rust-red posts, both sides"
+    name_cs: "Habartov, autobusové nádraží, lomená střecha na rezavých sloupcích, obě strany"
+    card: {name: "Habartov bus station", place: "Karlovarský kraj", Side: "Both sides", section: "Bus stations"}
+    fields: {level: 6, enables_pax: 1, intro_year: 1980}
+
+  - id: Bus-Touzim-L
+    sprite: touzim-l
+    layouts: 8
+    generate: {model: kvb_touzim, side: L}
+    name_en: "Toužim, bus station, huts and red-white railings, left side"
+    name_cs: "Toužim, autobusové nádraží, boudy a červenobílé zábradlí, vlevo"
+    card: {name: "Toužim bus station", place: "Karlovarský kraj", Side: "Left side", section: "Bus stations"}
+    fields: {level: 5, enables_pax: 1, intro_year: 1975}
+
+  - id: Bus-Touzim-P
+    sprite: touzim-p
+    layouts: 8
+    generate: {model: kvb_touzim, side: P}
+    name_en: "Toužim, bus station, huts and red-white railings, right side"
+    name_cs: "Toužim, autobusové nádraží, boudy a červenobílé zábradlí, vpravo"
+    card: {name: "Toužim bus station", place: "Karlovarský kraj", Side: "Right side", section: "Bus stations"}
+    fields: {level: 5, enables_pax: 1, intro_year: 1975}
+
+  - id: Bus-Touzim-BS
+    sprite: touzim-bs
+    layouts: 8
+    generate: {model: kvb_touzim, side: BS}
+    name_en: "Toužim, bus station, huts and red-white railings, both sides"
+    name_cs: "Toužim, autobusové nádraží, boudy a červenobílé zábradlí, obě strany"
+    card: {name: "Toužim bus station", place: "Karlovarský kraj", Side: "Both sides", section: "Bus stations"}
+    fields: {level: 5, enables_pax: 1, intro_year: 1975}
+
+  - id: Bus-Kraslice-L
+    sprite: kraslice-l
+    layouts: 8
+    generate: {model: kvb_kraslice, side: L}
+    name_en: "Kraslice, bus station, setts and railings, no roof, left side"
+    name_cs: "Kraslice, autobusové nádraží, dlažba a zábradlí, bez střechy, vlevo"
+    card: {name: "Kraslice bus station", place: "Karlovarský kraj", Side: "Left side", section: "Bus stations"}
+    fields: {level: 5, enables_pax: 1, intro_year: 1975}
+
+  - id: Bus-Kraslice-P
+    sprite: kraslice-p
+    layouts: 8
+    generate: {model: kvb_kraslice, side: P}
+    name_en: "Kraslice, bus station, setts and railings, no roof, right side"
+    name_cs: "Kraslice, autobusové nádraží, dlažba a zábradlí, bez střechy, vpravo"
+    card: {name: "Kraslice bus station", place: "Karlovarský kraj", Side: "Right side", section: "Bus stations"}
+    fields: {level: 5, enables_pax: 1, intro_year: 1975}
+
+  - id: Bus-Kraslice-BS
+    sprite: kraslice-bs
+    layouts: 8
+    generate: {model: kvb_kraslice, side: BS}
+    name_en: "Kraslice, bus station, setts and railings, no roof, both sides"
+    name_cs: "Kraslice, autobusové nádraží, dlažba a zábradlí, bez střechy, obě strany"
+    card: {name: "Kraslice bus station", place: "Karlovarský kraj", Side: "Both sides", section: "Bus stations"}
+    fields: {level: 5, enables_pax: 1, intro_year: 1975}
+
+  - id: Bus-Nejdek-L
+    sprite: nejdek-l
+    layouts: 8
+    generate: {model: kvb_nejdek, side: L}
+    name_en: "Nejdek, bus station, dark red shelters with white arches, left side"
+    name_cs: "Nejdek, autobusové nádraží, tmavočervené přístřešky s bílými oblouky, vlevo"
+    card: {name: "Nejdek bus station", place: "Karlovarský kraj", Side: "Left side", section: "Bus stations"}
+    fields: {level: 6, enables_pax: 1, intro_year: 2005}
+
+  - id: Bus-Nejdek-P
+    sprite: nejdek-p
+    layouts: 8
+    generate: {model: kvb_nejdek, side: P}
+    name_en: "Nejdek, bus station, dark red shelters with white arches, right side"
+    name_cs: "Nejdek, autobusové nádraží, tmavočervené přístřešky s bílými oblouky, vpravo"
+    card: {name: "Nejdek bus station", place: "Karlovarský kraj", Side: "Right side", section: "Bus stations"}
+    fields: {level: 6, enables_pax: 1, intro_year: 2005}
+
+  - id: Bus-Nejdek-BS
+    sprite: nejdek-bs
+    layouts: 8
+    generate: {model: kvb_nejdek_bs, side: L}
+    name_en: "Nejdek, bus station, dark red shelters with white arches, both sides"
+    name_cs: "Nejdek, autobusové nádraží, tmavočervené přístřešky s bílými oblouky, obě strany"
+    card: {name: "Nejdek bus station", place: "Karlovarský kraj", Side: "Both sides", section: "Bus stations"}
+    fields: {level: 6, enables_pax: 1, intro_year: 2005}

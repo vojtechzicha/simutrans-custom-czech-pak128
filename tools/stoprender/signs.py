@@ -249,6 +249,13 @@ SIGNS = {
 # Stráž pod Ralskem, a white plate with the big dark blue letter of the canopy on a bright blue post (photos Stráž pod Ralskem, autobusové nádraží (1) and (2))
 for _l, _r in (("a", ["WWNNNNWW", "WNNWWNNW", "WNNWWNNW", "WNNNNNNW", "WNNWWNNW", "WNNWWNNW"]), ("b", ["WNNNNNWW", "WNNWWNNW", "WNNNNNWW", "WNNWWNNW", "WNNWWNNW", "WNNNNNWW"])):
     SIGNS[f"letter_{_l}"] = Drawing(["WWWWWWWW", *_r, "WWWWWWWW", "WLLLWLLW", "WWWWWWWW"], n_("...bb...", 12), foot="...bb...")
+# Karlovarský kraj. Cheb: the blue square, under it the narrow dark green name plate, the lines and a small case on one tube (photo MHD CHEB 4). Mariánské Lázně: two deep blue legs, the trolleybus on the square, the name and the lines in white squares, tariff and timetable (photo Mariánské Lázně, zastávka
+# Úšovická křižovatka). Karlovy Vary, terminál: a white plate with the big number on two grey posts (photo Karlovy Vary, terminál (03)). Sokolov: two tubes with a red display, the blue square with the number and a case (photo Sokolov u Terminálu). Cheb's stands: a tall dark blue plate
+SIGNS["cheb"] = Drawing(["BBBBBBBB", "BWWWWWWB", "BWKKKKWB", "BWKKKKWB", "BWWWWWWB", "BBBBBBBB", "...PP...", ".eeeeee.", ".eWWeWe.", ".eeeeee."], ["WWWWWWWW", "WLLWLLWW", "WWWWWWWW", "WLWLLWLW", "WWWWWWWW"] + n_("...Pp...", 9), n_("SSSSSSSS", 5) + n_("...Pp...", 9))
+SIGNS["mlazne"] = Drawing(["CCCCCCCC", "CWWKWWWC", "CWKKKKWC", "CWKKKKWC", "CWWWWWWC", "CCCCCCCC", "CWWCWWWC", "CCCCCCCC", "CWCWCWCC", "CCCCCCCC"], ["CWWWWWWC", "CLLLWLLC", "CWWWWWWC", "CLLWLLWC", "CWWWWWWC", "CCCCCCCC", "CLWLLWLC", "CLWLLWLC", "CCCCCCCC"] + n_("C......C", 6), n_("CSSSSSSC", 8) + ["CCCCCCCC"] + n_("C......C", 6), foot="C......C")
+SIGNS["kv_number"] = Drawing(["WWWWWWWW", "OOWWWWbb", "WWWKKWWW", "WWWWKWWW", "WWWWKWWW", "WWWWKWWW", "WWWKKKWW", "WWWWWWWW"], [".PSSSSP.", ".PWWWWP.", ".PWLLWP.", ".PWWWWP.", ".PSSSSP."] + n_(".P....P.", 9), foot=".P....P.")
+SIGNS["sokolov"] = Drawing(["SSSSSSSS", "DRRDRRRD", "DDDDDDDD", "DRRRDRRD", ".P....P.", "PBBBBBBP", "PBWWWWBP", "PBWBWWBP", "PBWBWWBP", "PBWWWWBP", "PBBBBBBP", "PWLLWLWP", ".PSSSSP.", ".PWWWWP.", ".PWLLWP.", ".PSSSSP."], n_(".P....P.", 9), foot=".P....P.")
+SIGNS["cheb_stand"] = Drawing([".NNNNNN.", ".NWWNNN.", ".NWNWNN.", ".NWWNNN.", ".NWNWWN.", ".NWWNWN.", ".NNNNNN.", ".NNNNNN.", ".NLLLLN.", ".NNNNNN."], n_("...pp...", 12), foot="...pp...")
 _v = SIGNS["arch"]
 SIGNS["arch_green"] = Drawing(*[[r.replace("P", "E").replace("p", "e") for r in q] for q in (_v.up, _v.low, _v.back)], disc=_v.disc, post=_v.post, short=[r.replace("P", "E").replace("p", "e") for r in _v.short])
 _v = SIGNS["vdv"]

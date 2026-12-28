@@ -92,7 +92,7 @@ def arches(tile):
 
 
 KINDS = {"timber": (cabin, "verge"), "darktimber": (tinted(cabin, {(164, 88, 48): (92, 62, 50), (122, 72, 42): (74, 50, 40)}), "verge"), "mouth": (mouth, "verge"), "mouthpink": (tinted(mouth, {(238, 236, 228): (222, 168, 164)}), "verge"),
-         "mouthred": (tinted(mouth, {(238, 236, 228): (152, 58, 52)}), "verge"), "hut": (white_hut, "verge"), "glass": (tinted(dark_glass, {DARK_GREEN: GREY}), "paving"), "greenglass": (dark_glass, "paving"),
+         "mouthred": (tinted(mouth, {(238, 236, 228): (152, 58, 52)}), "verge"), "hut": (white_hut, "verge"), "nameplate": SHELTERS["nameplate"], "glass": (tinted(dark_glass, {DARK_GREEN: GREY}), "paving"), "greenglass": (dark_glass, "paving"),
          "darkglass": (tinted(dark_glass, {DARK_GREEN: ANTHRACITE}), "paving"), "curved": (tinted(curved, {TURQUOISE: BOTTLE}), "paving"), "yellow": (waves, "paving")}
 MODELS = {}
 for _x in (False, True):
