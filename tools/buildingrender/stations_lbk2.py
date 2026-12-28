@@ -452,7 +452,63 @@ def rising_hut(wall, roof, edge):
     return model
 
 
-MODELS = {"lbk_korenov_middle": korenov_middle, "lbk_korenov_wing": korenov_wing, "lbk_harrachov": harrachov, "lbk_martinice": martinice, "lbk_hodkovice": hodkovice, "lbk_clipped_cream": clipped_veranda((240, 232, 206), (224, 186, 92), (176, 178, 176)), "lbk_clipped_white": clipped_veranda((240, 240, 232), (226, 192, 104), (166, 72, 60)),
+# ------------------------------------------------------------ bus stations
+def jilemnice_hall(rot, snow):
+    """Jilemnice, the hall of the bus station: long, low, yellow-beige with a flat dark roof and a higher glazed middle with the town's name (photos Jilemnice Autobusove nadrazi, 2025; Jilemnice Ke Stadionu, 2019)"""
+    W, y0, y1, H = (222, 200, 150), 0.34, 0.70, m(3.4)
+    D = (98, 86, 80)
+    S = block(rot, snow, 0.0, 1.0, y0, y1, H, W, None, trim=(240, 234, 216), floors=((m(1.1), m(2.5)),), xs=(0.07, 0.17, 0.27, 0.73, 0.83, 0.93), w=0.070, nside=2, shape=None, socle=(160, 150, 136), socle_z=m(0.5), **KW)
+    S += [rot.solid(box(-0.01, 1.01, y0 - 0.05, y1 + 0.05, H, H + m(0.45)), mat=lambda ctx: np.where((ctx.n[:, 2] > 0.5)[:, None], flat((124, 118, 114), 6)(ctx), np.array(D, float)), snow=True)]
+
+    def mid(ctx):
+        out = flat((232, 218, 180), 4)(ctx)
+        g = (np.abs(ctx.n[:, 1]) > 0.7) & (np.abs(ctx.x - 0.5) < 0.13) & (ctx.z < m(4.0)) & (np.mod(ctx.x - 0.37, 0.052) > 0.008)
+        return paint(out, g, PANE)
+    S += [rot.solid(box(0.35, 0.65, y0 - 0.02, y1 + 0.02, 0, m(5.2)), mat=mid), rot.solid(box(0.335, 0.665, y0 - 0.04, y1 + 0.04, m(5.2), m(5.5)), (206, 200, 186), snow=True)]
+    for y, d in ((y1 + 0.022, 1), (y0 - 0.022, -1)):
+        S.append(letters(rot, 0.40, 0.60, y + d * 0.004, m(4.2), m(4.95), (40, 110, 84), pitch=0.022))
+    return S + apron(rot, 0.5, 0.5, STREET, TRACK)
+
+
+def jablonec_house(rot, snow):
+    """Jablonec nad Nisou, the cream house at the edge of the old bus station: three floors, flat roof, one end rounded, a small porch and the departure display over it (photo AN Jablonec nad Nisou, budova, 2013)"""
+    W, y0, y1, H, x0, x1, r = (224, 200, 160), 0.32, 0.72, m(9.4), 0.06, 0.94, 0.17
+
+    def plan(p, g=0.0):
+        x, y = p[0] / TW, p[1] / TW
+        qx, qy = np.maximum(x0 + r - x, 0), np.maximum(y - (y1 - r), 0)
+        d = np.maximum(np.maximum(x0 - x, x - x1), np.maximum(y0 - y, y - y1))
+        return (np.where((x < x0 + r) & (y > y1 - r), np.hypot(qx, qy) - r, d) - g) * TW
+
+    def w(ctx):
+        out = flat(W, 4)(ctx)
+        s = np.abs(ctx.n[:, 2]) < 0.5
+        u = np.where(np.abs(ctx.n[:, 1]) > 0.45, ctx.x, ctx.y)
+        for z0, z1 in ((m(0.9), m(1.9)), (m(3.4), m(5.2)), (m(6.4), m(8.2))):
+            g = s & (ctx.z > z0) & (ctx.z < z1) & (np.abs(np.mod(u - 0.04, 0.095) - 0.0475) < 0.026)
+            out = paint(paint(out, g, (246, 246, 240)), g & (np.abs(np.mod(u - 0.04, 0.095) - 0.0475) < 0.021) & (ctx.z > z0 + 0.5) & (ctx.z < z1 - 0.5), PANE)
+        return paint(out, s & (np.abs(ctx.z - m(9.1)) < 0.6), (140, 104, 84))
+    S = [rot.solid(lambda p: np.maximum(plan(p), np.maximum(-p[2] / ZW, p[2] / ZW - H) * ZW), mat=w), rot.solid(lambda p: np.maximum(plan(p, 0.012), np.maximum(H - p[2] / ZW, p[2] / ZW - H - m(0.35)) * ZW), mat=lambda ctx: np.where((ctx.n[:, 2] > 0.5)[:, None], flat((140, 136, 130), 6)(ctx), np.array((126, 96, 80), float)), snow=True)]
+    S += [rot.solid(box(0.52, 0.62, y1, y1 + 0.05, 0, m(2.7)), mat=lambda ctx: paint(flat((236, 212, 186), 4)(ctx), (ctx.n[:, 1] > 0.7) & (np.abs(ctx.x - 0.57) < 0.026) & (ctx.z < m(2.2)), PANE)), rot.solid(box(0.51, 0.63, y1, y1 + 0.06, m(2.7), m(2.95)), (150, 146, 140), snow=True)]
+    S += [rot.solid(box(0.51, 0.63, y1 + 0.002, y1 + 0.016, m(5.3), m(6.3)), mat=lambda ctx: paint(np.tile(np.array((34, 36, 38), float), (ctx.z.size, 1)), (np.mod(ctx.z, 1.2) < 0.5) & (np.mod(ctx.x, 0.016) < 0.009) & (np.abs(ctx.x - 0.57) < 0.05), (236, 170, 60)))]
+    return S + apron(rot, 0.5, 0.5, STREET, STREET)
+
+
+def lomnice_kiosk(rot, snow):
+    """Lomnice nad Popelkou: the low white-grey house of the bus station with a dark red edge under its flat roof and shop windows (photo Lomnice nad Popelkou, autobusové nádraží, budova, 2013)"""
+    W, y0, y1, H = (222, 218, 208), 0.36, 0.70, m(3.4)
+
+    def w(ctx):
+        out = flat(W, 5)(ctx)
+        f = np.abs(ctx.n[:, 1]) > 0.7
+        g = f & (ctx.z > m(1.0)) & (ctx.z < m(2.7)) & ((np.abs(ctx.x - 0.36) < 0.070) | (np.abs(ctx.x - 0.74) < 0.070) | (np.abs(ctx.x - 0.88) < 0.030)) & (np.mod(ctx.x, 0.046) > 0.006)
+        out = paint(paint(out, g, PANE), f & (np.abs(ctx.x - 0.55) < 0.050) & (ctx.z < m(2.7)) & (np.abs(ctx.x - 0.55) > 0.004), (62, 60, 62))
+        return paint(out, (np.abs(ctx.n[:, 2]) < 0.5) & (ctx.z < m(0.4)), (168, 162, 152))
+    S = [rot.solid(box(0.08, 0.94, y0, y1, 0, H), mat=w), rot.solid(box(0.06, 0.96, y0 - 0.04, y1 + 0.04, H, H + m(0.25)), (152, 48, 46), snow=True), rot.solid(box(0.08, 0.94, y0 - 0.01, y1 + 0.01, H + m(0.25), H + m(1.0)), (196, 192, 184)), flat_roof(rot, 0.08, 0.94, y0 - 0.01, y1 + 0.01, H + m(1.0) - 0.5, (140, 136, 130))]
+    return S + apron(rot, 0.5, 0.5, STREET, STREET)
+
+
+MODELS = {"lbk_jilemnice_an": jilemnice_hall, "lbk_jablonec_an": jablonec_house, "lbk_lomnice_an": lomnice_kiosk, "lbk_korenov_middle": korenov_middle, "lbk_korenov_wing": korenov_wing, "lbk_harrachov": harrachov, "lbk_martinice": martinice, "lbk_hodkovice": hodkovice, "lbk_clipped_cream": clipped_veranda((240, 232, 206), (224, 186, 92), (176, 178, 176)), "lbk_clipped_white": clipped_veranda((240, 240, 232), (226, 192, 104), (166, 72, 60)),
           "lbk_clipped_plain": clipped_veranda((236, 224, 192), (214, 198, 160), (172, 132, 112), False), "lbk_rokytnice": rokytnice, "lbk_raspenava": raspenava, "lbk_arches_cream": yellow_arches((242, 234, 206), (226, 168, 72), (132, 80, 62)), "lbk_arches_yellow": yellow_arches((236, 214, 126), (244, 244, 238), (120, 78, 64)), "lbk_zahradky": zahradky,
           "lbk_smrzovka_dolni": timber_veranda(True, (176, 72, 58), (138, 66, 48), False), "lbk_straz": timber_veranda(False, (128, 126, 124), (176, 124, 78), True), "lbk_svor": svor, "lbk_skalice": skalice, "lbk_jilemnice": jilemnice, "lbk_josefuv_dul": josefuv_dul,
           "lbk_strips_white": strip_house((238, 234, 222), (142, 52, 50), (98, 82, 80), (92, 48, 46), ((186, 44, 46), (0.42, 0.52)), True), "lbk_strips_white_plain": strip_house((222, 218, 206), (142, 60, 54), (104, 92, 88), (92, 54, 48), None, True), "lbk_mnisek": strip_house((236, 176, 88), (176, 84, 56), (118, 122, 126), (104, 74, 56), ((150, 44, 42), (0.68, 0.90)), True),

@@ -799,7 +799,7 @@ More station houses (nos. 9, 13-16, 18-20): Tanvald (two halves), Železný Brod
 
 **The smaller stations** (nos. 21-51, `tools/buildingrender/stations_lbk2.py`, none on the owner's map yet): Kořenov (Wing, Middle, Wing), the island building of Liberec (`Building-Liberec-Island`, `-Island-Middle` between two of them), Harrachov, Martinice, Hodkovice, Rokytnice, Raspenava, Zahrádky, Smržovka dolní nádraží, Stráž nad Nisou, Svor, Skalice, Jilemnice, Josefův Důl, Mníšek, Nové Město pod Smrkem, Sychrov, Jesenný, Desná, Rychnov. In the ordinary stations: `House-RedArches-<Cream|Yellow>` (Blíževedly, Stvolínky), `House-ClippedVeranda-<Cream|White>` and `House-ClippedMiddle-Cream` (Martinice - Rokytnice), `House-RedStrips-<White|OffWhite>` (Višňová, Černousy), `House-RisingRoof-<White|Grey>` (Syřenov, Sedlejovice), `Platform-Ribbed-Logs` (Harrachov) and `Platform-Low-ConcreteShell` (Spálov). By words only, without a photograph of today: Harrachov's house, Smržovka dolní nádraží, the blue of Sychrov, the colours of Rychnov and Nové Město, the rising huts.
 
-**Still to do**: `stations_road.md` nos. 9, 10, 13, 14, 16. The loops (N3-N8) need no objects of their own.
+**The last bus stations** (nos. 9, 10, 13, 14, 16): Frýdlant, Jilemnice with its hall, Stráž pod Ralskem (canopies A and B, drawn straight; their letters are the signs `letter_a` / `letter_b`), the old station of Jablonec nad Nisou with its house, the kiosk of Lomnice nad Popelkou. The loops (N3-N8) need no objects of their own. The list is done.
 
 ### Kraj Vysočina (`station-road/vys-zastavky/`, `station-road/vys-terminaly/`, `station-rail/vys-nadrazi/`)
 

@@ -254,3 +254,78 @@ turnov.rooflights = {"lo": 0.06, "hi": 0.60, "zmin": 16.0, "tint": (190, 190, 18
 MODELS.update({"lbk_bus_liberec": signs.signed(arcade, "liberec_an"), "lbk_bus_turnov": turnov, "lbk_bus_mimon": signs.signed(road(glass_island("mimon")), "idol"), "lbk_bus_doksy": signs.signed(road(glass_island("doksy")), "idol"), "lbk_bus_fugnerova": fugnerova, "lbk_bus_lipa": signs.signed(clear(lipa, (128, 100, 86)), "idol"), "lbk_bus_bor": signs.signed(clear(bor, (178, 182, 184)), "idol"),
                "lbk_bus_tanvald": signs.signed(clear(tanvald_mast, (200, 206, 208)), "idol"), "lbk_bus_tanvald_wall": signs.signed(clear(tanvald_wall, (90, 108, 150)), "idol"),
                "lbk_bus_harrachov": signs.signed(clear(harrachov(), (112, 84, 72)), "idol"), "lbk_bus_harrachov_museum": clear(harrachov(True), (112, 84, 72))})
+
+
+# ------------------------------------------------ Frýdlant, Jilemnice, Stráž pod Ralskem, Jablonec (nos. 9, 10, 13, 16)
+def frydlant(tile):
+    """Frýdlant: one long narrow glass shelter of thin grey steel with a flat roof and many small panes on an island in the asphalt yard (photo Frýdlant - autobusové nádraží (stav prosinec 2026) (1))"""
+    a0, a1, sp, G = *ends(tile, 0.03), side(tile), (158, 164, 168)
+    z0 = 12.4
+
+    def pane(ctx):
+        u = np.where(np.abs(ctx.n[:, 0]) > 0.7, ctx.c, ctx.a)
+        return np.where(((np.mod(u, 1 / 16) < 0.006) | (np.abs(np.mod(ctx.z, 3.0) - 0.2) < 0.22))[:, None], np.array(G, float), np.array((196, 210, 212), float))
+    S = [bus.platform(tile, (164, 160, 152), None, joints=0.03), Solid(lambda p: sd_box(p, (a0, 0.0, z0), (a1, 0.118, z0 + 0.8)), mat=lambda ctx: np.where(((ctx.n[:, 2] < 0.5) | (np.mod(ctx.a, 1 / 8) < 0.008))[:, None], np.array(G, float), noisy((190, 202, 204), ctx, 4)), part=sp, glass=0.30)]
+    P = [bar(tile, (a0, 0.004, bus.PLAT_Z + 0.6), (a1, 0.008, z0), mat=pane, glass=0.42)] + [bar(tile, (a - 0.002, 0.008, bus.PLAT_Z + 0.6), (a + 0.002, 0.070, z0), mat=pane, glass=0.42) for a in every(tile, 1 / 2, 1 / 4)]
+    P += [bar(tile, (a - 0.004, c - 0.004, bus.PLAT_Z), (a + 0.004, c + 0.004, z0), G) for a in every(tile, 1 / 4, 1 / 8) for c in (0.006, 0.108)] + [bar(tile, (a - 0.10, 0.024, bus.PLAT_Z + 1.8), (a + 0.10, 0.050, bus.PLAT_Z + 2.4), (150, 106, 72)) for a in every(tile, 1 / 2, 1 / 4)]
+    return S + nocut(P)
+
+
+def jilemnice(tile):
+    """Jilemnice: a long flat dark canopy on slim red steel posts with red railings between them (photos Jilemnice Autobusove nadrazi, 2025; Jilemnice autobusove nadrazi, 2019)"""
+    a0, a1, sp, R = *ends(tile, 0.02), side(tile), (170, 52, 48)
+    z0 = 12.6
+    S = [bus.platform(tile, (150, 148, 144), None, joints=0.0), Solid(lambda p: sd_box(p, (a0, -0.004, z0), (a1, EDGE + 0.004, z0 + 1.3)), mat=lambda ctx: np.where((ctx.n[:, 2] < 0.5)[:, None], np.array((72, 62, 60), float), noisy((106, 100, 98), ctx, 6)), part=sp)]
+    P = [bar(tile, (a - 0.005, 0.030, bus.PLAT_Z), (a + 0.005, 0.040, z0), R) for a in every(tile, 1 / 4, 1 / 8)] + [bar(tile, (a - 0.004, 0.034, z0 - 1.0), (a + 0.004, EDGE - 0.01, z0), R) for a in every(tile, 1 / 4, 1 / 8)]
+    P += [bar(tile, (a0, 0.033, z - 0.22), (a1, 0.037, z + 0.22), R) for z in (3.8, 5.6)] + [bar(tile, (a - 0.09, 0.050, bus.PLAT_Z + 1.8), (a + 0.09, 0.076, bus.PLAT_Z + 2.4), (150, 106, 72)) for a in every(tile, 1 / 2, 1 / 4)]
+    return S + nocut(P)
+
+
+def straz(letter, wall):
+    def model(tile):
+        """Stráž pod Ralskem: two long roofs of dark corrugated sheet that rise to the lane, on slim bright blue steel posts; canopy A has a closed back wall of ribbed sheet, canopy B is open with blue-grey railings; at the head a white plate with the big letter (photos Stráž pod Ralskem, autobusové nádraží (1) and (2), 2026).
+        The real ones bend in a slight curve, these are straight"""
+        a0, a1, sp, B = *ends(tile, 0.02), side(tile), (54, 112, 196)
+
+        def rz(c):
+            return 11.4 + 3.4 * np.clip(np.asarray(c) / EDGE, 0, 1)
+
+        def sheet(ctx):
+            out = noisy((92, 90, 88), ctx, 7)
+            out = np.where((np.mod(ctx.a, 0.020) < 0.007)[:, None], out - 16, out)
+            return np.where((ctx.n[:, 2] < 0.4)[:, None], np.array((62, 62, 64), float), out)
+        S = [bus.platform(tile, (152, 150, 146), None, joints=0.0), Solid(lambda p: sd_profile(p, a0, a1, -0.008, EDGE + 0.010, rz, 0.8), mat=sheet, part=sp)]
+        P = [bar(tile, (a - 0.006, c - 0.006, bus.PLAT_Z), (a + 0.006, c + 0.006, float(rz(c)) - 0.2), B) for a in every(tile, 1 / 3, 1 / 6) for c in ((0.010, 0.104) if wall else (0.030,))]
+        P += [Solid(lambda p, a=a: sd_capsule(p, (a, 0.030, 9.4), (a, 0.128, float(rz(0.128)) - 0.6), 0.5), B, sp, snow=False) for a in every(tile, 1 / 3, 1 / 6)]
+        if wall:
+            P += [bar(tile, (a0, -0.002, bus.PLAT_Z), (a1, 0.006, 3.4 if tile.near else 11.0), mat=lambda ctx: np.where((np.mod(ctx.a, 0.018) < 0.006)[:, None], np.array((150, 146, 134), float), np.array((176, 172, 158), float)))]
+            P += [bar(tile, (a - 0.09, 0.020, bus.PLAT_Z + 1.8), (a + 0.09, 0.046, bus.PLAT_Z + 2.4), (124, 92, 70)) for a in every(tile, 1 / 2, 1 / 4)]
+        else:
+            P += [bar(tile, (a0, 0.012, z - 0.22), (a1, 0.017, z + 0.22), (120, 140, 164)) for z in (3.6, 5.4)]
+        return S + nocut(P) + (signs.stand(tile, f"letter_{letter.lower()}") if signs.leads(tile) else [])
+    return model
+
+
+def jablonec(tile):
+    """Jablonec nad Nisou, the old bus station in the sloping yard: broad islands of small grey-brown stones with single dark green glass shelters under a rounded roof (photo AN Jablonec nad Nisou, od Lipanské, 2013; the shelters by the list's words, 2022)"""
+    a0, a1, sp, G = *ends(tile, 0.02), side(tile), (42, 98, 70)
+    S = [bus.platform(tile, (152, 142, 128), None, joints=0.018)]
+    b0, b1 = 0.28, 0.72
+    if not (a0 <= b0 and b1 <= a1):
+        return S
+
+    def rz(c):
+        return 9.6 + 2.4 * np.sqrt(np.clip(1 - ((np.asarray(c) - 0.064) / 0.070) ** 2, 0, 1))
+    P = [Solid(lambda p: sd_profile(p, b0 - 0.014, b1 + 0.014, 0.000, 0.128, rz, 0.7), mat=lambda ctx: np.where((np.mod(ctx.a - b0, 0.055) < 0.010)[:, None], np.array(G, float), noisy((74, 132, 100), ctx, 5)), part=sp), bar(tile, (b0, 0.010, bus.PLAT_Z + 0.8), (b1, 0.014, 9.8), (188, 206, 200), glass=0.55)]
+    P += [bar(tile, (a - 0.002, 0.014, bus.PLAT_Z + 0.8), (a + 0.002, 0.108, 9.8), (188, 206, 200), glass=0.55) for a in (b0, b1)] + [bar(tile, (a - 0.005, c - 0.005, bus.PLAT_Z), (a + 0.005, c + 0.005, 10.4), G) for a in np.linspace(b0, b1, 3) for c in (0.010, 0.116)]
+    return S + nocut(P + [bar(tile, (b0 + 0.05, 0.030, bus.PLAT_Z + 1.8), (b1 - 0.05, 0.056, bus.PLAT_Z + 2.4), (150, 106, 72))])
+
+
+def _low(model, tint, zmin=10.5):
+    """the see-through band for a roof lower than the usual limit of 14"""
+    clear(model, tint)
+    model.rooflights = {**model.rooflights, "zmin": zmin, "lo": 0.22}
+    return model
+
+
+MODELS.update({"lbk_bus_frydlant": signs.signed(road(frydlant), "idol"), "lbk_bus_jilemnice": signs.signed(_low(jilemnice, (106, 100, 98)), "idol"), "lbk_bus_straz_a": _low(straz("A", True), (92, 90, 88)), "lbk_bus_straz_b": _low(straz("B", False), (92, 90, 88)), "lbk_bus_jablonec": signs.signed(road(jablonec), "number", _1=(110, 116, 120))})

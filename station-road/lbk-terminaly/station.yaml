@@ -354,3 +354,165 @@ objects:
     name_cs: "Doksy, autobusové nádraží, čekárna a pergola"
     card: {name: "Doksy bus station building", place: "Liberecký kraj", section: "Bus stations"}
     fields: {type: extension, level: 4, enables_pax: 1, enables_post: 1, intro_year: 2026}
+
+  - id: Bus-Frydlant-L
+    sprite: frydlant-l
+    layouts: 8
+    generate: {model: lbk_bus_frydlant, side: L}
+    name_en: "Frýdlant, bus station, long glass shelter, left side"
+    name_cs: "Frýdlant, autobusové nádraží, dlouhý prosklený přístřešek, vlevo"
+    card: {name: "Frýdlant bus station", place: "Liberecký kraj", Side: "Left side", section: "Bus stations"}
+    fields: {level: 6, enables_pax: 1, intro_year: 1995}
+
+  - id: Bus-Frydlant-P
+    sprite: frydlant-p
+    layouts: 8
+    generate: {model: lbk_bus_frydlant, side: P}
+    name_en: "Frýdlant, bus station, long glass shelter, right side"
+    name_cs: "Frýdlant, autobusové nádraží, dlouhý prosklený přístřešek, vpravo"
+    card: {name: "Frýdlant bus station", place: "Liberecký kraj", Side: "Right side", section: "Bus stations"}
+    fields: {level: 6, enables_pax: 1, intro_year: 1995}
+
+  - id: Bus-Frydlant-BS
+    sprite: frydlant-bs
+    layouts: 8
+    generate: {model: lbk_bus_frydlant, side: BS}
+    name_en: "Frýdlant, bus station, long glass shelter, both sides"
+    name_cs: "Frýdlant, autobusové nádraží, dlouhý prosklený přístřešek, obě strany"
+    card: {name: "Frýdlant bus station", place: "Liberecký kraj", Side: "Both sides", section: "Bus stations"}
+    fields: {level: 6, enables_pax: 1, intro_year: 1995}
+
+  - id: Bus-Jilemnice-L
+    sprite: jilemnice-l
+    layouts: 8
+    generate: {model: lbk_bus_jilemnice, side: L}
+    name_en: "Jilemnice, bus station, flat canopy on red posts, left side"
+    name_cs: "Jilemnice, autobusové nádraží, plochý přístřešek na červených sloupcích, vlevo"
+    card: {name: "Jilemnice bus station", place: "Liberecký kraj", Side: "Left side", section: "Bus stations"}
+    fields: {level: 6, enables_pax: 1, intro_year: 1975}
+
+  - id: Bus-Jilemnice-P
+    sprite: jilemnice-p
+    layouts: 8
+    generate: {model: lbk_bus_jilemnice, side: P}
+    name_en: "Jilemnice, bus station, flat canopy on red posts, right side"
+    name_cs: "Jilemnice, autobusové nádraží, plochý přístřešek na červených sloupcích, vpravo"
+    card: {name: "Jilemnice bus station", place: "Liberecký kraj", Side: "Right side", section: "Bus stations"}
+    fields: {level: 6, enables_pax: 1, intro_year: 1975}
+
+  - id: Bus-Jilemnice-BS
+    sprite: jilemnice-bs
+    layouts: 8
+    generate: {model: lbk_bus_jilemnice, side: BS}
+    name_en: "Jilemnice, bus station, flat canopy on red posts, both sides"
+    name_cs: "Jilemnice, autobusové nádraží, plochý přístřešek na červených sloupcích, obě strany"
+    card: {name: "Jilemnice bus station", place: "Liberecký kraj", Side: "Both sides", section: "Bus stations"}
+    fields: {level: 6, enables_pax: 1, intro_year: 1975}
+
+  - id: Bus-StrazPodRalskem-A-L
+    sprite: strazpodralskem-a-l
+    layouts: 8
+    generate: {model: lbk_bus_straz_a, side: L}
+    name_en: "Stráž pod Ralskem, bus station, canopy A with a back wall, left side"
+    name_cs: "Stráž pod Ralskem, autobusové nádraží, přístřešek A se zadní stěnou, vlevo"
+    card: {name: "Stráž pod Ralskem bus station", place: "Liberecký kraj", Side: "Left side", Roof: "Canopy A, back wall", section: "Bus stations"}
+    fields: {level: 6, enables_pax: 1, intro_year: 1980}
+
+  - id: Bus-StrazPodRalskem-A-P
+    sprite: strazpodralskem-a-p
+    layouts: 8
+    generate: {model: lbk_bus_straz_a, side: P}
+    name_en: "Stráž pod Ralskem, bus station, canopy A with a back wall, right side"
+    name_cs: "Stráž pod Ralskem, autobusové nádraží, přístřešek A se zadní stěnou, vpravo"
+    card: {name: "Stráž pod Ralskem bus station", place: "Liberecký kraj", Side: "Right side", Roof: "Canopy A, back wall", section: "Bus stations"}
+    fields: {level: 6, enables_pax: 1, intro_year: 1980}
+
+  - id: Bus-StrazPodRalskem-A-BS
+    sprite: strazpodralskem-a-bs
+    layouts: 8
+    generate: {model: lbk_bus_straz_a, side: BS}
+    name_en: "Stráž pod Ralskem, bus station, canopy A with a back wall, both sides"
+    name_cs: "Stráž pod Ralskem, autobusové nádraží, přístřešek A se zadní stěnou, obě strany"
+    card: {name: "Stráž pod Ralskem bus station", place: "Liberecký kraj", Side: "Both sides", Roof: "Canopy A, back wall", section: "Bus stations"}
+    fields: {level: 6, enables_pax: 1, intro_year: 1980}
+
+  - id: Bus-StrazPodRalskem-B-L
+    sprite: strazpodralskem-b-l
+    layouts: 8
+    generate: {model: lbk_bus_straz_b, side: L}
+    name_en: "Stráž pod Ralskem, bus station, open canopy B, left side"
+    name_cs: "Stráž pod Ralskem, autobusové nádraží, otevřený přístřešek B, vlevo"
+    card: {name: "Stráž pod Ralskem bus station", place: "Liberecký kraj", Side: "Left side", Roof: "Canopy B, open", section: "Bus stations"}
+    fields: {level: 6, enables_pax: 1, intro_year: 1980}
+
+  - id: Bus-StrazPodRalskem-B-P
+    sprite: strazpodralskem-b-p
+    layouts: 8
+    generate: {model: lbk_bus_straz_b, side: P}
+    name_en: "Stráž pod Ralskem, bus station, open canopy B, right side"
+    name_cs: "Stráž pod Ralskem, autobusové nádraží, otevřený přístřešek B, vpravo"
+    card: {name: "Stráž pod Ralskem bus station", place: "Liberecký kraj", Side: "Right side", Roof: "Canopy B, open", section: "Bus stations"}
+    fields: {level: 6, enables_pax: 1, intro_year: 1980}
+
+  - id: Bus-StrazPodRalskem-B-BS
+    sprite: strazpodralskem-b-bs
+    layouts: 8
+    generate: {model: lbk_bus_straz_b, side: BS}
+    name_en: "Stráž pod Ralskem, bus station, open canopy B, both sides"
+    name_cs: "Stráž pod Ralskem, autobusové nádraží, otevřený přístřešek B, obě strany"
+    card: {name: "Stráž pod Ralskem bus station", place: "Liberecký kraj", Side: "Both sides", Roof: "Canopy B, open", section: "Bus stations"}
+    fields: {level: 6, enables_pax: 1, intro_year: 1980}
+
+  - id: Bus-Jablonec-L
+    sprite: jablonec-l
+    layouts: 8
+    generate: {model: lbk_bus_jablonec, side: L}
+    name_en: "Jablonec nad Nisou, bus station, green glass shelters, left side"
+    name_cs: "Jablonec nad Nisou, autobusové nádraží, zelené prosklené přístřešky, vlevo"
+    card: {name: "Jablonec nad Nisou bus station", place: "Liberecký kraj", Side: "Left side", section: "Bus stations"}
+    fields: {level: 6, enables_pax: 1, intro_year: 1995}
+
+  - id: Bus-Jablonec-P
+    sprite: jablonec-p
+    layouts: 8
+    generate: {model: lbk_bus_jablonec, side: P}
+    name_en: "Jablonec nad Nisou, bus station, green glass shelters, right side"
+    name_cs: "Jablonec nad Nisou, autobusové nádraží, zelené prosklené přístřešky, vpravo"
+    card: {name: "Jablonec nad Nisou bus station", place: "Liberecký kraj", Side: "Right side", section: "Bus stations"}
+    fields: {level: 6, enables_pax: 1, intro_year: 1995}
+
+  - id: Bus-Jablonec-BS
+    sprite: jablonec-bs
+    layouts: 8
+    generate: {model: lbk_bus_jablonec, side: BS}
+    name_en: "Jablonec nad Nisou, bus station, green glass shelters, both sides"
+    name_cs: "Jablonec nad Nisou, autobusové nádraží, zelené prosklené přístřešky, obě strany"
+    card: {name: "Jablonec nad Nisou bus station", place: "Liberecký kraj", Side: "Both sides", section: "Bus stations"}
+    fields: {level: 6, enables_pax: 1, intro_year: 1995}
+
+  - id: Building-JilemniceBus
+    sprite: b-jilemnice-bus
+    layouts: 4
+    generate: {building: lbk_jilemnice_an, stretch: 1.3}
+    name_en: "Jilemnice bus station building"
+    name_cs: "Budova autobusového nádraží Jilemnice"
+    card: {name: "Jilemnice bus station building", place: "Liberecký kraj", section: "Bus stations"}
+    fields: {type: extension, level: 6, enables_pax: 1, intro_year: 1975}
+
+  - id: Building-JablonecBus
+    sprite: b-jablonec-bus
+    layouts: 4
+    generate: {building: lbk_jablonec_an, stretch: 1.3}
+    name_en: "Jablonec nad Nisou bus station building"
+    name_cs: "Budova autobusového nádraží Jablonec nad Nisou"
+    card: {name: "Jablonec nad Nisou bus station building", place: "Liberecký kraj", section: "Bus stations"}
+    fields: {type: extension, level: 7, enables_pax: 1, intro_year: 1950}
+
+  - id: Building-LomniceBus
+    sprite: b-lomnice-bus
+    layouts: 4
+    generate: {building: lbk_lomnice_an, stretch: 1.3}
+    name_en: "Lomnice nad Popelkou bus station building"
+    name_cs: "Budova autobusového nádraží Lomnice nad Popelkou"
+    card: {name: "Lomnice nad Popelkou bus station building", place: "Liberecký kraj", section: "Bus stations"}
+    fields: {type: extension, level: 5, enables_pax: 1, intro_year: 1980}

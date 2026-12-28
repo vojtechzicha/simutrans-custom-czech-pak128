@@ -246,6 +246,9 @@ SIGNS = {
     "beroun": Drawing(["WWWWWWWW", "WBBBBBBW", "WBWWWWBW", "WBKKKKBW", "WBWWWWBW", "WBBBBBBW", "WWWWWWWW", "WNNNNNNW", "WNNWWNNW", "WNNNWNNW", "WNNNWNNW", "WNNNWNNW", "WNNNNNNW", "WWWWWWWW"], ["WSSSSSSW", "WSLLLSSW", "WSSSSSSW", "WSLLSSSW", "WSSSSSSW"] + n_("WWWWWWWW", 12), n_("WWWWWWWW", 17), foot="WWWWWWWW"),
 }
 
+# Stráž pod Ralskem, a white plate with the big dark blue letter of the canopy on a bright blue post (photos Stráž pod Ralskem, autobusové nádraží (1) and (2))
+for _l, _r in (("a", ["WWNNNNWW", "WNNWWNNW", "WNNWWNNW", "WNNNNNNW", "WNNWWNNW", "WNNWWNNW"]), ("b", ["WNNNNNWW", "WNNWWNNW", "WNNNNNWW", "WNNWWNNW", "WNNWWNNW", "WNNNNNWW"])):
+    SIGNS[f"letter_{_l}"] = Drawing(["WWWWWWWW", *_r, "WWWWWWWW", "WLLLWLLW", "WWWWWWWW"], n_("...bb...", 12), foot="...bb...")
 _v = SIGNS["arch"]
 SIGNS["arch_green"] = Drawing(*[[r.replace("P", "E").replace("p", "e") for r in q] for q in (_v.up, _v.low, _v.back)], disc=_v.disc, post=_v.post, short=[r.replace("P", "E").replace("p", "e") for r in _v.short])
 _v = SIGNS["vdv"]
