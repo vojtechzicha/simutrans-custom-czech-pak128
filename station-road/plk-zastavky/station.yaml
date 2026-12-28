@@ -505,3 +505,138 @@ objects:
     name_cs: "Zastávka na vsi, Plzeňský kraj, skládaná plechová čekárna, obě strany"
     card: {name: "Village stop, Plzeňský kraj", place: "Plzeňský kraj", Side: "Both sides", Shelter: "Folded steel hut"}
     fields: {level: 3, enables_pax: 1, intro_year: 1975}
+
+  - id: Bus-Klatovy-Oval-L
+    sprite: klatovy-oval-l
+    layouts: 8
+    generate: {model: plk_klatovy_oval, side: L}
+    name_en: "Klatovy bus terminal, oval shelter, left side"
+    name_cs: "Terminál Klatovy, oválný přístřešek, vlevo"
+    card: {name: "Klatovy bus terminal", place: "Plzeňský kraj", Side: "Left side", Roof: "Oval shelter", section: "Bus stations"}
+    fields: {level: 6, enables_pax: 1, intro_year: 2025}
+
+  - id: Bus-Klatovy-Oval-P
+    sprite: klatovy-oval-p
+    layouts: 8
+    generate: {model: plk_klatovy_oval, side: P}
+    name_en: "Klatovy bus terminal, oval shelter, right side"
+    name_cs: "Terminál Klatovy, oválný přístřešek, vpravo"
+    card: {name: "Klatovy bus terminal", place: "Plzeňský kraj", Side: "Right side", Roof: "Oval shelter", section: "Bus stations"}
+    fields: {level: 6, enables_pax: 1, intro_year: 2025}
+
+  - id: Bus-Klatovy-Long-L
+    sprite: klatovy-long-l
+    layouts: 8
+    generate: {model: plk_klatovy_long, side: L}
+    name_en: "Klatovy bus terminal, long roof with a round end, left side"
+    name_cs: "Terminál Klatovy, dlouhá střecha s oblým koncem, vlevo"
+    card: {name: "Klatovy bus terminal", place: "Plzeňský kraj", Side: "Left side", Roof: "Long roof", section: "Bus stations"}
+    fields: {level: 6, enables_pax: 1, intro_year: 2025}
+
+  - id: Bus-Klatovy-Long-P
+    sprite: klatovy-long-p
+    layouts: 8
+    generate: {model: plk_klatovy_long, side: P}
+    name_en: "Klatovy bus terminal, long roof with a round end, right side"
+    name_cs: "Terminál Klatovy, dlouhá střecha s oblým koncem, vpravo"
+    card: {name: "Klatovy bus terminal", place: "Plzeňský kraj", Side: "Right side", Roof: "Long roof", section: "Bus stations"}
+    fields: {level: 6, enables_pax: 1, intro_year: 2025}
+
+  - id: Bus-Domazlice-L
+    sprite: domazlice-bus-l
+    layouts: 8
+    generate: {model: plk_domazlice_bus, side: L}
+    name_en: "Domažlice bus station, pointed flat roof, left side"
+    name_cs: "Autobusové nádraží Domažlice, plochá střecha se špičkou, vlevo"
+    card: {name: "Domažlice bus station", place: "Plzeňský kraj", Side: "Left side", section: "Bus stations"}
+    fields: {level: 6, enables_pax: 1, intro_year: 1985}
+
+  - id: Bus-Domazlice-P
+    sprite: domazlice-bus-p
+    layouts: 8
+    generate: {model: plk_domazlice_bus, side: P}
+    name_en: "Domažlice bus station, pointed flat roof, right side"
+    name_cs: "Autobusové nádraží Domažlice, plochá střecha se špičkou, vpravo"
+    card: {name: "Domažlice bus station", place: "Plzeňský kraj", Side: "Right side", section: "Bus stations"}
+    fields: {level: 6, enables_pax: 1, intro_year: 1985}
+
+  - id: Bus-Rokycany-L
+    sprite: rokycany-bus-l
+    layouts: 8
+    generate: {model: plk_rokycany_bus, side: L}
+    name_en: "Rokycany bus station, brown butterfly roof, green railings, left side"
+    name_cs: "Autobusové nádraží Rokycany, hnědá motýlková střecha, zelená zábradlí, vlevo"
+    card: {name: "Rokycany bus station", place: "Plzeňský kraj", Side: "Left side", section: "Bus stations"}
+    fields: {level: 6, enables_pax: 1, intro_year: 1980}
+
+  - id: Bus-Rokycany-P
+    sprite: rokycany-bus-p
+    layouts: 8
+    generate: {model: plk_rokycany_bus, side: P}
+    name_en: "Rokycany bus station, brown butterfly roof, green railings, right side"
+    name_cs: "Autobusové nádraží Rokycany, hnědá motýlková střecha, zelená zábradlí, vpravo"
+    card: {name: "Rokycany bus station", place: "Plzeňský kraj", Side: "Right side", section: "Bus stations"}
+    fields: {level: 6, enables_pax: 1, intro_year: 1980}
+
+  - id: Bus-Rokycany-BS
+    sprite: rokycany-bus-bs
+    layouts: 8
+    generate: {model: plk_rokycany_bus_bs, side: L}
+    name_en: "Rokycany bus station, brown butterfly roof, green railings, both sides"
+    name_cs: "Autobusové nádraží Rokycany, hnědá motýlková střecha, zelená zábradlí, obě strany"
+    card: {name: "Rokycany bus station", place: "Plzeňský kraj", Side: "Both sides", section: "Bus stations"}
+    fields: {level: 8, enables_pax: 1, intro_year: 1980}
+
+  - id: Bus-Susice-L
+    sprite: susice-bus-l
+    layouts: 8
+    generate: {model: plk_susice_bus, side: L}
+    name_en: "Sušice bus station, low roof on Y posts, left side"
+    name_cs: "Autobusové nádraží Sušice, nízká střecha na sloupech Y, vlevo"
+    card: {name: "Sušice bus station", place: "Plzeňský kraj", Side: "Left side", section: "Bus stations"}
+    fields: {level: 6, enables_pax: 1, intro_year: 1980}
+
+  - id: Bus-Susice-P
+    sprite: susice-bus-p
+    layouts: 8
+    generate: {model: plk_susice_bus, side: P}
+    name_en: "Sušice bus station, low roof on Y posts, right side"
+    name_cs: "Autobusové nádraží Sušice, nízká střecha na sloupech Y, vpravo"
+    card: {name: "Sušice bus station", place: "Plzeňský kraj", Side: "Right side", section: "Bus stations"}
+    fields: {level: 6, enables_pax: 1, intro_year: 1980}
+
+  - id: Bus-Plana-L
+    sprite: plana-bus-l
+    layouts: 8
+    generate: {model: plk_plana_bus, side: L}
+    name_en: "Planá, Petrské předměstí bus station, dark roof with letters, left side"
+    name_cs: "Autobusové nádraží Planá, Petrské předměstí, tmavá střecha s nápisem, vlevo"
+    card: {name: "Planá bus station", place: "Plzeňský kraj", Side: "Left side", section: "Bus stations"}
+    fields: {level: 6, enables_pax: 1, intro_year: 2026}
+
+  - id: Bus-Plana-P
+    sprite: plana-bus-p
+    layouts: 8
+    generate: {model: plk_plana_bus, side: P}
+    name_en: "Planá, Petrské předměstí bus station, dark roof with letters, right side"
+    name_cs: "Autobusové nádraží Planá, Petrské předměstí, tmavá střecha s nápisem, vpravo"
+    card: {name: "Planá bus station", place: "Plzeňský kraj", Side: "Right side", section: "Bus stations"}
+    fields: {level: 6, enables_pax: 1, intro_year: 2026}
+
+  - id: Building-Bory-Terminal
+    sprite: b-bory
+    layouts: 4
+    generate: {building: plk_bory, stretch: 1.4}
+    name_en: "Terminál Bory, the house"
+    name_cs: "Terminál Bory, budova"
+    card: {name: "Terminál Bory building", place: "Plzeň", section: "Bus stations"}
+    fields: {type: extension, level: 8, enables_pax: 1, intro_year: 2023}
+
+  - id: Building-Rokycany-Bus
+    sprite: b-rokycany-bus
+    layouts: 4
+    generate: {building: plk_rokycany_bus_house, stretch: 1.4}
+    name_en: "Rokycany bus station, the house"
+    name_cs: "Autobusové nádraží Rokycany, budova"
+    card: {name: "Rokycany bus station building", place: "Plzeňský kraj", section: "Bus stations"}
+    fields: {type: extension, level: 8, enables_pax: 1, intro_year: 1980}

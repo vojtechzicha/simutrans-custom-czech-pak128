@@ -733,8 +733,59 @@ def tachov(rot, snow):
     return S + apron(rot, y0, y1, STREET, TRACK)
 
 
+# ----------------------------------------------------------------- houses of bus stations: Terminál Bory, Rokycany
+def bory(rot, snow):
+    """Plzeň, Terminál Bory (2023): the ground floor and one end in dark red-brown brick, the upper floor white with a round white clock and wide dark windows, the flat roof with a yellow-ochre edge
+    running out over the entrance on slim posts, a low pavilion of orange-red panels with tall glass doors beside it (street view of July 2023 named in the list)"""
+    B, y0, y1, H, Z = (124, 66, 56), 0.34, 0.70, m(7.4), m(3.8)
+
+    def w(ctx):
+        out = flat((240, 240, 236), 4)(ctx)
+        low = (ctx.z < Z) | (ctx.x < 0.16)
+        out = np.where((wall(ctx) & low)[:, None], bricks(B, 8)(ctx, np.tile(np.array(B, float), (ctx.z.size, 1))), out)
+        f = np.abs(ctx.n[:, 1]) > 0.7
+        out = paint(out, f & (ctx.x > 0.40) & (ctx.x < 0.62) & (ctx.z > m(4.7)) & (ctx.z < m(6.3)) & (np.mod(ctx.x - 0.40, 0.055) > 0.008), (58, 66, 76))
+        out = paint(out, f & (ctx.x > 0.20) & (ctx.x < 0.62) & (ctx.z < m(2.9)) & (np.mod(ctx.x - 0.20, 0.070) > 0.010), (70, 86, 96))
+        d = np.hypot((ctx.x - 0.28) * TW, (ctx.z - m(5.6)) * ZW)
+        out = paint(out, f & (d < 4.4), (44, 46, 50))
+        return paint(paint(out, f & (d < 3.6), (250, 250, 248)), f & (d < 3.0) & (((np.abs((ctx.x - 0.28) * TW) < 0.5) & (ctx.z > m(5.6))) | ((np.abs(ctx.z - m(5.6)) < 0.5) & (ctx.x > 0.28))), (30, 32, 36))
+
+    def panels(ctx):
+        out = flat((222, 92, 48), 6)(ctx)
+        out = np.where((np.mod(ctx.x + ctx.y, 0.040) < 0.004)[:, None], out - 24, out)
+        return paint(out, (np.abs(ctx.n[:, 1]) > 0.7) & (np.abs(np.mod(ctx.x - 0.72, 0.085) - 0.042) < 0.026) & (ctx.z < m(2.7)), (74, 90, 100))
+    S = [rot.solid(box(0.05, 0.66, y0, y1, 0, H), mat=w), rot.solid(box(0.03, 0.70, y0 - 0.04, y1 + 0.12, H, H + m(0.45)), (222, 172, 62), snow=True), flat_roof(rot, 0.05, 0.68, y0 - 0.02, y1 + 0.10, H + m(0.4), (150, 148, 144)),
+         rot.solid(box(0.70, 0.97, y0 + 0.05, y1 - 0.05, 0, m(3.2)), mat=panels), rot.solid(box(0.69, 0.98, y0 + 0.04, y1 - 0.04, m(3.2), m(3.45)), (120, 116, 112), snow=True)]
+    for x in (0.08, 0.36, 0.65):
+        S.append(rot.solid(box(x - 0.006, x + 0.006, y1 + 0.096, y1 + 0.108, 0, H), (206, 208, 208)))
+    return S + apron(rot, y0, y1, (178, 174, 166), (178, 174, 166))
+
+
+def rokycany_bus_house(rot, snow):
+    """Rokycany, the house of the bus station: low and flat-roofed, dark grey plaster with a ribbon of small windows, a higher part with a cream ribbed band and a brown glazed porch (photo Rokycany,
+    Jiráskova, autobusové nádraží, budova)"""
+    G, y0, y1 = (122, 114, 112), 0.32, 0.70
+
+    def low(ctx):
+        out = flat(G, 5)(ctx)
+        f = np.abs(ctx.n[:, 1]) > 0.7
+        return paint(paint(out, f & (ctx.z > m(1.9)) & (ctx.z < m(3.0)) & (np.mod(ctx.x, 0.062) > 0.026), (232, 232, 228)), f & (ctx.z > m(2.05)) & (ctx.z < m(2.85)) & (np.mod(ctx.x, 0.062) > 0.033) & (np.mod(ctx.x, 0.062) < 0.055), PANE)
+
+    def high(ctx):
+        out = flat(G, 5)(ctx)
+        band = wall(ctx) & (ctx.z > m(3.3))
+        cream = flat((226, 214, 158), 4)(ctx)
+        cream = np.where((np.mod(ctx.x + ctx.y, 0.016) < 0.005)[:, None], cream - 26, cream)
+        out = np.where(band[:, None], cream, out)
+        return paint(out, (np.abs(ctx.n[:, 1]) > 0.7) & (ctx.z < m(3.0)) & (ctx.z > m(0.4)) & (np.mod(ctx.x, 0.070) > 0.012) & (ctx.x < 0.46), (86, 58, 52))
+    S = [rot.solid(box(0.46, 0.96, y0, y1, 0, m(3.7)), mat=low), gutter(rot, 0.46, 0.96, y0, y1, m(3.7), m(0.3), (150, 144, 138)), flat_roof(rot, 0.46, 0.96, y0, y1, m(3.95), (132, 128, 124)),
+         rot.solid(box(0.06, 0.48, y0 - 0.02, y1 + 0.03, 0, m(4.9)), mat=high), rot.solid(box(0.05, 0.49, y0 - 0.03, y1 + 0.04, m(4.9), m(5.15)), (108, 82, 74), snow=True), flat_roof(rot, 0.06, 0.48, y0 - 0.02, y1 + 0.03, m(5.1), (132, 128, 124)),
+         rot.solid(box(0.20, 0.34, y1 + 0.03, y1 + 0.10, 0, m(2.7)), mat=lambda ctx: np.where(((np.mod(ctx.x + ctx.y, 0.035) < 0.008) | (ctx.z > m(2.45)))[:, None], np.array((98, 58, 50), float), np.array((104, 118, 124), float)))]
+    return S + apron(rot, y0, y1, STREET, STREET)
+
+
 MODELS = {
-    "plk_alzbetin_cz": _alzbetin_end(True, AL_RED, AL_MINT), "plk_alzbetin_middle": alzbetin_middle, "plk_alzbetin_de": _alzbetin_end(False, AL_GREY, (38, 84, 62)),
+    "plk_alzbetin_cz": _alzbetin_end(True, AL_RED, AL_MINT), "plk_bory": bory, "plk_rokycany_bus_house": rokycany_bus_house, "plk_alzbetin_middle": alzbetin_middle, "plk_alzbetin_de": _alzbetin_end(False, AL_GREY, (38, 84, 62)),
     "plk_bezdruzice": middle_gable((246, 226, 118), RR[(150, 78, 62)], WHITE, wings=False, veranda=(124, 40, 44), quoins=False), "plk_bezdruzice_wing": bezdruzice_wing,
     "plk_stribro": twin_gables((248, 234, 194), RR[(150, 78, 66)], (206, 158, 78), corner=(206, 158, 78), veranda=(66, 66, 70), vroof=(150, 152, 154), belt=(206, 158, 78)), "plk_tachov": tachov,
     "plk_slovany_lift": slovany_lift, "plk_plzen_dome": plzen_dome, "plk_plzen_tower": plzen_tower,

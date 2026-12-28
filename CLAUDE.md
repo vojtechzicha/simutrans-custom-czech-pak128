@@ -686,6 +686,7 @@ A station whose every platform tile has a roof is wrong: real roofs end after a 
 - **City stop** (`Stop-PMDP-*`): the PMDP sign on two posts (blue square, name plate with the lines, green-framed timetable case), alone or with four shelters; `Arches`, dark green with three small vaults, is the commonest. It is a `village(...)` of `iredo_road.py`; `_shelter` draws all three from a frame colour and a roof profile.
 - **Village stops** (`Stop-IDPK-*`): the round IDPK sign on two legs joined by an arch or on one tube (`idpk_head`), alone or with eight shelters: dark green glass (the commonest), the folded steel hut of the west (`Folded`), turquoise with a bent roof, four small barrels, the grey one of 2026 with white rings on the glass, and the plastered, masonry and timber huts of the IREDO set.
 - **Bus stations** (`-L` / `-P`): Hlavní nádraží (the broad white roof of 2017) and the Centrální autobusové nádraží, whose roofs go up and down along the island.
+- **Bus stations of the towns** (`tools/stoprender/plk_bus.py`, 2026-12-28): Klatovy (the terminal of December 2025: oval shelters and the long roof), Domažlice, Rokycany (also `-BS`), Sušice and Planá with its free letters on the roof; the houses of Terminál Bory and of the bus station Rokycany. Klatovy, Sušice and Planá follow news pictures and street views named in the list.
 
 ### Moravskoslezský kraj (`station-*/msk-*`)
 
