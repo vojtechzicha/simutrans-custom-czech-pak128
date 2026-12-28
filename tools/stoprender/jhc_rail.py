@@ -3,7 +3,7 @@ from __future__ import annotations
 
 import numpy as np
 
-from core import Solid, sd_capsule, sd_cyl_z, sd_profile
+from core import TW, ZW, Solid, sd_capsule, sd_cyl_z, sd_profile
 from kvk import bar
 from metro import ends, noisy, side
 from pak_road import nocut
@@ -83,3 +83,39 @@ def budejovice(stairs=False):
 
 
 MODELS.update({"jhc_cb": budejovice(), "jhc_cb_stairs": budejovice(True), "jhc_cb_open": open_platform(base=CB_BASE, line=YELLOW, post=(170, 176, 180), kind="cobra", bench=CB_GREEN)})
+
+
+# ----------------------------------------------------------------- České Velenice
+VE_C, VE_BASE, VE_BLUE = (226, 196, 134), (180, 176, 168), (62, 104, 190)
+
+
+def velenice(tile):
+    """České Velenice: a wide thin concrete roof in warm sand-yellow, rising towards both edges, on one row of thick posts that open into arms like a tree (photos Železniční stanice České Velenice (září 2026); České Velenice - nádraží, nástupiště, 2024-03, obr01;
+    atlasdrah.net 11796 in the list)"""
+    a0, a1, sp = *ends(tile, 0.04), side(tile)
+    z0 = 11.6
+
+    def rz(c):
+        return z0 + 3.4 * np.clip(np.asarray(c) / CAN_C, 0, 1) ** 1.3
+
+    def slab(ctx):
+        out = noisy((206, 186, 142), ctx, 7)
+        out = np.where((ctx.c < 0.010)[:, None], out - 26, out)
+        rim = (ctx.c > CAN_C - 0.010) | (ctx.n[:, 2] < 0.35)
+        return np.where(rim[:, None], np.array(VE_C, float) + 10, out)
+
+    def tree(p, a):
+        x, c, z = np.abs(p[0] / TW - a), p[1] / TW, p[2] / ZW
+        t = np.clip((z - (z0 - 5.0)) / 6.0, 0, 1) ** 2
+        return np.maximum(np.maximum((x - 0.020 - 0.085 * t) * TW, np.maximum(-c, c - 0.026 - 0.120 * t) * TW) * 0.6, np.maximum(PLAT_Z - z, z - rz(c)) * ZW * 0.6)
+    S = [platform(tile, base=VE_BASE, line=YELLOW), Solid(lambda p: sd_profile(p, a0, a1, -0.01, CAN_C, rz, 1.1), mat=slab, part=sp), bar(tile, (a0, CAN_C - 0.006, z0 + 2.6), (a1, CAN_C + 0.004, z0 + 4.5), tuple(v + 8 for v in VE_C))]
+    P = [Solid(lambda p, a=a: tree(p, a), VE_C, sp, snow=False) for a in every(tile, 1 / 2, 1 / 4)]
+    for on, e in ((tile.end_a0, a0), (tile.end_a1, a1)):
+        if on:
+            P.append(bar(tile, (e - 0.006, 0.0, z0 - 1.6), (e + 0.006, 0.090, z0 + 0.4), mat=lambda ctx: np.where(((np.abs(ctx.z - z0 + 0.6) < 0.6) & (ctx.c < 0.080) & (np.mod(ctx.c, 0.018) < 0.012))[:, None], np.array((244, 246, 248), float), np.array((34, 48, 104), float))))
+    return S + nocut(P) + benches(tile, VE_BLUE, (70, 78, 92), at=(0.0, 0.5, 1.0), c=0.05)
+
+
+velenice.island = True
+velenice.rooflights = {"zmin": 13.0}
+MODELS.update({"jhc_velenice": velenice, "jhc_velenice_open": open_platform(base=VE_BASE, line=YELLOW, post=(170, 176, 180), kind="cobra", bench=VE_BLUE, fence=VE_BLUE)})

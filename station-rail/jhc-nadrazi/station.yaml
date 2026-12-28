@@ -1,5 +1,5 @@
-# Railway stations of the Jihočeský kraj (tools/stoprender/jhc_rail.py, tools/buildingrender/stations_jhc.py, stations_jhc2.py), after the list of the Jihočeský timetable
-# session of 28 December 2026 (stations_rail.md, nos. 1-4, 8-10, 13, 33) and the photographs named in the models. The two shapes that serve many stations
+# Railway stations of the Jihočeský kraj (tools/stoprender/jhc_rail.py, tools/buildingrender/stations_jhc.py, -2, -3), after the list of the Jihočeský timetable
+# session of 28 December 2026 (stations_rail.md, nos. 1-11, 13, 14, 33) and the photographs named in the models. The two shapes that serve many stations
 # (House-BrickTrim, House-HighGable) are in station-rail/bezne-stanice; the platforms of Tábor are VZ-StationsVYS-Rail-BlueButterfly.
 #
 # Buildings in pieces, seen from the street from left to right:
@@ -7,6 +7,10 @@
 #   Jindřichův Hradec       Left, Right, Wing
 #   Tábor                   House, Hall, House
 #   Písek                   Left, Right
+#   Strakonice              Left, Right, Terminal (the terminal's roof touches the house)
+#   České Velenice          Left, Middle, Right
+#   Protivín                Left, Middle, Right
+#   Český Krumlov           house, SignalBox
 #   České Budějovice        Left, Wing, Hall, Wing, Right (another Wing on either side makes it longer, as the real one is)
 #   Volary                  VZ-Stations-House-HighGable-Cream, Volary-Wing with its open end outwards (from the tracks the wing is on the left)
 #
@@ -246,3 +250,118 @@ objects:
     name_cs: "Nástupiště České Budějovice, nekryté"
     card: {name: "České Budějovice", place: "Jihočeský kraj", Roof: "No roof"}
     fields: {level: 7, enables_pax: 1, intro_year: 1908}
+
+  - id: Building-Strakonice-Left
+    sprite: b-strakonice-left
+    layouts: 4
+    generate: {building: jhc_strakonice_left, stretch: 1.3}
+    name_en: "Strakonice station building, left end"
+    name_cs: "Výpravní budova Strakonice, levý konec"
+    card: {name: "Strakonice station building", place: "Jihočeský kraj", Part: "Left end"}
+    fields: {type: extension, level: 8, enables_pax: 1, enables_post: 1, intro_year: 1868}
+
+  - id: Building-Strakonice-Right
+    sprite: b-strakonice-right
+    layouts: 4
+    generate: {building: jhc_strakonice_right, stretch: 1.3}
+    name_en: "Strakonice station building, right end"
+    name_cs: "Výpravní budova Strakonice, pravý konec"
+    card: {name: "Strakonice station building", place: "Jihočeský kraj", Part: "Right end"}
+    fields: {type: extension, level: 8, enables_pax: 1, enables_post: 1, intro_year: 1868}
+
+  - id: Building-Strakonice-Terminal
+    sprite: b-strakonice-terminal
+    layouts: 4
+    generate: {building: jhc_strakonice_roof, stretch: 1.4}
+    name_en: "Strakonice station building, roof of the bus terminal"
+    name_cs: "Výpravní budova Strakonice, střecha autobusového terminálu"
+    card: {name: "Strakonice station building", place: "Jihočeský kraj", Part: "Terminal roof"}
+    fields: {type: extension, level: 8, enables_pax: 1, enables_post: 1, intro_year: 2020}
+
+  - id: Building-CeskeVelenice-Left
+    sprite: b-ceskevelenice-left
+    layouts: 4
+    generate: {building: jhc_velenice_left, stretch: 1.2}
+    name_en: "České Velenice station building, left wing"
+    name_cs: "Výpravní budova České Velenice, levé křídlo"
+    card: {name: "České Velenice station building", place: "Jihočeský kraj", Part: "Left wing"}
+    fields: {type: extension, level: 9, enables_pax: 1, enables_post: 1, intro_year: 1950}
+
+  - id: Building-CeskeVelenice-Middle
+    sprite: b-ceskevelenice-middle
+    layouts: 4
+    generate: {building: jhc_velenice_middle, stretch: 1.2}
+    name_en: "České Velenice station building, middle with the entrance"
+    name_cs: "Výpravní budova České Velenice, střed se vchodem"
+    card: {name: "České Velenice station building", place: "Jihočeský kraj", Part: "Middle"}
+    fields: {type: extension, level: 10, enables_pax: 1, enables_post: 1, intro_year: 1950}
+
+  - id: Building-CeskeVelenice-Right
+    sprite: b-ceskevelenice-right
+    layouts: 4
+    generate: {building: jhc_velenice_right, stretch: 1.2}
+    name_en: "České Velenice station building, right wing"
+    name_cs: "Výpravní budova České Velenice, pravé křídlo"
+    card: {name: "České Velenice station building", place: "Jihočeský kraj", Part: "Right wing"}
+    fields: {type: extension, level: 9, enables_pax: 1, enables_post: 1, intro_year: 1950}
+
+  - id: Building-Protivin-Left
+    sprite: b-protivin-left
+    layouts: 4
+    generate: {building: jhc_protivin_left, stretch: 1.3}
+    name_en: "Protivín station building, left end"
+    name_cs: "Výpravní budova Protivín, levý konec"
+    card: {name: "Protivín station building", place: "Jihočeský kraj", Part: "Left end"}
+    fields: {type: extension, level: 8, enables_pax: 1, enables_post: 1, intro_year: 1875}
+
+  - id: Building-Protivin-Middle
+    sprite: b-protivin-middle
+    layouts: 4
+    generate: {building: jhc_protivin_middle, stretch: 1.3}
+    name_en: "Protivín station building, middle"
+    name_cs: "Výpravní budova Protivín, střed"
+    card: {name: "Protivín station building", place: "Jihočeský kraj", Part: "Middle"}
+    fields: {type: extension, level: 8, enables_pax: 1, enables_post: 1, intro_year: 1875}
+
+  - id: Building-Protivin-Right
+    sprite: b-protivin-right
+    layouts: 4
+    generate: {building: jhc_protivin_right, stretch: 1.3}
+    name_en: "Protivín station building, right end"
+    name_cs: "Výpravní budova Protivín, pravý konec"
+    card: {name: "Protivín station building", place: "Jihočeský kraj", Part: "Right end"}
+    fields: {type: extension, level: 8, enables_pax: 1, enables_post: 1, intro_year: 1875}
+
+  - id: Building-CeskyKrumlov
+    sprite: b-ceskykrumlov
+    layouts: 4
+    generate: {building: jhc_krumlov, stretch: 1.3}
+    name_en: "Český Krumlov station building"
+    name_cs: "Výpravní budova Český Krumlov"
+    card: {name: "Český Krumlov station building", place: "Jihočeský kraj", Part: "House"}
+    fields: {type: extension, level: 8, enables_pax: 1, enables_post: 1, intro_year: 1891}
+
+  - id: Building-CeskyKrumlov-SignalBox
+    sprite: b-ceskykrumlov-signalbox
+    layouts: 4
+    generate: {building: jhc_krumlov_box, stretch: 1.4}
+    name_en: "Český Krumlov station building, signal box"
+    name_cs: "Výpravní budova Český Krumlov, stavědlo"
+    card: {name: "Český Krumlov station building", place: "Jihočeský kraj", Part: "Signal box"}
+    fields: {type: extension, level: 4, enables_pax: 1, enables_post: 1, intro_year: 1960}
+
+  - id: Rail-CeskeVelenice
+    sprite: velenice
+    generate: {model: jhc_velenice}
+    name_en: "České Velenice platform, yellow concrete roof on tree-like posts"
+    name_cs: "Nástupiště České Velenice, žlutá betonová střecha na hřibových sloupech"
+    card: {name: "České Velenice", place: "Jihočeský kraj", Roof: "Canopy"}
+    fields: {level: 9, enables_pax: 1, intro_year: 1950}
+
+  - id: Rail-CeskeVelenice-Open
+    sprite: velenice-open
+    generate: {model: jhc_velenice_open}
+    name_en: "České Velenice platform, uncovered"
+    name_cs: "Nástupiště České Velenice, nekryté"
+    card: {name: "České Velenice", place: "Jihočeský kraj", Roof: "No roof"}
+    fields: {level: 7, enables_pax: 1, intro_year: 1950}

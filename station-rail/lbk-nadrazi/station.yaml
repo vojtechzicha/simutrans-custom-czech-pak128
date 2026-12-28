@@ -1,0 +1,201 @@
+# Railway stations of the Liberecký kraj (tools/stoprender/lbk_rail.py, tools/buildingrender/stations_lbk.py), after the list of the Liberecký timetable
+# session of 28 December 2026 (stations_rail.md, nos. 1, 2, 4, 5, 8, 17, 31-33: what stands on the owner's map) and the photographs named in the models. The
+# brick house of the line Liberec - Česká Lípa (no. 11) is VZ-Stations-House-OneStorey-PlainBrick.
+#
+# Buildings in pieces, seen from the street from left to right:
+#   Liberec                 Gable, Link, Middle, Link, Gable
+#   Česká Lípa              Corner, Front
+#   Turnov                  Left, Middle, Right, Yellow
+#   Nový Bor                Wing, house, Wing
+#   Doksy                   house, Annex
+#
+# Sprites are generated: python tools/gen_stops.py station-rail/lbk-nadrazi [--only SPRITE] [--preview DIR]
+
+group: StationsLBK
+stretch: 1.8
+
+preview_vehicle: {sheet: ../../vehicle-rail/ceske-drahy/814_0/sprites/najbrt2.png, row: 1, yoff: 4}
+
+objects:
+  - id: Building-Liberec-Gable
+    sprite: b-liberec-gable
+    layouts: 4
+    generate: {building: lbk_liberec_gable, stretch: 1.0}
+    name_en: "Liberec station building, block with the big gable"
+    name_cs: "Výpravní budova Liberec, blok s velkým štítem"
+    card: {name: "Liberec station building", place: "Liberecký kraj", Part: "Big gable"}
+    fields: {type: extension, level: 12, enables_pax: 1, enables_post: 1, intro_year: 1906}
+
+  - id: Building-Liberec-Link
+    sprite: b-liberec-link
+    layouts: 4
+    generate: {building: lbk_liberec_link, stretch: 1.0}
+    name_en: "Liberec station building, lower link with dormers"
+    name_cs: "Výpravní budova Liberec, nižší spojovací křídlo s vikýři"
+    card: {name: "Liberec station building", place: "Liberecký kraj", Part: "Link"}
+    fields: {type: extension, level: 10, enables_pax: 1, enables_post: 1, intro_year: 1906}
+
+  - id: Building-Liberec-Middle
+    sprite: b-liberec-middle
+    layouts: 4
+    generate: {building: lbk_liberec_middle, stretch: 1.0}
+    name_en: "Liberec station building, middle with the entrance"
+    name_cs: "Výpravní budova Liberec, střed se vchodem"
+    card: {name: "Liberec station building", place: "Liberecký kraj", Part: "Middle"}
+    fields: {type: extension, level: 12, enables_pax: 1, enables_post: 1, intro_year: 1906}
+
+  - id: Building-CeskaLipa-Corner
+    sprite: b-ceskalipa-corner
+    layouts: 4
+    generate: {building: lbk_lipa_high, stretch: 1.4}
+    name_en: "Česká Lípa station building, high corner over the stairs"
+    name_cs: "Výpravní budova Česká Lípa, vysoký roh nad schodištěm"
+    card: {name: "Česká Lípa station building", place: "Liberecký kraj", Part: "High corner"}
+    fields: {type: extension, level: 8, enables_pax: 1, enables_post: 1, intro_year: 2023}
+
+  - id: Building-CeskaLipa-Front
+    sprite: b-ceskalipa-front
+    layouts: 4
+    generate: {building: lbk_lipa_low, stretch: 1.4}
+    name_en: "Česká Lípa station building, glass front"
+    name_cs: "Výpravní budova Česká Lípa, prosklené průčelí"
+    card: {name: "Česká Lípa station building", place: "Liberecký kraj", Part: "Glass front"}
+    fields: {type: extension, level: 8, enables_pax: 1, enables_post: 1, intro_year: 2023}
+
+  - id: Building-Turnov-Left
+    sprite: b-turnov-left
+    layouts: 4
+    generate: {building: lbk_turnov_left, stretch: 1.3}
+    name_en: "Turnov station building, left end"
+    name_cs: "Výpravní budova Turnov, levý konec"
+    card: {name: "Turnov station building", place: "Liberecký kraj", Part: "Left end"}
+    fields: {type: extension, level: 8, enables_pax: 1, enables_post: 1, intro_year: 1859}
+
+  - id: Building-Turnov-Middle
+    sprite: b-turnov-middle
+    layouts: 4
+    generate: {building: lbk_turnov_middle, stretch: 1.3}
+    name_en: "Turnov station building, low middle"
+    name_cs: "Výpravní budova Turnov, nízký střed"
+    card: {name: "Turnov station building", place: "Liberecký kraj", Part: "Middle"}
+    fields: {type: extension, level: 8, enables_pax: 1, enables_post: 1, intro_year: 1859}
+
+  - id: Building-Turnov-Right
+    sprite: b-turnov-right
+    layouts: 4
+    generate: {building: lbk_turnov_right, stretch: 1.3}
+    name_en: "Turnov station building, right end"
+    name_cs: "Výpravní budova Turnov, pravý konec"
+    card: {name: "Turnov station building", place: "Liberecký kraj", Part: "Right end"}
+    fields: {type: extension, level: 8, enables_pax: 1, enables_post: 1, intro_year: 1859}
+
+  - id: Building-Turnov-Yellow
+    sprite: b-turnov-yellow
+    layouts: 4
+    generate: {building: lbk_turnov_yellow, stretch: 1.3}
+    name_en: "Turnov station building, yellow part with the passage"
+    name_cs: "Výpravní budova Turnov, žlutá část s průchodem"
+    card: {name: "Turnov station building", place: "Liberecký kraj", Part: "Yellow part"}
+    fields: {type: extension, level: 8, enables_pax: 1, enables_post: 1, intro_year: 1859}
+
+  - id: Building-Mimon
+    sprite: b-mimon
+    layouts: 4
+    generate: {building: lbk_mimon, stretch: 1.2}
+    name_en: "Mimoň station building"
+    name_cs: "Výpravní budova Mimoň"
+    card: {name: "Mimoň station building", place: "Liberecký kraj"}
+    fields: {type: extension, level: 8, enables_pax: 1, enables_post: 1, intro_year: 1883}
+
+  - id: Building-NovyBor
+    sprite: b-novybor
+    layouts: 4
+    generate: {building: lbk_bor, stretch: 1.3}
+    name_en: "Nový Bor station building, house with two gables"
+    name_cs: "Výpravní budova Nový Bor, dům se dvěma štíty"
+    card: {name: "Nový Bor station building", place: "Liberecký kraj", Part: "House"}
+    fields: {type: extension, level: 8, enables_pax: 1, enables_post: 1, intro_year: 1869}
+
+  - id: Building-NovyBor-Wing
+    sprite: b-novybor-wing
+    layouts: 4
+    generate: {building: lbk_bor_wing, stretch: 1.3}
+    name_en: "Nový Bor station building, low wing"
+    name_cs: "Výpravní budova Nový Bor, nízké křídlo"
+    card: {name: "Nový Bor station building", place: "Liberecký kraj", Part: "Wing"}
+    fields: {type: extension, level: 6, enables_pax: 1, enables_post: 1, intro_year: 1869}
+
+  - id: Building-Doksy
+    sprite: b-doksy
+    layouts: 4
+    generate: {building: lbk_doksy, stretch: 1.3}
+    name_en: "Doksy station building, house with two gables"
+    name_cs: "Výpravní budova Doksy, dům se dvěma štíty"
+    card: {name: "Doksy station building", place: "Liberecký kraj", Part: "House"}
+    fields: {type: extension, level: 8, enables_pax: 1, enables_post: 1, intro_year: 1867}
+
+  - id: Building-Doksy-Annex
+    sprite: b-doksy-annex
+    layouts: 4
+    generate: {building: lbk_doksy_annex, stretch: 1.3}
+    name_en: "Doksy station building, house with the mansard roof"
+    name_cs: "Výpravní budova Doksy, dům s mansardovou střechou"
+    card: {name: "Doksy station building", place: "Liberecký kraj", Part: "Annex"}
+    fields: {type: extension, level: 6, enables_pax: 1, enables_post: 1, intro_year: 1867}
+
+  - id: Building-StareSplavy
+    sprite: b-staresplavy
+    layouts: 4
+    generate: {building: lbk_splavy, stretch: 1.4}
+    name_en: "Staré Splavy station building"
+    name_cs: "Výpravní budova Staré Splavy"
+    card: {name: "Staré Splavy station building", place: "Liberecký kraj"}
+    fields: {type: extension, level: 6, enables_pax: 1, enables_post: 1, intro_year: 1930}
+
+  - id: Rail-Liberec
+    sprite: liberec
+    generate: {model: lbk_liberec}
+    name_en: "Liberec platform, old iron roof"
+    name_cs: "Nástupiště Liberec, stará litinová střecha"
+    card: {name: "Liberec", place: "Liberecký kraj", Roof: "Old iron roof"}
+    fields: {level: 9, enables_pax: 1, intro_year: 1906}
+
+  - id: Rail-Liberec-Stairs
+    sprite: liberec-stairs
+    generate: {model: lbk_liberec_stairs}
+    name_en: "Liberec platform, old iron roof, stairs"
+    name_cs: "Nástupiště Liberec, stará litinová střecha, schody"
+    card: {name: "Liberec", place: "Liberecký kraj", Roof: "Old iron roof with stairs"}
+    fields: {level: 9, enables_pax: 1, intro_year: 1906}
+
+  - id: Rail-Liberec-Rear
+    sprite: liberec-rear
+    generate: {model: lbk_liberec5}
+    name_en: "Liberec platform, platform 5, roof in two waves with timber"
+    name_cs: "Nástupiště Liberec, 5. nástupiště, zvlněná střecha s dřevem"
+    card: {name: "Liberec", place: "Liberecký kraj", Roof: "Two waves with timber"}
+    fields: {level: 8, enables_pax: 1, intro_year: 2010}
+
+  - id: Rail-Liberec-Open
+    sprite: liberec-open
+    generate: {model: lbk_liberec_open}
+    name_en: "Liberec platform, uncovered"
+    name_cs: "Nástupiště Liberec, nekryté"
+    card: {name: "Liberec", place: "Liberecký kraj", Roof: "No roof"}
+    fields: {level: 7, enables_pax: 1, intro_year: 1906}
+
+  - id: Rail-CeskaLipa
+    sprite: lipa
+    generate: {model: lbk_lipa}
+    name_en: "Česká Lípa platform, thick flat roof"
+    name_cs: "Nástupiště Česká Lípa, silná plochá střecha"
+    card: {name: "Česká Lípa", place: "Liberecký kraj", Roof: "Canopy"}
+    fields: {level: 8, enables_pax: 1, intro_year: 2023}
+
+  - id: Rail-CeskaLipa-Open
+    sprite: lipa-open
+    generate: {model: lbk_lipa_open}
+    name_en: "Česká Lípa platform, uncovered"
+    name_cs: "Nástupiště Česká Lípa, nekryté"
+    card: {name: "Česká Lípa", place: "Liberecký kraj", Roof: "No roof"}
+    fields: {level: 7, enables_pax: 1, intro_year: 2023}
