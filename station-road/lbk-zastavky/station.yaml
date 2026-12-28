@@ -1,0 +1,578 @@
+# The ordinary road stops of the Liberecký kraj (tools/stoprender/lbk_road.py), after the list of the session of that kraj of 28 December 2026
+# (stops_lbk.md: signs S1-S6, shelters V1-V8); the owner chose the signs from pictures the same day. -L is the far kerb (north or west of the road),
+# -P the near one, -BS has the shelter on the far kerb and the sign alone on the other. Intro years are estimates except those of the signs.
+#
+# Sprites are generated: python tools/gen_stops.py station-road/lbk-zastavky [--only SPRITE] [--preview DIR]
+
+group: StationsLBK
+stretch: 1.8
+
+preview_vehicle: {sheet: ../../vehicle-bus/duk/crossway_le_line_12m/sprites/dukzelena.png, row: 0, yoff: 0}
+
+objects:
+  - id: Stop-IDOL-Sign-Verge-L
+    sprite: verge-l
+    layouts: 8
+    generate: {model: lbk_r_verge, side: L}
+    name_en: "Village stop, Liberecký kraj, IDOL sign in the verge, left side"
+    name_cs: "Zastávka na vsi, Liberecký kraj, označník IDOL u krajnice, vlevo"
+    card: {name: "Village stop, Liberecký kraj", place: "Liberecký kraj", Side: "Left side", Ground: "Verge", Shelter: "Post only"}
+    fields: {level: 1, enables_pax: 1, intro_year: 2019}
+
+  - id: Stop-IDOL-Sign-Verge-P
+    sprite: verge-p
+    layouts: 8
+    generate: {model: lbk_r_verge, side: P}
+    name_en: "Village stop, Liberecký kraj, IDOL sign in the verge, right side"
+    name_cs: "Zastávka na vsi, Liberecký kraj, označník IDOL u krajnice, vpravo"
+    card: {name: "Village stop, Liberecký kraj", place: "Liberecký kraj", Side: "Right side", Ground: "Verge", Shelter: "Post only"}
+    fields: {level: 1, enables_pax: 1, intro_year: 2019}
+
+  - id: Stop-IDOL-Sign-Verge-BS
+    sprite: verge-bs
+    layouts: 8
+    generate: {model: lbk_r_verge_bs, side: L}
+    name_en: "Village stop, Liberecký kraj, IDOL sign in the verge, both sides"
+    name_cs: "Zastávka na vsi, Liberecký kraj, označník IDOL u krajnice, obě strany"
+    card: {name: "Village stop, Liberecký kraj", place: "Liberecký kraj", Side: "Both sides", Ground: "Verge", Shelter: "Post only"}
+    fields: {level: 1, enables_pax: 1, intro_year: 2019}
+
+  - id: Stop-IDOL-Sign-Paving-L
+    sprite: paving-l
+    layouts: 8
+    generate: {model: lbk_r_paving, side: L}
+    name_en: "Village stop, Liberecký kraj, IDOL sign on a pavement, left side"
+    name_cs: "Zastávka na vsi, Liberecký kraj, označník IDOL na chodníku, vlevo"
+    card: {name: "Village stop, Liberecký kraj", place: "Liberecký kraj", Side: "Left side", Ground: "Pavement", Shelter: "Post only"}
+    fields: {level: 1, enables_pax: 1, intro_year: 2019}
+
+  - id: Stop-IDOL-Sign-Paving-P
+    sprite: paving-p
+    layouts: 8
+    generate: {model: lbk_r_paving, side: P}
+    name_en: "Village stop, Liberecký kraj, IDOL sign on a pavement, right side"
+    name_cs: "Zastávka na vsi, Liberecký kraj, označník IDOL na chodníku, vpravo"
+    card: {name: "Village stop, Liberecký kraj", place: "Liberecký kraj", Side: "Right side", Ground: "Pavement", Shelter: "Post only"}
+    fields: {level: 1, enables_pax: 1, intro_year: 2019}
+
+  - id: Stop-IDOL-Sign-Paving-BS
+    sprite: paving-bs
+    layouts: 8
+    generate: {model: lbk_r_paving_bs, side: L}
+    name_en: "Village stop, Liberecký kraj, IDOL sign on a pavement, both sides"
+    name_cs: "Zastávka na vsi, Liberecký kraj, označník IDOL na chodníku, obě strany"
+    card: {name: "Village stop, Liberecký kraj", place: "Liberecký kraj", Side: "Both sides", Ground: "Pavement", Shelter: "Post only"}
+    fields: {level: 1, enables_pax: 1, intro_year: 2019}
+
+  - id: Stop-IDOL-Timber-L
+    sprite: timber-l
+    layouts: 8
+    generate: {model: lbk_r_timber, side: L}
+    name_en: "Village stop, Liberecký kraj, timber cabin with a red roof, left side"
+    name_cs: "Zastávka na vsi, Liberecký kraj, dřevěná čekárna s červenou střechou, vlevo"
+    card: {name: "Village stop, Liberecký kraj", place: "Liberecký kraj", Side: "Left side", Ground: "Verge", Shelter: "Timber cabin"}
+    fields: {level: 3, enables_pax: 1, intro_year: 1995}
+
+  - id: Stop-IDOL-Timber-P
+    sprite: timber-p
+    layouts: 8
+    generate: {model: lbk_r_timber, side: P}
+    name_en: "Village stop, Liberecký kraj, timber cabin with a red roof, right side"
+    name_cs: "Zastávka na vsi, Liberecký kraj, dřevěná čekárna s červenou střechou, vpravo"
+    card: {name: "Village stop, Liberecký kraj", place: "Liberecký kraj", Side: "Right side", Ground: "Verge", Shelter: "Timber cabin"}
+    fields: {level: 3, enables_pax: 1, intro_year: 1995}
+
+  - id: Stop-IDOL-Timber-BS
+    sprite: timber-bs
+    layouts: 8
+    generate: {model: lbk_r_timber_bs, side: L}
+    name_en: "Village stop, Liberecký kraj, timber cabin with a red roof, both sides"
+    name_cs: "Zastávka na vsi, Liberecký kraj, dřevěná čekárna s červenou střechou, obě strany"
+    card: {name: "Village stop, Liberecký kraj", place: "Liberecký kraj", Side: "Both sides", Ground: "Verge", Shelter: "Timber cabin"}
+    fields: {level: 3, enables_pax: 1, intro_year: 1995}
+
+  - id: Stop-IDOL-Logs-L
+    sprite: logs-l
+    layouts: 8
+    generate: {model: lbk_r_logs, side: L}
+    name_en: "Village stop, Liberecký kraj, open pavilion of logs, left side"
+    name_cs: "Zastávka na vsi, Liberecký kraj, otevřený srubový přístřešek, vlevo"
+    card: {name: "Village stop, Liberecký kraj", place: "Liberecký kraj", Side: "Left side", Ground: "Verge", Shelter: "Log pavilion"}
+    fields: {level: 3, enables_pax: 1, intro_year: 2000}
+
+  - id: Stop-IDOL-Logs-P
+    sprite: logs-p
+    layouts: 8
+    generate: {model: lbk_r_logs, side: P}
+    name_en: "Village stop, Liberecký kraj, open pavilion of logs, right side"
+    name_cs: "Zastávka na vsi, Liberecký kraj, otevřený srubový přístřešek, vpravo"
+    card: {name: "Village stop, Liberecký kraj", place: "Liberecký kraj", Side: "Right side", Ground: "Verge", Shelter: "Log pavilion"}
+    fields: {level: 3, enables_pax: 1, intro_year: 2000}
+
+  - id: Stop-IDOL-Logs-BS
+    sprite: logs-bs
+    layouts: 8
+    generate: {model: lbk_r_logs_bs, side: L}
+    name_en: "Village stop, Liberecký kraj, open pavilion of logs, both sides"
+    name_cs: "Zastávka na vsi, Liberecký kraj, otevřený srubový přístřešek, obě strany"
+    card: {name: "Village stop, Liberecký kraj", place: "Liberecký kraj", Side: "Both sides", Ground: "Verge", Shelter: "Log pavilion"}
+    fields: {level: 3, enables_pax: 1, intro_year: 2000}
+
+  - id: Stop-IDOL-Masonry-L
+    sprite: masonry-l
+    layouts: 8
+    generate: {model: lbk_r_masonry, side: L}
+    name_en: "Village stop, Liberecký kraj, white hut with a dark red roof edge, left side"
+    name_cs: "Zastávka na vsi, Liberecký kraj, bílá čekárna s tmavě červeným okrajem střechy, vlevo"
+    card: {name: "Village stop, Liberecký kraj", place: "Liberecký kraj", Side: "Left side", Ground: "Verge", Shelter: "White hut, red edge"}
+    fields: {level: 3, enables_pax: 1, intro_year: 1975}
+
+  - id: Stop-IDOL-Masonry-P
+    sprite: masonry-p
+    layouts: 8
+    generate: {model: lbk_r_masonry, side: P}
+    name_en: "Village stop, Liberecký kraj, white hut with a dark red roof edge, right side"
+    name_cs: "Zastávka na vsi, Liberecký kraj, bílá čekárna s tmavě červeným okrajem střechy, vpravo"
+    card: {name: "Village stop, Liberecký kraj", place: "Liberecký kraj", Side: "Right side", Ground: "Verge", Shelter: "White hut, red edge"}
+    fields: {level: 3, enables_pax: 1, intro_year: 1975}
+
+  - id: Stop-IDOL-Masonry-BS
+    sprite: masonry-bs
+    layouts: 8
+    generate: {model: lbk_r_masonry_bs, side: L}
+    name_en: "Village stop, Liberecký kraj, white hut with a dark red roof edge, both sides"
+    name_cs: "Zastávka na vsi, Liberecký kraj, bílá čekárna s tmavě červeným okrajem střechy, obě strany"
+    card: {name: "Village stop, Liberecký kraj", place: "Liberecký kraj", Side: "Both sides", Ground: "Verge", Shelter: "White hut, red edge"}
+    fields: {level: 3, enables_pax: 1, intro_year: 1975}
+
+  - id: Stop-IDOL-Plastered-L
+    sprite: plastered-l
+    layouts: 8
+    generate: {model: lbk_r_plastered, side: L}
+    name_en: "Village stop, Liberecký kraj, open plastered shelter, left side"
+    name_cs: "Zastávka na vsi, Liberecký kraj, otevřený omítnutý přístřešek, vlevo"
+    card: {name: "Village stop, Liberecký kraj", place: "Liberecký kraj", Side: "Left side", Ground: "Verge", Shelter: "Open plastered"}
+    fields: {level: 3, enables_pax: 1, intro_year: 1980}
+
+  - id: Stop-IDOL-Plastered-P
+    sprite: plastered-p
+    layouts: 8
+    generate: {model: lbk_r_plastered, side: P}
+    name_en: "Village stop, Liberecký kraj, open plastered shelter, right side"
+    name_cs: "Zastávka na vsi, Liberecký kraj, otevřený omítnutý přístřešek, vpravo"
+    card: {name: "Village stop, Liberecký kraj", place: "Liberecký kraj", Side: "Right side", Ground: "Verge", Shelter: "Open plastered"}
+    fields: {level: 3, enables_pax: 1, intro_year: 1980}
+
+  - id: Stop-IDOL-Plastered-BS
+    sprite: plastered-bs
+    layouts: 8
+    generate: {model: lbk_r_plastered_bs, side: L}
+    name_en: "Village stop, Liberecký kraj, open plastered shelter, both sides"
+    name_cs: "Zastávka na vsi, Liberecký kraj, otevřený omítnutý přístřešek, obě strany"
+    card: {name: "Village stop, Liberecký kraj", place: "Liberecký kraj", Side: "Both sides", Ground: "Verge", Shelter: "Open plastered"}
+    fields: {level: 3, enables_pax: 1, intro_year: 1980}
+
+  - id: Stop-IDOL-Tilted-L
+    sprite: tilted-l
+    layouts: 8
+    generate: {model: lbk_r_tilted, side: L}
+    name_en: "Village stop, Liberecký kraj, glass roof tilted to the road, left side"
+    name_cs: "Zastávka na vsi, Liberecký kraj, skleněná střecha zdvižená k silnici, vlevo"
+    card: {name: "Village stop, Liberecký kraj", place: "Liberecký kraj", Side: "Left side", Ground: "Pavement", Shelter: "Tilted glass"}
+    fields: {level: 3, enables_pax: 1, intro_year: 2012}
+
+  - id: Stop-IDOL-Tilted-P
+    sprite: tilted-p
+    layouts: 8
+    generate: {model: lbk_r_tilted, side: P}
+    name_en: "Village stop, Liberecký kraj, glass roof tilted to the road, right side"
+    name_cs: "Zastávka na vsi, Liberecký kraj, skleněná střecha zdvižená k silnici, vpravo"
+    card: {name: "Village stop, Liberecký kraj", place: "Liberecký kraj", Side: "Right side", Ground: "Pavement", Shelter: "Tilted glass"}
+    fields: {level: 3, enables_pax: 1, intro_year: 2012}
+
+  - id: Stop-IDOL-Tilted-BS
+    sprite: tilted-bs
+    layouts: 8
+    generate: {model: lbk_r_tilted_bs, side: L}
+    name_en: "Village stop, Liberecký kraj, glass roof tilted to the road, both sides"
+    name_cs: "Zastávka na vsi, Liberecký kraj, skleněná střecha zdvižená k silnici, obě strany"
+    card: {name: "Village stop, Liberecký kraj", place: "Liberecký kraj", Side: "Both sides", Ground: "Pavement", Shelter: "Tilted glass"}
+    fields: {level: 3, enables_pax: 1, intro_year: 2012}
+
+  - id: Stop-IDOL-Glass-L
+    sprite: glass-l
+    layouts: 8
+    generate: {model: lbk_r_glass, side: L}
+    name_en: "Village stop, Liberecký kraj, dark glass shelter, left side"
+    name_cs: "Zastávka na vsi, Liberecký kraj, tmavý skleněný přístřešek, vlevo"
+    card: {name: "Village stop, Liberecký kraj", place: "Liberecký kraj", Side: "Left side", Ground: "Pavement", Shelter: "Glass shelter"}
+    fields: {level: 3, enables_pax: 1, intro_year: 2008}
+
+  - id: Stop-IDOL-Glass-P
+    sprite: glass-p
+    layouts: 8
+    generate: {model: lbk_r_glass, side: P}
+    name_en: "Village stop, Liberecký kraj, dark glass shelter, right side"
+    name_cs: "Zastávka na vsi, Liberecký kraj, tmavý skleněný přístřešek, vpravo"
+    card: {name: "Village stop, Liberecký kraj", place: "Liberecký kraj", Side: "Right side", Ground: "Pavement", Shelter: "Glass shelter"}
+    fields: {level: 3, enables_pax: 1, intro_year: 2008}
+
+  - id: Stop-IDOL-Glass-BS
+    sprite: glass-bs
+    layouts: 8
+    generate: {model: lbk_r_glass_bs, side: L}
+    name_en: "Village stop, Liberecký kraj, dark glass shelter, both sides"
+    name_cs: "Zastávka na vsi, Liberecký kraj, tmavý skleněný přístřešek, obě strany"
+    card: {name: "Village stop, Liberecký kraj", place: "Liberecký kraj", Side: "Both sides", Ground: "Pavement", Shelter: "Glass shelter"}
+    fields: {level: 3, enables_pax: 1, intro_year: 2008}
+
+  - id: Stop-IDOL-Curved-L
+    sprite: curved-l
+    layouts: 8
+    generate: {model: lbk_r_curved, side: L}
+    name_en: "Village stop, Liberecký kraj, glass shelter with one wide arch, left side"
+    name_cs: "Zastávka na vsi, Liberecký kraj, skleněný přístřešek s jedním širokým obloukem, vlevo"
+    card: {name: "Village stop, Liberecký kraj", place: "Liberecký kraj", Side: "Left side", Ground: "Pavement", Shelter: "One arch"}
+    fields: {level: 3, enables_pax: 1, intro_year: 2005}
+
+  - id: Stop-IDOL-Curved-P
+    sprite: curved-p
+    layouts: 8
+    generate: {model: lbk_r_curved, side: P}
+    name_en: "Village stop, Liberecký kraj, glass shelter with one wide arch, right side"
+    name_cs: "Zastávka na vsi, Liberecký kraj, skleněný přístřešek s jedním širokým obloukem, vpravo"
+    card: {name: "Village stop, Liberecký kraj", place: "Liberecký kraj", Side: "Right side", Ground: "Pavement", Shelter: "One arch"}
+    fields: {level: 3, enables_pax: 1, intro_year: 2005}
+
+  - id: Stop-IDOL-Curved-BS
+    sprite: curved-bs
+    layouts: 8
+    generate: {model: lbk_r_curved_bs, side: L}
+    name_en: "Village stop, Liberecký kraj, glass shelter with one wide arch, both sides"
+    name_cs: "Zastávka na vsi, Liberecký kraj, skleněný přístřešek s jedním širokým obloukem, obě strany"
+    card: {name: "Village stop, Liberecký kraj", place: "Liberecký kraj", Side: "Both sides", Ground: "Pavement", Shelter: "One arch"}
+    fields: {level: 3, enables_pax: 1, intro_year: 2005}
+
+  - id: Stop-IDOL-Arched-L
+    sprite: arched-l
+    layouts: 8
+    generate: {model: lbk_r_arched, side: L}
+    name_en: "Village stop, Liberecký kraj, green shelter with small arches, left side"
+    name_cs: "Zastávka na vsi, Liberecký kraj, zelený přístřešek s malými oblouky, vlevo"
+    card: {name: "Village stop, Liberecký kraj", place: "Liberecký kraj", Side: "Left side", Ground: "Pavement", Shelter: "Small arches, green"}
+    fields: {level: 3, enables_pax: 1, intro_year: 2000}
+
+  - id: Stop-IDOL-Arched-P
+    sprite: arched-p
+    layouts: 8
+    generate: {model: lbk_r_arched, side: P}
+    name_en: "Village stop, Liberecký kraj, green shelter with small arches, right side"
+    name_cs: "Zastávka na vsi, Liberecký kraj, zelený přístřešek s malými oblouky, vpravo"
+    card: {name: "Village stop, Liberecký kraj", place: "Liberecký kraj", Side: "Right side", Ground: "Pavement", Shelter: "Small arches, green"}
+    fields: {level: 3, enables_pax: 1, intro_year: 2000}
+
+  - id: Stop-IDOL-Arched-BS
+    sprite: arched-bs
+    layouts: 8
+    generate: {model: lbk_r_arched_bs, side: L}
+    name_en: "Village stop, Liberecký kraj, green shelter with small arches, both sides"
+    name_cs: "Zastávka na vsi, Liberecký kraj, zelený přístřešek s malými oblouky, obě strany"
+    card: {name: "Village stop, Liberecký kraj", place: "Liberecký kraj", Side: "Both sides", Ground: "Pavement", Shelter: "Small arches, green"}
+    fields: {level: 3, enables_pax: 1, intro_year: 2000}
+
+  - id: Stop-IDOL-Sheet-L
+    sprite: sheet-l
+    layouts: 8
+    generate: {model: lbk_r_sheet, side: L}
+    name_en: "Village stop, Liberecký kraj, green hut of folded sheet, left side"
+    name_cs: "Zastávka na vsi, Liberecký kraj, zelená čekárna ze skládaného plechu, vlevo"
+    card: {name: "Village stop, Liberecký kraj", place: "Liberecký kraj", Side: "Left side", Ground: "Verge", Shelter: "Sheet hut"}
+    fields: {level: 3, enables_pax: 1, intro_year: 1985}
+
+  - id: Stop-IDOL-Sheet-P
+    sprite: sheet-p
+    layouts: 8
+    generate: {model: lbk_r_sheet, side: P}
+    name_en: "Village stop, Liberecký kraj, green hut of folded sheet, right side"
+    name_cs: "Zastávka na vsi, Liberecký kraj, zelená čekárna ze skládaného plechu, vpravo"
+    card: {name: "Village stop, Liberecký kraj", place: "Liberecký kraj", Side: "Right side", Ground: "Verge", Shelter: "Sheet hut"}
+    fields: {level: 3, enables_pax: 1, intro_year: 1985}
+
+  - id: Stop-IDOL-Sheet-BS
+    sprite: sheet-bs
+    layouts: 8
+    generate: {model: lbk_r_sheet_bs, side: L}
+    name_en: "Village stop, Liberecký kraj, green hut of folded sheet, both sides"
+    name_cs: "Zastávka na vsi, Liberecký kraj, zelená čekárna ze skládaného plechu, obě strany"
+    card: {name: "Village stop, Liberecký kraj", place: "Liberecký kraj", Side: "Both sides", Ground: "Verge", Shelter: "Sheet hut"}
+    fields: {level: 3, enables_pax: 1, intro_year: 1985}
+
+  - id: Stop-Jablonec-L
+    sprite: jablonec-l
+    layouts: 8
+    generate: {model: lbk_r_jablonec, side: L}
+    name_en: "City stop Jablonec nad Nisou, new grey shelter with milky glass, left side"
+    name_cs: "Městská zastávka Jablonec nad Nisou, nový šedý přístřešek s mléčným sklem, vlevo"
+    card: {name: "City stop Jablonec nad Nisou", place: "Liberecký kraj", Side: "Left side", Ground: "Pavement", Shelter: "Tilted glass"}
+    fields: {level: 4, enables_pax: 1, intro_year: 2025}
+
+  - id: Stop-Jablonec-P
+    sprite: jablonec-p
+    layouts: 8
+    generate: {model: lbk_r_jablonec, side: P}
+    name_en: "City stop Jablonec nad Nisou, new grey shelter with milky glass, right side"
+    name_cs: "Městská zastávka Jablonec nad Nisou, nový šedý přístřešek s mléčným sklem, vpravo"
+    card: {name: "City stop Jablonec nad Nisou", place: "Liberecký kraj", Side: "Right side", Ground: "Pavement", Shelter: "Tilted glass"}
+    fields: {level: 4, enables_pax: 1, intro_year: 2025}
+
+  - id: Stop-Jablonec-BS
+    sprite: jablonec-bs
+    layouts: 8
+    generate: {model: lbk_r_jablonec_bs, side: L}
+    name_en: "City stop Jablonec nad Nisou, new grey shelter with milky glass, both sides"
+    name_cs: "Městská zastávka Jablonec nad Nisou, nový šedý přístřešek s mléčným sklem, obě strany"
+    card: {name: "City stop Jablonec nad Nisou", place: "Liberecký kraj", Side: "Both sides", Ground: "Pavement", Shelter: "Tilted glass"}
+    fields: {level: 4, enables_pax: 1, intro_year: 2025}
+
+  - id: Stop-DPMLJ-Red-L
+    sprite: red-l
+    layouts: 8
+    generate: {model: lbk_r_red, side: L}
+    name_en: "City stop Liberec, red post, left side"
+    name_cs: "Městská zastávka Liberec, červený označník, vlevo"
+    card: {name: "City stop Liberec", place: "Liberecký kraj", Side: "Left side", Ground: "Pavement", Shelter: "Post only", Sign: "Red post"}
+    fields: {level: 1, enables_pax: 1, intro_year: 1995}
+
+  - id: Stop-DPMLJ-Red-P
+    sprite: red-p
+    layouts: 8
+    generate: {model: lbk_r_red, side: P}
+    name_en: "City stop Liberec, red post, right side"
+    name_cs: "Městská zastávka Liberec, červený označník, vpravo"
+    card: {name: "City stop Liberec", place: "Liberecký kraj", Side: "Right side", Ground: "Pavement", Shelter: "Post only", Sign: "Red post"}
+    fields: {level: 1, enables_pax: 1, intro_year: 1995}
+
+  - id: Stop-DPMLJ-Red-BS
+    sprite: red-bs
+    layouts: 8
+    generate: {model: lbk_r_red_bs, side: L}
+    name_en: "City stop Liberec, red post, both sides"
+    name_cs: "Městská zastávka Liberec, červený označník, obě strany"
+    card: {name: "City stop Liberec", place: "Liberecký kraj", Side: "Both sides", Ground: "Pavement", Shelter: "Post only", Sign: "Red post"}
+    fields: {level: 1, enables_pax: 1, intro_year: 1995}
+
+  - id: Stop-DPMLJ-Red-Arched-L
+    sprite: red-arched-l
+    layouts: 8
+    generate: {model: lbk_r_red_arched, side: L}
+    name_en: "City stop Liberec, red post, green shelter with arches, left side"
+    name_cs: "Městská zastávka Liberec, červený označník, zelený přístřešek s oblouky, vlevo"
+    card: {name: "City stop Liberec", place: "Liberecký kraj", Side: "Left side", Ground: "Pavement", Shelter: "Small arches, green", Sign: "Red post"}
+    fields: {level: 4, enables_pax: 1, intro_year: 1995}
+
+  - id: Stop-DPMLJ-Red-Arched-P
+    sprite: red-arched-p
+    layouts: 8
+    generate: {model: lbk_r_red_arched, side: P}
+    name_en: "City stop Liberec, red post, green shelter with arches, right side"
+    name_cs: "Městská zastávka Liberec, červený označník, zelený přístřešek s oblouky, vpravo"
+    card: {name: "City stop Liberec", place: "Liberecký kraj", Side: "Right side", Ground: "Pavement", Shelter: "Small arches, green", Sign: "Red post"}
+    fields: {level: 4, enables_pax: 1, intro_year: 1995}
+
+  - id: Stop-DPMLJ-Red-Arched-BS
+    sprite: red-arched-bs
+    layouts: 8
+    generate: {model: lbk_r_red_arched_bs, side: L}
+    name_en: "City stop Liberec, red post, green shelter with arches, both sides"
+    name_cs: "Městská zastávka Liberec, červený označník, zelený přístřešek s oblouky, obě strany"
+    card: {name: "City stop Liberec", place: "Liberecký kraj", Side: "Both sides", Ground: "Pavement", Shelter: "Small arches, green", Sign: "Red post"}
+    fields: {level: 4, enables_pax: 1, intro_year: 1995}
+
+  - id: Stop-DPMLJ-Grey-L
+    sprite: grey-l
+    layouts: 8
+    generate: {model: lbk_r_grey, side: L}
+    name_en: "City stop Liberec, grey post, left side"
+    name_cs: "Městská zastávka Liberec, šedý označník, vlevo"
+    card: {name: "City stop Liberec", place: "Liberecký kraj", Side: "Left side", Ground: "Pavement", Shelter: "Post only", Sign: "Tall grey frame"}
+    fields: {level: 1, enables_pax: 1, intro_year: 2015}
+
+  - id: Stop-DPMLJ-Grey-P
+    sprite: grey-p
+    layouts: 8
+    generate: {model: lbk_r_grey, side: P}
+    name_en: "City stop Liberec, grey post, right side"
+    name_cs: "Městská zastávka Liberec, šedý označník, vpravo"
+    card: {name: "City stop Liberec", place: "Liberecký kraj", Side: "Right side", Ground: "Pavement", Shelter: "Post only", Sign: "Tall grey frame"}
+    fields: {level: 1, enables_pax: 1, intro_year: 2015}
+
+  - id: Stop-DPMLJ-Grey-BS
+    sprite: grey-bs
+    layouts: 8
+    generate: {model: lbk_r_grey_bs, side: L}
+    name_en: "City stop Liberec, grey post, both sides"
+    name_cs: "Městská zastávka Liberec, šedý označník, obě strany"
+    card: {name: "City stop Liberec", place: "Liberecký kraj", Side: "Both sides", Ground: "Pavement", Shelter: "Post only", Sign: "Tall grey frame"}
+    fields: {level: 1, enables_pax: 1, intro_year: 2015}
+
+  - id: Stop-DPMLJ-Grey-Arched-L
+    sprite: grey-arched-l
+    layouts: 8
+    generate: {model: lbk_r_grey_arched, side: L}
+    name_en: "City stop Liberec, grey post, green shelter with arches, left side"
+    name_cs: "Městská zastávka Liberec, šedý označník, zelený přístřešek s oblouky, vlevo"
+    card: {name: "City stop Liberec", place: "Liberecký kraj", Side: "Left side", Ground: "Pavement", Shelter: "Small arches, green", Sign: "Tall grey frame"}
+    fields: {level: 4, enables_pax: 1, intro_year: 2015}
+
+  - id: Stop-DPMLJ-Grey-Arched-P
+    sprite: grey-arched-p
+    layouts: 8
+    generate: {model: lbk_r_grey_arched, side: P}
+    name_en: "City stop Liberec, grey post, green shelter with arches, right side"
+    name_cs: "Městská zastávka Liberec, šedý označník, zelený přístřešek s oblouky, vpravo"
+    card: {name: "City stop Liberec", place: "Liberecký kraj", Side: "Right side", Ground: "Pavement", Shelter: "Small arches, green", Sign: "Tall grey frame"}
+    fields: {level: 4, enables_pax: 1, intro_year: 2015}
+
+  - id: Stop-DPMLJ-Grey-Arched-BS
+    sprite: grey-arched-bs
+    layouts: 8
+    generate: {model: lbk_r_grey_arched_bs, side: L}
+    name_en: "City stop Liberec, grey post, green shelter with arches, both sides"
+    name_cs: "Městská zastávka Liberec, šedý označník, zelený přístřešek s oblouky, obě strany"
+    card: {name: "City stop Liberec", place: "Liberecký kraj", Side: "Both sides", Ground: "Pavement", Shelter: "Small arches, green", Sign: "Tall grey frame"}
+    fields: {level: 4, enables_pax: 1, intro_year: 2015}
+
+  - id: Stop-DPMLJ-Display-L
+    sprite: led-l
+    layouts: 8
+    generate: {model: lbk_r_led, side: L}
+    name_en: "City stop Liberec, grey post with a departure display, left side"
+    name_cs: "Městská zastávka Liberec, šedý označník s odjezdovou tabulí, vlevo"
+    card: {name: "City stop Liberec", place: "Liberecký kraj", Side: "Left side", Ground: "Pavement", Shelter: "Post only", Sign: "Departure board"}
+    fields: {level: 2, enables_pax: 1, intro_year: 2020}
+
+  - id: Stop-DPMLJ-Display-P
+    sprite: led-p
+    layouts: 8
+    generate: {model: lbk_r_led, side: P}
+    name_en: "City stop Liberec, grey post with a departure display, right side"
+    name_cs: "Městská zastávka Liberec, šedý označník s odjezdovou tabulí, vpravo"
+    card: {name: "City stop Liberec", place: "Liberecký kraj", Side: "Right side", Ground: "Pavement", Shelter: "Post only", Sign: "Departure board"}
+    fields: {level: 2, enables_pax: 1, intro_year: 2020}
+
+  - id: Stop-DPMLJ-Display-BS
+    sprite: led-bs
+    layouts: 8
+    generate: {model: lbk_r_led_bs, side: L}
+    name_en: "City stop Liberec, grey post with a departure display, both sides"
+    name_cs: "Městská zastávka Liberec, šedý označník s odjezdovou tabulí, obě strany"
+    card: {name: "City stop Liberec", place: "Liberecký kraj", Side: "Both sides", Ground: "Pavement", Shelter: "Post only", Sign: "Departure board"}
+    fields: {level: 2, enables_pax: 1, intro_year: 2020}
+
+  - id: Stop-DPMLJ-Display-Flat-L
+    sprite: led-flat-l
+    layouts: 8
+    generate: {model: lbk_r_led_flat, side: L}
+    name_en: "City stop Liberec, departure display, flat grey shelter, left side"
+    name_cs: "Městská zastávka Liberec, odjezdová tabule, plochý šedý přístřešek, vlevo"
+    card: {name: "City stop Liberec", place: "Liberecký kraj", Side: "Left side", Ground: "Pavement", Shelter: "Glass shelter", Sign: "Departure board"}
+    fields: {level: 4, enables_pax: 1, intro_year: 2020}
+
+  - id: Stop-DPMLJ-Display-Flat-P
+    sprite: led-flat-p
+    layouts: 8
+    generate: {model: lbk_r_led_flat, side: P}
+    name_en: "City stop Liberec, departure display, flat grey shelter, right side"
+    name_cs: "Městská zastávka Liberec, odjezdová tabule, plochý šedý přístřešek, vpravo"
+    card: {name: "City stop Liberec", place: "Liberecký kraj", Side: "Right side", Ground: "Pavement", Shelter: "Glass shelter", Sign: "Departure board"}
+    fields: {level: 4, enables_pax: 1, intro_year: 2020}
+
+  - id: Stop-DPMLJ-Display-Flat-BS
+    sprite: led-flat-bs
+    layouts: 8
+    generate: {model: lbk_r_led_flat_bs, side: L}
+    name_en: "City stop Liberec, departure display, flat grey shelter, both sides"
+    name_cs: "Městská zastávka Liberec, odjezdová tabule, plochý šedý přístřešek, obě strany"
+    card: {name: "City stop Liberec", place: "Liberecký kraj", Side: "Both sides", Ground: "Pavement", Shelter: "Glass shelter", Sign: "Departure board"}
+    fields: {level: 4, enables_pax: 1, intro_year: 2020}
+
+  - id: Stop-DPMLJ-Klasterni-L
+    sprite: klasterni-l
+    layouts: 8
+    generate: {model: lbk_r_klasterni, side: L}
+    name_en: "City stop Liberec, dark shelter with a timber soffit, left side"
+    name_cs: "Městská zastávka Liberec, tmavý přístřešek s dřevěným podhledem, vlevo"
+    card: {name: "City stop Liberec", place: "Liberecký kraj", Side: "Left side", Ground: "Pavement", Shelter: "Timber roof edge", Sign: "Tall grey frame"}
+    fields: {level: 4, enables_pax: 1, intro_year: 2025}
+
+  - id: Stop-DPMLJ-Klasterni-P
+    sprite: klasterni-p
+    layouts: 8
+    generate: {model: lbk_r_klasterni, side: P}
+    name_en: "City stop Liberec, dark shelter with a timber soffit, right side"
+    name_cs: "Městská zastávka Liberec, tmavý přístřešek s dřevěným podhledem, vpravo"
+    card: {name: "City stop Liberec", place: "Liberecký kraj", Side: "Right side", Ground: "Pavement", Shelter: "Timber roof edge", Sign: "Tall grey frame"}
+    fields: {level: 4, enables_pax: 1, intro_year: 2025}
+
+  - id: Stop-DPMLJ-Klasterni-BS
+    sprite: klasterni-bs
+    layouts: 8
+    generate: {model: lbk_r_klasterni_bs, side: L}
+    name_en: "City stop Liberec, dark shelter with a timber soffit, both sides"
+    name_cs: "Městská zastávka Liberec, tmavý přístřešek s dřevěným podhledem, obě strany"
+    card: {name: "City stop Liberec", place: "Liberecký kraj", Side: "Both sides", Ground: "Pavement", Shelter: "Timber roof edge", Sign: "Tall grey frame"}
+    fields: {level: 4, enables_pax: 1, intro_year: 2025}
+
+  - id: Stop-CeskaLipa-L
+    sprite: ceskalipa-l
+    layouts: 8
+    generate: {model: lbk_r_ceskalipa, side: L}
+    name_en: "City stop Česká Lípa, round-topped post, left side"
+    name_cs: "Městská zastávka Česká Lípa, označník s obloukem, vlevo"
+    card: {name: "City stop Česká Lípa", place: "Liberecký kraj", Side: "Left side", Ground: "Pavement", Shelter: "Post only"}
+    fields: {level: 1, enables_pax: 1, intro_year: 1995}
+
+  - id: Stop-CeskaLipa-P
+    sprite: ceskalipa-p
+    layouts: 8
+    generate: {model: lbk_r_ceskalipa, side: P}
+    name_en: "City stop Česká Lípa, round-topped post, right side"
+    name_cs: "Městská zastávka Česká Lípa, označník s obloukem, vpravo"
+    card: {name: "City stop Česká Lípa", place: "Liberecký kraj", Side: "Right side", Ground: "Pavement", Shelter: "Post only"}
+    fields: {level: 1, enables_pax: 1, intro_year: 1995}
+
+  - id: Stop-CeskaLipa-BS
+    sprite: ceskalipa-bs
+    layouts: 8
+    generate: {model: lbk_r_ceskalipa_bs, side: L}
+    name_en: "City stop Česká Lípa, round-topped post, both sides"
+    name_cs: "Městská zastávka Česká Lípa, označník s obloukem, obě strany"
+    card: {name: "City stop Česká Lípa", place: "Liberecký kraj", Side: "Both sides", Ground: "Pavement", Shelter: "Post only"}
+    fields: {level: 1, enables_pax: 1, intro_year: 1995}
+
+  - id: Stop-CeskaLipa-Glass-L
+    sprite: ceskalipa-glass-l
+    layouts: 8
+    generate: {model: lbk_r_ceskalipa_glass, side: L}
+    name_en: "City stop Česká Lípa, round-topped post, light grey glass shelter, left side"
+    name_cs: "Městská zastávka Česká Lípa, označník s obloukem, světle šedý skleněný přístřešek, vlevo"
+    card: {name: "City stop Česká Lípa", place: "Liberecký kraj", Side: "Left side", Ground: "Pavement", Shelter: "Glass shelter"}
+    fields: {level: 4, enables_pax: 1, intro_year: 2000}
+
+  - id: Stop-CeskaLipa-Glass-P
+    sprite: ceskalipa-glass-p
+    layouts: 8
+    generate: {model: lbk_r_ceskalipa_glass, side: P}
+    name_en: "City stop Česká Lípa, round-topped post, light grey glass shelter, right side"
+    name_cs: "Městská zastávka Česká Lípa, označník s obloukem, světle šedý skleněný přístřešek, vpravo"
+    card: {name: "City stop Česká Lípa", place: "Liberecký kraj", Side: "Right side", Ground: "Pavement", Shelter: "Glass shelter"}
+    fields: {level: 4, enables_pax: 1, intro_year: 2000}
+
+  - id: Stop-CeskaLipa-Glass-BS
+    sprite: ceskalipa-glass-bs
+    layouts: 8
+    generate: {model: lbk_r_ceskalipa_glass_bs, side: L}
+    name_en: "City stop Česká Lípa, round-topped post, light grey glass shelter, both sides"
+    name_cs: "Městská zastávka Česká Lípa, označník s obloukem, světle šedý skleněný přístřešek, obě strany"
+    card: {name: "City stop Česká Lípa", place: "Liberecký kraj", Side: "Both sides", Ground: "Pavement", Shelter: "Glass shelter"}
+    fields: {level: 4, enables_pax: 1, intro_year: 2000}

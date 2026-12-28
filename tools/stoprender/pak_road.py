@@ -154,7 +154,8 @@ def arched_shelter(tile, frame, b0=0.30, bays=4, w=0.125, sheet=(212, 220, 218),
     if rail is not None:
         S.append(Solid(lambda p: sd_box(p, (b0, cb + 0.002, 4.6), (b1, cb + 0.007, 5.3)), rail, part=sp, snow=False))
     S.append(Solid(lambda p: sd_box(p, (b0 + 0.05, cb + 0.008, 2.6), (b1 - 0.06, cb + 0.034, 3.2)), bench, part=sp, snow=False))
-    S.append(Solid(lambda p: sd_box(p, (b0 + 1.4 * w, cb + 0.003, 5.8), (b0 + 2.2 * w, cb + 0.008, 8.6)), (238, 238, 234), part=sp, snow=False))
+    if bays > 1:
+        S.append(Solid(lambda p: sd_box(p, (b0 + 1.4 * w, cb + 0.003, 5.8), (b0 + 2.2 * w, cb + 0.008, 8.6)), (238, 238, 234), part=sp, snow=False))
     if poster:
         def ad(ctx):
             out = np.tile(np.array((150, 154, 158), float), (ctx.z.size, 1))

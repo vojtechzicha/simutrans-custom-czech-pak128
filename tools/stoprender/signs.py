@@ -151,6 +151,9 @@ SIGNS = {
                              [e + r.replace("1", c) + e for r in ["1WWWWWW1", "1LLWLLW1", "1WWWWWW1", "1LLLWLW1", "1WWWWWW1"] + n_("1SSSSSS1", 4) + ["111GG111"] + n_("1.GGGG.1", 3) + n_("1......1", 2)],
                              [e + r.replace("1", c) + e for r in n_("1SSSSSS1", 9) + ["111GG111"] + n_("1.GGGG.1", 3) + n_("1......1", 2)], post=3 + len(e), foot=e + f"{c}......{c}" + e)
        for k, c, e, top in (("grey", "D", "", ["DDDDDDDD"]), ("led", "P", ".", ["PPPPPPPPPP", "PKRRKRRRKP", "PKKKKKKKKP", "PPPPPPPPPP"]))},          # the display is wider than its post, a T
+    # Česká Lípa: two tubes joined at the top by a half circle, filled with white panels: the name, the blue square with a black bus, the lines in red; a white timetable board between the legs (photo Svatého Kříže CL MHD, 2023)
+    "ceskalipa": Drawing(["..PPPP..", ".PWWWWP.", "PWKKKKWP", "PBBBBBBP", "PBWWWWBP", "PBKKKKBP", "PBWWWWBP", "PBBBBBBP", "PRRWRRWP", "PWWWWWWP", "PWRRWRRP"], ["PWWWWWWP", "PLLWLLWP", "PWWWWWWP", "PLWLLLWP", "PWWWWWWP", "PPPPPPPP"] + n_("P......p", 9),
+                         ["PSSSSSSP"] * 5 + ["PPPPPPPP"] + n_("P......p", 9), foot="P......p"),
     # Plzeň region: the disc with the white band and the yellow and green mark (photo Rokycany, Dvořákova), on two legs or one tube
     "idpk": Drawing(["..BBBB..", ".BBBBBB.", "BBBBBBBB", "WWWWWWWW", "WYONNNNW", "WWWWWWWW", "BBBBBBBB", ".BBBBBB.", "PllllllP", "PlKKKKlP", "PllllllP"],
                     ["GGGGGGGG", "GWWGWWWG", "GLLGLLLG", "GWWGWWWG", "GLLGLLLG", "GWWGWWWG", "GGGGGGGG"] + n_("P......p", 11), ["GGGGGGGG"] + n_("GSSSSSSG", 5) + ["GGGGGGGG"] + n_("P......p", 11), disc=8,
