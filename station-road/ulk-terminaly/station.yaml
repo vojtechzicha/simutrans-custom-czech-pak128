@@ -234,3 +234,147 @@ objects:
     name_cs: "Budova autobusového terminálu Žatec, pískovec s kruhovou věží"
     card: {name: "Žatec bus terminal building", place: "Ústecký kraj", section: "Bus stations"}
     fields: {type: extension, level: 8, enables_pax: 1, enables_post: 1, intro_year: 2015}
+
+  - id: Bus-Roudnice-L
+    sprite: roudnice-l
+    layouts: 8
+    generate: {model: ulk_roudnice, side: L}
+    name_en: "Roudnice nad Labem, bus station, pillar and bench on setts, left side"
+    name_cs: "Roudnice nad Labem, autobusové nádraží, sloupek a lavička na dlažbě, vlevo"
+    card: {name: "Roudnice nad Labem bus station", place: "Ústecký kraj", Side: "Left side", Roof: "No roof", section: "Bus stations"}
+    fields: {level: 5, enables_pax: 1, intro_year: 2000}
+
+  - id: Bus-Roudnice-P
+    sprite: roudnice-p
+    layouts: 8
+    generate: {model: ulk_roudnice, side: P}
+    name_en: "Roudnice nad Labem, bus station, pillar and bench on setts, right side"
+    name_cs: "Roudnice nad Labem, autobusové nádraží, sloupek a lavička na dlažbě, vpravo"
+    card: {name: "Roudnice nad Labem bus station", place: "Ústecký kraj", Side: "Right side", Roof: "No roof", section: "Bus stations"}
+    fields: {level: 5, enables_pax: 1, intro_year: 2000}
+
+  - id: Bus-Roudnice-BS
+    sprite: roudnice-bs
+    layouts: 8
+    generate: {model: ulk_roudnice, side: BS}
+    name_en: "Roudnice nad Labem, bus station, pillar and bench on setts, both sides"
+    name_cs: "Roudnice nad Labem, autobusové nádraží, sloupek a lavička na dlažbě, obě strany"
+    card: {name: "Roudnice nad Labem bus station", place: "Ústecký kraj", Side: "Both sides", Roof: "No roof", section: "Bus stations"}
+    fields: {level: 5, enables_pax: 1, intro_year: 2000}
+
+  - id: Bus-Roudnice-Shelter-L
+    sprite: roudnice-shelter-l
+    layouts: 8
+    generate: {model: ulk_roudnice_shelter, side: L}
+    name_en: "Roudnice nad Labem, bus station, small glass shelter on setts, left side"
+    name_cs: "Roudnice nad Labem, autobusové nádraží, malý prosklený přístřešek na dlažbě, vlevo"
+    card: {name: "Roudnice nad Labem bus station", place: "Ústecký kraj", Side: "Left side", Roof: "Small glass shelter", section: "Bus stations"}
+    fields: {level: 5, enables_pax: 1, intro_year: 2000}
+
+  - id: Bus-Roudnice-Shelter-P
+    sprite: roudnice-shelter-p
+    layouts: 8
+    generate: {model: ulk_roudnice_shelter, side: P}
+    name_en: "Roudnice nad Labem, bus station, small glass shelter on setts, right side"
+    name_cs: "Roudnice nad Labem, autobusové nádraží, malý prosklený přístřešek na dlažbě, vpravo"
+    card: {name: "Roudnice nad Labem bus station", place: "Ústecký kraj", Side: "Right side", Roof: "Small glass shelter", section: "Bus stations"}
+    fields: {level: 5, enables_pax: 1, intro_year: 2000}
+
+  - id: Bus-Roudnice-Shelter-BS
+    sprite: roudnice-shelter-bs
+    layouts: 8
+    generate: {model: ulk_roudnice_shelter, side: BS}
+    name_en: "Roudnice nad Labem, bus station, small glass shelter on setts, both sides"
+    name_cs: "Roudnice nad Labem, autobusové nádraží, malý prosklený přístřešek na dlažbě, obě strany"
+    card: {name: "Roudnice nad Labem bus station", place: "Ústecký kraj", Side: "Both sides", Roof: "Small glass shelter", section: "Bus stations"}
+    fields: {level: 5, enables_pax: 1, intro_year: 2000}
+
+  - id: Bus-Decin-L
+    sprite: decin-l
+    layouts: 8
+    generate: {model: ulk_decin_bus, side: L}
+    name_en: "Děčín, bus station, red beams under milky sheets, left side"
+    name_cs: "Děčín, autobusové nádraží, červené nosníky pod mléčnou krytinou, vlevo"
+    card: {name: "Děčín bus station", place: "Ústecký kraj", Side: "Left side", section: "Bus stations"}
+    fields: {level: 7, enables_pax: 1, intro_year: 1995}
+
+  - id: Bus-Decin-P
+    sprite: decin-p
+    layouts: 8
+    generate: {model: ulk_decin_bus, side: P}
+    name_en: "Děčín, bus station, red beams under milky sheets, right side"
+    name_cs: "Děčín, autobusové nádraží, červené nosníky pod mléčnou krytinou, vpravo"
+    card: {name: "Děčín bus station", place: "Ústecký kraj", Side: "Right side", section: "Bus stations"}
+    fields: {level: 7, enables_pax: 1, intro_year: 1995}
+
+  - id: Bus-Decin-BS
+    sprite: decin-bs
+    layouts: 8
+    generate: {model: ulk_decin_bus, side: BS}
+    name_en: "Děčín, bus station, red beams under milky sheets, both sides"
+    name_cs: "Děčín, autobusové nádraží, červené nosníky pod mléčnou krytinou, obě strany"
+    card: {name: "Děčín bus station", place: "Ústecký kraj", Side: "Both sides", section: "Bus stations"}
+    fields: {level: 7, enables_pax: 1, intro_year: 1995}
+
+  - id: Bus-Kadan-L
+    sprite: kadan-l
+    layouts: 8
+    generate: {model: ulk_kadan, side: L}
+    name_en: "Kadaň, bus station, ribbed roof on green posts, left side"
+    name_cs: "Kadaň, autobusové nádraží, žebrovaná střecha na zelených sloupech, vlevo"
+    card: {name: "Kadaň bus station", place: "Ústecký kraj", Side: "Left side", section: "Bus stations"}
+    fields: {level: 6, enables_pax: 1, intro_year: 1980}
+
+  - id: Bus-Kadan-P
+    sprite: kadan-p
+    layouts: 8
+    generate: {model: ulk_kadan, side: P}
+    name_en: "Kadaň, bus station, ribbed roof on green posts, right side"
+    name_cs: "Kadaň, autobusové nádraží, žebrovaná střecha na zelených sloupech, vpravo"
+    card: {name: "Kadaň bus station", place: "Ústecký kraj", Side: "Right side", section: "Bus stations"}
+    fields: {level: 6, enables_pax: 1, intro_year: 1980}
+
+  - id: Bus-Kadan-BS
+    sprite: kadan-bs
+    layouts: 8
+    generate: {model: ulk_kadan, side: BS}
+    name_en: "Kadaň, bus station, ribbed roof on green posts, both sides"
+    name_cs: "Kadaň, autobusové nádraží, žebrovaná střecha na zelených sloupech, obě strany"
+    card: {name: "Kadaň bus station", place: "Ústecký kraj", Side: "Both sides", section: "Bus stations"}
+    fields: {level: 6, enables_pax: 1, intro_year: 1980}
+
+  - id: Bus-Varnsdorf-L
+    sprite: varnsdorf-l
+    layouts: 8
+    generate: {model: ulk_varnsdorf_bus, side: L}
+    name_en: "Varnsdorf, bus station, dark grey pergola, left side"
+    name_cs: "Varnsdorf, autobusové nádraží, tmavě šedá pergola, vlevo"
+    card: {name: "Varnsdorf bus station", place: "Ústecký kraj", Side: "Left side", section: "Bus stations"}
+    fields: {level: 6, enables_pax: 1, intro_year: 2022}
+
+  - id: Bus-Varnsdorf-P
+    sprite: varnsdorf-p
+    layouts: 8
+    generate: {model: ulk_varnsdorf_bus, side: P}
+    name_en: "Varnsdorf, bus station, dark grey pergola, right side"
+    name_cs: "Varnsdorf, autobusové nádraží, tmavě šedá pergola, vpravo"
+    card: {name: "Varnsdorf bus station", place: "Ústecký kraj", Side: "Right side", section: "Bus stations"}
+    fields: {level: 6, enables_pax: 1, intro_year: 2022}
+
+  - id: Bus-Varnsdorf-BS
+    sprite: varnsdorf-bs
+    layouts: 8
+    generate: {model: ulk_varnsdorf_bus, side: BS}
+    name_en: "Varnsdorf, bus station, dark grey pergola, both sides"
+    name_cs: "Varnsdorf, autobusové nádraží, tmavě šedá pergola, obě strany"
+    card: {name: "Varnsdorf bus station", place: "Ústecký kraj", Side: "Both sides", section: "Bus stations"}
+    fields: {level: 6, enables_pax: 1, intro_year: 2022}
+
+  - id: Building-VarnsdorfBus
+    sprite: b-varnsdorf-bus
+    layouts: 4
+    generate: {building: ulk_varnsdorf_pavilion, stretch: 1.3}
+    name_en: "Varnsdorf bus station building, flat pavilion"
+    name_cs: "Budova autobusového nádraží Varnsdorf, plochý pavilon"
+    card: {name: "Varnsdorf bus station building", place: "Ústecký kraj", section: "Bus stations"}
+    fields: {type: extension, level: 5, enables_pax: 1, intro_year: 2022}

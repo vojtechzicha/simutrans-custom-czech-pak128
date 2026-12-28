@@ -16,6 +16,9 @@
 #   Louny                   Left, Middle (1-3x), Right
 #   Ústí n. L.-Střekov      Pavilion, Middle, Wing (1-2x), Middle
 #   Postoloprty             Low, Tall
+#   Kadaň                   Hall, Box
+#   Litoměřice horní        End, Middle (1-2x), and a second End if you like
+#   Rumburk                 End, Wing (1-3x), Middle, Wing (1-3x), End
 # The platforms are islands: build the second track on the first one's far side (west or north). Rail-Lovosice serves Roudnice nad Labem too, Rail-Most
 # also Jirkov zastávka.
 #
@@ -521,3 +524,156 @@ objects:
     name_cs: "Nástupiště Litoměřice město, nekryté"
     card: {name: "Litoměřice město", place: "Ústecký kraj", Roof: "No roof"}
     fields: {level: 6, enables_pax: 1, intro_year: 1957}
+
+  - id: Building-Brezno
+    sprite: b-brezno
+    layouts: 4
+    generate: {building: ulk_brezno, stretch: 1.3}
+    name_en: "Březno u Chomutova station building"
+    name_cs: "Výpravní budova Březno u Chomutova"
+    card: {name: "Březno u Chomutova station building", place: "Ústecký kraj"}
+    fields: {type: extension, level: 7, enables_pax: 1, enables_post: 1, intro_year: 1872}
+
+  - id: Building-Litvinov
+    sprite: b-litvinov
+    layouts: 4
+    generate: {building: ulk_litvinov_house, stretch: 1.3}
+    name_en: "Litvínov station building"
+    name_cs: "Výpravní budova Litvínov"
+    card: {name: "Litvínov station building", place: "Ústecký kraj"}
+    fields: {type: extension, level: 6, enables_pax: 1, enables_post: 1, intro_year: 2022}
+
+  - id: Building-Kadan-Box
+    sprite: b-kadan-box
+    layouts: 4
+    generate: {building: ulk_kadan_box, stretch: 1.3}
+    name_en: "Kadaň station building, white box on pillars"
+    name_cs: "Výpravní budova Kadaň, bílý kvádr na sloupech"
+    card: {name: "Kadaň station building", place: "Ústecký kraj", Part: "Box on pillars"}
+    fields: {type: extension, level: 8, enables_pax: 1, enables_post: 1, intro_year: 2016}
+
+  - id: Building-Kadan-Hall
+    sprite: b-kadan-hall
+    layouts: 4
+    generate: {building: ulk_kadan_hall, stretch: 1.3}
+    name_en: "Kadaň station building, low hall"
+    name_cs: "Výpravní budova Kadaň, nízká hala"
+    card: {name: "Kadaň station building", place: "Ústecký kraj", Part: "Hall"}
+    fields: {type: extension, level: 5, enables_pax: 1, enables_post: 1, intro_year: 2016}
+
+  - id: Building-LitomericeHorni-End
+    sprite: b-litomericehorni-end
+    layouts: 4
+    generate: {building: ulk_lh_end, stretch: 1.15}
+    name_en: "Litoměřice horní nádraží station building, high end"
+    name_cs: "Výpravní budova Litoměřice horní nádraží, vysoký konec"
+    card: {name: "Litoměřice horní nádraží station building", place: "Ústecký kraj", Part: "End"}
+    fields: {type: extension, level: 8, enables_pax: 1, enables_post: 1, intro_year: 1898}
+
+  - id: Building-LitomericeHorni-Middle
+    sprite: b-litomericehorni-middle
+    layouts: 4
+    generate: {building: ulk_lh_middle, stretch: 1.15}
+    name_en: "Litoměřice horní nádraží station building, middle"
+    name_cs: "Výpravní budova Litoměřice horní nádraží, střed"
+    card: {name: "Litoměřice horní nádraží station building", place: "Ústecký kraj", Part: "Middle"}
+    fields: {type: extension, level: 7, enables_pax: 1, enables_post: 1, intro_year: 1898}
+
+  - id: Building-Rumburk-Middle
+    sprite: b-rumburk-middle
+    layouts: 4
+    generate: {building: ulk_rumburk_middle, stretch: 1.1}
+    name_en: "Rumburk station building, middle with the clock"
+    name_cs: "Výpravní budova Rumburk, střed s hodinami"
+    card: {name: "Rumburk station building", place: "Ústecký kraj", Part: "Middle"}
+    fields: {type: extension, level: 9, enables_pax: 1, enables_post: 1, intro_year: 1869}
+
+  - id: Building-Rumburk-Wing
+    sprite: b-rumburk-wing
+    layouts: 4
+    generate: {building: ulk_rumburk_wing, stretch: 1.1}
+    name_en: "Rumburk station building, wing"
+    name_cs: "Výpravní budova Rumburk, křídlo"
+    card: {name: "Rumburk station building", place: "Ústecký kraj", Part: "Wing"}
+    fields: {type: extension, level: 7, enables_pax: 1, enables_post: 1, intro_year: 1869}
+
+  - id: Building-Rumburk-End
+    sprite: b-rumburk-end
+    layouts: 4
+    generate: {building: ulk_rumburk_end, stretch: 1.1}
+    name_en: "Rumburk station building, end with a gable"
+    name_cs: "Výpravní budova Rumburk, konec se štítem"
+    card: {name: "Rumburk station building", place: "Ústecký kraj", Part: "End"}
+    fields: {type: extension, level: 8, enables_pax: 1, enables_post: 1, intro_year: 1869}
+
+  - id: Building-Varnsdorf
+    sprite: b-varnsdorf
+    layouts: 4
+    generate: {building: ulk_varnsdorf, stretch: 1.1}
+    name_en: "Varnsdorf station building"
+    name_cs: "Výpravní budova Varnsdorf"
+    card: {name: "Varnsdorf station building", place: "Ústecký kraj"}
+    fields: {type: extension, level: 8, enables_pax: 1, enables_post: 1, intro_year: 1869}
+
+  - id: Building-DecinVychod
+    sprite: b-decinvychod
+    layouts: 4
+    generate: {building: ulk_decin_vychod, stretch: 1.3}
+    name_en: "Děčín východ station building"
+    name_cs: "Výpravní budova Děčín východ"
+    card: {name: "Děčín východ station building", place: "Ústecký kraj"}
+    fields: {type: extension, level: 8, enables_pax: 1, enables_post: 1, intro_year: 1874}
+
+  - id: Building-Podborany
+    sprite: b-podborany
+    layouts: 4
+    generate: {building: ulk_podborany, stretch: 1.15}
+    name_en: "Podbořany station building"
+    name_cs: "Výpravní budova Podbořany"
+    card: {name: "Podbořany station building", place: "Ústecký kraj"}
+    fields: {type: extension, level: 7, enables_pax: 1, enables_post: 1, intro_year: 1873}
+
+  - id: Building-Kryry
+    sprite: b-kryry
+    layouts: 4
+    generate: {building: ulk_kryry, stretch: 1.15}
+    name_en: "Kryry station building"
+    name_cs: "Výpravní budova Kryry"
+    card: {name: "Kryry station building", place: "Ústecký kraj"}
+    fields: {type: extension, level: 7, enables_pax: 1, enables_post: 1, intro_year: 1873}
+
+  - id: Building-Rybniste
+    sprite: b-rybniste
+    layouts: 4
+    generate: {building: ulk_rybniste, stretch: 1.3}
+    name_en: "Rybniště station building"
+    name_cs: "Výpravní budova Rybniště"
+    card: {name: "Rybniště station building", place: "Ústecký kraj"}
+    fields: {type: extension, level: 7, enables_pax: 1, enables_post: 1, intro_year: 1869}
+
+  - id: Building-BenesovNadPloucnici
+    sprite: b-benesovnadploucnici
+    layouts: 4
+    generate: {building: ulk_benesov, stretch: 1.3}
+    name_en: "Benešov nad Ploučnicí station building"
+    name_cs: "Výpravní budova Benešov nad Ploučnicí"
+    card: {name: "Benešov nad Ploučnicí station building", place: "Ústecký kraj"}
+    fields: {type: extension, level: 7, enables_pax: 1, enables_post: 1, intro_year: 1872}
+
+  - id: Building-Hnevice
+    sprite: b-hnevice
+    layouts: 4
+    generate: {building: ulk_hnevice, stretch: 1.15}
+    name_en: "Hněvice, Hrobce station building"
+    name_cs: "Výpravní budova Hněvice, Hrobce"
+    card: {name: "Hněvice, Hrobce station building", place: "Ústecký kraj"}
+    fields: {type: extension, level: 7, enables_pax: 1, enables_post: 1, intro_year: 1925}
+
+  - id: Building-Brvany
+    sprite: b-brvany
+    layouts: 4
+    generate: {building: ulk_brvany, stretch: 1.05}
+    name_en: "Břvany station building"
+    name_cs: "Výpravní budova Břvany"
+    card: {name: "Břvany station building", place: "Ústecký kraj"}
+    fields: {type: extension, level: 6, enables_pax: 1, enables_post: 1, intro_year: 1912}

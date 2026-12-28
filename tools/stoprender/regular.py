@@ -687,6 +687,25 @@ def red_timber(tile, z):
     return S + [box(tile, (a - 0.05, 0.034, z + 1.9), (a + 0.05, 0.058, z + 2.5), (150, 156, 160)) for a in (0.30, 0.50, 0.70)] + [sign(tile, 0.50, 0.090, 0.020, z + 6.4, z + 8.8)]
 
 
+def dark_box(tile, z):
+    """The shelter of the new stop Závišín: a black-grey box of sheet metal under a low gable roof, one half open to the track, the other closed with a pale panel (atlasdrah.net, June 2025, looked at only)"""
+    b0, b1, c0, c1, D = 0.26, 0.62, 0.006, 0.122, (56, 60, 68)
+    if not fits(tile, b0, 0.92):
+        return []
+
+    def rz(c):
+        return z + 9.4 + 1.7 * np.clip(1 - np.abs(np.asarray(c) - 0.064) / 0.072, 0, 1)
+
+    def wall(ctx):
+        out = noisy(D, ctx, 4)
+        out = np.where((np.mod(ctx.a + ctx.c, 0.040) < 0.004)[:, None], out - 14, out)
+        f = ctx.c > c1 - 0.004
+        out = np.where((f & (ctx.a > 0.47) & (ctx.a < 0.60) & (ctx.z - z < 9.0))[:, None], np.array((198, 200, 200), float), out)
+        return np.where((f & (ctx.a < 0.455) & (ctx.a > b0 + 0.012) & (ctx.z - z < 8.8))[:, None], np.where(((np.abs(ctx.z - z - 6.0) < 1.2) & (np.abs(ctx.a - 0.36) < 0.030))[:, None], np.array((226, 226, 220), float), np.array((34, 36, 42), float)), out)
+    S = [Solid(lambda p: np.maximum(sd_box(p, (b0, c0, z), (b1, c1, z + 13)), (p[2] / ZW - rz(p[1] / TW)) * ZW * 0.8), mat=wall, part=side(tile)), Solid(lambda p: sd_profile(p, b0 - 0.012, b1 + 0.012, c0 - 0.010, c1 + 0.014, rz, 0.8), mat=lambda ctx: np.where((ctx.n[:, 2] < 0.3)[:, None], np.array((44, 48, 54), float), noisy((84, 88, 96), ctx, 5)), part=side(tile))]
+    return S + [box(tile, (0.29, c1 + 0.002, z + 1.9), (0.44, c1 + 0.014, z + 2.5), (120, 86, 62)), sign(tile, 0.80, 0.080, 0.030, z + 6.0, z + 9.2)] + [box(tile, (a - 0.004, 0.028, z), (a + 0.004, 0.034, z + 6.2), (90, 94, 98)) for a in (0.745, 0.855)]
+
+
 def blue_hut(tile, z):
     """The plain box of strong dark blue steel sheet, wide open to the track, under a one-slope corrugated roof, the blue board beside it on two posts (photo Overview of train station Rácovice near Rácovice, Třebíč District, 2025)"""
     b0, b1, c0, c1, B = 0.27, 0.57, 0.012, 0.112, (34, 74, 138)
@@ -861,10 +880,10 @@ SHELTERS = {"open": None, "blue_box": blue_box, "leaning_blue": leaning_hut((158
             "white_box": white_box(), "yellow_box": white_box(sides=(240, 206, 96), edge=(112, 128, 126)), "double_box": white_box(edge=(150, 74, 56), double=True), "cut_corners": cut_corners, "split_blocks": split_blocks,
             "braced_teal": braced((34, 134, 114), (238, 230, 204)), "braced_blue": braced((104, 126, 146), (238, 230, 204)), "braced_brown": braced((112, 76, 52), (214, 210, 200)), "green_passage": green_passage,
             "stairs_arched": stairs(), "stairs_flat": stairs(flat=True), "stairs_island": stairs(half=True), "stairs_stone": stairs(stone=True), "stairs_stone_island": stairs(half=True, stone=True),
-            "glass_grey": glazed((64, 70, 80), (128, 134, 142), True), "sheet_blue": blue_hut, "timber_brick": timber_brick, "dark_hut": dark_hut, "gable_hut": gable_hut, "red_timber": red_timber, "wood_slats": wood_slats, "blue_wall": blue_wall, "logs": logs, "concrete_shell": concrete_shell, "railing_blue": None, "railing_blue_glass": glazed((52, 120, 200), (122, 172, 214), True), "steel_hut_grey": steel_hut((192, 196, 196)), "steel_hut_red": steel_hut((142, 54, 46), windows=True, board=False), "concrete_hood": concrete_hood((186, 184, 176)), "concrete_hood_green": concrete_hood((78, 146, 74))}
+            "glass_grey": glazed((64, 70, 80), (128, 134, 142), True), "sheet_blue": blue_hut, "timber_brick": timber_brick, "dark_box": dark_box, "dark_hut": dark_hut, "gable_hut": gable_hut, "red_timber": red_timber, "wood_slats": wood_slats, "blue_wall": blue_wall, "logs": logs, "concrete_shell": concrete_shell, "railing_blue": None, "railing_blue_glass": glazed((52, 120, 200), (122, 172, 214), True), "steel_hut_grey": steel_hut((192, 196, 196)), "steel_hut_red": steel_hut((142, 54, 46), windows=True, board=False), "concrete_hood": concrete_hood((186, 184, 176)), "concrete_hood_green": concrete_hood((78, 146, 74))}
 _ULK = ("blue_box", "leaning_blue", "leaning_yellow", "azd_glass")
 _KVK = ("white_box", "yellow_box", "double_box", "cut_corners", "split_blocks", "braced_teal", "braced_blue", "braced_brown")
-_ONE = {"leaning_sheet": "low", "arched_sheet": "console", "red_tiles": "ribbed", "long_canopy": "ribbed", "green_passage": "console", "stairs_arched": "console", "stairs_flat": "console", "stairs_island": "ribbed", "stairs_stone": "console", "stairs_stone_island": "ribbed", "glass_grey": "ribbed", "timber_brick": "ribbed", "dark_hut": "low", "gable_hut": "low", "red_timber": "ribbed", "wood_slats": "ribbed", "blue_wall": "ribbed", "logs": "ribbed", "concrete_shell": "low", "railing_blue": "ribbed", "railing_blue_glass": "ribbed", "steel_hut_grey": "low", "steel_hut_red": "low", "concrete_hood": "low", "concrete_hood_green": "low", "leaning_blue": "low", "leaning_yellow": "low", "azd_glass": "white"}          # drawn on one slab only
+_ONE = {"leaning_sheet": "low", "arched_sheet": "console", "red_tiles": "ribbed", "long_canopy": "ribbed", "green_passage": "console", "stairs_arched": "console", "stairs_flat": "console", "stairs_island": "ribbed", "stairs_stone": "console", "stairs_stone_island": "ribbed", "glass_grey": "ribbed", "timber_brick": "ribbed", "dark_box": "ribbed", "dark_hut": "low", "gable_hut": "low", "red_timber": "ribbed", "wood_slats": "ribbed", "blue_wall": "ribbed", "logs": "ribbed", "concrete_shell": "low", "railing_blue": "ribbed", "railing_blue_glass": "ribbed", "steel_hut_grey": "low", "steel_hut_red": "low", "concrete_hood": "low", "concrete_hood_green": "low", "leaning_blue": "low", "leaning_yellow": "low", "azd_glass": "white"}          # drawn on one slab only
 
 
 def stop(kind, shelter):

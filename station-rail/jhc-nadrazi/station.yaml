@@ -540,3 +540,21 @@ objects:
     name_cs: "Nástupiště Tábor, platform B, nízká růžová dlažba, modré zábradlí"
     card: {name: "Tábor, platform B", place: "Jihočeský kraj", Roof: "No roof"}
     fields: {level: 5, enables_pax: 1, intro_year: 2000}
+
+  - id: Building-SezimovoUsti
+    sprite: b-sezimovousti
+    layouts: 4
+    generate: {building: jhc_sezimovo, stretch: 1.3}
+    name_en: "Sezimovo Ústí station building"
+    name_cs: "Výpravní budova Sezimovo Ústí"
+    card: {name: "Sezimovo Ústí station building", place: "Jihočeský kraj"}
+    fields: {type: extension, level: 6, enables_pax: 1, enables_post: 1, intro_year: 1978}
+
+  - id: Building-Sepekov
+    sprite: b-sepekov
+    layouts: 4
+    generate: {building: jhc_sepekov, stretch: 1.3}
+    name_en: "Sepekov station building"
+    name_cs: "Výpravní budova Sepekov"
+    card: {name: "Sepekov station building", place: "Jihočeský kraj"}
+    fields: {type: extension, level: 5, enables_pax: 1, enables_post: 1, intro_year: 1889}

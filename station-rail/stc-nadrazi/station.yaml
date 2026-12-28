@@ -342,3 +342,12 @@ objects:
     name_cs: "Biketower, prosklená cyklověž (Beroun, Lysá, Poděbrady)"
     card: {name: "Bike tower", place: "Středočeský kraj"}
     fields: {type: extension, level: 3, enables_pax: 1, enables_post: 1, intro_year: 2013}
+
+  - id: Building-Breznice
+    sprite: b-breznice
+    layouts: 4
+    generate: {building: stc_breznice, stretch: 1.3}
+    name_en: "Březnice station building"
+    name_cs: "Výpravní budova Březnice"
+    card: {name: "Březnice station building", place: "Středočeský kraj"}
+    fields: {type: extension, level: 8, enables_pax: 1, enables_post: 1, intro_year: 1975}

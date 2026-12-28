@@ -256,6 +256,9 @@ SIGNS["mlazne"] = Drawing(["CCCCCCCC", "CWWKWWWC", "CWKKKKWC", "CWKKKKWC", "CWWW
 SIGNS["kv_number"] = Drawing(["WWWWWWWW", "OOWWWWbb", "WWWKKWWW", "WWWWKWWW", "WWWWKWWW", "WWWWKWWW", "WWWKKKWW", "WWWWWWWW"], [".PSSSSP.", ".PWWWWP.", ".PWLLWP.", ".PWWWWP.", ".PSSSSP."] + n_(".P....P.", 9), foot=".P....P.")
 SIGNS["sokolov"] = Drawing(["SSSSSSSS", "DRRDRRRD", "DDDDDDDD", "DRRRDRRD", ".P....P.", "PBBBBBBP", "PBWWWWBP", "PBWBWWBP", "PBWBWWBP", "PBWWWWBP", "PBBBBBBP", "PWLLWLWP", ".PSSSSP.", ".PWWWWP.", ".PWLLWP.", ".PSSSSP."], n_(".P....P.", 9), foot=".P....P.")
 SIGNS["cheb_stand"] = Drawing([".NNNNNN.", ".NWWNNN.", ".NWNWNN.", ".NWWNNN.", ".NWNWWN.", ".NWWNWN.", ".NNNNNN.", ".NNNNNN.", ".NLLLLN.", ".NNNNNN."], n_("...pp...", 12), foot="...pp...")
+# Roudnice nad Labem, Karlovo náměstí: a slim white-grey pillar with a dark blue head field and the white number of the stand (Panoramax, July 2024). Děčín's bus station: a grey-white pillar, on its head the number twice and a small bus (photo Děčín, autobusové nádraží, stání 4)
+SIGNS["roudnice"] = Drawing([".WWWWWW.", ".WNNNNW.", ".WNWNNW.", ".WNNWNW.", ".WNWNNW.", ".WNNWNW.", ".WNWNNW.", ".WNNNNW.", ".WWWWWW."], [".WLLLLW.", ".WWWWWW.", ".WLLWLW.", ".WWWWWW.", ".WLWLLW.", ".WWWWWW."] + n_(".WWWWWW.", 7), n_(".SSSSSS.", 13), foot=".WWWWWW.")
+SIGNS["decin_stand"] = Drawing(["WWWWWWWW", "WNWKKWNW", "WNNKKKNN", "WWNKKKWN", "WWWWWWWW", "SSSSSSSS", "SCCCCCCS", "SCLCLLCS", "SCLLCLCS", "SCCCCCCS", "SWGWWGWS", "SGWWGWWS", "SWWGWWGS", "SSSSSSSS"], n_("SFFFFFFS", 8), n_("SSSSSSSS", 8), foot="SFFFFFFS")
 _v = SIGNS["arch"]
 SIGNS["arch_green"] = Drawing(*[[r.replace("P", "E").replace("p", "e") for r in q] for q in (_v.up, _v.low, _v.back)], disc=_v.disc, post=_v.post, short=[r.replace("P", "E").replace("p", "e") for r in _v.short])
 _v = SIGNS["vdv"]

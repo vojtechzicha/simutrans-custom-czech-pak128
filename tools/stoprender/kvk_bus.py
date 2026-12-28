@@ -10,7 +10,7 @@ import signs
 from bus import EDGE, KERB, every, setts
 from core import TW, ZW, Solid, sd_box, sd_capsule, sd_cyl_z, sd_profile
 from iredo_road import box, inside, patch, village
-from kvk_road import arches, idok, waves
+from kvk_road import idok, waves
 from metro import ends, noisy, side
 from msk_road import tinted
 from pak_road import nocut, road
@@ -129,7 +129,8 @@ def cheb_kerb(tile):
     S = [bus.platform(tile, (116, 114, 116), (176, 82, 70), joints=0.03), Solid(lambda p: sd_box(p, (a0, -0.004, 13.4), (a1, EDGE + 0.006, 14.8)), mat=_blue_roof, part=side(tile))]
     R = []
     for a in every(tile, 1 / 3, 1 / 6):
-        R.append(bar(tile, (a - 0.026, 0.004, PZ), (a + 0.026, 0.040, 13.4), mat=lambda ctx: noisy((196, 196, 192), ctx, 7)))
+        R.append(bar(tile, (a - 0.026, 0.004, PZ), (a + 0.026, 0.040, 11.2), mat=lambda ctx: noisy((196, 196, 192), ctx, 7)))
+        R += [bar(tile, (a + s * 0.016 - 0.004, 0.016, 11.2), (a + s * 0.016 + 0.004, 0.026, 13.4), CH_D) for s in (-1, 1)]
         R.append(bar(tile, (a - 0.010, 0.020, 12.4), (a + 0.010, EDGE - 0.004, 13.4), CH_D))
     R += [bar(tile, (a - 0.135, 0.016, PZ + 0.6), (a + 0.135, 0.021, 3.4 if tile.near else 11.6), CH_B, glass=0.30) for a in every(tile, 1 / 3, 1 / 3) if a0 + 0.14 <= a <= a1 - 0.14]
     return S + nocut(R + [seat(tile, a, 0.08, 0.046, (118, 120, 124)) for a in every(tile, 1 / 3, 0.0) if a0 + 0.1 < a < a1 - 0.1])
@@ -267,18 +268,23 @@ def _railing(tile, c, lo, hi, cols, z=(3.6, 5.6), step=1 / 8):
     return [bar(tile, (lo, c, k - 0.28), (hi, c + 0.006, k + 0.28), mat=m_) for k in z] + [bar(tile, (a - 0.004, c, 0.5), (a + 0.004, c + 0.006, z[-1]), cols[0]) for a in every(tile, step, step / 2) if lo < a < hi]
 
 
+def _tubes(tile, c, lo, hi, post_, rail, z=(3.4, 5.4)):
+    """a plain tube railing: posts in one colour, thin rails in another"""
+    return [bar(tile, (lo, c + 0.001, k - 0.20), (hi, c + 0.005, k + 0.20), rail) for k in z] + [bar(tile, (a - 0.0045, c, 0.5), (a + 0.0045, c + 0.006, z[-1] + 0.4), post_) for a in every(tile, 1 / 6, 1 / 12) if lo < a < hi]
+
+
 def touzim(tile):
     """Toužim, the old bus station: narrow islands with waist-high tube railings painted red and white, small huts of grey-blue corrugated sheet in a frame of red steel tubes, open to the lane, a flat corrugated roof"""
     a0, a1 = ends(tile, 0.03)
-    R_, B = (190, 54, 48), (132, 152, 166)
+    R_, B, PALE = (190, 54, 48), (132, 152, 166), (232, 206, 200)
     rib = lambda ctx: np.where((np.mod(ctx.a + ctx.c, 0.016) < 0.006)[:, None], noisy(B, ctx, 5) - 22, noisy(B, ctx, 5))
     S = [bus.platform(tile, (138, 136, 134), None, joints=0.0)]
     b0, b1 = 0.30, 0.62
     if not (a0 <= b0 and b1 <= a1):
-        return S + nocut(_railing(tile, 0.012, a0, a1, (R_, (240, 238, 232))))
+        return S + nocut(_tubes(tile, 0.012, a0, a1, R_, PALE))
     R = [bar(tile, (b0, 0.006, PZ), (b1, 0.014, 3.4 if tile.near else 10.0), mat=rib), bar(tile, (b0, 0.006, PZ), (b0 + 0.008, 0.090, 3.4 if tile.near else 10.0), mat=rib), bar(tile, (b1 - 0.008, 0.006, PZ), (b1, 0.090, 10.0), mat=rib), bar(tile, (b0 - 0.014, 0.0, 10.0), (b1 + 0.014, 0.118, 10.8), mat=rib)]
     R += [bar(tile, (a - 0.005, c - 0.005, PZ), (a + 0.005, c + 0.005, 10.4), R_) for a in (b0, b1) for c in (0.008, 0.104)] + [bar(tile, (b0 - 0.014, 0.112, 9.8), (b1 + 0.014, 0.120, 10.6), R_), seat(tile, (b0 + b1) / 2, 0.11, 0.024)]
-    return S + nocut(R + _railing(tile, 0.012, a0, b0 - 0.02, (R_, (240, 238, 232))) + _railing(tile, 0.012, b1 + 0.02, a1, (R_, (240, 238, 232))))
+    return S + nocut(R + _tubes(tile, 0.012, a0, b0 - 0.02, R_, PALE) + _tubes(tile, 0.012, b1 + 0.02, a1, R_, PALE))
 
 
 def kraslice(tile):
@@ -334,6 +340,26 @@ def pink_box(tile):
 
 
 NEJ = (146, 42, 46)
+
+
+def nejdek(tile):
+    """Nejdek: a small shelter of dark red steel, the posts bend outwards at the top, two wide flat white arches with a thin dark red edge, clear glass at the back, a bench of brown slats (compared with the street view of July 2021 by session IDPK)"""
+    b0, b1, z0 = 0.34, 0.76, 10.0
+    if not inside(tile, b0, b1):
+        return []
+    w = (b1 - b0) / 2
+
+    def arch(p):
+        a, z = p[0] / TW, p[2] / ZW
+        u = np.mod(a - b0, w) / w
+        t = z0 + 1.9 * np.sqrt(np.clip(1 - ((u - 0.5) / 0.62) ** 2, 0, 1)) - 0.9
+        return np.maximum(np.maximum(np.maximum((b0 - 0.010 - a) * TW, (a - b1 - 0.010) * TW), np.maximum(-0.002 * TW - p[1], p[1] - EDGE * TW)), np.maximum(t - z, z - t - 0.75) * ZW * 0.8)
+    S = [Solid(arch, mat=lambda ctx: np.where(((ctx.c > EDGE - 0.007) | (ctx.c < 0.006) | (np.minimum(np.mod(ctx.a - b0, w), w - np.mod(ctx.a - b0, w)) < 0.006))[:, None], np.array(NEJ, float), noisy((242, 242, 238), ctx, 3)), part=side(tile)), box(tile, (b0, 0.016, 1.2), (b1, 0.020, z0 - 0.4), (194, 210, 212), glass=0.62)]
+    for a in (b0, b0 + w, b1):
+        S += [box(tile, (a - 0.0055, 0.012, 0.4), (a + 0.0055, 0.024, z0), NEJ), box(tile, (a - 0.0055, 0.092, 0.4), (a + 0.0055, 0.103, 7.6), NEJ), Solid(lambda p, a=a: sd_capsule(p, (a, 0.098, 7.4), (a, EDGE - 0.004, z0 + 0.2), 0.42), NEJ, side(tile), snow=False)]
+    return nocut(S + [box(tile, (b0 + 0.05, 0.034, z), (b1 - 0.05, y, z + 0.5), (122, 78, 56)) for z, y in ((2.6, 0.062), (4.2, 0.038))])
+
+
 TOWN = {"cheb": (lambda t: signs.post(t, "cheb"), {"sign": None, "yellow": waves}), "mlazne": (lambda t: signs.post(t, "mlazne"), {"sign": None, "glass": tinted(dark_glass, {DARK_GREEN: (150, 156, 160)})})}
 MODELS = {"kvb_trznice": signs.signed(low_roof(trznice, (186, 188, 188), 13.0), "number", _1=(60, 96, 176)), "kvb_umbrella": signs.signed(low_roof(umbrella, (216, 218, 200), 10.0, 0.04), "kv_number"), "kvb_bent": signs.signed(low_roof(bent, (196, 172, 112), 9.6), "kv_number"),
           "kvb_horni": signs.signed(road(horni), "dpkv_led"), "kvb_cheb": signs.signed(low_roof(cheb_kerb, (110, 176, 214), 12.0), "cheb_stand"), "kvb_cheb_island": low_roof(cheb_island, (176, 90, 100), 12.0), "kvb_sokolov": signs.signed(road(sokolov), "sokolov"),
@@ -341,7 +367,7 @@ MODELS = {"kvb_trznice": signs.signed(low_roof(trznice, (186, 188, 188), 13.0), 
           "kvb_habartov": signs.signed(low_roof(habartov, (104, 100, 98)), "idok"), "kvb_touzim": signs.signed(road(touzim), "idok"), "kvb_kraslice": signs.signed(road(kraslice, lights=False), "idok")}
 for _x in (False, True):
     _e = "_bs" if _x else ""
-    MODELS[f"kvb_nejdek{_e}"] = village(idok, tinted(arches, {DARK_GREEN: NEJ, (206, 208, 196): (238, 238, 232)}), "paving", _x)
+    MODELS[f"kvb_nejdek{_e}"] = village(idok, nejdek, "paving", _x)
     MODELS[f"kvb_sady{_e}"] = village(idok, sady, "paving", _x)
     MODELS[f"kvb_pink{_e}"] = village(idok, pink_box, "verge", _x)
     for _k, (_s, _q) in TOWN.items():

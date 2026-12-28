@@ -419,7 +419,7 @@ def diana_lower(rot, snow):
 
 def diana_upper(rot, snow):
     """Lanovka Diana, the upper station: a beige concrete house on the slope with one very steep side of green-grey copper sheet, the big letters VÝSTUP over the door (photo Karlovy Vary, horní stanice lanové dráhy Diana a rozhledna, 2008, from afar; the rest by the list's words)"""
-    W, CU, x0, x1, y0, y1 = (218, 206, 178), (122, 156, 142), 0.20, 0.80, 0.30, 0.72
+    W, CU, x0, x1, y0, y1 = (218, 206, 178), (92, 102, 96), 0.20, 0.80, 0.30, 0.72
 
     def top(y):
         return m(9.6) - m(6.2) * np.clip((y - y0) / (y1 - y0 - 0.02), 0, 1)
@@ -437,7 +437,12 @@ def diana_upper(rot, snow):
         out = paint(out, n & (np.abs(ctx.x - 0.5) < 0.085) & (ctx.z < m(3.0)), (86, 96, 100))
         out = paint(out, n & (np.mod(ctx.x, 0.12) > 0.05) & (np.abs(ctx.z - m(6.6)) < m(0.7)), PANE)
         return paint(out, (np.abs(ctx.n[:, 0]) > 0.7) & (np.abs(ctx.y - 0.42) < 0.05) & (np.abs(ctx.z - m(3.4)) < m(0.9)), PANE)
-    S = [rot.solid(body, mat=w), rot.solid(slab, mat=season_snow(sheet_metal(CU), snow, 0.5))]
+    def copper(ctx):                                             # dark grey-green, nearly grey, brown streaks, the seams run down the slope
+        out = flat(CU, 5)(ctx)
+        k = np.clip(np.sin(ctx.x * 97) * 0.6 + np.sin(ctx.x * 41 + 2) * 0.6 - 0.45, 0, 1)
+        out = out + (np.array((104, 84, 70), float) - out) * (0.7 * k)[:, None]
+        return np.where((np.mod(ctx.x, 0.046) < 0.007)[:, None], out - 20, out)
+    S = [rot.solid(body, mat=w), rot.solid(slab, mat=season_snow(copper, snow, 0.5))]
     S += block(rot, snow, 0.28, 0.72, y1 - 0.02, y1 + 0.12, m(3.2), W, None, trim=(236, 228, 206), floors=((m(1.1), m(2.5)),), n=3, w=0.070, nside=1, shape=None, **KW) + [rot.solid(box(0.26, 0.74, y1 - 0.03, y1 + 0.14, m(3.2), m(3.55)), CU, snow=True)]
     return S + [letters(rot, 0.40, 0.60, y0 - 0.010, m(3.5), m(4.5), (70, 74, 76), pitch=0.032)] + apron(rot, 0.5, 0.5, STREET, TRACK)
 
@@ -470,19 +475,19 @@ def chodov_bus(rot, snow):
 
 def airport(rot, snow):
     """Karlovy Vary, Letiště: the airport hall, a long low silver-grey oval shell of ribbed metal with a dark lens-shaped glass front (by the list's words, from the street view of May 2023)"""
-    y0, a, b, h = 0.50, 0.485, 0.25, m(5.2)
+    y0, a, b, h = 0.50, 0.495, 0.21, m(4.0)
 
     def shell(p):
         q = np.sqrt(((p[0] / TW - 0.5) / a) ** 2 + ((p[1] / TW - y0) / b) ** 2 + (np.maximum(p[2] / ZW, 0) / h) ** 2)
         return np.maximum((q - 1) * b * TW * 0.8, -p[2])
 
     def mat(ctx):
-        out = flat((186, 192, 196), 4)(ctx)
+        out = flat((156, 160, 164), 4)(ctx)
         out = np.where((np.mod(ctx.x, 0.030) < 0.008)[:, None], out - 20, out)
-        lens = (np.abs(ctx.y - y0) > 0.06) & (((ctx.x - 0.5) / 0.38) ** 2 + ((ctx.z - m(1.3)) / m(1.7)) ** 2 < 1)
+        lens = (np.abs(ctx.y - y0) > 0.06) & (((ctx.x - 0.5) / 0.26) ** 2 + (np.maximum(ctx.z, 0) / m(2.4)) ** 2 < 1)
         g = np.where((np.mod(ctx.x, 0.046) < 0.006)[:, None], np.array((116, 124, 130), float), np.array((50, 60, 70), float))
         return np.where(lens[:, None], g, out)
-    return [rot.solid(shell, mat=season_snow(mat, snow, 0.75)), rot.solid(box(0.36, 0.64, y0 + 0.22, y0 + 0.34, m(2.7), m(3.0)), (206, 210, 212), snow=True)] + [post(rot, x, y0 + 0.325, m(2.7), (150, 156, 160)) for x in (0.38, 0.62)] + apron(rot, 0.5, 0.5, STREET, STREET)
+    return [rot.solid(shell, mat=season_snow(mat, snow, 0.75))] + apron(rot, 0.5, 0.5, STREET, STREET)
 
 
 def market_hall(rot, snow):

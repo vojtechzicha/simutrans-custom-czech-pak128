@@ -1669,3 +1669,11 @@ objects:
     name_cs: "Zvýšené nástupiště (s žebrovou betonovou hranou), dlouhý přístřešek z červené oceli a lepeného dřeva"
     card: {name: "Country platform", Edge: "Ribbed concrete", Roof: "Red steel and timber"}
     fields: {level: 7, enables_pax: 1, intro_year: 2020}
+
+  - id: Platform-Ribbed-DarkBox
+    sprite: p_ribbed_dark_box
+    generate: {model: reg_ribbed_dark_box}
+    name_en: "Raised platform (ribbed concrete edge), black-grey metal box, half open"
+    name_cs: "Zvýšené nástupiště (s žebrovou betonovou hranou), černošedá plechová čekárna, napůl otevřená"
+    card: {name: "Country platform", Edge: "Ribbed concrete", Roof: "Black-grey metal box"}
+    fields: {level: 7, enables_pax: 1, intro_year: 2024}

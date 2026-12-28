@@ -38,8 +38,8 @@ MODELS = {
     "vys_blue_low": blue_butterfly(LOW, False, None),
     "vys_blue_low_open": open_platform(base=LOW, tactile=False, post=(150, 156, 160), kind="cobra", head=SODIUM),
     # Třebíč (photos Overview of reconstructed Třebíč train station; Brejlovec2): anthracite posts, a white ribbed underside
-    "vys_trebic": v_canopy((52, 56, 62), (52, 56, 62), (226, 228, 228), (120, 124, 130), TRB, line=YELLOW, rise=2.6),
-    "vys_trebic_open": open_platform(base=TRB, line=YELLOW, post=(52, 56, 62), kind="led", fence=(44, 108, 190)),
+    "vys_trebic_rail": v_canopy((52, 56, 62), (52, 56, 62), (226, 228, 228), (120, 124, 130), TRB, line=YELLOW, rise=2.6),
+    "vys_trebic_rail_open": open_platform(base=TRB, line=YELLOW, post=(52, 56, 62), kind="led", fence=(44, 108, 190)),
 }
 
 

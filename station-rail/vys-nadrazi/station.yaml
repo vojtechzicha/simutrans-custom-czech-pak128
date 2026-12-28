@@ -60,7 +60,7 @@ objects:
 
   - id: Rail-Trebic
     sprite: trebic
-    generate: {model: vys_trebic}
+    generate: {model: vys_trebic_rail}
     name_en: "Třebíč platform, shallow roof on dark posts"
     name_cs: "Nástupiště Třebíč, mělká střecha na tmavých sloupcích"
     card: {name: "Třebíč", place: "Kraj Vysočina", Roof: "Canopy"}
@@ -68,7 +68,7 @@ objects:
 
   - id: Rail-Trebic-Open
     sprite: trebic-open
-    generate: {model: vys_trebic_open}
+    generate: {model: vys_trebic_rail_open}
     name_en: "Třebíč platform, uncovered, blue railings"
     name_cs: "Nástupiště Třebíč, nekryté, modré zábradlí"
     card: {name: "Třebíč", place: "Kraj Vysočina", Roof: "No roof"}
