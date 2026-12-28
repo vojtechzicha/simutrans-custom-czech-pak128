@@ -171,7 +171,113 @@ class JetlinerBeige(JC.Paint):
         return (self.RED if x > 1.85 else BLACK) if k == 2 and 1.60 <= x < 2.10 else None
 
 
-for _c in (Transisere, GirardotGreen, CarTourGreen, LionBlue, JetlinerBeige):
+# ====================================================================== Setra ComfortClass 500 (coaches of the Trutnov and Broumov area)
+class Setra500HDFace:
+    """the ComfortClass 500: the tall windscreen down to a black mask with the SETRA bar under it, slanted lamps under orange
+    indicators, the bumper in body colour (busphoto 745416, 736560, 638174)"""
+
+    def front_face(self, v, av, k, d):
+        top = self.R_TOP
+        if k >= top:
+            return Sh(self.lv.roof)
+        if k >= 5:
+            if av > self.W2 - 0.07:
+                return BLACK
+            return M.SCREEN_HI if k == top - 2 else M.SCREEN
+        if k == 4:
+            if av > self.W2 - 0.42:
+                return Sh(M.MARKER)
+            return Sh(d) if d is not None else BLACK
+        if k == 3:
+            return HEAD if av > self.W2 - 0.50 else Sh(SILVER)
+        if k == 1 and av < 0.28:
+            return PLATE
+        return Sh(self.lv.body if k else self.lv.seam)
+
+
+class SetraS515HD(Setra500HDFace, JC.SetraS415GTHD):
+    """Setra S 515 HD, 12.3 m, two axles, doors 1-1-0"""
+    real_len = 12.3
+    axles = (2.88, 8.97)
+
+
+class SetraS516HD3(SetraS515HD):
+    """Setra S 516 HD/3, 13.1 m, three axles"""
+    real_len = 13.12
+    axles = (2.88, 8.85, 10.20)
+    BAND = ((0.0, 13.12, 8, 14),)
+    DOORS = ((0.32, 1.22, "hf"), (7.05, 7.85, "hf"))
+    AC = (4.0, 9.0)
+    HATCHES = (11.3,)
+
+    def pillars(self, right):
+        return (4.30, 6.00, 8.50, 10.20, 11.80) if right else (4.30, 6.00, 7.70, 9.40, 11.10)
+
+
+class SetraS517HD(SetraS515HD):
+    """Setra S 517 HD, 14.05 m, three axles"""
+    real_len = 14.05
+    axles = (2.88, 9.78, 11.13)
+    BAND = ((0.0, 14.05, 8, 14),)
+    DOORS = ((0.32, 1.22, "hf"), (7.95, 8.75, "hf"))
+    AC = (4.4, 9.8)
+    HATCHES = (12.2,)
+
+    def pillars(self, right):
+        return (4.30, 6.00, 9.30, 11.00, 12.60) if right else (4.30, 6.00, 7.70, 9.40, 11.10, 12.60)
+
+
+class Tad(JC.Paint):
+    """TAD, Trutnovská autobusová doprava: white, the blue letters TAD behind the front axle, the red dotted globe over the
+    rear one, a thin red line along the lower side (busphoto 745416, 736560, 636868)"""
+    slug = "pc-tad"
+    BLUE, RED, LINE = (0x1E, 0x3C, 0xA4), (0xDC, 0x30, 0x38), (0xE4, 0x92, 0x8C)
+    WORD = ["bbb..b..bb.",
+            ".b..bbb.b.b",
+            ".b..b.b.bb."]
+    GLOBE = ["..r.r..",
+             ".r.r.r.",
+             "r.r.r.r",
+             ".r.r.r.",
+             "..r.r.."]
+
+    def side(self, bus, x, k, right):
+        import regions as R
+        top = bus.R_BAND0 - 1
+        c = R._decal(bus, x, k, right, 3.35, top, self.WORD, {"b": self.BLUE})
+        if c is None:
+            c = R._decal(bus, x, k, right, bus.axles[-1] - 1.0, top, self.GLOBE, {"r": self.RED})
+        return c if c is not None else self.LINE if k == 2 else None
+
+    def front(self, bus, v, k):
+        return (0xF0, 0xF0, 0xEE) if k == 4 and abs(v) < 0.40 else None
+
+    def rear(self, bus, v, k):
+        if k == bus.REAR_GLASS[0] - 2:
+            return self.BLUE if -0.95 < v < -0.15 else self.RED if 0.45 < v < 0.90 else None
+        return None
+
+
+class PTransportWhite(JC.Paint):
+    """P-transport's white coach 7H7 9774 (busphoto 638174): a red band over an orange one behind three slanting strokes, a thin
+    dark red line under them"""
+    slug = "pc-ptransport"
+    RED, ORANGE, WINE = (0xCC, 0x1E, 0x34), (0xF2, 0xA4, 0x34), (0xA8, 0x22, 0x38)
+
+    def side(self, bus, x, k, right):
+        top = bus.R_BAND0 - 1
+        if x > bus.real_len - 0.75 or k > top:
+            return None
+        s = x - 3.0 - 0.30 * (k - 3)                       # the strokes lean with the edge of the windows
+        if s < 0 or (s < 1.5 and int(s / bus.pw()) % 2):
+            return None
+        return self.RED if k >= top - 1 else self.ORANGE if k >= top - 3 else self.WINE if k == 2 else None
+
+    def front(self, bus, v, k):
+        return (0xF0, 0xF0, 0xEE) if k == 4 and abs(v) < 0.50 else None
+
+
+for _c in (Transisere, GirardotGreen, CarTourGreen, LionBlue, JetlinerBeige, Tad, PTransportWhite):
     M.LIVERIES[_c.slug] = _c
 
 

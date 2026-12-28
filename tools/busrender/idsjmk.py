@@ -1157,6 +1157,8 @@ LIVERY = {
     "plzenskykraj": ("plzenskykraj", "Plzeňský kraj", "Plzeňský kraj"),
     # pak_coaches.py
     "transisere": ("pc-transisere", "Transisère white-yellow-blue", "Transisère bílo-žluto-modrá"),
+    "tad": ("pc-tad", "white, TAD", "bílá, TAD"),
+    "ptransportbila": ("pc-ptransport", "P-transport white-red-orange", "P-transport bílo-červeno-oranžová"),
     "girardotzelena": ("pc-girardot", "Girardot green", "Girardot zelená"),
     "vinovametaliza": (None, "wine red metallic", "vínová metalíza"),
     "fialovametaliza": (None, "violet metallic", "fialová metalíza"),
@@ -1808,6 +1810,18 @@ FAMILIES = {
         "Setra S 416 GT-HD/2, 13.02 m, two axles: VOVA AD 1AA Y544 on line 000174, green with white\n"
         "stripes by the register's words; the green from a Commons photo of a Girardot coach, the place\n"
         "of the stripes assumed.", PC.SetraS416GTHD2, role=COACH, intro=2008, length=9),
+    "iredo/setra_s_515_hd": fam(IREDO, "Setra_S_515_HD", "Setra S 515 HD", "dpp/tourismo_rhd",
+        [("tad", "TAD"), ("ptransportbila", "P-transport")],
+        "Setra S 515 HD (ComfortClass 500), 12.3 m, two axles, doors 1-1-0: TAD 8H1 7124 and 8H3 3370 (busphoto 745416),\n"
+        "P-transport 7H7 9774 (638174). Figures as the Tourismo of the same size.", PC.SetraS515HD, role=COACH, intro=2013),
+    "iredo/setra_s_516_hd_3": fam(IREDO, "Setra_S_516_HD_3", "Setra S 516 HD/3", "idzk/tourismo_16_rhd", [("tad", "TAD")],
+        "Setra S 516 HD/3 (ComfortClass 500), 13.1 m, three axles: TAD 7H8 8668 and TAD 30LET (busphoto 736560).\n"
+        "Figures as the Tourismo 16.", PC.SetraS516HD3, role=COACH, intro=2013),
+    "iredo/setra_s_517_hd": fam(IREDO, "Setra_S_517_HD", "Setra S 517 HD", "idzk/lions_coach_l",
+        [("tad", "TAD"), ("bila", "CAR-TOUR, A-EXPRESS", "bila-idsok")],
+        "Setra S 517 HD (ComfortClass 500), 14.05 m, three axles: seven of TAD (busphoto 636868 of 7H6 9444), the white\n"
+        "ones of CAR-TOUR (743065) and A-EXPRESS 9AV 6490 on line 000217. Figures as the Lion's Coach L.", PC.SetraS517HD,
+        role=COACH, intro=2013),
     "iredo/lions_intercity_le_12": fam(IREDO, "Lions_Intercity_LE_12", "MAN Lion's Intercity LE 12", "praha/lions_intercity_le_12",
         [("bila", "ZDAR")],
         "MAN Lion's Intercity LE 12: ZDAR 7J4 4443, white by the register's word.", rows={"bila": man_rows(PC.WhiteIntercityLE, "A")},
