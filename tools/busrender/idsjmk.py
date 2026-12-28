@@ -1802,6 +1802,15 @@ FAMILIES = {
     "idok/sor_icng_10_5": fam(IDOK, "SOR_ICNG_10_5", "SOR ICNG 10,5", "odis/sor_icng_10_5", [("karlovarskykraj", "Dopravní podnik Karlovy Vary and small operators")],
         "SOR ICNG 10,5 (CNG; engine_type diesel, no smoke), doors 1-2-0, 37 seats and 42 standing places: the kraj's own buses,\n"
         "61 of them in service since 1 January 2024. White with the kraj's sign; the front of 2023 with the silver brow.", KV.SorICNG105, intro=2024, intro_month=1, payload=79, power=206),
+    "idok/crossway_le_line_14_5m": fam(IDOK, "Crossway_LE_Line_14_5M", "Iveco Crossway LE LINE 14,5M", "pid/crossway_le_line_14_5m", [("karlovarskykraj", "Dopravní podnik Karlovy Vary")],
+        "Iveco Crossway LE LINE 14,5M mild hybrid with the face of 2024, 60 seats: 6 buses of Dopravní podnik Karlovy Vary since\n"
+        "January 2025, in the kraj's white with its signs (busportal 20504).", KV.KCrossway145, intro=2025, intro_month=1),
+    "idok/crossway_le_line_12m": fam(IDOK, "Crossway_LE_Line_12M", "Iveco Crossway LE LINE 12M", "pid/crossway_le_line_12m_hybrid", [("karlovarskykraj", "Dopravní podnik Karlovy Vary")],
+        "Iveco Crossway LE LINE 12M mild hybrid with the face of 2024, 45 seats: 7 buses of Dopravní podnik Karlovy Vary since\n"
+        "January 2025, in the kraj's white with its signs (busportal 20504).", KV.KCrossway, intro=2025, intro_month=1),
+    "idok/sor_icn_12_3": fam(IDOK, "SOR_ICN_12_3", "SOR ICN 12,3", "iredo/sor_icn_12_3", [("karlovarskykraj", "Dopravní podnik Karlovy Vary")],
+        "SOR ICN 12,3, 45 seats: 7 buses of Dopravní podnik Karlovy Vary since January 2025. White with the kraj's signs by the\n"
+        "words of busportal 20504; no photo seen.", KV.SorICN123, intro=2025, intro_month=1),
     # ------------------------------------------------------------ pak_coaches.py (Pardubický kraj, Prague)
     "iredo/karosa_axer": fam(IREDO, "Karosa_Axer", "Karosa Axer", "mhd-nova-paka/karosa_axer", [("transisere", "POASS")],
         "Karosa Axer 12,8M (C 956.1076), high floor, drawn as the 12M like the one of Nová Paka: POASS\n"

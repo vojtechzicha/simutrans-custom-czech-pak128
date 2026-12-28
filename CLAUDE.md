@@ -377,7 +377,9 @@ Agency `IDPK` builds `VZ-IDPK-bus.pak` with the kraj's regional buses, all of AR
 
 ### Karlovarský kraj (`vehicle-bus/idok/`)
 
-Agency `IDOK` builds `VZ-IDOK-bus.pak` with the kraj's own buses in service since 1 January 2024 (order of the Karlovarský timetable session, 2026-12-28): `Rosero_First_CNG` (109) and `SOR_ICNG_10_5` (61), one paint `karlovarskykraj`: white all over, on every side the kraj's sign (a V of a narrow blue and a taller red wedge with two dark lines of words) and the IDOK sign. `idsjmk.py` lists and builds them, the paint is in `tools/busrender/kvkraj.py`.
+Agency `IDOK` builds `VZ-IDOK-bus.pak` with the kraj's white buses (orders of the Karlovarský timetable session, 2026-12-28), one paint `karlovarskykraj`: white all over, on every side the kraj's sign (a V of a narrow blue and a taller red wedge with two dark lines of words) and the IDOK sign. The kraj's own since January 2024: `Rosero_First_CNG` (109) and `SOR_ICNG_10_5` (61); DPKV's bigger ones since January 2025: `Crossway_LE_Line_14_5M`, `Crossway_LE_Line_12M` (both with the Iveco face of 2024) and `SOR_ICN_12_3` (by words, no photo seen). `idsjmk.py` lists and builds them, the paint is in `tools/busrender/kvkraj.py`.
+
+The towns are in `more_towns.py`: `DPKarlovyVary` (`vehicle-bus/dpkv/`, blue below, white above, patches of green and turquoise triangles; Urbanway 12M CNG, 18M, 18M CNG, SOR NSG 12), `DPCheb` (white, the red cross with CH), `MHDSokolov` (MAN Lion's City 12C, white with a light blue stripe and the towns' arms) and `MDMarianskeLazne` (Škoda 30Tr, yellow all over).
 
 ### Town fleets of the Ústecký kraj and Vysočina (`tools/busrender/more_towns.py`)
 

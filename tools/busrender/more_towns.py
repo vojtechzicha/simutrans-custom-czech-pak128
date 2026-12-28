@@ -7,6 +7,7 @@ lists of the Ústecký and the Vysočina timetable session.
     python tools/busrender/more_towns.py [family ...] [--yaml] [--preview DIR]
 
 A family names the existing one whose figures it copies (`like`), so a page that swaps its stand-in keeps capacity and speed."""
+import math
 import os
 import re
 import sys
@@ -163,6 +164,94 @@ ST.TOWNS.update({
     "zd_ebn": dict(body=WHITE, roof=ROOFW, lower=WHITE, disp=AMBER, front=dict(bumper=WHITE, chin=BLACK, mask=BLACK, trim=WHITE),
                    rear=dict(bumper=WHITE, panel=WHITE, upper=BLACK)),
 })
+
+
+# ---------------------------------------------------------------------- Karlovarský kraj: Karlovy Vary, Cheb, Mariánské Lázně, Sokolov
+# after the notes and pictures of the Karlovarský timetable session (vehicles_for_pak.md part 4, 28 December 2026). DPKV: bright blue
+# below, white above, patches of green and turquoise triangles behind the front wheel and before the tail, black tail corner; Urbanway
+# 468 and 449 (busportal 20261, dpkv.cz), 18M 437 (mhdzive.cz, 2017), SOR NSG 12 469-472 (mhdzive.cz, busportal 20402)
+KV_BLUE, KV_GREEN, KV_TQ = (0x14, 0x90, 0xEA), (0x3A, 0xA2, 0x68), (0x06, 0xB0, 0xCC)
+
+
+def kv_patches(first, last):
+    """two patches of triangles, each a pixel narrower with every row: green and turquoise by turns"""
+    def draw(v, p, u, right):
+        r = lower_px(v, p)
+        for a, w in ((v.M(first), 4), (v.M(last), 3)):
+            c = int(math.floor((u - a) / 0.34))
+            if 0 <= c < w and r in (1, 2, 3) and abs(c - (w - 1) / 2) <= (r if c % 2 else 4 - r) * 0.5 + 0.1:
+                return KV_GREEN if (c + r) % 2 else KV_TQ
+        return None
+    return draw
+
+
+def lower_px(v, p):
+    return int((p.z - v.ZB) / 0.25)
+
+
+_KV = dict(body=WHITE, roof=ROOFW, lower=WHITE, skirt=(0.50, KV_BLUE), disp=AMBER)
+_KV_REAR = dict(bumper=KV_BLUE, panel=BLACK, upper=BLACK)
+ST.TOWNS.update({
+    "kv_uw": dict(_KV, decal=kv_patches(3.75, 10.20), rear=_KV_REAR,
+                  front=dict(bumper=KV_BLUE, mask=WHITE, stripe=lambda t: KV_BLUE if abs(t) < 0.42 else WHITE if abs(t) < 0.55 else KV_GREEN if abs(t) < 0.85 else KV_TQ)),
+    "kv_uw18": dict(_KV, decal=kv_patches(3.75, 15.90), rear=_KV_REAR,
+                    front=dict(bumper=KV_BLUE, mask=WHITE, stripe=lambda t: KV_GREEN if t < -0.35 else WHITE if t < -0.18 else KV_BLUE if t < 0.60 else WHITE)),
+    "kv_ns": dict(_KV, decal=kv_patches(3.75, 10.10), rear=dict(bumper=KV_BLUE, panel=WHITE, upper=BLACK),
+                  front=dict(bumper=BLACK, chin=lambda t: KV_TQ if abs(t) > 0.55 else KV_GREEN if abs(t) > 0.35 else KV_BLUE, smile=WHITE, mask=BLACK, corner=WHITE, trim=WHITE)),
+})
+# DP Cheb, Urbanway 705 (mhdcheb.cz, January 2026) and new without signs (mhdzive.cz, 2023): white, the thin dark line along the
+# panels, black rear and tail corner, the red lozenge cross with CH on the nose and between the axles, a big one over the last window
+# of the left side
+CB_RED, CB_LINE = (0xD6, 0x20, 0x30), (0x9A, 0x9C, 0xA0)
+CB_SIGN = [".R......", "RRR.RR.R", ".R......"]                      # the cross and CH, a pixel 0.24 m
+
+
+def cheb_side(v, p, u, right):
+    r = lower_px(v, p)
+    c = int(math.floor((u - v.M(3.45)) / 0.24))
+    if 0 <= c < 8 and r in (1, 2, 3) and CB_SIGN[3 - r][7 - c if right else c] == "R":
+        return CB_RED
+    return CB_LINE if r == 1 and not 0 <= c < 8 else None
+
+
+def cheb_cross(v, p, u, right):
+    if right:
+        return None
+    du, dz = abs(u - v.M(10.35)) / 0.24, abs(p.z - v.ZBAND0 - 0.55) / 0.25
+    return CB_RED if (du < 0.6 and dz < 2.6) or (dz < 0.6 and du < 2.6) else None
+
+
+ST.TOWNS["cheb_uw"] = dict(body=WHITE, roof=ROOFW, lower=WHITE, decal=cheb_side, overlay=cheb_cross, disp=AMBER,
+                           front=dict(bumper=WHITE, mask=WHITE, stripe=lambda t: CB_RED if -0.40 < t < -0.22 or -0.10 < t < 0.35 else WHITE),
+                           rear=dict(bumper=WHITE, panel=BLACK, upper=BLACK))
+# Mariánské Lázně, 30Tr 60 and 64 (Commons "Trolejbus ŠKODA 30Tr MDML 60 (Mariánské Lázně - Husova).jpg", "Trolejbus v Mariánských
+# lázních, ve směru Velká Hleďsebe.jpg"): a warm full yellow all over, roof boxes too
+ML_YEL, ML_ROOF = (0xF4, 0xBE, 0x0C), (0xFA, 0xCA, 0x20)
+ST.TOWNS["ml_nb"] = dict(body=ML_YEL, roof=ML_ROOF, pod=ML_ROOF, lower=ML_YEL, cant=ML_YEL, disp=AMBER, poles=GREY_POLES,
+                         front=dict(bumper=ML_YEL, chin=ML_YEL, mask=ML_YEL, trim=ML_YEL), rear=dict(bumper=ML_YEL, panel=ML_YEL, upper=ML_YEL))
+SOK_BLUE = (0x4A, 0xAA, 0xFA)
+
+
+class SokolovMan(PM.NewGen):
+    """Lion's City 12C of MHD Sokolovsko (LIGNETA; cs-dopravak.cz, May 2024): white, one light blue stripe at the height of the hubs, instead of it the towns' coats of arms between the front wheel and the second door, green displays"""
+    reds = []
+    disp = PM.LIME
+
+    def c(self, pal, face):
+        body = any(pal is q for q in (PM.GREY, PM.GREY_SK, PM.RED_A, PM.RED_A_SK, PM.AC_A))
+        return super().c(PM.WHITE if body else pal, face)
+
+    def lower_extra(self, face, u, h, pu, ph, right):
+        if right and PM.any_in(u, self.doors_r) or min(abs(u - a) for a in self.axles) < 0.75 or u < 0.5:
+            return super().lower_extra(face, u, h, pu, ph, right)
+        a = self.axles[0]
+        if a + 0.75 < u < a + 2.7:
+            k = int((u - a) / pu)
+            if self.SKIRT + 2 * ph <= h < self.SKIRT + 3 * ph and k % 2 == 0:
+                return ((0xC8, 0x3A, 0x34), (0xD8, 0xB0, 0x3A), (0x3A, 0x62, 0xB0))[k // 2 % 3]
+        elif self.SKIRT + ph <= h < self.SKIRT + 2 * ph:
+            return SOK_BLUE
+        return super().lower_extra(face, u, h, pu, ph, right)
 
 
 def model(cls, livery):
@@ -385,10 +474,30 @@ DUL = ("dukzelena", "DÚK green", "DÚK zelená")
 DCL = ("decinbila", "DP Děčín white", "DP Děčín bílá")
 LTL = ("litomericebila", "MHD Litoměřice white with the town's skyline", "MHD Litoměřice bílá se siluetou města")
 WHL = ("bila", "white", "bílá")
+KA = ("DPKarlovyVary", ("DPKV", "DPKV"))
+CB = ("DPCheb", ("DP Cheb", "DP Cheb"))
+MZ = ("MDMarianskeLazne", ("MD Mariánské Lázně", "MD Mariánské Lázně"))
+SK = ("MHDSokolov", ("MHD Sokolovsko", "MHD Sokolovsko"))
+KAL = ("dpkvbilomodra", "DPKV white-blue", "DPKV bílo-modrá")
 MAN = "class {} of tools/busrender/more_towns.py on the boxes of praha_man.py"
 BOX = "body {} painted by tools/busrender/more_towns.py"
 
 FAMILIES = [
+    # ---- Karlovarský kraj
+    fam(B_ + "dpkv/urbanway_12m_cng", *KA, "Urbanway_12M_CNG", "Iveco Urbanway 12M CNG", B_ + "dpmb/urbanway_12m_cng", ST.UW12_CNG, "kv_uw", KAL,
+        "Iveco Urbanway 12M CNG of Dopravní podnik Karlovy Vary (449, 468)."),
+    fam(B_ + "dpkv/urbanway_18m_cng", *KA, "Urbanway_18M_CNG", "Iveco Urbanway 18M CNG", B_ + "dpmb/urbanway_18m_cng", ST.UW18_CNG_, "kv_uw18", KAL,
+        "Iveco Urbanway 18M CNG of Dopravní podnik Karlovy Vary (441, 442); paint of No 437 (2017)."),
+    fam(B_ + "dpkv/urbanway_18m", *KA, "Urbanway_18M", "Iveco Urbanway 18M", B_ + "dszo/urbanway_18m", ST.UW18, "kv_uw18", KAL,
+        "Iveco Urbanway 18M of Dopravní podnik Karlovy Vary, the two diesel ones (437)."),
+    fam(B_ + "dpkv/sor_nsg_12", *KA, "SOR_NSG_12", "SOR NSG 12", B_ + "mdpo/sor_nsg_12", OT.NSG12, "kv_ns", KAL,
+        "SOR NSG 12 of Dopravní podnik Karlovy Vary, four buses of November 2024 (469-472)."),
+    fam(B_ + "dp-cheb/urbanway_12m_cng", *CB, "Urbanway_12M_CNG", "Iveco Urbanway 12M CNG", B_ + "dpmb/urbanway_12m_cng", ST.UW12_CNG, "cheb_uw",
+        ("chebbila", "DP Cheb white with the red cross", "DP Cheb bílá s červeným křížem"), "Iveco Urbanway 12M CNG of Dopravní podnik Cheb, nine buses of 2023."),
+    fam(T_ + "mdml/30tr", *MZ, "30Tr", "Škoda 30Tr SOR", T_ + "dpmp/30tr", M["30tr"], "ml_nb", ("mdmlzluta", "MD Mariánské Lázně yellow", "MD Mariánské Lázně žlutá"),
+        "Škoda 30Tr SOR of Městská doprava Mariánské Lázně, eight cars, wires only."),
+    fam(B_ + "mhd-sokolov/lions_city_12c", *SK, "Lions_City_12C", "MAN Lion's City 12C", B_ + "praha/lions_city_12c", J.man_rows(SokolovMan, "A"), None,
+        ("sokolovbilomodra", "MHD Sokolovsko white with a blue stripe", "MHD Sokolovsko bílá s modrým pruhem"), "MAN Lion's City 12C of MHD Sokolovsko (LIGNETA), eleven buses of 2024 (1-11).", sprite=MAN.format("SokolovMan")),
     # ---- Teplice
     fam(T_ + "mdt/30tr", *TP, "30Tr", "Škoda 30Tr SOR", T_ + "dpmp/30tr", M["30tr"], "tp_nb", TPL,
         "Škoda 30Tr SOR of Městská doprava Teplice, eight cars (110-112, 115-119), wires only."),

@@ -921,7 +921,8 @@ class TVeh(Veh):
                 return sh(F.get("corner", SILVER), f)
             if z > 0.98:
                 return sh(F.get("smile", SILVER), f)
-            return sh(F["chin"], f)
+            c = F["chin"]
+            return sh(c(t) if callable(c) else c, f)
         if a > HW - 0.10:
             return self.TRIM
         if inr(z, 1.14, 2.42) and a < HW - 0.16:

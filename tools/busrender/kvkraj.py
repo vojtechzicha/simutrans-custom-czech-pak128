@@ -65,6 +65,33 @@ class SorICNG105(O.Regio, CM.SorICN105):
         return dict(super().low(), AC_H=0.28, REAR_AC=(7.6, 9.9, 0.12))
 
 
+class SorICN123(O.Regio, CM.SorICN):
+    """SOR ICN 12,3 without the KHK sticker, amber displays"""
+    DISP = M.LED
+
+
+class KCrossway(O.CrosswayFace2024, M.CrosswayLELine):
+    """Crossway LE LINE 12M with the face of 2024: the long flat box over the middle of the roof and a higher one at the tail (busportal 20504, January 2025)"""
+    KHK_STICKER = False
+    AC = (3.2, 8.0)
+
+    def front_face(self, v, av, k, d):
+        if k in (2, 3) and 0.55 <= v < 0.93:                              # the kraj's sign right beside the IVECO letters
+            return RED if v >= 0.74 else BLUE if k == 2 else WHITE
+        return super().front_face(v, av, k, d)
+
+    def model(self):
+        L, boxes, lines = super().model()
+        x0, x1 = self.real_len - 2.6, self.real_len - 0.7
+        z0 = self.zr(self.top_row(x0)) + 0.08
+        boxes.append(M.Box(self.U(x1), self.U(x0), -self.POD_W2, self.POD_W2, z0, z0 + 0.28, self.ac))
+        return L, boxes, lines
+
+
+class KCrossway145(KCrossway, M.CrosswayLELine145):
+    AC = (3.6, 8.4)
+
+
 class RKvk(KS.RLivery):
     """the Rošero: white all over, the black bumper left as drawn"""
     body = WHITE
