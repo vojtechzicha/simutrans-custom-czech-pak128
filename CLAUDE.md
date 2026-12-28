@@ -368,6 +368,13 @@ Agency `DSZO` builds `VZ-DSZO-bus.pak` and `VZ-DSZO-trolleybus.pak`: every type 
 - Cars with a traction battery are `engine_type: battery` (26TrNU, 27TrNU and the second object `26Tr-Bat` for 565-582); the others need the wire.
 - **Not seen on a photo**: a red-white Urbino 18, the NS 18, the battery boxes of the 26Tr. The midibuses (NOVO Citi Life 643, 644, 658 and Rošero First 634, 635) are repaints in `idsjmk.py`, red-white by the register's words only.
 
+### Plzeňský kraj (`vehicle-bus/idpk/`)
+
+Agency `IDPK` builds `VZ-IDPK-bus.pak` with the kraj's regional buses, all of ARRIVA and all in one paint since June 2020 (`plzenskykraj`; order of the Plzeň timetable session, 2026-12-28; about 355 buses). `idsjmk.py` lists and builds them, the paint is in `tools/busrender/plk.py`, read off four press photographs: `PlzenKraj` for the box bodies, `man()` for the MAN EL 293, `RPlzen` for VTPsim's Dekstra and Rošero sheets.
+
+- `YellowDoor` paints the lower leaves of every door but the front one, `SetraCap` the white cap over a Setra's windscreen. The Setra S 416 LE business (`SetraS416LE`) is the S 415 body with a longer wheelbase.
+- No photo was seen of the Rošero First and the Setra S 518 LE; their paint is assumed. The single Sprinter 316 has no object: body and seats are unknown.
+
 ### Královéhradecký kraj (`vehicle-bus/iredo/`, `vehicle-bus/mhd-<town>/`)
 
 The kraj's regional buses are named after the integrated system: agency `IREDO` builds `VZ-IREDO-bus.pak`, which also holds the town lines integrated in IREDO (Náchod, Rychnov nad Kněžnou, Týniště, Vrchlabí, Dvůr Králové). Town systems outside IREDO get their own `MHD<Town>` pak (Trutnov, Špindlerův Mlýn, Jičín, Nová Paka, Kostelec nad Orlicí). As in Prague, there is one object per type × livery and the operator appears only in the livery display name.

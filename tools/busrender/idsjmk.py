@@ -55,6 +55,7 @@ import praha_man as PM                                                  # noqa: 
 import praha_busair as BA                                               # noqa: E402
 import jmk_coaches as JC
 import pak_coaches as PC                                                # noqa: E402
+import plk as PK                                                        # noqa: E402  (Plzeňský kraj)
 import zlk as Z                                                         # noqa: E402  (its paints)
 import praha_small as PS                                                # noqa: E402
 from iredo_models import BLACK                                          # noqa: E402
@@ -1087,6 +1088,7 @@ UHRADISTE = ("MHDUherskeHradiste", "MHD Uherské Hradiště", "MHD Uherské Hrad
 KROMERIZ = ("MHDKromeriz", "MHD Kroměříž", "MHD Kroměříž", "vehicle-bus/mhd-kromeriz")
 IREDO = ("IREDO", "IREDO", "IREDO", "vehicle-bus/iredo")
 PRAHA = ("Praha", "Praha", "Praha", "vehicle-bus/praha")
+IDPK = ("IDPK", "IDPK", "IDPK", "vehicle-bus/idpk")
 PMDP = ("PMDP", "PMDP", "PMDP", "vehicle-bus/pmdp")
 CDBUS = ("CDBus", "ČD Bus", "ČD Bus", "vehicle-bus/cd-bus")
 COACH = ("coach", "zájezdový autobus")
@@ -1151,6 +1153,8 @@ LIVERY = {
     "stibsedohneda": (None, "STIB grey-brown metallic", "STIB šedo-hnědá metalíza"),
     "ekobus": (None, "white with green-blue graphics, Ekobus", "bílá se zeleno-modrou grafikou, Ekobus"),
     "zelena-sor": ("zlk-zelena-sor", "green", "zelená"),
+    # plk.py
+    "plzenskykraj": ("plzenskykraj", "Plzeňský kraj", "Plzeňský kraj"),
     # pak_coaches.py
     "transisere": ("pc-transisere", "Transisère white-yellow-blue", "Transisère bílo-žluto-modrá"),
     "girardotzelena": ("pc-girardot", "Girardot green", "Girardot zelená"),
@@ -1755,6 +1759,33 @@ FAMILIES = {
         rows={"ekobus": Z.man_centred(Z.EkobusMan)}, intro=2007, power=200, smoke=None,
         sprite="original box-model render (vojtechzicha): class EkobusMan of\n"
                "tools/busrender/zlk.py on the boxes of praha_man.py; regenerate with tools/busrender/idsjmk.py."),
+    # ------------------------------------------------------------ plk.py (Plzeňský kraj, ARRIVA)
+    "idpk/crossway_le_line_10_8m": fam(IDPK, "Crossway_LE_Line_10_8M", "Iveco Crossway LE LINE 10,8M", "pid/crossway_le_line_10_8m",
+        [("plzenskykraj", "ARRIVA")],
+        "Iveco Crossway LE LINE 10,8M, doors 1-2-0: the commonest bus of the kraj (2020, 178 on the timetable\n"
+        "session's pages of December 2026).", PK.Crossway108, intro=2020),
+    "idpk/lions_city_le_el293": fam(IDPK, "Lions_City_LE_EL293", "MAN Lion's City LE (EL 293)", "idsjmk/lions_city_le_el293",
+        [("plzenskykraj", "ARRIVA")], "MAN EL 293 Lion's City LE, doors 1-2-0 (drawn 2-2-0 like the one of IDS JMK): 92 buses.",
+        rows={"plzenskykraj": man_rows(PK.man(JLionsCityLE), livery="A")}, intro=2020,
+        sprite="original box-model render (vojtechzicha): PK.man on JLionsCityLE of\n"
+               "tools/busrender/idsjmk.py (praha_man.py old-generation body), paint of tools/busrender/plk.py."),
+    "idpk/setra_s_418_le_business": fam(IDPK, "Setra_S_418_LE_business", "Setra S 418 LE business", "pid/setra_s_418_le_business",
+        [("plzenskykraj", "ARRIVA")], "Setra S 418 LE business, 14.6 m, three axles: 37 buses.", PK.Setra418, intro=2020),
+    "idpk/setra_s_416_le_business": fam(IDPK, "Setra_S_416_LE_business", "Setra S 416 LE business", "pid/setra_s_415_le_business",
+        [("plzenskykraj", "ARRIVA")], "Setra S 416 LE business, 13.04 m on two axles: 29 buses. The S 415 LE lengthened between the axles;\n"
+        "capacity, weight and price between the S 415 and the S 418.",
+        PK.Setra416, intro=2020, length=9, payload=97, weight=12, cost=710000, runningcost=28, fixed_cost=145),
+    "idpk/dekstra_le_37": fam(IDPK, "Dekstra_LE_37", "Dekstra LE 37", "iredo/dekstra_le_37", [("plzenskykraj", "ARRIVA")],
+        "Iveco-Dekstra LE 37, 7.7 m, doors 1-2: 12 buses.", rows={"plzenskykraj": PK.dekstra}, role=("midibus", "midibus"), intro=2020,
+        copyright="VTPsim",
+        sprite="VTPsim's LE 37 art (the Tábor Dekstra LF 38 sheet) repainted zone by zone by\ntools/busrender/plk.py on khk_small.py."),
+    "idpk/rosero_first": fam(IDPK, "Rosero_First", "Rošero First", "iredo/rosero_first", [("plzenskykraj", "ARRIVA")],
+        "Rošero-P First: 4 buses. No photo seen; the paint is assumed from the kraj's other buses.",
+        rows={"plzenskykraj": PK.rosero}, role=("midibus", "midibus"), intro=2020, copyright="VTPsim",
+        sprite="VTPsim's Rošero First art repainted zone by zone by\ntools/busrender/plk.py on khk_small.py."),
+    "idpk/setra_s_518_le": fam(IDPK, "Setra_S_518_LE", "Setra S 518 LE", "pid/setra_s_418_le_business", [("plzenskykraj", "ARRIVA")],
+        "Setra S 518 LE, 14.6 m, three axles: 3 buses. The S 418 body with the MultiClass 500 front. No photo\n"
+        "seen; the paint is assumed from the kraj's other buses.", PK.Setra518, intro=2022),
     # ------------------------------------------------------------ pak_coaches.py (Pardubický kraj, Prague)
     "iredo/karosa_axer": fam(IREDO, "Karosa_Axer", "Karosa Axer", "mhd-nova-paka/karosa_axer", [("transisere", "POASS")],
         "Karosa Axer 12,8M (C 956.1076), high floor, drawn as the 12M like the one of Nová Paka: POASS\n"
