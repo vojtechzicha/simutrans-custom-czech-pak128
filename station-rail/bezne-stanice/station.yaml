@@ -1645,3 +1645,27 @@ objects:
     name_cs: "Zvýšené nástupiště (s žebrovou betonovou hranou), modrá ocelová stěna s nakloněnou střechou"
     card: {name: "Country platform", Edge: "Ribbed concrete", Roof: "Blue steel wall"}
     fields: {level: 7, enables_pax: 1, intro_year: 2012}
+
+  - id: Platform-Low-DarkHut
+    sprite: p_low_dark_hut
+    generate: {model: reg_low_dark_hut}
+    name_en: "Low platform, black-brown board hut with a slanting doorway"
+    name_cs: "Nízké nástupiště, černohnědá prkenná bouda se šikmými dveřmi"
+    card: {name: "Country platform", Edge: "Low, gravel", Roof: "Dark board hut"}
+    fields: {level: 5, enables_pax: 1, intro_year: 1960}
+
+  - id: Platform-Low-GableHut
+    sprite: p_low_gable_hut
+    generate: {model: reg_low_gable_hut}
+    name_en: "Low platform, log hut with its gable to the track"
+    name_cs: "Nízké nástupiště, srubová bouda se štítem ke koleji"
+    card: {name: "Country platform", Edge: "Low, gravel", Roof: "Log hut, gable to the track"}
+    fields: {level: 5, enables_pax: 1, intro_year: 1950}
+
+  - id: Platform-Ribbed-RedTimber
+    sprite: p_ribbed_red_timber
+    generate: {model: reg_ribbed_red_timber}
+    name_en: "Raised platform (ribbed concrete edge), long shelter of red steel and glued timber"
+    name_cs: "Zvýšené nástupiště (s žebrovou betonovou hranou), dlouhý přístřešek z červené oceli a lepeného dřeva"
+    card: {name: "Country platform", Edge: "Ribbed concrete", Roof: "Red steel and timber"}
+    fields: {level: 7, enables_pax: 1, intro_year: 2020}

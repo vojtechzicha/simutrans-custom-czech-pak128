@@ -119,3 +119,68 @@ def velenice(tile):
 velenice.island = True
 velenice.rooflights = {"zmin": 13.0}
 MODELS.update({"jhc_velenice": velenice, "jhc_velenice_open": open_platform(base=VE_BASE, line=YELLOW, post=(170, 176, 180), kind="cobra", bench=VE_BLUE, fence=VE_BLUE)})
+
+
+# ------------------------------------------------ Zliv, Jindřichův Hradec narrow gauge, Nové Údolí, Tábor B (nos. 25, 27, 36, 37)
+ZL_BLUE, ZL_BASE = (70, 86, 108), (164, 146, 130)
+JHMD_RED, JHMD_BASE = (122, 40, 40), (166, 160, 150)
+
+
+def udoli(tile):
+    """Nové Údolí, the terminal at the Bavarian border: a long timber hall open on both sides, dark red-brown boards, a steep gable roof of grey shingles, posts with slanting braces, benches, windows without glass in the board wall, green-turquoise railings (photos Nové Údolí železniční zastávka (srpen 2024); Nové Údolí
+    železniční stanice)"""
+    a0, a1, sp = *ends(tile, 0.04), side(tile)
+    D, cm = (124, 64, 48), CAN_C / 2
+    z0 = 12.6
+
+    def rz(c):
+        return z0 + 6.2 * (1 - np.abs(np.asarray(c) - cm) / (cm + 0.02))
+
+    def roof(ctx):
+        out = noisy((116, 122, 126), ctx, 9)
+        out = np.where((np.mod(ctx.z, 1.3) < 0.4)[:, None], out - 14, out)
+        return np.where((ctx.n[:, 2] < 0.2)[:, None], np.array((98, 54, 42), float), out)
+
+    def boards(ctx):
+        out = noisy(D, ctx, 8)
+        return np.where((np.mod(ctx.z, 1.1) < 0.3)[:, None], out - 18, out)
+    top = 6.4 if tile.near else z0
+    S = [platform(tile, base=(176, 168, 158), line=YELLOW), Solid(lambda p: sd_profile(p, a0, a1, -0.018, CAN_C + 0.018, rz, 0.9), mat=roof, part=sp)]
+    P = [bar(tile, (a, 0.004, PLAT_Z), (b, 0.012, top), mat=boards) for a, b in ((a0, 0.10), (0.24, 0.42), (0.58, 0.76), (0.90, a1)) if b > a] + [bar(tile, (a0, 0.004, PLAT_Z), (a1, 0.012, 6.4), mat=boards)]
+    if not tile.near:
+        P.append(bar(tile, (a0, 0.004, 10.2), (a1, 0.012, z0), mat=boards))
+    for a in every(tile, 1 / 3, 1 / 6):
+        P += [bar(tile, (a - 0.008, CAN_C - 0.020, PLAT_Z), (a + 0.008, CAN_C - 0.004, z0 + 0.4), D)] + [Solid(lambda p, a=a, s=s: sd_capsule(p, (a, CAN_C - 0.012, 9.6), (a + s * 0.055, CAN_C - 0.012, z0 + 0.2), 0.5), D, sp, snow=False) for s in (-1, 1)]
+    if tile.end_a0 or tile.end_a1:
+        e = a0 + 0.006 if tile.end_a0 else a1 - 0.006
+        P.append(Solid(lambda p: np.maximum(np.maximum((np.abs(p[0] / TW - e) - 0.006) * TW, np.maximum(0.006 * TW - p[1], p[1] - (CAN_C - 0.006) * TW)), np.maximum(z0 - 0.4 - p[2] / ZW, p[2] / ZW - rz(p[1] / TW)) * ZW * 0.6), mat=boards, part=sp, snow=False))
+    return S + nocut(P) + benches(tile, (150, 98, 64), D, at=(0.33, 0.67), c=0.05)
+
+
+def tabor_b(tile):
+    """Tábor, "nástupiště B" of the line to Bechyně beside the station square: a low narrow platform of pink-red paving with a grey edge, a bright blue railing along its back, no roof (by the list's words)"""
+    from low import Z as LOW_Z
+    a0, a1, sp, B = *ends(tile, 0.03), side(tile), (40, 104, 206)
+
+    def pave(ctx):
+        out = noisy((190, 122, 112), ctx, 9)
+        out = np.where(((np.mod(ctx.a, 0.026) < 0.004) | (np.mod(ctx.c, 0.026) < 0.004))[:, None], out - 16, out)
+        return np.where((ctx.c > 0.300)[:, None], noisy((176, 174, 168), ctx, 6), out)
+    from core import sd_box
+    S = [Solid(lambda p: sd_box(p, (a0, 0.13, -1), (a1, 0.335, LOW_Z)), mat=pave, part=sp)]
+    S += [bar(tile, (a0, 0.140, LOW_Z + z), (a1, 0.146, LOW_Z + z + 0.5), B) for z in (1.9, 3.9)] + [bar(tile, (a - 0.004, 0.139, LOW_Z), (a + 0.004, 0.147, LOW_Z + 4.3), B) for a in every(tile, 1 / 8, 1 / 16)]
+    if tile.end_a0 or tile.end_a1:
+        c = 0.20 if tile.end_a0 else 0.80
+        S += [bar(tile, (c - 0.075, 0.155, LOW_Z + 6.4), (c + 0.075, 0.162, LOW_Z + 9.2), mat=lambda ctx: np.where(((np.abs(ctx.z - LOW_Z - 7.8) < 0.55) & (np.mod(ctx.a, 0.018) < 0.011) & (np.abs(ctx.a - c) < 0.062))[:, None], np.array((240, 240, 240), float), np.array((30, 62, 158), float)))] + [bar(tile, (x - 0.004, 0.156, LOW_Z), (x + 0.004, 0.161, LOW_Z + 6.6), (130, 136, 142)) for x in (c - 0.06, c + 0.06)]
+    return nocut(S)
+
+
+def _canopy(col, top, base, under=(150, 154, 156), rise=2.2, line=None):
+    from brno import v_canopy
+    return v_canopy(col, col, under, top, base, fascia=top, rise=rise, z0=13.2, tactile=False, line=line)
+
+
+udoli.rooflights = {"lo": 0.26, "hi": 0.44, "zmin": 11.0, "tint": (150, 156, 158)}
+MODELS.update({"jhc_zliv": _canopy(ZL_BLUE, (122, 80, 68), ZL_BASE, line=YELLOW), "jhc_zliv_open": open_platform(base=ZL_BASE, tactile=False, line=YELLOW, post=(120, 128, 138), kind="cobra"),
+               "jhc_jhmd": _canopy(JHMD_RED, (132, 134, 134), JHMD_BASE), "jhc_jhmd_open": open_platform(base=JHMD_BASE, tactile=False, post=(120, 70, 66), kind="cobra", fence=JHMD_RED),
+               "jhc_udoli": udoli, "jhc_udoli_open": open_platform(base=(176, 168, 158), line=YELLOW, post=(92, 100, 100), kind="led", fence=(40, 140, 128)), "jhc_tabor_b": tabor_b})

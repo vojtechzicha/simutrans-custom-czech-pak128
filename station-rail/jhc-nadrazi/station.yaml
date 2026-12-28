@@ -1,5 +1,5 @@
 # Railway stations of the Jihočeský kraj (tools/stoprender/jhc_rail.py, tools/buildingrender/stations_jhc.py, -2, -3), after the list of the Jihočeský timetable
-# session of 28 December 2026 (stations_rail.md, nos. 1-11, 13, 14, 33) and the photographs named in the models. The two shapes that serve many stations
+# session of 28 December 2026 (stations_rail.md, nos. 1-11, 13, 14, 20-33, 35-37) and the photographs named in the models. The two shapes that serve many stations
 # (House-BrickTrim, House-HighGable) are in station-rail/bezne-stanice; the platforms of Tábor are VZ-StationsVYS-Rail-BlueButterfly.
 #
 # Buildings in pieces, seen from the street from left to right:
@@ -12,6 +12,8 @@
 #   Protivín                Left, Middle, Right
 #   Český Krumlov           house, SignalBox
 #   České Budějovice        Left, Wing, Hall, Wing, Right (another Wing on either side makes it longer, as the real one is)
+#   Horní Dvořiště          Block, Link, Block, Mansard (towards České Budějovice)
+#   Číčenice                House, End
 #   Volary                  VZ-Stations-House-HighGable-Cream, Volary-Wing with its open end outwards (from the tracks the wing is on the left)
 #
 # Sprites are generated: python tools/gen_stops.py station-rail/jhc-nadrazi [--only SPRITE] [--preview DIR]
@@ -365,3 +367,176 @@ objects:
     name_cs: "Nástupiště České Velenice, nekryté"
     card: {name: "České Velenice", place: "Jihočeský kraj", Roof: "No roof"}
     fields: {level: 7, enables_pax: 1, intro_year: 1950}
+
+  - id: Building-KubovaHut
+    sprite: b-kubovahut
+    layouts: 4
+    generate: {building: jhc_kubova_hut, stretch: 1.3}
+    name_en: "Kubova Huť station building"
+    name_cs: "Výpravní budova Kubova Huť"
+    card: {name: "Kubova Huť station building", place: "Jihočeský kraj"}
+    fields: {type: extension, level: 5, enables_pax: 1, enables_post: 1, intro_year: 1893}
+
+  - id: Building-Lipka
+    sprite: b-lipka
+    layouts: 4
+    generate: {building: jhc_lipka, stretch: 1.3}
+    name_en: "Lipka station building"
+    name_cs: "Výpravní budova Lipka"
+    card: {name: "Lipka station building", place: "Jihočeský kraj"}
+    fields: {type: extension, level: 5, enables_pax: 1, enables_post: 1, intro_year: 1893}
+
+  - id: Building-Vimperk
+    sprite: b-vimperk
+    layouts: 4
+    generate: {building: jhc_vimperk, stretch: 1.3}
+    name_en: "Vimperk station building"
+    name_cs: "Výpravní budova Vimperk"
+    card: {name: "Vimperk station building", place: "Jihočeský kraj"}
+    fields: {type: extension, level: 7, enables_pax: 1, enables_post: 1, intro_year: 1893}
+
+  - id: Building-HorniDvoriste-Mansard
+    sprite: b-hornidvoriste-mansard
+    layouts: 4
+    generate: {building: jhc_dvoriste_mansard, stretch: 1.1}
+    name_en: "Horní Dvořiště station building, end with the mansard roof"
+    name_cs: "Výpravní budova Horní Dvořiště, konec s mansardovou střechou"
+    card: {name: "Horní Dvořiště station building", place: "Jihočeský kraj", Part: "Mansard end"}
+    fields: {type: extension, level: 9, enables_pax: 1, enables_post: 1, intro_year: 1909}
+
+  - id: Building-HorniDvoriste-Block
+    sprite: b-hornidvoriste-block
+    layouts: 4
+    generate: {building: jhc_dvoriste_block, stretch: 1.1}
+    name_en: "Horní Dvořiště station building, block with a hipped roof"
+    name_cs: "Výpravní budova Horní Dvořiště, blok s valbovou střechou"
+    card: {name: "Horní Dvořiště station building", place: "Jihočeský kraj", Part: "Block"}
+    fields: {type: extension, level: 8, enables_pax: 1, enables_post: 1, intro_year: 1909}
+
+  - id: Building-HorniDvoriste-Link
+    sprite: b-hornidvoriste-link
+    layouts: 4
+    generate: {building: jhc_dvoriste_link, stretch: 1.1}
+    name_en: "Horní Dvořiště station building, lower link"
+    name_cs: "Výpravní budova Horní Dvořiště, nižší spojka"
+    card: {name: "Horní Dvořiště station building", place: "Jihočeský kraj", Part: "Link"}
+    fields: {type: extension, level: 6, enables_pax: 1, enables_post: 1, intro_year: 1909}
+
+  - id: Building-Bechyne
+    sprite: b-bechyne
+    layouts: 4
+    generate: {building: jhc_bechyne, stretch: 1.2}
+    name_en: "Bechyně station building"
+    name_cs: "Výpravní budova Bechyně"
+    card: {name: "Bechyně station building", place: "Jihočeský kraj"}
+    fields: {type: extension, level: 7, enables_pax: 1, enables_post: 1, intro_year: 1903}
+
+  - id: Building-Lipno
+    sprite: b-lipno
+    layouts: 4
+    generate: {building: jhc_lipno, stretch: 1.3}
+    name_en: "Lipno nad Vltavou station building"
+    name_cs: "Výpravní budova Lipno nad Vltavou"
+    card: {name: "Lipno nad Vltavou station building", place: "Jihočeský kraj"}
+    fields: {type: extension, level: 6, enables_pax: 1, enables_post: 1, intro_year: 1955}
+
+  - id: Building-TrebonLazne
+    sprite: b-trebonlazne
+    layouts: 4
+    generate: {building: jhc_trebon_lazne, stretch: 1.3}
+    name_en: "Třeboň lázně station building"
+    name_cs: "Výpravní budova Třeboň lázně"
+    card: {name: "Třeboň lázně station building", place: "Jihočeský kraj"}
+    fields: {type: extension, level: 5, enables_pax: 1, enables_post: 1, intro_year: 1995}
+
+  - id: Building-Cicenice-House
+    sprite: b-cicenice-house
+    layouts: 4
+    generate: {building: jhc_cicenice, stretch: 1.3}
+    name_en: "Číčenice station building, main house"
+    name_cs: "Výpravní budova Číčenice, hlavní budova"
+    card: {name: "Číčenice station building", place: "Jihočeský kraj", Part: "House"}
+    fields: {type: extension, level: 8, enables_pax: 1, enables_post: 1, intro_year: 1868}
+
+  - id: Building-Cicenice-End
+    sprite: b-cicenice-end
+    layouts: 4
+    generate: {building: jhc_cicenice_end, stretch: 1.3}
+    name_en: "Číčenice station building, low end house"
+    name_cs: "Výpravní budova Číčenice, nízký krajní dům"
+    card: {name: "Číčenice station building", place: "Jihočeský kraj", Part: "End"}
+    fields: {type: extension, level: 5, enables_pax: 1, enables_post: 1, intro_year: 1868}
+
+  - id: Building-Kaplice
+    sprite: b-kaplice
+    layouts: 4
+    generate: {building: jhc_kaplice, stretch: 1.2}
+    name_en: "Kaplice station building"
+    name_cs: "Výpravní budova Kaplice"
+    card: {name: "Kaplice station building", place: "Jihočeský kraj"}
+    fields: {type: extension, level: 7, enables_pax: 1, enables_post: 1, intro_year: 1871}
+
+  - id: Building-Padarov
+    sprite: b-padarov
+    layouts: 4
+    generate: {building: jhc_padarov, stretch: 1.3}
+    name_en: "Padařov station building"
+    name_cs: "Výpravní budova Padařov"
+    card: {name: "Padařov station building", place: "Jihočeský kraj"}
+    fields: {type: extension, level: 5, enables_pax: 1, enables_post: 1, intro_year: 2025}
+
+  - id: Rail-Zliv
+    sprite: zliv
+    generate: {model: jhc_zliv}
+    name_en: "Zliv platform, red-brown butterfly roof"
+    name_cs: "Nástupiště Zliv, červenohnědá motýlová střecha"
+    card: {name: "Zliv", place: "Jihočeský kraj", Roof: "Canopy"}
+    fields: {level: 8, enables_pax: 1, intro_year: 1965}
+
+  - id: Rail-Zliv-Open
+    sprite: zliv-open
+    generate: {model: jhc_zliv_open}
+    name_en: "Zliv platform, uncovered"
+    name_cs: "Nástupiště Zliv, nekryté"
+    card: {name: "Zliv", place: "Jihočeský kraj", Roof: "No roof"}
+    fields: {level: 6, enables_pax: 1, intro_year: 1965}
+
+  - id: Rail-JindrichuvHradec-NarrowGauge
+    sprite: jhmd
+    generate: {model: jhc_jhmd}
+    name_en: "Jindřichův Hradec, narrow gauge platform, butterfly roof on dark red posts"
+    name_cs: "Nástupiště Jindřichův Hradec, narrow gauge, motýlová střecha na tmavě červených sloupcích"
+    card: {name: "Jindřichův Hradec, narrow gauge", place: "Jihočeský kraj", Roof: "Canopy"}
+    fields: {level: 8, enables_pax: 1, intro_year: 1970}
+
+  - id: Rail-JindrichuvHradec-NarrowGauge-Open
+    sprite: jhmd-open
+    generate: {model: jhc_jhmd_open}
+    name_en: "Jindřichův Hradec, narrow gauge platform, uncovered"
+    name_cs: "Nástupiště Jindřichův Hradec, narrow gauge, nekryté"
+    card: {name: "Jindřichův Hradec, narrow gauge", place: "Jihočeský kraj", Roof: "No roof"}
+    fields: {level: 6, enables_pax: 1, intro_year: 1970}
+
+  - id: Rail-NoveUdoli
+    sprite: udoli
+    generate: {model: jhc_udoli}
+    name_en: "Nové Údolí platform, timber hall"
+    name_cs: "Nástupiště Nové Údolí, dřevěná hala"
+    card: {name: "Nové Údolí", place: "Jihočeský kraj", Roof: "Canopy"}
+    fields: {level: 8, enables_pax: 1, intro_year: 2010}
+
+  - id: Rail-NoveUdoli-Open
+    sprite: udoli-open
+    generate: {model: jhc_udoli_open}
+    name_en: "Nové Údolí platform, uncovered"
+    name_cs: "Nástupiště Nové Údolí, nekryté"
+    card: {name: "Nové Údolí", place: "Jihočeský kraj", Roof: "No roof"}
+    fields: {level: 6, enables_pax: 1, intro_year: 2010}
+
+  - id: Rail-Tabor-B
+    sprite: tabor-b
+    generate: {model: jhc_tabor_b}
+    name_en: "Tábor, platform B platform, low pink paving, blue railing"
+    name_cs: "Nástupiště Tábor, platform B, nízká růžová dlažba, modré zábradlí"
+    card: {name: "Tábor, platform B", place: "Jihočeský kraj", Roof: "No roof"}
+    fields: {level: 5, enables_pax: 1, intro_year: 2000}
