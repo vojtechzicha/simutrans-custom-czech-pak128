@@ -1,5 +1,5 @@
 # Railway stations of the Ústecký kraj (tools/stoprender/ulk_rail.py, tools/buildingrender/stations_ulk.py), after the list of the Ústecký timetable
-# session of 28 December 2026 (stations_rail.md, nos. 1-8, 10, 11, 13, 20) and the photographs named in the models. What repeats along the lines (the
+# session of 28 December 2026 (stations_rail.md, nos. 1-13, 16, 17, 19, 20, 24, 27, 34, 35) and the photographs named in the models. What repeats along the lines (the
 # blue box shelter, the leaning hut, the platform with the white edge) is in station-rail/bezne-stanice.
 #
 # Buildings in pieces, seen from the street from left to right:
@@ -9,6 +9,13 @@
 #   Ústí nad Labem hl.n.    Entrance, Wing (1-2x), End
 #   Lovosice                Wing, Hall, Wing (1-2x)
 #   Žatec                   Left, Middle or Entrance (1-2x), Right
+#   Chomutov                Left, Wing (1-2x), Middle, Wing (1-2x), Right
+#   Roudnice nad Labem      Block, Hall, Wing (0-2x)
+#   Litoměřice město        Wing, Middle, Wing
+#   Ústí nad Labem západ    House, Low (1-2x)
+#   Louny                   Left, Middle (1-3x), Right
+#   Ústí n. L.-Střekov      Pavilion, Middle, Wing (1-2x), Middle
+#   Postoloprty             Low, Tall
 # The platforms are islands: build the second track on the first one's far side (west or north). Rail-Lovosice serves Roudnice nad Labem too, Rail-Most
 # also Jirkov zastávka.
 #
@@ -309,3 +316,208 @@ objects:
     name_cs: "Nástupiště Teplice v Čechách, nekryté"
     card: {name: "Teplice v Čechách", place: "Ústecký kraj", Roof: "No roof"}
     fields: {level: 6, enables_pax: 1, intro_year: 1975}
+
+  - id: Building-Chomutov-Left
+    sprite: b-chomutov-left
+    layouts: 4
+    generate: {building: ulk_chomutov_left, stretch: 1.0}
+    name_en: "Chomutov station building, left block"
+    name_cs: "Výpravní budova Chomutov, levý blok"
+    card: {name: "Chomutov station building", place: "Ústecký kraj", Part: "Left end"}
+    fields: {type: extension, level: 8, enables_pax: 1, enables_post: 1, intro_year: 1872}
+
+  - id: Building-Chomutov-Wing
+    sprite: b-chomutov-wing
+    layouts: 4
+    generate: {building: ulk_chomutov_wing, stretch: 1.0}
+    name_en: "Chomutov station building, low wing"
+    name_cs: "Výpravní budova Chomutov, nízké křídlo"
+    card: {name: "Chomutov station building", place: "Ústecký kraj", Part: "Wing"}
+    fields: {type: extension, level: 8, enables_pax: 1, enables_post: 1, intro_year: 1872}
+
+  - id: Building-Chomutov-Middle
+    sprite: b-chomutov-middle
+    layouts: 4
+    generate: {building: ulk_chomutov_middle, stretch: 1.0}
+    name_en: "Chomutov station building, middle block with a gable"
+    name_cs: "Výpravní budova Chomutov, střední blok se štítem"
+    card: {name: "Chomutov station building", place: "Ústecký kraj", Part: "Middle"}
+    fields: {type: extension, level: 8, enables_pax: 1, enables_post: 1, intro_year: 1872}
+
+  - id: Building-Chomutov-Right
+    sprite: b-chomutov-right
+    layouts: 4
+    generate: {building: ulk_chomutov_right, stretch: 1.0}
+    name_en: "Chomutov station building, right block"
+    name_cs: "Výpravní budova Chomutov, pravý blok"
+    card: {name: "Chomutov station building", place: "Ústecký kraj", Part: "Right end"}
+    fields: {type: extension, level: 8, enables_pax: 1, enables_post: 1, intro_year: 1872}
+
+  - id: Building-Roudnice-Block
+    sprite: b-roudnice-block
+    layouts: 4
+    generate: {building: ulk_roudnice_block, stretch: 0.9}
+    name_en: "Roudnice nad Labem station building, salmon-pink block of flats"
+    name_cs: "Výpravní budova Roudnice nad Labem, lososový obytný blok"
+    card: {name: "Roudnice nad Labem station building", place: "Ústecký kraj", Part: "Tower"}
+    fields: {type: extension, level: 8, enables_pax: 1, enables_post: 1, intro_year: 1936}
+
+  - id: Building-Roudnice-Hall
+    sprite: b-roudnice-hall
+    layouts: 4
+    generate: {building: ulk_roudnice_hall, stretch: 1.0}
+    name_en: "Roudnice nad Labem station building, long low hall"
+    name_cs: "Výpravní budova Roudnice nad Labem, dlouhá nízká hala"
+    card: {name: "Roudnice nad Labem station building", place: "Ústecký kraj", Part: "Hall"}
+    fields: {type: extension, level: 8, enables_pax: 1, enables_post: 1, intro_year: 1936}
+
+  - id: Building-Roudnice-Wing
+    sprite: b-roudnice-wing
+    layouts: 4
+    generate: {building: ulk_roudnice_wing, stretch: 1.0}
+    name_en: "Roudnice nad Labem station building, long low hall without the entrance"
+    name_cs: "Výpravní budova Roudnice nad Labem, dlouhá nízká hala bez vstupu"
+    card: {name: "Roudnice nad Labem station building", place: "Ústecký kraj", Part: "Wing"}
+    fields: {type: extension, level: 8, enables_pax: 1, enables_post: 1, intro_year: 1936}
+
+  - id: Building-LitomericeMesto-Middle
+    sprite: b-litomerice-middle
+    layouts: 4
+    generate: {building: ulk_litomerice_middle, stretch: 1.0}
+    name_en: "Litoměřice město station building, middle with the canopy"
+    name_cs: "Výpravní budova Litoměřice město, střed s markýzou"
+    card: {name: "Litoměřice město station building", place: "Ústecký kraj", Part: "Middle"}
+    fields: {type: extension, level: 8, enables_pax: 1, enables_post: 1, intro_year: 1955}
+
+  - id: Building-LitomericeMesto-Wing
+    sprite: b-litomerice-wing
+    layouts: 4
+    generate: {building: ulk_litomerice_wing, stretch: 1.0}
+    name_en: "Litoměřice město station building, wing"
+    name_cs: "Výpravní budova Litoměřice město, křídlo"
+    card: {name: "Litoměřice město station building", place: "Ústecký kraj", Part: "Wing"}
+    fields: {type: extension, level: 8, enables_pax: 1, enables_post: 1, intro_year: 1955}
+
+  - id: Building-UstiZapad-House
+    sprite: b-zapad-house
+    layouts: 4
+    generate: {building: ulk_zapad_house, stretch: 1.0}
+    name_en: "Ústí nad Labem západ station building, three-storey house"
+    name_cs: "Výpravní budova Ústí nad Labem západ, třípatrový dům"
+    card: {name: "Ústí nad Labem západ station building", place: "Ústecký kraj", Part: "House"}
+    fields: {type: extension, level: 8, enables_pax: 1, enables_post: 1, intro_year: 1953}
+
+  - id: Building-UstiZapad-Low
+    sprite: b-zapad-low
+    layouts: 4
+    generate: {building: ulk_zapad_low, stretch: 1.0}
+    name_en: "Ústí nad Labem západ station building, low wing with the canopy"
+    name_cs: "Výpravní budova Ústí nad Labem západ, nízké křídlo s přístřeškem"
+    card: {name: "Ústí nad Labem západ station building", place: "Ústecký kraj", Part: "Wing"}
+    fields: {type: extension, level: 8, enables_pax: 1, enables_post: 1, intro_year: 1953}
+
+  - id: Building-Louny-Left
+    sprite: b-louny-left
+    layouts: 4
+    generate: {building: ulk_louny_left, stretch: 1.0}
+    name_en: "Louny station building, left end with the pavilion"
+    name_cs: "Výpravní budova Louny, levý konec s pavilonem"
+    card: {name: "Louny station building", place: "Ústecký kraj", Part: "Left end"}
+    fields: {type: extension, level: 8, enables_pax: 1, enables_post: 1, intro_year: 1873}
+
+  - id: Building-Louny-Middle
+    sprite: b-louny-middle
+    layouts: 4
+    generate: {building: ulk_louny_middle, stretch: 1.0}
+    name_en: "Louny station building, long middle with the veranda"
+    name_cs: "Výpravní budova Louny, dlouhý střed s verandou"
+    card: {name: "Louny station building", place: "Ústecký kraj", Part: "Middle"}
+    fields: {type: extension, level: 8, enables_pax: 1, enables_post: 1, intro_year: 1873}
+
+  - id: Building-Louny-Right
+    sprite: b-louny-right
+    layouts: 4
+    generate: {building: ulk_louny_right, stretch: 1.0}
+    name_en: "Louny station building, right end with the pavilion"
+    name_cs: "Výpravní budova Louny, pravý konec s pavilonem"
+    card: {name: "Louny station building", place: "Ústecký kraj", Part: "Right end"}
+    fields: {type: extension, level: 8, enables_pax: 1, enables_post: 1, intro_year: 1873}
+
+  - id: Building-UstiStrekov-Middle
+    sprite: b-strekov-middle
+    layouts: 4
+    generate: {building: ulk_strekov_middle, stretch: 1.0}
+    name_en: "Ústí nad Labem-Střekov station building, three-storey block with a gable"
+    name_cs: "Výpravní budova Ústí nad Labem-Střekov, třípatrový blok se štítem"
+    card: {name: "Ústí nad Labem-Střekov station building", place: "Ústecký kraj", Part: "Middle"}
+    fields: {type: extension, level: 8, enables_pax: 1, enables_post: 1, intro_year: 1874}
+
+  - id: Building-UstiStrekov-Wing
+    sprite: b-strekov-wing
+    layouts: 4
+    generate: {building: ulk_strekov_wing, stretch: 1.0}
+    name_en: "Ústí nad Labem-Střekov station building, two-storey wing"
+    name_cs: "Výpravní budova Ústí nad Labem-Střekov, dvoupatrové křídlo"
+    card: {name: "Ústí nad Labem-Střekov station building", place: "Ústecký kraj", Part: "Wing"}
+    fields: {type: extension, level: 8, enables_pax: 1, enables_post: 1, intro_year: 1874}
+
+  - id: Building-UstiStrekov-Pavilion
+    sprite: b-strekov-pavilion
+    layouts: 4
+    generate: {building: ulk_strekov_pavilion, stretch: 1.0}
+    name_en: "Ústí nad Labem-Střekov station building, timber-framed pavilion"
+    name_cs: "Výpravní budova Ústí nad Labem-Střekov, hrázděný pavilon"
+    card: {name: "Ústí nad Labem-Střekov station building", place: "Ústecký kraj", Part: "Pavilion"}
+    fields: {type: extension, level: 8, enables_pax: 1, enables_post: 1, intro_year: 1874}
+
+  - id: Building-Postoloprty-Tall
+    sprite: b-postoloprty-tall
+    layouts: 4
+    generate: {building: ulk_postoloprty_tall, stretch: 1.0}
+    name_en: "Postoloprty station building, three-storey block with the waiting hall"
+    name_cs: "Výpravní budova Postoloprty, třípatrový blok s čekárnou"
+    card: {name: "Postoloprty station building", place: "Ústecký kraj", Part: "Main house"}
+    fields: {type: extension, level: 8, enables_pax: 1, enables_post: 1, intro_year: 1872}
+
+  - id: Building-Postoloprty-Low
+    sprite: b-postoloprty-low
+    layouts: 4
+    generate: {building: ulk_postoloprty_low, stretch: 1.0}
+    name_en: "Postoloprty station building, lower part with the veranda"
+    name_cs: "Výpravní budova Postoloprty, nižší část s verandou"
+    card: {name: "Postoloprty station building", place: "Ústecký kraj", Part: "Wing"}
+    fields: {type: extension, level: 8, enables_pax: 1, enables_post: 1, intro_year: 1872}
+
+  - id: Building-Obrnice
+    sprite: b-obrnice
+    layouts: 4
+    generate: {building: ulk_obrnice, stretch: 1.0}
+    name_en: "Obrnice station building, ochre junction house"
+    name_cs: "Výpravní budova Obrnice, okrová budova uzlové stanice"
+    card: {name: "Obrnice station building", place: "Ústecký kraj"}
+    fields: {type: extension, level: 10, enables_pax: 1, enables_post: 1, intro_year: 1872}
+
+  - id: Building-Prackovice
+    sprite: b-prackovice
+    layouts: 4
+    generate: {building: ulk_prackovice, stretch: 1.0}
+    name_en: "Prackovice nad Labem station building, villa with a broken red roof"
+    name_cs: "Výpravní budova Prackovice nad Labem, vila s lomenou červenou střechou"
+    card: {name: "Prackovice nad Labem station building", place: "Ústecký kraj"}
+    fields: {type: extension, level: 10, enables_pax: 1, enables_post: 1, intro_year: 1912}
+
+  - id: Rail-LitomericeMesto
+    sprite: v-litomerice
+    generate: {model: ulk_v_litomerice}
+    name_en: "Litoměřice město platform, dark green butterfly roof"
+    name_cs: "Nástupiště Litoměřice město, tmavě zelená motýlová střecha"
+    card: {name: "Litoměřice město", place: "Ústecký kraj", Roof: "Canopy"}
+    fields: {level: 8, enables_pax: 1, intro_year: 1957}
+
+  - id: Rail-LitomericeMesto-Open
+    sprite: v-litomerice-open
+    generate: {model: ulk_v_litomerice_open}
+    name_en: "Litoměřice město platform, uncovered"
+    name_cs: "Nástupiště Litoměřice město, nekryté"
+    card: {name: "Litoměřice město", place: "Ústecký kraj", Roof: "No roof"}
+    fields: {level: 6, enables_pax: 1, intro_year: 1957}

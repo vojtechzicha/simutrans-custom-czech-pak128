@@ -102,6 +102,8 @@ MO_BLUE, MO_BASE = (38, 48, 84), (186, 172, 158)
 BI_RUST, BI_BASE = (128, 66, 46), (172, 134, 112)
 SKINS = {"most": _skin(MO_BLUE, (150, 148, 134), MO_BASE, YELLOW), "bilina": _skin(BI_RUST, (148, 138, 124), BI_BASE, None), "zalezly": _skin((168, 174, 178), (156, 158, 154), (176, 172, 164), YELLOW), "chomutov": _skin((104, 72, 54), (150, 144, 130), (176, 168, 156), YELLOW),
          "teplice": _skin((40, 66, 132), (152, 152, 146), (190, 180, 164), (222, 206, 140), soffit=(224, 226, 224), edge=(232, 230, 222))}
+LT_GREEN, LT_BASE = (34, 82, 60), (170, 116, 92)
+SKINS["litomerice"] = _skin(LT_GREEN, (142, 146, 132), LT_BASE, (236, 232, 220), soffit=(176, 170, 146), bench=(60, 132, 84))                    # no. 17, atlasdrah.net 13090, 6
 usti.island = decin.island = anthracite.island = True
 usti.rooflights = decin.rooflights = anthracite.rooflights = {"zmin": 13.0}
 
@@ -109,4 +111,4 @@ MODELS = {"ulk_usti": usti, "ulk_usti_open": open_platform(base=UL_BASE, line=YE
           "ulk_decin_open": open_platform(base=DE_BASE, line=YELLOW, post=DE_GREEN, kind="cobra", head=SODIUM, bench=(50, 150, 140)), "ulk_anthracite": anthracite, "ulk_anthracite_open": open_platform(base=LO_BASE, line=ORANGE, post=(170, 176, 180), kind="led", bench=(62, 66, 72)),
           **{f"ulk_v_{k}": v for k, v in SKINS.items()}, "ulk_v_most_open": open_platform(base=MO_BASE, tactile=False, line=YELLOW, post=(176, 174, 168), kind="globe", head=SODIUM, bench=(150, 108, 72)),
           "ulk_v_bilina_open": open_platform(base=BI_BASE, tactile=False, post=(150, 150, 146), kind="cobra", head=SODIUM, bench=(150, 108, 72)), "ulk_v_zalezly_open": open_platform(base=(176, 172, 164), tactile=False, line=YELLOW, post=(168, 174, 178), kind="led"),
-          "ulk_v_chomutov_open": open_platform(base=(176, 168, 156), tactile=False, line=YELLOW, post=(150, 150, 146), kind="cobra", head=SODIUM), "ulk_v_teplice_open": open_platform(base=(190, 180, 164), tactile=False, line=(222, 206, 140), post=(150, 154, 158), kind="cobra", head=SODIUM)}
+          "ulk_v_chomutov_open": open_platform(base=(176, 168, 156), tactile=False, line=YELLOW, post=(150, 150, 146), kind="cobra", head=SODIUM), "ulk_v_litomerice_open": open_platform(base=LT_BASE, tactile=False, line=(236, 232, 220), post=(150, 150, 146), kind="cobra", head=SODIUM, bench=(60, 132, 84), fence=LT_GREEN), "ulk_v_teplice_open": open_platform(base=(190, 180, 164), tactile=False, line=(222, 206, 140), post=(150, 154, 158), kind="cobra", head=SODIUM)}
