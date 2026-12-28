@@ -1764,6 +1764,10 @@ FAMILIES = {
         "Setra S 415 H high-floor intercity, 12.2 m, two axles, doors 1-1-0 (assumed): 7AD 2324 on the\n"
         "Holicko lines (650612, 650615, 650680), white by the register's word. Shape after Commons\n"
         "photos of the type; figures as the Intouro of the same size.", PC.SetraS415H, intro=2006),
+    "iredo/irisbus_evadys_h_12m": fam(IREDO, "Irisbus_Evadys_H_12M", "Irisbus Evadys H 12M", "iredo/evadys_12m", [("bila", "Michal Pelc", "bila-idsok")],
+        "Irisbus Evadys H 12M, doors 1-2-0, plain white: Michal Pelc 7SC 3485 on coach line 169230; it stands for\n"
+        "the operator's Evadys H 12,8M 7Z0 2714 (line 169221) too. White by the register's word; body after\n"
+        "the photos of RETROBUS 1TD 1432.", coach(JC.EvadysH12), intro=2008, power=280),
     "iredo/setra_s_417_ul": fam(IREDO, "Setra_S_417_UL", "Setra S 417 UL", "iredo/setra_s_419_ul", [("zelenoseda", "CAR-TOUR")],
         "Setra S 417 UL high-floor intercity, 14.05 m, three axles (tag axle), doors 1-2-0: CAR-TOUR 7E4\n"
         "5006 (2013, from Sweden in 2024) on the coach line 610001 Hradec Králové - České Budějovice, green\n"
