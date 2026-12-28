@@ -313,6 +313,26 @@ def citywide_duk():
                      T.disp(DukZelena.disp, frm=(0xF0A018, 0xF7A21B, 0xECEEE4)))
 
 
+def _line13(livery):
+    import pid as P
+    return P._CrosswayLELine13(livery)
+
+
+def duk_daily(base):
+    """the Dekstra / Rošero sheet of khk_small.py all in the DÚK green"""
+    import khk_small as KS
+
+    class RDuk(KS.RLivery):
+        body, roof, pod, sticker = DukZelena.body, DukZelena.roof, DukZelena.roof, False
+
+        def side(self, px):
+            return None if px.rk >= 1 else self.roof if int(round(px.h * px.H)) == 0 else KS.BLACK
+    KS.RLIVERIES["dukzelena"] = RDuk
+    if base == "LF38":
+        return [KS.repaint_job(KS.LF38_BASE, KS.LF38_SPEC, ac=(0.70, 0.90), sticker=False, pods=False)("dukzelena")]
+    return [KS.repaint_job(KS.FIRST_BASE, KS.FIRST_SPEC, sticker=False)("dukzelena")]
+
+
 # ====================================================================== bodies
 class CrosswayPro12(M.CrosswayLine):
     """Iveco Crossway PRO 12M: the LINE 12M body with the PRO's high window
@@ -639,6 +659,32 @@ FAMILIES = {
         "850152 Krnov - Brno 2026: Zdeněk Jelínek, Bruntál, 2TV 8040, plain white (register\n"
         "2026-12-22, no photo)."),
     # ------------------------------------------------------------ DÚK
+    # the kraj's own buses, after the list of the Ústecký timetable session (28 Dec 2026)
+    "duk/crossway_le_line_14_5m": fam(DUK, M.CrosswayLELine145, "Crossway_LE_Line_14_5M", "Iveco Crossway LE LINE 14,5M", BUS,
+        [("dukzelena", "DSÚK")], fields(720000, 110, 100, 14, 265, 10, 2018, run=29, fixed=147),
+        "Iveco Crossway LE LINE 14,5M, three axles: 38 buses of DSÚK (e.g. 1UM 1955). The green is\n"
+        "assumed for DSÚK's Crossways; the 12M in the same paint is on the Commons photo 'Rumburk,\n"
+        "Komenského, autobus DÚK' (3K7 9532), its advert words and picture bands left out."),
+    "duk/crossway_le_line_13m": fam(DUK, _line13, "Crossway_LE_Line_13M", "Iveco Crossway LE LINE 13M", BUS,
+        [("dukzelena", "DSÚK")], fields(660000, 98, 100, 12, 265, 9, 2014),
+        "Iveco Crossway LE LINE 13M: 19 buses of DSÚK (e.g. 1UU 1847)."),
+    "duk/crossway_le_line_12m": fam(DUK, M.CrosswayLELine, "Crossway_LE_Line_12M", "Iveco Crossway LE LINE 12M", BUS,
+        [("dukzelena", "Doprava Teplice, DSÚK")], fields(640000, 92, 100, 11, 243, 8, 2014, run=26, fixed=131),
+        "Iveco Crossway LE LINE 12M: 17 buses, Doprava Teplice (e.g. 2UC 6592) and others; photo Rumburk,\n"
+        "Komenského, autobus DÚK (3K7 9532)."),
+    "duk/sor_cn_12": fam(DUK, M.SorCN12, "SOR_CN_12", "SOR CN 12", BUS,
+        [("dukzelena", "AKV bus")], fields(600000, 90, 100, 11, 235, 8, 2013),
+        "SOR CN 12: 12 buses of AKV bus (e.g. 5K0 4993) in the DÚK green."),
+    "duk/rosero_first": fam(DUK, None, "Rosero_First", "Rošero First", MIDI,
+        [("dukzelena", "DSÚK")], fields(290000, 33, 90, 5, 132, 5, 2009),
+        "Rošero-P First FCLLI: 3 minibuses of DSÚK (e.g. 1UX 5943); the green is assumed for them.",
+        rows={"dukzelena": lambda: duk_daily("FIRST")}, copyright="VTPsim",
+        sprite="VTPsim's Rošero First art repainted zone by zone on khk_small.py."),
+    "duk/dekstra_le_37": fam(DUK, None, "Dekstra_LE_37", "Dekstra LE 37", MIDI,
+        [("dukzelena", "DSÚK")], fields(300000, 37, 90, 5, 132, 5, 2009),
+        "Iveco-Dekstra LE 37: 2 minibuses of DSÚK (e.g. 1UI 5366); the green is assumed for them.",
+        rows={"dukzelena": lambda: duk_daily("LF38")}, copyright="VTPsim",
+        sprite="VTPsim's LE 37 art repainted zone by zone on khk_small.py."),
     "duk/vectio_u_le": fam(DUK, VectioULE, "Vectio_U_LE", "Otokar Vectio U LE", MIDI,
         [("dukzelena", "DSÚK")],
         fields(520000, 62, 90, 9, 220, 6, 2023),
