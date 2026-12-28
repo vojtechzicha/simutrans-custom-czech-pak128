@@ -10,6 +10,9 @@
 #   Františkovy Lázně            Left, Middle, Right
 #   Sokolov                      Left, Middle (1-3x), Right
 #   Aš                           House, Tower
+#   Kraslice                     House, Passage, Timber
+#   Nové Sedlo u Lokte           Wing, Entrance, Wing
+#   Vojtanov                     Block, Hall (2-3x), Block
 # The platforms are islands (build the second track on the first one's far side, west or north), except Rail-KarlovyVary-Iron, whose roof spans the
 # platform and its own dead-end track.
 #
@@ -271,4 +274,236 @@ objects:
     name_en: "Sokolov platform, uncovered"
     name_cs: "Nástupiště Sokolov, nekryté"
     card: {name: "Sokolov", place: "Karlovarský kraj", Roof: "No roof"}
+    fields: {level: 6, enables_pax: 1, intro_year: 1970}
+
+  - id: Building-Kraslice-House
+    sprite: b-kraslice-house
+    layouts: 4
+    generate: {building: kvk_kraslice_house, stretch: 1.3}
+    name_en: "Kraslice station building, classical house"
+    name_cs: "Výpravní budova Kraslice, klasicistní dům"
+    card: {name: "Kraslice station building", place: "Karlovarský kraj", Part: "House"}
+    fields: {type: extension, level: 7, enables_pax: 1, enables_post: 1, intro_year: 1886}
+
+  - id: Building-Kraslice-Passage
+    sprite: b-kraslice-passage
+    layouts: 4
+    generate: {building: kvk_kraslice_passage, stretch: 1.3}
+    name_en: "Kraslice station building, open passage"
+    name_cs: "Výpravní budova Kraslice, otevřený průchod"
+    card: {name: "Kraslice station building", place: "Karlovarský kraj", Part: "Passage"}
+    fields: {type: extension, level: 4, enables_pax: 1, enables_post: 1, intro_year: 1886}
+
+  - id: Building-Kraslice-Timber
+    sprite: b-kraslice-timber
+    layouts: 4
+    generate: {building: kvk_kraslice_timber, stretch: 1.3}
+    name_en: "Kraslice station building, half-timbered house"
+    name_cs: "Výpravní budova Kraslice, hrázděný dům"
+    card: {name: "Kraslice station building", place: "Karlovarský kraj", Part: "Half-timbered house"}
+    fields: {type: extension, level: 5, enables_pax: 1, enables_post: 1, intro_year: 1886}
+
+  - id: Building-NovaRole
+    sprite: b-novarole
+    layouts: 4
+    generate: {building: kvk_nova_role, stretch: 1.15}
+    name_en: "Nová Role station building"
+    name_cs: "Výpravní budova Nová Role"
+    card: {name: "Nová Role station building", place: "Karlovarský kraj"}
+    fields: {type: extension, level: 7, enables_pax: 1, enables_post: 1, intro_year: 1899}
+
+  - id: Building-NoveSedlo-Entrance
+    sprite: b-novesedlo-entrance
+    layouts: 4
+    generate: {building: kvk_sedlo_entrance, stretch: 1.15}
+    name_en: "Nové Sedlo u Lokte station building, entrance"
+    name_cs: "Výpravní budova Nové Sedlo u Lokte, vchod"
+    card: {name: "Nové Sedlo u Lokte station building", place: "Karlovarský kraj", Part: "Entrance"}
+    fields: {type: extension, level: 9, enables_pax: 1, enables_post: 1, intro_year: 1978}
+
+  - id: Building-NoveSedlo-Wing
+    sprite: b-novesedlo-wing
+    layouts: 4
+    generate: {building: kvk_sedlo_wing, stretch: 1.15}
+    name_en: "Nové Sedlo u Lokte station building, wing"
+    name_cs: "Výpravní budova Nové Sedlo u Lokte, křídlo"
+    card: {name: "Nové Sedlo u Lokte station building", place: "Karlovarský kraj", Part: "Wing"}
+    fields: {type: extension, level: 8, enables_pax: 1, enables_post: 1, intro_year: 1978}
+
+  - id: Building-Chodov
+    sprite: b-chodov
+    layouts: 4
+    generate: {building: kvk_chodov, stretch: 1.3}
+    name_en: "Chodov station building"
+    name_cs: "Výpravní budova Chodov"
+    card: {name: "Chodov station building", place: "Karlovarský kraj"}
+    fields: {type: extension, level: 6, enables_pax: 1, enables_post: 1, intro_year: 2024}
+
+  - id: Building-Vojtanov-Block
+    sprite: b-vojtanov-block
+    layouts: 4
+    generate: {building: kvk_vojtanov_block, stretch: 1.15}
+    name_en: "Vojtanov station building, end block"
+    name_cs: "Výpravní budova Vojtanov, krajní blok"
+    card: {name: "Vojtanov station building", place: "Karlovarský kraj", Part: "Block"}
+    fields: {type: extension, level: 8, enables_pax: 1, enables_post: 1, intro_year: 1865}
+
+  - id: Building-Vojtanov-Hall
+    sprite: b-vojtanov-hall
+    layouts: 4
+    generate: {building: kvk_vojtanov_hall, stretch: 1.3}
+    name_en: "Vojtanov station building, hall"
+    name_cs: "Výpravní budova Vojtanov, hala"
+    card: {name: "Vojtanov station building", place: "Karlovarský kraj", Part: "Hall"}
+    fields: {type: extension, level: 6, enables_pax: 1, enables_post: 1, intro_year: 1865}
+
+  - id: Building-Hazlov
+    sprite: b-hazlov
+    layouts: 4
+    generate: {building: kvk_hazlov, stretch: 1.15}
+    name_en: "Hazlov station building"
+    name_cs: "Výpravní budova Hazlov"
+    card: {name: "Hazlov station building", place: "Karlovarský kraj"}
+    fields: {type: extension, level: 7, enables_pax: 1, enables_post: 1, intro_year: 1865}
+
+  - id: Building-Rotava
+    sprite: b-rotava
+    layouts: 4
+    generate: {building: kvk_rotava, stretch: 1.3}
+    name_en: "Rotava station building"
+    name_cs: "Výpravní budova Rotava"
+    card: {name: "Rotava station building", place: "Karlovarský kraj"}
+    fields: {type: extension, level: 7, enables_pax: 1, enables_post: 1, intro_year: 1886}
+
+  - id: Building-Rotava-Shed
+    sprite: b-rotava-shed
+    layouts: 4
+    generate: {building: kvk_rotava_shed, stretch: 1.3}
+    name_en: "Rotava station building, goods shed"
+    name_cs: "Výpravní budova Rotava, skladiště"
+    card: {name: "Rotava station building", place: "Karlovarský kraj", Part: "Goods shed"}
+    fields: {type: extension, level: 4, enables_pax: 1, enables_post: 1, intro_year: 1886}
+
+  - id: Building-MarianskeLazneMesto
+    sprite: b-marianskelaznemesto
+    layouts: 4
+    generate: {building: kvk_lazne_mesto, stretch: 1.3}
+    name_en: "Mariánské Lázně město station building"
+    name_cs: "Výpravní budova Mariánské Lázně město"
+    card: {name: "Mariánské Lázně město station building", place: "Karlovarský kraj"}
+    fields: {type: extension, level: 6, enables_pax: 1, enables_post: 1, intro_year: 1970}
+
+  - id: Building-DolniZandov
+    sprite: b-dolnizandov
+    layouts: 4
+    generate: {building: kvk_zandov, stretch: 1.3}
+    name_en: "Dolní Žandov station building"
+    name_cs: "Výpravní budova Dolní Žandov"
+    card: {name: "Dolní Žandov station building", place: "Karlovarský kraj"}
+    fields: {type: extension, level: 7, enables_pax: 1, enables_post: 1, intro_year: 1872}
+
+  - id: Building-Lipova
+    sprite: b-lipova
+    layouts: 4
+    generate: {building: kvk_lipova, stretch: 1.3}
+    name_en: "Lipová u Chebu station building"
+    name_cs: "Výpravní budova Lipová u Chebu"
+    card: {name: "Lipová u Chebu station building", place: "Karlovarský kraj"}
+    fields: {type: extension, level: 5, enables_pax: 1, enables_post: 1, intro_year: 1872}
+
+  - id: Building-LazneKynzvart
+    sprite: b-laznekynzvart
+    layouts: 4
+    generate: {building: kvk_kynzvart, stretch: 1.15}
+    name_en: "Lázně Kynžvart station building"
+    name_cs: "Výpravní budova Lázně Kynžvart"
+    card: {name: "Lázně Kynžvart station building", place: "Karlovarský kraj"}
+    fields: {type: extension, level: 7, enables_pax: 1, enables_post: 1, intro_year: 1872}
+
+  - id: Building-AsMesto
+    sprite: b-asmesto
+    layouts: 4
+    generate: {building: kvk_as_mesto, stretch: 1.3}
+    name_en: "Aš město station building"
+    name_cs: "Výpravní budova Aš město"
+    card: {name: "Aš město station building", place: "Karlovarský kraj"}
+    fields: {type: extension, level: 6, enables_pax: 1, enables_post: 1, intro_year: 1885}
+
+  - id: Building-KarlovyVaryDvory
+    sprite: b-karlovyvarydvory
+    layouts: 4
+    generate: {building: kvk_dvory, stretch: 1.3}
+    name_en: "Karlovy Vary-Dvory station building"
+    name_cs: "Výpravní budova Karlovy Vary-Dvory"
+    card: {name: "Karlovy Vary-Dvory station building", place: "Karlovarský kraj"}
+    fields: {type: extension, level: 6, enables_pax: 1, enables_post: 1, intro_year: 1935}
+
+  - id: Building-Vojkovice
+    sprite: b-vojkovice
+    layouts: 4
+    generate: {building: kvk_vojkovice, stretch: 1.2}
+    name_en: "Vojkovice nad Ohří station building"
+    name_cs: "Výpravní budova Vojkovice nad Ohří"
+    card: {name: "Vojkovice nad Ohří station building", place: "Karlovarský kraj"}
+    fields: {type: extension, level: 7, enables_pax: 1, enables_post: 1, intro_year: 1871}
+
+  - id: Building-Hrebeny
+    sprite: b-hrebeny
+    layouts: 4
+    generate: {building: kvk_hrebeny, stretch: 1.2}
+    name_en: "Hřebeny station building"
+    name_cs: "Výpravní budova Hřebeny"
+    card: {name: "Hřebeny station building", place: "Karlovarský kraj"}
+    fields: {type: extension, level: 6, enables_pax: 1, enables_post: 1, intro_year: 1876}
+
+  - id: Building-Potucky
+    sprite: b-potucky
+    layouts: 4
+    generate: {building: kvk_potucky, stretch: 1.3}
+    name_en: "Potůčky station building"
+    name_cs: "Výpravní budova Potůčky"
+    card: {name: "Potůčky station building", place: "Karlovarský kraj"}
+    fields: {type: extension, level: 5, enables_pax: 1, enables_post: 1, intro_year: 1899}
+
+  - id: Building-LanovkaImperial
+    sprite: b-lanovkaimperial
+    layouts: 4
+    generate: {building: kvk_imperial, stretch: 1.0}
+    name_en: "Karlovy Vary funicular station, Imperial, upper"
+    name_cs: "Stanice lanovky Karlovy Vary, Imperial, horní"
+    card: {name: "Karlovy Vary funicular station", place: "Karlovarský kraj", Part: "Imperial, upper"}
+    fields: {type: extension, level: 6, enables_pax: 1, enables_post: 1, intro_year: 1907}
+
+  - id: Building-LanovkaDiana-Lower
+    sprite: b-lanovkadiana-lower
+    layouts: 4
+    generate: {building: kvk_diana_lower, stretch: 1.15}
+    name_en: "Karlovy Vary funicular station, Diana, lower"
+    name_cs: "Stanice lanovky Karlovy Vary, Diana, dolní"
+    card: {name: "Karlovy Vary funicular station", place: "Karlovarský kraj", Part: "Diana, lower"}
+    fields: {type: extension, level: 6, enables_pax: 1, enables_post: 1, intro_year: 1912}
+
+  - id: Building-LanovkaDiana-Upper
+    sprite: b-lanovkadiana-upper
+    layouts: 4
+    generate: {building: kvk_diana_upper, stretch: 1.15}
+    name_en: "Karlovy Vary funicular station, Diana, upper"
+    name_cs: "Stanice lanovky Karlovy Vary, Diana, horní"
+    card: {name: "Karlovy Vary funicular station", place: "Karlovarský kraj", Part: "Diana, upper"}
+    fields: {type: extension, level: 6, enables_pax: 1, enables_post: 1, intro_year: 1912}
+
+  - id: Rail-NoveSedlo
+    sprite: ns
+    generate: {model: kvk_ns}
+    name_en: "Nové Sedlo u Lokte platform, dark butterfly roof on light blue posts"
+    name_cs: "Nástupiště Nové Sedlo u Lokte, tmavá motýlová střecha na světle modrých sloupech"
+    card: {name: "Nové Sedlo u Lokte", place: "Karlovarský kraj", Roof: "Canopy"}
+    fields: {level: 8, enables_pax: 1, intro_year: 1970}
+
+  - id: Rail-NoveSedlo-Open
+    sprite: ns-open
+    generate: {model: kvk_ns_open}
+    name_en: "Nové Sedlo u Lokte platform, uncovered"
+    name_cs: "Nástupiště Nové Sedlo u Lokte, nekryté"
+    card: {name: "Nové Sedlo u Lokte", place: "Karlovarský kraj", Roof: "No roof"}
     fields: {level: 6, enables_pax: 1, intro_year: 1970}

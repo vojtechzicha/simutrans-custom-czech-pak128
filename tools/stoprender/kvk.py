@@ -8,7 +8,7 @@ from core import Solid, TW, ZW, sd_box, sd_capsule, sd_cyl_z, sd_profile
 from brno import v_canopy
 from metro import ends, noisy, side
 from pak_road import nocut
-from rail import CAN_C, PLAT_Z, YELLOW, benches, every, open_platform, platform
+from rail import SODIUM, CAN_C, PLAT_Z, YELLOW, benches, every, open_platform, platform
 
 GREY, BLUE, RED = (196, 202, 206), (30, 84, 170), (216, 40, 42)
 
@@ -133,5 +133,8 @@ cheb.island = kv_new.island = marianske.island = sokolov.island = True
 cheb.rooflights = kv_new.rooflights = marianske.rooflights = {"zmin": 13.0}
 kv_iron.rooflights = {"zmin": 13.0, "lo": 0.30, "hi": 0.62}
 
-MODELS = {"kvk_cheb": cheb, "kvk_cheb_open": open_platform(base=CHEB_BASE, line=YELLOW, post=(170, 176, 180), kind="led"), "kvk_kv": kv_new, "kvk_kv_open": open_platform(base=KV_BASE, line=YELLOW, post=(196, 200, 202), kind="led"), "kvk_kv_iron": kv_iron,
+# Nové Sedlo u Lokte: two wide old islands of asphalt and slabs, a thin butterfly roof of dark sheet on light blue steel posts and arms (atlasdrah.net, May 2023, looked at only)
+NS_BLUE, NS_BASE = (124, 172, 210), (152, 148, 142)
+nove_sedlo = v_canopy(NS_BLUE, NS_BLUE, (150, 156, 158), (92, 94, 98), NS_BASE, fascia=(104, 108, 112), rise=2.2, z0=13.4, tactile=False, line=YELLOW)
+MODELS = {"kvk_ns": nove_sedlo, "kvk_ns_open": open_platform(base=NS_BASE, line=YELLOW, post=(150, 156, 160), kind="cobra", head=SODIUM), "kvk_cheb": cheb, "kvk_cheb_open": open_platform(base=CHEB_BASE, line=YELLOW, post=(170, 176, 180), kind="led"), "kvk_kv": kv_new, "kvk_kv_open": open_platform(base=KV_BASE, line=YELLOW, post=(196, 200, 202), kind="led"), "kvk_kv_iron": kv_iron,
           "kvk_ml": marianske, "kvk_ml_open": open_platform(base=ML_BASE, line=YELLOW, post=ML_DARK, kind="led"), "kvk_so": sokolov, "kvk_so_open": open_platform(base=SO_BASE, line=YELLOW, post=SO_GREEN, kind="cobra")}

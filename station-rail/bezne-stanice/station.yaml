@@ -1629,3 +1629,19 @@ objects:
     name_cs: "Nízké nástupiště, žlutá ohnutá betonová skořepina s kulatým otvorem"
     card: {name: "Country platform", Edge: "Low, gravel", Roof: "Bent concrete shell"}
     fields: {level: 5, enables_pax: 1, intro_year: 1965}
+
+  - id: Platform-Ribbed-WoodSlats
+    sprite: p_ribbed_wood_slats
+    generate: {model: reg_ribbed_wood_slats}
+    name_en: "Raised platform (ribbed concrete edge), shelter of upright wooden slats"
+    name_cs: "Zvýšené nástupiště (s žebrovou betonovou hranou), přístřešek ze svislých dřevěných lamel"
+    card: {name: "Country platform", Edge: "Ribbed concrete", Roof: "Wooden slats"}
+    fields: {level: 7, enables_pax: 1, intro_year: 2024}
+
+  - id: Platform-Ribbed-BlueWall
+    sprite: p_ribbed_blue_wall
+    generate: {model: reg_ribbed_blue_wall}
+    name_en: "Raised platform (ribbed concrete edge), blue steel wall with a leaning roof"
+    name_cs: "Zvýšené nástupiště (s žebrovou betonovou hranou), modrá ocelová stěna s nakloněnou střechou"
+    card: {name: "Country platform", Edge: "Ribbed concrete", Roof: "Blue steel wall"}
+    fields: {level: 7, enables_pax: 1, intro_year: 2012}

@@ -418,3 +418,30 @@ objects:
     name_cs: "Nejdek, autobusové nádraží, tmavočervené přístřešky s bílými oblouky, obě strany"
     card: {name: "Nejdek bus station", place: "Karlovarský kraj", Side: "Both sides", section: "Bus stations"}
     fields: {level: 6, enables_pax: 1, intro_year: 2005}
+
+  - id: Building-ChodovBus
+    sprite: b-chodov-bus
+    layouts: 4
+    generate: {building: kvk_chodov_bus, stretch: 1.3}
+    name_en: "Chodov bus station building, arched front with a clock"
+    name_cs: "Budova autobusového nádraží Chodov, oblouk s hodinami"
+    card: {name: "Chodov bus station building", place: "Karlovarský kraj", section: "Bus stations"}
+    fields: {type: extension, level: 6, enables_pax: 1, intro_year: 2011}
+
+  - id: Building-KarlovyVary-Airport
+    sprite: b-kv-airport
+    layouts: 4
+    generate: {building: kvk_airport, stretch: 1.3}
+    name_en: "Karlovy Vary airport hall"
+    name_cs: "Hala letiště Karlovy Vary"
+    card: {name: "Karlovy Vary airport hall", place: "Karlovarský kraj", section: "Bus stations"}
+    fields: {type: extension, level: 8, enables_pax: 1, intro_year: 2009}
+
+  - id: Building-KarlovyVary-MarketHall
+    sprite: b-kv-markethall
+    layouts: 4
+    generate: {building: kvk_market_hall, stretch: 1.0}
+    name_en: "Karlovy Vary market hall behind the bus stop Tržnice"
+    name_cs: "Městská tržnice Karlovy Vary za zastávkou Tržnice"
+    card: {name: "Karlovy Vary market hall", place: "Karlovarský kraj", section: "Bus stations"}
+    fields: {type: extension, level: 7, enables_pax: 1, intro_year: 1913}
