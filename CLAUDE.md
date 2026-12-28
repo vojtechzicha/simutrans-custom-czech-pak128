@@ -375,6 +375,10 @@ Agency `IDPK` builds `VZ-IDPK-bus.pak` with the kraj's regional buses, all of AR
 - `YellowDoor` paints the lower leaves of every door but the front one, `SetraCap` the white cap over a Setra's windscreen. The Setra S 416 LE business (`SetraS416LE`) is the S 415 body with a longer wheelbase.
 - No photo was seen of the Rošero First and the Setra S 518 LE; their paint is assumed. The single Sprinter 316 has no object: body and seats are unknown.
 
+### Karlovarský kraj (`vehicle-bus/idok/`)
+
+Agency `IDOK` builds `VZ-IDOK-bus.pak` with the kraj's own buses in service since 1 January 2024 (order of the Karlovarský timetable session, 2026-12-28): `Rosero_First_CNG` (109) and `SOR_ICNG_10_5` (61), one paint `karlovarskykraj`: white all over, on every side the kraj's sign (a V of a narrow blue and a taller red wedge with two dark lines of words) and the IDOK sign. `idsjmk.py` lists and builds them, the paint is in `tools/busrender/kvkraj.py`.
+
 ### Town fleets of the Ústecký kraj and Vysočina (`tools/busrender/more_towns.py`)
 
 Made on 2026-12-28 after the lists of the Ústecký and Vysočina timetable sessions and photographs named at each palette. It paints the bodies of `sor_town.py` and `solaris_town.py` and writes the yamls too (`--yaml`; `fam(like=…)` names the family whose figures are copied).

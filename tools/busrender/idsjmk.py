@@ -56,6 +56,7 @@ import praha_busair as BA                                               # noqa: 
 import jmk_coaches as JC
 import pak_coaches as PC                                                # noqa: E402
 import plk as PK                                                        # noqa: E402  (Plzeňský kraj)
+import kvkraj as KV                                                     # noqa: E402  (Karlovarský kraj)
 import zlk as Z                                                         # noqa: E402  (its paints)
 import praha_small as PS                                                # noqa: E402
 from iredo_models import BLACK                                          # noqa: E402
@@ -1089,6 +1090,7 @@ KROMERIZ = ("MHDKromeriz", "MHD Kroměříž", "MHD Kroměříž", "vehicle-bus/
 IREDO = ("IREDO", "IREDO", "IREDO", "vehicle-bus/iredo")
 PRAHA = ("Praha", "Praha", "Praha", "vehicle-bus/praha")
 IDPK = ("IDPK", "IDPK", "IDPK", "vehicle-bus/idpk")
+IDOK = ("IDOK", "IDOK", "IDOK", "vehicle-bus/idok")
 PMDP = ("PMDP", "PMDP", "PMDP", "vehicle-bus/pmdp")
 CDBUS = ("CDBus", "ČD Bus", "ČD Bus", "vehicle-bus/cd-bus")
 COACH = ("coach", "zájezdový autobus")
@@ -1155,6 +1157,7 @@ LIVERY = {
     "zelena-sor": ("zlk-zelena-sor", "green", "zelená"),
     # plk.py
     "plzenskykraj": ("plzenskykraj", "Plzeňský kraj", "Plzeňský kraj"),
+    "karlovarskykraj": ("karlovarskykraj", "Karlovarský kraj", "Karlovarský kraj"),
     # pak_coaches.py
     "transisere": ("pc-transisere", "Transisère white-yellow-blue", "Transisère bílo-žluto-modrá"),
     "cernametaliza": ("-", "black", "černá"),
@@ -1790,6 +1793,15 @@ FAMILIES = {
     "idpk/setra_s_518_le": fam(IDPK, "Setra_S_518_LE", "Setra S 518 LE", "pid/setra_s_418_le_business", [("plzenskykraj", "ARRIVA")],
         "Setra S 518 LE, 14.6 m, three axles: 3 buses. The S 418 body with the MultiClass 500 front. No photo\n"
         "seen; the paint is assumed from the kraj's other buses.", PK.Setra518, intro=2022),
+    # ------------------------------------------------------------ kvkraj.py (Karlovarský kraj)
+    "idok/rosero_first_cng": fam(IDOK, "Rosero_First_CNG", "Rošero First FCLLI CNG", "odis/rosero_first_cng", [("karlovarskykraj", "Dopravní podnik Karlovy Vary, VV autobusy, Cvinger bus, ZEPRA")],
+        "Rošero-P First FCLLI CNG (CNG; engine_type diesel, no smoke), 8.04 m, 20 seats and 9 standing places: the kraj's own\n"
+        "small buses, 109 of them in service since 1 January 2024. White with the kraj's sign.", rows={"karlovarskykraj": KV.rosero}, role=("midibus", "midibus"),
+        intro=2024, intro_month=1, payload=29, power=100, copyright="VTPsim",
+        sprite="VTPsim's Rošero First art repainted by\ntools/busrender/kvkraj.py on khk_small.py."),
+    "idok/sor_icng_10_5": fam(IDOK, "SOR_ICNG_10_5", "SOR ICNG 10,5", "odis/sor_icng_10_5", [("karlovarskykraj", "Dopravní podnik Karlovy Vary and small operators")],
+        "SOR ICNG 10,5 (CNG; engine_type diesel, no smoke), doors 1-2-0, 37 seats and 42 standing places: the kraj's own buses,\n"
+        "61 of them in service since 1 January 2024. White with the kraj's sign; the front of 2023 with the silver brow.", KV.SorICNG105, intro=2024, intro_month=1, payload=79, power=206),
     # ------------------------------------------------------------ pak_coaches.py (Pardubický kraj, Prague)
     "iredo/karosa_axer": fam(IREDO, "Karosa_Axer", "Karosa Axer", "mhd-nova-paka/karosa_axer", [("transisere", "POASS")],
         "Karosa Axer 12,8M (C 956.1076), high floor, drawn as the 12M like the one of Nová Paka: POASS\n"
