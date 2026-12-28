@@ -15,6 +15,7 @@ import bus
 from bus import EDGE, KERB, SIGN_C, every, setts, stop_marking
 from core import Solid, TW, ZW, mirrored, sd_box, sd_capsule, sd_cyl_z, sd_profile
 from metro import ends, noisy, side
+import signs
 
 PAVE_Z = 0.9                       # an ordinary pavement, not a raised stand platform
 BLUE, SIGNW, INK = (30, 84, 172), (242, 242, 240), (34, 34, 38)
@@ -88,101 +89,31 @@ def dpmp_post(tile, a=0.16, c=SIGN_C):
     """no. 2, the sign on a thin grey tube: the blue square with the vehicle, the white plate with the
     black frame, a small timetable sheet, the bright green bin on the same pole (photos Černá za
     Bory, Na Vsi; Výzkumný ústav)"""
-    a0, a1 = ends(tile, 0.02)
-    if not a0 <= a <= a1:
-        return []
-    sp, hw = side(tile), 0.030
-
-    def head(ctx):
-        out = np.tile(np.array(BLUE, float), (ctx.z.size, 1))
-        out = np.where(((np.abs(ctx.a - a) > hw - 0.003) | (np.abs(ctx.z - 11.9) > 1.55))[:, None], np.array(SIGNW, float), out)
-        return square(ctx, out, a, 11.9, 1.45, hw - 0.003)
-
-    def plate(ctx):
-        out = np.tile(np.array(SIGNW, float), (ctx.z.size, 1))
-        out = np.where(((np.abs(ctx.a - a) > hw - 0.003) | (np.abs(ctx.z - 9.0) > 0.75))[:, None], np.array(INK, float), out)
-        text = (np.abs(ctx.z - 9.2) < 0.28) & (np.abs(ctx.a - a) < hw * 0.7) & (np.mod(ctx.a, 0.010) < 0.007)
-        return np.where(text[:, None], np.array(INK, float), out)
-    S = [Solid(lambda p: sd_box(p, (a - 0.005, c - 0.005, 0), (a + 0.005, c + 0.005, 13.6)), (158, 162, 166), part=sp, snow=False),
-         Solid(lambda p: sd_box(p, (a - hw, c - 0.006, 10.2), (a + hw, c + 0.008, 13.6)), mat=head, part=sp, snow=False),
-         Solid(lambda p: sd_box(p, (a - hw, c - 0.006, 8.0), (a + hw, c + 0.008, 9.95)), mat=plate, part=sp, snow=False),
-         Solid(lambda p: sd_box(p, (a - 0.013, c - 0.006, 5.0), (a + 0.013, c + 0.009, 7.4)), (232, 232, 226), part=sp, snow=False)]
-    return nocut(S + litter(tile, a, c - 0.004))
+    return signs.post(tile, "dpmp")
 
 
 def dpmp_board(tile, a=0.18, c=SIGN_C - 0.004):
     """no. 3, the panel post: two light grey posts with the stop square, the name plate, the red
     DPMP mark and the timetable case between them, open at the foot, a green bin beside it (photo U
     Kostelíčka)"""
-    a0, a1 = ends(tile, 0.02)
-    if not (a0 <= a - 0.04 and a + 0.08 <= a1):
-        return []
-    sp, hw = side(tile), 0.032
-
-    def mat(ctx):
-        out = np.tile(np.array((206, 208, 210), float), (ctx.z.size, 1))
-        out = square(ctx, out, a, 11.8, 1.35, hw - 0.006)
-        near = np.abs(ctx.a - a) < hw - 0.007
-        out = np.where((near & (np.abs(ctx.z - 9.6) < 0.55))[:, None], np.array(SIGNW, float), out)
-        out = np.where((near & (np.abs(ctx.z - 9.7) < 0.2) & (np.mod(ctx.a, 0.010) < 0.007))[:, None], np.array(INK, float), out)
-        out = np.where(((np.abs(ctx.a - a) < 0.014) & (np.abs(ctx.z - 8.3) < 0.42))[:, None], np.array(DP_RED, float), out)
-        case = near & (ctx.z > 4.9) & (ctx.z < 7.6)
-        out = np.where(case[:, None], np.array((228, 224, 212), float), out)
-        return np.where((case & (np.mod(ctx.z, 0.6) < 0.22))[:, None], np.array((150, 146, 140), float), out)
-    S = [Solid(lambda p: sd_box(p, (a - hw, c - 0.007, 3.4), (a + hw, c + 0.007, 13.4)), mat=mat, part=sp, snow=False)]
-    for s in (-1, 1):
-        S.append(Solid(lambda p, s=s: sd_box(p, (a + s * hw - 0.004, c - 0.008, 0), (a + s * hw + 0.004, c + 0.008, 13.8)), (188, 192, 196), part=sp, snow=False))
-    return nocut(S + litter(tile, a + 0.075, c - 0.006, z=0.2))
+    return signs.post(tile, "dpmp_board") + litter(tile, signs.head(tile, off=0.17), c - 0.006, z=0.2)
 
 
 DIGITS = {"1": (".#", "##", ".#", ".#", ".#"), "2": ("##", ".#", "##", "#.", "##"), "4": ("#.#", "#.#", "###", "..#", "..#")}
 
 
-def pillar(tile, a=0.16, c=SIGN_C - 0.006, number="4"):
+def pillar(tile, a=0.16, c=SIGN_C - 0.006, number="4", short=True):
     """no. 4, the black slab of the terminals: the stop square on top, a glass case, the very large
     white stand number, vent slots at the foot (photos Vápenka, stanoviště 2; Terminál Univerzita,
     nástupiště 4)"""
-    a0, a1 = ends(tile, 0.02)
-    if not a0 <= a <= a1:
-        return []
-    sp, hw = side(tile), 0.026
-    pat = DIGITS[number]
-    n = len(pat[0])
-
-    def mat(ctx):
-        out = np.tile(np.array((36, 36, 40), float), (ctx.z.size, 1))
-        out = square(ctx, out, a, 11.2, 0.95, 0.017)
-        glass = (np.abs(ctx.a - a) < 0.017) & (ctx.z > 7.6) & (ctx.z < 9.8)
-        out = np.where(glass[:, None], np.array((214, 208, 172), float), out)
-        col = np.clip(((ctx.a - a) / 0.030 + 0.5) * n, 0, n - 0.01).astype(int)
-        row = np.clip((7.0 - ctx.z) / 3.4 * 5, 0, 4.99).astype(int)
-        on = (np.abs(ctx.a - a) < 0.015) & (ctx.z > 3.6) & (ctx.z < 7.0)
-        lut = np.array([[ch == "#" for ch in r] for r in pat])
-        out = np.where((on & lut[row, col])[:, None], np.array((244, 244, 242), float), out)
-        vent = (np.abs(ctx.a - a) < 0.018) & (np.abs(ctx.z - 1.6) < 0.3) & (np.mod(ctx.a, 0.008) < 0.005)
-        return np.where(vent[:, None], np.array((96, 96, 100), float), out)
-    return nocut([Solid(lambda p: sd_box(p, (a - hw, c - 0.010, 0), (a + hw, c + 0.010, 12.6)), mat=mat, part=sp, snow=False)])
+    return signs.stand(tile, "pillar" + number, z=PAVE_Z) if short else signs.post(tile, "pillar" + number, 0.11, z=PAVE_Z)
 
 
-def flag(tile, a=0.16, c=SIGN_C, dark=True):
+def flag(tile, a=0.16, c=SIGN_C, dark=True, short=False):
     """no. 7, the flag sign: a high thin dark post, the blue square and the name plate fixed to one side
     (photos třída Míru, zastávka Třída Míru (02); Chrudim, zastávka před nádražím)"""
-    a0, a1 = ends(tile, 0.02)
-    if not (a0 <= a and a + 0.07 <= a1):
-        return []
-    sp, plate = side(tile), (44, 46, 50) if dark else (34, 84, 168)
-
-    def head(ctx):
-        out = np.tile(np.array(SIGNW, float), (ctx.z.size, 1))
-        return square(ctx, out, a + 0.033, 12.4, 1.5, 0.026)
-
-    def name(ctx):
-        out = np.tile(np.array(plate, float), (ctx.z.size, 1))
-        on = (np.abs(ctx.z - 9.9) < 0.3) & (np.abs(ctx.a - a - 0.033) < 0.022) & (np.mod(ctx.a, 0.009) < 0.006)
-        return np.where(on[:, None], np.array(SIGNW, float), out)
-    return nocut([Solid(lambda p: sd_box(p, (a - 0.005, c - 0.005, 0), (a + 0.005, c + 0.005, 14.4)), (44, 46, 50), part=sp, snow=False),
-                  Solid(lambda p: sd_box(p, (a + 0.005, c - 0.006, 10.8), (a + 0.062, c + 0.007, 14.2)), mat=head, part=sp, snow=False),
-                  Solid(lambda p: sd_box(p, (a + 0.005, c - 0.006, 9.1), (a + 0.062, c + 0.007, 10.6)), mat=name, part=sp, snow=False)])
+    name = "flag_dark" if dark else "flag_blue"
+    return signs.stand(tile, name, z=PAVE_Z) if short else signs.post(tile, name, z=PAVE_Z)
 
 
 def arched_shelter(tile, frame, b0=0.30, bays=4, w=0.125, sheet=(212, 220, 218), poster=True, board=None, bench=(156, 116, 76), rail=None):
@@ -274,7 +205,7 @@ def dpmp_panel(tile):
 @road
 def dpmp_pillar(tile):
     """The black pillar alone"""
-    return [pavement(tile), setts(tile)] + pillar(tile, 0.34, number="2")
+    return [pavement(tile), setts(tile)] + pillar(tile, number="2", short=False)
 
 
 @road
@@ -287,25 +218,9 @@ def trebova_shelter(tile):
     S = [pavement(tile, strip=None), setts(tile)]
     S += arched_shelter(tile, (52, 48, 46), b0=0.32, bays=3, w=0.155, sheet=(206, 210, 206), poster=False, board=(178, 36, 44),
                         bench=(142, 92, 58), rail=(142, 92, 58))
-    a, c = 0.18, SIGN_C
-    if a0 <= a <= a1:
-        blue = (40, 92, 172)
-
-        def head(ctx):
-            d = np.hypot((ctx.a - a) * TW, (ctx.z - 11.6) * ZW)
-            out = np.where((d > 2.9)[:, None], np.array(blue, float), np.array(SIGNW, float))
-            return np.where(((np.abs(ctx.z - 11.9) < 0.4) & (d < 2.2))[:, None], np.array(INK, float), out)
-
-        def disc(p):
-            return np.maximum(np.hypot(p[0] - a * TW, p[2] - 11.6 * ZW) - 3.6, np.abs(p[1] - c * TW) - 0.55)
-        S += nocut([Solid(lambda p: sd_box(p, (a - 0.005, c - 0.005, 0), (a + 0.005, c + 0.005, 10.4)), blue, part=sp, snow=False),
-                    Solid(disc, mat=head, part=sp, snow=False),
-                    Solid(lambda p: sd_box(p, (a - 0.016, c - 0.007, 6.2), (a + 0.016, c + 0.008, 9.0)), (232, 232, 228), part=sp, snow=False)])
-        S += litter(tile, 0.255, 0.100, (44, 72, 56), z=0.0)
-    return S
+    return S + signs.post(tile, "pak")
 
 
-@road
 def mir_shelter(tile):
     """no. 6, the black shelter of Třída Míru and Vápenka: square black posts, a thin flat roof with black
     cross-beams and glass between them reaching forward and rising to the road, glass back, a low
@@ -498,7 +413,7 @@ def chrudim_terminal(tile):
     S.append(Solid(lambda p: sd_box(p, (a0, EDGE - 0.007, 16.8), (a1, EDGE, 18.8)), grey, part=sp, snow=False))
     for a in every(tile, 1, 1 / 2):
         S.append(Solid(lambda p, a=a: sd_cyl_z(p, a, 0.055, 0.028, bus.PLAT_Z, 14.4), (238, 238, 234), part=sp))
-    return S + flag(tile, 0.16, dark=False) + bus.furniture(tile, bench=(64, 60, 58))
+    return S + flag(tile, dark=False, short=True) + bus.furniture(tile, bench=(64, 60, 58))
 
 
 def litomysl(tile):
@@ -587,7 +502,7 @@ def hlinsko_bus(tile):
     S += blocks(tile, [(0.40, 0.84, 0.0, 0.056, 14.4, box_)])
     for a in every(tile, 1 / 3, 1 / 6):
         S.append(Solid(lambda p, a=a: sd_box(p, (a - 0.007, 0.112, bus.PLAT_Z), (a + 0.007, 0.126, 14.4)), anth, part=sp, snow=False))
-    return S + flag(tile, 0.14) + bus.furniture(tile, bench=(140, 92, 60))
+    return S + flag(tile, short=True) + bus.furniture(tile, bench=(140, 92, 60))
 
 
 def _hermanuv(wall):
@@ -621,17 +536,7 @@ def _hermanuv(wall):
 
 def bus_post(tile, a=0.16, c=SIGN_C, color=(96, 102, 108)):
     """a plain stand sign: the blue square over a timetable box"""
-    a0, a1 = ends(tile, 0.02)
-    if not a0 <= a <= a1:
-        return []
-    sp = side(tile)
-
-    def mat(ctx):
-        out = np.tile(np.array(SIGNW, float), (ctx.z.size, 1))
-        return square(ctx, out, a, 11.7, 1.35, 0.026)
-    return nocut([Solid(lambda p: sd_box(p, (a - 0.005, c - 0.005, 0), (a + 0.005, c + 0.005, 13.2)), color, part=sp, snow=False),
-                  Solid(lambda p: sd_box(p, (a - 0.028, c - 0.006, 10.2), (a + 0.028, c + 0.008, 13.2)), mat=mat, part=sp, snow=False),
-                  Solid(lambda p: sd_box(p, (a - 0.020, c - 0.006, 5.8), (a + 0.020, c + 0.008, 9.0)), (230, 230, 224), part=sp, snow=False)])
+    return signs.stand(tile, "plain", _1=color)
 
 
 def policka(tile):
@@ -695,6 +600,8 @@ MODELS = {"pakr_" + k: v for k, v in dict(
     chrudim_bus=chrudim_bus, chrudim_terminal=chrudim_terminal, litomysl=litomysl,
     trebova_terminal_l=trebova_terminal_l, trebova_terminal_p=trebova_terminal_p, hlinsko_bus=hlinsko_bus,
     hermanuv_l=_hermanuv(True), hermanuv_p=_hermanuv(False), policka=policka, svitavy_bus=svitavy_bus).items()}
+for _k in ("chrudim_bus", "trebova_terminal_l", "trebova_terminal_p", "litomysl"):
+    MODELS["pakr_" + _k] = signs.signed(MODELS["pakr_" + _k], "pak")
 for _m in MODELS.values():
     if not getattr(_m, "road", False):
         road(_m)

@@ -1,0 +1,113 @@
+# Railway stations of the Kraj Vysočina (tools/stoprender/vys.py, tools/buildingrender/stations_vys.py), after the list of the Vysočina
+# timetable session of 28 December 2026 (stations.md) and the photographs named in the models. So far its orders 6 (the blue platform
+# roof), 7 (one house in six skins) and 15 (Třebíč's platform).
+#
+# Sprites are generated: python tools/gen_stops.py station-rail/vys-nadrazi [--only SPRITE] [--preview DIR]
+
+group: StationsVYS
+stretch: 1.8
+
+preview_vehicle: {sheet: ../../vehicle-rail/ceske-drahy/814_0/sprites/najbrt2.png, row: 1, yoff: 4}
+
+objects:
+  - id: Rail-BlueButterfly
+    sprite: blue
+    generate: {model: vys_blue}
+    name_en: "Platform of Havlíčkův Brod and Žďár nad Sázavou, blue butterfly roof"
+    name_cs: "Nástupiště Havlíčkův Brod a Žďár nad Sázavou, modrá motýlová střecha"
+    card: {name: "Blue platform roof, Kraj Vysočina", place: "Kraj Vysočina", Ground: "Paving", Roof: "Canopy"}
+    fields: {level: 8, enables_pax: 1, intro_year: 1970}
+
+  - id: Rail-BlueButterfly-Open
+    sprite: blue-open
+    generate: {model: vys_blue_open}
+    name_en: "Platform of Havlíčkův Brod and Žďár nad Sázavou, uncovered"
+    name_cs: "Nástupiště Havlíčkův Brod a Žďár nad Sázavou, nekryté"
+    card: {name: "Blue platform roof, Kraj Vysočina", place: "Kraj Vysočina", Ground: "Paving", Roof: "No roof"}
+    fields: {level: 6, enables_pax: 1, intro_year: 1970}
+
+  - id: Rail-BlueButterfly-Low
+    sprite: blue-low
+    generate: {model: vys_blue_low}
+    name_en: "Platform of Jihlava, concrete slabs, blue butterfly roof"
+    name_cs: "Nástupiště Jihlava, betonové desky, modrá motýlová střecha"
+    card: {name: "Blue platform roof, Kraj Vysočina", place: "Kraj Vysočina", Ground: "Slabs", Roof: "Canopy"}
+    fields: {level: 8, enables_pax: 1, intro_year: 1970}
+
+  - id: Rail-BlueButterfly-Low-Open
+    sprite: blue-low-open
+    generate: {model: vys_blue_low_open}
+    name_en: "Platform of Jihlava, concrete slabs, uncovered"
+    name_cs: "Nástupiště Jihlava, betonové desky, nekryté"
+    card: {name: "Blue platform roof, Kraj Vysočina", place: "Kraj Vysočina", Ground: "Slabs", Roof: "No roof"}
+    fields: {level: 6, enables_pax: 1, intro_year: 1970}
+
+  - id: Rail-Trebic
+    sprite: trebic
+    generate: {model: vys_trebic}
+    name_en: "Třebíč platform, shallow roof on dark posts"
+    name_cs: "Nástupiště Třebíč, mělká střecha na tmavých sloupcích"
+    card: {name: "Třebíč", place: "Kraj Vysočina", Roof: "Canopy"}
+    fields: {level: 8, enables_pax: 1, intro_year: 2016}
+
+  - id: Rail-Trebic-Open
+    sprite: trebic-open
+    generate: {model: vys_trebic_open}
+    name_en: "Třebíč platform, uncovered, blue railings"
+    name_cs: "Nástupiště Třebíč, nekryté, modré zábradlí"
+    card: {name: "Třebíč", place: "Kraj Vysočina", Roof: "No roof"}
+    fields: {level: 6, enables_pax: 1, intro_year: 2016}
+
+  - id: Building-RedAttic-Rantirov
+    sprite: b_attic_rantirov
+    layouts: 4
+    generate: {building: vys_attic_rantirov, stretch: 1.4}
+    name_en: "Rantířov station building, dark red brick, half-timbered attic"
+    name_cs: "Výpravní budova Rantířov, tmavě červené cihly, hrázděné podkroví"
+    card: {name: "Rantířov station building", place: "Kraj Vysočina"}
+    fields: {type: extension, level: 6, enables_pax: 1, enables_post: 1, intro_year: 1887}
+
+  - id: Building-RedAttic-Pocatky
+    sprite: b_attic_pocatky
+    layouts: 4
+    generate: {building: vys_attic_pocatky, stretch: 1.4}
+    name_en: "Počátky-Žirovnice station building, dark red, half-timbered attic, red roof"
+    name_cs: "Výpravní budova Počátky-Žirovnice, tmavě červená, hrázděné podkroví, červená střecha"
+    card: {name: "Počátky-Žirovnice station building", place: "Kraj Vysočina"}
+    fields: {type: extension, level: 6, enables_pax: 1, enables_post: 1, intro_year: 1887}
+
+  - id: Building-RedAttic-Batelov
+    sprite: b_attic_batelov
+    layouts: 4
+    generate: {building: vys_attic_batelov, stretch: 1.4}
+    name_en: "Batelov station building, pink-red brick, brown boarded attic"
+    name_cs: "Výpravní budova Batelov, růžovočervené cihly, hnědě bedněné podkroví"
+    card: {name: "Batelov station building", place: "Kraj Vysočina"}
+    fields: {type: extension, level: 6, enables_pax: 1, enables_post: 1, intro_year: 1887}
+
+  - id: Building-RedAttic-Trest
+    sprite: b_attic_trest
+    layouts: 4
+    generate: {building: vys_attic_trest, stretch: 1.4}
+    name_en: "Třešť station building, cream, black boarded attic, orange tiles"
+    name_cs: "Výpravní budova Třešť, krémová, černě bedněné podkroví, oranžové tašky"
+    card: {name: "Třešť station building", place: "Kraj Vysočina"}
+    fields: {type: extension, level: 6, enables_pax: 1, enables_post: 1, intro_year: 1887}
+
+  - id: Building-RedAttic-Telc
+    sprite: b_attic_telc
+    layouts: 4
+    generate: {building: vys_attic_telc, stretch: 1.4}
+    name_en: "Telč station building, yellow, brown boarded attic"
+    name_cs: "Výpravní budova Telč, žlutá, hnědě bedněné podkroví"
+    card: {name: "Telč station building", place: "Kraj Vysočina"}
+    fields: {type: extension, level: 6, enables_pax: 1, enables_post: 1, intro_year: 1887}
+
+  - id: Building-RedAttic-Pacov
+    sprite: b_attic_pacov
+    layouts: 4
+    generate: {building: vys_attic_pacov, stretch: 1.4}
+    name_en: "Pacov station building, orange, blue-grey roof"
+    name_cs: "Výpravní budova Pacov, oranžová, modrošedá střecha"
+    card: {name: "Pacov station building", place: "Kraj Vysočina"}
+    fields: {type: extension, level: 6, enables_pax: 1, enables_post: 1, intro_year: 1887}

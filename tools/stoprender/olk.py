@@ -14,9 +14,10 @@ import numpy as np
 import bus
 import tram
 from brno import B_EDGE, BPZ, bus_sign, paved, v_canopy
-from core import Solid, sd_box, sd_capsule, sd_cyl_z, sd_profile
+from core import Solid, sd_box, sd_capsule, sd_profile
 from metro import ends, noisy, side
 from rail import SODIUM, every, open_platform
+import signs
 
 # Olomouc hl.n. (2013-16): V roofs on matt white posts, dark blue edges (photos Olomouc
 # hlavní nádraží nástupiště, 2024)
@@ -195,15 +196,7 @@ def olomouc_tram(tile):
                        part=sp))
     for ar in every(tile, 1 / 3, 1 / 6):
         S.append(Solid(lambda p, ar=ar: sd_box(p, (ar - 0.018, 0.10, tram.PLAT_Z), (ar + 0.018, 0.135, 12.8)), (112, 116, 114), part=sp))
-    if a0 <= 0.24 <= a1:
-        def pillar(ctx):
-            panel = (ctx.z > 3.6) & (ctx.z < 8.6) & (np.abs(ctx.a - 0.24) < 0.016)
-            out = np.where(panel[:, None], np.array((238, 238, 232), float), np.array(yellow, float))
-            return np.where((ctx.z > 10.2)[:, None], np.array((36, 40, 46), float), out)
-        q = Solid(lambda p: sd_box(p, (0.218, 0.292, tram.PLAT_Z), (0.262, 0.312, 12.0)), mat=pillar, part=sp, snow=False)
-        q.nocut = True
-        S.append(q)
-    return S
+    return S + signs.tram(tile, "olomouc", 0.35, tram.PLAT_Z, short=True)
 
 
 olomouc_tram.rooflights = {"lo": 0.28, "hi": 0.45, "zmin": 16.0}
@@ -214,3 +207,5 @@ MODELS = {f"olk_{k}": v for k, v in dict(
     zabreh_canopy=zabreh_canopy, zabreh_open=zabreh_open, hranice_canopy=hranice_canopy, hranice_open=hranice_open,
     sumperk_bus=sumperk_bus, prerov_bus=prerov_bus, olomouc_bus=olomouc_bus, mohelnice_bus=mohelnice_bus,
     olomouc_tram=olomouc_tram).items()}
+for _k in ("olk_prerov_bus", "olk_olomouc_bus"):
+    MODELS[_k] = signs.signed(MODELS[_k], "plain", _1=(96, 102, 108))

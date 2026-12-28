@@ -10,18 +10,17 @@ from __future__ import annotations
 import numpy as np
 
 import bus
-from core import Solid, TW, sd_box, sd_profile
+from core import Solid, sd_profile
 from metro import noisy, side
-from msk_tram import B0, B1, EDGE, GLASS, RED, _head_end, _open, _slab, bx, railing
+from msk_tram import B0, B1, EDGE, GLASS, RED, _open, _slab, bx, railing
 from pak_road import nocut
-from plk_road import pl_post
+import signs
 
 GREY, GREEN, BLACK, ORANGE = (150, 156, 160), (40, 92, 70), (48, 50, 54), (222, 74, 38)
 
 
 def post(tile, c):
-    a = _head_end(tile)
-    return [] if a is None else pl_post(tile, 0.87 if a > 0.5 else 0.13, c)
+    return signs.tram(tile, "pmdp", c)
 
 
 def red_frame(tile, cb):

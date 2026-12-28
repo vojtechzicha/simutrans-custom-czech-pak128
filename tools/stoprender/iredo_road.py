@@ -14,10 +14,11 @@ from __future__ import annotations
 
 import numpy as np
 
-from bus import EDGE, SIGN_C, every, setts
-from core import Solid, TW, ZW, mirrored, sd_box, sd_capsule, sd_cyl_z, sd_profile
+from bus import EDGE, SIGN_C, setts
+from core import Solid, TW, ZW, mirrored, sd_box, sd_cyl_z, sd_profile
 from metro import ends, noisy, side
-from pak_road import BLUE, INK, PAVE_Z, SIGNW, arched_shelter, litter, nocut, pavement, road, square
+from pak_road import BLUE, INK, PAVE_Z, SIGNW, arched_shelter, litter, nocut, pavement, road
+import signs
 
 NAVY, TUBE = (32, 58, 146), (164, 168, 170)
 GLASS = (190, 208, 212)
@@ -59,32 +60,7 @@ def kraj_post(tile, kraj, a=0.18, c=SIGN_C):
     stop's name (photos Jaroměř, zastávka Juta 2; Chlumec nad Cidlinou, Sokolovna 1, označení VDKHK); "pak":
     the plate all white with black text and the red and blue beads (photos Česká Třebová, Parník,
     Armaturka 1; Podhradí, Dívčí skok 1); at chest height a light grey board with timetables"""
-    a0, a1 = ends(tile, 0.02)
-    if not a0 <= a <= a1:
-        return []
-    hw = 0.029
-
-    def plate(ctx):
-        s, z = ctx.a - a, ctx.z
-        out = np.tile(np.array(SIGNW, float), (z.size, 1))
-        letters = np.mod(ctx.a, 0.009) < 0.006
-        if kraj == "khk":
-            band = (z > 8.55) & (z < 9.65)
-            out = np.where(band[:, None], np.array(NAVY, float), out)
-            out = np.where((band & (np.abs(z - 9.1) < 0.28) & (np.abs(s) < hw * 0.72) & letters)[:, None], np.array(SIGNW, float), out)
-            out = np.where(((np.abs(s) < 0.005) & (np.abs(z - 8.2) < 0.22))[:, None], np.array(NAVY, float), out)
-            return np.where(((np.abs(s + hw * 0.72) < 0.005) & (np.abs(z - 9.95) < 0.2))[:, None], np.array((206, 40, 52), float), out)
-        out = np.where(((np.abs(z - 8.8) < 0.28) & (np.abs(s) < hw * 0.72) & letters)[:, None], np.array(INK, float), out)
-        beads = (np.abs(z - 9.8) < 0.24) & (s > 0) & (s < hw * 0.85)
-        return np.where((beads & letters)[:, None], np.where((np.mod(ctx.a, 0.018) < 0.009)[:, None], np.array((206, 40, 52), float), np.array(NAVY, float)), out)
-
-    def sheet(ctx):
-        out = np.tile(np.array((224, 226, 226), float), (ctx.z.size, 1))
-        lines = (np.mod(ctx.z, 0.75) < 0.28) & (np.abs(ctx.a - a) < 0.012)
-        return np.where(lines[:, None], np.array((158, 162, 166), float), out)
-    return nocut([box(tile, (a - 0.0045, c - 0.0045, 0), (a + 0.0045, c + 0.0045, 13.6), TUBE), disc(tile, a, c + 0.004, 12.5),
-                  box(tile, (a - hw, c - 0.005, 7.9), (a + hw, c + 0.008, 10.3), mat=plate),
-                  box(tile, (a - 0.016, c - 0.005, 3.6), (a + 0.016, c + 0.009, 6.9), mat=sheet)])
+    return signs.post(tile, kraj)
 
 
 def city_post(tile, a=0.18, c=SIGN_C - 0.002):
@@ -92,60 +68,19 @@ def city_post(tile, a=0.18, c=SIGN_C - 0.002):
     square on top, the small red arrow of the DP, the stop's name, the clock and the timetable cases in
     yellow and pink, open at the feet, an orange bin beside it (photos Zastávka Moravské Předměstí; Jiráskovo náměstí,
     autobusová zastávka)"""
-    a0, a1 = ends(tile, 0.02)
-    if not (a0 <= a - 0.03 and a + 0.08 <= a1):
-        return []
-    hw = 0.027
-
-    def mat(ctx):
-        s, z = ctx.a - a, ctx.z
-        out = np.tile(np.array((226, 228, 230), float), (z.size, 1))
-        out = square(ctx, out, a, 12.3, 1.2, hw - 0.004)
-        out = np.where(((np.abs(s) < 0.010) & (np.abs(z - 10.6) < 0.26))[:, None], np.array((206, 40, 48), float), out)
-        out = np.where(((np.abs(z - 9.8) < 0.24) & (np.abs(s) < hw * 0.75) & (np.mod(ctx.a, 0.008) < 0.0055))[:, None], np.array(INK, float), out)
-        out = np.where(((np.abs(z - 8.9) < 0.34) & (np.abs(s) < 0.014))[:, None], np.array((52, 40, 40), float), out)
-        case = (np.abs(s) < hw - 0.007) & (z > 4.3) & (z < 8.2)
-        out = np.where(case[:, None], np.where((s > 0.006)[:, None], np.array((222, 150, 176), float), np.array((236, 224, 150), float)), out)
-        return np.where((case & (np.mod(z, 1.0) < 0.3))[:, None], np.array((190, 192, 194), float), out)
-    S = [box(tile, (a - hw, c - 0.006, 2.6), (a + hw, c + 0.006, 13.6), mat=mat)]
-    for s in (-1, 1):
-        S.append(box(tile, (a + s * hw - 0.0035, c - 0.007, 0), (a + s * hw + 0.0035, c + 0.007, 14.0), (196, 200, 204)))
-    return nocut(S + litter(tile, a + 0.066, c - 0.008, (232, 122, 40), z=0.4))
+    return signs.post(tile, "dpmhk") + litter(tile, signs.head(tile, off=0.19), c - 0.008, (232, 122, 40), z=0.4)
 
 
 def hoop_post(tile, a=0.30, c=SIGN_C):
     """The older ČSAD post around Hradec: one yellow tube bent over like a walking stick, the white disc hanging
     in the bend, a narrow case with timetables (photo Zastávka Řestoky 03)"""
-    a0, a1 = ends(tile, 0.02)
-    if not (a0 <= a and a + 0.08 <= a1):
-        return []
-    yel, r, zc = (232, 196, 44), 0.030, 11.6
-    S = [box(tile, (a - 0.005, c - 0.005, 0), (a + 0.005, c + 0.005, zc), yel)]
-    pts = [(a + r - r * np.cos(t), zc + r * TW / ZW * np.sin(t)) for t in np.linspace(0, np.pi, 7)]
-    for (xa, za), (xb, zb) in zip(pts, pts[1:]):
-        S.append(Solid(lambda p, q=(xa, za, xb, zb): sd_capsule(p, (q[0], c, q[1]), (q[2], c, q[3]), 0.42), yel, **part(tile)))
-    S += [disc(tile, a + r, c, 11.2, 1.75), box(tile, (a - 0.013, c - 0.006, 4.6), (a + 0.013, c + 0.008, 8.4), (224, 226, 224))]
-    return nocut(S)
+    return signs.post(tile, "hoop")
 
 
 def arch_post(tile, a=0.30, c=SIGN_C):
     """The other older post: two bare tubes joined by a half circle with the disc in it and a wide board with
     timetables between the legs (photos Jevíčko, zastávka škola; Hronov, Čapkova)"""
-    a0, a1 = ends(tile, 0.02)
-    if not (a0 <= a - 0.04 and a + 0.04 <= a1):
-        return []
-    r, zc = 0.032, 11.0
-
-    def sheet(ctx):
-        out = np.tile(np.array((168, 172, 174), float), (ctx.z.size, 1))
-        pap = (np.mod(ctx.a - a + 0.032, 0.022) < 0.018) & (ctx.z > 5.4) & (ctx.z < 8.6)
-        return np.where(pap[:, None], np.array((232, 232, 226), float), out)
-    S = [box(tile, (a + s * r - 0.0045, c - 0.0045, 0), (a + s * r + 0.0045, c + 0.0045, zc), TUBE) for s in (-1, 1)]
-    pts = [(a - r * np.cos(t), zc + r * TW / ZW * np.sin(t)) for t in np.linspace(0, np.pi, 7)]
-    for (xa, za), (xb, zb) in zip(pts, pts[1:]):
-        S.append(Solid(lambda p, q=(xa, za, xb, zb): sd_capsule(p, (q[0], c, q[1]), (q[2], c, q[3]), 0.40), TUBE, **part(tile)))
-    S += [disc(tile, a, c, 11.4, 1.8), box(tile, (a - r - 0.004, c - 0.005, 4.8), (a + r + 0.004, c + 0.007, 9.2), mat=sheet)]
-    return nocut(S)
+    return signs.post(tile, "arch")
 
 
 # ----------------------------------------------------------------- shelters
@@ -414,11 +349,11 @@ def village(sign, shelter=None, ground="verge", across=False):
         if ground == "paving":
             S += [pavement(tile), setts(tile)]
         elif shelter is None:
-            S.append(patch(tile, 0.13, 0.36))
+            S.append(patch(tile, *signs.span(tile, 0.0, 0.20)))
         post = sign(tile)
         S += (shelter(tile) if shelter else []) + post
         if across:
-            other = ([pavement(tile), setts(tile)] if ground == "paving" else [patch(tile, 0.13, 0.36)]) + sign(tile)
+            other = ([pavement(tile), setts(tile)] if ground == "paving" else [patch(tile, *signs.span(tile, 0.80, 1.0))]) + signs.across(sign, tile)
             S += mirrored(other, part="front")
         return S
     return road(model, lights=False)

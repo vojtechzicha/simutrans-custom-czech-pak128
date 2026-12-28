@@ -22,6 +22,7 @@ from brno import B_EDGE, BPZ, v_canopy
 from core import Solid, sd_box, sd_capsule, sd_cyl_z, sd_profile
 from metro import ends, hexrgb, noisy, side
 from rail import CAN_C, PLAT_Z, SODIUM, benches, every, open_platform, platform, stairs
+import signs
 
 WOOD = (142, 96, 64)
 SLATS = (52, 56, 60)
@@ -365,7 +366,7 @@ def melnik_bus(tile):
         S.append(Solid(lambda p: sd_box(p, (a0, -0.004, 12.8), (a1, 0.006, 15.4)), (58, 78, 112), part=sp))
     for ar in bus.every(tile, 1 / 3, 1 / 6):
         S.append(Solid(lambda p, ar=ar: sd_box(p, (ar - 0.014, 0.060, BPZ), (ar + 0.014, 0.086, 13.4)), dark, part=sp))
-    return S + bus.signs(tile)[:2] + bus.furniture(tile, bench=(44, 48, 52))
+    return S + signs.stand(tile, "pid") + bus.furniture(tile, bench=(44, 48, 52))
 
 
 def beroun_bus(tile):
@@ -387,18 +388,7 @@ def beroun_bus(tile):
         S.append(Solid(lambda p, ar=ar: sd_profile(p, ar - 0.004, ar + 0.004, 0.012, B_EDGE - 0.008, lambda c: rz(c) - 0.4, 1.1), white, part=sp))
     for cc, zz in ((0.014, 13.4), (B_EDGE - 0.012, 11.2)):
         S.append(Solid(lambda p, cc=cc, zz=zz: sd_box(p, (a0, cc - 0.006, zz - 0.8), (a1, cc + 0.006, zz + 0.7)), white, part=sp))
-    if a0 <= 0.2 <= a1:
-        def pillar(ctx):
-            z = ctx.z
-            out = np.broadcast_to(np.array((240, 240, 238), float), (z.size, 3)).copy()
-            panel = (z > 5.2) & (z < 10.2) & (np.abs(ctx.a - 0.2) < 0.018)
-            out = np.where(panel[:, None], np.array((186, 192, 194), float), out)
-            head = (z > 11.2) & (z < 13.4)
-            out = np.where(head[:, None], np.array((44, 56, 132), float), out)
-            return np.where((head & (np.abs(ctx.a - 0.2) < 0.006) & (np.abs(z - 12.3) < 0.7))[:, None], np.array((240, 240, 240), float), out)
-        q = Solid(lambda p: sd_box(p, (0.172, bus.SIGN_C - 0.010, 0), (0.228, bus.SIGN_C + 0.010, 13.6)), mat=pillar, part=sp, snow=False)
-        q.nocut = True
-        S.append(q)
+    S += signs.stand(tile, "beroun")
     return S + bus.furniture(tile, bench=(196, 198, 198))
 
 
@@ -469,7 +459,7 @@ def slany_bus(tile):
         for z in (5.4, 8.4):
             S.append(Solid(lambda p, z=z: sd_box(p, (p0, 0.010, z - 0.25), (p1, 0.020, z + 0.25)), frame, part=sp, snow=False))
         S.append(Solid(lambda p: sd_box(p, (0.36, 0.030, BPZ + 1.3), (0.64, 0.062, BPZ + 1.9)), (120, 78, 52), part=sp))
-    return S + bus.signs(tile)[:2 if ends(tile, 0.02)[0] <= 0.2 else 0]
+    return S + signs.stand(tile, "pid")
 
 
 for _m in (kolin_bus, pribram_bus, melnik_bus, beroun_bus, benesov_bus, slany_bus):

@@ -10,10 +10,11 @@ from __future__ import annotations
 import numpy as np
 
 from bus import EDGE, SIGN_C
-from core import Solid, TW, sd_box, sd_profile
-from iredo_road import GLASS, TUBE, arched, box, disc, flat_glass, inside, part, patch, tilted, timber, village
-from metro import ends, noisy, side
-from pak_road import INK, PAVE_Z, SIGNW, litter, nocut, square
+from core import Solid, sd_profile
+from iredo_road import arched, box, disc, flat_glass, inside, part, patch, tilted, timber, village
+from metro import noisy, side
+from pak_road import PAVE_Z, nocut
+import signs
 
 IDZK_BLUE, CASE_BLUE = (24, 78, 186), (36, 48, 170)
 DSZO_BLUE = (26, 66, 158)
@@ -25,55 +26,14 @@ def idzk_post(tile, a=0.18, c=SIGN_C):
     """The sign of IDZK: a blue square with a white field and the blue Z whose diagonal is striped, on one galvanised tube; at chest
     height the tall case with a dark blue head over white timetables (photos Označník IDZK; Tlumačov (ZL), zastávka Holešovská
     směr Otrokovice)"""
-    a0, a1 = ends(tile, 0.02)
-    if not a0 <= a - 0.03 <= a + 0.03 <= a1:
-        return []
-    hw, r, z0 = 0.034, 1.9, 12.4
-
-    def sign(ctx):
-        s, z = (ctx.a - a) / hw, (ctx.z - z0) / r
-        out = np.tile(np.array(IDZK_BLUE, float), (ctx.z.size, 1))
-        field = (np.abs(s) < 0.68) & (np.abs(z) < 0.70)
-        out = np.where(field[:, None], np.array(SIGNW, float), out)
-        bar_ = field & (np.abs(np.abs(z) - 0.42) < 0.13) & (np.abs(s) < 0.48)
-        diag = field & (np.abs(s - z * 0.8) < 0.20) & (np.abs(z) < 0.42)
-        return np.where((bar_ | diag)[:, None], np.array(IDZK_BLUE, float), out)
-
-    def case(ctx):
-        z = ctx.z
-        out = np.tile(np.array(CASE_BLUE, float), (z.size, 1))
-        sheet = (np.abs(ctx.a - a) < 0.014) & (((z > 4.0) & (z < 5.4)) | ((z > 5.8) & (z < 7.2)))
-        out = np.where(sheet[:, None], np.array((226, 230, 236), float), out)
-        return np.where(((np.abs(z - 8.0) < 0.22) & (np.abs(ctx.a - a) < 0.012))[:, None], np.array((206, 212, 232), float), out)
-    return nocut([box(tile, (a - 0.0045, c - 0.0045, 0), (a + 0.0045, c + 0.0045, 13.8), TUBE),
-                  box(tile, (a - hw, c - 0.005, z0 - r), (a + hw, c + 0.009, z0 + r), mat=sign), box(tile, (a - 0.019, c - 0.005, 3.6), (a + 0.019, c + 0.009, 8.6), mat=case)])
+    return signs.post(tile, "idzk")
 
 
 def dszo_post(tile, a=0.18, c=SIGN_C - 0.002):
     """Zlín and Otrokovice (DSZO): the blue frame of two posts, the blue square with bus and trolleybus on top, the white plate
     with the name and the line numbers, the large timetable case, a blue foot panel, a grey bin beside it (photos Zlín, zastávka
     Poliklinika, sloupek; Otrokovice, zastávka Kvítkovice, Zlínská (01); Zlín, Malenovice, zastávka U Mlýna, zastávkový sloupek)"""
-    a0, a1 = ends(tile, 0.02)
-    if not a0 <= a - 0.03 <= a + 0.08 <= a1:
-        return []
-    hw = 0.030
-
-    def mat(ctx):
-        s, z = ctx.a - a, ctx.z
-        out = np.tile(np.array(DSZO_BLUE, float), (z.size, 1))
-        out = square(ctx, out, a, 13.0, 1.5, hw)
-        plate = (z > 8.9) & (z < 11.2) & (np.abs(s) < hw - 0.003)
-        out = np.where(plate[:, None], np.array(SIGNW, float), out)
-        out = np.where((plate & (np.abs(z - 10.7) < 0.22) & (np.abs(s) < hw * 0.6))[:, None], np.array(INK, float), out)
-        num = plate & (z < 10.2) & (np.mod(z, 0.62) < 0.34) & (np.mod(s + hw, 0.015) > 0.006)
-        out = np.where(num[:, None], np.array((44, 62, 128), float), out)
-        case = (z > 4.4) & (z < 8.0) & (np.abs(s) < hw - 0.005)
-        out = np.where(case[:, None], np.array((228, 230, 230), float), out)
-        return np.where((case & (np.mod(z, 0.95) < 0.35))[:, None], np.array((178, 184, 190), float), out)
-    S = [box(tile, (a - hw, c - 0.006, 4.0), (a + hw, c + 0.006, 14.5), mat=mat), box(tile, (a - hw, c - 0.005, 0), (a + hw, c + 0.005, 2.0), DSZO_BLUE)]
-    for s in (-1, 1):
-        S.append(box(tile, (a + s * (hw - 0.004) - 0.004, c - 0.006, 0), (a + s * (hw - 0.004) + 0.004, c + 0.006, 5.0), DSZO_BLUE))
-    return nocut(S + litter(tile, a + 0.062, c - 0.006, (150, 156, 160), z=0.4))
+    return signs.post(tile, "dszo")
 
 
 # ----------------------------------------------------------------- shelters

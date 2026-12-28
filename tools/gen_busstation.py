@@ -62,7 +62,7 @@ import numpy as np
 import yaml
 from PIL import Image, ImageDraw
 
-sys.path.insert(0, str(Path(__file__).resolve().parent))
+sys.path[:0] = [str(Path(__file__).resolve().parent), str(Path(__file__).resolve().parent / "stoprender")]
 import gen_shops as gs  # noqa: E402
 from gen_shops import Box, Sign, Bitmap, noisy, rgb, with_snow, grid_lines, hash2  # noqa: E402
 
@@ -581,12 +581,30 @@ def composite(back, front):
     return img
 
 
-def build_sheet(obj):
+def with_sign(back, layout, sign):
+    """the short stop sign (tools/stoprender/signs.py) at the head of the stand on the far kerb; on the near kerb the
+    roof of the island hides it from the viewer"""
+    kind, name = sign
+    orient = layout if kind == "stands" else {1: 1, 2: 0}.get(layout)
+    if orient is None:
+        return back
+    import core
+    import signs
+    a = np.array(back)
+    for x, y, _, col in signs.Mark(core.Tile(orient), name, 0.035, z=KERB_PX, short=True, off=0.09, _1=(96, 102, 108)).pixels():
+        if 0 <= x < TILE and 0 <= y < TILE:
+            a[y, x] = col
+    return Image.fromarray(a, "RGB")
+
+
+def build_sheet(obj, sign=None):
     sheet = Image.new("RGB", (TILE * 8, TILE * SHEET_ROWS), KEY)
     views = {}
     for season in (0, 1):
         for layout in range(obj.layouts):
             back, front = render(obj, layout, snow=season == 1)
+            if sign:
+                back = with_sign(back, layout, sign)
             views[(season, layout)] = (back, front)
             r, c = sheet_cell("back", season, layout)
             sheet.paste(back, (c * TILE, r * TILE))
@@ -632,7 +650,8 @@ def main():
         obj = make_object(gen["kind"], style_for(gen, args.roof))
         if obj.layouts != o.get("layouts", 16):
             raise SystemExit(f"{o['sprite']}: kind {gen['kind']} has {obj.layouts} layouts, yaml says {o.get('layouts')}")
-        sheet, views = build_sheet(obj)
+        name = {"icom1": "vdv"}.get(gen["style"], "plain")
+        sheet, views = build_sheet(obj, (gen["kind"], name) if gen["kind"] in ("stands", "standwait") else None)
         if not args.roof:
             sheet.save(out_dir / f"{o['sprite']}.png", optimize=True)
             print(f"wrote {out_dir / (o['sprite'] + '.png')}")

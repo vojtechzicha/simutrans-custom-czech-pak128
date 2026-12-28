@@ -17,9 +17,10 @@ import copy
 import numpy as np
 
 import bus
-from core import Solid, TW, ZW, sd_box, sd_capsule, sd_profile
+from core import Solid, TW, ZW, sd_box, sd_profile
 from metro import ends, noisy, side
 from pak_road import INK, SIGNW, arched_shelter, nocut
+import signs
 
 EDGE = 0.385                       # platform edge, 0.115 from the track axis as in tram.py
 ANTH, YELLOW, BLUE = (62, 66, 72), (236, 176, 40), (36, 104, 186)
@@ -121,52 +122,13 @@ def tram_square(ctx, out, c, z, r, w):
 def flag_post(tile, c):
     """The new post: two dark uprights, the tall one with the blue flag, tram sign over the name in white, a white timetable panel between
     them (photos Ostrava tram 2026 03, 06, 13)"""
-    a = _head_end(tile)
-    if a is None:
-        return []
-    w = 0.052
-
-    def flag(ctx):
-        out = np.tile(np.array(HEAD, float), (ctx.z.size, 1))
-        out = tram_square(ctx, out, c - w / 2 - 0.004, 13.6, 1.35, w * 0.44)
-        s = ctx.c - (c - w / 2 - 0.004)
-        out = np.where(((np.abs(ctx.z - 11.5) < 0.30) & (np.abs(s) < w * 0.40))[:, None], np.array(SIGNW, float), out)
-        return np.where(((np.abs(ctx.z - 10.6) < 0.22) & (np.abs(s) < w * 0.32) & (np.mod(ctx.c, 0.010) < 0.006))[:, None], np.array((210, 222, 240), float), out)
-
-    def panel(ctx):
-        out = np.tile(np.array((236, 238, 236), float), (ctx.z.size, 1))
-        out = np.where((np.mod(ctx.z, 0.9) < 0.3)[:, None], np.array((190, 194, 198), float), out)
-        return np.where((ctx.z > 7.0)[:, None], np.array((236, 200, 70), float), out)
-    return nocut([bx(tile, (a - 0.006, c - 0.006, 0), (a + 0.006, c + 0.006, 15.2), ANTH), bx(tile, (a - 0.005, c - w - 0.004, 0), (a + 0.005, c - w + 0.006, 7.8), ANTH),
-                  bx(tile, (a - 0.005, c - w - 0.006, 9.8), (a + 0.005, c - 0.002, 15.3), mat=flag), bx(tile, (a - 0.004, c - w + 0.004, 3.8), (a + 0.004, c - 0.004, 7.6), mat=panel)])
+    return signs.tram(tile, "dpo", c - 0.03)
 
 
 def bottle_post(tile, c):
     """The older post: a yellow tube that opens like a fork into a narrow frame with a rounded top, in it the tram sign, the name on a
     blue strip and the lines on a white one; a timetable case at chest height (photo Ostrava, Nová Ves, vodárna, zastávky)"""
-    a = _head_end(tile)
-    if a is None:
-        return []
-    h = 0.026
-    cc = c - 0.020
-
-    def face(ctx):
-        out = np.tile(np.array((244, 244, 240), float), (ctx.z.size, 1))
-        out = tram_square(ctx, out, cc, 13.0, 1.4, h - 0.004)
-        out = np.where((np.abs(ctx.z - 11.0) < 0.42)[:, None], np.array(HEAD, float), out)
-        return np.where(((np.abs(ctx.z - 10.1) < 0.22) & (np.mod(ctx.c, 0.010) < 0.006))[:, None], np.array(INK, float), out)
-
-    def tube(p0, p1, r=0.55):
-        return Solid(lambda p: sd_capsule(p, p0, p1, r), YELLOW, side(tile), snow=False)
-
-    def case(ctx):
-        rim = (np.abs(ctx.c - cc) > 0.017) | (np.abs(ctx.z - 5.3) > 1.7)
-        return np.where(rim[:, None], np.array(YELLOW, float), np.where((np.mod(ctx.z, 0.9) < 0.3)[:, None], np.array((196, 198, 198), float), np.array((238, 240, 238), float)))
-    S = [tube((a, cc, 0), (a, cc, 7.4), 0.75), bx(tile, (a - 0.003, cc - h, 9.7), (a + 0.003, cc + h, 14.6), mat=face), bx(tile, (a - 0.006, cc - 0.022, 3.2), (a + 0.006, cc + 0.022, 7.4), mat=case)]
-    for s in (-1, 1):
-        S += [tube((a, cc, 7.2), (a, cc + s * h, 9.4)), tube((a, cc + s * h, 9.4), (a, cc + s * h, 14.2)), tube((a, cc + s * h, 14.2), (a, cc + s * 0.012, 15.3))]
-    S.append(tube((a, cc - 0.012, 15.3), (a, cc + 0.012, 15.3)))
-    return nocut(S)
+    return signs.tram(tile, "dpo_old", c - 0.02)
 
 
 # ----------------------------------------------------------------- shelters

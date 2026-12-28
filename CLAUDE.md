@@ -338,7 +338,7 @@ Agency `IDSJMK` builds `VZ-IDSJMK-bus.pak` with the kraj's regional buses, `MHDZ
 - **Operators' paints**: BORS, ZDS Psota, ADOSA, ČSAD Tišnov, ČSAD Kyjov, DOPAZ, SEBUS, BDS, Tourbus, VYDOSbus and MHD Znojmo, each read off photos named in the livery docstrings. Where no photo was seen (SOR NSG 12, SOR BN 8,5, a few single buses) the family note says so.
 - **Bodies of its own**: `CrosswayLECity13`, `ScaniaCitywide2LF115`, `SorCG12`, `ScaniaInterlink147`, `LionsRegioL`, and on `praha_man.py` the `JmkMan` mixin, `JLionsCityLE` (EL 293) and `CitaroO530`.
 - **Coaches of the long-distance lines** (`tools/busrender/jmk_coaches.py`, listed and built by `idsjmk.py`): a coach goes into the pak of its operator's kraj, like the ones in `VZ-ODIS` and `VZ-VDV`. That added agencies `IDSOK` (Olomoucký kraj: Arriva's Irizar i6S and the Arriva Express Lion's Coach L, RETROBUS's Magelys PRO 12,8M and Evadys H 12M) and `IDZK` (Zlínský kraj: Z-Group's Evadys 13M, Tourismo RH and Setra S 415 GT-HD, BOBOSPED's Lion's Coach and Lion's Coach L, Tourliner and Jetliner C); STUDENT AGENCY's Sprinter Tourer is in `VZ-RegioJet-bus`. The Lion's Coach L and the Magelys PRO are one body for all paks (`regions.LionsCoachL`, `regions.MagelysPro`). `Van` draws factory vans in one paint. The family notes say where no photo was seen (Futura, Tourliner, Peugeot Expert) and which engine powers are assumed.
-- **Single buses of the Pardubický sheets** (`tools/busrender/pak_coaches.py`, listed and built by `idsjmk.py`, 2026-12-22): the Axer in the French Transisère paint, Setra S 415 H and S 416 GT-HD/2, a white Lion's Intercity LE 12 (all `VZ-IREDO`), and the RegioJet Setra S 531 DT in one metallic colour (`s531dt`) for REGABUS and Katev (`VZ-Praha`). The bus register was closed that evening, so some paints are by its words only; the family notes say which. When it opened again: the Setra S 417 UL of CAR-TOUR, the white Crossway LE LINE 12M with the grey skirt (`bilosediva`), and in `VZ-IDZK` the blue Lion's Coach L and the beige Jetliner C. Since 2026-12-28 also the Setra ComfortClass 500 (S 515 HD, S 516 HD/3, S 517 HD in `VZ-IREDO`) for TAD, P-transport and in plain white, after photographs.
+- **Single buses of the Pardubický sheets** (`tools/busrender/pak_coaches.py`, listed and built by `idsjmk.py`, 2026-12-22): the Axer in the French Transisère paint, Setra S 415 H and S 416 GT-HD/2, a white Lion's Intercity LE 12 (all `VZ-IREDO`), and the RegioJet Setra S 531 DT in one metallic colour (`s531dt`) for REGABUS and Katev (`VZ-Praha`). The bus register was closed that evening, so some paints are by its words only; the family notes say which. When it opened again: the Setra S 417 UL of CAR-TOUR, the white Crossway LE LINE 12M with the grey skirt (`bilosediva`), and in `VZ-IDZK` the blue Lion's Coach L and the beige Jetliner C. Since 2026-12-28 also the Setra ComfortClass 500 (S 515 HD, S 516 HD/3, S 517 HD in `VZ-IREDO`) for TAD, P-transport and in plain white, after photographs, and the Setra S 431 DT (`VZ-Praha`) in black and grey on the S 531 DT's body, by words only.
 - **ČD Bus** (`vehicle-bus/cd-bus/`, agency `CDBus` → `VZ-CDBus-bus.pak`, also built by `idsjmk.py`): its replacement services run in every kraj, so it has one pak instead of copies. `CdBus` is the VYDOS light-blue ribbon with ČDBus lettering, on the Irisbus Crossway LE 12M / 12,8M and the SOR C 12.
 - **Olomoucký kraj** (`vehicle-bus/idsok/`, `mhd-zabreh/`, one bus of `mhd-hranice/`; request of the Olomoucký timetable session, 2026-12-22): only the types and paints no other pak has. Most of the kraj's buses are plain white and use the existing white objects (owner's rule of 2026-11-02), even where that object sits in another kraj's pak. `Olympia` is the shopping centre's shuttle paint, with a film over the side windows that never lights up.
 - **FlixBus** (`vehicle-bus/flixbus/` → `VZ-FlixBus-bus.pak`): one pak for the brand, whichever partner runs the coach.
@@ -603,7 +603,7 @@ Every sprite has sun shadows (`core.sun_shadow`: a ray towards the pak128 sun fr
 - Na Knížecí, whose islands serve a lane either side, is one object with both kerbs (`core.mirrored`; ground-level solids with `ground = True` stay in the back image).
 - Every canopy ends over the platform (`bus.EDGE` 0.142), short of the bus lane.
 - On the near kerb (`-P`) the back walls of Skalka and Nádraží Veleslavín are only a low foot, because the full wall hid the bus (2026-12-22).
-- On the kerb in front of it stands the PID označník at the real sign's height (13.6 px in the model, 24.5 px drawn at the 1.8 stretch, near the native sign's 28 px). It is drawn in the colours of pak128.cs's `Zast._BUS_TSK_(novy_IS)` and must never run into a roof (owner, 2026-11-29).
+- Each stand has the short PID označník (see "Stop signs").
 - Each stand also has a bench and a bin, and the yellow V 11a zigzag spans the stand lane from the kerb to the centre line.
 
 `station-tram/` (`waytype=tram_track`) has `praha-barrandov/` (→ `VZ-StationsPraha-tram.pak`, `tools/stoprender/tram.py`): the Barrandov line's stops, each in its own colour, plus Vltavská.
@@ -621,6 +621,16 @@ Every sprite has sun shadows (`core.sun_shadow`: a ray towards the pak128 sun fr
   - The Bubny slab (`Bubny`), one object for every track. Its round skylights sit at real `c` 0.71, placed for the 1:1 slab at 31 px. Since the stretch, the glazed rooflight band is what shows the trains.
 - **Buildings** (`tools/buildingrender/stations_praha.py`): hl.n. as Clock + Wing + Hall + Wing in a row, Masarykovo, Smíchov, Bubny, Radotín, Vršovice, Dejvice.
 - **Left out**: the Rajská zahrada rail halt's footbridges span several tracks. Podbaba, Kačerov, Zličín and Ruzyně have standard shelters.
+
+### Stop signs (`tools/stoprender/signs.py`)
+
+The owner turned down three sets of rendered or half-toned signs and approved these on 2026-12-28 ("stops are much better!"); their model is the owner's own `CZR-Stops-ODIS`. Every stop and bus station has them.
+
+- **Drawn as letters, a letter a pixel**: `SIGNS[name] = Drawing(up, low, back, …)`, 24-31 px high, plates 6-8 px wide, flat colours from `INK`, no half tones. `gen_stops.py` slants the drawing by one row every two columns, so the plate stands across the road. The rows of a round sign (`disc`) stay upright, or it no longer looks round.
+- **At the head of the stop**, beside the front of the standing bus: `head(tile)`. The viewer sees the front of the timetable on the far side of an east-west road and the near side of a north-south one, elsewhere its plain back. A flag fixed to one side (`flag=True`) always points away from the road.
+- **In a model** a sign is a `Mark` among the solids: `signs.post` for a stop, `signs.stand` for a stand under a canopy, `signs.tram` for a tram platform (only on the tile with its head), `signs.signed(model, name)` for a station whose model has none. The mark is set on the finished picture behind what stands nearer to the viewer (`probe` in `core.render`).
+- **Under a canopy** the sign is short (20 px), so it never meets the roof. On the far kerb it stands at the road's edge, on the near kerb behind the platform, where the roof doesn't hide it.
+- Signs: `khk`, `pak`, `idpk` / `idpk1`, `pmdp`, `dszo`, `idzk`, `odis`, `dpo` / `dpo_old`, `pid` / `pid_tram`, `ids` / `ids_tram`, `dpmhk`, `hk`, `dpmp`, `dpmp_board`, `pillar1/2/4`, `flag_dark` / `flag_blue`, `hoop`, `arch`, `kyjov`, `olomouc`, `beroun`, and `plain` / `number` with a post in the station's colour (`_1=`). The photographs are named at each drawing.
 
 ### Uncovered platforms (owner, 2026-12-22)
 
@@ -723,6 +733,14 @@ Ostrava's tram stops (`station-tram/msk-zastavky/`, `VZ-StationsMSK-tram.pak`, `
 
 `group: StationsZLK` (in `VZ-StationsZLK-road.pak` with the bus stations), made on 2026-12-22 after 48 stops photographed on Wikimedia Commons. `tools/stoprender/zlk_road.py` uses `village(...)` of `iredo_road.py`: the IDZK sign (`Stop-IDZK-*`, blue square with the striped Z) alone or with nine shelters, four of them the IREDO ones; its own are the walled hut with a tiled roof, the flat-roofed house and the steel box in green, yellow and blue (`STEEL`, one line per colour). `Stop-DSZO-*` is the blue city post of Zlín and Otrokovice.
 
+### Kraj Vysočina (`station-road/vys-zastavky/`, `station-rail/vys-nadrazi/`)
+
+`group: StationsVYS`, begun on 2026-12-28 from the Vysočina timetable session's list (`stations.md` in its registers folder, 51 objects in order of need) and the photographs named in the models.
+
+- **Village and town stops** (`tools/stoprender/vys_road.py`, orders 1 and 2): the round VDV sign alone and with the ten shelters of `iredo_road.py` / `zlk_road.py`, the two-post town signs of Jihlava and Třebíč alone and with the flat glass shelter; `-L`, `-P`, `-BS`.
+- **Railway** (`tools/stoprender/vys.py`, `tools/buildingrender/stations_vys.py`): the blue butterfly roof of Havlíčkův Brod, Žďár nad Sázavou (paved) and Jihlava (slabs), Třebíč's platform, and `red_attic`, one house in six skins for seven stations (orders 6, 7, 15).
+- **Still to do**: the other orders, first Jihlava město (3-5), Havlíčkův Brod, Jihlava, Žďár (8-12).
+
 ### Everyday railway stations (`station-rail/bezne-stanice/`)
 
 In the general group `Stations` (`VZ-Stations-rail.pak`, with the narrow platforms), because they stand all over the country. Made on 2026-12-22 from the Hradec timetable session's list (`stations_regular_rail.md`, kinds 1-15 of about 150 stops looked at; kinds 16-18, seen once or twice, are left out). Models are in `tools/stoprender/regular.py` and `tools/buildingrender/stations_regular.py`.
@@ -813,7 +831,7 @@ The owner kept all four on 2026-12-02. Sheets are generated: `python tools/gen_b
 
 ## Footbridges (`bridge.yaml`)
 
-`bridge-road/lavky/` (`group: Footbridges` → `VZ-Footbridges-road.pak`) holds the footbridges (lávky) of Pardubice hl.n. and Skalice nad Svitavou, asked for and approved by the owner on 2026-12-28. Models are in `tools/stoprender/footbridge.py`; `python tools/gen_bridges.py bridge-road/lavky` draws the sheets.
+`bridge-road/lavky/` (`group: Footbridges` → `VZ-Footbridges-road.pak`) holds the footbridges (lávky) of Pardubice hl.n., Skalice nad Svitavou and Ostrava-Vítkovice (closed, blue steel and glass), asked for by the owner on 2026-12-28; the first two were approved from pictures. Models are in `tools/stoprender/footbridge.py`; `python tools/gen_bridges.py bridge-road/lavky` draws the sheets.
 
 - To the game a footbridge is a road bridge (`obj=bridge`) of any length. It runs from a free flat tile to a free flat tile over tracks and platforms; only the two end tiles must hold no stop.
 - A bridge from flat ground stands two levels up, 32 px, just over the drawn station roofs. A span's tile is drawn at that height, so its picture is modelled from the ground up and moved down 32 px (`DECK`), pillars included; the engine's own pillars are not used. One pillar stands on each tile's northern or western edge, the middle of an island platform.

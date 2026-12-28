@@ -11,13 +11,14 @@ from __future__ import annotations
 import numpy as np
 
 import bus
-from bus import EDGE, KERB, SIGN_C, every, setts
-from core import Solid, TW, ZW, sd_box, sd_capsule, sd_profile
+from bus import EDGE, SIGN_C, every, setts
+from core import Solid, TW, ZW, sd_profile
 from hkk import bar
-from iredo_road import GLASS, TUBE, box, inside, masonry, part, patch, plastered, timber, village
+from iredo_road import GLASS, box, inside, masonry, part, patch, plastered, timber, village
 from metro import ends, noisy, side
-from pak_road import INK, PAVE_Z, SIGNW, arched_shelter, nocut, road, square
+from pak_road import INK, PAVE_Z, SIGNW, arched_shelter, nocut
 from zlk_st import clear, number_post
+import signs
 
 FRAME_GREEN = (58, 122, 74)        # the frame of the timetable case and of the older shelters
 STEEL = (172, 178, 182)
@@ -27,33 +28,7 @@ def pl_post(tile, a=0.18, c=SIGN_C - 0.002):
     """PMDP: two light grey posts with everything on them, the blue square, the white plate with the stop's name over the fields of
     the lines (the night ones black), the timetable case in its green frame (photos Zastávka Doubravka 1 (Plzeň) 1; Zastávka Na
     Rychtářce (Plzeň) 1; Plzeň, Na Sudech, autobusová zastávka)"""
-    a0, a1 = ends(tile, 0.02)
-    if not a0 <= a - 0.03 <= a + 0.03 <= a1:
-        return []
-    hw = 0.029
-
-    def sign(ctx):
-        return square(ctx, np.tile(np.array(SIGNW, float), (ctx.z.size, 1)), a, 12.5, 1.5, hw)
-
-    def name(ctx):
-        s, z = ctx.a - a, ctx.z
-        out = np.tile(np.array((244, 244, 240), float), (z.size, 1))
-        out = np.where(((np.abs(z - 9.95) < 0.22) & (np.abs(s) < hw * 0.70) & (np.mod(ctx.a, 0.008) < 0.0055))[:, None], np.array(INK, float), out)
-        field = (np.abs(z - 9.0) < 0.34) & (np.mod(s + hw, hw / 2) > 0.003)
-        return np.where((field & (s > 0))[:, None], np.array(INK, float), out)
-
-    def case(ctx):
-        s, z = ctx.a - a, ctx.z
-        out = np.tile(np.array(FRAME_GREEN, float), (z.size, 1))
-        inner = (np.abs(s) < hw - 0.006) & (z > 4.5) & (z < 7.3)
-        out = np.where(inner[:, None], np.array((236, 238, 232), float), out)
-        out = np.where((inner & (np.mod(z, 0.9) < 0.3))[:, None], np.array((192, 196, 192), float), out)
-        return np.where((z > 7.6)[:, None], np.array((238, 240, 236), float), out)
-    S = [box(tile, (a - hw, c - 0.006, 11.0), (a + hw, c + 0.006, 14.0), mat=sign), box(tile, (a - hw, c - 0.006, 8.5), (a + hw, c + 0.006, 10.5), mat=name),
-         box(tile, (a - hw, c - 0.006, 4.0), (a + hw, c + 0.006, 8.1), mat=case)]
-    for s in (-1, 1):
-        S.append(box(tile, (a + s * 0.013 - 0.0035, c - 0.005, 0), (a + s * 0.013 + 0.0035, c + 0.004, 11.4), (188, 192, 194)))
-    return nocut(S)
+    return signs.post(tile, "pmdp")
 
 
 def _shelter(tile, frame, rz, sheet, thick, glass, bench, poster=False, roof_glass=0.0):
@@ -148,23 +123,12 @@ def idpk_head(tile, a, c, z):
 def idpk_legs(tile, a=0.18, c=SIGN_C):
     """The village sign of IDPK on two legs joined by a half circle, the disc filling the arch (photos Rokycany, Dvořákova, zastávka
     nem. rozc., sloupek (01); Brnířov, zastávka směr Klatovy; Bor, zastávka ZŠ 2)"""
-    a0, a1 = ends(tile, 0.02)
-    if not (a0 <= a - 0.055 and a + 0.055 <= a1):
-        return []
-    r_, zc = 0.050, 12.0
-    S = [box(tile, (a + s * r_ - 0.0045, c - 0.0045, 0), (a + s * r_ + 0.0045, c + 0.0045, zc), TUBE) for s in (-1, 1)]
-    pts = [(a - r_ * np.cos(t), zc + r_ * TW / ZW * np.sin(t)) for t in np.linspace(0, np.pi, 7)]
-    for (xa, za), (xb, zb) in zip(pts, pts[1:]):
-        S.append(Solid(lambda p, q=(xa, za, xb, zb): sd_capsule(p, (q[0], c, q[1]), (q[2], c, q[3]), 0.42), TUBE, **part(tile)))
-    return nocut(S + idpk_head(tile, a, c, zc))
+    return signs.post(tile, "idpk")
 
 
 def idpk_tube(tile, a=0.18, c=SIGN_C):
     """The same sign on one tube, as at rebuilt stops (photos Hrádek (RO), zastávka kult.dům; Zruč-Senec, zastávka U Drudíků)"""
-    a0, a1 = ends(tile, 0.02)
-    if not (a0 <= a - 0.045 and a + 0.045 <= a1):
-        return []
-    return nocut([box(tile, (a - 0.0045, c - 0.0055, 0), (a + 0.0045, c + 0.0035, 12.4), TUBE)] + idpk_head(tile, a, c, 12.4))
+    return signs.post(tile, "idpk1")
 
 
 def wing(tile):

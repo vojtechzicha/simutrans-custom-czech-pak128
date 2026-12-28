@@ -12,12 +12,13 @@ import numpy as np
 
 import bus
 from brno import v_canopy
-from bus import EDGE, KERB, SIGN_C, every, setts, stop_marking
+from bus import EDGE, KERB, SIGN_C, every, setts
 from core import Solid, TW, ZW, sd_box, sd_capsule, sd_cyl_z, sd_profile
 from metro import ends, noisy, side
-from pak_road import litter, nocut, pointed_roof, road, square, vz, wing
+from pak_road import litter, nocut, pointed_roof, road, vz, wing
 from rail import CAN_C, PLAT_Z, SODIUM, YELLOW, benches, edge_sign, open_platform, platform, stairs
 from rail import every as revery
+import signs
 
 WHITE = (240, 240, 238)
 
@@ -154,20 +155,7 @@ svoboda_open = open_platform(base=SV_BASE, tactile=False, line=YELLOW, post=SV_Z
 def hk_post(tile, head, band, a=0.18, c=SIGN_C, frame=(196, 200, 202)):
     """the tall flat steel frame of Hradec Králové: a coloured square with the white letter of the stand, a yellow
     strip, line numbers, a white timetable panel (photos SOR NS 18, July 2024; Terminál hromadné dopravy 05)"""
-    a0, a1 = ends(tile, 0.02)
-    if not a0 <= a <= a1:
-        return []
-
-    def mat(ctx):
-        out = np.tile(np.array((236, 234, 222), float), (ctx.z.size, 1))
-        out = np.where((ctx.z > 9.2)[:, None], np.array(band, float), out)
-        out = np.where((ctx.z > 10.6)[:, None], np.array(head, float), out)
-        letter = (np.abs(ctx.z - 12.2) < 0.95) & (np.abs(ctx.a - a) < 0.011) & ~((np.abs(ctx.z - 12.2) < 0.5) & (ctx.a > a) & (np.abs(ctx.z - 12.2) > 0.15))
-        out = np.where(letter[:, None], np.array(WHITE, float), out)
-        lines = (ctx.z < 9.0) & (ctx.z > 6.6) & (np.mod(ctx.z, 0.8) < 0.2)
-        return np.where(lines[:, None], out - 40, out)
-    return nocut([bar(tile, (a - 0.034, c - 0.004, 0.6), (a - 0.026, c + 0.006, 14.2), frame),
-                  bar(tile, (a - 0.027, c - 0.004, 3.4), (a + 0.027, c + 0.006, 13.8), WHITE, mat=mat)])
+    return signs.stand(tile, "hk", _1=head, _2=band)
 
 
 def wing_mast(tile, a, c, h, twin=True):
@@ -271,11 +259,7 @@ def trutnov_bus(tile):
 
 def _post(tile, a, col=(64, 68, 74), plate=(36, 92, 176), c=SIGN_C, z=11.0):
     """a slim stand post with a small square"""
-    a0, a1 = ends(tile, 0.02)
-    if not a0 <= a <= a1:
-        return []
-    return nocut([bar(tile, (a - 0.005, c - 0.005, 0), (a + 0.005, c + 0.005, z), col),
-                  bar(tile, (a - 0.022, c - 0.006, z - 3.0), (a + 0.022, c + 0.007, z), plate, mat=lambda ctx: square(ctx, np.tile(np.array(plate, float), (ctx.z.size, 1)), a, z - 1.5, 1.4, 0.022))])
+    return signs.stand(tile, "plain", _1=col)
 
 
 # ----------------------------------------------------------------- Jaroměř
@@ -410,3 +394,5 @@ MODELS = {
     "hkkr_hradec_terminal": hradec_terminal, "hkkr_hradec_square": hradec_square, "hkkr_trutnov": trutnov_bus, "hkkr_jaromer": jaromer_bus,
     "hkkr_nova_paka": nova_paka, "hkkr_svoboda": svoboda_bus, "hkkr_svoboda_arch": svoboda_arch,
 }
+for _k in ("hkkr_svoboda", "hkkr_svoboda_arch"):
+    MODELS[_k] = signs.signed(MODELS[_k], "khk")

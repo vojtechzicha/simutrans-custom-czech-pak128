@@ -26,6 +26,7 @@ import numpy as np
 import core
 from core import Solid, TW, mirrored, sd_box, sd_capsule, sd_cyl_z, sd_profile
 from metro import ends, hexrgb, noisy, side
+import signs as marks
 
 KERB = 0.165          # asphalt edge
 PLAT_Z = 2.0          # raised stand platform, px
@@ -102,35 +103,6 @@ EDGE = 0.142          # outer edge of every canopy: over the platform, short of 
 SIGN_C = 0.159        # the označník stands on the kerb, in front of the canopy (head clear of EDGE)
 
 
-def oznacnik(tile, a, c=SIGN_C):
-    """The PID bus stop sign (označník) in the colours of the pak128.cs one
-    (Zast._BUS_TSK_(novy_IS)): a red pole with white panels under the blue
-    square head with a white rim and the white bus. It stands on the kerb in
-    front of the canopy edge, 13.6 px (3.4 m) tall, the height of the real
-    sign, so it never runs into a roof."""
-    sp = side(tile)
-    ha, hc = 0.034, 0.013          # wider than the real sign, like the native one; head stays clear of EDGE
-
-    def pole(ctx):
-        z = ctx.z
-        out = np.tile(np.array(PID_RED, float), (z.size, 1))
-        white = ((z > 3.5) & (z < 5.5)) | ((z > 6.5) & (z < 9.2))
-        return np.where(white[:, None], np.array((240, 240, 238), float), out)
-    S = [Solid(lambda p: sd_box(p, (a - ha, c - hc, 0), (a + ha, c + hc, 10.4)), mat=pole, part=sp, snow=False)]
-
-    def head(ctx):
-        z = ctx.z
-        rim = (z < 10.9) | (z > 13.1)
-        out = np.where(rim[:, None], np.array((240, 240, 240), float), np.array(PID_BLUE, float))
-        bus = np.abs(z - 12.0) < 0.55
-        return np.where((bus & ~rim)[:, None], np.array((240, 240, 240), float), out)
-    S.append(Solid(lambda p: sd_box(p, (a - ha - 0.003, c - hc - 0.002, 10.4), (a + ha + 0.003, c + hc + 0.002, 13.6)),
-                   mat=head, part=sp, snow=False))
-    for s in S:
-        s.nocut = True          # never glazed (core.rooflights)
-    return S
-
-
 def furniture(tile, bench=(150, 104, 60), legs=(70, 72, 76)):
     """A bench and a PID bin under the canopy."""
     sp = side(tile)
@@ -148,11 +120,9 @@ def furniture(tile, bench=(150, 104, 60), legs=(70, 72, 76)):
 
 
 def signs(tile, c=SIGN_C):
-    """One označník per tile, near its start, inside the stop, plus the
+    """One short označník per tile at the head of the stand (signs.py), plus the
     stand's bench and bin."""
-    a0, a1 = ends(tile, 0.02)
-    out = oznacnik(tile, 0.2, c) if a0 <= 0.2 <= a1 else []
-    return out + furniture(tile)
+    return marks.stand(tile, "pid") + furniture(tile)
 
 
 # ----------------------------------------------------------------- Letňany

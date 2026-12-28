@@ -35,6 +35,7 @@ import rail
 from rail import CAN_C, PLAT_Z, SODIUM, every, open_platform
 import tram
 import bus
+import signs
 
 GREEN = hexrgb(0x24483A)           # Brno hl.n. steel
 ZID_BLUE = hexrgb(0x234A78)        # Židenice beams
@@ -122,23 +123,7 @@ def zidlochovice(tile):
 def ids_sign(tile, a=0.22, c=0.335):
     """The IDS JMK stop sign: a dark grey post, the blue square with the white
     vehicle and the white panel of line numbers under it"""
-    sp = side(tile)
-    a0, a1 = ends(tile, 0.04)
-    if not a0 <= a <= a1:
-        return []
-    ha, hc = 0.028, 0.012
-
-    def head(ctx):
-        z = ctx.z
-        out = np.tile(np.array(hexrgb(0x1D4FA3), float), (z.size, 1))
-        veh = (np.abs(z - 12.0) < 0.7) & (np.abs(ctx.a - a) < ha * 0.62)
-        out = np.where(veh[:, None], np.array((242, 242, 242), float), out)
-        return np.where((z < 10.2)[:, None], np.array((236, 236, 232), float), out)
-    S = [Solid(lambda p: sd_box(p, (a - 0.008, c - 0.006, tram.PLAT_Z), (a + 0.008, c + 0.006, 7.8)), (78, 82, 88), part=sp, snow=False),
-         Solid(lambda p: sd_box(p, (a - ha, c - hc, 7.8), (a + ha, c + hc, 13.4)), mat=head, part=sp, snow=False)]
-    for s in S:
-        s.nocut = True
-    return S
+    return signs.tram(tile, "ids_tram", 0.35, tram.PLAT_Z, short=True)
 
 
 def paved(tile, base, edge=(150, 78, 66), joint=0.035, plat_z=tram.PLAT_Z, c0=0.0):
@@ -252,7 +237,7 @@ def stranska_skala(tile):
                 return np.maximum(d, (z - rz(np.clip(y / TW, 0, 0.355)) / 0.866) * 0.6)
             S.append(Solid(gable, mat=lambda ctx: noisy(plaster, ctx, 16), part=sp))
     S.append(Solid(lambda p: sd_box(p, (max(a0, 0.2), 0.06, tram.PLAT_Z), (min(a1, 0.8), 0.10, tram.PLAT_Z + 2.0)), wood, part=sp))
-    return S
+    return S + ids_sign(tile)
 
 
 def vystaviste(tower):
@@ -308,35 +293,7 @@ B_EDGE = bus.EDGE                  # canopies end short of the bus
 def bus_sign(tile, a=0.2, c=bus.SIGN_C, yellow=False):
     """The stand sign on the kerb: the IDS JMK blue head, or Kyjov's yellow
     timetable box with the white number cube"""
-    sp = side(tile)
-    a0, a1 = ends(tile, 0.02)
-    if not a0 <= a <= a1:
-        return []
-    hc = 0.012
-    if yellow:
-        box, num = hexrgb(0xD89A20), (240, 240, 236)
-
-        def mat(ctx):
-            sheet = (ctx.z > 5.6) & (ctx.z < 8.8) & (np.abs(ctx.a - a) < 0.024)
-            return np.where(sheet[:, None], np.array((222, 222, 214), float), np.array(box, float))
-        S = [Solid(lambda p: sd_box(p, (a - 0.030, c - 0.004, 0), (a - 0.024, c + 0.004, 5.0)), box, part=sp, snow=False),
-             Solid(lambda p: sd_box(p, (a + 0.024, c - 0.004, 0), (a + 0.030, c + 0.004, 5.0)), box, part=sp, snow=False),
-             Solid(lambda p: sd_box(p, (a - 0.032, c - hc, 4.8), (a + 0.032, c + hc, 9.8)), mat=mat, part=sp, snow=False),
-             Solid(lambda p: sd_box(p, (a - 0.014, c - hc, 10.4), (a + 0.014, c + hc, 12.8)), num, part=sp, snow=False)]
-    else:
-        ha = 0.030
-
-        def head(ctx):
-            z = ctx.z
-            out = np.tile(np.array(hexrgb(0x1D4FA3), float), (z.size, 1))
-            veh = (np.abs(z - 11.8) < 0.65) & (np.abs(ctx.a - a) < ha * 0.62)
-            out = np.where(veh[:, None], np.array((242, 242, 242), float), out)
-            return np.where((z < 10.0)[:, None], np.array((236, 236, 232), float), out)
-        S = [Solid(lambda p: sd_box(p, (a - 0.008, c - 0.006, 0), (a + 0.008, c + 0.006, 7.4)), (78, 82, 88), part=sp, snow=False),
-             Solid(lambda p: sd_box(p, (a - ha, c - hc, 7.4), (a + ha, c + hc, 13.2)), mat=head, part=sp, snow=False)]
-    for s in S:
-        s.nocut = True
-    return S
+    return signs.stand(tile, "kyjov" if yellow else "ids")
 
 
 def zvonarka_side(tile, steel, soffit):
@@ -537,3 +494,5 @@ MODELS = {
     "jmk_znojmo_bus": znojmo_bus,
 }
 MODELS["jmk_zidlochovice"].island = True
+for _k in ("brno_zvonarka", "brno_zvonarka_1988"):
+    MODELS[_k] = signs.signed(MODELS[_k], "ids", both=True)

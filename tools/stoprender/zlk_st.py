@@ -16,9 +16,10 @@ from bus import EDGE, KERB, SIGN_C, every, setts, stop_marking
 from core import Solid, TW, sd_box, sd_capsule, sd_cyl_z, sd_profile
 from hkk import _post, bar
 from metro import ends, noisy, side
-from pak_road import SIGNW, nocut, road, vz, wing
+from pak_road import road, vz, wing
 from rail import CAN_C, PLAT_Z, SODIUM, YELLOW, benches, edge_sign, open_platform, platform, stairs
 from rail import every as revery
+import signs
 
 
 def island(model):
@@ -177,19 +178,10 @@ def clear(model, colour, panes=False):
 
 def number_post(tile, a, col, c=SIGN_C):
     """the stand number on a white box over a timetable"""
-    a0, a1 = ends(tile, 0.02)
-    if not a0 <= a <= a1:
-        return []
-
-    def mat(ctx):
-        out = np.tile(np.array((238, 238, 234), float), (ctx.z.size, 1))
-        dig = (np.abs(ctx.z - 11.4) < 0.9) & (np.abs(ctx.a - a) < 0.017) & (np.mod(ctx.a - a, 0.017) > 0.005)
-        return np.where(dig[:, None], np.array((40, 58, 120), float), out)
-    return nocut([bar(tile, (a - 0.006, c - 0.006, 0.6), (a + 0.006, c + 0.004, 13.0), col), bar(tile, (a - 0.026, c - 0.008, 10.0), (a + 0.026, c + 0.007, 13.0), SIGNW, mat=mat),
-                  bar(tile, (a - 0.018, c - 0.007, 4.4), (a + 0.018, c + 0.006, 8.4), (206, 206, 200))])
+    return signs.stand(tile, "number", _1=col)
 
 
-def v_bus(post, top, soffit, fascia, base, railing, bench, steel=None, lane=None, fz=1.8, doc=""):
+def v_bus(post, top, soffit, fascia, base, railing, bench, steel=None, lane=None, fz=1.8, doc="", sign="number"):
     def model(tile):
         sp, rz = side(tile), vz(12.8, 3.4)
         a0, a1 = ends(tile, 0.02)
@@ -211,7 +203,7 @@ def v_bus(post, top, soffit, fascia, base, railing, bench, steel=None, lane=None
                 S.append(bar(tile, (a0, 0.004, z - 0.3), (a1, 0.011, z + 0.3), railing))
             for a in every(tile, 1 / 6, 1 / 12):
                 S.append(bar(tile, (a - 0.004, 0.003, bus.PLAT_Z), (a + 0.004, 0.012, 5.8), railing))
-        return S + number_post(tile, 0.14, st) + bus.furniture(tile, bench=bench)
+        return S + signs.stand(tile, sign, _1=st) + bus.furniture(tile, bench=bench)
     model.__doc__ = doc
     return clear(model, top)
 

@@ -13,6 +13,7 @@ from core import Solid, TW, ZW, sd_box, sd_capsule, sd_cyl_z, sd_profile
 from hkk import bar
 from metro import ends, noisy, side
 from pak_road import both
+import signs
 from zlk_st import clear, number_post, v_bus
 
 ANTH, TIMBER = (62, 66, 72), (150, 108, 76)
@@ -169,4 +170,6 @@ def plana(tile):
 
 MODELS = {"plk_klatovy_oval": clear(klatovy_oval, (232, 234, 234)), "plk_klatovy_long": clear(klatovy_long, (232, 234, 234)), "plk_domazlice_bus": clear(domazlice, (126, 128, 130)), "plk_rokycany_bus": rokycany_bus,
           "plk_susice_bus": clear(susice, (96, 92, 92)), "plk_plana_bus": clear(plana, (70, 72, 76))}
+for _k in ("plk_domazlice_bus", "plk_susice_bus", "plk_plana_bus"):
+    MODELS[_k] = signs.signed(MODELS[_k], "idpk1")
 MODELS["plk_rokycany_bus_bs"] = both(MODELS["plk_rokycany_bus"])

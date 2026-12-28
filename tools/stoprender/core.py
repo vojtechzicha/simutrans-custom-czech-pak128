@@ -199,6 +199,9 @@ def mirrored(solids, part="front"):
     level that was back stays back."""
     out = []
     for s in solids:
+        if hasattr(s, "other_side"):                     # a stop sign (signs.Mark)
+            out.append(s.other_side(part))
+            continue
         m = Solid(s.fn, s.color, s.part if s.part == "back" and getattr(s, "ground", False) else part,
                   s.glass, s.mat, s.snow, s.lit, mirror=not s.mirror)
         out.append(m)
@@ -492,14 +495,19 @@ def rooflights(solids, tile, zmin=20.0, lo=0.26, hi=0.44, glass=0.6, min_area=0.
     return out
 
 
-def render(solids, tile, part, snow=False, seed=7, glaze=None):
+def render(solids, tile, part, snow=False, seed=7, glaze=None, probe=None):
     """One image of the given part ('back' | 'front'): (RGBA float, lit mask).
 
     back: the back solids alone. front: every solid takes part in occlusion;
     a pixel belongs to the front image when its first hit is a front solid.
     Through front glass the ray goes on; the next front surface adds its colour,
     a back surface ends the ray (what lies behind it, including the vehicle on
-    the tile, shows through the remaining alpha in the game)."""
+    the tile, shows through the remaining alpha in the game).
+
+    probe: a height per pixel of the picture (-1: none), for something set on it
+    afterwards. Then the result is (picture, colour, share) with what lies
+    nearer to the viewer than that height: its colour, already weighted, and the
+    share of light it lets through."""
     n1, n2 = noise(seed), noise(seed + 1)
     casters = [s for s in solids if not getattr(s, "ground", False)]
     if glaze is not None:
@@ -513,8 +521,17 @@ def render(solids, tile, part, snow=False, seed=7, glaze=None):
     covered = np.zeros(SX.size, bool)
     litpx = np.zeros(SX.size, bool)
     z_start = np.full(SX.size, ZMAX)
+    if probe is not None:
+        zp = np.repeat(np.repeat(probe, SS, 0), SS, 1).ravel()
+        pacc, ptrans, todo = np.zeros((SX.size, 3)), np.ones(SX.size), zp >= 0
     for layer in range(6):
         hit, z, sidx = march(scene, tile, active, z_start=z_start)
+        if probe is not None:
+            free = todo & active & ~(hit & (z > zp))          # nothing (more) stands before it
+            pacc[free], ptrans[free], todo = acc[free], trans[free], todo & ~free
+            if part == "front":
+                blind = todo & hit & ~np.array([s.part == "front" for s in scene], bool)[sidx]
+                ptrans[blind], todo = 0.0, todo & ~blind
         ii = np.nonzero(hit)[0]
         if ii.size == 0:
             break
@@ -543,7 +560,13 @@ def render(solids, tile, part, snow=False, seed=7, glaze=None):
     out = np.zeros((TILE * SS * TILE * SS, 4))
     out[:, :3] = rgb
     out[:, 3] = np.where(covered, opacity, 0)
-    return downsample(out, litpx)
+    if probe is None:
+        return downsample(out, litpx)
+    ptrans[todo] = 0.0
+
+    def mean(v):
+        return v.reshape(TILE, SS, TILE, SS, -1).mean(axis=(1, 3))
+    return downsample(out, litpx), mean(pacc), mean(ptrans)[..., 0]
 
 
 def downsample(out, litpx):

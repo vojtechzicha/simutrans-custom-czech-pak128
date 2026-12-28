@@ -1,0 +1,444 @@
+# The ordinary road stops of the Kraj Vysočina (tools/stoprender/vys_road.py), after the list of the Vysočina timetable
+# session of 28 December 2026 (stations.md, orders 1 and 2): the round VDV sign alone and with ten village shelters, the town
+# stops of Jihlava and Třebíč. -L is the far kerb (north or west of the road), -P the near one, -BS has the shelter on the
+# far kerb and the sign alone on the other.
+#
+# Sprites are generated: python tools/gen_stops.py station-road/vys-zastavky [--only SPRITE] [--preview DIR]
+
+group: StationsVYS
+stretch: 1.8
+
+preview_vehicle: {sheet: ../../vehicle-bus/vdv/setra_s_515_le/sprites/icom.png, row: 0, yoff: 0}
+
+objects:
+  - id: Stop-VDV-Sign-Verge-L
+    sprite: vdv_sign-verge-l
+    layouts: 8
+    generate: {model: vdv_verge, side: L}
+    name_en: "Village stop, Kraj Vysočina, sign in the verge, left side"
+    name_cs: "Zastávka na vsi, Kraj Vysočina, označník v trávě, vlevo"
+    card: {name: "Village stop, Kraj Vysočina", place: "Kraj Vysočina", Side: "Left side", Shelter: "Post only", Ground: "Verge"}
+    fields: {level: 1, enables_pax: 1, intro_year: 2020}
+
+  - id: Stop-VDV-Sign-Verge-P
+    sprite: vdv_sign-verge-p
+    layouts: 8
+    generate: {model: vdv_verge, side: P}
+    name_en: "Village stop, Kraj Vysočina, sign in the verge, right side"
+    name_cs: "Zastávka na vsi, Kraj Vysočina, označník v trávě, vpravo"
+    card: {name: "Village stop, Kraj Vysočina", place: "Kraj Vysočina", Side: "Right side", Shelter: "Post only", Ground: "Verge"}
+    fields: {level: 1, enables_pax: 1, intro_year: 2020}
+
+  - id: Stop-VDV-Sign-Verge-BS
+    sprite: vdv_sign-verge-bs
+    layouts: 8
+    generate: {model: vdv_verge_bs, side: L}
+    name_en: "Village stop, Kraj Vysočina, sign in the verge, both sides"
+    name_cs: "Zastávka na vsi, Kraj Vysočina, označník v trávě, obě strany"
+    card: {name: "Village stop, Kraj Vysočina", place: "Kraj Vysočina", Side: "Both sides", Shelter: "Post only", Ground: "Verge"}
+    fields: {level: 1, enables_pax: 1, intro_year: 2020}
+
+  - id: Stop-VDV-Sign-Paving-L
+    sprite: vdv_sign-paving-l
+    layouts: 8
+    generate: {model: vdv_paving, side: L}
+    name_en: "Village stop, Kraj Vysočina, sign on paving, left side"
+    name_cs: "Zastávka na vsi, Kraj Vysočina, označník na dlažbě, vlevo"
+    card: {name: "Village stop, Kraj Vysočina", place: "Kraj Vysočina", Side: "Left side", Shelter: "Post only", Ground: "Paving"}
+    fields: {level: 1, enables_pax: 1, intro_year: 2020}
+
+  - id: Stop-VDV-Sign-Paving-P
+    sprite: vdv_sign-paving-p
+    layouts: 8
+    generate: {model: vdv_paving, side: P}
+    name_en: "Village stop, Kraj Vysočina, sign on paving, right side"
+    name_cs: "Zastávka na vsi, Kraj Vysočina, označník na dlažbě, vpravo"
+    card: {name: "Village stop, Kraj Vysočina", place: "Kraj Vysočina", Side: "Right side", Shelter: "Post only", Ground: "Paving"}
+    fields: {level: 1, enables_pax: 1, intro_year: 2020}
+
+  - id: Stop-VDV-Sign-Paving-BS
+    sprite: vdv_sign-paving-bs
+    layouts: 8
+    generate: {model: vdv_paving_bs, side: L}
+    name_en: "Village stop, Kraj Vysočina, sign on paving, both sides"
+    name_cs: "Zastávka na vsi, Kraj Vysočina, označník na dlažbě, obě strany"
+    card: {name: "Village stop, Kraj Vysočina", place: "Kraj Vysočina", Side: "Both sides", Shelter: "Post only", Ground: "Paving"}
+    fields: {level: 1, enables_pax: 1, intro_year: 2020}
+
+  - id: Stop-VDV-NamePlate-L
+    sprite: vdv_nameplate-l
+    layouts: 8
+    generate: {model: vdv_nameplate, side: L}
+    name_en: "Village stop, Kraj Vysočina, shelter with an orange roof and a green name plate, left side"
+    name_cs: "Zastávka na vsi, Kraj Vysočina, přístřešek s oranžovou střechou a zelenou tabulí, vlevo"
+    card: {name: "Village stop, Kraj Vysočina", place: "Kraj Vysočina", Side: "Left side", Shelter: "Green name plate"}
+    fields: {level: 3, enables_pax: 1, intro_year: 2020}
+
+  - id: Stop-VDV-NamePlate-P
+    sprite: vdv_nameplate-p
+    layouts: 8
+    generate: {model: vdv_nameplate, side: P}
+    name_en: "Village stop, Kraj Vysočina, shelter with an orange roof and a green name plate, right side"
+    name_cs: "Zastávka na vsi, Kraj Vysočina, přístřešek s oranžovou střechou a zelenou tabulí, vpravo"
+    card: {name: "Village stop, Kraj Vysočina", place: "Kraj Vysočina", Side: "Right side", Shelter: "Green name plate"}
+    fields: {level: 3, enables_pax: 1, intro_year: 2020}
+
+  - id: Stop-VDV-NamePlate-BS
+    sprite: vdv_nameplate-bs
+    layouts: 8
+    generate: {model: vdv_nameplate_bs, side: L}
+    name_en: "Village stop, Kraj Vysočina, shelter with an orange roof and a green name plate, both sides"
+    name_cs: "Zastávka na vsi, Kraj Vysočina, přístřešek s oranžovou střechou a zelenou tabulí, obě strany"
+    card: {name: "Village stop, Kraj Vysočina", place: "Kraj Vysočina", Side: "Both sides", Shelter: "Green name plate"}
+    fields: {level: 3, enables_pax: 1, intro_year: 2020}
+
+  - id: Stop-VDV-Masonry-L
+    sprite: vdv_masonry-l
+    layouts: 8
+    generate: {model: vdv_masonry, side: L}
+    name_en: "Village stop, Kraj Vysočina, plastered waiting hut, left side"
+    name_cs: "Zastávka na vsi, Kraj Vysočina, zděná čekárna, vlevo"
+    card: {name: "Village stop, Kraj Vysočina", place: "Kraj Vysočina", Side: "Left side", Shelter: "Masonry hut"}
+    fields: {level: 3, enables_pax: 1, intro_year: 2020}
+
+  - id: Stop-VDV-Masonry-P
+    sprite: vdv_masonry-p
+    layouts: 8
+    generate: {model: vdv_masonry, side: P}
+    name_en: "Village stop, Kraj Vysočina, plastered waiting hut, right side"
+    name_cs: "Zastávka na vsi, Kraj Vysočina, zděná čekárna, vpravo"
+    card: {name: "Village stop, Kraj Vysočina", place: "Kraj Vysočina", Side: "Right side", Shelter: "Masonry hut"}
+    fields: {level: 3, enables_pax: 1, intro_year: 2020}
+
+  - id: Stop-VDV-Masonry-BS
+    sprite: vdv_masonry-bs
+    layouts: 8
+    generate: {model: vdv_masonry_bs, side: L}
+    name_en: "Village stop, Kraj Vysočina, plastered waiting hut, both sides"
+    name_cs: "Zastávka na vsi, Kraj Vysočina, zděná čekárna, obě strany"
+    card: {name: "Village stop, Kraj Vysočina", place: "Kraj Vysočina", Side: "Both sides", Shelter: "Masonry hut"}
+    fields: {level: 3, enables_pax: 1, intro_year: 2020}
+
+  - id: Stop-VDV-Glass-L
+    sprite: vdv_glass-l
+    layouts: 8
+    generate: {model: vdv_glass, side: L}
+    name_en: "Village stop, Kraj Vysočina, flat glass shelter, left side"
+    name_cs: "Zastávka na vsi, Kraj Vysočina, skleněný přístřešek s plochou střechou, vlevo"
+    card: {name: "Village stop, Kraj Vysočina", place: "Kraj Vysočina", Side: "Left side", Shelter: "Flat glass"}
+    fields: {level: 3, enables_pax: 1, intro_year: 2020}
+
+  - id: Stop-VDV-Glass-P
+    sprite: vdv_glass-p
+    layouts: 8
+    generate: {model: vdv_glass, side: P}
+    name_en: "Village stop, Kraj Vysočina, flat glass shelter, right side"
+    name_cs: "Zastávka na vsi, Kraj Vysočina, skleněný přístřešek s plochou střechou, vpravo"
+    card: {name: "Village stop, Kraj Vysočina", place: "Kraj Vysočina", Side: "Right side", Shelter: "Flat glass"}
+    fields: {level: 3, enables_pax: 1, intro_year: 2020}
+
+  - id: Stop-VDV-Glass-BS
+    sprite: vdv_glass-bs
+    layouts: 8
+    generate: {model: vdv_glass_bs, side: L}
+    name_en: "Village stop, Kraj Vysočina, flat glass shelter, both sides"
+    name_cs: "Zastávka na vsi, Kraj Vysočina, skleněný přístřešek s plochou střechou, obě strany"
+    card: {name: "Village stop, Kraj Vysočina", place: "Kraj Vysočina", Side: "Both sides", Shelter: "Flat glass"}
+    fields: {level: 3, enables_pax: 1, intro_year: 2020}
+
+  - id: Stop-VDV-Timber-L
+    sprite: vdv_timber-l
+    layouts: 8
+    generate: {model: vdv_timber, side: L}
+    name_en: "Village stop, Kraj Vysočina, timber cabin, left side"
+    name_cs: "Zastávka na vsi, Kraj Vysočina, dřevěná chatka, vlevo"
+    card: {name: "Village stop, Kraj Vysočina", place: "Kraj Vysočina", Side: "Left side", Shelter: "Timber cabin"}
+    fields: {level: 3, enables_pax: 1, intro_year: 2020}
+
+  - id: Stop-VDV-Timber-P
+    sprite: vdv_timber-p
+    layouts: 8
+    generate: {model: vdv_timber, side: P}
+    name_en: "Village stop, Kraj Vysočina, timber cabin, right side"
+    name_cs: "Zastávka na vsi, Kraj Vysočina, dřevěná chatka, vpravo"
+    card: {name: "Village stop, Kraj Vysočina", place: "Kraj Vysočina", Side: "Right side", Shelter: "Timber cabin"}
+    fields: {level: 3, enables_pax: 1, intro_year: 2020}
+
+  - id: Stop-VDV-Timber-BS
+    sprite: vdv_timber-bs
+    layouts: 8
+    generate: {model: vdv_timber_bs, side: L}
+    name_en: "Village stop, Kraj Vysočina, timber cabin, both sides"
+    name_cs: "Zastávka na vsi, Kraj Vysočina, dřevěná chatka, obě strany"
+    card: {name: "Village stop, Kraj Vysočina", place: "Kraj Vysočina", Side: "Both sides", Shelter: "Timber cabin"}
+    fields: {level: 3, enables_pax: 1, intro_year: 2020}
+
+  - id: Stop-VDV-Curved-L
+    sprite: vdv_curved-l
+    layouts: 8
+    generate: {model: vdv_curved, side: L}
+    name_en: "Village stop, Kraj Vysočina, red-brown shelter with a rounded roof, left side"
+    name_cs: "Zastávka na vsi, Kraj Vysočina, červenohnědý přístřešek se zaoblenou střechou, vlevo"
+    card: {name: "Village stop, Kraj Vysočina", place: "Kraj Vysočina", Side: "Left side", Shelter: "Rounded roof"}
+    fields: {level: 3, enables_pax: 1, intro_year: 2020}
+
+  - id: Stop-VDV-Curved-P
+    sprite: vdv_curved-p
+    layouts: 8
+    generate: {model: vdv_curved, side: P}
+    name_en: "Village stop, Kraj Vysočina, red-brown shelter with a rounded roof, right side"
+    name_cs: "Zastávka na vsi, Kraj Vysočina, červenohnědý přístřešek se zaoblenou střechou, vpravo"
+    card: {name: "Village stop, Kraj Vysočina", place: "Kraj Vysočina", Side: "Right side", Shelter: "Rounded roof"}
+    fields: {level: 3, enables_pax: 1, intro_year: 2020}
+
+  - id: Stop-VDV-Curved-BS
+    sprite: vdv_curved-bs
+    layouts: 8
+    generate: {model: vdv_curved_bs, side: L}
+    name_en: "Village stop, Kraj Vysočina, red-brown shelter with a rounded roof, both sides"
+    name_cs: "Zastávka na vsi, Kraj Vysočina, červenohnědý přístřešek se zaoblenou střechou, obě strany"
+    card: {name: "Village stop, Kraj Vysočina", place: "Kraj Vysočina", Side: "Both sides", Shelter: "Rounded roof"}
+    fields: {level: 3, enables_pax: 1, intro_year: 2020}
+
+  - id: Stop-VDV-Arched-L
+    sprite: vdv_arched-l
+    layouts: 8
+    generate: {model: vdv_arched, side: L}
+    name_en: "Village stop, Kraj Vysočina, glass shelter with two arches and a name board, left side"
+    name_cs: "Zastávka na vsi, Kraj Vysočina, skleněný přístřešek se dvěma oblouky a názvem, vlevo"
+    card: {name: "Village stop, Kraj Vysočina", place: "Kraj Vysočina", Side: "Left side", Shelter: "Two arches"}
+    fields: {level: 3, enables_pax: 1, intro_year: 2020}
+
+  - id: Stop-VDV-Arched-P
+    sprite: vdv_arched-p
+    layouts: 8
+    generate: {model: vdv_arched, side: P}
+    name_en: "Village stop, Kraj Vysočina, glass shelter with two arches and a name board, right side"
+    name_cs: "Zastávka na vsi, Kraj Vysočina, skleněný přístřešek se dvěma oblouky a názvem, vpravo"
+    card: {name: "Village stop, Kraj Vysočina", place: "Kraj Vysočina", Side: "Right side", Shelter: "Two arches"}
+    fields: {level: 3, enables_pax: 1, intro_year: 2020}
+
+  - id: Stop-VDV-Arched-BS
+    sprite: vdv_arched-bs
+    layouts: 8
+    generate: {model: vdv_arched_bs, side: L}
+    name_en: "Village stop, Kraj Vysočina, glass shelter with two arches and a name board, both sides"
+    name_cs: "Zastávka na vsi, Kraj Vysočina, skleněný přístřešek se dvěma oblouky a názvem, obě strany"
+    card: {name: "Village stop, Kraj Vysočina", place: "Kraj Vysočina", Side: "Both sides", Shelter: "Two arches"}
+    fields: {level: 3, enables_pax: 1, intro_year: 2020}
+
+  - id: Stop-VDV-Tilted-L
+    sprite: vdv_tilted-l
+    layouts: 8
+    generate: {model: vdv_tilted, side: L}
+    name_en: "Village stop, Kraj Vysočina, new shelter with a tilted roof, left side"
+    name_cs: "Zastávka na vsi, Kraj Vysočina, nový přístřešek se zvednutou střechou, vlevo"
+    card: {name: "Village stop, Kraj Vysočina", place: "Kraj Vysočina", Side: "Left side", Shelter: "Tilted roof"}
+    fields: {level: 3, enables_pax: 1, intro_year: 2020}
+
+  - id: Stop-VDV-Tilted-P
+    sprite: vdv_tilted-p
+    layouts: 8
+    generate: {model: vdv_tilted, side: P}
+    name_en: "Village stop, Kraj Vysočina, new shelter with a tilted roof, right side"
+    name_cs: "Zastávka na vsi, Kraj Vysočina, nový přístřešek se zvednutou střechou, vpravo"
+    card: {name: "Village stop, Kraj Vysočina", place: "Kraj Vysočina", Side: "Right side", Shelter: "Tilted roof"}
+    fields: {level: 3, enables_pax: 1, intro_year: 2020}
+
+  - id: Stop-VDV-Tilted-BS
+    sprite: vdv_tilted-bs
+    layouts: 8
+    generate: {model: vdv_tilted_bs, side: L}
+    name_en: "Village stop, Kraj Vysočina, new shelter with a tilted roof, both sides"
+    name_cs: "Zastávka na vsi, Kraj Vysočina, nový přístřešek se zvednutou střechou, obě strany"
+    card: {name: "Village stop, Kraj Vysočina", place: "Kraj Vysočina", Side: "Both sides", Shelter: "Tilted roof"}
+    fields: {level: 3, enables_pax: 1, intro_year: 2020}
+
+  - id: Stop-VDV-Leaning-L
+    sprite: vdv_leaning-l
+    layouts: 8
+    generate: {model: vdv_leaning, side: L}
+    name_en: "Village stop, Kraj Vysočina, dark timber hut with leaning walls, left side"
+    name_cs: "Zastávka na vsi, Kraj Vysočina, tmavá dřevěná bouda se šikmými stěnami, vlevo"
+    card: {name: "Village stop, Kraj Vysočina", place: "Kraj Vysočina", Side: "Left side", Shelter: "Leaning timber hut"}
+    fields: {level: 3, enables_pax: 1, intro_year: 2020}
+
+  - id: Stop-VDV-Leaning-P
+    sprite: vdv_leaning-p
+    layouts: 8
+    generate: {model: vdv_leaning, side: P}
+    name_en: "Village stop, Kraj Vysočina, dark timber hut with leaning walls, right side"
+    name_cs: "Zastávka na vsi, Kraj Vysočina, tmavá dřevěná bouda se šikmými stěnami, vpravo"
+    card: {name: "Village stop, Kraj Vysočina", place: "Kraj Vysočina", Side: "Right side", Shelter: "Leaning timber hut"}
+    fields: {level: 3, enables_pax: 1, intro_year: 2020}
+
+  - id: Stop-VDV-Leaning-BS
+    sprite: vdv_leaning-bs
+    layouts: 8
+    generate: {model: vdv_leaning_bs, side: L}
+    name_en: "Village stop, Kraj Vysočina, dark timber hut with leaning walls, both sides"
+    name_cs: "Zastávka na vsi, Kraj Vysočina, tmavá dřevěná bouda se šikmými stěnami, obě strany"
+    card: {name: "Village stop, Kraj Vysočina", place: "Kraj Vysočina", Side: "Both sides", Shelter: "Leaning timber hut"}
+    fields: {level: 3, enables_pax: 1, intro_year: 2020}
+
+  - id: Stop-VDV-Plastered-L
+    sprite: vdv_plastered-l
+    layouts: 8
+    generate: {model: vdv_plastered, side: L}
+    name_en: "Village stop, Kraj Vysočina, open plastered shelter, left side"
+    name_cs: "Zastávka na vsi, Kraj Vysočina, otevřený omítnutý přístřešek, vlevo"
+    card: {name: "Village stop, Kraj Vysočina", place: "Kraj Vysočina", Side: "Left side", Shelter: "Open plastered"}
+    fields: {level: 3, enables_pax: 1, intro_year: 2020}
+
+  - id: Stop-VDV-Plastered-P
+    sprite: vdv_plastered-p
+    layouts: 8
+    generate: {model: vdv_plastered, side: P}
+    name_en: "Village stop, Kraj Vysočina, open plastered shelter, right side"
+    name_cs: "Zastávka na vsi, Kraj Vysočina, otevřený omítnutý přístřešek, vpravo"
+    card: {name: "Village stop, Kraj Vysočina", place: "Kraj Vysočina", Side: "Right side", Shelter: "Open plastered"}
+    fields: {level: 3, enables_pax: 1, intro_year: 2020}
+
+  - id: Stop-VDV-Plastered-BS
+    sprite: vdv_plastered-bs
+    layouts: 8
+    generate: {model: vdv_plastered_bs, side: L}
+    name_en: "Village stop, Kraj Vysočina, open plastered shelter, both sides"
+    name_cs: "Zastávka na vsi, Kraj Vysočina, otevřený omítnutý přístřešek, obě strany"
+    card: {name: "Village stop, Kraj Vysočina", place: "Kraj Vysočina", Side: "Both sides", Shelter: "Open plastered"}
+    fields: {level: 3, enables_pax: 1, intro_year: 2020}
+
+  - id: Stop-VDV-Tiled-L
+    sprite: vdv_tiled-l
+    layouts: 8
+    generate: {model: vdv_tiled, side: L}
+    name_en: "Village stop, Kraj Vysočina, walled hut with a tiled roof, left side"
+    name_cs: "Zastávka na vsi, Kraj Vysočina, zděná čekárna s taškovou střechou, vlevo"
+    card: {name: "Village stop, Kraj Vysočina", place: "Kraj Vysočina", Side: "Left side", Shelter: "Tiled roof"}
+    fields: {level: 3, enables_pax: 1, intro_year: 1990}
+
+  - id: Stop-VDV-Tiled-P
+    sprite: vdv_tiled-p
+    layouts: 8
+    generate: {model: vdv_tiled, side: P}
+    name_en: "Village stop, Kraj Vysočina, walled hut with a tiled roof, right side"
+    name_cs: "Zastávka na vsi, Kraj Vysočina, zděná čekárna s taškovou střechou, vpravo"
+    card: {name: "Village stop, Kraj Vysočina", place: "Kraj Vysočina", Side: "Right side", Shelter: "Tiled roof"}
+    fields: {level: 3, enables_pax: 1, intro_year: 1990}
+
+  - id: Stop-VDV-Tiled-BS
+    sprite: vdv_tiled-bs
+    layouts: 8
+    generate: {model: vdv_tiled_bs, side: L}
+    name_en: "Village stop, Kraj Vysočina, walled hut with a tiled roof, both sides"
+    name_cs: "Zastávka na vsi, Kraj Vysočina, zděná čekárna s taškovou střechou, obě strany"
+    card: {name: "Village stop, Kraj Vysočina", place: "Kraj Vysočina", Side: "Both sides", Shelter: "Tiled roof"}
+    fields: {level: 3, enables_pax: 1, intro_year: 1990}
+
+  - id: Stop-Jihlava-Sign-L
+    sprite: jihlava_sign-l
+    layouts: 8
+    generate: {model: vys_jihlava, side: L}
+    name_en: "Town stop, Jihlava, the sign alone, left side"
+    name_cs: "Městská zastávka, Jihlava, samotný označník, vlevo"
+    card: {name: "Town stop, Jihlava", place: "Jihlava", Side: "Left side", Shelter: "Post only"}
+    fields: {level: 1, enables_pax: 1, intro_year: 2010}
+
+  - id: Stop-Jihlava-Sign-P
+    sprite: jihlava_sign-p
+    layouts: 8
+    generate: {model: vys_jihlava, side: P}
+    name_en: "Town stop, Jihlava, the sign alone, right side"
+    name_cs: "Městská zastávka, Jihlava, samotný označník, vpravo"
+    card: {name: "Town stop, Jihlava", place: "Jihlava", Side: "Right side", Shelter: "Post only"}
+    fields: {level: 1, enables_pax: 1, intro_year: 2010}
+
+  - id: Stop-Jihlava-Sign-BS
+    sprite: jihlava_sign-bs
+    layouts: 8
+    generate: {model: vys_jihlava_bs, side: L}
+    name_en: "Town stop, Jihlava, the sign alone, both sides"
+    name_cs: "Městská zastávka, Jihlava, samotný označník, obě strany"
+    card: {name: "Town stop, Jihlava", place: "Jihlava", Side: "Both sides", Shelter: "Post only"}
+    fields: {level: 1, enables_pax: 1, intro_year: 2010}
+
+  - id: Stop-Jihlava-Shelter-L
+    sprite: jihlava_shelter-l
+    layouts: 8
+    generate: {model: vys_jihlava_glass, side: L}
+    name_en: "Town stop, Jihlava, flat glass shelter, left side"
+    name_cs: "Městská zastávka, Jihlava, skleněný přístřešek s plochou střechou, vlevo"
+    card: {name: "Town stop, Jihlava", place: "Jihlava", Side: "Left side", Shelter: "Flat glass"}
+    fields: {level: 3, enables_pax: 1, intro_year: 2010}
+
+  - id: Stop-Jihlava-Shelter-P
+    sprite: jihlava_shelter-p
+    layouts: 8
+    generate: {model: vys_jihlava_glass, side: P}
+    name_en: "Town stop, Jihlava, flat glass shelter, right side"
+    name_cs: "Městská zastávka, Jihlava, skleněný přístřešek s plochou střechou, vpravo"
+    card: {name: "Town stop, Jihlava", place: "Jihlava", Side: "Right side", Shelter: "Flat glass"}
+    fields: {level: 3, enables_pax: 1, intro_year: 2010}
+
+  - id: Stop-Jihlava-Shelter-BS
+    sprite: jihlava_shelter-bs
+    layouts: 8
+    generate: {model: vys_jihlava_glass_bs, side: L}
+    name_en: "Town stop, Jihlava, flat glass shelter, both sides"
+    name_cs: "Městská zastávka, Jihlava, skleněný přístřešek s plochou střechou, obě strany"
+    card: {name: "Town stop, Jihlava", place: "Jihlava", Side: "Both sides", Shelter: "Flat glass"}
+    fields: {level: 3, enables_pax: 1, intro_year: 2010}
+
+  - id: Stop-Trebic-Sign-L
+    sprite: trebic_sign-l
+    layouts: 8
+    generate: {model: vys_trebic, side: L}
+    name_en: "Town stop, Třebíč, the sign alone, left side"
+    name_cs: "Městská zastávka, Třebíč, samotný označník, vlevo"
+    card: {name: "Town stop, Třebíč", place: "Třebíč", Side: "Left side", Shelter: "Post only"}
+    fields: {level: 1, enables_pax: 1, intro_year: 2010}
+
+  - id: Stop-Trebic-Sign-P
+    sprite: trebic_sign-p
+    layouts: 8
+    generate: {model: vys_trebic, side: P}
+    name_en: "Town stop, Třebíč, the sign alone, right side"
+    name_cs: "Městská zastávka, Třebíč, samotný označník, vpravo"
+    card: {name: "Town stop, Třebíč", place: "Třebíč", Side: "Right side", Shelter: "Post only"}
+    fields: {level: 1, enables_pax: 1, intro_year: 2010}
+
+  - id: Stop-Trebic-Sign-BS
+    sprite: trebic_sign-bs
+    layouts: 8
+    generate: {model: vys_trebic_bs, side: L}
+    name_en: "Town stop, Třebíč, the sign alone, both sides"
+    name_cs: "Městská zastávka, Třebíč, samotný označník, obě strany"
+    card: {name: "Town stop, Třebíč", place: "Třebíč", Side: "Both sides", Shelter: "Post only"}
+    fields: {level: 1, enables_pax: 1, intro_year: 2010}
+
+  - id: Stop-Trebic-Shelter-L
+    sprite: trebic_shelter-l
+    layouts: 8
+    generate: {model: vys_trebic_glass, side: L}
+    name_en: "Town stop, Třebíč, flat glass shelter, left side"
+    name_cs: "Městská zastávka, Třebíč, skleněný přístřešek s plochou střechou, vlevo"
+    card: {name: "Town stop, Třebíč", place: "Třebíč", Side: "Left side", Shelter: "Flat glass"}
+    fields: {level: 3, enables_pax: 1, intro_year: 2010}
+
+  - id: Stop-Trebic-Shelter-P
+    sprite: trebic_shelter-p
+    layouts: 8
+    generate: {model: vys_trebic_glass, side: P}
+    name_en: "Town stop, Třebíč, flat glass shelter, right side"
+    name_cs: "Městská zastávka, Třebíč, skleněný přístřešek s plochou střechou, vpravo"
+    card: {name: "Town stop, Třebíč", place: "Třebíč", Side: "Right side", Shelter: "Flat glass"}
+    fields: {level: 3, enables_pax: 1, intro_year: 2010}
+
+  - id: Stop-Trebic-Shelter-BS
+    sprite: trebic_shelter-bs
+    layouts: 8
+    generate: {model: vys_trebic_glass_bs, side: L}
+    name_en: "Town stop, Třebíč, flat glass shelter, both sides"
+    name_cs: "Městská zastávka, Třebíč, skleněný přístřešek s plochou střechou, obě strany"
+    card: {name: "Town stop, Třebíč", place: "Třebíč", Side: "Both sides", Shelter: "Flat glass"}
+    fields: {level: 3, enables_pax: 1, intro_year: 2010}

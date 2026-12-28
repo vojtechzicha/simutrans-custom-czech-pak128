@@ -42,7 +42,8 @@ display:
 # python tools/railrender/regiojet.py 650_2). Glass stays the lit special.
 # Rows: 0 = 650 (cab + pantograph, headlights), 1 = 651 (cab at the rear, tail
 # lights); car lengths 13 + 13 like the ČD family.
-# Only the complete unit is buildable.
+# Only complete units are buildable; two of them run coupled (line U3 on
+# workdays), so a 650 also follows a 651.
 
 vehicles:
   - id: "650"
@@ -52,7 +53,7 @@ vehicles:
     row: 0
     head: true
     tail: false
-    prev: []
+    prev: ["651"]
     next: ["651"]
     fields:
       cost: 3400000
@@ -80,7 +81,7 @@ vehicles:
     head: false
     tail: true
     prev: ["650"]
-    next: []
+    next: ["650"]
     fields:
       cost: 3400000
       payload: 71

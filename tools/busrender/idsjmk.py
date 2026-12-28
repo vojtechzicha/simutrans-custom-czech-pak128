@@ -1157,6 +1157,8 @@ LIVERY = {
     "plzenskykraj": ("plzenskykraj", "Plzeňský kraj", "Plzeňský kraj"),
     # pak_coaches.py
     "transisere": ("pc-transisere", "Transisère white-yellow-blue", "Transisère bílo-žluto-modrá"),
+    "cernametaliza": ("-", "black", "černá"),
+    "sedametaliza": ("-", "grey metallic", "šedá metalíza"),
     "tad": ("pc-tad", "white, TAD", "bílá, TAD"),
     "ptransportbila": ("pc-ptransport", "P-transport white-red-orange", "P-transport bílo-červeno-oranžová"),
     "girardotzelena": ("pc-girardot", "Girardot green", "Girardot zelená"),
@@ -1832,6 +1834,12 @@ FAMILIES = {
         "Praha - Brno - Rachiv), Katev 9AS 3218 and 9AT 3276 (000329 Plzeň - Praha - Brno - Chişinău). One\n"
         "metallic colour each by the register's words, no photo seen; the shades are assumptions.",
         role=COACH, rows={"vinovametaliza": PC.REGABUS, "fialovametaliza": PC.KATEV},
+        sprite="original box-model render (vojtechzicha): the RegioJet body of rj_busmodels.py without\nRegioJet's graphics (tools/busrender/pak_coaches.py)."),
+    "praha/setra_s431dt": fam(PRAHA, "Setra_S431DT", "Setra S 431 DT", "regiojet/setra_s531dt",
+        [("cernametaliza", "NOBLESS LINE"), ("sedametaliza", "DMD")],
+        "Setra S 431 DT double-decker (TopClass 400) on the long lines: NOBLESS LINE N0B LESS3, black (000050 Praha -\n"
+        "Plzeň - Bern), and DMD 00012, grey metallic (000211). No photograph seen; drawn on the S 531 DT's body.",
+        role=COACH, intro=2002, rows={"cernametaliza": PC.NOBLESS, "sedametaliza": PC.DMD},
         sprite="original box-model render (vojtechzicha): the RegioJet body of rj_busmodels.py without\nRegioJet's graphics (tools/busrender/pak_coaches.py)."),
     "idzk/lions_coach_l": fam(IDZK, "Lions_Coach_L", "MAN Lion's Coach L", "odis/lions_coach_l",
         [("bila", "BOBOSPED"), ("modra", "BOBOSPED")],

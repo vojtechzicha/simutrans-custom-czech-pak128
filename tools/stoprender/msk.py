@@ -12,7 +12,8 @@ from hkk import bar
 from metro import ends, noisy, side, wall_part
 from pak_road import both, nocut
 from rail import CAN_C, PLAT_Z, YELLOW, benches, edge_sign, open_platform, platform, stairs
-from zlk_st import clear, number_post, v_bus
+import signs
+from zlk_st import clear, v_bus
 
 # ----------------------------------------------------------------- platforms
 TR_BLUE = (36, 104, 176)
@@ -88,7 +89,7 @@ def _havirov(tile):
         return np.where(inner[:, None], np.array((214, 220, 222), float), np.array((44, 46, 48), float))
     if a0 <= 0.43 and 0.57 <= a1:
         S.append(bar(tile, (0.44, 0.052, 3.4), (0.56, 0.060, 8.6), None, mat=cases))
-    return S + number_post(tile, 0.24, (52, 54, 56)) + bus.furniture(tile, bench=(120, 92, 70))
+    return S + signs.stand(tile, "odis") + bus.furniture(tile, bench=(120, 92, 70))
 
 
 def havirov(tile):
@@ -131,7 +132,7 @@ def svinov_bus(tile):
         S.append(Solid(lambda p, a=a: sd_cyl_z(p, a, 0.066, 0.008, bus.PLAT_Z, 14.4), steel, part=sp, snow=False))
         for da, c in ((-0.05, 0.014), (0.05, 0.014), (-0.05, 0.126), (0.05, 0.126)):
             S.append(Solid(lambda p, a=a, da=da, c=c: sd_capsule(p, (a, 0.066, 11.2), (a + da, c, 14.2), 0.40), steel, part=sp, snow=False))
-    return S + number_post(tile, 0.40, (80, 84, 88)) + bus.furniture(tile, bench=(108, 112, 116))
+    return S + signs.stand(tile, "odis") + bus.furniture(tile, bench=(108, 112, 116))
 
 
 # ----------------------------------------------------------------- more platforms (parts 2 and 3 of the list)
@@ -291,7 +292,7 @@ def karvina_bus(tile):
 
 
 def _blue_v(railing, base):
-    return v_bus((34, 84, 172), (196, 194, 184), (214, 210, 196), (34, 84, 172), base, railing, (96, 78, 66), steel=(34, 84, 172),
+    return v_bus((34, 84, 172), (196, 194, 184), (214, 210, 196), (34, 84, 172), base, railing, (96, 78, 66), steel=(34, 84, 172), sign="odis",
                  doc="""Nový Jičín, Kopřivnice and Třinec: narrow islands, each under its own roof: square royal blue posts in one row with blue arms to both sides, a shallow V of ribbed sheet, at Nový Jičín
 with yellow tube railings (photos Nový Jičín, autobusové nádraží (1); Kopřivnice, autobusové nádraží (1))""")
 
@@ -471,6 +472,8 @@ MODELS.update({
     "msk_jablunkov_b": clear(_jablunkov((((60, 150, 80), "4"), ((40, 84, 180), "5"))), (196, 198, 198)), "msk_rymarov": clear(rymarov, (112, 120, 130)), "msk_tesin": clear(tesin_bus, (74, 78, 84)), "msk_hranecnik": clear(hranecnik, (222, 230, 228)),
     "msk_ostrava_band": clear(ostrava_band, (150, 150, 148)),
 })
+for _k in ("msk_bruntal", "msk_karvina", "msk_uan", "msk_krnov", "msk_jablunkov_a", "msk_jablunkov_b", "msk_rymarov", "msk_tesin", "msk_hranecnik", "msk_ostrava_band"):
+    MODELS[_k] = signs.signed(MODELS[_k], "odis")
 for _k in ("msk_blue_v", "msk_uan", "msk_blue_v_plain", "msk_tesin", "msk_havirov", "msk_ostrava_band"):
     MODELS[_k + "_bs"] = both(MODELS[_k])                                       # one road tile with a stand on each kerb
 for _k in ("msk_trinec", "msk_opava", "msk_frydek", "msk_opava_wing"):

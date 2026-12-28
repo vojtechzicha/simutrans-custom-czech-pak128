@@ -39,6 +39,7 @@ import gen_platforms as gp  # noqa: E402
 import core  # noqa: E402
 import metro  # noqa: E402
 import metro_ug  # noqa: E402
+import signs  # noqa: E402
 import bus  # noqa: E402
 import tram  # noqa: E402
 import rail  # noqa: E402
@@ -56,6 +57,8 @@ import plk_bus  # noqa: E402
 import plk_rail  # noqa: E402
 import plk_tram  # noqa: E402
 import zlk_road  # noqa: E402
+import vys_road  # noqa: E402
+import vys  # noqa: E402
 import msk_tram  # noqa: E402
 import msk  # noqa: E402
 import stc  # noqa: E402
@@ -71,9 +74,10 @@ import stations_msk  # noqa: E402
 import stations_plk  # noqa: E402
 import stations_stc  # noqa: E402
 import stations_praha  # noqa: E402
+import stations_vys  # noqa: E402
 
-MODELS = {**metro.MODELS, **metro_ug.MODELS, **bus.MODELS, **tram.MODELS, **rail.MODELS, **brno.MODELS, **olk.MODELS, **pak.MODELS, **pak_road.MODELS, **iredo_road.MODELS, **regular.MODELS, **low.MODELS, **hkk.MODELS, **zlk_st.MODELS, **stc.MODELS, **plk_road.MODELS, **plk_bus.MODELS, **zlk_road.MODELS, **msk_tram.MODELS, **msk.MODELS, **plk_rail.MODELS, **plk_tram.MODELS}
-BUILDINGS = {**stations.MODELS, **stations_olk.MODELS, **stations_pak.MODELS, **stations_regular.MODELS, **stations_hkk.MODELS, **stations_zlk.MODELS, **stations_stc.MODELS, **stations_praha.MODELS, **stations_msk.MODELS, **stations_plk.MODELS}
+MODELS = {**metro.MODELS, **metro_ug.MODELS, **bus.MODELS, **tram.MODELS, **rail.MODELS, **brno.MODELS, **olk.MODELS, **pak.MODELS, **pak_road.MODELS, **iredo_road.MODELS, **regular.MODELS, **low.MODELS, **hkk.MODELS, **zlk_st.MODELS, **stc.MODELS, **plk_road.MODELS, **plk_bus.MODELS, **zlk_road.MODELS, **vys_road.MODELS, **vys.MODELS, **msk_tram.MODELS, **msk.MODELS, **plk_rail.MODELS, **plk_tram.MODELS}
+BUILDINGS = {**stations.MODELS, **stations_olk.MODELS, **stations_pak.MODELS, **stations_regular.MODELS, **stations_hkk.MODELS, **stations_zlk.MODELS, **stations_stc.MODELS, **stations_praha.MODELS, **stations_msk.MODELS, **stations_plk.MODELS, **stations_vys.MODELS}
 TILE = core.TILE
 KEY = core.KEY
 
@@ -82,13 +86,33 @@ DRAFT = bool(os.environ.get("STOPRENDER_DRAFT"))   # summer only, coarser: for p
 SEASONS = (0,) if DRAFT else (0, 1)
 
 
+def layer(solids, t, part, snow, seed, glaze, marks):
+    """one picture of a stop, its signs set on it pixel by pixel behind what stands nearer to the viewer"""
+    marks = [m for m in marks if m.part == part]
+    if not marks:
+        res = core.render(solids, t, part, snow=snow, seed=seed, glaze=glaze)
+        return core.to_image(res) if res else None
+    H, C = signs.field(marks)
+    res = core.render(solids, t, part, snow=snow, seed=seed, glaze=glaze, probe=H)
+    if res is None:
+        img, over, share = Image.new("RGBA", (TILE, TILE), (*KEY, 0)), np.zeros((TILE, TILE, 3)), np.ones((TILE, TILE))
+    else:
+        img, over, share = core.to_image(res[0]), res[1], res[2]
+    a = np.array(img)
+    on = (H >= 0) & (share > 0.04)
+    rgb = np.where(share[..., None] > 0.97, C, over + share[..., None] * C)
+    a[on] = np.dstack([np.clip(np.rint(rgb), 0, 255), np.full((TILE, TILE), 255)]).astype(np.uint8)[on]
+    return Image.fromarray(a, "RGBA")
+
+
 def layer_images(model, layout, snow, params=None):
     t = core.Tile(layout)
     solids = model(t, **(params or {}))
     glaze = getattr(model, "rooflights", None)
-    back = core.render(solids, t, "back", snow=snow, seed=11 + layout, glaze=glaze)
-    front = core.render(solids, t, "front", snow=snow, seed=31 + layout, glaze=glaze)
-    back, front = (core.to_image(back) if back else None), (core.to_image(front) if front else None)
+    marks = [s for s in solids if isinstance(s, signs.Mark)]
+    solids = [s for s in solids if not isinstance(s, signs.Mark)]
+    back = layer(solids, t, "back", snow, 11 + layout, glaze, marks)
+    front = layer(solids, t, "front", snow, 31 + layout, glaze, marks)
     if getattr(model, "band", None):
         # the track crossing of the narrow platforms, under the platform or (band_over) on a flat path
         ground = np.array(gp.render_layer(layout, None, model.band, False, "ground", snow)[0])
