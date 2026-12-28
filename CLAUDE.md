@@ -655,7 +655,7 @@ A station whose every platform tile has a roof is wrong: real roofs end after a 
 - **Buildings** for 13 stations; the order of the pieces, seen from the street, is at the top of `station.yaml`.
 - **Everyday stops** (`tools/stoprender/pak_road.py`): the Pardubice city stop as shelter or sign, each also for both kerbs (`-BS`, model wrapped in `both`), panel post, black pillar, Třída Míru, Česká Třebová, the flag sign with a blue plate. `arched_shelter` is one drawing in several looks (frame, bays, poster case, name board).
 - **Terminals and bus stations**: Pardubice Terminál A, B and Univerzita (`pointed_roof`), Česká Třebová, Chrudim (two), Litomyšl, Hlinsko, Heřmanův Městec, Polička, Svitavy with the ICOM building. Česká Třebová and Heřmanův Městec differ by side; `-P` above and `-L` below make the whole island. A roof over the far kerb that rises towards the road shows only its edge, so keep its rise small.
-- **Left out**: the 290 m footbridge of Pardubice hl.n. and the roof of Přelouč's island platform (no photo seen); the bus stations of Králíky, Lanškroun, Moravská Třebová and Ústí nad Orlicí (no free photo).
+- The footbridge of Pardubice hl.n. is in `bridge-road/lavky/`. **Left out**: the roof of Přelouč's island platform (no photo seen); the bus stations of Králíky, Lanškroun, Moravská Třebová and Ústí nad Orlicí (no free photo).
 
 ### Královéhradecký kraj (`station-rail/hkk-nadrazi/`, `station-road/hkk-zastavky/`)
 
@@ -803,7 +803,7 @@ The owner kept all four on 2026-12-02. Sheets are generated: `python tools/gen_b
 
 ## Footbridges (`bridge.yaml`)
 
-`bridge-road/lavky/` (`group: Footbridges` → `VZ-Footbridges-road.pak`) holds the footbridges (lávky) of Pardubice hl.n. and Skalice nad Svitavou, asked for by the owner. `install: false` until they have seen them: the set is built into `dist/hold/` only. Models are in `tools/stoprender/footbridge.py`; `python tools/gen_bridges.py bridge-road/lavky` draws the sheets.
+`bridge-road/lavky/` (`group: Footbridges` → `VZ-Footbridges-road.pak`) holds the footbridges (lávky) of Pardubice hl.n. and Skalice nad Svitavou, asked for and approved by the owner on 2026-12-28. Models are in `tools/stoprender/footbridge.py`; `python tools/gen_bridges.py bridge-road/lavky` draws the sheets.
 
 - To the game a footbridge is a road bridge (`obj=bridge`) of any length. It runs from a free flat tile to a free flat tile over tracks and platforms; only the two end tiles must hold no stop.
 - A bridge from flat ground stands two levels up, 32 px, just over the drawn station roofs. A span's tile is drawn at that height, so its picture is modelled from the ground up and moved down 32 px (`DECK`), pillars included; the engine's own pillars are not used. One pillar stands on each tile's northern or western edge, the middle of an island platform.

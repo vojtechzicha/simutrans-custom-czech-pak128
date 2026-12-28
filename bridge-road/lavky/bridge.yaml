@@ -6,7 +6,6 @@
 # Sprites are generated: python tools/gen_bridges.py bridge-road/lavky [--only SPRITE]
 
 group: Footbridges
-install: false          # built into dist/hold/ only: the owner has not seen them yet
 defaults: {topspeed: 30, cost: 5000, maintenance: 0, max_length: 0}
 
 objects:
@@ -15,6 +14,7 @@ objects:
     generate: {model: pardubice}
     name_en: "Pardubice hl.n. footbridge, red with a round roof, lifts"
     name_cs: "Lávka Pardubice hl.n., červená s oblou střechou a výtahy"
+    card: {name: "Footbridge", Look: "Red, covered, with lifts"}
     fields: {intro_year: 2023}
 
   - id: Skalice
@@ -22,4 +22,5 @@ objects:
     generate: {model: skalice}
     name_en: "Skalice nad Svitavou footbridge, grey steel"
     name_cs: "Lávka Skalice nad Svitavou, šedá ocelová"
+    card: {name: "Footbridge", Look: "Grey steel, open"}
     fields: {intro_year: 1965}

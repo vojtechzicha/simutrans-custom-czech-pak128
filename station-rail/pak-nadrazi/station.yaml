@@ -13,7 +13,7 @@
 #   Letohrad               Main, Wing
 #   Chrudim                Wing, Hall, Wing
 # The others are one tile. The sides come from the photos: seen from the tracks the order is the
-# reverse. Not drawn: the 290 m footbridge of Pardubice hl.n. (it spans the whole station) and the roof
+# reverse. The footbridge of Pardubice hl.n. is in bridge-road/lavky. Not drawn: the roof
 # of Přelouč's island platform (no photo of it seen).
 #
 # Sprites are generated: python tools/gen_stops.py station-rail/pak-nadrazi
