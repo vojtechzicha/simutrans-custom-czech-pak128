@@ -380,9 +380,10 @@ Agency `IDPK` builds `VZ-IDPK-bus.pak` with the kraj's regional buses, all of AR
 Made on 2026-12-28 after the lists of the Ústecký and Vysočina timetable sessions and photographs named at each palette. It paints the bodies of `sor_town.py` and `solaris_town.py` and writes the yamls too (`--yaml`; `fam(like=…)` names the family whose figures are copied).
 
 - `MDTeplice` (`mdt`, yellow over blue: 30Tr, 32Tr, 33Tr, 28Tr), `DPUsti` (`dpmul`, white over red), `DPChomutov` (`dpchj`, white with a light blue band under a grey stripe), `DPJihlava` (`dpmj`, cream with a red band over a grey skirt), `MHDTrebic`, `MHDHavlickuvBrod`, `MHDZdar`.
+- The second half of the lists came the same day: `DPDecin` (`dpdc`, white with the red town arms), `MHDLitomerice` (white with a sandy skyline), Teplice's Citywide and NovoCiti, the DÚK SOR NS 18 and Urbino 15 LE, and the single buses of Vysočina in `VZ-VDV` and `VZ-MHDZdar`. Their bodies come from the other modules (`model(cls, livery)`), so `body` may also be a function returning the rows.
 - Trolleybuses with a traction battery are objects of their own (`27Tr_battery`, `32Tr_battery`, `TNS_12_battery`, `engine_type: battery`) where the town also has cars that need the wire. The Ústí `27Tr` is the Urbino III body, `27Tr_battery` the Urbino IV one.
 - The 28Tr is drawn on the Urbino 15 III body (`28tr`); the DPMP 28Tr is still TommPa9's sheet.
-- **Not seen on a photo**: the SOR NSG 12 / 18 of Chomutov (front assumed); most rears. The Ústí Urbino 18, the Chomutov Urbanways and the Citelis of Havlíčkův Brod were seen only under adverts and wear the town's paint.
+- **Not seen on a photo**: the SOR NSG 12 / 18 of Chomutov (front assumed), the DÚK SOR NS 18, the NovoCiti of Litoměřice, the Lion's Coach, the older buses of Žďár; most rears. The Ústí Urbino 18, the Chomutov Urbanways and the Citelis of Havlíčkův Brod were seen only under adverts and wear the town's paint. **Still without an object**: Děčín's green Lion's City 12E / 18E (no photo), its Conecto LF G, the Lion's Intercity 12 and the Volvo 9700 (no body).
 
 ### Královéhradecký kraj (`vehicle-bus/iredo/`, `vehicle-bus/mhd-<town>/`)
 

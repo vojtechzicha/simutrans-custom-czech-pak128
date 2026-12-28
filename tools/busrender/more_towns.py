@@ -1,5 +1,6 @@
-"""Town fleets of the Ústecký kraj (Ústí nad Labem, Teplice, Chomutov - Jirkov) and of Vysočina (Jihlava, Třebíč,
-Havlíčkův Brod, Žďár nad Sázavou) on the bodies of sor_town.py and solaris_town.py. The paints were read off photographs of
+"""Town fleets of the Ústecký kraj (Ústí nad Labem, Teplice, Chomutov - Jirkov, Děčín, Litoměřice) and of Vysočina (Jihlava,
+Třebíč, Havlíčkův Brod, Žďár nad Sázavou) on the bodies of sor_town.py and solaris_town.py, and the single regional buses of both
+krajs on the other box models. The paints were read off photographs of
 transphoto.org, busphoto.eu and Wikimedia Commons (28 December 2026; the numbers stand at each palette); the vehicles follow the
 lists of the Ústecký and the Vysočina timetable session.
 
@@ -13,10 +14,22 @@ import sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.dirname(os.path.dirname(HERE))
 sys.path.insert(0, HERE)
+import numpy as np                   # noqa: E402
 import dpmhk as H                    # noqa: E402
 import dpo_solaris as DS             # noqa: E402
 import odis_town as OT               # noqa: E402
+import idsjmk as J                   # noqa: E402
+import iredo_coachmodels as CM       # noqa: E402
+import iredo_models as IM            # noqa: E402
+import jmk_coaches as JC             # noqa: E402
+import odis as O                     # noqa: E402
+import praha_man as PM               # noqa: E402
+import regions as R                  # noqa: E402
 import solaris_town as SO            # noqa: E402
+import zlk as Z                      # noqa: E402
+from rj_buscommon import save_rows   # noqa: E402
+from rj_buses import row_for         # noqa: E402
+from rj_vrender import Sh            # noqa: E402
 import sor_town as ST                # noqa: E402
 
 WHITE, ROOFW, BLACK, SILVER, AMBER, LEDG = ST.WHITE, ST.ROOFW, ST.BLACK, ST.SILVER, ST.AMBER, ST.LEDG
@@ -136,11 +149,204 @@ ST.TOWNS.update({
                    rear=dict(bumper=(0xD7, 0x26, 0x1E), panel=(0xD7, 0x26, 0x1E), upper=(0xD7, 0x26, 0x1E))),
 })
 
+# ---------------------------------------------------------------------- the DÚK green, Teplice's buses
+# SOR NS 18 of DSÚK (zdopravy 267903 "in the DÚK colours", no photograph seen: green all over with the SOR's black front); Urbino 15
+# LE 371 (busphoto 699473)
+_G, _GR = R.DukZelena.body, R.DukZelena.roof
+ST.TOWNS.update({
+    "duk_ns": dict(body=_G, roof=_GR, lower=_G, disp=(0xEC, 0xEE, 0xE4),
+                   front=dict(bumper=_G, chin=_G, smile=_G, mask=BLACK, corner=SILVER, trim=_G), rear=dict(bumper=_G, panel=_G, upper=BLACK)),
+    "duk_sol": dict(body=_G, roof=_GR, lower=_G, cant=_G, ac_front=_GR, disp=AMBER, front=dict(bumper=_G, mask=_G, stripe=_G),
+                    rear=dict(bumper=_G, panel=_G, upper=_G, stripe=_G)),
+    "zd_nb": dict(body=WHITE, roof=ROOFW, lower=WHITE, cant=WHITE, disp=AMBER, front=dict(bumper=WHITE, chin=WHITE, mask=WHITE, trim=WHITE),
+                  rear=dict(bumper=WHITE, panel=WHITE, upper=WHITE)),
+    "zd_ebn": dict(body=WHITE, roof=ROOFW, lower=WHITE, disp=AMBER, front=dict(bumper=WHITE, chin=BLACK, mask=BLACK, trim=WHITE),
+                   rear=dict(bumper=WHITE, panel=WHITE, upper=BLACK)),
+})
+
+
+def model(cls, livery):
+    """the rows of an iredo_models.py body in a livery class"""
+    IM.LIVERIES[livery.slug] = livery
+    return lambda: [row_for(cls, livery.slug)]
+
+
+class TepliceBus(J.Paint):
+    """Scania Citywide II LF 304 (busphoto 656931): yellow over blue, the yellow band under the windscreen, yellow roof edge"""
+    slug = "tp-bus"
+    body, roof, ac, seam, bumper = TP_YEL, TP_ROOF, TP_ROOF, TP_BLUE, TP_BLUE
+    disp = led = IM.LED
+
+    def side(self, bus, x, k, right):
+        return TP_BLUE if k <= 2 else None
+
+    def front(self, bus, v, k):
+        return TP_BLUE if k <= 2 and not J.lamp_or_plate(bus, v, k) else None
+
+    def rear(self, bus, v, k):
+        return TP_BLUE if k <= 2 and not J.lamp_or_plate(bus, v, k) else None
+
+
+class TpCitywide(J.ScaniaCitywide2LF115):
+    """without the orchid of the Břeclav bus on the middle door"""
+    DISP = IM.LED
+
+    def door(self, x, k):
+        return super(J.ScaniaCitywide2LF115, self).door(x, k)
+
+
+class RTeplice(J.RZnojmo):
+    """NovoCiti Life 303 (busphoto 765029): the yellow roof, rear corner and line under the windows over the blue lower body"""
+    body, roof, pod = TP_YEL, TP_ROOF, TP_ROOF
+
+    def side(self, px):
+        if px.u > 0.95:
+            return TP_YEL if px.rk <= 1 else TP_BLUE
+        if px.rk < 1:
+            return TP_YEL if int(round(px.h * px.H)) == 0 else BLACK
+        return TP_YEL if px.rk == 1 else TP_BLUE
+
+    def front(self, px):
+        return TP_BLUE if px.h >= 0.80 else TP_YEL if px.h < 0.08 else None
+
+    def rear(self, px):
+        return TP_BLUE if px.h >= 0.80 else TP_YEL
+
+
+class Litomerice(J.Paint):
+    """the town's design on the Crossway LE 10,8M 5K4 0415 (busphoto 688514): white, a sandy skyline of the town along the lower
+    side, an ochre block behind the front door"""
+    slug = "litomericebila"
+    SAND, OCHRE, VIOLET = (0xD2, 0xC6, 0xB0), (0xC8, 0x98, 0x40), (0x5A, 0x50, 0xA4)
+    LINE = (1, 2, 1, 1, 3, 1, 2, 2, 1, 3, 1, 1, 2, 1)
+    disp = led = IM.LED
+
+    def side(self, bus, x, k, right):
+        if x < 1.45:
+            return None
+        if x < 2.0:
+            return self.OCHRE
+        return self.SAND if k <= self.LINE[int(x / 0.40) % len(self.LINE)] else None
+
+
+class LitCrossway(O.CrosswayFace2024, IM.CrosswayLECity108):
+    """Crossway LE CITY 10,8M with the front of 2024, the violet town sign over the windscreen"""
+
+    def front_face(self, v, av, k, d):
+        if k == self.R_TOP - 1 and 0.05 < v < 0.60:
+            return Sh(Litomerice.VIOLET)
+        return super().front_face(v, av, k, d)
+
+
+class RLitomerice(J.RZnojmo):
+    """the same design on the NovoCiti (1AE B318; no photograph seen)"""
+    body, roof = WHITE, ROOFW
+
+    def side(self, px):
+        if px.rk < 1:
+            return WHITE if int(round(px.h * px.H)) == 0 else BLACK
+        n = Litomerice.LINE[int(px.u * 24) % len(Litomerice.LINE)]
+        return Litomerice.OCHRE if 0.16 < px.u < 0.22 else Litomerice.SAND if px.rk > 4 - n else WHITE
+
+    def front(self, px):
+        return None
+
+    rear = front
+
+
+# ---------------------------------------------------------------------- Děčín: white, the red town arms behind the front door
+# (busphoto 267168 of the NL 273 838, 760746 of the NG 313 235, 931275 of the Dekstra 703)
+class DecinMan:
+    reds = []
+
+    def logos(self):
+        return []
+
+    def c(self, pal, face):
+        body = any(pal is p for p in (PM.GREY, PM.GREY_SK, PM.RED_A, PM.RED_A_SK, PM.AC_A))
+        return super().c(PM.WHITE if body else pal, face)
+
+    def lower_extra(self, face, u, h, pu, ph, right):
+        g = super().lower_extra(face, u, h, pu, ph, right)
+        if g is None and 1.62 <= u < 1.62 + pu and 0.80 <= h < 0.80 + ph * 1.5:
+            return (0xB4, 0x2A, 0x30)
+        return g
+
+
+class DecinNL(DecinMan, PM.OldGen):
+    def __init__(self, view, livery="A", variant=None):
+        super().__init__(view, livery, variant)
+        self.roof_parts = [dict(kind="fair", u0=1.80, u1=7.00, inset=0.22, h0=0.0, h1=0.42),
+                           dict(kind="ac", u0=7.60, u1=10.20, inset=0.30, h0=0.0, h1=0.20)]
+
+
+class DecinNG(DecinMan, PM.LionsCityG):
+    def __init__(self, view, livery="A", variant=None):
+        super().__init__(view, livery, variant)
+        a, b = self.roof_parts
+        self.roof_parts = [dict(a, kind="fair", inset=0.22, h1=0.42, u0=a["u0"] - 1.2), b]
+
+
+def decin_ng():
+    return [[np.array(t)[:, :, :3].copy() for t in x] for x in PM.build_artic_rows(DecinNG, "A", None)]
+
+
+def decin_dekstra():
+    return OT.repaint(OT.load_rows(OT.DEK_SRC), OT.z_comett, {"white": ((0xF2, 0xF2, 0xF0), (0xF6, 0xF6, 0xF4))}, [[7.0, 7.5, 8.0]],
+                      None, None, None, OT.disp(OT.LEDW))
+
+
+# ---------------------------------------------------------------------- single buses of Vysočina
+class AutoBey(J.Paint):
+    """AUTO-BEY 7E1 6284 "Express Vysočina" (autobey.cz/img/vozy/iveco-1.jpg as described by the Vysočina timetable session): white, the
+    black of the windows sweeping down behind the front door, a grey map with Vysočina in green, dark lettering over the rear axle, the black
+    front"""
+    slug = "expressvysocina"
+    GREY, GREEN, INK = (0xC2, 0xC6, 0xC8), (0x5A, 0xAE, 0x3C), (0x3A, 0x3E, 0x46)
+    disp = led = IM.LED
+
+    def side(self, bus, x, k, right):
+        top = bus.R_BAND0 - 1
+        band = bus.band_at(x)
+        if band:
+            top = band[0] - 1
+        if 1.30 <= x < 2.9 and k >= top - int((2.9 - x) / 0.42):
+            return BLACK
+        a = bus.axles[1]
+        if a - 1.0 <= x < a + 1.0 and k == top - 1:
+            return self.INK if int((x - a + 1.0) / bus.pw()) % 3 != 2 else None
+        m = 0.52 * bus.real_len
+        if m <= x < m + 1.8 and top - 2 <= k <= top - 1:
+            return self.GREEN if m + 0.7 <= x < m + 1.2 and k == top - 2 else self.GREY
+        return None
+
+    def front(self, bus, v, k):
+        if J.lamp_or_plate(bus, v, k) or k < 2:
+            return None
+        return BLACK
+
+
+class BlueMetallic(J.Paint):
+    """the plain blue metallic of the Lion's Coach 3AY 6081 (words of the list, no photograph seen)"""
+    slug = "modrametaliza"
+    body, roof, ac, seam = (0x2C, 0x52, 0x92), (0x3A, 0x62, 0xA4), (0x3A, 0x62, 0xA4), (0x20, 0x40, 0x78)
+
+
+class Whitebus(J.Bila):
+    slug = "ulv-bila"
+    disp = led = IM.LED
+
+
+# the SOR EBN 8 (photograph of 5E4 8103, busphoto 361278): 8 m, doors 1-2-0, two battery boxes
+EBN8 = ST.mk(H.EBN95, real_len=8.0, axles=[2.20, 5.90], doors=[(0.30, 1.40), (3.10, 4.35)], drv=(0.35, 1.40), sidedisp=(1.90, 3.00),
+             pods=[(1.20, 3.00, 0.28, 0.95, ST.FAIR), (5.20, 7.20, 0.28, 0.95, ST.FAIR)])
+
 # ---------------------------------------------------------------------- bodies the two modules lack
 # the Škoda 28Tr on the Urbino 15 III (photos above): the A/C unit over the cab, the traction fairing, the poles over the tandem
 SO.MODELS["28tr"] = DS.mk(DS.U15, kit=[dict(a=0.30, b=1.45, h=0.20, hw=0.70, kind="fair"),
                                        dict(a=2.60, b=8.60, h=0.46, hw=1.04, kind="fair", rf=0.45, rr=0.30)],
                           poles=(9.10, 0.30), polecol="26tr")
+SO.MODELS["u15le"] = DS.mk(DS.MODELS["u15"], doors=[(0.30, 1.20), (5.25, 6.55)], single=[0])
 # the A/C unit of the Ústí cars stands up over the front dome (photos of 412, 612, 202)
 UL_AC = dict(a=0.80, b=2.40, h=0.42, hw=0.72, kind="fair")
 SO.MODELS["28tr_ul"] = dict(SO.MODELS["28tr"], kit=[UL_AC] + SO.MODELS["28tr"]["kit"][1:])
@@ -151,10 +357,12 @@ M = H.MODELS
 WHITERED = ("white-red", "bílo-červená")
 
 
-def fam(folder, agency, town, type_, name, like, body, palette, livery, note, lens=None, role=None, engine=None):
-    """like: the family whose figures are copied; lens: the section lengths of a solaris_town.py body (None: a sor_town.py body)"""
+def fam(folder, agency, town, type_, name, like, body, palette, livery, note, lens=None, engine=None, copyright="vojtechzicha",
+        sprite=None, **over):
+    """like: the family whose figures are copied (over: single ones that differ, None drops one); body: a body of solaris_town.py
+    with its section lengths `lens`, a body of sor_town.py, or a function returning the rows (then sprite says how)"""
     return dict(folder=folder, agency=agency, town=town, type=type_, name=name, like=like, body=body, palette=palette, livery=livery,
-                note=note, lens=lens, role=role, engine=engine)
+                note=note, lens=lens, engine=engine, copyright=copyright, sprite=sprite, over=over)
 
 
 T_, B_ = "vehicle-trolleybus/", "vehicle-bus/"
@@ -168,7 +376,17 @@ CHL = ("dpchjbilomodra", "DPCHJ white-blue", "DPCHJ bílo-modrá")
 JIL = ("jihlavakremovocervena", "Jihlava cream-red", "Jihlava krémovo-červená")
 TRL = ("trebicbilocervena", "MHD Třebíč white-red", "MHD Třebíč bílo-červená")
 HBL = ("havlickuvbrodbilocervena", "MHD Havlíčkův Brod white-red", "MHD Havlíčkův Brod bílo-červená")
-BAT = ("partial trolleybus", "parciální trolejbus")
+DC = ("DPDecin", ("DP Děčín", "DP Děčín"))
+DU = ("DUK", ("DÚK", "DÚK"))
+VD = ("VDV", ("VDV", "VDV"))
+LT = ("MHDLitomerice", ("MHD Litoměřice", "MHD Litoměřice"))
+ZD = ("MHDZdar", ("MHD Žďár", "MHD Žďár"))
+DUL = ("dukzelena", "DÚK green", "DÚK zelená")
+DCL = ("decinbila", "DP Děčín white", "DP Děčín bílá")
+LTL = ("litomericebila", "MHD Litoměřice white with the town's skyline", "MHD Litoměřice bílá se siluetou města")
+WHL = ("bila", "white", "bílá")
+MAN = "class {} of tools/busrender/more_towns.py on the boxes of praha_man.py"
+BOX = "body {} painted by tools/busrender/more_towns.py"
 
 FAMILIES = [
     # ---- Teplice
@@ -254,6 +472,55 @@ FAMILIES = [
     fam(B_ + "mhd-zdar/urbanway_12m", "MHDZdar", ("MHD Žďár", "MHD Žďár"), "Urbanway_12M", "Iveco Urbanway 12M", B_ + "mdpo/urbanway_12m",
         ST.UW12, "zd_red", ("cervena", "red", "červená"),
         "Iveco Urbanway 12M of ZDAR on the town lines of Žďár nad Sázavou, two buses all in red (busphoto 616478)."),
+    # ---- the second half of both lists
+    fam(B_ + "duk/sor_ns_18", *DU, "SOR_NS_18", "SOR NS 18", B_ + "dp-most-litvinov/sor_ns_18", ST.MOST_NS18, "duk_ns", DUL,
+        "SOR NS 18 of Dopravní společnost Ústeckého kraje, three buses."),
+    fam(B_ + "duk/urbino_15_le", *DU, "Urbino_15_LE", "Solaris Urbino 15 LE", B_ + "pid/solaris_urbino_15_iii_le", "u15le", "duk_sol", DUL,
+        "Solaris Urbino 15 III LE of Dopravní společnost Ústeckého kraje, one bus (371).", lens=[10]),
+    fam(B_ + "mdt/citywide_ii_lf_11_5m_cng", *TP, "Citywide_II_LF_11_5M_CNG", "Scania Citywide II LF 11,5M CNG",
+        B_ + "idsjmk/citywide_ii_lf_11_5m_cng", model(TpCitywide, TepliceBus), None, TPL,
+        "Scania Citywide II LF 11,5M CNG of Městská doprava Teplice, five buses (304-308).",
+        sprite=BOX.format("ScaniaCitywide2LF115 of idsjmk.py")),
+    fam(B_ + "mdt/novociti_life", *TP, "NovoCiti_Life", "Isuzu NOVO Citi Life", B_ + "iredo/novociti_life",
+        lambda: J.novociti(RTeplice()), None, TPL, "Isuzu NOVO Citi Life of Městská doprava Teplice, 302, 303 and 315 (309 is white).",
+        copyright="VTPsim", sprite="the DPMP NovoCiti sheet repainted by tools/busrender/more_towns.py"),
+    fam(B_ + "mhd-litomerice/crossway_le_city_10_8m", *LT, "Crossway_LE_City_10_8M", "Iveco Crossway LE CITY 10,8M",
+        B_ + "mhd-zabreh/crossway_le_city_10_8m", model(LitCrossway, Litomerice), None, LTL,
+        "Iveco Crossway LE CITY 10,8M with the front of 2024, AKV bus on the town lines of Litoměřice, four buses\n"
+        "(5K4 0390, 0394, 0415, 6SM 7542).", sprite=BOX.format("LitCrossway")),
+    fam(B_ + "mhd-litomerice/novociti_life", *LT, "NovoCiti_Life", "Isuzu NOVO Citi Life", B_ + "iredo/novociti_life",
+        lambda: J.novociti(RLitomerice()), None, LTL,
+        "Isuzu NOVO Citi Life, AKV bus on the town lines of Litoměřice, one bus (1AE B318); no photograph was seen,\n"
+        "it wears the design of the Crossways.", copyright="VTPsim", sprite="the DPMP NovoCiti sheet repainted by tools/busrender/more_towns.py"),
+    fam(B_ + "dpdc/lions_city_nl273_cng", *DC, "Lions_City_NL273_CNG", "MAN NL 273 Lion's City CNG", B_ + "idzk/lions_city_nl273_cng",
+        Z.man_centred(DecinNL), None, DCL, "MAN NL 273 Lion's City CNG of DP města Děčína, 18 buses (833-850); many carry adverts.",
+        sprite=MAN.format("DecinNL")),
+    fam(B_ + "dpdc/lions_city_ng313_cng", *DC, "Lions_City_NG313_CNG", "MAN NG 313 Lion's City G CNG", B_ + "pid/lions_city_g",
+        decin_ng, None, DCL, "MAN NG 313 Lion's City G CNG of DP města Děčína, three buses (234-236).", sprite=MAN.format("DecinNG"),
+        smoke=None),
+    fam(B_ + "dpdc/dekstra_lf_38_cng", *DC, "Dekstra_LF_38_CNG", "Dekstra LF 38 CNG", B_ + "mhd-tabor/dekstra_lf_38_cng", decin_dekstra,
+        None, DCL, "Dekstra LF 38 CNG of DP města Děčína, five midibuses (703-707).", copyright="VTPsim",
+        sprite="the Tábor Dekstra LF 38 CNG sheet repainted by tools/busrender/more_towns.py"),
+    fam(B_ + "vdv/sor_cn_8_5", *VD, "SOR_CN_8_5", "SOR CN 8,5", B_ + "pid/sor_cn_8_5", model(type("VSorCN85", (IM.SorCN85,), {}), Whitebus),
+        None, WHL, "SOR CN 8,5 of DOREZA, one bus (7J2 8989).", sprite=BOX.format("SorCN85 of iredo_models.py")),
+    fam(B_ + "vdv/sor_icn_9_5", *VD, "SOR_ICN_9_5", "SOR ICN 9,5", B_ + "iredo/sor_icn_9_5",
+        model(type("VSorICN95", (CM.SorICN95,), {}), Whitebus), None, WHL, "SOR ICN 9,5 in plain white, one bus of Vysočina.",
+        sprite=BOX.format("SorICN95 of iredo_coachmodels.py")),
+    fam(B_ + "vdv/irisbus_crossway_le_10_8m", *VD, "Irisbus_Crossway_LE_10_8M", "Irisbus Crossway LE 10,8M",
+        B_ + "idol/irisbus_crossway_le_10_8m", model(type("VIrisbus108", (IM.IrisbusCrosswayLE108,), {}), Whitebus), None, WHL,
+        "Irisbus Crossway LE 10,8M in plain white, one bus of Vysočina.", sprite=BOX.format("IrisbusCrosswayLE108 of iredo_models.py")),
+    fam(B_ + "vdv/evadys_13m", *VD, "Evadys_13M", "Iveco Evadys 13M", B_ + "jikord/evadys_13m",
+        model(type("VEvadys13", (R.Evadys13,), {}), AutoBey), None, ("expressvysocina", "Express Vysočina · AUTO-BEY", "Express Vysočina · AUTO-BEY"),
+        "Iveco Evadys 13M of AUTO-BEY, two coaches (7E1 6284, ...).", sprite=BOX.format("Evadys13 of regions.py")),
+    fam(B_ + "vdv/lions_coach", *VD, "Lions_Coach", "MAN Lion's Coach", B_ + "idzk/lions_coach",
+        model(type("VLionsCoach", (JC.LionsCoach12,), {}), BlueMetallic), None, ("modrametaliza", "blue metallic", "modrá metalíza"),
+        "MAN RHC 444 Lion's Coach in plain blue metallic, one coach (3AY 6081).", sprite=BOX.format("LionsCoach12 of jmk_coaches.py")),
+    fam(B_ + "mhd-zdar/sor_bn_12", *ZD, "SOR_BN_12", "SOR BN 12", B_ + "dpp/sor_bn_12", model(type("VSorBN12", (IM.SorBN12,), {}), Whitebus),
+        None, WHL, "SOR BN 12 of ZDAR, one bus (5J1 9804); its paint of today is not known.", sprite=BOX.format("SorBN12 of iredo_models.py")),
+    fam(B_ + "mhd-zdar/sor_nbg_12", *ZD, "SOR_NBG_12", "SOR NBG 12", B_ + "dpmb/sor_nbg_12", ST.DPMB_NBG12, "zd_nb", WHL,
+        "SOR NBG 12 of ZDAR, one bus (4E8 8965); its paint of today is not known."),
+    fam(B_ + "mhd-zdar/sor_ebn_8", *ZD, "SOR_EBN_8", "SOR EBN 8", B_ + "dpmhk/sor_ebn_9_5", EBN8, "zd_ebn", WHL,
+        "SOR EBN 8, 8 m, doors 1-2-0: two buses of ZDAR on the town lines of Žďár nad Sázavou.", payload=53, length=6),
 ]
 
 
@@ -278,6 +545,8 @@ def vehicles(f):
         a = re.sub(r'next: \[.*?\]', f'next: ["{f["type"]}-B"]', a)
         b = re.sub(r'prev: \[.*?\]', f'prev: ["{f["type"]}-A"]', b)
         blk = "  - id:" + a + "  - id:" + b
+    for k, v in f["over"].items():
+        blk = re.sub(rf"\n +{k}: .*", "", blk) if v is None else re.sub(rf"(\n +{k}: ).*", rf"\g<1>{v}", blk)
     if f["engine"]:
         blk = re.sub(r"engine_type: \w+", "engine_type: " + f["engine"], blk)
     assert old and "loaded_row" not in blk, f["folder"]
@@ -287,6 +556,8 @@ def vehicles(f):
 def f_sections(f):
     if f["lens"]:
         return len(f["lens"])
+    if callable(f["body"]):
+        return 2 if "- id:" in open(os.path.join(REPO, f["like"], "family.yaml"), encoding="utf-8").read().split("next: [", 1)[-1] else 1
     return len(f["body"].get("cu") or [8])
 
 
@@ -294,13 +565,16 @@ def yaml_text(f):
     slug, en, cs = f["livery"]
     src = "tools/busrender/" + ("dpo_solaris.py" if f["lens"] else "dpmhk.py")
     note = ["# " + x for x in f["note"].split("\\n")]
+    like = f'# Figures as {f["like"]}.'
+    art = ([like, "# Sprite: " + f["sprite"] + "."] if f["sprite"] else
+           [like + " Sprite: original box-model render (vojtechzicha), the body of",
+            f"# {src} painted by tools/busrender/more_towns.py."])
     return "\n".join([
         f'agency: {f["agency"]}', f'type: "{f["type"]}"',
         "# Sprites carry their own lane placement, so no extra shift.", "image_offset: [0, 0]",
-        "# Windows light up at night only while passengers are aboard.", "windows_lit_when_loaded: true", "copyright: vojtechzicha", "",
+        "# Windows light up at night only while passengers are aboard.", "windows_lit_when_loaded: true", f"copyright: {f['copyright']}", "",
         "display:", f'  agency_en: "{f["town"][0]}"', f'  agency_cs: "{f["town"][1]}"', f'  family_en: "{f["name"]}"', f'  family_cs: "{f["name"]}"', "",
-        *note, f'# Figures as {f["like"]}. Sprite: original box-model render (vojtechzicha), the body of',
-        f"# {src} painted by tools/busrender/more_towns.py.", "# Generated by tools/busrender/more_towns.py --yaml.", "",
+        *note, *art, "# Generated by tools/busrender/more_towns.py --yaml.", "",
         "vehicles:", vehicles(f), "liveries:", f"  - color: {slug}", f'    name_en: "{en}"', f'    name_cs: "{cs}"']) + "\n"
 
 
@@ -313,8 +587,13 @@ def main(argv):
             continue
         d = os.path.join(REPO, *f["folder"].split("/"))
         os.makedirs(os.path.join(d, "sprites"), exist_ok=True)
-        rows = SO.build(f["body"], f["palette"], f["lens"]) if f["lens"] else ST.build(f["body"], f["palette"])
-        sheet = H.save_rows(rows, os.path.join(d, "sprites", f["livery"][0] + ".png"))
+        out = os.path.join(d, "sprites", f["livery"][0] + ".png")
+        if callable(f["body"]):
+            rows = f["body"]()
+            sheet = save_rows(rows, out)
+        else:
+            rows = SO.build(f["body"], f["palette"], f["lens"]) if f["lens"] else ST.build(f["body"], f["palette"])
+            sheet = H.save_rows(rows, out)
         if "--yaml" in argv:
             with open(os.path.join(d, "family.yaml"), "w", encoding="utf-8", newline="\n") as fh:
                 fh.write(yaml_text(f))
