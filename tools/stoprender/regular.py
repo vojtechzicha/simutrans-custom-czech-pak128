@@ -11,7 +11,7 @@ from __future__ import annotations
 import numpy as np
 
 from brno import v_canopy
-from core import Solid, TW, ZW, sd_box, sd_profile
+from core import Solid, TW, ZW, sd_box, sd_capsule, sd_profile
 from metro import ends, noisy, side
 from rail import EDGE, PLAT_Z, SIGN_BLUE, SODIUM, YELLOW, benches, every, lamps, name_board, platform_furniture
 
@@ -291,10 +291,99 @@ def anthracite(tile, z):
     return S + [box(tile, (a - 0.005, 0.025, z), (a + 0.005, 0.035, z + 9.2), col) for a in (0.785, 0.915)]
 
 
+def leaning_sheet(tile, z):
+    """The shelter of the line to Radnice: a grey steel frame whose back wall leans backwards while the front posts rake forwards, walls and roof of bare corrugated sheet, the roof rising to the track, the blue name board on
+    its front edge (Břasy, Dolní Stupno; atlasdrah.net 12142 in the list of the Plzeň timetable session)"""
+    b0, b1, c0, c1, col = 0.28, 0.72, 0.034, 0.118, (118, 124, 128)
+    if not fits(tile, b0 - 0.02, b1 + 0.02):
+        return []
+
+    def rz(c):
+        return z + 8.2 + 2.6 * np.clip((c + 0.004) / 0.160, 0, 1.1)
+
+    def sheet(ctx):
+        out = noisy((176, 180, 180), ctx, 7)
+        return np.where((np.mod(ctx.a, 0.016) < 0.006)[:, None], out - 26, out)
+
+    def back(p):
+        c = c0 - 0.0030 * (p[2] / ZW - z)
+        return np.maximum(np.abs(p[1] / TW - c) * TW - 0.45, sd_box(p, (b0, -0.03, z + 0.6), (b1, 0.10, z + 8.4)))
+    S = [Solid(back, mat=sheet, part=side(tile), snow=False), Solid(lambda p: sd_profile(p, b0 - 0.016, b1 + 0.016, -0.006, c1 + 0.044, rz, 0.8), mat=sheet, part=side(tile)), box(tile, (b0 + 0.03, c0 + 0.006, z + 1.9), (b1 - 0.03, c0 + 0.034, z + 2.6), (132, 98, 68))]
+    for a in (b0 + 0.004, 0.5, b1 - 0.004):
+        S += [Solid(lambda p, a=a: sd_capsule(p, (a, 0.076, z), (a, c1 + 0.030, z + 10.0), 0.6), col, part=side(tile), snow=False), Solid(lambda p, a=a: sd_capsule(p, (a, 0.076, z), (a, 0.012, z + 8.4), 0.6), col, part=side(tile), snow=False)]
+    return S + [sign(tile, 0.5, 0.110, c1 + 0.044, z + 10.6, z + 13.2)]
+
+
+def arched_sheet(tile, z):
+    """The long shelter of the line to Cheb: back and sides of light grey corrugated sheet laid flat between blue-grey posts, a field of glass here and there, a low arched translucent roof with blue-grey ribs, the name board on its
+    edge (Pňovany zastávka, Vochov; atlasdrah.net 12090)"""
+    b0, b1, c0, c1, col = 0.16, 0.84, 0.020, 0.136, (112, 132, 150)
+    if not fits(tile, b0 - 0.02, b1 + 0.02):
+        return []
+    cm = (c0 + c1) / 2
+
+    def rz(c):
+        return z + 8.4 + 2.0 * np.sqrt(np.clip(1 - ((np.asarray(c) - cm) / 0.082) ** 2, 0, 1))
+
+    def sheet(ctx):
+        out = np.where((np.mod(ctx.z - z, 0.7) < 0.26)[:, None], noisy((214, 216, 212), ctx, 5) - 26, noisy((214, 216, 212), ctx, 5))
+        return np.where(((np.abs(ctx.a - 0.5) < 0.085) & (ctx.z > z + 3.0) & (np.abs(ctx.n[:, 0]) < 0.6))[:, None], np.array((150, 172, 182), float), out)
+    roof = lambda ctx: np.where((np.mod(ctx.a - b0, 0.085) < 0.009)[:, None], np.array(col, float), noisy((214, 224, 224), ctx, 4))
+    S = [Solid(lambda p: sd_profile(p, b0 - 0.014, b1 + 0.014, cm - 0.078, cm + 0.078, rz, 0.6), mat=roof, part=side(tile), glass=0.15), box(tile, (b0, c0 - 0.003, z + 0.8), (b1, c0 + 0.003, z + 8.8), mat=sheet)]
+    for a in (b0, b1):
+        S.append(box(tile, (a - 0.003, c0, z + 0.8), (a + 0.003, c1 - 0.02, z + 8.8), mat=sheet))
+    for a in np.linspace(b0, b1, 5):
+        S += [box(tile, (a - 0.005, c0 - 0.007, z), (a + 0.005, c0 + 0.006, z + 9.2), col), box(tile, (a - 0.005, c1 - 0.005, z), (a + 0.005, c1 + 0.005, z + 9.2), col)]
+    return S + [box(tile, (b0 + 0.06, c0 + 0.014, z + 1.8), (b1 - 0.06, c0 + 0.040, z + 2.4), (150, 110, 74)), sign(tile, 0.5, 0.120, c1 + 0.014, z + 10.0, z + 12.4)]
+
+
+def red_tiles(tile, z):
+    """Železná Ruda-Alžbětín, the Czech platforms: glass on anthracite posts under a low red roof of sheet shaped like tiles (photo Železná Ruda-Alžbětín, česká nástupiště (říjen 2026))"""
+    b0, b1, c0, c1, col = 0.24, 0.76, 0.022, 0.128, (66, 72, 80)
+    if not fits(tile, b0 - 0.03, b1 + 0.03):
+        return []
+    cm = (c0 + c1) / 2
+
+    def rz(c):
+        return z + 11.8 - 2.4 * np.abs(np.asarray(c) - cm) / 0.08
+
+    def roof(ctx):
+        out = noisy((196, 58, 52), ctx, 9)
+        out = np.where(((np.mod(ctx.a, 0.022) < 0.007) | (np.mod(ctx.c, 0.020) < 0.004))[:, None], out - 24, out)
+        return np.where((ctx.n[:, 2] < 0.3)[:, None], np.array((130, 42, 42), float), out)
+    glass = (190, 208, 212)
+    S = [Solid(lambda p: sd_profile(p, b0 - 0.028, b1 + 0.028, cm - 0.084, cm + 0.084, rz, 0.9), mat=roof, part=side(tile)), box(tile, (b0, c0 - 0.002, z + 0.7), (b1, c0 + 0.002, z + 9.0), glass, glass=0.58)]
+    for a in (b0, b1):
+        S.append(box(tile, (a - 0.002, c0, z + 0.7), (a + 0.002, c1 - 0.02, z + 9.0), glass, glass=0.58))
+    for a in np.linspace(b0, b1, 4):
+        S.append(box(tile, (a - 0.007, c0 - 0.007, z), (a + 0.007, c0 + 0.007, z + 9.4), col))
+    for a in (b0, 0.5, b1):
+        S.append(box(tile, (a - 0.007, c1 - 0.007, z), (a + 0.007, c1 + 0.007, z + 9.4), col))
+    return S + [box(tile, (b0 + 0.05, c0 + 0.016, z + 1.8), (b1 - 0.05, c0 + 0.044, z + 2.4), (176, 124, 78))]
+
+
+def long_canopy(tile, z):
+    """The platform roof of the newest rebuilds: a long thin flat canopy of light grey steel on slim posts, glass walls on a concrete foot, running on from tile to tile (photo Pačejov, nádraží, 2024)"""
+    a0, a1 = ends(tile, 0.05)
+    col = (176, 182, 184)
+    top = lambda ctx: np.where((ctx.n[:, 2] > 0.5)[:, None], np.where((np.mod(ctx.a, 1 / 6) < 0.010)[:, None], np.array((150, 156, 158), float), noisy((204, 208, 206), ctx, 4)), np.array(col, float))
+    S = [box(tile, (a0, -0.006, z + 10.6), (a1, 0.170, z + 11.9), mat=top, snow=True), box(tile, (a0 + 0.01, 0.014, z), (a1 - 0.01, 0.034, z + 2.8), (186, 184, 178)), box(tile, (a0 + 0.01, 0.022, z + 2.8), (a1 - 0.01, 0.026, z + 10.6), (182, 202, 208), glass=0.60)]
+    for a in np.arange(1 / 12, 1.0, 1 / 6):
+        if a0 + 0.02 < a < a1 - 0.02:
+            S += [box(tile, (a - 0.005, 0.018, z), (a + 0.005, 0.030, z + 10.7), col), box(tile, (a - 0.004, 0.028, z + 9.8), (a + 0.004, 0.150, z + 10.7), col)]
+    if tile.end_a0 or tile.end_a1:
+        S.append(sign(tile, 0.5, 0.095, 0.172, z + 8.0, z + 10.4, col=(26, 40, 92)))
+    else:
+        S.append(box(tile, (0.34, 0.046, z + 1.8), (0.66, 0.074, z + 2.4), (150, 110, 74)))
+    return S
+
+
 SHELTERS = {"open": None, "precast_grey": precast("grey"), "precast_light": precast("light"),
             "glass_blue": glazed((66, 160, 216), (206, 224, 232), True), "glass_brown": glazed((70, 76, 86), (222, 166, 134), False),
             "masonry": masonry, "boards": hut("boards"), "sheet": hut("sheet"), "teal": teal_sheet, "blue_edge": blue_edge,
-            "steel_blue": lambda t, z: teal_sheet(t, z, (36, 84, 176)), "panel_yellow": panel_hut((238, 220, 156)), "panel_white": panel_hut((212, 214, 210)), "anthracite": anthracite}
+            "steel_blue": lambda t, z: teal_sheet(t, z, (36, 84, 176)), "panel_yellow": panel_hut((238, 220, 156)), "panel_white": panel_hut((212, 214, 210)), "anthracite": anthracite,
+            "leaning_sheet": leaning_sheet, "arched_sheet": arched_sheet, "red_tiles": red_tiles, "long_canopy": long_canopy}
+_ONE = {"leaning_sheet": "low", "arched_sheet": "console", "red_tiles": "ribbed", "long_canopy": "ribbed"}          # drawn on one slab only
 
 
 def stop(kind, shelter):
@@ -304,7 +393,8 @@ def stop(kind, shelter):
         S = slab(tile, kind)
         if kind == "console":
             S += fence(tile, (146, 138, 128), z)
-        S += lamps(tile, post, SODIUM, lamp, at=(0.12,)) if lamp == "cobra" else lamps(tile, post, kind=lamp, at=(0.12,))
+        if shelter != "long_canopy":
+            S += lamps(tile, post, SODIUM, lamp, at=(0.12,)) if lamp == "cobra" else lamps(tile, post, kind=lamp, at=(0.12,))
         if SHELTERS[shelter] is not None:
             return S + SHELTERS[shelter](tile, z)
         if tile.end_a0 or tile.end_a1:
@@ -333,7 +423,8 @@ def butterfly(kind, look):
 
 
 _NEW = ("steel_blue", "panel_yellow", "panel_white", "anthracite")
-COMBOS = ([("ribbed", s) for s in SHELTERS if s not in ("sheet", "teal") + _NEW[:3]] + [("console", s) for s in SHELTERS if s != "anthracite"]
-          + [("low", s) for s in ("open", "precast_grey", "precast_light", "masonry", "boards", "sheet", "teal", "glass_blue", "steel_blue", "panel_yellow", "panel_white")])
+COMBOS = ([("ribbed", s) for s in SHELTERS if s not in ("sheet", "teal") + _NEW[:3] and s not in _ONE] + [("console", s) for s in SHELTERS if s != "anthracite" and s not in _ONE]
+          + [("low", s) for s in ("open", "precast_grey", "precast_light", "masonry", "boards", "sheet", "teal", "glass_blue", "steel_blue", "panel_yellow", "panel_white")]
+          + [(k, s) for s, k in _ONE.items()])
 MODELS = {f"reg_{k}_{s}": stop(k, s) for k, s in COMBOS}
 MODELS.update({f"reg_{k}_roof_{c}": butterfly(k, c) for k in ("ribbed", "console") for c in BUTTERFLY})

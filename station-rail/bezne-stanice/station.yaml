@@ -813,3 +813,53 @@ objects:
     name_cs: "Venkovská nádražní budova, patrová, oranžovočervené cihly, štít ze šedých prken"
     card: {name: "Country station house", Shape: "Gable in the middle", Finish: "Orange-red brick"}
     fields: {type: extension, level: 6, enables_pax: 1, enables_post: 1, intro_year: 1885}
+
+  - id: House-Flat1970s-Pink
+    sprite: b_flat70_pink
+    layouts: 4
+    generate: {building: plk_flat_pink, stretch: 1.2}
+    name_en: "Country station house, flat box of the 1970s, pink"
+    name_cs: "Venkovská nádražní budova, kostka ze 70. let, růžová"
+    card: {name: "Country station house", Shape: "Flat box of the 1970s", Finish: "Pink"}
+    fields: {type: extension, level: 5, enables_pax: 1, enables_post: 1, intro_year: 1972}
+
+  - id: House-Flat1970s-Beige
+    sprite: b_flat70_beige
+    layouts: 4
+    generate: {building: plk_flat_beige, stretch: 1.2}
+    name_en: "Country station house, flat box of the 1970s, beige"
+    name_cs: "Venkovská nádražní budova, kostka ze 70. let, béžová"
+    card: {name: "Country station house", Shape: "Flat box of the 1970s", Finish: "Beige"}
+    fields: {type: extension, level: 5, enables_pax: 1, enables_post: 1, intro_year: 1972}
+
+  - id: Platform-Low-LeaningSheet
+    sprite: p_low_leaning_sheet
+    generate: {model: reg_low_leaning_sheet}
+    name_en: "Low platform, leaning shelter of corrugated sheet"
+    name_cs: "Nízké nástupiště, šikmý přístřešek z vlnitého plechu"
+    card: {name: "Country platform", Edge: "Low, gravel", Roof: "Leaning, corrugated sheet"}
+    fields: {level: 6, enables_pax: 1, intro_year: 1985}
+
+  - id: Platform-Console-ArchedSheet
+    sprite: p_console_arched_sheet
+    generate: {model: reg_console_arched_sheet}
+    name_en: "Raised platform (slabs on consoles), long shelter with an arched roof"
+    name_cs: "Zvýšené nástupiště (desky na konzolách), dlouhý přístřešek s oblou střechou"
+    card: {name: "Country platform", Edge: "Slabs on consoles", Roof: "Arched, corrugated sheet"}
+    fields: {level: 6, enables_pax: 1, intro_year: 2009}
+
+  - id: Platform-Ribbed-RedTiles
+    sprite: p_ribbed_red_tiles
+    generate: {model: reg_ribbed_red_tiles}
+    name_en: "Raised platform (light concrete), glass shelter with a red roof"
+    name_cs: "Zvýšené nástupiště (světlý beton), skleněný přístřešek s červenou střechou"
+    card: {name: "Country platform", Edge: "Ribbed concrete", Roof: "Red roof"}
+    fields: {level: 6, enables_pax: 1, intro_year: 2014}
+
+  - id: Platform-Ribbed-LongCanopy
+    sprite: p_ribbed_long_canopy
+    generate: {model: reg_ribbed_long_canopy}
+    name_en: "Raised platform (light concrete), long flat canopy with glass walls"
+    name_cs: "Zvýšené nástupiště (světlý beton), dlouhé ploché zastřešení se skly"
+    card: {name: "Country platform", Edge: "Ribbed concrete", Roof: "Long flat canopy"}
+    fields: {level: 6, enables_pax: 1, intro_year: 2020}

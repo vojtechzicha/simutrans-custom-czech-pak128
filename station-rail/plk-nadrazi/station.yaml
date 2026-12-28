@@ -396,3 +396,120 @@ objects:
     name_cs: "Výpravní budova Tachov"
     card: {name: "Tachov station building", place: "Plzeňský kraj"}
     fields: {type: extension, level: 8, enables_pax: 1, enables_post: 1, intro_year: 1895}
+
+  - id: Building-Blovice
+    sprite: b-blovice
+    layouts: 4
+    generate: {building: plk_blovice, stretch: 1.2}
+    name_en: "Blovice station building, yellow with dark red strips, two gabled blocks"
+    name_cs: "Výpravní budova Blovice, žlutá s tmavě červenými pásy, dva bloky se štíty"
+    card: {name: "Blovice station building", place: "Plzeňský kraj"}
+    fields: {type: extension, level: 6, enables_pax: 1, enables_post: 1, intro_year: 1868}
+
+  - id: Building-Holoubkov
+    sprite: b-holoubkov
+    layouts: 4
+    generate: {building: plk_holoubkov, stretch: 1.2}
+    name_en: "Holoubkov station building, yellow with white corners"
+    name_cs: "Výpravní budova Holoubkov, žlutá s bílými nárožími"
+    card: {name: "Holoubkov station building", place: "Plzeňský kraj"}
+    fields: {type: extension, level: 6, enables_pax: 1, enables_post: 1, intro_year: 1862}
+
+  - id: Building-Karizek
+    sprite: b-karizek
+    layouts: 4
+    generate: {building: plk_karizek, stretch: 1.2}
+    name_en: "Kařízek station building, light blue"
+    name_cs: "Výpravní budova Kařízek, světle modrá"
+    card: {name: "Kařízek station building", place: "Plzeňský kraj"}
+    fields: {type: extension, level: 6, enables_pax: 1, enables_post: 1, intro_year: 1862}
+
+  - id: Building-Pnovany
+    sprite: b-pnovany
+    layouts: 4
+    generate: {building: plk_pnovany, stretch: 1.2}
+    name_en: "Pňovany station building, brick and cream, veranda with a pavilion"
+    name_cs: "Výpravní budova Pňovany, cihly a krémová, veranda s pavilonem"
+    card: {name: "Pňovany station building", place: "Plzeňský kraj"}
+    fields: {type: extension, level: 6, enables_pax: 1, enables_post: 1, intro_year: 1901}
+
+  - id: Building-PlzenKrimice
+    sprite: b-krimice
+    layouts: 4
+    generate: {building: plk_krimice, stretch: 1.2}
+    name_en: "Plzeň-Křimice station building, villa in ochre and brown brick"
+    name_cs: "Výpravní budova Plzeň-Křimice, vila v okrové a hnědých cihlách"
+    card: {name: "Plzeň-Křimice station building", place: "Plzeňský kraj"}
+    fields: {type: extension, level: 6, enables_pax: 1, enables_post: 1, intro_year: 1910}
+
+  - id: Building-Blizejov
+    sprite: b-blizejov
+    layouts: 4
+    generate: {building: plk_blizejov, stretch: 1.2}
+    name_en: "Blížejov station building, lemon yellow, boarded gables"
+    name_cs: "Výpravní budova Blížejov, citronově žlutá, bedněné štíty"
+    card: {name: "Blížejov station building", place: "Plzeňský kraj"}
+    fields: {type: extension, level: 6, enables_pax: 1, enables_post: 1, intro_year: 1861}
+
+  - id: Building-HorniBriza
+    sprite: b-horni-briza
+    layouts: 4
+    generate: {building: plk_horni_briza, stretch: 1.2}
+    name_en: "Horní Bříza station building, brick upper floor, white stone frames"
+    name_cs: "Výpravní budova Horní Bříza, cihlové patro, bílé kamenné rámy"
+    card: {name: "Horní Bříza station building", place: "Plzeňský kraj"}
+    fields: {type: extension, level: 6, enables_pax: 1, enables_post: 1, intro_year: 1873}
+
+  - id: Building-Radnice
+    sprite: b-radnice
+    layouts: 4
+    generate: {building: plk_radnice, stretch: 1.2}
+    name_en: "Radnice station building, one broad gable, long canopy"
+    name_cs: "Výpravní budova Radnice, jeden široký štít, dlouhé zastřešení"
+    card: {name: "Radnice station building", place: "Plzeňský kraj"}
+    fields: {type: extension, level: 6, enables_pax: 1, enables_post: 1, intro_year: 1863}
+
+  - id: Building-Pacejov
+    sprite: b-pacejov
+    layouts: 4
+    generate: {building: plk_pacejov, stretch: 1.2}
+    name_en: "Pačejov station building, yellow, wine-red roofs"
+    name_cs: "Výpravní budova Pačejov, žlutá, vínové střechy"
+    card: {name: "Pačejov station building", place: "Plzeňský kraj"}
+    fields: {type: extension, level: 6, enables_pax: 1, enables_post: 1, intro_year: 1868}
+
+  - id: Building-Plasy-WaterTower
+    sprite: b-plasy-tower
+    layouts: 4
+    generate: {building: plk_plasy_tower, stretch: 1.2}
+    name_en: "Old water tower of Plasy, brick and dark boards"
+    name_cs: "Stará vodárna v Plasích, cihly a tmavé bednění"
+    card: {name: "Old railway water tower", place: "Plzeňský kraj"}
+    fields: {type: extension, level: 2, enables_pax: 1, enables_post: 1, intro_year: 1873}
+
+  - id: Building-Kozolupy
+    sprite: b-kozolupy
+    layouts: 4
+    generate: {building: plk_kozolupy, stretch: 1.2}
+    name_en: "Kozolupy station building, cream and ochre with flat pavilions"
+    name_cs: "Výpravní budova Kozolupy, krémová a okrová s plochými pavilony"
+    card: {name: "Kozolupy station building", place: "Plzeňský kraj"}
+    fields: {type: extension, level: 6, enables_pax: 1, enables_post: 1, intro_year: 1872}
+
+  - id: Building-Oselin
+    sprite: b-oselin
+    layouts: 4
+    generate: {building: plk_oselin, stretch: 1.2}
+    name_en: "Ošelín station building, long low house in coral red"
+    name_cs: "Výpravní budova Ošelín, dlouhý nízký dům v korálové"
+    card: {name: "Ošelín station building", place: "Plzeňský kraj"}
+    fields: {type: extension, level: 6, enables_pax: 1, enables_post: 1, intro_year: 2010}
+
+  - id: Building-Hamry
+    sprite: b-hamry
+    layouts: 4
+    generate: {building: plk_hamry, stretch: 1.2}
+    name_en: "Hamry-Hojsova Stráž station building, pink mountain villa with a turret"
+    name_cs: "Výpravní budova Hamry-Hojsova Stráž, růžová horská vila s věžičkou"
+    card: {name: "Hamry-Hojsova Stráž station building", place: "Plzeňský kraj"}
+    fields: {type: extension, level: 6, enables_pax: 1, enables_post: 1, intro_year: 1877}
