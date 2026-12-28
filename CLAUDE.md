@@ -14,11 +14,15 @@ python build.py <path>         # narrow to one agency-mode pak (family dir,
                                # target is always expanded to the full
                                # agency-mode group, never partial)
 python build.py --no-install   # skip the post-build install step
+python build.py --jobs 1       # one pak after another (default: side by side,
+                               # a full build takes about 10 s on the Mac)
 python build.py -y             # auto-confirm orphan deletion during install
 .\build.ps1                    # PowerShell wrapper, same args
 ```
 
 On every run the build also **auto-prunes** stale artifacts in `dist/`: any `dist/VZ-*.pak` or `dist/text/<lang>.VZ-*.tab` whose name no longer matches a current agency-mode group is deleted so `dist/` stays in sync with the source tree.
+
+makeobj writes each pak into `build/`, and only a finished one moves to `dist/`: makeobj crashed once halfway (2026-12-28, a read before the start of a file name in its `searchfolder.cc`), and the next narrower run would have installed the half pak it left in `dist/`.
 
 After a successful build, if `PAK_TARGET_DIR` is set in `.env` (or the process environment) and points to an existing directory, `build.py` syncs both layers into it: `dist/VZ-*.pak` → `PAK_TARGET_DIR/`, and `dist/text/<lang>.VZ-*.tab` → `PAK_TARGET_DIR/text/`. Tabs MUST live in the pak's `text/` subfolder and use a dot-separated language prefix (`cz.VZ-…tab`, not `cz_VZ-…tab`) — Simutrans's `translator::load_files_from_folder` only scans `text/*.tab` and only matches the dot form. Any VZ artifact in the target without a counterpart in `dist/` is an orphan and the user is prompted before it's deleted (`-y` auto-confirms); legacy tab filenames at the pak root from older build.py versions (`<lang>_VZ-*.tab`, `VZ-*.<lang>.tab`) are also swept up. If `PAK_TARGET_DIR` is unset, missing, or `--no-install` is passed, the install step is skipped.
 

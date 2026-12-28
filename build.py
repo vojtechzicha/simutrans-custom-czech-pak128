@@ -43,13 +43,16 @@ on startup (existing environment variables take precedence); see ``.env.example`
 from __future__ import annotations
 
 import argparse
+import contextlib
 import filecmp
+import io
 import os
 import re
 import shutil
 import subprocess
 import sys
 from collections import defaultdict
+from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
 
 import yaml
@@ -711,7 +714,11 @@ def build_pak(agency: str, mode: str, family_yamls: list[Path]) -> tuple[int, in
         # makeobj on Windows silently writes an empty pak when given absolute,
         # backslash, or trailing-slashless input dir paths. So: forward slashes,
         # relative to ROOT, and a trailing slash on the input directory.
-        rel_pak = pak.relative_to(ROOT).as_posix()
+        # The pak is written into build/ and moves to dist/ only when makeobj has
+        # finished: a crash leaves half a pak, and a later narrower run installs
+        # everything it finds in dist/.
+        part = BUILD / f"{pak_bn}.pak"
+        rel_pak = part.relative_to(ROOT).as_posix()
         rel_out = out_dir.relative_to(ROOT).as_posix() + "/"
         # makeobj writes objects in the order it finds the .dat files: sorted
         # (NTFS order) on Windows, unordered elsewhere (APFS: hash order). So
@@ -738,10 +745,20 @@ def build_pak(agency: str, mode: str, family_yamls: list[Path]) -> tuple[int, in
             print(result.stdout, file=sys.stderr)
         if result.stderr:
             print(result.stderr, file=sys.stderr)
+        part.unlink(missing_ok=True)
         return 0, ok + fail
 
+    os.replace(part, pak)
     print(f"  [ok]   {pak_bn} -> {pak.relative_to(ROOT)} ({ok} liveries){' (held: not installed)' if held else ''}")
     return ok, fail
+
+
+def build_group(job: tuple[str, str, list[Path]]) -> tuple[int, int, str, str]:
+    """build_pak in a worker process: its counts and what it printed"""
+    out, err = io.StringIO(), io.StringIO()
+    with contextlib.redirect_stdout(out), contextlib.redirect_stderr(err):
+        ok, fail = build_pak(*job)
+    return ok, fail, out.getvalue(), err.getvalue()
 
 
 def all_families() -> list[Path]:
@@ -1048,6 +1065,12 @@ def main() -> int:
         help="Skip copying built paks into PAK_TARGET_DIR even when it is set.",
     )
     parser.add_argument(
+        "--jobs",
+        type=int,
+        default=0,
+        help="Paks built at the same time (default: the processor cores less two).",
+    )
+    parser.add_argument(
         "-y", "--yes",
         action="store_true",
         help="Auto-confirm orphan deletion during the install step.",
@@ -1080,11 +1103,18 @@ def main() -> int:
         return 1
 
     total_ok = total_fail = 0
-    for (agency, mode), fys in sorted(target_groups.items()):
-        pak_bn = pak_basename_for(agency, mode)
+    jobs = [(agency, mode, fys) for (agency, mode), fys in sorted(target_groups.items())]
+    if len(jobs) == 1 or args.jobs == 1:
+        results = map(build_group, jobs)
+    else:
+        # every pak has its own build directory and files, so they can run side by side
+        pool = ProcessPoolExecutor(min(len(jobs), args.jobs or max(1, (os.cpu_count() or 2) - 2)))
+        results = pool.map(build_group, jobs)
+    for (agency, mode, fys), (ok, fail, out, err) in zip(jobs, results):
         family_list = ", ".join(sorted(fy.parent.name for fy in fys))
-        print(f"== {pak_bn} ({family_list}) ==")
-        ok, fail = build_pak(agency, mode, fys)
+        print(f"== {pak_basename_for(agency, mode)} ({family_list}) ==")
+        print(out, end="")
+        print(err, end="", file=sys.stderr, flush=True)
         total_ok += ok
         total_fail += fail
 

@@ -79,7 +79,7 @@ objects:
     name_en: "Ostrava-Svinov station building, the old ochre hall"
     name_cs: "Výpravní budova Ostrava-Svinov, stará okrová hala"
     card: {name: "Ostrava-Svinov station building", place: "Moravskoslezský kraj", Part: "Old hall"}
-    fields: {type: extension, level: 8, enables_pax: 1, intro_year: 1900}
+    fields: {type: extension, level: 8, enables_pax: 1, enables_post: 1, intro_year: 1900}
 
   - id: Building-Svinov-Glass
     sprite: b-svinov-glass
@@ -88,7 +88,7 @@ objects:
     name_en: "Ostrava-Svinov station building, the glass hall"
     name_cs: "Výpravní budova Ostrava-Svinov, skleněná hala"
     card: {name: "Ostrava-Svinov station building", place: "Moravskoslezský kraj", Part: "Glass hall"}
-    fields: {type: extension, level: 8, enables_pax: 1, intro_year: 2006}
+    fields: {type: extension, level: 8, enables_pax: 1, enables_post: 1, intro_year: 2006}
 
   - id: Building-Svinov-Brick
     sprite: b-svinov-brick
@@ -97,7 +97,7 @@ objects:
     name_en: "Ostrava-Svinov station building, the brick house"
     name_cs: "Výpravní budova Ostrava-Svinov, cihlový dům"
     card: {name: "Ostrava-Svinov station building", place: "Moravskoslezský kraj", Part: "Brick house"}
-    fields: {type: extension, level: 8, enables_pax: 1, intro_year: 1900}
+    fields: {type: extension, level: 8, enables_pax: 1, enables_post: 1, intro_year: 1900}
 
   - id: Building-FrydekMistek-Pavilion
     sprite: b-frydek-pavilion
@@ -106,7 +106,7 @@ objects:
     name_en: "Frýdek-Místek station building, pavilion"
     name_cs: "Výpravní budova Frýdek-Místek, křídlo se štítem"
     card: {name: "Frýdek-Místek station building", place: "Moravskoslezský kraj", Part: "Pavilion"}
-    fields: {type: extension, level: 8, enables_pax: 1, intro_year: 1900}
+    fields: {type: extension, level: 8, enables_pax: 1, enables_post: 1, intro_year: 1900}
 
   - id: Building-FrydekMistek-Middle
     sprite: b-frydek-middle
@@ -115,7 +115,7 @@ objects:
     name_en: "Frýdek-Místek station building, middle"
     name_cs: "Výpravní budova Frýdek-Místek, střed"
     card: {name: "Frýdek-Místek station building", place: "Moravskoslezský kraj", Part: "Middle"}
-    fields: {type: extension, level: 8, enables_pax: 1, intro_year: 1900}
+    fields: {type: extension, level: 8, enables_pax: 1, enables_post: 1, intro_year: 1900}
 
   - id: Building-FrydekMistek-Low
     sprite: b-frydek-low
@@ -124,7 +124,7 @@ objects:
     name_en: "Frýdek-Místek station building, low wing"
     name_cs: "Výpravní budova Frýdek-Místek, nízké křídlo"
     card: {name: "Frýdek-Místek station building", place: "Moravskoslezský kraj", Part: "Low wing"}
-    fields: {type: extension, level: 8, enables_pax: 1, intro_year: 1900}
+    fields: {type: extension, level: 8, enables_pax: 1, enables_post: 1, intro_year: 1900}
 
   - id: Building-OpavaVychod-Main
     sprite: b-opava-main
@@ -133,7 +133,7 @@ objects:
     name_en: "Opava východ station building, main part"
     name_cs: "Výpravní budova Opava východ, hlavní část"
     card: {name: "Opava východ station building", place: "Moravskoslezský kraj", Part: "Main part"}
-    fields: {type: extension, level: 8, enables_pax: 1, intro_year: 1900}
+    fields: {type: extension, level: 8, enables_pax: 1, enables_post: 1, intro_year: 1900}
 
   - id: Building-OpavaVychod-SideLeft
     sprite: b-opava-side-l
@@ -142,7 +142,7 @@ objects:
     name_en: "Opava východ station building, left side"
     name_cs: "Výpravní budova Opava východ, levá strana"
     card: {name: "Opava východ station building", place: "Moravskoslezský kraj", Part: "Left side"}
-    fields: {type: extension, level: 8, enables_pax: 1, intro_year: 1900}
+    fields: {type: extension, level: 8, enables_pax: 1, enables_post: 1, intro_year: 1900}
 
   - id: Building-OpavaVychod-SideRight
     sprite: b-opava-side-r
@@ -151,7 +151,7 @@ objects:
     name_en: "Opava východ station building, right side"
     name_cs: "Výpravní budova Opava východ, pravá strana"
     card: {name: "Opava východ station building", place: "Moravskoslezský kraj", Part: "Right side"}
-    fields: {type: extension, level: 8, enables_pax: 1, intro_year: 1900}
+    fields: {type: extension, level: 8, enables_pax: 1, enables_post: 1, intro_year: 1900}
 
   - id: Building-OpavaVychod-LowLeft
     sprite: b-opava-low-l
@@ -160,7 +160,7 @@ objects:
     name_en: "Opava východ station building, left low wing"
     name_cs: "Výpravní budova Opava východ, levé nízké křídlo"
     card: {name: "Opava východ station building", place: "Moravskoslezský kraj", Part: "Left low wing"}
-    fields: {type: extension, level: 8, enables_pax: 1, intro_year: 1900}
+    fields: {type: extension, level: 8, enables_pax: 1, enables_post: 1, intro_year: 1900}
 
   - id: Building-OpavaVychod-LowRight
     sprite: b-opava-low-r
@@ -169,7 +169,7 @@ objects:
     name_en: "Opava východ station building, right low wing"
     name_cs: "Výpravní budova Opava východ, pravé nízké křídlo"
     card: {name: "Opava východ station building", place: "Moravskoslezský kraj", Part: "Right low wing"}
-    fields: {type: extension, level: 8, enables_pax: 1, intro_year: 1900}
+    fields: {type: extension, level: 8, enables_pax: 1, enables_post: 1, intro_year: 1900}
 
   - id: Building-OstravaStred-House
     sprite: b-stred-house
@@ -178,7 +178,7 @@ objects:
     name_en: "Ostrava střed station building, the house"
     name_cs: "Výpravní budova Ostrava střed, dům"
     card: {name: "Ostrava střed station building", place: "Moravskoslezský kraj", Part: "House"}
-    fields: {type: extension, level: 8, enables_pax: 1, intro_year: 1900}
+    fields: {type: extension, level: 8, enables_pax: 1, enables_post: 1, intro_year: 1900}
 
   - id: Building-OstravaStred-Wing
     sprite: b-stred-wing
@@ -187,4 +187,4 @@ objects:
     name_en: "Ostrava střed station building, wing"
     name_cs: "Výpravní budova Ostrava střed, křídlo"
     card: {name: "Ostrava střed station building", place: "Moravskoslezský kraj", Part: "Wing"}
-    fields: {type: extension, level: 8, enables_pax: 1, intro_year: 1900}
+    fields: {type: extension, level: 8, enables_pax: 1, enables_post: 1, intro_year: 1900}

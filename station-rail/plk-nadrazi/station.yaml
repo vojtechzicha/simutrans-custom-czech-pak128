@@ -114,7 +114,7 @@ objects:
     name_en: "Plzeň hl.n. station building, the dome"
     name_cs: "Výpravní budova Plzeň hl.n., kupole"
     card: {name: "Plzeň hl.n. station building", place: "Plzeňský kraj", Part: "Dome"}
-    fields: {type: extension, level: 12, enables_pax: 1, intro_year: 1907}
+    fields: {type: extension, level: 12, enables_pax: 1, enables_post: 1, intro_year: 1907}
 
   - id: Building-Plzen-Tower
     sprite: b-plzen-tower
@@ -123,7 +123,7 @@ objects:
     name_en: "Plzeň hl.n. station building, corner tower"
     name_cs: "Výpravní budova Plzeň hl.n., nárožní věž"
     card: {name: "Plzeň hl.n. station building", place: "Plzeňský kraj", Part: "Tower"}
-    fields: {type: extension, level: 8, enables_pax: 1, intro_year: 1907}
+    fields: {type: extension, level: 8, enables_pax: 1, enables_post: 1, intro_year: 1907}
 
   - id: Building-Klatovy-Hall
     sprite: b-klatovy-hall
@@ -132,7 +132,7 @@ objects:
     name_en: "Klatovy station building, hall"
     name_cs: "Výpravní budova Klatovy, hala"
     card: {name: "Klatovy station building", place: "Plzeňský kraj", Part: "Hall"}
-    fields: {type: extension, level: 8, enables_pax: 1, intro_year: 1959}
+    fields: {type: extension, level: 8, enables_pax: 1, enables_post: 1, intro_year: 1959}
 
   - id: Building-Klatovy-Left
     sprite: b-klatovy-l
@@ -141,7 +141,7 @@ objects:
     name_en: "Klatovy station building, left end"
     name_cs: "Výpravní budova Klatovy, levý konec"
     card: {name: "Klatovy station building", place: "Plzeňský kraj", Part: "Left end"}
-    fields: {type: extension, level: 8, enables_pax: 1, intro_year: 1959}
+    fields: {type: extension, level: 8, enables_pax: 1, enables_post: 1, intro_year: 1959}
 
   - id: Building-Klatovy-Right
     sprite: b-klatovy-r
@@ -150,7 +150,7 @@ objects:
     name_en: "Klatovy station building, right end"
     name_cs: "Výpravní budova Klatovy, pravý konec"
     card: {name: "Klatovy station building", place: "Plzeňský kraj", Part: "Right end"}
-    fields: {type: extension, level: 8, enables_pax: 1, intro_year: 1959}
+    fields: {type: extension, level: 8, enables_pax: 1, enables_post: 1, intro_year: 1959}
 
   - id: Building-Klatovy-Walk
     sprite: b-klatovy-walk
@@ -159,7 +159,7 @@ objects:
     name_en: "Klatovy station building, covered walk"
     name_cs: "Výpravní budova Klatovy, krytý chodník"
     card: {name: "Klatovy station building", place: "Plzeňský kraj", Part: "Covered walk"}
-    fields: {type: extension, level: 4, enables_pax: 1, intro_year: 1959}
+    fields: {type: extension, level: 4, enables_pax: 1, enables_post: 1, intro_year: 1959}
 
   - id: Building-Domazlice-Cream
     sprite: b-domazlice-cream
@@ -168,7 +168,7 @@ objects:
     name_en: "Domažlice station building, cream wing"
     name_cs: "Výpravní budova Domažlice, krémové křídlo"
     card: {name: "Domažlice station building", place: "Plzeňský kraj", Part: "Cream wing"}
-    fields: {type: extension, level: 8, enables_pax: 1, intro_year: 1861}
+    fields: {type: extension, level: 8, enables_pax: 1, enables_post: 1, intro_year: 1861}
 
   - id: Building-Domazlice-Yellow
     sprite: b-domazlice-yellow
@@ -177,7 +177,7 @@ objects:
     name_en: "Domažlice station building, yellow gable"
     name_cs: "Výpravní budova Domažlice, žlutý štít"
     card: {name: "Domažlice station building", place: "Plzeňský kraj", Part: "Yellow gable"}
-    fields: {type: extension, level: 8, enables_pax: 1, intro_year: 1861}
+    fields: {type: extension, level: 8, enables_pax: 1, enables_post: 1, intro_year: 1861}
 
   - id: Building-Domazlice-Orange
     sprite: b-domazlice-orange
@@ -186,7 +186,7 @@ objects:
     name_en: "Domažlice station building, orange block"
     name_cs: "Výpravní budova Domažlice, oranžový blok"
     card: {name: "Domažlice station building", place: "Plzeňský kraj", Part: "Orange block"}
-    fields: {type: extension, level: 8, enables_pax: 1, intro_year: 2000}
+    fields: {type: extension, level: 8, enables_pax: 1, enables_post: 1, intro_year: 2000}
 
   - id: Building-Domazlice-White
     sprite: b-domazlice-white
@@ -195,7 +195,7 @@ objects:
     name_en: "Domažlice station building, white wing"
     name_cs: "Výpravní budova Domažlice, bílé křídlo"
     card: {name: "Domažlice station building", place: "Plzeňský kraj", Part: "White wing"}
-    fields: {type: extension, level: 8, enables_pax: 1, intro_year: 1861}
+    fields: {type: extension, level: 8, enables_pax: 1, enables_post: 1, intro_year: 1861}
 
   - id: Building-Rokycany-Tower
     sprite: b-rokycany-tower
@@ -204,7 +204,7 @@ objects:
     name_en: "Rokycany station building, clock tower"
     name_cs: "Výpravní budova Rokycany, hodinová věž"
     card: {name: "Rokycany station building", place: "Plzeňský kraj", Part: "Clock tower"}
-    fields: {type: extension, level: 8, enables_pax: 1, intro_year: 1926}
+    fields: {type: extension, level: 8, enables_pax: 1, enables_post: 1, intro_year: 1926}
 
   - id: Building-Rokycany-Hall
     sprite: b-rokycany-hall
@@ -213,7 +213,7 @@ objects:
     name_en: "Rokycany station building, hall"
     name_cs: "Výpravní budova Rokycany, hala"
     card: {name: "Rokycany station building", place: "Plzeňský kraj", Part: "Hall"}
-    fields: {type: extension, level: 8, enables_pax: 1, intro_year: 1926}
+    fields: {type: extension, level: 8, enables_pax: 1, enables_post: 1, intro_year: 1926}
 
   - id: Building-Rokycany-End
     sprite: b-rokycany-end
@@ -222,7 +222,7 @@ objects:
     name_en: "Rokycany station building, end"
     name_cs: "Výpravní budova Rokycany, konec"
     card: {name: "Rokycany station building", place: "Plzeňský kraj", Part: "End"}
-    fields: {type: extension, level: 8, enables_pax: 1, intro_year: 1926}
+    fields: {type: extension, level: 8, enables_pax: 1, enables_post: 1, intro_year: 1926}
 
   - id: Building-HorsovskyTyn
     sprite: b-horsovsky-tyn
@@ -231,7 +231,7 @@ objects:
     name_en: "Horšovský Týn station building"
     name_cs: "Výpravní budova Horšovský Týn"
     card: {name: "Horšovský Týn station building", place: "Plzeňský kraj"}
-    fields: {type: extension, level: 6, enables_pax: 1, intro_year: 1868}
+    fields: {type: extension, level: 6, enables_pax: 1, enables_post: 1, intro_year: 1868}
 
   - id: Building-PlzenJizni-Hall
     sprite: b-jizni-hall
@@ -240,7 +240,7 @@ objects:
     name_en: "Plzeň-Jižní Předměstí station building, hall with the arcade"
     name_cs: "Výpravní budova Plzeň-Jižní Předměstí, hala s arkádou"
     card: {name: "Plzeň-Jižní Předměstí station building", place: "Plzeňský kraj", Part: "Hall"}
-    fields: {type: extension, level: 8, enables_pax: 1, intro_year: 1921}
+    fields: {type: extension, level: 8, enables_pax: 1, enables_post: 1, intro_year: 1921}
 
   - id: Building-PlzenJizni-Wing
     sprite: b-jizni-wing
@@ -249,7 +249,7 @@ objects:
     name_en: "Plzeň-Jižní Předměstí station building, low wing"
     name_cs: "Výpravní budova Plzeň-Jižní Předměstí, nízké křídlo"
     card: {name: "Plzeň-Jižní Předměstí station building", place: "Plzeňský kraj", Part: "Low wing"}
-    fields: {type: extension, level: 8, enables_pax: 1, intro_year: 1921}
+    fields: {type: extension, level: 8, enables_pax: 1, enables_post: 1, intro_year: 1921}
 
   - id: Building-Susice
     sprite: b-susice
@@ -258,7 +258,7 @@ objects:
     name_en: "Sušice station building"
     name_cs: "Výpravní budova Sušice"
     card: {name: "Sušice station building", place: "Plzeňský kraj"}
-    fields: {type: extension, level: 7, enables_pax: 1, intro_year: 1888}
+    fields: {type: extension, level: 7, enables_pax: 1, enables_post: 1, intro_year: 1888}
 
   - id: Building-HorazdovicePredmesti-End
     sprite: b-horazdovice-end
@@ -267,7 +267,7 @@ objects:
     name_en: "Horažďovice předměstí station building, high gable at the end"
     name_cs: "Výpravní budova Horažďovice předměstí, vysoký krajní štít"
     card: {name: "Horažďovice předměstí station building", place: "Plzeňský kraj", Part: "End"}
-    fields: {type: extension, level: 8, enables_pax: 1, intro_year: 1868}
+    fields: {type: extension, level: 8, enables_pax: 1, enables_post: 1, intro_year: 1868}
 
   - id: Building-HorazdovicePredmesti-Middle
     sprite: b-horazdovice-middle
@@ -276,7 +276,7 @@ objects:
     name_en: "Horažďovice předměstí station building, middle"
     name_cs: "Výpravní budova Horažďovice předměstí, střed"
     card: {name: "Horažďovice předměstí station building", place: "Plzeňský kraj", Part: "Middle"}
-    fields: {type: extension, level: 8, enables_pax: 1, intro_year: 1868}
+    fields: {type: extension, level: 8, enables_pax: 1, enables_post: 1, intro_year: 1868}
 
   - id: Building-PlzenZastavka
     sprite: b-plzen-zastavka
@@ -285,7 +285,7 @@ objects:
     name_en: "Plzeň zastávka station building"
     name_cs: "Výpravní budova Plzeň zastávka"
     card: {name: "Plzeň zastávka station building", place: "Plzeňský kraj"}
-    fields: {type: extension, level: 6, enables_pax: 1, intro_year: 1905}
+    fields: {type: extension, level: 6, enables_pax: 1, enables_post: 1, intro_year: 1905}
 
   - id: Building-ZeleznaRudaMesto-Left
     sprite: b-zr-mesto-l
@@ -294,7 +294,7 @@ objects:
     name_en: "Železná Ruda město station building, left end"
     name_cs: "Výpravní budova Železná Ruda město, levý konec"
     card: {name: "Železná Ruda město station building", place: "Plzeňský kraj", Part: "Left end"}
-    fields: {type: extension, level: 8, enables_pax: 1, intro_year: 1878}
+    fields: {type: extension, level: 8, enables_pax: 1, enables_post: 1, intro_year: 1878}
 
   - id: Building-ZeleznaRudaMesto-Middle
     sprite: b-zr-mesto-m
@@ -303,7 +303,7 @@ objects:
     name_en: "Železná Ruda město station building, middle"
     name_cs: "Výpravní budova Železná Ruda město, střed"
     card: {name: "Železná Ruda město station building", place: "Plzeňský kraj", Part: "Middle"}
-    fields: {type: extension, level: 8, enables_pax: 1, intro_year: 1878}
+    fields: {type: extension, level: 8, enables_pax: 1, enables_post: 1, intro_year: 1878}
 
   - id: Building-ZeleznaRudaMesto-Right
     sprite: b-zr-mesto-r
@@ -312,7 +312,7 @@ objects:
     name_en: "Železná Ruda město station building, right end"
     name_cs: "Výpravní budova Železná Ruda město, pravý konec"
     card: {name: "Železná Ruda město station building", place: "Plzeňský kraj", Part: "Right end"}
-    fields: {type: extension, level: 8, enables_pax: 1, intro_year: 1878}
+    fields: {type: extension, level: 8, enables_pax: 1, enables_post: 1, intro_year: 1878}
 
   - id: Building-ZeleznaRudaCentrum
     sprite: b-zr-centrum
@@ -321,7 +321,7 @@ objects:
     name_en: "Železná Ruda centrum station building, waiting hut"
     name_cs: "Výpravní budova Železná Ruda centrum, čekárna"
     card: {name: "Železná Ruda centrum station building", place: "Plzeňský kraj"}
-    fields: {type: extension, level: 4, enables_pax: 1, intro_year: 2006}
+    fields: {type: extension, level: 4, enables_pax: 1, enables_post: 1, intro_year: 2006}
 
   - id: Building-PlzenSlovany-Lift
     sprite: b-slovany-lift
@@ -330,4 +330,4 @@ objects:
     name_en: "Plzeň-Slovany station building, lift tower"
     name_cs: "Výpravní budova Plzeň-Slovany, výtahová věž"
     card: {name: "Plzeň-Slovany station building", place: "Plzeňský kraj", Part: "Lift tower"}
-    fields: {type: extension, level: 3, enables_pax: 1, intro_year: 2023}
+    fields: {type: extension, level: 3, enables_pax: 1, enables_post: 1, intro_year: 2023}
