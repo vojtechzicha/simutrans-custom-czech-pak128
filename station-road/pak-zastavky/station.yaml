@@ -386,3 +386,85 @@ objects:
     name_cs: "Autobusové nádraží Svitavy, bílo-modrá budova ICOM"
     card: {name: "Svitavy bus station", place: "Pardubický kraj", Part: "Station building", section: "Bus stations"}
     fields: {type: extension, level: 6, enables_pax: 1, intro_year: 2017}
+
+  # both kerbs of one road tile (the stands of -L and -P together)
+  - id: Bus-Pardubice-TerminalA-BS
+    sprite: terminal_a-bs
+    layouts: 8
+    generate: {model: pakr_terminal_a, side: BS}
+    name_en: "Pardubice hl.n., Terminál A (city buses and trolleybuses), both sides"
+    name_cs: "Pardubice hl.n., Terminál A (MHD), obě strany"
+    card: {name: "Pardubice, Terminál A", place: "Pardubický kraj", Side: "Both sides", section: "Bus stations"}
+    fields: {level: 6, enables_pax: 1, intro_year: 2017}
+
+  - id: Bus-Pardubice-TerminalB-BS
+    sprite: terminal_b-bs
+    layouts: 8
+    generate: {model: pakr_terminal_b, side: BS}
+    name_en: "Pardubice hl.n., Terminál B (regional buses), both sides"
+    name_cs: "Pardubice hl.n., Terminál B (regionální autobusy), obě strany"
+    card: {name: "Pardubice, Terminál B", place: "Pardubický kraj", Side: "Both sides", section: "Bus stations"}
+    fields: {level: 6, enables_pax: 1, intro_year: 2023}
+
+  - id: Bus-Pardubice-Univerzita-BS
+    sprite: univerzita-bs
+    layouts: 8
+    generate: {model: pakr_univerzita, side: BS}
+    name_en: "Pardubice, Terminál Univerzita, both sides"
+    name_cs: "Pardubice, Terminál Univerzita, obě strany"
+    card: {name: "Pardubice, Terminál Univerzita", place: "Pardubický kraj", Side: "Both sides", section: "Bus stations"}
+    fields: {level: 5, enables_pax: 1, intro_year: 2023}
+
+  - id: Bus-Chrudim-BS
+    sprite: chrudim_bus-bs
+    layouts: 8
+    generate: {model: pakr_chrudim_bus, side: BS}
+    name_en: "Chrudim bus station, butterfly roofs, both sides"
+    name_cs: "Autobusové nádraží Chrudim, motýlové střechy, obě strany"
+    card: {name: "Chrudim bus station", place: "Pardubický kraj", Side: "Both sides", section: "Bus stations"}
+    fields: {level: 4, enables_pax: 1, intro_year: 1980}
+
+  - id: Bus-Chrudim-Terminal-BS
+    sprite: chrudim_terminal-bs
+    layouts: 8
+    generate: {model: pakr_chrudim_terminal, side: BS}
+    name_en: "Chrudim, transport terminal under the glass roof, both sides"
+    name_cs: "Chrudim, dopravní terminál pod skleněnou střechou, obě strany"
+    card: {name: "Chrudim, transport terminal", place: "Pardubický kraj", Side: "Both sides", section: "Bus stations"}
+    fields: {level: 4, enables_pax: 1, intro_year: 2020}
+
+  - id: Bus-Litomysl-BS
+    sprite: litomysl-bs
+    layouts: 8
+    generate: {model: pakr_litomysl, side: BS}
+    name_en: "Litomyšl bus station, timber roof, both sides"
+    name_cs: "Autobusové nádraží Litomyšl, dřevěná střecha, obě strany"
+    card: {name: "Litomyšl bus station", place: "Pardubický kraj", Side: "Both sides", section: "Bus stations"}
+    fields: {level: 5, enables_pax: 1, intro_year: 2008}
+
+  - id: Bus-Hlinsko-BS
+    sprite: hlinsko_bus-bs
+    layouts: 8
+    generate: {model: pakr_hlinsko_bus, side: BS}
+    name_en: "Hlinsko bus station, both sides"
+    name_cs: "Autobusové nádraží Hlinsko, obě strany"
+    card: {name: "Hlinsko bus station", place: "Pardubický kraj", Side: "Both sides", section: "Bus stations"}
+    fields: {level: 4, enables_pax: 1, intro_year: 2019}
+
+  - id: Bus-Policka-BS
+    sprite: policka-bs
+    layouts: 8
+    generate: {model: pakr_policka, side: BS}
+    name_en: "Polička bus station, both sides"
+    name_cs: "Autobusové nádraží Polička, obě strany"
+    card: {name: "Polička bus station", place: "Pardubický kraj", Side: "Both sides", section: "Bus stations"}
+    fields: {level: 4, enables_pax: 1, intro_year: 2011}
+
+  - id: Bus-Svitavy-BS
+    sprite: svitavy_bus-bs
+    layouts: 8
+    generate: {model: pakr_svitavy_bus, side: BS}
+    name_en: "Svitavy bus station, waiting roof, both sides"
+    name_cs: "Autobusové nádraží Svitavy, čekací přístřešek, obě strany"
+    card: {name: "Svitavy bus station", place: "Pardubický kraj", Side: "Both sides", section: "Bus stations"}
+    fields: {level: 4, enables_pax: 1, intro_year: 1990}

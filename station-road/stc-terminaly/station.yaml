@@ -140,3 +140,58 @@ objects:
     name_cs: "Autobusové nádraží Mělník, bílá budova s hodinovou věžičkou"
     card: {name: "Mělník bus station building", place: "Středočeský kraj", section: "Bus stations"}
     fields: {type: extension, level: 6, enables_pax: 1, intro_year: 2005}
+
+  # both kerbs of one road tile (the stands of -L and -P together)
+  - id: Bus-Kolin-BS
+    sprite: kolin_bus-bs
+    layouts: 8
+    generate: {model: stc_kolin_bus, side: BS}
+    name_en: "Kolín bus station, one great floating roof, both sides"
+    name_cs: "Autobusové nádraží Kolín, velká vznášející se střecha, obě strany"
+    card: {name: "Kolín bus station", place: "Středočeský kraj", Side: "Both sides", section: "Bus stations"}
+    fields: {level: 4, enables_pax: 1, intro_year: 2014}
+
+  - id: Bus-Pribram-BS
+    sprite: pribram_bus-bs
+    layouts: 8
+    generate: {model: stc_pribram_bus, side: BS}
+    name_en: "Příbram bus station, dark roof, perforated metal edge, both sides"
+    name_cs: "Autobusové nádraží Příbram, tmavá střecha, hrana z děrovaného plechu, obě strany"
+    card: {name: "Příbram bus station", place: "Středočeský kraj", Side: "Both sides", section: "Bus stations"}
+    fields: {level: 4, enables_pax: 1, intro_year: 2009}
+
+  - id: Bus-Melnik-BS
+    sprite: melnik_bus-bs
+    layouts: 8
+    generate: {model: stc_melnik_bus, side: BS}
+    name_en: "Mělník bus station, flat dark roofs, red paving, both sides"
+    name_cs: "Autobusové nádraží Mělník, ploché tmavé střechy, červená dlažba, obě strany"
+    card: {name: "Mělník bus station", place: "Středočeský kraj", Side: "Both sides", section: "Bus stations"}
+    fields: {level: 4, enables_pax: 1, intro_year: 2005}
+
+  - id: Bus-Beroun-BS
+    sprite: beroun_bus-bs
+    layouts: 8
+    generate: {model: stc_beroun_bus, side: BS}
+    name_en: "Beroun bus station, glazed white shelters, both sides"
+    name_cs: "Autobusové nádraží Beroun, prosklené bílé přístřešky, obě strany"
+    card: {name: "Beroun bus station", place: "Středočeský kraj", Side: "Both sides", section: "Bus stations"}
+    fields: {level: 4, enables_pax: 1, intro_year: 2010}
+
+  - id: Bus-Benesov-BS
+    sprite: benesov_bus-bs
+    layouts: 8
+    generate: {model: stc_benesov_bus, side: BS}
+    name_en: "Benešov bus station, rust-red perforated roof, both sides"
+    name_cs: "Autobusové nádraží Benešov, rezavě červená děrovaná střecha, obě strany"
+    card: {name: "Benešov bus station", place: "Středočeský kraj", Side: "Both sides", section: "Bus stations"}
+    fields: {level: 4, enables_pax: 1, intro_year: 2021}
+
+  - id: Bus-Slany-BS
+    sprite: slany_bus-bs
+    layouts: 8
+    generate: {model: stc_slany_bus, side: BS}
+    name_en: "Slaný bus station, vaulted clear shelters, both sides"
+    name_cs: "Autobusové nádraží Slaný, průhledné obloučkové přístřešky, obě strany"
+    card: {name: "Slaný bus station", place: "Středočeský kraj", Side: "Both sides", section: "Bus stations"}
+    fields: {level: 4, enables_pax: 1, intro_year: 2010}

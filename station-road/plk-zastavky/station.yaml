@@ -640,3 +640,67 @@ objects:
     name_cs: "Autobusové nádraží Rokycany, budova"
     card: {name: "Rokycany bus station building", place: "Plzeňský kraj", section: "Bus stations"}
     fields: {type: extension, level: 8, enables_pax: 1, intro_year: 1980}
+
+  # both kerbs of one road tile (the stands of -L and -P together)
+  - id: Bus-Plzen-Hlavni-BS
+    sprite: hlavni-bs
+    layouts: 8
+    generate: {model: plk_hlavni, side: BS}
+    name_en: "Plzeň Hlavní nádraží bus terminal, white roof, both sides"
+    name_cs: "Terminál Plzeň, Hlavní nádraží, bílá střecha, obě strany"
+    card: {name: "Plzeň Hlavní nádraží bus terminal", place: "Plzeň", Side: "Both sides", section: "Bus stations"}
+    fields: {level: 6, enables_pax: 1, intro_year: 2017}
+
+  - id: Bus-Plzen-CAN-BS
+    sprite: can-bs
+    layouts: 8
+    generate: {model: plk_can, side: BS}
+    name_en: "Plzeň central bus station, gabled roofs, both sides"
+    name_cs: "Plzeň, Centrální autobusové nádraží, lomené střechy, obě strany"
+    card: {name: "Plzeň central bus station", place: "Plzeň", Side: "Both sides", section: "Bus stations"}
+    fields: {level: 6, enables_pax: 1, intro_year: 1978}
+
+  - id: Bus-Klatovy-Oval-BS
+    sprite: klatovy-oval-bs
+    layouts: 8
+    generate: {model: plk_klatovy_oval, side: BS}
+    name_en: "Klatovy bus terminal, oval shelter, both sides"
+    name_cs: "Terminál Klatovy, oválný přístřešek, obě strany"
+    card: {name: "Klatovy bus terminal", place: "Plzeňský kraj", Side: "Both sides", Roof: "Oval shelter", section: "Bus stations"}
+    fields: {level: 6, enables_pax: 1, intro_year: 2025}
+
+  - id: Bus-Klatovy-Long-BS
+    sprite: klatovy-long-bs
+    layouts: 8
+    generate: {model: plk_klatovy_long, side: BS}
+    name_en: "Klatovy bus terminal, long roof with a round end, both sides"
+    name_cs: "Terminál Klatovy, dlouhá střecha s oblým koncem, obě strany"
+    card: {name: "Klatovy bus terminal", place: "Plzeňský kraj", Side: "Both sides", Roof: "Long roof", section: "Bus stations"}
+    fields: {level: 6, enables_pax: 1, intro_year: 2025}
+
+  - id: Bus-Domazlice-BS
+    sprite: domazlice-bus-bs
+    layouts: 8
+    generate: {model: plk_domazlice_bus, side: BS}
+    name_en: "Domažlice bus station, pointed flat roof, both sides"
+    name_cs: "Autobusové nádraží Domažlice, plochá střecha se špičkou, obě strany"
+    card: {name: "Domažlice bus station", place: "Plzeňský kraj", Side: "Both sides", section: "Bus stations"}
+    fields: {level: 6, enables_pax: 1, intro_year: 1985}
+
+  - id: Bus-Susice-BS
+    sprite: susice-bus-bs
+    layouts: 8
+    generate: {model: plk_susice_bus, side: BS}
+    name_en: "Sušice bus station, low roof on Y posts, both sides"
+    name_cs: "Autobusové nádraží Sušice, nízká střecha na sloupech Y, obě strany"
+    card: {name: "Sušice bus station", place: "Plzeňský kraj", Side: "Both sides", section: "Bus stations"}
+    fields: {level: 6, enables_pax: 1, intro_year: 1980}
+
+  - id: Bus-Plana-BS
+    sprite: plana-bus-bs
+    layouts: 8
+    generate: {model: plk_plana_bus, side: BS}
+    name_en: "Planá, Petrské předměstí bus station, dark roof with letters, both sides"
+    name_cs: "Autobusové nádraží Planá, Petrské předměstí, tmavá střecha s nápisem, obě strany"
+    card: {name: "Planá bus station", place: "Plzeňský kraj", Side: "Both sides", section: "Bus stations"}
+    fields: {level: 6, enables_pax: 1, intro_year: 2026}

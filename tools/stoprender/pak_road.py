@@ -13,7 +13,7 @@ import numpy as np
 
 import bus
 from bus import EDGE, KERB, SIGN_C, every, setts, stop_marking
-from core import Solid, TW, ZW, mirrored, sd_box, sd_capsule, sd_cyl_z, sd_profile
+from core import Solid, TW, Tile, ZW, sd_box, sd_capsule, sd_cyl_z, sd_profile
 from metro import ends, noisy, side
 import signs
 
@@ -31,10 +31,13 @@ def nocut(solids):
 
 
 def both(model):
-    """one object with the same stand on both kerbs"""
+    """one object with the same stand on both kerbs: the near one is the model as it is drawn for the near kerb (-P), with the low back walls that let the bus show"""
     def m(tile):
-        S = model(tile)
-        return S + mirrored(S, part="front")
+        S = model(Tile(tile.layout | 8))
+        for s in S:
+            if not isinstance(s, signs.Mark):
+                s.mirror = not s.mirror
+        return model(tile) + S
     m.road = True
     lights = getattr(model, "rooflights", None)
     if lights is not None:

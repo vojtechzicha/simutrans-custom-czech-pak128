@@ -108,6 +108,22 @@ SIGNS = {
     # zastávka, 2026-05, obr01)
     "vdv": Drawing(["..BBBB..", ".BBBBBB.", "BBWWOWBB", "BWOOOOWB", "BWBBBBWB", "BBWBWWBB", ".BBBBBB.", "..BBBB..", "WWWWWWWW", "OOOOOOOO", "BBBBBBBB"],
                    n_("...Pp...", 3) + [".SSSSSS.", ".SWWWWS.", ".SLLLWS.", ".SWWWWS.", ".SLLWWS.", ".SWWWWS.", ".SSSSSS."] + n_("...Pp...", 7), n_("...Pp...", 3) + n_(".SSSSSS.", 7) + n_("...Pp...", 7), disc=8),
+    # Jihočeský kraj since the summer of 2026: the disc with a blue cap and foot and nothing in its white middle, on one tube with a light grey case (photos Valtínov, autobusová zastávka; Bus Vyšší Brod, klášter)
+    "jhc": Drawing(["..BBBB..", ".BBBBBB.", "BBWWWWBB", "BWWWWWWB", "BWWWWWWB", "BBWWWWBB", ".BBBBBB.", "..BBBB.."], n_("...Pp...", 6) + [".LLLLLL.", ".LWWWWL.", ".LGGWGL.", ".LWWWWL.", ".LGWGGL.", ".LWWWWL.", ".LLLLLL."] + n_("...Pp...", 7),
+                   n_("...Pp...", 6) + n_(".LLLLLL.", 7) + n_("...Pp...", 7), disc=8),
+    # Liberecký kraj since 2019: the upright light plate with the blue square, the bus, under it the small blue disc of the stand, the name in blue and the line numbers in boxes, some of them red; a grey steel board with timetables
+    # (photos Nedamov, zastávka 2 u koupaliště, zastávkový sloupek; Vrchovany, zastávka 2, označení, 2024)
+    "idol": Drawing(["BBBBBBBB", "BWWWWWWB", "BWKKKKWB", "BWKKKKWB", "BWWWWWWB", "BWWBBWWB", "BBBBBBBB", "FFFFFFFF", "FBBBFBBF", "FKKFRRFF", "FFFFFFFF"],
+                    n_("...Pp...", 2) + ["SSSSSSSS", "SWWSSWWS", "SWWSSWWS", "SSSSSSSS", "SWWSWWSS", "SWWSWWSS", "SSSSSSSS"] + n_("...Pp...", 8), n_("...Pp...", 2) + n_("SSSSSSSS", 7) + n_("...Pp...", 8)),
+    # Liberec, DPMLJ: the red post with the white box on one side, a red frame with the timetable and a red box at its foot (photo Liberec I-Staré Město - čp. 59 v ulici 5. května, 2026); the grey frame of the bigger stops with the
+    # blue square, the black name strip and the bin (photo Trams in Liberec (2), 2026); the same in light grey with the display on top (photo Liberec tram 2025 5)
+    **{f"dpmlj_red{e}": Drawing(["RFFFFFF.", "RFBBBBF.", "RFBWWBF.", v, "RFBWWBF.", "RFBBBBF.", "RFFFFFF.", "RFNNNNF.", "RFKKRKF.", "RFFFFFF."],
+                                ["R.......", "R.......", "RRRRRRR.", "RWWWWWR.", "RLLWLLR.", "RWWWWWR.", "RLLLWLR.", "RWWWWWR.", "RRRRRRR.", "R.......", "R......."] + n_("RRRRRRR.", 6) + ["R......."],
+                                ["R.......", "R......."] + n_("RRRRRRR.", 7) + ["R.......", "R......."] + n_("RRRRRRR.", 6) + ["R......."], post=0, flag=True, foot="R.......") for e, v in (("", "RFBKKBF."),)},
+    **{f"dpmlj_{k}": Drawing(top + [e + r.replace("1", c) + e for r in ["1BBBBBB1", "1BWWWWB1", "1BKKKKB1", "1BKKKKB1", "1BWWWWB1", "1BBBBBB1", "1KKKKKK1", "1KWWKWK1", "1KKKKKK1"]],
+                             [e + r.replace("1", c) + e for r in ["1WWWWWW1", "1LLWLLW1", "1WWWWWW1", "1LLLWLW1", "1WWWWWW1"] + n_("1SSSSSS1", 4) + ["111GG111"] + n_("1.GGGG.1", 3) + n_("1......1", 2)],
+                             [e + r.replace("1", c) + e for r in n_("1SSSSSS1", 9) + ["111GG111"] + n_("1.GGGG.1", 3) + n_("1......1", 2)], post=3 + len(e), foot=e + f"{c}......{c}" + e)
+       for k, c, e, top in (("grey", "D", "", ["DDDDDDDD"]), ("led", "P", ".", ["PPPPPPPPPP", "PKRRKRRRKP", "PKKKKKKKKP", "PPPPPPPPPP"]))},          # the display is wider than its post, a T
     # Plzeň region: the disc with the white band and the yellow and green mark (photo Rokycany, Dvořákova), on two legs or one tube
     "idpk": Drawing(["..BBBB..", ".BBBBBB.", "BBBBBBBB", "WWWWWWWW", "WYONNNNW", "WWWWWWWW", "BBBBBBBB", ".BBBBBB.", "PllllllP", "PlKKKKlP", "PllllllP"],
                     ["GGGGGGGG", "GWWGWWWG", "GLLGLLLG", "GWWGWWWG", "GLLGLLLG", "GWWGWWWG", "GGGGGGGG"] + n_("P......p", 11), ["GGGGGGGG"] + n_("GSSSSSSG", 5) + ["GGGGGGGG"] + n_("P......p", 11), disc=8,
@@ -269,9 +285,14 @@ class Mark(core.Solid):
         return out
 
 
+def leads(tile):
+    """whether the head of the stop is on this tile: no tile of a stop follows in the direction the vehicle stands"""
+    return tile.end_a1 if head(tile) > 0.5 else tile.end_a0
+
+
 def post(tile, name, c=0.10, **k):
-    """a stop's sign in the verge or on the pavement"""
-    return [Mark(tile, name, c, **k)]
+    """a stop's sign in the verge or on the pavement; a stop of several tiles has one, on the tile with its head (the owner on Ostrava, Elektra, 28 December 2026: "you are doubling označníky")"""
+    return [Mark(tile, name, c, **k)] if leads(tile) else []
 
 
 def stand(tile, name, c=0.185, z=2.0, **k):

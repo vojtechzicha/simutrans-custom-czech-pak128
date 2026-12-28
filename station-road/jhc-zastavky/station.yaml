@@ -1,0 +1,308 @@
+# The ordinary road stops of the Jihočeský kraj (tools/stoprender/jhc_road.py), after the list of the Jihočeský timetable session of 28 December 2026
+# (stops_regular.md): the round sign with the empty white middle alone and with nine shelters. -L is the far kerb (north or west of the road), -P the
+# near one, -BS has the shelter on the far kerb and the sign alone on the other. Intro years are estimates.
+#
+# Sprites are generated: python tools/gen_stops.py station-road/jhc-zastavky [--only SPRITE] [--preview DIR]
+
+group: StationsJHC
+stretch: 1.8
+
+preview_vehicle: {sheet: ../../vehicle-bus/vdv/setra_s_515_le/sprites/icom.png, row: 0, yoff: 0}
+
+objects:
+  - id: Stop-JHC-Sign-Verge-L
+    sprite: verge-l
+    layouts: 8
+    generate: {model: jhc_verge, side: L}
+    name_en: "Village stop, Jihočeský kraj, sign in the verge, left side"
+    name_cs: "Zastávka na vsi, Jihočeský kraj, označník u krajnice, vlevo"
+    card: {name: "Village stop, Jihočeský kraj", place: "Jihočeský kraj", Side: "Left side", Ground: "Verge", Shelter: "Post only"}
+    fields: {level: 1, enables_pax: 1, intro_year: 2005}
+
+  - id: Stop-JHC-Sign-Verge-P
+    sprite: verge-p
+    layouts: 8
+    generate: {model: jhc_verge, side: P}
+    name_en: "Village stop, Jihočeský kraj, sign in the verge, right side"
+    name_cs: "Zastávka na vsi, Jihočeský kraj, označník u krajnice, vpravo"
+    card: {name: "Village stop, Jihočeský kraj", place: "Jihočeský kraj", Side: "Right side", Ground: "Verge", Shelter: "Post only"}
+    fields: {level: 1, enables_pax: 1, intro_year: 2005}
+
+  - id: Stop-JHC-Sign-Verge-BS
+    sprite: verge-bs
+    layouts: 8
+    generate: {model: jhc_verge_bs, side: L}
+    name_en: "Village stop, Jihočeský kraj, sign in the verge, both sides"
+    name_cs: "Zastávka na vsi, Jihočeský kraj, označník u krajnice, obě strany"
+    card: {name: "Village stop, Jihočeský kraj", place: "Jihočeský kraj", Side: "Both sides", Ground: "Verge", Shelter: "Post only"}
+    fields: {level: 1, enables_pax: 1, intro_year: 2005}
+
+  - id: Stop-JHC-Sign-Paving-L
+    sprite: paving-l
+    layouts: 8
+    generate: {model: jhc_paving, side: L}
+    name_en: "Village stop, Jihočeský kraj, sign on a pavement, left side"
+    name_cs: "Zastávka na vsi, Jihočeský kraj, označník na chodníku, vlevo"
+    card: {name: "Village stop, Jihočeský kraj", place: "Jihočeský kraj", Side: "Left side", Ground: "Pavement", Shelter: "Post only"}
+    fields: {level: 1, enables_pax: 1, intro_year: 2005}
+
+  - id: Stop-JHC-Sign-Paving-P
+    sprite: paving-p
+    layouts: 8
+    generate: {model: jhc_paving, side: P}
+    name_en: "Village stop, Jihočeský kraj, sign on a pavement, right side"
+    name_cs: "Zastávka na vsi, Jihočeský kraj, označník na chodníku, vpravo"
+    card: {name: "Village stop, Jihočeský kraj", place: "Jihočeský kraj", Side: "Right side", Ground: "Pavement", Shelter: "Post only"}
+    fields: {level: 1, enables_pax: 1, intro_year: 2005}
+
+  - id: Stop-JHC-Sign-Paving-BS
+    sprite: paving-bs
+    layouts: 8
+    generate: {model: jhc_paving_bs, side: L}
+    name_en: "Village stop, Jihočeský kraj, sign on a pavement, both sides"
+    name_cs: "Zastávka na vsi, Jihočeský kraj, označník na chodníku, obě strany"
+    card: {name: "Village stop, Jihočeský kraj", place: "Jihočeský kraj", Side: "Both sides", Ground: "Pavement", Shelter: "Post only"}
+    fields: {level: 1, enables_pax: 1, intro_year: 2005}
+
+  - id: Stop-JHC-Timber-L
+    sprite: timber-l
+    layouts: 8
+    generate: {model: jhc_timber, side: L}
+    name_en: "Village stop, Jihočeský kraj, timber cabin, left side"
+    name_cs: "Zastávka na vsi, Jihočeský kraj, dřevěná čekárna, vlevo"
+    card: {name: "Village stop, Jihočeský kraj", place: "Jihočeský kraj", Side: "Left side", Ground: "Verge", Shelter: "Timber cabin"}
+    fields: {level: 3, enables_pax: 1, intro_year: 1995}
+
+  - id: Stop-JHC-Timber-P
+    sprite: timber-p
+    layouts: 8
+    generate: {model: jhc_timber, side: P}
+    name_en: "Village stop, Jihočeský kraj, timber cabin, right side"
+    name_cs: "Zastávka na vsi, Jihočeský kraj, dřevěná čekárna, vpravo"
+    card: {name: "Village stop, Jihočeský kraj", place: "Jihočeský kraj", Side: "Right side", Ground: "Verge", Shelter: "Timber cabin"}
+    fields: {level: 3, enables_pax: 1, intro_year: 1995}
+
+  - id: Stop-JHC-Timber-BS
+    sprite: timber-bs
+    layouts: 8
+    generate: {model: jhc_timber_bs, side: L}
+    name_en: "Village stop, Jihočeský kraj, timber cabin, both sides"
+    name_cs: "Zastávka na vsi, Jihočeský kraj, dřevěná čekárna, obě strany"
+    card: {name: "Village stop, Jihočeský kraj", place: "Jihočeský kraj", Side: "Both sides", Ground: "Verge", Shelter: "Timber cabin"}
+    fields: {level: 3, enables_pax: 1, intro_year: 1995}
+
+  - id: Stop-JHC-Leaning-L
+    sprite: leaning-l
+    layouts: 8
+    generate: {model: jhc_leaning, side: L}
+    name_en: "Village stop, Jihočeský kraj, leaning timber hut, left side"
+    name_cs: "Zastávka na vsi, Jihočeský kraj, šikmá dřevěná čekárna, vlevo"
+    card: {name: "Village stop, Jihočeský kraj", place: "Jihočeský kraj", Side: "Left side", Ground: "Verge", Shelter: "Leaning timber hut"}
+    fields: {level: 3, enables_pax: 1, intro_year: 1985}
+
+  - id: Stop-JHC-Leaning-P
+    sprite: leaning-p
+    layouts: 8
+    generate: {model: jhc_leaning, side: P}
+    name_en: "Village stop, Jihočeský kraj, leaning timber hut, right side"
+    name_cs: "Zastávka na vsi, Jihočeský kraj, šikmá dřevěná čekárna, vpravo"
+    card: {name: "Village stop, Jihočeský kraj", place: "Jihočeský kraj", Side: "Right side", Ground: "Verge", Shelter: "Leaning timber hut"}
+    fields: {level: 3, enables_pax: 1, intro_year: 1985}
+
+  - id: Stop-JHC-Leaning-BS
+    sprite: leaning-bs
+    layouts: 8
+    generate: {model: jhc_leaning_bs, side: L}
+    name_en: "Village stop, Jihočeský kraj, leaning timber hut, both sides"
+    name_cs: "Zastávka na vsi, Jihočeský kraj, šikmá dřevěná čekárna, obě strany"
+    card: {name: "Village stop, Jihočeský kraj", place: "Jihočeský kraj", Side: "Both sides", Ground: "Verge", Shelter: "Leaning timber hut"}
+    fields: {level: 3, enables_pax: 1, intro_year: 1985}
+
+  - id: Stop-JHC-Masonry-L
+    sprite: masonry-l
+    layouts: 8
+    generate: {model: jhc_masonry, side: L}
+    name_en: "Village stop, Jihočeský kraj, masonry hut, left side"
+    name_cs: "Zastávka na vsi, Jihočeský kraj, zděná čekárna, vlevo"
+    card: {name: "Village stop, Jihočeský kraj", place: "Jihočeský kraj", Side: "Left side", Ground: "Verge", Shelter: "Masonry hut"}
+    fields: {level: 3, enables_pax: 1, intro_year: 1975}
+
+  - id: Stop-JHC-Masonry-P
+    sprite: masonry-p
+    layouts: 8
+    generate: {model: jhc_masonry, side: P}
+    name_en: "Village stop, Jihočeský kraj, masonry hut, right side"
+    name_cs: "Zastávka na vsi, Jihočeský kraj, zděná čekárna, vpravo"
+    card: {name: "Village stop, Jihočeský kraj", place: "Jihočeský kraj", Side: "Right side", Ground: "Verge", Shelter: "Masonry hut"}
+    fields: {level: 3, enables_pax: 1, intro_year: 1975}
+
+  - id: Stop-JHC-Masonry-BS
+    sprite: masonry-bs
+    layouts: 8
+    generate: {model: jhc_masonry_bs, side: L}
+    name_en: "Village stop, Jihočeský kraj, masonry hut, both sides"
+    name_cs: "Zastávka na vsi, Jihočeský kraj, zděná čekárna, obě strany"
+    card: {name: "Village stop, Jihočeský kraj", place: "Jihočeský kraj", Side: "Both sides", Ground: "Verge", Shelter: "Masonry hut"}
+    fields: {level: 3, enables_pax: 1, intro_year: 1975}
+
+  - id: Stop-JHC-Tiled-L
+    sprite: tiled-l
+    layouts: 8
+    generate: {model: jhc_tiled, side: L}
+    name_en: "Village stop, Jihočeský kraj, walled hut with a tiled roof, left side"
+    name_cs: "Zastávka na vsi, Jihočeský kraj, zděná čekárna s taškovou střechou, vlevo"
+    card: {name: "Village stop, Jihočeský kraj", place: "Jihočeský kraj", Side: "Left side", Ground: "Verge", Shelter: "Tiled roof"}
+    fields: {level: 3, enables_pax: 1, intro_year: 1975}
+
+  - id: Stop-JHC-Tiled-P
+    sprite: tiled-p
+    layouts: 8
+    generate: {model: jhc_tiled, side: P}
+    name_en: "Village stop, Jihočeský kraj, walled hut with a tiled roof, right side"
+    name_cs: "Zastávka na vsi, Jihočeský kraj, zděná čekárna s taškovou střechou, vpravo"
+    card: {name: "Village stop, Jihočeský kraj", place: "Jihočeský kraj", Side: "Right side", Ground: "Verge", Shelter: "Tiled roof"}
+    fields: {level: 3, enables_pax: 1, intro_year: 1975}
+
+  - id: Stop-JHC-Tiled-BS
+    sprite: tiled-bs
+    layouts: 8
+    generate: {model: jhc_tiled_bs, side: L}
+    name_en: "Village stop, Jihočeský kraj, walled hut with a tiled roof, both sides"
+    name_cs: "Zastávka na vsi, Jihočeský kraj, zděná čekárna s taškovou střechou, obě strany"
+    card: {name: "Village stop, Jihočeský kraj", place: "Jihočeský kraj", Side: "Both sides", Ground: "Verge", Shelter: "Tiled roof"}
+    fields: {level: 3, enables_pax: 1, intro_year: 1975}
+
+  - id: Stop-JHC-Glass-L
+    sprite: glass-l
+    layouts: 8
+    generate: {model: jhc_glass, side: L}
+    name_en: "Village stop, Jihočeský kraj, light grey glass shelter with a blue line, left side"
+    name_cs: "Zastávka na vsi, Jihočeský kraj, světle šedý skleněný přístřešek s modrým pruhem, vlevo"
+    card: {name: "Village stop, Jihočeský kraj", place: "Jihočeský kraj", Side: "Left side", Ground: "Pavement", Shelter: "Glass, blue line"}
+    fields: {level: 3, enables_pax: 1, intro_year: 2005}
+
+  - id: Stop-JHC-Glass-P
+    sprite: glass-p
+    layouts: 8
+    generate: {model: jhc_glass, side: P}
+    name_en: "Village stop, Jihočeský kraj, light grey glass shelter with a blue line, right side"
+    name_cs: "Zastávka na vsi, Jihočeský kraj, světle šedý skleněný přístřešek s modrým pruhem, vpravo"
+    card: {name: "Village stop, Jihočeský kraj", place: "Jihočeský kraj", Side: "Right side", Ground: "Pavement", Shelter: "Glass, blue line"}
+    fields: {level: 3, enables_pax: 1, intro_year: 2005}
+
+  - id: Stop-JHC-Glass-BS
+    sprite: glass-bs
+    layouts: 8
+    generate: {model: jhc_glass_bs, side: L}
+    name_en: "Village stop, Jihočeský kraj, light grey glass shelter with a blue line, both sides"
+    name_cs: "Zastávka na vsi, Jihočeský kraj, světle šedý skleněný přístřešek s modrým pruhem, obě strany"
+    card: {name: "Village stop, Jihočeský kraj", place: "Jihočeský kraj", Side: "Both sides", Ground: "Pavement", Shelter: "Glass, blue line"}
+    fields: {level: 3, enables_pax: 1, intro_year: 2005}
+
+  - id: Stop-JHC-Plastered-L
+    sprite: plastered-l
+    layouts: 8
+    generate: {model: jhc_plastered, side: L}
+    name_en: "Village stop, Jihočeský kraj, open plastered shelter, left side"
+    name_cs: "Zastávka na vsi, Jihočeský kraj, otevřený omítnutý přístřešek, vlevo"
+    card: {name: "Village stop, Jihočeský kraj", place: "Jihočeský kraj", Side: "Left side", Ground: "Verge", Shelter: "Open plastered"}
+    fields: {level: 3, enables_pax: 1, intro_year: 1980}
+
+  - id: Stop-JHC-Plastered-P
+    sprite: plastered-p
+    layouts: 8
+    generate: {model: jhc_plastered, side: P}
+    name_en: "Village stop, Jihočeský kraj, open plastered shelter, right side"
+    name_cs: "Zastávka na vsi, Jihočeský kraj, otevřený omítnutý přístřešek, vpravo"
+    card: {name: "Village stop, Jihočeský kraj", place: "Jihočeský kraj", Side: "Right side", Ground: "Verge", Shelter: "Open plastered"}
+    fields: {level: 3, enables_pax: 1, intro_year: 1980}
+
+  - id: Stop-JHC-Plastered-BS
+    sprite: plastered-bs
+    layouts: 8
+    generate: {model: jhc_plastered_bs, side: L}
+    name_en: "Village stop, Jihočeský kraj, open plastered shelter, both sides"
+    name_cs: "Zastávka na vsi, Jihočeský kraj, otevřený omítnutý přístřešek, obě strany"
+    card: {name: "Village stop, Jihočeský kraj", place: "Jihočeský kraj", Side: "Both sides", Ground: "Verge", Shelter: "Open plastered"}
+    fields: {level: 3, enables_pax: 1, intro_year: 1980}
+
+  - id: Stop-JHC-Curved-L
+    sprite: curved-l
+    layouts: 8
+    generate: {model: jhc_curved, side: L}
+    name_en: "Village stop, Jihočeský kraj, shelter with a rounded roof, left side"
+    name_cs: "Zastávka na vsi, Jihočeský kraj, přístřešek s oblou střechou, vlevo"
+    card: {name: "Village stop, Jihočeský kraj", place: "Jihočeský kraj", Side: "Left side", Ground: "Pavement", Shelter: "Rounded roof"}
+    fields: {level: 3, enables_pax: 1, intro_year: 2000}
+
+  - id: Stop-JHC-Curved-P
+    sprite: curved-p
+    layouts: 8
+    generate: {model: jhc_curved, side: P}
+    name_en: "Village stop, Jihočeský kraj, shelter with a rounded roof, right side"
+    name_cs: "Zastávka na vsi, Jihočeský kraj, přístřešek s oblou střechou, vpravo"
+    card: {name: "Village stop, Jihočeský kraj", place: "Jihočeský kraj", Side: "Right side", Ground: "Pavement", Shelter: "Rounded roof"}
+    fields: {level: 3, enables_pax: 1, intro_year: 2000}
+
+  - id: Stop-JHC-Curved-BS
+    sprite: curved-bs
+    layouts: 8
+    generate: {model: jhc_curved_bs, side: L}
+    name_en: "Village stop, Jihočeský kraj, shelter with a rounded roof, both sides"
+    name_cs: "Zastávka na vsi, Jihočeský kraj, přístřešek s oblou střechou, obě strany"
+    card: {name: "Village stop, Jihočeský kraj", place: "Jihočeský kraj", Side: "Both sides", Ground: "Pavement", Shelter: "Rounded roof"}
+    fields: {level: 3, enables_pax: 1, intro_year: 2000}
+
+  - id: Stop-JHC-NamePlate-L
+    sprite: nameplate-l
+    layouts: 8
+    generate: {model: jhc_nameplate, side: L}
+    name_en: "Village stop, Jihočeský kraj, shingle roof with a name plate, left side"
+    name_cs: "Zastávka na vsi, Jihočeský kraj, šindelová střecha s cedulí, vlevo"
+    card: {name: "Village stop, Jihočeský kraj", place: "Jihočeský kraj", Side: "Left side", Ground: "Verge", Shelter: "Green name plate"}
+    fields: {level: 3, enables_pax: 1, intro_year: 2000}
+
+  - id: Stop-JHC-NamePlate-P
+    sprite: nameplate-p
+    layouts: 8
+    generate: {model: jhc_nameplate, side: P}
+    name_en: "Village stop, Jihočeský kraj, shingle roof with a name plate, right side"
+    name_cs: "Zastávka na vsi, Jihočeský kraj, šindelová střecha s cedulí, vpravo"
+    card: {name: "Village stop, Jihočeský kraj", place: "Jihočeský kraj", Side: "Right side", Ground: "Verge", Shelter: "Green name plate"}
+    fields: {level: 3, enables_pax: 1, intro_year: 2000}
+
+  - id: Stop-JHC-NamePlate-BS
+    sprite: nameplate-bs
+    layouts: 8
+    generate: {model: jhc_nameplate_bs, side: L}
+    name_en: "Village stop, Jihočeský kraj, shingle roof with a name plate, both sides"
+    name_cs: "Zastávka na vsi, Jihočeský kraj, šindelová střecha s cedulí, obě strany"
+    card: {name: "Village stop, Jihočeský kraj", place: "Jihočeský kraj", Side: "Both sides", Ground: "Verge", Shelter: "Green name plate"}
+    fields: {level: 3, enables_pax: 1, intro_year: 2000}
+
+  - id: Stop-JHC-Porch-L
+    sprite: porch-l
+    layouts: 8
+    generate: {model: jhc_porch, side: L}
+    name_en: "Village stop, Jihočeský kraj, masonry hut with an open porch, left side"
+    name_cs: "Zastávka na vsi, Jihočeský kraj, zděná čekárna s otevřenou předsíní, vlevo"
+    card: {name: "Village stop, Jihočeský kraj", place: "Jihočeský kraj", Side: "Left side", Ground: "Verge", Shelter: "Hut with a porch"}
+    fields: {level: 3, enables_pax: 1, intro_year: 1975}
+
+  - id: Stop-JHC-Porch-P
+    sprite: porch-p
+    layouts: 8
+    generate: {model: jhc_porch, side: P}
+    name_en: "Village stop, Jihočeský kraj, masonry hut with an open porch, right side"
+    name_cs: "Zastávka na vsi, Jihočeský kraj, zděná čekárna s otevřenou předsíní, vpravo"
+    card: {name: "Village stop, Jihočeský kraj", place: "Jihočeský kraj", Side: "Right side", Ground: "Verge", Shelter: "Hut with a porch"}
+    fields: {level: 3, enables_pax: 1, intro_year: 1975}
+
+  - id: Stop-JHC-Porch-BS
+    sprite: porch-bs
+    layouts: 8
+    generate: {model: jhc_porch_bs, side: L}
+    name_en: "Village stop, Jihočeský kraj, masonry hut with an open porch, both sides"
+    name_cs: "Zastávka na vsi, Jihočeský kraj, zděná čekárna s otevřenou předsíní, obě strany"
+    card: {name: "Village stop, Jihočeský kraj", place: "Jihočeský kraj", Side: "Both sides", Ground: "Verge", Shelter: "Hut with a porch"}
+    fields: {level: 3, enables_pax: 1, intro_year: 1975}

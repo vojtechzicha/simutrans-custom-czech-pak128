@@ -1,0 +1,130 @@
+# Railway stations of the Karlovarský kraj (tools/stoprender/kvk.py, tools/buildingrender/stations_kvk.py), after the list of the Karlovarský
+# timetable session of 28 December 2026 (stations_rail.md, nos. 1-6) and the photographs named in the models. The ordinary houses, platforms and
+# shelters of the kraj are in station-rail/bezne-stanice.
+#
+# Buildings in pieces, seen from the street from left to right:
+#   Cheb                         Wing (1-3x), Tower, Wing (1-3x)
+#   Karlovy Vary                 Left, Middle, Right
+#   Karlovy Vary dolní nádraží   Hall, Wing (1-2x), End
+# The platforms are islands (build the second track on the first one's far side, west or north), except Rail-KarlovyVary-Iron, whose roof spans the
+# platform and its own dead-end track.
+#
+# Sprites are generated: python tools/gen_stops.py station-rail/kvk-nadrazi [--only SPRITE] [--preview DIR]
+
+group: StationsKVK
+stretch: 1.8
+
+preview_vehicle: {sheet: ../../vehicle-rail/ceske-drahy/814_0/sprites/najbrt2.png, row: 1, yoff: 4}
+
+objects:
+  - id: Building-Cheb-Tower
+    sprite: b-cheb-tower
+    layouts: 4
+    generate: {building: kvk_cheb_tower, stretch: 1.0}
+    name_en: "Cheb station building, brick tower with the clock"
+    name_cs: "Výpravní budova Cheb, cihlová věž s hodinami"
+    card: {name: "Cheb station building", place: "Karlovarský kraj", Part: "Tower"}
+    fields: {type: extension, level: 8, enables_pax: 1, enables_post: 1, intro_year: 1962}
+
+  - id: Building-Cheb-Wing
+    sprite: b-cheb-wing
+    layouts: 4
+    generate: {building: kvk_cheb_wing, stretch: 1.0}
+    name_en: "Cheb station building, long low wing"
+    name_cs: "Výpravní budova Cheb, dlouhé nízké křídlo"
+    card: {name: "Cheb station building", place: "Karlovarský kraj", Part: "Wing"}
+    fields: {type: extension, level: 8, enables_pax: 1, enables_post: 1, intro_year: 1962}
+
+  - id: Building-KarlovyVary-Left
+    sprite: b-kv-left
+    layouts: 4
+    generate: {building: kvk_kv_left, stretch: 1.1}
+    name_en: "Karlovy Vary station building, left round end"
+    name_cs: "Výpravní budova Karlovy Vary, levý oblý konec"
+    card: {name: "Karlovy Vary station building", place: "Karlovarský kraj", Part: "Left end"}
+    fields: {type: extension, level: 8, enables_pax: 1, enables_post: 1, intro_year: 2017}
+
+  - id: Building-KarlovyVary-Middle
+    sprite: b-kv-middle
+    layouts: 4
+    generate: {building: kvk_kv_middle, stretch: 1.1}
+    name_en: "Karlovy Vary station building, glass entrance"
+    name_cs: "Výpravní budova Karlovy Vary, prosklený vstup"
+    card: {name: "Karlovy Vary station building", place: "Karlovarský kraj", Part: "Middle"}
+    fields: {type: extension, level: 8, enables_pax: 1, enables_post: 1, intro_year: 2017}
+
+  - id: Building-KarlovyVary-Right
+    sprite: b-kv-right
+    layouts: 4
+    generate: {building: kvk_kv_right, stretch: 1.1}
+    name_en: "Karlovy Vary station building, right round end"
+    name_cs: "Výpravní budova Karlovy Vary, pravý oblý konec"
+    card: {name: "Karlovy Vary station building", place: "Karlovarský kraj", Part: "Right end"}
+    fields: {type: extension, level: 8, enables_pax: 1, enables_post: 1, intro_year: 2017}
+
+  - id: Building-KarlovyVaryDolni-Hall
+    sprite: b-kvd-hall
+    layouts: 4
+    generate: {building: kvk_kvd_hall, stretch: 1.0}
+    name_en: "Karlovy Vary dolní nádraží station building, glass hall over the road"
+    name_cs: "Výpravní budova Karlovy Vary dolní nádraží, prosklená hala nad silnicí"
+    card: {name: "Karlovy Vary dolní nádraží station building", place: "Karlovarský kraj", Part: "Glass hall"}
+    fields: {type: extension, level: 8, enables_pax: 1, enables_post: 1, intro_year: 2001}
+
+  - id: Building-KarlovyVaryDolni-Wing
+    sprite: b-kvd-wing
+    layouts: 4
+    generate: {building: kvk_kvd_wing, stretch: 1.0}
+    name_en: "Karlovy Vary dolní nádraží station building, white office wing"
+    name_cs: "Výpravní budova Karlovy Vary dolní nádraží, bílé kancelářské křídlo"
+    card: {name: "Karlovy Vary dolní nádraží station building", place: "Karlovarský kraj", Part: "Wing"}
+    fields: {type: extension, level: 8, enables_pax: 1, enables_post: 1, intro_year: 2001}
+
+  - id: Building-KarlovyVaryDolni-End
+    sprite: b-kvd-end
+    layouts: 4
+    generate: {building: kvk_kvd_end, stretch: 1.0}
+    name_en: "Karlovy Vary dolní nádraží station building, end of the white wing"
+    name_cs: "Výpravní budova Karlovy Vary dolní nádraží, konec bílého křídla"
+    card: {name: "Karlovy Vary dolní nádraží station building", place: "Karlovarský kraj", Part: "End"}
+    fields: {type: extension, level: 8, enables_pax: 1, enables_post: 1, intro_year: 2001}
+
+  - id: Rail-Cheb
+    sprite: cheb
+    generate: {model: kvk_cheb}
+    name_en: "Cheb platform, blue butterfly roof with red triangles"
+    name_cs: "Nástupiště Cheb, modrá motýlová střecha s červenými trojúhelníky"
+    card: {name: "Cheb", place: "Karlovarský kraj", Roof: "Canopy"}
+    fields: {level: 8, enables_pax: 1, intro_year: 2010}
+
+  - id: Rail-Cheb-Open
+    sprite: cheb-open
+    generate: {model: kvk_cheb_open}
+    name_en: "Cheb platform, uncovered"
+    name_cs: "Nástupiště Cheb, nekryté"
+    card: {name: "Cheb", place: "Karlovarský kraj", Roof: "No roof"}
+    fields: {level: 6, enables_pax: 1, intro_year: 2010}
+
+  - id: Rail-KarlovyVary
+    sprite: kv
+    generate: {model: kvk_kv}
+    name_en: "Karlovy Vary platform, flat light grey roof"
+    name_cs: "Nástupiště Karlovy Vary, plochá světle šedá střecha"
+    card: {name: "Karlovy Vary", place: "Karlovarský kraj", Roof: "Canopy"}
+    fields: {level: 8, enables_pax: 1, intro_year: 2017}
+
+  - id: Rail-KarlovyVary-Open
+    sprite: kv-open
+    generate: {model: kvk_kv_open}
+    name_en: "Karlovy Vary platform, uncovered"
+    name_cs: "Nástupiště Karlovy Vary, nekryté"
+    card: {name: "Karlovy Vary", place: "Karlovarský kraj", Roof: "No roof"}
+    fields: {level: 6, enables_pax: 1, intro_year: 2017}
+
+  - id: Rail-KarlovyVary-Iron
+    sprite: kv-iron
+    generate: {model: kvk_kv_iron}
+    name_en: "Karlovy Vary platform, old iron hall roof over the track"
+    name_cs: "Nástupiště Karlovy Vary, stará litinová střecha nad kolejí"
+    card: {name: "Karlovy Vary", place: "Karlovarský kraj", Roof: "Iron hall roof"}
+    fields: {level: 8, enables_pax: 1, intro_year: 1901}

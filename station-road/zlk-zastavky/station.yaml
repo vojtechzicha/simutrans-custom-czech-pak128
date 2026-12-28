@@ -140,3 +140,67 @@ objects:
     name_cs: "Terminál Otrokovice, železniční stanice, střecha z tyrkysového skla, vpravo"
     card: {name: "Otrokovice station terminal", place: "Zlínský kraj", Side: "Right side", section: "Bus stations"}
     fields: {level: 6, enables_pax: 1, intro_year: 2002}
+
+  # both kerbs of one road tile (the stands of -L and -P together)
+  - id: Bus-Zlin-BS
+    sprite: zlin-bs
+    layouts: 8
+    generate: {model: zlkr_zlin, side: BS}
+    name_en: "Zlín bus station, rust-red V roofs, both sides"
+    name_cs: "Autobusové nádraží Zlín, rezavě červené střechy, obě strany"
+    card: {name: "Zlín bus station", place: "Zlínský kraj", Side: "Both sides", section: "Bus stations"}
+    fields: {level: 6, enables_pax: 1, intro_year: 1988}
+
+  - id: Bus-UherskeHradiste-BS
+    sprite: hradiste-bs
+    layouts: 8
+    generate: {model: zlkr_hradiste, side: BS}
+    name_en: "Uherské Hradiště bus station, blue posts, both sides"
+    name_cs: "Autobusové nádraží Uherské Hradiště, modré sloupy, obě strany"
+    card: {name: "Uherské Hradiště bus station", place: "Zlínský kraj", Side: "Both sides", section: "Bus stations"}
+    fields: {level: 6, enables_pax: 1, intro_year: 1982}
+
+  - id: Bus-UherskyBrod-BS
+    sprite: brod-bs
+    layouts: 8
+    generate: {model: zlkr_brod, side: BS}
+    name_en: "Uherský Brod bus terminal, blue and green glass roof, both sides"
+    name_cs: "Autobusový terminál Uherský Brod, střecha z modrého a zeleného skla, obě strany"
+    card: {name: "Uherský Brod bus terminal", place: "Zlínský kraj", Side: "Both sides", section: "Bus stations"}
+    fields: {level: 6, enables_pax: 1, intro_year: 2015}
+
+  - id: Bus-Kromeriz-BS
+    sprite: kromeriz-bs
+    layouts: 8
+    generate: {model: zlkr_kromeriz, side: BS}
+    name_en: "Kroměříž bus station, bright blue posts, both sides"
+    name_cs: "Autobusové nádraží Kroměříž, sytě modré sloupy, obě strany"
+    card: {name: "Kroměříž bus station", place: "Zlínský kraj", Side: "Both sides", section: "Bus stations"}
+    fields: {level: 6, enables_pax: 1, intro_year: 1980}
+
+  - id: Bus-Holesov-BS
+    sprite: holesov-bs
+    layouts: 8
+    generate: {model: zlkr_holesov, side: BS}
+    name_en: "Holešov bus terminal, white posts, turquoise screens, both sides"
+    name_cs: "Autobusový terminál Holešov, bílé sloupy, tyrkysové zástěny, obě strany"
+    card: {name: "Holešov bus terminal", place: "Zlínský kraj", Side: "Both sides", section: "Bus stations"}
+    fields: {level: 5, enables_pax: 1, intro_year: 2018}
+
+  - id: Bus-Roznov-BS
+    sprite: roznov-bs
+    layouts: 8
+    generate: {model: zlkr_roznov, side: BS}
+    name_en: "Rožnov pod Radhoštěm bus station, yellow posts, both sides"
+    name_cs: "Autobusové nádraží Rožnov pod Radhoštěm, žluté sloupy, obě strany"
+    card: {name: "Rožnov pod Radhoštěm bus station", place: "Zlínský kraj", Side: "Both sides", section: "Bus stations"}
+    fields: {level: 5, enables_pax: 1, intro_year: 1980}
+
+  - id: Bus-Otrokovice-BS
+    sprite: otrokovice-bs
+    layouts: 8
+    generate: {model: zlkr_otrokovice, side: BS}
+    name_en: "Otrokovice station terminal, turquoise glass roof, both sides"
+    name_cs: "Terminál Otrokovice, železniční stanice, střecha z tyrkysového skla, obě strany"
+    card: {name: "Otrokovice station terminal", place: "Zlínský kraj", Side: "Both sides", section: "Bus stations"}
+    fields: {level: 6, enables_pax: 1, intro_year: 2002}

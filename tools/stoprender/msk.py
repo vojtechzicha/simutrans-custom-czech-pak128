@@ -474,7 +474,26 @@ MODELS.update({
     "msk_jablunkov_b": clear(_jablunkov((((60, 150, 80), "4"), ((40, 84, 180), "5"))), (196, 198, 198)), "msk_rymarov": clear(rymarov, (112, 120, 130)), "msk_tesin": clear(tesin_bus, (74, 78, 84)), "msk_hranecnik": clear(hranecnik, (222, 230, 228)),
     "msk_ostrava_band": clear(ostrava_band, (150, 150, 148)),
 })
-for _k in ("msk_bruntal", "msk_karvina", "msk_uan", "msk_krnov", "msk_jablunkov_a", "msk_jablunkov_b", "msk_rymarov", "msk_tesin", "msk_hranecnik", "msk_ostrava_band"):
+
+
+def frydek_bus(tile):
+    """Frýdek-Místek, the bus station until the new terminal at the railway station: the wide roof of dark grey ribbed sheet on thick round steel columns with a barrel of clear plastic along its crown, brown-grey block paving, slatted benches, blue bins
+    (photo 2021 Frýdek Bus station)"""
+    dark, a0, a1 = (72, 76, 82), *ends(tile, 0.02)
+
+    def sheet(ctx):
+        out = noisy((104, 108, 114), ctx, 5)
+        out = np.where((np.mod(ctx.a, 0.026) < 0.010)[:, None], out - 16, out)
+        crown = ctx.c < 0.030
+        out = np.where(crown[:, None], np.where((np.mod(ctx.a, 1 / 16) < 0.010)[:, None], np.array((92, 96, 102), float), np.array((206, 216, 220), float)), out)
+        return np.where((ctx.n[:, 2] < 0.35)[:, None], np.array(dark, float), out)
+    S = [bus.platform(tile, (164, 152, 144), (166, 92, 82), joints=0.03), Solid(lambda p: sd_profile(p, a0, a1, -0.004, bus.EDGE + 0.004, lambda c: 15.2 - 1.2 * np.clip(np.asarray(c) / bus.EDGE, 0, 1) + 1.3 * np.sqrt(np.clip(1 - (np.asarray(c) / 0.030) ** 2, 0, 1)), 0.9), mat=sheet, part=side(tile))]
+    S += [Solid(lambda p, a=a: sd_cyl_z(p, a, 0.070, 0.0125, bus.PLAT_Z, 14.4), dark, part=side(tile), snow=False) for a in every(tile, 1 / 2, 1 / 4)]
+    return S + bus.furniture(tile, bench=(122, 100, 80))
+
+
+MODELS["msk_frydek_bus"] = clear(frydek_bus, (150, 154, 160))
+for _k in ("msk_frydek_bus", "msk_bruntal", "msk_karvina", "msk_uan", "msk_krnov", "msk_jablunkov_a", "msk_jablunkov_b", "msk_rymarov", "msk_tesin", "msk_hranecnik", "msk_ostrava_band"):
     MODELS[_k] = signs.signed(MODELS[_k], "odis")
 for _k in ("msk_blue_v", "msk_uan", "msk_blue_v_plain", "msk_tesin", "msk_havirov", "msk_ostrava_band"):
     MODELS[_k + "_bs"] = both(MODELS[_k])                                       # one road tile with a stand on each kerb

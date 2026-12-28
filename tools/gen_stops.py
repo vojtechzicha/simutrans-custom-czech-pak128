@@ -62,9 +62,11 @@ import zlk_road  # noqa: E402
 import vys_road  # noqa: E402
 import vys  # noqa: E402
 import vys_bus  # noqa: E402
+import kvk  # noqa: E402
 import msk_tram  # noqa: E402
 import msk  # noqa: E402
 import msk_road  # noqa: E402
+import jhc_road  # noqa: E402
 import stc  # noqa: E402
 sys.path.insert(0, str(HERE / "buildingrender"))
 import village  # noqa: E402
@@ -82,7 +84,7 @@ import stations_stc  # noqa: E402
 import stations_praha  # noqa: E402
 import stations_vys  # noqa: E402
 
-MODELS = {**metro.MODELS, **metro_ug.MODELS, **bus.MODELS, **tram.MODELS, **rail.MODELS, **brno.MODELS, **brno_city.MODELS, **brno_own.MODELS, **olk.MODELS, **pak.MODELS, **pak_road.MODELS, **iredo_road.MODELS, **regular.MODELS, **low.MODELS, **hkk.MODELS, **zlk_st.MODELS, **stc.MODELS, **plk_road.MODELS, **plk_bus.MODELS, **zlk_road.MODELS, **vys_road.MODELS, **vys.MODELS, **vys_bus.MODELS, **msk_tram.MODELS, **msk.MODELS, **msk_road.MODELS, **plk_rail.MODELS, **plk_tram.MODELS}
+MODELS = {**metro.MODELS, **metro_ug.MODELS, **bus.MODELS, **tram.MODELS, **rail.MODELS, **brno.MODELS, **brno_city.MODELS, **brno_own.MODELS, **olk.MODELS, **pak.MODELS, **pak_road.MODELS, **iredo_road.MODELS, **regular.MODELS, **low.MODELS, **hkk.MODELS, **zlk_st.MODELS, **stc.MODELS, **plk_road.MODELS, **plk_bus.MODELS, **zlk_road.MODELS, **vys_road.MODELS, **vys.MODELS, **vys_bus.MODELS, **kvk.MODELS, **msk_tram.MODELS, **msk.MODELS, **msk_road.MODELS, **jhc_road.MODELS, **plk_rail.MODELS, **plk_tram.MODELS}
 BUILDINGS = {**stations.MODELS, **stations_olk.MODELS, **stations_pak.MODELS, **stations_regular.MODELS, **stations_hkk.MODELS, **stations_zlk.MODELS, **stations_stc.MODELS, **stations_praha.MODELS, **stations_msk.MODELS, **stations_plk.MODELS, **stations_plk2.MODELS, **stations_kvk.MODELS, **stations_vys.MODELS}
 TILE = core.TILE
 KEY = core.KEY
@@ -161,14 +163,14 @@ def build_sheet(model, name, layouts=16, side=None, params=None):
                     continue
                 r, c = gp.sheet_cell(kind, season, layout)
                 sheet.paste(img, (c * TILE, r * TILE))
-    first = min(k[1] for k in cache)
+    first = next((k[1] for k in cache if k[1] & 7 == 6), min(k[1] for k in cache)) if layouts == 8 else min(k[1] for k in cache)     # a stop of one tile: it has its sign
     back, front = cache[(0, first)]
     cur = Image.new("RGBA", (TILE, TILE), (*KEY, 0))
     for img in (back, front):
         if img is not None:
             cur.alpha_composite(img)
     sheet.paste(cur, (0, 8 * TILE))
-    icon_layout = 8 if (0, 8) in cache else first
+    icon_layout = 8 if layouts != 8 and (0, 8) in cache else first
     sheet.paste(icon(cache[(0, icon_layout)], getattr(model, "road", False)), (TILE, 8 * TILE))
     return sheet, cache
 
@@ -402,6 +404,8 @@ def make(job):
             building_preview(views).save(prev / f"{name}.png")
         return out / f"{name}.png"
     model = MODELS[gen["model"]]
+    if gen.get("side") == "BS":                            # any stand on both kerbs of the road
+        model, gen = pak_road.both(model), {**gen, "side": "L"}
     params = {k: v for k, v in gen.items() if k not in ("model", "side", "stretch")}
     sheet, cache = build_sheet(model, name, obj.get("layouts", 16), gen.get("side"), params)
     sheet.save(out / f"{name}.png", optimize=True)

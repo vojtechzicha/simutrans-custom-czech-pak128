@@ -89,3 +89,40 @@ objects:
     name_cs: "Znojmo, autobusové nádraží (bílá plechová střecha), bližší hrana"
     card: {name: "Znojmo bus station", place: "Jihomoravský kraj", Side: "Right side", section: "Bus stations"}
     fields: {level: 3, enables_pax: 1, intro_year: 2009}
+
+  # both kerbs of one road tile (the stands of -L and -P together)
+  - id: Bus-Hodonin-BS
+    sprite: hodonin-bs
+    layouts: 8
+    generate: {model: jmk_hodonin_bus, side: BS}
+    name_en: "Hodonín bus station (turquoise steel), both sides"
+    name_cs: "Hodonín, autobusové nádraží (tyrkysová ocel), vzdálenější hrana, obě strany"
+    card: {name: "Hodonín bus station", place: "Jihomoravský kraj", Side: "Both sides", section: "Bus stations"}
+    fields: {level: 3, enables_pax: 1, intro_year: 1985}
+
+  - id: Bus-Kyjov-BS
+    sprite: kyjov-bs
+    layouts: 8
+    generate: {model: jmk_kyjov_bus, side: BS}
+    name_en: "Kyjov bus station (blue lattice roof), both sides"
+    name_cs: "Kyjov, autobusové nádraží (modrá příhradová střecha), vzdálenější hrana, obě strany"
+    card: {name: "Kyjov bus station", place: "Jihomoravský kraj", Side: "Both sides", section: "Bus stations"}
+    fields: {level: 3, enables_pax: 1, intro_year: 1990}
+
+  - id: Bus-Breclav-BS
+    sprite: breclav-bs
+    layouts: 8
+    generate: {model: jmk_breclav_bus, side: BS}
+    name_en: "Břeclav bus station (glass roof), both sides"
+    name_cs: "Břeclav, autobusové nádraží (skleněná střecha), vzdálenější hrana, obě strany"
+    card: {name: "Břeclav bus station", place: "Jihomoravský kraj", Side: "Both sides", section: "Bus stations"}
+    fields: {level: 3, enables_pax: 1, intro_year: 2010}
+
+  - id: Bus-Znojmo-BS
+    sprite: znojmo-bs
+    layouts: 8
+    generate: {model: jmk_znojmo_bus, side: BS}
+    name_en: "Znojmo bus station (white sheet roof), both sides"
+    name_cs: "Znojmo, autobusové nádraží (bílá plechová střecha), vzdálenější hrana, obě strany"
+    card: {name: "Znojmo bus station", place: "Jihomoravský kraj", Side: "Both sides", section: "Bus stations"}
+    fields: {level: 3, enables_pax: 1, intro_year: 2009}

@@ -342,6 +342,13 @@ def plastered(tile):
 
 
 # ----------------------------------------------------------------- stops
+def spot(tile, ground):
+    """the ground under a sign without a shelter: a small paved patch on the tile with the sign, on the other tiles of a longer stop a strip to get off on; in the grass only that strip, trampled"""
+    if signs.leads(tile):
+        return [] if ground == "grass" else [patch(tile, *signs.span(tile, 0.0, 0.20))]
+    return [patch(tile, 0.0, 1.0, (150, 152, 112), c1=0.125)] if ground == "grass" else [patch(tile, 0.0, 1.0, c1=0.125)]
+
+
 def village(sign, shelter=None, ground="verge", across=False):
     """a stop of the parts; across: the sign alone on the other kerb too; ground: verge (a small paved patch), paving (a pavement and a bay of setts), kerb (a pavement along the plain road), grass"""
     def model(tile):
@@ -349,12 +356,12 @@ def village(sign, shelter=None, ground="verge", across=False):
         paved = lambda: [pavement(tile)] + ([setts(tile)] if ground == "paving" else [])          # noqa: E731
         if ground in ("paving", "kerb"):
             S += paved()
-        elif shelter is None and ground != "grass":
-            S.append(patch(tile, *signs.span(tile, 0.0, 0.20)))
+        elif shelter is None:
+            S += spot(tile, ground)
         post = sign(tile)
         S += (shelter(tile) if shelter else []) + post
         if across:
-            other = (paved() if ground in ("paving", "kerb") else [] if ground == "grass" else [patch(tile, *signs.span(tile, 0.80, 1.0))]) + signs.across(sign, tile)
+            other = (paved() if ground in ("paving", "kerb") else signs.across(lambda t: spot(t, ground), tile)) + signs.across(sign, tile)
             S += mirrored(other, part="front")
         return S
     return road(model, lights=False)
