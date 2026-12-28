@@ -1,5 +1,5 @@
 # Railway stations of the Liberecký kraj (tools/stoprender/lbk_rail.py, tools/buildingrender/stations_lbk.py), after the list of the Liberecký timetable
-# session of 28 December 2026 (stations_rail.md, nos. 1-8, 17, 31-33) and the photographs named in the models. The
+# session of 28 December 2026 (stations_rail.md, nos. 1-9, 13-20, 31-33) and the photographs named in the models. The
 # brick house of the line Liberec - Česká Lípa (no. 11) is VZ-Stations-House-OneStorey-PlainBrick.
 #
 # Buildings in pieces, seen from the street from left to right:
@@ -8,6 +8,8 @@
 #   Turnov                  Left, Middle, Right, Yellow
 #   Nový Bor                Wing, house, Wing
 #   Doksy                   house, Annex
+#   Tanvald                 Left, Right
+#   Železný Brod, Frýdlant, Jablonné   Left, Middle, Right (Železný Brod with two Middles is nearer to the real length)
 #
 # Sprites are generated: python tools/gen_stops.py station-rail/lbk-nadrazi [--only SPRITE] [--preview DIR]
 
@@ -231,3 +233,138 @@ objects:
     name_cs: "Nástupiště Semily, nekryté (též Chrastava a Hrádek nad Nisou)"
     card: {name: "Semily", place: "Liberecký kraj", Roof: "No roof"}
     fields: {level: 7, enables_pax: 1, intro_year: 2024}
+
+  - id: Building-Tanvald-Left
+    sprite: b-tanvald-left
+    layouts: 4
+    generate: {building: lbk_tanvald_left, stretch: 1.2}
+    name_en: "Tanvald station building, left end"
+    name_cs: "Výpravní budova Tanvald, levý konec"
+    card: {name: "Tanvald station building", place: "Liberecký kraj", Part: "Left end"}
+    fields: {type: extension, level: 8, enables_pax: 1, enables_post: 1, intro_year: 1875}
+
+  - id: Building-Tanvald-Right
+    sprite: b-tanvald-right
+    layouts: 4
+    generate: {building: lbk_tanvald_right, stretch: 1.2}
+    name_en: "Tanvald station building, right end"
+    name_cs: "Výpravní budova Tanvald, pravý konec"
+    card: {name: "Tanvald station building", place: "Liberecký kraj", Part: "Right end"}
+    fields: {type: extension, level: 8, enables_pax: 1, enables_post: 1, intro_year: 1875}
+
+  - id: Building-ZeleznyBrod-Left
+    sprite: b-zeleznybrod-left
+    layouts: 4
+    generate: {building: lbk_brod_left, stretch: 1.2}
+    name_en: "Železný Brod station building, left end"
+    name_cs: "Výpravní budova Železný Brod, levý konec"
+    card: {name: "Železný Brod station building", place: "Liberecký kraj", Part: "Left end"}
+    fields: {type: extension, level: 8, enables_pax: 1, enables_post: 1, intro_year: 1859}
+
+  - id: Building-ZeleznyBrod-Middle
+    sprite: b-zeleznybrod-middle
+    layouts: 4
+    generate: {building: lbk_brod_middle, stretch: 1.2}
+    name_en: "Železný Brod station building, middle"
+    name_cs: "Výpravní budova Železný Brod, střed"
+    card: {name: "Železný Brod station building", place: "Liberecký kraj", Part: "Middle"}
+    fields: {type: extension, level: 8, enables_pax: 1, enables_post: 1, intro_year: 1859}
+
+  - id: Building-ZeleznyBrod-Right
+    sprite: b-zeleznybrod-right
+    layouts: 4
+    generate: {building: lbk_brod_right, stretch: 1.2}
+    name_en: "Železný Brod station building, right end"
+    name_cs: "Výpravní budova Železný Brod, pravý konec"
+    card: {name: "Železný Brod station building", place: "Liberecký kraj", Part: "Right end"}
+    fields: {type: extension, level: 8, enables_pax: 1, enables_post: 1, intro_year: 1859}
+
+  - id: Building-Jablonec
+    sprite: b-jablonec
+    layouts: 4
+    generate: {building: lbk_jablonec, stretch: 1.2}
+    name_en: "Jablonec nad Nisou station building"
+    name_cs: "Výpravní budova Jablonec nad Nisou"
+    card: {name: "Jablonec nad Nisou station building", place: "Liberecký kraj"}
+    fields: {type: extension, level: 8, enables_pax: 1, enables_post: 1, intro_year: 1888}
+
+  - id: Building-Frydlant-Left
+    sprite: b-frydlant-left
+    layouts: 4
+    generate: {building: lbk_frydlant_left, stretch: 1.2}
+    name_en: "Frýdlant v Čechách station building, left wing"
+    name_cs: "Výpravní budova Frýdlant v Čechách, levé křídlo"
+    card: {name: "Frýdlant v Čechách station building", place: "Liberecký kraj", Part: "Left wing"}
+    fields: {type: extension, level: 8, enables_pax: 1, enables_post: 1, intro_year: 1875}
+
+  - id: Building-Frydlant-Middle
+    sprite: b-frydlant-middle
+    layouts: 4
+    generate: {building: lbk_frydlant, stretch: 1.2}
+    name_en: "Frýdlant v Čechách station building, middle"
+    name_cs: "Výpravní budova Frýdlant v Čechách, střed"
+    card: {name: "Frýdlant v Čechách station building", place: "Liberecký kraj", Part: "Middle"}
+    fields: {type: extension, level: 8, enables_pax: 1, enables_post: 1, intro_year: 1875}
+
+  - id: Building-Frydlant-Right
+    sprite: b-frydlant-right
+    layouts: 4
+    generate: {building: lbk_frydlant_right, stretch: 1.2}
+    name_en: "Frýdlant v Čechách station building, right wing"
+    name_cs: "Výpravní budova Frýdlant v Čechách, pravé křídlo"
+    card: {name: "Frýdlant v Čechách station building", place: "Liberecký kraj", Part: "Right wing"}
+    fields: {type: extension, level: 8, enables_pax: 1, enables_post: 1, intro_year: 1875}
+
+  - id: Building-Jablonne-Left
+    sprite: b-jablonne-left
+    layouts: 4
+    generate: {building: lbk_jablonne_left, stretch: 1.2}
+    name_en: "Jablonné v Podještědí station building, left end"
+    name_cs: "Výpravní budova Jablonné v Podještědí, levý konec"
+    card: {name: "Jablonné v Podještědí station building", place: "Liberecký kraj", Part: "Left end"}
+    fields: {type: extension, level: 8, enables_pax: 1, enables_post: 1, intro_year: 1900}
+
+  - id: Building-Jablonne-Middle
+    sprite: b-jablonne-middle
+    layouts: 4
+    generate: {building: lbk_jablonne_middle, stretch: 1.2}
+    name_en: "Jablonné v Podještědí station building, middle"
+    name_cs: "Výpravní budova Jablonné v Podještědí, střed"
+    card: {name: "Jablonné v Podještědí station building", place: "Liberecký kraj", Part: "Middle"}
+    fields: {type: extension, level: 8, enables_pax: 1, enables_post: 1, intro_year: 1900}
+
+  - id: Building-Jablonne-Right
+    sprite: b-jablonne-right
+    layouts: 4
+    generate: {building: lbk_jablonne_right, stretch: 1.2}
+    name_en: "Jablonné v Podještědí station building, right end"
+    name_cs: "Výpravní budova Jablonné v Podještědí, pravý konec"
+    card: {name: "Jablonné v Podještědí station building", place: "Liberecký kraj", Part: "Right end"}
+    fields: {type: extension, level: 8, enables_pax: 1, enables_post: 1, intro_year: 1900}
+
+  - id: Building-Hradek
+    sprite: b-hradek
+    layouts: 4
+    generate: {building: lbk_hradek_house, stretch: 1.2}
+    name_en: "Hrádek nad Nisou station building"
+    name_cs: "Výpravní budova Hrádek nad Nisou"
+    card: {name: "Hrádek nad Nisou station building", place: "Liberecký kraj"}
+    fields: {type: extension, level: 8, enables_pax: 1, enables_post: 1, intro_year: 1859}
+
+  - id: Building-Chrastava
+    sprite: b-chrastava
+    layouts: 4
+    generate: {building: lbk_chrastava_house, stretch: 1.2}
+    name_en: "Chrastava station building"
+    name_cs: "Výpravní budova Chrastava"
+    card: {name: "Chrastava station building", place: "Liberecký kraj"}
+    fields: {type: extension, level: 8, enables_pax: 1, enables_post: 1, intro_year: 1859}
+
+  - id: Building-Semily
+    sprite: b-semily
+    layouts: 4
+    generate: {building: lbk_semily_house, stretch: 1.2}
+    name_en: "Semily station building"
+    name_cs: "Výpravní budova Semily"
+    card: {name: "Semily station building", place: "Liberecký kraj"}
+    fields: {type: extension, level: 8, enables_pax: 1, enables_post: 1, intro_year: 1859}

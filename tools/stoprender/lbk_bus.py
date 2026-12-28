@@ -186,12 +186,71 @@ def harrachov(museum=False):
     return model
 
 
+def fugnerova(tile):
+    """Terminal Fügnerova, a piece of the wings: over the bus road a long low hall of red steel with white and glass panels under a cream-white curved roof with red ribs and red masts with cables, along both kerbs canopies of red steel arms bent like a hockey stick with milky white panels and a dark gutter as the
+    edge (photos Fügnerova station, Liberec, 2026-04-22; Trams in Liberec (8))"""
+    far = core.Tile(tile.layout & 7)
+    RED, MILKY, CREAM, sp = (206, 48, 44), (226, 230, 230), (234, 228, 206), side(far)
+    a0, a1 = 0.0, 1.0
+
+    def rz(c):
+        return 11.4 + 1.6 * np.clip(np.asarray(c) / EDGE, 0, 1)
+
+    def pane(ctx):
+        return np.where((np.mod(ctx.a, 1 / 6) < 0.014)[:, None], np.array(RED, float), noisy(MILKY, ctx, 4))
+    S = [bus.platform(far, (180, 164, 154), (206, 202, 192), joints=0.03), Solid(lambda p: sd_profile(p, a0, a1, 0.0, EDGE + 0.010, rz, 0.7), mat=pane, part=sp, glass=0.25), bar(far, (a0, EDGE + 0.004, 12.6), (a1, EDGE + 0.013, 13.8), (70, 72, 76))]
+    for a in (1 / 6, 1 / 2, 5 / 6):
+        S += [bar(far, (a - 0.012, 0.030, bus.PLAT_Z), (a + 0.012, 0.050, 15.0), RED), Solid(lambda p, a=a: sd_capsule(p, (a, 0.040, 8.6), (a, 0.120, 12.0), 0.7), RED, sp, snow=False)]
+    S += bus.furniture(far, bench=(170, 60, 52)) + signs.stand(far, "dpmlj_led")
+    out = S + mirrored([x for x in S if not isinstance(x, signs.Mark)], part="front") + [m.other_side() for m in S if isinstance(m, signs.Mark)]
+
+    def hall(p):
+        u, v = (p[1] / core.TW - 0.5) / 0.40, (p[2] / core.ZW - 17.0) / 5.6
+        r = np.sqrt(u * u + np.maximum(v, 0) ** 2)
+        return np.maximum(np.maximum(-p[0], p[0] - core.TW), np.maximum((r - 1.0) * 5.6 * core.ZW * 0.6, (14.4 - p[2] / core.ZW) * core.ZW))
+
+    def skin(ctx):
+        up = ctx.z > 17.2
+        rib = np.mod(ctx.a, 0.125) < 0.013
+        win = (~up) & (np.mod(ctx.a, 0.0625) > 0.010)
+        o = np.where(up[:, None], noisy(CREAM, ctx, 6), np.array(RED, float))
+        o = np.where(win[:, None], np.where((np.mod(np.floor(ctx.a / 0.0625), 3) < 1)[:, None], np.array((240, 240, 236), float), np.array((128, 146, 156), float)), o)
+        return np.where((rib | (np.abs(ctx.z - 17.0) < 0.4) | (np.abs(ctx.z - 14.6) < 0.4))[:, None], np.array(RED, float), o)
+    out.append(Solid(hall, mat=skin, part="front"))
+    for a in (1 / 4, 3 / 4):
+        out.append(Solid(lambda p, a=a: sd_cyl_z(p, a, 0.86, 0.007, 12.0, 25.0), RED, "front", snow=False))
+    return out
+
+
+def glass_island(kind):
+    def model(tile):
+        """Mimoň: a long pale island with red fields, on it nearly black glass shelters with flat roofs, dots on the glass, a dark fence behind (photos Mimoň AN 2025 (1) and (2)); Doksy, rebuilt until February 2026: a dark steel shelter with glass panes, a railing (seen from the air only, on the page named in the list)"""
+        a0, a1, sp = *ends(tile, 0.02), side(tile)
+        D, G = ((30, 32, 36), (112, 124, 128)) if kind == "mimon" else ((62, 66, 72), (176, 196, 200))
+        S, P = [bus.platform(tile, (204, 200, 190), (188, 74, 64) if kind == "mimon" else (216, 212, 204), joints=0.03)], []
+        b0, b1 = 0.30, 0.78
+        if a0 < b0 and a1 > b1:
+            def pane(ctx):
+                dot = (np.mod(ctx.a, 0.022) < 0.007) & (np.abs(np.mod(ctx.z, 1.4) - 0.7) < 0.24) & (ctx.z > 5.4) & (ctx.z < 8.4)
+                return np.where(dot[:, None], np.array((228, 232, 232), float), np.array(G, float))
+            P += [Solid(lambda p: sd_box(p, (b0, 0.022, bus.PLAT_Z + 0.4), (b1, 0.025, 11.0)), mat=pane, part=sp, glass=0.35)] + [Solid(lambda p, a=a: sd_box(p, (a - 0.002, 0.024, bus.PLAT_Z + 0.4), (a + 0.002, 0.090, 11.0)), mat=pane, part=sp, glass=0.35) for a in (b0 + 0.004, b1 - 0.004)]
+            P += [bar(tile, (a - 0.006, 0.018, bus.PLAT_Z), (a + 0.006, 0.030, 11.4), D) for a in np.linspace(b0, b1, 5)] + [bar(tile, (b0 - 0.012, 0.010, 11.2), (b1 + 0.012, 0.112, 12.4), D, snow=True), bar(tile, (b0 + 0.05, 0.034, 3.6), (b1 - 0.05, 0.056, 4.2), (150, 112, 76))]
+        if kind == "mimon":
+            P += [bar(tile, (a0, 0.000, bus.PLAT_Z), (a1, 0.006, 5.2), (48, 52, 54))]
+        else:
+            P += [bar(tile, (x0, 0.004, z - 0.22), (x1, 0.009, z + 0.22), D) for z in (3.8, 5.6) for x0, x1 in ((a0 + 0.02, 0.24), (0.84, a1 - 0.02)) if x1 - x0 > 0.05]
+        return S + nocut(P)
+    return model
+
+
 ROOFS = {"lbk_bus_semily": ((58, 64, 74), (52, 58, 68), (92, 98, 106), True, (120, 126, 134)), "lbk_bus_hradek": ((238, 240, 240), (40, 42, 46), (206, 210, 212), False, (222, 226, 228))}
 MODELS = {k: signs.signed(clear(wing(e, p, t, None, g), tint), "idol") for k, (e, p, t, g, tint) in ROOFS.items()}
 road(arcade)
 road(turnov)
+road(fugnerova)
+fugnerova.rooflights = {"lo": 0.06, "hi": 0.60, "zmin": 14.0, "tint": (226, 218, 200)}
 arcade.rooflights = {"lo": 0.28, "hi": 0.57, "zmin": 14.0, "tint": (206, 218, 214), "min_area": 0.008}
 turnov.rooflights = {"lo": 0.06, "hi": 0.60, "zmin": 16.0, "tint": (190, 190, 184)}
-MODELS.update({"lbk_bus_liberec": signs.signed(arcade, "liberec_an"), "lbk_bus_turnov": turnov, "lbk_bus_lipa": signs.signed(clear(lipa, (128, 100, 86)), "idol"), "lbk_bus_bor": signs.signed(clear(bor, (178, 182, 184)), "idol"),
+MODELS.update({"lbk_bus_liberec": signs.signed(arcade, "liberec_an"), "lbk_bus_turnov": turnov, "lbk_bus_mimon": signs.signed(road(glass_island("mimon")), "idol"), "lbk_bus_doksy": signs.signed(road(glass_island("doksy")), "idol"), "lbk_bus_fugnerova": fugnerova, "lbk_bus_lipa": signs.signed(clear(lipa, (128, 100, 86)), "idol"), "lbk_bus_bor": signs.signed(clear(bor, (178, 182, 184)), "idol"),
                "lbk_bus_tanvald": signs.signed(clear(tanvald_mast, (200, 206, 208)), "idol"), "lbk_bus_tanvald_wall": signs.signed(clear(tanvald_wall, (90, 108, 150)), "idol"),
                "lbk_bus_harrachov": signs.signed(clear(harrachov(), (112, 84, 72)), "idol"), "lbk_bus_harrachov_museum": clear(harrachov(True), (112, 84, 72))})

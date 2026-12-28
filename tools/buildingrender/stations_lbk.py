@@ -390,6 +390,193 @@ def brick_timber(roof, porch):
     return model
 
 
+# ----------------------------------------------------------------- Tanvald, Železný Brod, Jablonec, Frýdlant, Jablonné, Hrádek, Chrastava, Semily
+def posts(rot, x0, x1, y0, z, sheet, post, n, depth=0.155, drop=0.7):
+    return track_roof(rot, x0, x1, y0, z, depth=depth, sheet=sheet, post=post, n=n, drop=drop)
+
+
+def fancy_gable(rot, snow, a, b, y0, y1, H, rise, wall, wood, roof, over=0.045):
+    """a cross gable with a carved timber triangle"""
+    def tri(ctx):
+        out = flat(wood, 5)(ctx)
+        xc = (a + b) / 2
+        return paint(out, (np.abs(ctx.x - xc) < 0.040) & (ctx.z < H + rise * 0.45), wall)
+    return [rot.solid(gable_prism(a, b, y0, y1, H - 0.2, H + rise - 0.4, "y"), mat=tri), rot.solid(gable_roof(a - over, b + over, y0 - over, y1 + over, H - m(0.4), H + rise + 1.0, 1.4, "y"), mat=season_snow(roof, snow, 0.5))]
+
+
+def tanvald(flip):
+    def model(rot, snow):
+        """Tanvald, half of the house: two storeys, pale pink plaster with salmon-red brick frames, bands and corners, gables with dark red-brown carved timber, a grey roof, a canopy on brown timber posts, a low wing at the end (photo Tanvald - stacja kolejowa, 2026); the two halves share the bigger middle gable"""
+        X = mirror(flip)
+        PK, SA, W, R = (240, 206, 192), (204, 108, 82), (112, 54, 44), sheet_metal((132, 134, 138))
+        H, y0, y1 = m(7.8), 0.38, 0.73
+        a, b = X(0.22, 1.0)
+        xs = [a + (b - a) * (i + 0.5) / 7 for i in range(7)]
+        cs = strips(a, b, y0, y1, SA, 0.018, ((m(4.0), 0.6), (H - m(0.3), 0.6), (m(0.9), 0.4)))
+        kw = dict(trim=SA, socle=(168, 140, 126), socle_z=m(0.5), **KW)
+        C = Clip(rot)
+        S = block(C, snow, a, b, y0, y1, H, PK, R, floors=((m(1.1), m(2.9)), (m(4.8), m(6.5))), xs=xs, w=0.040, nside=2, shape="x", rise=m(1.8), over=0.022, extra=cs, **kw)
+        for (c, d), t in ((X(0.28, 0.52), m(8.2)), (X(0.84, 1.16), m(8.6))):
+            S += block(C, snow, c, d, y0 - 0.024, y1 + 0.024, t, PK, None, floors=((m(1.1), m(2.9)), (m(4.8), m(6.5))), n=2, w=0.040, nside=0, shape=None, extra=strips(c, d, y0 - 0.024, y1 + 0.024, SA, 0.018, ((m(4.0), 0.6),)), **kw) + fancy_gable(C, snow, c, d, y0 - 0.024, y1 + 0.024, t, m(2.4), PK, W, R)
+        S += block(rot, snow, *X(0.05, 0.22), 0.42, 0.70, m(3.8), PK, R, floors=((m(1.1), m(2.7)),), n=2, w=0.044, nside=1, shape="x", rise=m(1.2), over=0.014, extra=strips(*X(0.05, 0.22), 0.42, 0.70, SA, 0.016), **kw)
+        return S + posts(rot, *X(0.24, 1.0), y0 - 0.02, m(3.9), (120, 122, 128), (112, 66, 48), 5, depth=0.140) + apron(rot, 0.5, 0.5, STREET, (176, 170, 162))
+    return model
+
+
+def brod(kind):
+    def model(rot, snow):
+        """Železný Brod: a very long house of two storeys, pale green-white above with olive-yellow strips, to the tracks a bright lime-yellow ground floor on a foot of dark bricks, a red-brown roof, along the whole front a veranda on iron posts with a white ornamental railing (photo Železný Brod, nádráží, 2021); the end piece has the
+        closed corner"""
+        G, OL, LI_, R = (228, 236, 222), (190, 178, 84), (190, 214, 92), tiles((132, 74, 62), dark=0.86)
+        end, flip = kind != "middle", kind == "right"
+        X = mirror(flip)
+        a, b = X(0.06, 1.0) if end else (0.0, 1.0)
+        y0, y1, H = 0.38, 0.74, m(7.4)
+        xs = [a + (b - a) * (i + 0.5) / 7 for i in range(7)]
+
+        def f(ctx, out):
+            s = np.abs(ctx.n[:, 2]) < 0.5
+            t = seen(ctx, "N") & (ctx.z < m(3.8)) & (np.abs(out - np.array(G, float)).sum(1) < 40)
+            out = paint(out, t, LI_)
+            for x in (a, (a + b) / 2, b):
+                out = paint(out, (np.abs(ctx.n[:, 1]) > 0.7) & (np.abs(ctx.x - x) < 0.030) & (ctx.z > m(4.0)) & (np.abs(out - np.array(G, float)).sum(1) < 40), OL)
+            return paint(out, s & (ctx.z < m(0.7)), (92, 70, 62))
+        C = Clip(rot)
+        S = block(rot, snow, a, b, y0, y1, H, G, None, trim=(246, 248, 242), floors=((m(1.1), m(2.9)), (m(4.8), m(6.3))), xs=xs, w=0.044, nside=2 if end else 0, shape=None, extra=f, **KW)
+        S += [C.solid(gable_prism(a - (0.0 if end else 0.1), b + (0.0 if end else 0.1), y0, y1, H - 0.2, H + m(2.0), "x"), mat=flat(G, 4)), C.solid(gable_roof((a if not end or flip else a - 0.03) - (0 if end else 0.2), (b if not end or not flip else b + 0.03) + (0 if end else 0.2) + (0.2 if end and not flip else 0), y0 - 0.035, y1 + 0.035, H - m(0.4), H + m(2.6), 1.5, "x"), mat=season_snow(R, snow, 0.5))]
+        S += posts(rot, *((0.0, 1.0) if not end else X(0.06, 1.0)), y0, m(3.9), (134, 78, 66), (150, 156, 150), 6)
+        S += [rot.solid(box(max(0.0, a), min(1.0, b), 0.222, 0.227, 0, m(1.1)), mat=lambda ctx: np.where(((np.mod(ctx.x, 0.030) < 0.008) | (ctx.z > m(0.95)))[:, None], np.array((246, 248, 244), float), np.array((178, 184, 172), float)))]
+        if end:
+            c, d = X(0.06, 0.24)
+            S += [rot.solid(box(c, d, 0.225, y0, 0, m(3.6)), mat=lambda ctx: paint(paint(flat(LI_, 4)(ctx), ctx.z < m(0.7), (92, 70, 62)), (np.abs(ctx.n[:, 1]) > 0.7) & (np.abs(ctx.x - (c + d) / 2) < 0.055) & (ctx.z > m(1.1)) & (ctx.z < m(2.9)), (64, 72, 76)))]
+        return S + [chimney(rot, 0.5, 0.56, H + m(1.6), H + m(3.4), (150, 84, 66))] + ([track_board(rot, 0.42, 0.58, 0.212, m(3.6), m(4.4))] if not end else []) + apron(rot, 0.5, 0.5, STREET, TRACK)
+    return model
+
+
+def jablonec(rot, snow):
+    """Jablonec nad Nisou: two storeys, seven axes, cream-yellow with dark red-brown corner strips, bands and window frames, a small gabled part in the middle, a dark roof with a light edge, a canopy on brown timber posts, at one end a low wing (photo Jablonec nad Nisou IMG 9044, 2023)"""
+    Y, B_, R = (242, 222, 164), (132, 62, 48), tiles((86, 82, 84), dark=0.86)
+    a, b, y0, y1, H = 0.22, 0.95, 0.36, 0.74, m(7.6)
+    kw = dict(trim=B_, socle=(140, 124, 112), socle_z=m(0.6), **KW)
+    S = block(rot, snow, a, b, y0, y1, H, Y, None, floors=((m(1.1), m(2.9)), (m(4.8), m(6.4))), n=7, w=0.044, nside=3, shape=None, extra=strips(a, b, y0, y1, B_, 0.018, ((m(3.9), 0.5), (H - m(0.3), 0.5))), **kw) + end_gables(rot, snow, a, b, y0, y1, H, m(3.0), Y, R, 0.034)
+    xc = (a + b) / 2
+    S += [rot.solid(gable_prism(xc - 0.11, xc + 0.11, y0 - 0.004, y1 + 0.004, H - 0.2, H + m(2.4), "y"), mat=lambda ctx: paint(paint(flat(Y, 4)(ctx), np.abs(ctx.z - H - m(0.1)) < 0.6, B_), (np.abs(ctx.x - xc) < 0.022) & (np.abs(ctx.z - H - m(0.9)) < m(0.55)), PANE)), rot.solid(gable_roof(xc - 0.14, xc + 0.14, y0 - 0.030, y1 + 0.030, H - m(0.3), H + m(2.9), 1.3, "y"), mat=season_snow(R, snow, 0.5))]
+    S += block(rot, snow, 0.05, 0.22, 0.40, 0.70, m(3.9), Y, R, floors=((m(1.1), m(2.8)),), n=2, w=0.044, nside=2, shape="x", rise=m(1.5), over=0.018, extra=strips(0.05, 0.22, 0.40, 0.70, B_, 0.016), **kw)
+    return S + posts(rot, a, b, y0, m(3.9), (118, 100, 92), (112, 72, 52), 6) + [track_board(rot, 0.50, 0.66, 0.205, m(3.6), m(4.4))] + apron(rot, 0.5, 0.5, STREET, TRACK)
+
+
+FR, FR_ROOF, FR_W = (244, 245, 243), tiles((58, 60, 66), dark=0.84), (62, 56, 54)
+
+
+def frydlant(rot, snow):
+    """Frýdlant v Čechách, the middle: white walls, almost black roofs, two storeys with a bigger gable at one end and a smaller one beside it, both on carved brackets (photo Frýdlant v Čechách železniční stanice (září 2026))"""
+    y0, y1, H = 0.38, 0.74, m(7.6)
+    kw = dict(trim=(222, 224, 222), socle=(170, 168, 162), socle_z=m(0.6), **KW)
+    S = block(rot, snow, 0.0, 1.0, 0.40, 0.72, m(3.9), FR, FR_ROOF, floors=((m(1.1), m(2.8)),), n=8, w=0.044, nside=0, shape="x", rise=m(1.7), over=0.0, **kw)
+    S += block(rot, snow, 0.12, 0.90, y0, y1, H, FR, FR_ROOF, floors=((m(1.1), m(2.8)), (m(4.8), m(6.4))), n=7, w=0.042, nside=2, shape="x", rise=m(2.0), over=0.028, **kw)
+    for c, d, rise, t in ((0.14, 0.42, m(3.0), H + m(0.3)), (0.58, 0.76, m(2.0), H)):
+        S += block(rot, snow, c, d, y0 - 0.022, y1 + 0.022, t, FR, None, floors=((m(1.1), m(2.8)), (m(4.8), m(6.4))), n=2, w=0.042, nside=0, shape=None, **kw)
+        S += [rot.solid(gable_prism(c, d, y0 - 0.022, y1 + 0.022, t - 0.2, t + rise - 0.5, "y"), mat=lambda ctx, xc=(c + d) / 2, t=t: paint(flat(FR, 4)(ctx), (np.abs(ctx.x - xc) < 0.016) & (np.abs(ctx.z - t - m(0.9)) < m(0.55)), PANE)), rot.solid(gable_roof(c - 0.045, d + 0.045, y0 - 0.075, y1 + 0.075, t - m(0.45), t + rise + 1.0, 1.4, "y"), mat=season_snow(FR_ROOF, snow, 0.5))]
+    return S + posts(rot, 0.0, 1.0, y0, m(4.0), (62, 64, 70), (44, 44, 48), 7) + [track_board(rot, 0.44, 0.58, 0.205, m(3.6), m(4.4)), chimney(rot, 0.50, 0.56, H + m(1.4), H + m(2.8), (196, 150, 90))] + apron(rot, 0.5, 0.5, STREET, (190, 186, 178))
+
+
+def frydlant_wing(flip):
+    def model(rot, snow):
+        """Frýdlant v Čechách, a long low wing with the dark canopy on thin black posts (the same photograph)"""
+        X = mirror(flip)
+        a, b = X(0.06, 1.0)
+        kw = dict(trim=(222, 224, 222), socle=(170, 168, 162), socle_z=m(0.6), **KW)
+        C = Clip(rot)
+        S = block(rot, snow, a, b, 0.40, 0.72, m(3.9), FR, None, floors=((m(1.1), m(2.8)),), n=7, w=0.044, nside=2, shape=None, **kw)
+        S += [C.solid(gable_prism(a, b, 0.40, 0.72, m(3.8), m(5.4), "x"), mat=flat(FR, 4)), C.solid(gable_roof(a - 0.03, b + 0.03, 0.375, 0.745, m(3.6), m(6.0), 1.4, "x"), mat=season_snow(FR_ROOF, snow, 0.5))]
+        return S + posts(rot, a, b, 0.38, m(4.0), (62, 64, 70), (44, 44, 48), 6) + apron(rot, 0.5, 0.5, STREET, (190, 186, 178))
+    return model
+
+
+def jablonne(kind):
+    def model(rot, snow):
+        """Jablonné v Podještědí: a very long house of two storeys, red brick with cream bands and frames, round-arched windows below, brown hipped roofs, a slightly higher block at each end and a flat timbered gable in the middle, on the track side a dark veranda between two low brick pavilions with blind arches (photos Jablonné v
+        Podještědí - nádraží (stav březen 2025); Jablonné v Podještědí, 2022)"""
+        X = mirror(kind == "right")
+        R = tiles((118, 70, 58), dark=0.86)
+        y0, y1, H, T = 0.38, 0.73, m(7.8), m(8.8)
+        kw = dict(trim=STONE, socle=(178, 150, 126), socle_z=m(0.5), **KW)
+
+        def dec(xs, H):
+            def g(ctx, out):
+                s = np.abs(ctx.n[:, 2]) < 0.5
+                out = _brick(ctx, out, s)
+                for z in (m(4.1), H - m(0.4)):
+                    out = paint(out, s & (np.abs(ctx.z - z) < 0.55), STONE)
+                for face in ("S", "N"):
+                    out = arches(ctx, out, xs, 0.052, m(0.7), m(2.5), PANE, STONE, face=face)
+                return out
+            return g
+        if kind == "middle":
+            xs = [0.08, 0.20, 0.80, 0.92]
+            S = block(rot, snow, 0.0, 1.0, y0, y1, H, BRICK, R, floors=((m(4.9), m(6.6)),), xs=xs, w=0.042, nside=0, shape="x", rise=m(2.0), over=0.0, extra=dec(xs, H), **kw)
+            xm = [0.37, 0.50, 0.63]
+            S += block(rot, snow, 0.28, 0.72, y0 - 0.02, y1 + 0.02, H + m(0.3), BRICK, None, floors=((m(4.9), m(6.6)),), xs=xm, w=0.044, nside=0, shape=None, extra=dec(xm, H + m(0.3)), **kw)
+            S += fancy_gable(rot, snow, 0.28, 0.72, y0 - 0.02, y1 + 0.02, H + m(0.3), m(2.2), (150, 96, 70), (120, 72, 54), R, 0.032)
+            S += posts(rot, 0.0, 1.0, y0, m(3.9), (94, 78, 72), (92, 62, 50), 6) + [track_board(rot, 0.42, 0.58, 0.215, m(3.5), m(4.3)), board(rot, 0.42, 0.58, y1 + 0.028, m(3.4), m(4.1))]
+        else:
+            a, b = X(0.05, 0.62)
+            c, d = X(0.62, 1.0)
+            xs = [c + (d - c) * (i + 0.5) / 3 for i in range(3)]
+            x2 = [a + (b - a) * (i + 0.5) / 4 for i in range(4)]
+            S = block(rot, snow, c, d, y0, y1, H, BRICK, R, floors=((m(4.9), m(6.6)),), xs=xs, w=0.042, nside=0, shape="x", rise=m(2.0), over=0.0, extra=dec(xs, H), **kw)
+            S += block(rot, snow, a, b, y0 - 0.03, y1 + 0.03, T, BRICK, R, floors=((m(4.9), m(6.8)),), xs=x2, w=0.048, nside=2, shape="hip", rise=m(2.2), ridge=0.35, over=0.040, extra=dec(x2, T), **kw)
+            e, f_ = X(0.08, 0.40)
+
+            def pav(ctx):
+                out = _brick(ctx, flat(BRICK, 6)(ctx), np.ones(len(ctx.x), bool))
+                for i in range(3):
+                    x = e + (f_ - e) * (i + 0.5) / 3
+                    on = (np.abs(ctx.n[:, 1]) > 0.7) & (np.abs(ctx.x - x) < 0.034) & (ctx.z > m(0.8)) & (ctx.z < m(2.6))
+                    out = paint(paint(out, on, STONE), on & (np.abs(ctx.x - x) < 0.024) & (ctx.z < m(2.4)), (150, 66, 46))
+                return out
+            S += [rot.solid(box(e, f_, 0.215, y0, 0, m(3.6)), mat=pav), rot.solid(gable_roof(e - 0.02, f_ + 0.02, 0.200, y0 + 0.05, m(3.5), m(4.9), 1.4, "x"), mat=season_snow(R, snow, 0.5))]
+            S += posts(rot, *X(0.42, 1.0), y0, m(3.9), (94, 78, 72), (92, 62, 50), 4) + [chimney(rot, X(k, k)[0], 0.55, T + m(1.0), T + m(3.2), (178, 92, 66)) for k in (0.24, 0.44)]
+        return S + apron(rot, 0.5, 0.5, STREET, TRACK)
+    return model
+
+
+def long_arched(wall, stone, roof, gable=False):
+    def model(rot, snow):
+        """A long house of two storeys with sandstone frames, bands and corners and arched doors and windows on the ground floor: Hrádek nad Nisou, cream-white with ochre stone under a grey metal roof; Chrastava, salmon-pink under a dark roof, a gable in the middle with a clock (both repaired in 2026, after dated photographs
+        described in the list)"""
+        a, b, y0, y1, H = 0.05, 0.95, 0.37, 0.74, m(7.8)
+        xs = [a + (b - a) * (i + 0.5) / 8 for i in range(8)]
+
+        def f(ctx, out):
+            out = strips(a, b, y0, y1, stone, 0.020, ((m(4.0), 0.6), (H - m(0.3), 0.6)))(ctx, out)
+            for face in ("S", "N"):
+                out = arches(ctx, out, xs, 0.050, m(0.3), m(2.5), PANE, stone, face=face)
+            return out
+        S = block(rot, snow, a, b, y0, y1, H, wall, roof, trim=stone, floors=((m(4.8), m(6.5)),), xs=xs, w=0.044, nside=2, shape="hip" if not gable else "x", rise=m(2.2), ridge=0.7, over=0.028, socle=(170, 160, 144), socle_z=m(0.5), extra=f, **KW)
+        if gable:
+            def tri(ctx, out):
+                r = np.hypot((ctx.x - 0.5) * TW, (ctx.z - H - m(1.3)) * ZW)
+                return paint(paint(out, r < 3.6, (72, 70, 72)), r < 2.8, (248, 248, 244))
+            S += block(rot, snow, 0.36, 0.64, y0 - 0.02, y1 + 0.02, H + m(0.5), wall, roof, trim=stone, floors=((m(4.8), m(6.5)),), n=3, w=0.042, nside=0, shape="y", rise=m(2.8), over=0.026, socle=(170, 160, 144), socle_z=m(0.5), extra=lambda ctx, out: arches(ctx, arches(ctx, strips(0.36, 0.64, y0 - 0.02, y1 + 0.02, stone, 0.020, ((m(4.0), 0.6),))(ctx, out), (0.42, 0.50, 0.58), 0.050, m(0.1), m(2.6), (92, 62, 50), stone, face="S"), (0.42, 0.50, 0.58), 0.050, m(0.1), m(2.6), (92, 62, 50), stone, face="N"), gable=tri, **KW)
+        else:
+            S += [chimney(rot, x, 0.55, H + m(1.2), H + m(3.2), (190, 120, 90)) for x in (0.32, 0.68)]
+        return S + [track_board(rot, 0.42, 0.58, y0 - 0.026, m(3.2), m(4.0))] + apron(rot, 0.5, 0.5, STREET, (190, 186, 178))
+    return model
+
+
+def semily(rot, snow):
+    """Semily: two storeys, ochre-yellow, a gable at both ends with a small toothed edge, red-brown roof, brown windows, a dark veranda along the front (photo Semily - nádraží po rekonstrukci (stav září 2024) (1))"""
+    Y, BR, R = (246, 208, 108), (112, 66, 44), tiles((134, 66, 52), dark=0.86)
+    y0, y1, H, T = 0.38, 0.73, m(7.2), m(8.4)
+    kw = dict(trim=BR, socle=(196, 176, 130), socle_z=m(0.4), glass=PANE, frame=0.006, noise=4)
+    S = block(rot, snow, 0.30, 0.72, y0, y1, H, Y, R, floors=((m(1.1), m(2.8)), (m(4.7), m(6.2))), n=6, w=0.036, nside=0, shape="x", rise=m(1.9), over=0.012, **kw)
+    for a, b in ((0.06, 0.34), (0.68, 0.94)):
+        xc = (a + b) / 2
+        S += block(rot, snow, a, b, y0 - 0.04, y1 + 0.04, T, Y, R, floors=((m(1.1), m(2.8)), (m(4.9), m(6.5))), n=2, w=0.038, nside=2, shape="y", rise=m(2.8), over=0.036, gable=lambda ctx, out, xc=xc: paint(out, (np.abs(ctx.x - xc) < 0.018) & (np.abs(ctx.z - T - m(0.7)) < m(0.45)), PANE), **kw)
+    return S + posts(rot, 0.08, 0.98, y0 - 0.02, m(3.9), (84, 74, 72), (112, 62, 46), 6, depth=0.145) + [track_board(rot, 0.42, 0.56, 0.205, m(3.6), m(4.4))] + apron(rot, 0.5, 0.5, STREET, (190, 188, 182))
+
+
 # ----------------------------------------------------------------- the halls of the bus stations
 def lipa_an(rot, snow):
     """Česká Lípa, the bus station: a long block of two storeys, pale blue-grey, flat roof, square white windows upstairs, the ground floor set back behind square posts with a glazed front, the name in red capitals (photo Autobusové nádraží Česká Lípa (2025))"""
@@ -452,6 +639,22 @@ def bor_an(rot, snow):
     return S + [rot.solid(box(0.10, 0.32, 0.36, 0.78, 0, m(0.9)), (150, 148, 142))] + apron(rot, 0.5, 0.5, (176, 172, 164), (176, 172, 164))
 
 
+def doksy_an(rot, snow):
+    """Doksy, the bus station rebuilt until February 2026: a low waiting house of brown timber slats under a flat roof with an open part, beside it a lawn with a gravel path and a pergola of dark steel with slats (after pictures from the air on the page named in the list, looked at only)"""
+    W, D = (158, 108, 72), (56, 60, 66)
+
+    def slat(ctx):
+        u = np.where(np.abs(ctx.n[:, 1]) > 0.7, ctx.x, ctx.y)
+        out = np.where((np.mod(u, 0.022) < 0.007)[:, None], np.array(W, float) - 34, flat(W, 6)(ctx))
+        return paint(out, (np.abs(ctx.n[:, 1]) > 0.7) & (np.abs(ctx.x - 0.30) < 0.05) & (ctx.z > m(1.0)) & (ctx.z < m(2.6)), PANE)
+    S = [rot.solid(box(0.10, 0.44, 0.40, 0.66, 0, m(3.0)), mat=slat), rot.solid(box(0.07, 0.66, 0.36, 0.70, m(3.0), m(3.5)), mat=lambda ctx: np.where((ctx.n[:, 2] > 0.5)[:, None], flat((132, 134, 134), 5)(ctx), np.array(D, float)), snow=True)]
+    S += [rot.solid(box(x - 0.007, x + 0.007, y - 0.007, y + 0.007, 0, m(3.0)), D) for x in (0.54, 0.64) for y in (0.38, 0.68)] + [rot.solid(box(0.47, 0.62, 0.42, 0.45, m(0.4), m(0.55)), W)]
+    S += [rot.solid(box(0.70, 0.98, 0.10, 0.95, 0, 0.7), mat=lambda ctx: np.where((np.abs(ctx.x - 0.84 - 0.05 * np.sin(ctx.y * 9)) < 0.030)[:, None], flat((196, 184, 158), 9)(ctx), flat((98, 146, 72), 12)(ctx)))]
+    S += [rot.solid(box(x - 0.006, x + 0.006, y - 0.006, y + 0.006, 0, m(2.8)), D) for x in (0.74, 0.94) for y in (0.30, 0.50, 0.70)] + [rot.solid(box(0.72, 0.96, y - 0.005, y + 0.005, m(2.7), m(2.95)), (150, 104, 70)) for y in np.linspace(0.28, 0.72, 9)]
+    S += [rot.solid(box(0.06, 0.94, 0.955, 0.965, 0, m(1.7)), mat=lambda ctx: np.where((np.mod(ctx.x, 0.020) < 0.005)[:, None], np.array((150, 88, 50), float), np.array((190, 118, 68), float)))]
+    return S + apron(rot, 0.5, 0.5, (194, 190, 180), (194, 190, 180))
+
+
 def tanvald_snack(rot, snow):
     """Tanvald, Terminál, the round light blue snack house under a white pointed tent roof (photo Bus and train terminal II, Tanvald)"""
     def tent(p):
@@ -469,6 +672,8 @@ def tanvald_snack(rot, snow):
     return S + apron(rot, 0.5, 0.5, (196, 180, 148), (196, 180, 148))
 
 
-MODELS = {"lbk_kind10_orange": brick_timber(tiles((188, 100, 66), dark=0.86), True), "lbk_kind10_grey": brick_timber(sheet_metal((128, 130, 132)), False), "lbk_lipa_an": lipa_an, "lbk_lipa_an_wing": lipa_an_wing, "lbk_bor_an": bor_an, "lbk_tanvald_snack": tanvald_snack,
+MODELS = {"lbk_tanvald_left": tanvald(False), "lbk_tanvald_right": tanvald(True), "lbk_brod_left": brod("left"), "lbk_brod_middle": brod("middle"), "lbk_brod_right": brod("right"), "lbk_jablonec": jablonec, "lbk_frydlant": frydlant, "lbk_frydlant_left": frydlant_wing(False), "lbk_frydlant_right": frydlant_wing(True),
+          "lbk_jablonne_left": jablonne("left"), "lbk_jablonne_middle": jablonne("middle"), "lbk_jablonne_right": jablonne("right"), "lbk_hradek_house": long_arched((248, 242, 224), (214, 176, 110), sheet_metal((140, 144, 148))), "lbk_chrastava_house": long_arched((238, 168, 142), (226, 204, 164), tiles((84, 80, 84), dark=0.86), True), "lbk_semily_house": semily,
+          "lbk_kind10_orange": brick_timber(tiles((188, 100, 66), dark=0.86), True), "lbk_kind10_grey": brick_timber(sheet_metal((128, 130, 132)), False), "lbk_lipa_an": lipa_an, "lbk_lipa_an_wing": lipa_an_wing, "lbk_bor_an": bor_an, "lbk_tanvald_snack": tanvald_snack, "lbk_doksy_an": doksy_an,
           "lbk_liberec_gable": liberec_gable, "lbk_liberec_link": liberec_link, "lbk_liberec_middle": liberec_middle, "lbk_lipa_high": lipa(True), "lbk_lipa_low": lipa(False), "lbk_turnov_left": turnov_end(False), "lbk_turnov_right": turnov_end(True), "lbk_turnov_middle": turnov_middle,
           "lbk_turnov_yellow": turnov_yellow, "lbk_mimon": mimon, "lbk_bor": bor, "lbk_bor_wing": bor_wing, "lbk_doksy": doksy, "lbk_doksy_annex": doksy_annex, "lbk_splavy": splavy, "lbk_brick_small": brick_small}

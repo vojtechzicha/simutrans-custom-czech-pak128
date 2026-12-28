@@ -153,3 +153,66 @@ objects:
     name_cs: "Tramvajová zastávka Liberec, linka 11, nástupiště u vlastního tělesa, nový přístřešek, vpravo"
     card: {name: "Liberec tram stop", place: "Liberecký kraj", Side: "Right side", Ground: "Own track", Shelter: "Brown panels", Sign: "Departure board"}
     fields: {level: 4, enables_pax: 1, intro_year: 2024}
+
+  - id: Tram-Fugnerova-Arch
+    sprite: fugnerova-arch
+    layouts: 8
+    generate: {model: lbk_t_fugnerova_arch, side: L, stretch: 1.6}
+    name_en: "Terminal Fügnerova, arch with the clock over the track"
+    name_cs: "Terminál Fügnerova, oblouk s hodinami nad kolejí"
+    card: {name: "Terminal Fügnerova", place: "Liberecký kraj", Part: "Arch with the clock"}
+    fields: {level: 10, enables_pax: 1, intro_year: 1995}
+
+  - id: Tram-Fugnerova-L
+    sprite: fugnerova-l
+    layouts: 8
+    generate: {model: lbk_t_fugnerova, side: L}
+    name_en: "Liberec, tram stop Fügnerova, steel hoops over the pedestrian street, left side"
+    name_cs: "Liberec, zastávka Fügnerova, ocelové brány nad pěší zónou, vlevo"
+    card: {name: "Fügnerova", place: "Liberecký kraj", Side: "Left side", Shelter: "Post only"}
+    fields: {level: 5, enables_pax: 1, intro_year: 1995}
+
+  - id: Tram-Fugnerova-P
+    sprite: fugnerova-p
+    layouts: 8
+    generate: {model: lbk_t_fugnerova, side: P}
+    name_en: "Liberec, tram stop Fügnerova, steel hoops over the pedestrian street, right side"
+    name_cs: "Liberec, zastávka Fügnerova, ocelové brány nad pěší zónou, vpravo"
+    card: {name: "Fügnerova", place: "Liberecký kraj", Side: "Right side", Shelter: "Post only"}
+    fields: {level: 5, enables_pax: 1, intro_year: 1995}
+
+  - id: Tram-Fugnerova-Shelter-L
+    sprite: fugnerova-shelter-l
+    layouts: 8
+    generate: {model: lbk_t_fugnerova_shelter, side: L}
+    name_en: "Liberec, tram stop Fügnerova, steel hoops, green arched shelter, left side"
+    name_cs: "Liberec, zastávka Fügnerova, ocelové brány, zelený obloukový přístřešek, vlevo"
+    card: {name: "Fügnerova", place: "Liberecký kraj", Side: "Left side", Shelter: "Arched shelter"}
+    fields: {level: 5, enables_pax: 1, intro_year: 1995}
+
+  - id: Tram-Fugnerova-Shelter-P
+    sprite: fugnerova-shelter-p
+    layouts: 8
+    generate: {model: lbk_t_fugnerova_shelter, side: P}
+    name_en: "Liberec, tram stop Fügnerova, steel hoops, green arched shelter, right side"
+    name_cs: "Liberec, zastávka Fügnerova, ocelové brány, zelený obloukový přístřešek, vpravo"
+    card: {name: "Fügnerova", place: "Liberecký kraj", Side: "Right side", Shelter: "Arched shelter"}
+    fields: {level: 5, enables_pax: 1, intro_year: 1995}
+
+  - id: Tram-Saldovo-L
+    sprite: saldovo-l
+    layouts: 8
+    generate: {model: lbk_t_saldovo, side: L}
+    name_en: "Liberec, tram stop Šaldovo náměstí, long shelter with small bays, left side"
+    name_cs: "Liberec, zastávka Šaldovo náměstí, dlouhý přístřešek s oblouky, vlevo"
+    card: {name: "Šaldovo náměstí", place: "Liberecký kraj", Side: "Left side"}
+    fields: {level: 5, enables_pax: 1, intro_year: 1995}
+
+  - id: Tram-Saldovo-P
+    sprite: saldovo-p
+    layouts: 8
+    generate: {model: lbk_t_saldovo, side: P}
+    name_en: "Liberec, tram stop Šaldovo náměstí, long shelter with small bays, right side"
+    name_cs: "Liberec, zastávka Šaldovo náměstí, dlouhý přístřešek s oblouky, vpravo"
+    card: {name: "Šaldovo náměstí", place: "Liberecký kraj", Side: "Right side"}
+    fields: {level: 5, enables_pax: 1, intro_year: 1995}

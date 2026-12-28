@@ -791,7 +791,13 @@ Railway (`station-rail/lbk-nadrazi/`, `tools/stoprender/lbk_rail.py`, `tools/bui
 
 Bus stations (`station-road/lbk-terminaly/`, `lbk_bus.py`, `-L` / `-P` / `-BS`): Liberec (green arcades under glass), Semily, Hrádek, Česká Lípa, Nový Bor, Tanvald (`-Tanvald` the mast with the sail, `-Tanvald-Wall` the other kerb), Harrachov (`-Museum` for its end), and Turnov, one slab over the lane with stands on both kerbs. Halls: Česká Lípa, Nový Bor, Tanvald's snack house.
 
-**Still to do**: `LBK/2026-12-28/stations_rail.md` nos. 9, 13-16, 18 and on, `stations_road.md` nos. 9-16, Terminal Fügnerova, Šaldovo náměstí, the loops, the red post on two legs.
+Mimoň and Doksy (with its waiting house) are plain islands with their own shelters; Dubá is `VZ-StationsIREDO-Stop-Old-Hoop`.
+
+**Terminal Fügnerova** is two objects: `Bus-Fugnerova`, the wings over the bus road with stands on both kerbs (`station-road/lbk-terminaly`), and `Tram-Fugnerova-Arch`, the glass arch with the clock on one tile of the tram track (`lbk_tram.py`). The game allows no stop on a crossing, so the arch stands on the tram tile right before the bus road, best on its southern or eastern side, where nothing hides it; with two tracks each gets one. `Tram-Fugnerova[-Shelter]` is the stop in the pedestrian street behind it with the steel hoops, `Tram-Saldovo` Šaldovo náměstí.
+
+More station houses (nos. 9, 13-16, 18-20): Tanvald (two halves), Železný Brod, Frýdlant and Jablonné in three pieces, Jablonec, Hrádek, Chrastava, Semily.
+
+**Still to do**: `LBK/2026-12-28/stations_rail.md` nos. 21-30 and 34-51, `stations_road.md` nos. 9, 10, 13-16, the loops (N3-N8), the red post on two legs.
 
 ### Kraj Vysočina (`station-road/vys-zastavky/`, `station-road/vys-terminaly/`, `station-rail/vys-nadrazi/`)
 

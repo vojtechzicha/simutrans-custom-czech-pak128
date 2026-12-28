@@ -1,6 +1,8 @@
 # Bus stations of the Liberecký kraj (tools/stoprender/lbk_bus.py, halls in tools/buildingrender/stations_lbk.py), after the list of the Liberecký timetable
-# session of 28 December 2026 (stations_road.md, nos. 1-8) and the photographs named in the models. -L is the far kerb (north or west of the road), -P the
+# session of 28 December 2026 (stations_road.md, nos. 1-8, 11, 12; stops_lbk.md, N1) and the photographs named in the models. -L is the far kerb (north or west of the road), -P the
 # near one, -BS both. Turnov is one roof over the lane with stands on both kerbs; lanes side by side make the whole terminal.
+# Terminal Fügnerova: its wings are Bus-Fugnerova on the bus road, the arch with the clock is Tram-Fugnerova-Arch on the
+# tram tile right before the crossing with that road (no stop may stand on a crossing).
 # Česká Lípa, seen from the street from left to right: Hall (once or twice), Wing.
 #
 # Sprites are generated: python tools/gen_stops.py station-road/lbk-terminaly [--only SPRITE] [--preview DIR]
@@ -280,3 +282,75 @@ objects:
     name_cs: "Tanvald, budova autobusového nádraží, kulaté občerstvení"
     card: {name: "Tanvald bus station building", place: "Liberecký kraj", Part: "Snack house", section: "Bus stations"}
     fields: {type: extension, level: 3, enables_pax: 1, enables_post: 1, intro_year: 2010}
+
+  - id: Bus-Fugnerova
+    sprite: fugnerova
+    layouts: 8
+    generate: {model: lbk_bus_fugnerova, side: L}
+    name_en: "Liberec, Terminal Fügnerova, wing over the bus road, both sides"
+    name_cs: "Liberec, Terminál Fügnerova, křídlo nad silnicí, po obou stranách"
+    card: {name: "Terminal Fügnerova", place: "Liberecký kraj", Side: "Both sides", section: "Bus stations"}
+    fields: {level: 12, enables_pax: 1, intro_year: 1995}
+
+  - id: Bus-Mimon-L
+    sprite: mimon-l
+    layouts: 8
+    generate: {model: lbk_bus_mimon, side: L}
+    name_en: "Mimoň, bus station, black glass shelter, left side"
+    name_cs: "Mimoň, autobusové nádraží, černý prosklený přístřešek, vlevo"
+    card: {name: "Mimoň bus station", place: "Liberecký kraj", Side: "Left side", section: "Bus stations"}
+    fields: {level: 4, enables_pax: 1, intro_year: 2024}
+
+  - id: Bus-Mimon-P
+    sprite: mimon-p
+    layouts: 8
+    generate: {model: lbk_bus_mimon, side: P}
+    name_en: "Mimoň, bus station, black glass shelter, right side"
+    name_cs: "Mimoň, autobusové nádraží, černý prosklený přístřešek, vpravo"
+    card: {name: "Mimoň bus station", place: "Liberecký kraj", Side: "Right side", section: "Bus stations"}
+    fields: {level: 4, enables_pax: 1, intro_year: 2024}
+
+  - id: Bus-Mimon-BS
+    sprite: mimon-bs
+    layouts: 8
+    generate: {model: lbk_bus_mimon, side: BS}
+    name_en: "Mimoň, bus station, black glass shelter, both sides"
+    name_cs: "Mimoň, autobusové nádraží, černý prosklený přístřešek, po obou stranách"
+    card: {name: "Mimoň bus station", place: "Liberecký kraj", Side: "Both sides", section: "Bus stations"}
+    fields: {level: 6, enables_pax: 1, intro_year: 2024}
+
+  - id: Bus-Doksy-L
+    sprite: doksy-l
+    layouts: 8
+    generate: {model: lbk_bus_doksy, side: L}
+    name_en: "Doksy, bus station, dark steel shelter, left side"
+    name_cs: "Doksy, autobusové nádraží, tmavý ocelový přístřešek, vlevo"
+    card: {name: "Doksy bus station", place: "Liberecký kraj", Side: "Left side", section: "Bus stations"}
+    fields: {level: 4, enables_pax: 1, intro_year: 2026}
+
+  - id: Bus-Doksy-P
+    sprite: doksy-p
+    layouts: 8
+    generate: {model: lbk_bus_doksy, side: P}
+    name_en: "Doksy, bus station, dark steel shelter, right side"
+    name_cs: "Doksy, autobusové nádraží, tmavý ocelový přístřešek, vpravo"
+    card: {name: "Doksy bus station", place: "Liberecký kraj", Side: "Right side", section: "Bus stations"}
+    fields: {level: 4, enables_pax: 1, intro_year: 2026}
+
+  - id: Bus-Doksy-BS
+    sprite: doksy-bs
+    layouts: 8
+    generate: {model: lbk_bus_doksy, side: BS}
+    name_en: "Doksy, bus station, dark steel shelter, both sides"
+    name_cs: "Doksy, autobusové nádraží, tmavý ocelový přístřešek, po obou stranách"
+    card: {name: "Doksy bus station", place: "Liberecký kraj", Side: "Both sides", section: "Bus stations"}
+    fields: {level: 6, enables_pax: 1, intro_year: 2026}
+
+  - id: Building-DoksyBus
+    sprite: b-doksy
+    layouts: 4
+    generate: {building: lbk_doksy_an, stretch: 1.4}
+    name_en: "Doksy, bus station, waiting house and pergola"
+    name_cs: "Doksy, autobusové nádraží, čekárna a pergola"
+    card: {name: "Doksy bus station building", place: "Liberecký kraj", section: "Bus stations"}
+    fields: {type: extension, level: 4, enables_pax: 1, enables_post: 1, intro_year: 2026}
