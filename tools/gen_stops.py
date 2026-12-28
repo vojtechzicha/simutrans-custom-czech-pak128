@@ -75,6 +75,7 @@ import ulk_tram  # noqa: E402
 import ulk_bus  # noqa: E402
 import ulk_rail  # noqa: E402
 import jhc_rail  # noqa: E402
+import jhc_bus  # noqa: E402
 import stc  # noqa: E402
 sys.path.insert(0, str(HERE / "buildingrender"))
 import village  # noqa: E402
@@ -91,12 +92,13 @@ import stations_kvk  # noqa: E402
 import stations_ulk  # noqa: E402
 import stations_ulk2  # noqa: E402
 import stations_jhc  # noqa: E402
+import stations_jhc2  # noqa: E402
 import stations_stc  # noqa: E402
 import stations_praha  # noqa: E402
 import stations_vys  # noqa: E402
 
-MODELS = {**metro.MODELS, **metro_ug.MODELS, **bus.MODELS, **tram.MODELS, **rail.MODELS, **brno.MODELS, **brno_city.MODELS, **brno_own.MODELS, **olk.MODELS, **pak.MODELS, **pak_road.MODELS, **iredo_road.MODELS, **regular.MODELS, **low.MODELS, **hkk.MODELS, **zlk_st.MODELS, **stc.MODELS, **plk_road.MODELS, **plk_bus.MODELS, **zlk_road.MODELS, **vys_road.MODELS, **vys.MODELS, **vys_bus.MODELS, **kvk.MODELS, **msk_tram.MODELS, **msk.MODELS, **msk_road.MODELS, **jhc_road.MODELS, **kvk_road.MODELS, **ulk_road.MODELS, **lbk_road.MODELS, **lbk_tram.MODELS, **ulk_tram.MODELS, **ulk_bus.MODELS, **ulk_rail.MODELS, **jhc_rail.MODELS, **plk_rail.MODELS, **plk_tram.MODELS}
-BUILDINGS = {**stations.MODELS, **stations_olk.MODELS, **stations_pak.MODELS, **stations_regular.MODELS, **stations_hkk.MODELS, **stations_zlk.MODELS, **stations_stc.MODELS, **stations_praha.MODELS, **stations_msk.MODELS, **stations_plk.MODELS, **stations_plk2.MODELS, **stations_kvk.MODELS, **stations_ulk.MODELS, **stations_ulk2.MODELS, **stations_jhc.MODELS, **stations_vys.MODELS}
+MODELS = {**metro.MODELS, **metro_ug.MODELS, **bus.MODELS, **tram.MODELS, **rail.MODELS, **brno.MODELS, **brno_city.MODELS, **brno_own.MODELS, **olk.MODELS, **pak.MODELS, **pak_road.MODELS, **iredo_road.MODELS, **regular.MODELS, **low.MODELS, **hkk.MODELS, **zlk_st.MODELS, **stc.MODELS, **plk_road.MODELS, **plk_bus.MODELS, **zlk_road.MODELS, **vys_road.MODELS, **vys.MODELS, **vys_bus.MODELS, **kvk.MODELS, **msk_tram.MODELS, **msk.MODELS, **msk_road.MODELS, **jhc_road.MODELS, **kvk_road.MODELS, **ulk_road.MODELS, **lbk_road.MODELS, **lbk_tram.MODELS, **ulk_tram.MODELS, **ulk_bus.MODELS, **ulk_rail.MODELS, **jhc_rail.MODELS, **jhc_bus.MODELS, **plk_rail.MODELS, **plk_tram.MODELS}
+BUILDINGS = {**stations.MODELS, **stations_olk.MODELS, **stations_pak.MODELS, **stations_regular.MODELS, **stations_hkk.MODELS, **stations_zlk.MODELS, **stations_stc.MODELS, **stations_praha.MODELS, **stations_msk.MODELS, **stations_plk.MODELS, **stations_plk2.MODELS, **stations_kvk.MODELS, **stations_ulk.MODELS, **stations_ulk2.MODELS, **stations_jhc.MODELS, **stations_jhc2.MODELS, **stations_vys.MODELS}
 TILE = core.TILE
 KEY = core.KEY
 

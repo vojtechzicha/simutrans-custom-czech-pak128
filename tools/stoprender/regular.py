@@ -518,6 +518,35 @@ def green_passage(tile, z):
     return S + [box(tile, (a0 + 0.02, c0 + 0.010, z), (a1 - 0.02, c1 - 0.010, z + 0.25), (74, 74, 72))]
 
 
+def stairs(flat=False, half=False):
+    def shelter(tile, z):
+        """The roofed stairs and ramps of the corridor Tábor - Veselí: white-grey concrete foot walls, on them dark blue steel posts with clear glass and a white arched roof (Planá nad Lužnicí, Sezimovo Ústí) or a flat one with a strong blue edge
+        (Chotoviny); the piece runs on from tile to tile. half: one half of it, whole on an island (atlasdrah.net 11760, 11759, 11756, looked at only)"""
+        a0, a1 = ends(tile, 0.06)
+        c0, c1, blue = 0.0 if half else 0.022, 0.108 if half else 0.128, (36, 58, 122)
+        mid, w = (0.0, c1 + 0.012) if half else ((c0 + c1) / 2, (c1 - c0) / 2 + 0.014)
+        top = z + 10.0
+        rz = (lambda c: top + 0.0 * np.asarray(c)) if flat else (lambda c: top + 2.6 * np.sqrt(np.clip(1 - ((np.asarray(c) - mid) / (w * 1.04)) ** 2, 0, 1)))
+
+        def sheet(ctx):
+            out = np.where((np.mod(ctx.a, 1 / 8) < 0.010)[:, None], np.array((196, 200, 202), float), noisy((176, 184, 190) if flat else (232, 234, 234), ctx, 5))
+            return np.where((ctx.n[:, 2] < 0.35)[:, None], np.array((34, 70, 164) if flat else (214, 218, 220), float), out)
+        S = [Solid(lambda p: sd_profile(p, a0 - 0.012, a1 + 0.012, max(0.0, mid - w), mid + w, rz, 1.5 if flat else 0.9), mat=sheet, part=side(tile))]
+        for c in ((c1,) if half else (c0, c1)):
+            S += [box(tile, (a0, c - 0.006, z), (a1, c + 0.006, z + 2.8), (222, 220, 212)), box(tile, (a0, c - 0.002, z + 2.8), (a1, c + 0.002, top), (180, 202, 210), glass=0.62), box(tile, (a0, c - 0.004, top - 0.7), (a1, c + 0.004, top + 0.2), blue)]
+            for a in np.arange(1 / 12, 1.0, 1 / 6):
+                if a0 < a < a1:
+                    S.append(box(tile, (a - 0.006, c - 0.006, z + 2.4), (a + 0.006, c + 0.006, top + 0.1), blue))
+            for e, a in ((tile.end_a0, a0), (tile.end_a1, a1)):
+                if e:
+                    S.append(box(tile, (a - 0.006, c - 0.007, z), (a + 0.006, c + 0.007, top + 0.1), blue))
+        for e, a in ((tile.end_a0, a0 - 0.010), (tile.end_a1, a1 + 0.010)):                 # the blue sign over the way in
+            if e:
+                S.append(box(tile, (a - 0.004, max(0.0, mid - 0.034), top - 1.9), (a + 0.004, mid + 0.034, top - 0.2), (30, 92, 176)))
+        return S + [box(tile, (a0 + 0.02, c0 + (0 if half else 0.010), z), (a1 - 0.02, c1 - 0.010, z + 0.25), (74, 74, 72))]
+    return shelter
+
+
 def blue_box(tile, z):
     """The box of the Elbe line, all in strong royal blue: a steel frame, blue sheet at the back up to the waist and glass above it, one end closed with finely perforated sheet, the front open, a flat roof with a blue edge and the name board
     standing on it (Oleško, Choratice, Nové Kopisty and sixteen more; atlasdrah.net 13231, 13244, 13234 in the list of the Ústecký timetable session)"""
@@ -591,10 +620,11 @@ SHELTERS = {"open": None, "blue_box": blue_box, "leaning_blue": leaning_hut((158
             "steel_blue": lambda t, z: teal_sheet(t, z, (36, 84, 176)), "panel_yellow": panel_hut((238, 220, 156)), "panel_white": panel_hut((212, 214, 210)), "anthracite": anthracite,
             "leaning_sheet": leaning_sheet, "arched_sheet": arched_sheet, "red_tiles": red_tiles, "long_canopy": long_canopy,
             "white_box": white_box(), "yellow_box": white_box(sides=(240, 206, 96), edge=(112, 128, 126)), "double_box": white_box(edge=(150, 74, 56), double=True), "cut_corners": cut_corners, "split_blocks": split_blocks,
-            "braced_teal": braced((34, 134, 114), (238, 230, 204)), "braced_blue": braced((104, 126, 146), (238, 230, 204)), "braced_brown": braced((112, 76, 52), (214, 210, 200)), "green_passage": green_passage}
+            "braced_teal": braced((34, 134, 114), (238, 230, 204)), "braced_blue": braced((104, 126, 146), (238, 230, 204)), "braced_brown": braced((112, 76, 52), (214, 210, 200)), "green_passage": green_passage,
+            "stairs_arched": stairs(), "stairs_flat": stairs(flat=True), "stairs_island": stairs(half=True)}
 _ULK = ("blue_box", "leaning_blue", "leaning_yellow", "azd_glass")
 _KVK = ("white_box", "yellow_box", "double_box", "cut_corners", "split_blocks", "braced_teal", "braced_blue", "braced_brown")
-_ONE = {"leaning_sheet": "low", "arched_sheet": "console", "red_tiles": "ribbed", "long_canopy": "ribbed", "green_passage": "console", "leaning_blue": "low", "leaning_yellow": "low", "azd_glass": "white"}          # drawn on one slab only
+_ONE = {"leaning_sheet": "low", "arched_sheet": "console", "red_tiles": "ribbed", "long_canopy": "ribbed", "green_passage": "console", "stairs_arched": "console", "stairs_flat": "console", "stairs_island": "ribbed", "leaning_blue": "low", "leaning_yellow": "low", "azd_glass": "white"}          # drawn on one slab only
 
 
 def stop(kind, shelter):
@@ -609,7 +639,7 @@ def stop(kind, shelter):
             S = white_slab(tile) if kind == "white" else slab(tile, kind)
         if kind == "console":
             S += fence(tile, (146, 138, 128), z)
-        if shelter not in ("long_canopy", "green_passage") and (kind != "narrow" or shelter == "open"):
+        if shelter not in ("long_canopy", "green_passage", "stairs_arched", "stairs_flat", "stairs_island") and (kind != "narrow" or shelter == "open"):
             S += lamps(tile, post, SODIUM, lamp, at=(0.12,)) if lamp == "cobra" else lamps(tile, post, kind=lamp, at=(0.12,))
         if SHELTERS[shelter] is not None:
             return S + SHELTERS[shelter](tile, z)

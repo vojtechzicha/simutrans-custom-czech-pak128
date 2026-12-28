@@ -111,6 +111,8 @@ SIGNS = {
     # Jihočeský kraj since the summer of 2026: the disc with a blue cap and foot and nothing in its white middle, on one tube with a light grey case (photos Valtínov, autobusová zastávka; Bus Vyšší Brod, klášter)
     "jhc": Drawing(["..BBBB..", ".BBBBBB.", "BBWWWWBB", "BWWWWWWB", "BWWWWWWB", "BBWWWWBB", ".BBBBBB.", "..BBBB.."], n_("...Pp...", 6) + [".LLLLLL.", ".LWWWWL.", ".LGGWGL.", ".LWWWWL.", ".LGWGGL.", ".LWWWWL.", ".LLLLLL."] + n_("...Pp...", 7),
                    n_("...Pp...", 6) + n_(".LLLLLL.", 7) + n_("...Pp...", 7), disc=8),
+    # Tábor, the stands of the bus station: an orange square with a black number over a white board (photos and street view of 2022)
+    "tabor": Drawing(["oooooooo", "oKoKKKoo", "oKoKoKoo", "oKoKoKoo", "oKoKoKoo", "oKoKKKoo", "oooooooo", "WWWWWWWW", "WLLWLLWW", "WWWWWWWW", "WLWLLLWW", "WWWWWWWW"], n_("...Pp...", 3) + [".SSSSSS.", ".SWWWWS.", ".SLLWLS.", ".SWWWWS.", ".SSSSSS."] + n_("...Pp...", 6), n_("...Pp...", 3) + n_(".SSSSSS.", 5) + n_("...Pp...", 6)),
     # Karlovarský kraj: the disc with a blue cap and foot, in its white middle the V of a red and a blue wedge and two dark lines with a red one between them, no name plate; the light grey board with a dark blue band for the stop's name
     # (photos Jáchymov, označení zastávky IDOK; Lesík (Nejdek), autobusová zastávka 2020)
     "idok": Drawing(["..BBBB..", ".BBBBBB.", "BRWCWWWB", "BRCWKKKB", "BWRWRRRB", "BWWWKKKB", ".BBBBBB.", "..BBBB.."], n_("...Pp...", 6) + ["NNNNNNN.", "LWWLWWL.", "LWWLWWL.", "LLLLLLL.", "LWWLLLL.", "LLLLLLL."] + n_("...Pp...", 8),

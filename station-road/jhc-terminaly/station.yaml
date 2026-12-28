@@ -1,0 +1,138 @@
+# Bus stations of the Jihočeský kraj (tools/stoprender/jhc_bus.py), after the list of the Jihočeský timetable session of 28 December 2026
+# (stations_road.md, nos. 7 and 8) and the photographs named in the models. -L is the far kerb (north or west of the road), -P the near one,
+# -BS both. One roof in three colours serves six towns more; the object is named after one of them, its display name lists them.
+# The hall of Tábor, seen from the street from left to right: Wing, Hall, Wing.
+#
+# Sprites are generated: python tools/gen_stops.py station-road/jhc-terminaly [--only SPRITE] [--preview DIR]
+
+group: StationsJHC
+stretch: 1.8
+
+preview_vehicle: {sheet: ../../vehicle-bus/jikord/crossway_line_10_8m/sprites/busem.png, row: 0, yoff: 0}
+
+objects:
+  - id: Bus-Tabor-L
+    sprite: tabor-l
+    layouts: 8
+    generate: {model: jhc_bus_tabor, side: L}
+    name_en: "Tábor, bus station, grey roof on red beams, left side"
+    name_cs: "Tábor, autobusové nádraží, šedá střecha na červených nosnících, vlevo"
+    card: {name: "Tábor bus station", place: "Jihočeský kraj", Side: "Left side", section: "Bus stations"}
+    fields: {level: 6, enables_pax: 1, intro_year: 1985}
+
+  - id: Bus-Tabor-P
+    sprite: tabor-p
+    layouts: 8
+    generate: {model: jhc_bus_tabor, side: P}
+    name_en: "Tábor, bus station, grey roof on red beams, right side"
+    name_cs: "Tábor, autobusové nádraží, šedá střecha na červených nosnících, vpravo"
+    card: {name: "Tábor bus station", place: "Jihočeský kraj", Side: "Right side", section: "Bus stations"}
+    fields: {level: 6, enables_pax: 1, intro_year: 1985}
+
+  - id: Bus-Tabor-BS
+    sprite: tabor-bs
+    layouts: 8
+    generate: {model: jhc_bus_tabor, side: BS}
+    name_en: "Tábor, bus station, grey roof on red beams, both sides"
+    name_cs: "Tábor, autobusové nádraží, šedá střecha na červených nosnících, po obou stranách"
+    card: {name: "Tábor bus station", place: "Jihočeský kraj", Side: "Both sides", section: "Bus stations"}
+    fields: {level: 9, enables_pax: 1, intro_year: 1985}
+
+  - id: Bus-JindrichuvHradec-L
+    sprite: dark-l
+    layouts: 8
+    generate: {model: jhc_bus_dark, side: L}
+    name_en: "Jindřichův Hradec and Dačice, bus station, dark grey roof, left side"
+    name_cs: "Jindřichův Hradec a Dačice, autobusové nádraží, tmavě šedá střecha, vlevo"
+    card: {name: "Jindřichův Hradec bus station", place: "Jihočeský kraj", Side: "Left side", section: "Bus stations"}
+    fields: {level: 6, enables_pax: 1, intro_year: 1985}
+
+  - id: Bus-JindrichuvHradec-P
+    sprite: dark-p
+    layouts: 8
+    generate: {model: jhc_bus_dark, side: P}
+    name_en: "Jindřichův Hradec and Dačice, bus station, dark grey roof, right side"
+    name_cs: "Jindřichův Hradec a Dačice, autobusové nádraží, tmavě šedá střecha, vpravo"
+    card: {name: "Jindřichův Hradec bus station", place: "Jihočeský kraj", Side: "Right side", section: "Bus stations"}
+    fields: {level: 6, enables_pax: 1, intro_year: 1985}
+
+  - id: Bus-JindrichuvHradec-BS
+    sprite: dark-bs
+    layouts: 8
+    generate: {model: jhc_bus_dark, side: BS}
+    name_en: "Jindřichův Hradec and Dačice, bus station, dark grey roof, both sides"
+    name_cs: "Jindřichův Hradec a Dačice, autobusové nádraží, tmavě šedá střecha, po obou stranách"
+    card: {name: "Jindřichův Hradec bus station", place: "Jihočeský kraj", Side: "Both sides", section: "Bus stations"}
+    fields: {level: 9, enables_pax: 1, intro_year: 1985}
+
+  - id: Bus-Kaplice-L
+    sprite: light-l
+    layouts: 8
+    generate: {model: jhc_bus_light, side: L}
+    name_en: "Kaplice, Trhové Sviny and Týn nad Vltavou, bus station, light grey roof, left side"
+    name_cs: "Kaplice, Trhové Sviny a Týn nad Vltavou, autobusové nádraží, světle šedá střecha, vlevo"
+    card: {name: "Kaplice bus station", place: "Jihočeský kraj", Side: "Left side", section: "Bus stations"}
+    fields: {level: 6, enables_pax: 1, intro_year: 1985}
+
+  - id: Bus-Kaplice-P
+    sprite: light-p
+    layouts: 8
+    generate: {model: jhc_bus_light, side: P}
+    name_en: "Kaplice, Trhové Sviny and Týn nad Vltavou, bus station, light grey roof, right side"
+    name_cs: "Kaplice, Trhové Sviny a Týn nad Vltavou, autobusové nádraží, světle šedá střecha, vpravo"
+    card: {name: "Kaplice bus station", place: "Jihočeský kraj", Side: "Right side", section: "Bus stations"}
+    fields: {level: 6, enables_pax: 1, intro_year: 1985}
+
+  - id: Bus-Kaplice-BS
+    sprite: light-bs
+    layouts: 8
+    generate: {model: jhc_bus_light, side: BS}
+    name_en: "Kaplice, Trhové Sviny and Týn nad Vltavou, bus station, light grey roof, both sides"
+    name_cs: "Kaplice, Trhové Sviny a Týn nad Vltavou, autobusové nádraží, světle šedá střecha, po obou stranách"
+    card: {name: "Kaplice bus station", place: "Jihočeský kraj", Side: "Both sides", section: "Bus stations"}
+    fields: {level: 9, enables_pax: 1, intro_year: 1985}
+
+  - id: Bus-Bechyne-L
+    sprite: brown-l
+    layouts: 8
+    generate: {model: jhc_bus_brown, side: L}
+    name_en: "Bechyně, bus station, red-brown posts, left side"
+    name_cs: "Bechyně, autobusové nádraží, červenohnědé sloupy, vlevo"
+    card: {name: "Bechyně bus station", place: "Jihočeský kraj", Side: "Left side", section: "Bus stations"}
+    fields: {level: 6, enables_pax: 1, intro_year: 1985}
+
+  - id: Bus-Bechyne-P
+    sprite: brown-p
+    layouts: 8
+    generate: {model: jhc_bus_brown, side: P}
+    name_en: "Bechyně, bus station, red-brown posts, right side"
+    name_cs: "Bechyně, autobusové nádraží, červenohnědé sloupy, vpravo"
+    card: {name: "Bechyně bus station", place: "Jihočeský kraj", Side: "Right side", section: "Bus stations"}
+    fields: {level: 6, enables_pax: 1, intro_year: 1985}
+
+  - id: Bus-Bechyne-BS
+    sprite: brown-bs
+    layouts: 8
+    generate: {model: jhc_bus_brown, side: BS}
+    name_en: "Bechyně, bus station, red-brown posts, both sides"
+    name_cs: "Bechyně, autobusové nádraží, červenohnědé sloupy, po obou stranách"
+    card: {name: "Bechyně bus station", place: "Jihočeský kraj", Side: "Both sides", section: "Bus stations"}
+    fields: {level: 9, enables_pax: 1, intro_year: 1985}
+
+  - id: Building-TaborBus-Hall
+    sprite: b-tabor-hall
+    layouts: 4
+    generate: {building: jhc_tabor_bus_hall, stretch: 1.3}
+    name_en: "Tábor, bus station building, glazed hall under a flat arch"
+    name_cs: "Tábor, budova autobusového nádraží, prosklená hala pod plochým obloukem"
+    card: {name: "Tábor bus station building", place: "Jihočeský kraj", Part: "Hall", section: "Bus stations"}
+    fields: {type: extension, level: 9, enables_pax: 1, enables_post: 1, intro_year: 1985}
+
+  - id: Building-TaborBus-Wing
+    sprite: b-tabor-wing
+    layouts: 4
+    generate: {building: jhc_tabor_bus_wing, stretch: 1.3}
+    name_en: "Tábor, bus station building, low white wing"
+    name_cs: "Tábor, budova autobusového nádraží, nízké bílé křídlo"
+    card: {name: "Tábor bus station building", place: "Jihočeský kraj", Part: "Wing", section: "Bus stations"}
+    fields: {type: extension, level: 9, enables_pax: 1, enables_post: 1, intro_year: 1985}

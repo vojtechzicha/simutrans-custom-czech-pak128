@@ -40,3 +40,46 @@ def veseli(tile):
 veseli.island = True
 veseli.rooflights = {"zmin": 13.0}
 MODELS = {"jhc_veseli": veseli, "jhc_veseli_open": open_platform(base=V_BASE, line=YELLOW, post=(170, 176, 180), kind="led", bench=(62, 62, 66), fence=V_RED)}
+
+
+# ----------------------------------------------------------------- České Budějovice
+CB_GREY, CB_BASE, CB_GREEN = (70, 76, 86), (190, 188, 182), (34, 136, 106)
+
+
+def budejovice(stairs=False):
+    def model(tile):
+        """České Budějovice: the old iron roof kept in the rebuilding, a low pitched tent of grey sheet on two rows of slim dark grey cast iron columns with rings and leaf capitals; on the piece with the stairs their green-turquoise railing with Art
+        Nouveau flowers (photos České Budějovice, nádraží, nástupiště; Nástupiště České Budějovice 1 and 4; vlakemjednoduse.cz, March 2025)"""
+        a0, a1, sp = *ends(tile, 0.04), side(tile)
+        z0 = 12.8
+
+        def rz(c):
+            return z0 + 3.4 * (1 - np.clip(np.asarray(c) / CAN_C, 0, 1))
+
+        def sheet(ctx):
+            out = noisy((150, 156, 164), ctx, 5)
+            out = np.where((np.mod(ctx.a, 0.040) < 0.010)[:, None], out - 16, out)
+            ridge = ctx.c < 0.010
+            return np.where((ridge | (ctx.n[:, 2] < 0.35))[:, None], np.array(CB_GREY, float), out)
+        S = [platform(tile, base=CB_BASE, line=YELLOW), Solid(lambda p: sd_profile(p, a0, a1, -0.01, CAN_C, rz, 0.8), mat=sheet, part=sp), bar(tile, (a0, CAN_C - 0.006, z0 - 0.5), (a1, CAN_C + 0.004, z0 + 1.0), CB_GREY)]
+        P = []
+        for a in every(tile, 1 / 3, 1 / 6):
+            P += [Solid(lambda p, a=a: sd_cyl_z(p, a, 0.120, 0.0070, PLAT_Z, z0 + 0.8), CB_GREY, sp, snow=False), Solid(lambda p, a=a: sd_cyl_z(p, a, 0.120, 0.0125, PLAT_Z, PLAT_Z + 1.8), CB_GREY, sp, snow=False), Solid(lambda p, a=a: sd_cyl_z(p, a, 0.120, 0.0120, z0 - 2.2, z0 - 1.2), CB_GREY, sp, snow=False)]
+            P += [Solid(lambda p, a=a, s=s: sd_capsule(p, (a, 0.120, z0 - 1.6), (a + s * 0.060, 0.120, z0 + 0.4), 0.5), CB_GREY, sp, snow=False) for s in (-1, 1)]
+        for on, e in ((tile.end_a0, a0), (tile.end_a1, a1)):
+            if on:
+                P.append(bar(tile, (e - 0.006, 0.0, z0 - 2.4), (e + 0.006, 0.098, z0 - 0.2), mat=lambda ctx: np.where(((np.abs(ctx.z - z0 + 1.3) < 0.6) & (ctx.c < 0.088) & (np.mod(ctx.c, 0.018) < 0.012))[:, None], np.array((244, 246, 248), float), np.array((34, 48, 104), float))))
+        if stairs:
+            def iron(ctx):
+                u, v = np.mod(ctx.a, 0.060) - 0.030, ctx.z - PLAT_Z - 2.4
+                ring = np.abs(np.hypot(u * 64, v) - 1.1) < 0.35
+                return np.where((ring | (np.abs(ctx.z - PLAT_Z - 4.3) < 0.35) | (np.abs(ctx.z - PLAT_Z - 0.6) < 0.3) | (np.abs(u) < 0.004) | (np.abs(np.abs(u) - 0.030) < 0.004))[:, None], np.array(CB_GREEN, float), np.array((150, 196, 180), float))
+            P += [bar(tile, (0.16, 0.076, PLAT_Z), (0.84, 0.081, PLAT_Z + 4.7), mat=iron), bar(tile, (0.16, 0.0, PLAT_Z), (0.166, 0.081, PLAT_Z + 4.7), CB_GREEN), bar(tile, (0.18, -0.005, PLAT_Z), (0.83, 0.070, PLAT_Z + 0.15), (52, 54, 58))]
+            return S + nocut(P)
+        return S + nocut(P) + benches(tile, CB_GREEN, (60, 66, 74), at=(0.0, 0.5, 1.0), c=0.05)
+    model.island = True
+    model.rooflights = {"zmin": 13.0}
+    return model
+
+
+MODELS.update({"jhc_cb": budejovice(), "jhc_cb_stairs": budejovice(True), "jhc_cb_open": open_platform(base=CB_BASE, line=YELLOW, post=(170, 176, 180), kind="cobra", bench=CB_GREEN)})

@@ -1,5 +1,5 @@
-# Railway stations of the Jihočeský kraj (tools/stoprender/jhc_rail.py, tools/buildingrender/stations_jhc.py), after the list of the Jihočeský timetable
-# session of 28 December 2026 (stations_rail.md, nos. 3, 4, 8-10, 13) and the photographs named in the models. The two shapes that serve many stations
+# Railway stations of the Jihočeský kraj (tools/stoprender/jhc_rail.py, tools/buildingrender/stations_jhc.py, stations_jhc2.py), after the list of the Jihočeský timetable
+# session of 28 December 2026 (stations_rail.md, nos. 1-4, 8-10, 13, 33) and the photographs named in the models. The two shapes that serve many stations
 # (House-BrickTrim, House-HighGable) are in station-rail/bezne-stanice; the platforms of Tábor are VZ-StationsVYS-Rail-BlueButterfly.
 #
 # Buildings in pieces, seen from the street from left to right:
@@ -7,6 +7,7 @@
 #   Jindřichův Hradec       Left, Right, Wing
 #   Tábor                   House, Hall, House
 #   Písek                   Left, Right
+#   České Budějovice        Left, Wing, Hall, Wing, Right (another Wing on either side makes it longer, as the real one is)
 #   Volary                  VZ-Stations-House-HighGable-Cream, Volary-Wing with its open end outwards (from the tracks the wing is on the left)
 #
 # Sprites are generated: python tools/gen_stops.py station-rail/jhc-nadrazi [--only SPRITE] [--preview DIR]
@@ -176,3 +177,72 @@ objects:
     name_cs: "Nástupiště Veselí nad Lužnicí, nekryté"
     card: {name: "Veselí nad Lužnicí", place: "Jihočeský kraj", Roof: "No roof"}
     fields: {level: 6, enables_pax: 1, intro_year: 2015}
+
+  - id: Building-CeskeBudejovice-Left
+    sprite: b-cb-left
+    layouts: 4
+    generate: {building: jhc_cb_left, stretch: 1.1}
+    name_en: "České Budějovice station building, left end"
+    name_cs: "Výpravní budova České Budějovice, levý konec"
+    card: {name: "České Budějovice station building", place: "Jihočeský kraj", Part: "Left end"}
+    fields: {type: extension, level: 10, enables_pax: 1, enables_post: 1, intro_year: 1908}
+
+  - id: Building-CeskeBudejovice-Wing
+    sprite: b-cb-wing
+    layouts: 4
+    generate: {building: jhc_cb_wing, stretch: 1.1}
+    name_en: "České Budějovice station building, wing"
+    name_cs: "Výpravní budova České Budějovice, křídlo"
+    card: {name: "České Budějovice station building", place: "Jihočeský kraj", Part: "Wing"}
+    fields: {type: extension, level: 10, enables_pax: 1, enables_post: 1, intro_year: 1908}
+
+  - id: Building-CeskeBudejovice-Hall
+    sprite: b-cb-hall
+    layouts: 4
+    generate: {building: jhc_cb_hall, stretch: 1.1}
+    name_en: "České Budějovice station building, hall with two towers"
+    name_cs: "Výpravní budova České Budějovice, hala se dvěma věžemi"
+    card: {name: "České Budějovice station building", place: "Jihočeský kraj", Part: "Hall"}
+    fields: {type: extension, level: 14, enables_pax: 1, enables_post: 1, intro_year: 1908}
+
+  - id: Building-CeskeBudejovice-Right
+    sprite: b-cb-right
+    layouts: 4
+    generate: {building: jhc_cb_right, stretch: 1.1}
+    name_en: "České Budějovice station building, right end"
+    name_cs: "Výpravní budova České Budějovice, pravý konec"
+    card: {name: "České Budějovice station building", place: "Jihočeský kraj", Part: "Right end"}
+    fields: {type: extension, level: 10, enables_pax: 1, enables_post: 1, intro_year: 1908}
+
+  - id: Building-Sobeslav
+    sprite: b-sobeslav
+    layouts: 4
+    generate: {building: jhc_sobeslav, stretch: 1.4}
+    name_en: "Soběslav station building, warm yellow"
+    name_cs: "Výpravní budova Soběslav, teple žlutá"
+    card: {name: "Soběslav station building", place: "Jihočeský kraj"}
+    fields: {type: extension, level: 8, enables_pax: 1, enables_post: 1, intro_year: 1871}
+
+  - id: Rail-CeskeBudejovice
+    sprite: cb
+    generate: {model: jhc_cb}
+    name_en: "České Budějovice platform, iron columns"
+    name_cs: "Nástupiště České Budějovice, litinové sloupy"
+    card: {name: "České Budějovice", place: "Jihočeský kraj", Roof: "Canopy"}
+    fields: {level: 9, enables_pax: 1, intro_year: 1908}
+
+  - id: Rail-CeskeBudejovice-Stairs
+    sprite: cb-stairs
+    generate: {model: jhc_cb_stairs}
+    name_en: "České Budějovice platform, iron columns, stairs with the green railing"
+    name_cs: "Nástupiště České Budějovice, litinové sloupy, schody se zeleným zábradlím"
+    card: {name: "České Budějovice", place: "Jihočeský kraj", Roof: "Canopy with stairs"}
+    fields: {level: 9, enables_pax: 1, intro_year: 1908}
+
+  - id: Rail-CeskeBudejovice-Open
+    sprite: cb-open
+    generate: {model: jhc_cb_open}
+    name_en: "České Budějovice platform, uncovered"
+    name_cs: "Nástupiště České Budějovice, nekryté"
+    card: {name: "České Budějovice", place: "Jihočeský kraj", Roof: "No roof"}
+    fields: {level: 7, enables_pax: 1, intro_year: 1908}

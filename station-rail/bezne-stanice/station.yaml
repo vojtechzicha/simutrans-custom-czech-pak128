@@ -1279,3 +1279,63 @@ objects:
     name_cs: "Venkovská nádražní budova, široký štít s valbičkou, světle žlutá"
     card: {name: "Country station house", Shape: "High, broad gable", Finish: "Pale yellow, clipped gable"}
     fields: {type: extension, level: 7, enables_pax: 1, enables_post: 1, intro_year: 1889}
+
+  - id: House-TowerEnd-Ochre
+    sprite: b_tower_ochre
+    layouts: 4
+    generate: {building: jhc_tower_ochre, stretch: 1.3}
+    name_en: "Country station house, tower-like end block, ochre"
+    name_cs: "Venkovská nádražní budova, věžovitý štítový blok, okrová"
+    card: {name: "Country station house", Shape: "Tower-like end block", Finish: "Ochre, brown roof"}
+    fields: {type: extension, level: 7, enables_pax: 1, enables_post: 1, intro_year: 1871}
+
+  - id: House-TowerEnd-Pale
+    sprite: b_tower_pale
+    layouts: 4
+    generate: {building: jhc_tower_pale, stretch: 1.3}
+    name_en: "Country station house, tower-like end block, pale yellow"
+    name_cs: "Venkovská nádražní budova, věžovitý štítový blok, světle žlutá"
+    card: {name: "Country station house", Shape: "Tower-like end block", Finish: "Pale yellow, tiled roof"}
+    fields: {type: extension, level: 7, enables_pax: 1, enables_post: 1, intro_year: 1871}
+
+  - id: House-TowerEnd-Lemon
+    sprite: b_tower_lemon
+    layouts: 4
+    generate: {building: jhc_tower_lemon, stretch: 1.3}
+    name_en: "Country station house, tower-like end block, lemon yellow, red metal roofs"
+    name_cs: "Venkovská nádražní budova, věžovitý štítový blok, citronová, červené plechové střechy"
+    card: {name: "Country station house", Shape: "Tower-like end block", Finish: "Lemon yellow, red metal roof"}
+    fields: {type: extension, level: 7, enables_pax: 1, enables_post: 1, intro_year: 1871}
+
+  - id: House-TowerEnd-Both
+    sprite: b_tower_both
+    layouts: 4
+    generate: {building: jhc_tower_both, stretch: 1.3}
+    name_en: "Country station house, a tower-like block at both ends, orange-yellow"
+    name_cs: "Venkovská nádražní budova, věžovité bloky na obou koncích, oranžově žlutá"
+    card: {name: "Country station house", Shape: "Tower-like blocks at both ends", Finish: "Orange-yellow"}
+    fields: {type: extension, level: 8, enables_pax: 1, enables_post: 1, intro_year: 1871}
+
+  - id: Platform-Console-StairsArched
+    sprite: p_console_stairs_arched
+    generate: {model: reg_console_stairs_arched}
+    name_en: "Raised platform (slabs on consoles), roofed stairs, white arched roof"
+    name_cs: "Zvýšené nástupiště (desky na konzolách), kryté schodiště, bílá oblouková střecha"
+    card: {name: "Country platform", Edge: "Slabs on consoles", Roof: "Roofed stairs, white arched roof"}
+    fields: {level: 7, enables_pax: 1, intro_year: 1995}
+
+  - id: Platform-Console-StairsFlat
+    sprite: p_console_stairs_flat
+    generate: {model: reg_console_stairs_flat}
+    name_en: "Raised platform (slabs on consoles), roofed stairs, flat roof with a blue edge"
+    name_cs: "Zvýšené nástupiště (desky na konzolách), kryté schodiště, plochá střecha s modrou hranou"
+    card: {name: "Country platform", Edge: "Slabs on consoles", Roof: "Roofed stairs, blue edge"}
+    fields: {level: 7, enables_pax: 1, intro_year: 1995}
+
+  - id: Platform-Ribbed-StairsArched
+    sprite: p_ribbed_stairs_island
+    generate: {model: reg_ribbed_stairs_island}
+    name_en: "Raised platform (light ribbed blocks), roofed stairs on an island, white arched roof"
+    name_cs: "Zvýšené nástupiště (světlé žebrované bloky), kryté schodiště na ostrůvku, bílá oblouková střecha"
+    card: {name: "Country platform", Edge: "Ribbed concrete", Roof: "Roofed stairs, white arched roof"}
+    fields: {level: 7, enables_pax: 1, intro_year: 1995}
