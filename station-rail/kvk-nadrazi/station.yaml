@@ -1,11 +1,15 @@
 # Railway stations of the Karlovarský kraj (tools/stoprender/kvk.py, tools/buildingrender/stations_kvk.py), after the list of the Karlovarský
-# timetable session of 28 December 2026 (stations_rail.md, nos. 1-6) and the photographs named in the models. The ordinary houses, platforms and
+# timetable session of 28 December 2026 (stations_rail.md, nos. 1-12) and the photographs named in the models. The ordinary houses, platforms and
 # shelters of the kraj are in station-rail/bezne-stanice.
 #
 # Buildings in pieces, seen from the street from left to right:
 #   Cheb                         Wing (1-3x), Tower, Wing (1-3x)
 #   Karlovy Vary                 Left, Middle, Right
 #   Karlovy Vary dolní nádraží   Hall, Wing (1-2x), End
+#   Mariánské Lázně              Left, Wing (1-2x), Hall, Wing (1-2x), Right
+#   Františkovy Lázně            Left, Middle, Right
+#   Sokolov                      Left, Middle (1-3x), Right
+#   Aš                           House, Tower
 # The platforms are islands (build the second track on the first one's far side, west or north), except Rail-KarlovyVary-Iron, whose roof spans the
 # platform and its own dead-end track.
 #
@@ -128,3 +132,143 @@ objects:
     name_cs: "Nástupiště Karlovy Vary, stará litinová střecha nad kolejí"
     card: {name: "Karlovy Vary", place: "Karlovarský kraj", Roof: "Iron hall roof"}
     fields: {level: 8, enables_pax: 1, intro_year: 1901}
+
+  - id: Building-MarianskeLazne-Left
+    sprite: b-ml-left
+    layouts: 4
+    generate: {building: kvk_ml_left, stretch: 1.0}
+    name_en: "Mariánské Lázně station building, left corner block"
+    name_cs: "Výpravní budova Mariánské Lázně, levý nárožní blok"
+    card: {name: "Mariánské Lázně station building", place: "Karlovarský kraj", Part: "Left end"}
+    fields: {type: extension, level: 8, enables_pax: 1, enables_post: 1, intro_year: 1905}
+
+  - id: Building-MarianskeLazne-Wing
+    sprite: b-ml-wing
+    layouts: 4
+    generate: {building: kvk_ml_wing, stretch: 1.0}
+    name_en: "Mariánské Lázně station building, two-storey wing"
+    name_cs: "Výpravní budova Mariánské Lázně, dvoupatrové křídlo"
+    card: {name: "Mariánské Lázně station building", place: "Karlovarský kraj", Part: "Wing"}
+    fields: {type: extension, level: 8, enables_pax: 1, enables_post: 1, intro_year: 1905}
+
+  - id: Building-MarianskeLazne-Hall
+    sprite: b-ml-hall
+    layouts: 4
+    generate: {building: kvk_ml_hall, stretch: 1.0}
+    name_en: "Mariánské Lázně station building, high hall"
+    name_cs: "Výpravní budova Mariánské Lázně, vysoká hala"
+    card: {name: "Mariánské Lázně station building", place: "Karlovarský kraj", Part: "Hall"}
+    fields: {type: extension, level: 8, enables_pax: 1, enables_post: 1, intro_year: 1905}
+
+  - id: Building-MarianskeLazne-Right
+    sprite: b-ml-right
+    layouts: 4
+    generate: {building: kvk_ml_right, stretch: 1.0}
+    name_en: "Mariánské Lázně station building, right corner block"
+    name_cs: "Výpravní budova Mariánské Lázně, pravý nárožní blok"
+    card: {name: "Mariánské Lázně station building", place: "Karlovarský kraj", Part: "Right end"}
+    fields: {type: extension, level: 8, enables_pax: 1, enables_post: 1, intro_year: 1905}
+
+  - id: Building-FrantiskovyLazne-Left
+    sprite: b-fl-left
+    layouts: 4
+    generate: {building: kvk_fl_left, stretch: 1.0}
+    name_en: "Františkovy Lázně station building, left block"
+    name_cs: "Výpravní budova Františkovy Lázně, levý blok"
+    card: {name: "Františkovy Lázně station building", place: "Karlovarský kraj", Part: "Left end"}
+    fields: {type: extension, level: 8, enables_pax: 1, enables_post: 1, intro_year: 1865}
+
+  - id: Building-FrantiskovyLazne-Middle
+    sprite: b-fl-middle
+    layouts: 4
+    generate: {building: kvk_fl_middle, stretch: 1.0}
+    name_en: "Františkovy Lázně station building, arcade with the clock"
+    name_cs: "Výpravní budova Františkovy Lázně, arkáda s hodinami"
+    card: {name: "Františkovy Lázně station building", place: "Karlovarský kraj", Part: "Middle"}
+    fields: {type: extension, level: 8, enables_pax: 1, enables_post: 1, intro_year: 1865}
+
+  - id: Building-FrantiskovyLazne-Right
+    sprite: b-fl-right
+    layouts: 4
+    generate: {building: kvk_fl_right, stretch: 1.0}
+    name_en: "Františkovy Lázně station building, right block"
+    name_cs: "Výpravní budova Františkovy Lázně, pravý blok"
+    card: {name: "Františkovy Lázně station building", place: "Karlovarský kraj", Part: "Right end"}
+    fields: {type: extension, level: 8, enables_pax: 1, enables_post: 1, intro_year: 1865}
+
+  - id: Building-Sokolov-Left
+    sprite: b-so-left
+    layouts: 4
+    generate: {building: kvk_so_left, stretch: 1.2}
+    name_en: "Sokolov station building, left block"
+    name_cs: "Výpravní budova Sokolov, levý blok"
+    card: {name: "Sokolov station building", place: "Karlovarský kraj", Part: "Left end"}
+    fields: {type: extension, level: 8, enables_pax: 1, enables_post: 1, intro_year: 1950}
+
+  - id: Building-Sokolov-Middle
+    sprite: b-so-middle
+    layouts: 4
+    generate: {building: kvk_so_middle, stretch: 1.2}
+    name_en: "Sokolov station building, long middle"
+    name_cs: "Výpravní budova Sokolov, dlouhý střed"
+    card: {name: "Sokolov station building", place: "Karlovarský kraj", Part: "Middle"}
+    fields: {type: extension, level: 8, enables_pax: 1, enables_post: 1, intro_year: 1950}
+
+  - id: Building-Sokolov-Right
+    sprite: b-so-right
+    layouts: 4
+    generate: {building: kvk_so_right, stretch: 1.2}
+    name_en: "Sokolov station building, right block"
+    name_cs: "Výpravní budova Sokolov, pravý blok"
+    card: {name: "Sokolov station building", place: "Karlovarský kraj", Part: "Right end"}
+    fields: {type: extension, level: 8, enables_pax: 1, enables_post: 1, intro_year: 1950}
+
+  - id: Building-As-House
+    sprite: b-as-house
+    layouts: 4
+    generate: {building: kvk_as_house, stretch: 1.3}
+    name_en: "Aš station building, concrete and brick house"
+    name_cs: "Výpravní budova Aš, betonová a cihlová budova"
+    card: {name: "Aš station building", place: "Karlovarský kraj", Part: "House"}
+    fields: {type: extension, level: 8, enables_pax: 1, enables_post: 1, intro_year: 2023}
+
+  - id: Building-As-Tower
+    sprite: b-as-tower
+    layouts: 4
+    generate: {building: kvk_as_tower, stretch: 1.3}
+    name_en: "Aš station building, clock tower with the long roof"
+    name_cs: "Výpravní budova Aš, hodinová věž s dlouhou střechou"
+    card: {name: "Aš station building", place: "Karlovarský kraj", Part: "Tower"}
+    fields: {type: extension, level: 8, enables_pax: 1, enables_post: 1, intro_year: 2023}
+
+  - id: Rail-MarianskeLazne
+    sprite: ml
+    generate: {model: kvk_ml}
+    name_en: "Mariánské Lázně platform, curved dark roof on cast iron columns"
+    name_cs: "Nástupiště Mariánské Lázně, tmavá prohnutá střecha na litinových sloupech"
+    card: {name: "Mariánské Lázně", place: "Karlovarský kraj", Roof: "Canopy"}
+    fields: {level: 8, enables_pax: 1, intro_year: 1905}
+
+  - id: Rail-MarianskeLazne-Open
+    sprite: ml-open
+    generate: {model: kvk_ml_open}
+    name_en: "Mariánské Lázně platform, uncovered"
+    name_cs: "Nástupiště Mariánské Lázně, nekryté"
+    card: {name: "Mariánské Lázně", place: "Karlovarský kraj", Roof: "No roof"}
+    fields: {level: 6, enables_pax: 1, intro_year: 1905}
+
+  - id: Rail-Sokolov
+    sprite: so
+    generate: {model: kvk_so}
+    name_en: "Sokolov platform, dark green butterfly roof"
+    name_cs: "Nástupiště Sokolov, tmavě zelená motýlová střecha"
+    card: {name: "Sokolov", place: "Karlovarský kraj", Roof: "Canopy"}
+    fields: {level: 8, enables_pax: 1, intro_year: 1970}
+
+  - id: Rail-Sokolov-Open
+    sprite: so-open
+    generate: {model: kvk_so_open}
+    name_en: "Sokolov platform, uncovered"
+    name_cs: "Nástupiště Sokolov, nekryté"
+    card: {name: "Sokolov", place: "Karlovarský kraj", Roof: "No roof"}
+    fields: {level: 6, enables_pax: 1, intro_year: 1970}

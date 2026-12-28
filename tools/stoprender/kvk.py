@@ -5,6 +5,7 @@ from __future__ import annotations
 import numpy as np
 
 from core import Solid, TW, ZW, sd_box, sd_capsule, sd_cyl_z, sd_profile
+from brno import v_canopy
 from metro import ends, noisy, side
 from pak_road import nocut
 from rail import CAN_C, PLAT_Z, YELLOW, benches, every, open_platform, platform
@@ -94,8 +95,43 @@ def kv_iron(tile):
     return S + nocut(P) + benches(tile, (128, 92, 62), (60, 64, 68), at=(0.5,), c=0.08)
 
 
-cheb.island = kv_new.island = True
-cheb.rooflights = kv_new.rooflights = {"zmin": 13.0}
+ML_BASE, SO_BASE = (184, 172, 160), (182, 176, 166)
+ML_DARK, SO_GREEN = (70, 76, 84), (38, 92, 70)
+
+
+def marianske(tile):
+    """Mariánské Lázně, the island: a long wing roof of dark sheet in a soft double curve on pairs of dark grey cast iron columns with ring and capital, honey-brown boards underneath, a strip of glass along the crown, the blue board across its
+    end (photo Mariánské Lázně, Ostrovní nástupiště, 2021)"""
+    a0, a1, sp = *ends(tile, 0.04), side(tile)
+    z0 = 13.6
+
+    def rz(c):
+        t = np.clip(np.asarray(c) / CAN_C, 0, 1)
+        return z0 + 2.0 * np.sqrt(np.clip(1 - (t / 0.5) ** 2, 0, 1)) + 1.9 * np.clip((t - 0.45) / 0.55, 0, 1) ** 1.6
+
+    def sheet(ctx):
+        out = noisy((102, 110, 120), ctx, 5)
+        out = np.where((np.mod(ctx.a, 1 / 14) < 0.008)[:, None], out - 16, out)
+        gl = (ctx.c < 0.050) & (ctx.n[:, 2] > 0.3)
+        out = np.where(gl[:, None], np.where((np.mod(ctx.a, 1 / 14) < 0.010)[:, None], np.array(ML_DARK, float), np.array((168, 190, 204), float)), out)
+        return np.where((ctx.n[:, 2] < 0.35)[:, None], np.array((172, 118, 70), float), out)
+    S = [platform(tile, base=ML_BASE, line=YELLOW), Solid(lambda p: sd_profile(p, a0, a1, -0.01, CAN_C, rz, 0.9), mat=sheet, part=sp), bar(tile, (a0, CAN_C - 0.005, z0 + 0.7), (a1, CAN_C + 0.003, z0 + 2.9), ML_DARK)]
+    P = []
+    for a in every(tile, 1 / 3, 1 / 6):
+        P += [Solid(lambda p, a=a: sd_cyl_z(p, a, 0.055, 0.0080, PLAT_Z, z0 + 0.4), ML_DARK, sp, snow=False), Solid(lambda p, a=a: sd_cyl_z(p, a, 0.055, 0.0135, PLAT_Z, PLAT_Z + 2.2), ML_DARK, sp, snow=False),
+              Solid(lambda p, a=a: sd_cyl_z(p, a, 0.055, 0.0135, z0 - 1.6, z0 - 0.7), ML_DARK, sp, snow=False)]
+        P += [Solid(lambda p, a=a, s=s: sd_capsule(p, (a, 0.055, z0 - 2.4), (a + s * 0.055, 0.055, z0 + 0.4), 0.6), ML_DARK, sp, snow=False) for s in (-1, 1)]
+    for on, e in ((tile.end_a0, a0), (tile.end_a1, a1)):
+        if on:
+            P.append(bar(tile, (e - 0.006, 0.0, z0 - 3.4), (e + 0.006, 0.115, z0 - 0.8), mat=lambda ctx: np.where(((np.abs(ctx.z - z0 + 2.1) < 0.75) & (ctx.c < 0.100) & (np.mod(ctx.c, 0.020) < 0.013))[:, None], np.array((244, 246, 248), float), np.array(BLUE, float))))
+    return S + nocut(P) + benches(tile, (150, 104, 66), (60, 64, 70), at=(0.0, 0.5, 1.0), c=0.05)
+
+
+sokolov = v_canopy(SO_GREEN, SO_GREEN, (120, 128, 126), (108, 122, 118), SO_BASE, fascia=SO_GREEN, rise=2.2, z0=13.4, tactile=False, line=YELLOW)
+
+cheb.island = kv_new.island = marianske.island = sokolov.island = True
+cheb.rooflights = kv_new.rooflights = marianske.rooflights = {"zmin": 13.0}
 kv_iron.rooflights = {"zmin": 13.0, "lo": 0.30, "hi": 0.62}
 
-MODELS = {"kvk_cheb": cheb, "kvk_cheb_open": open_platform(base=CHEB_BASE, line=YELLOW, post=(170, 176, 180), kind="led"), "kvk_kv": kv_new, "kvk_kv_open": open_platform(base=KV_BASE, line=YELLOW, post=(196, 200, 202), kind="led"), "kvk_kv_iron": kv_iron}
+MODELS = {"kvk_cheb": cheb, "kvk_cheb_open": open_platform(base=CHEB_BASE, line=YELLOW, post=(170, 176, 180), kind="led"), "kvk_kv": kv_new, "kvk_kv_open": open_platform(base=KV_BASE, line=YELLOW, post=(196, 200, 202), kind="led"), "kvk_kv_iron": kv_iron,
+          "kvk_ml": marianske, "kvk_ml_open": open_platform(base=ML_BASE, line=YELLOW, post=ML_DARK, kind="led"), "kvk_so": sokolov, "kvk_so_open": open_platform(base=SO_BASE, line=YELLOW, post=SO_GREEN, kind="cobra")}

@@ -111,6 +111,16 @@ SIGNS = {
     # Jihočeský kraj since the summer of 2026: the disc with a blue cap and foot and nothing in its white middle, on one tube with a light grey case (photos Valtínov, autobusová zastávka; Bus Vyšší Brod, klášter)
     "jhc": Drawing(["..BBBB..", ".BBBBBB.", "BBWWWWBB", "BWWWWWWB", "BWWWWWWB", "BBWWWWBB", ".BBBBBB.", "..BBBB.."], n_("...Pp...", 6) + [".LLLLLL.", ".LWWWWL.", ".LGGWGL.", ".LWWWWL.", ".LGWGGL.", ".LWWWWL.", ".LLLLLL."] + n_("...Pp...", 7),
                    n_("...Pp...", 6) + n_(".LLLLLL.", 7) + n_("...Pp...", 7), disc=8),
+    # Karlovarský kraj: the disc with a blue cap and foot, in its white middle the V of a red and a blue wedge and two dark lines with a red one between them, no name plate; the light grey board with a dark blue band for the stop's name
+    # (photos Jáchymov, označení zastávky IDOK; Lesík (Nejdek), autobusová zastávka 2020)
+    "idok": Drawing(["..BBBB..", ".BBBBBB.", "BRWCWWWB", "BRCWKKKB", "BWRWRRRB", "BWWWKKKB", ".BBBBBB.", "..BBBB.."], n_("...Pp...", 6) + ["NNNNNNN.", "LWWLWWL.", "LWWLWWL.", "LLLLLLL.", "LWWLLLL.", "LLLLLLL."] + n_("...Pp...", 8),
+                    n_("...Pp...", 6) + n_("LLLLLLL.", 6) + n_("...Pp...", 8), disc=8),
+    # Karlovy Vary, DPKV: the older post on two legs, the blue bus square on the longer one, the white board with green and blue triangles and DPKV, the white timetable case in a bright red frame (street view of Tašovice and Závodiště, May 2023);
+    # the new one, a thick light grey pole with everything on one side: the square, the white plate, the black display with orange rows, the case (photo Bus stop Slavie (Lidická, Karlovy Vary) 1, March 2026)
+    "dpkv": Drawing(["..BBBBBB", "..BWWWWB", "..BKKKKB", "..BWWWWB", "..BBBBBB", "WOWWWWWW", "WbOWBBBW", "WOWWWWWW", "WKKWKKWW", "WWWWWWWW"], ["RRRRRRRR", "RWWWWWWR", "RLLWLLWR", "RWWWWWWR", "RLWLLLWR", "RWWWWWWR", "RRRRRRRR"] + n_("P.....P.", 7),
+                    n_("RRRRRRRR", 1) + n_("RSSSSSSR", 5) + ["RRRRRRRR"] + n_("P.....P.", 7), foot="P.....P."),
+    "dpkv_led": Drawing(["PSSSSSS.", "PBBBBBB.", "PBWWWWB.", "PBKKKKB.", "PBWWWWB.", "PBBBBBB.", "PWWWWWW.", "PWNNNOW.", "P.......", "PLLLLLLL", "PKKKKKKK", "PKooKooK", "PKKKKKKK", "PKooKoKK", "PLLLLLLL"], ["P.......", "PLLLLLL.", "PLWWWWL.", "PLSSWSL.", "PLWWWWL.", "PLSWSSL.", "PLWWWWL.", "PLLLLLL."] + n_("P.......", 5),
+                        ["P......."] + n_("PLLLLLL.", 7) + n_("P.......", 5), post=0, flag=True, foot="P.......", short=["PBBBBBB.", "PBWWWWB.", "PBKKKKB.", "PBWWWWB.", "PBBBBBB.", "PWWWWWW.", "PWNNNOW."] + n_("P.......", 13)),
     # Liberecký kraj since 2019: the upright light plate with the blue square, the bus, under it the small blue disc of the stand, the name in blue and the line numbers in boxes, some of them red; a grey steel board with timetables
     # (photos Nedamov, zastávka 2 u koupaliště, zastávkový sloupek; Vrchovany, zastávka 2, označení, 2024)
     "idol": Drawing(["BBBBBBBB", "BWWWWWWB", "BWKKKKWB", "BWKKKKWB", "BWWWWWWB", "BWWBBWWB", "BBBBBBBB", "FFFFFFFF", "FBBBFBBF", "FKKFRRFF", "FFFFFFFF"],

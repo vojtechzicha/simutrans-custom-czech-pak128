@@ -465,6 +465,11 @@ def fl_end(flip):
             for dx in (-0.062, 0.0, 0.062):
                 out = paint(out, f & (np.abs(ctx.x - xc - dx) < 0.020) & (ctx.z > m(5.9)) & (ctx.z < m(8.2)), (92, 76, 70))
             out = paint(out, f & (np.hypot((ctx.x - xc) * TW, (ctx.z - m(3.9)) * ZW) < 3.0), FL_SAND)
+            b = seen(ctx, "N")                                          # towards the tracks two rows of three framed windows
+            for dx in (-0.150, 0.0, 0.150):
+                for z0, z1 in ((m(1.2), m(3.2)), (m(5.9), m(8.0))):
+                    out = paint(out, b & (np.abs(ctx.x - xc - dx) < 0.034) & (ctx.z > z0 - 0.9) & (ctx.z < z1 + 0.9), FL_SAND)
+                    out = paint(out, b & (np.abs(ctx.x - xc - dx) < 0.024) & (ctx.z > z0) & (ctx.z < z1), (92, 76, 70))
             return arches(ctx, out, (xc - 0.075, xc + 0.075), 0.072, m(0.9), m(2.3), FL_WOOD, FL_SAND)
         S = block(rot, snow, x0, x1, y0, y1, H, FL_PINK, None, trim=FL_SAND, glass=(92, 76, 70), floors=((m(1.3), m(3.2)), (m(5.9), m(8.0))), xs=[], w=0.046, nside=2, shape=None, frame=0.010, extra=extra, noise=4, socle=FL_SAND, socle_z=m(0.6))
         S += [gutter(rot, x0 - 0.014, x1 + 0.014, y0 - 0.014, y1 + 0.014, H - m(0.2), m(0.5), FL_SAND)] + fl_roof(rot, snow, x0, x1, y0, y1, H + m(0.3), m(1.4), hip=True, chim=(0.25, 0.75))
