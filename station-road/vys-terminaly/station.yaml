@@ -1,0 +1,119 @@
+# Bus stations of the Kraj Vysočina (tools/stoprender/vys_bus.py), after the list of the Vysočina timetable session of 28 December 2026
+# (stations.md, orders 5, 12, 13, 16, 17) and the photographs named in the models. -L is the far kerb (north or west of the road), -P the near
+# one. Jihlava's bus station is a style of the lane tiles (station-road/autobusova-nadrazi).
+#
+# Sprites are generated: python tools/gen_stops.py station-road/vys-terminaly [--only SPRITE] [--preview DIR]
+
+group: StationsVYS
+stretch: 1.8
+
+preview_vehicle: {sheet: ../../vehicle-bus/vdv/setra_s_515_le/sprites/icom.png, row: 0, yoff: 0}
+
+objects:
+  - id: Bus-Zdar-Wall-L
+    sprite: zdar-wall-l
+    layouts: 8
+    generate: {model: vys_zdar_wall, side: L}
+    name_en: "Žďár nad Sázavou, bus station, pavement under the concrete roof, left side"
+    name_cs: "Žďár nad Sázavou, autobusové nádraží, chodník pod betonovou střechou, vlevo"
+    card: {name: "Žďár nad Sázavou bus station", place: "Kraj Vysočina", Side: "Left side", Roof: "Concrete roof along the wall", section: "Bus stations"}
+    fields: {level: 6, enables_pax: 1, intro_year: 1980}
+
+  - id: Bus-Zdar-Wall-P
+    sprite: zdar-wall-p
+    layouts: 8
+    generate: {model: vys_zdar_wall, side: P}
+    name_en: "Žďár nad Sázavou, bus station, pavement under the concrete roof, right side"
+    name_cs: "Žďár nad Sázavou, autobusové nádraží, chodník pod betonovou střechou, vpravo"
+    card: {name: "Žďár nad Sázavou bus station", place: "Kraj Vysočina", Side: "Right side", Roof: "Concrete roof along the wall", section: "Bus stations"}
+    fields: {level: 6, enables_pax: 1, intro_year: 1980}
+
+  - id: Bus-Zdar-Island-L
+    sprite: zdar-island-l
+    layouts: 8
+    generate: {model: vys_zdar_island, side: L}
+    name_en: "Žďár nad Sázavou, bus station, island with the curved roof, left side"
+    name_cs: "Žďár nad Sázavou, autobusové nádraží, ostrůvek s oblou střechou, vlevo"
+    card: {name: "Žďár nad Sázavou bus station", place: "Kraj Vysočina", Side: "Left side", Roof: "Curved roof", section: "Bus stations"}
+    fields: {level: 6, enables_pax: 1, intro_year: 2008}
+
+  - id: Bus-Zdar-Island-P
+    sprite: zdar-island-p
+    layouts: 8
+    generate: {model: vys_zdar_island, side: P}
+    name_en: "Žďár nad Sázavou, bus station, island with the curved roof, right side"
+    name_cs: "Žďár nad Sázavou, autobusové nádraží, ostrůvek s oblou střechou, vpravo"
+    card: {name: "Žďár nad Sázavou bus station", place: "Kraj Vysočina", Side: "Right side", Roof: "Curved roof", section: "Bus stations"}
+    fields: {level: 6, enables_pax: 1, intro_year: 2008}
+
+  - id: Bus-JihlavaMesto-L
+    sprite: jm-bus-l
+    layouts: 8
+    generate: {model: vys_jm_bus, side: L}
+    name_en: "Jihlava město, bus station, Y-shaped shelter, forecourt of the station, left side"
+    name_cs: "Jihlava město, autobusové nádraží, přístřešek tvaru Y v přednádraží, vlevo"
+    card: {name: "Jihlava město bus stop", place: "Kraj Vysočina", Side: "Left side", section: "Bus stations"}
+    fields: {level: 6, enables_pax: 1, intro_year: 2026}
+
+  - id: Bus-JihlavaMesto-P
+    sprite: jm-bus-p
+    layouts: 8
+    generate: {model: vys_jm_bus, side: P}
+    name_en: "Jihlava město, bus station, Y-shaped shelter, forecourt of the station, right side"
+    name_cs: "Jihlava město, autobusové nádraží, přístřešek tvaru Y v přednádraží, vpravo"
+    card: {name: "Jihlava město bus stop", place: "Kraj Vysočina", Side: "Right side", section: "Bus stations"}
+    fields: {level: 6, enables_pax: 1, intro_year: 2026}
+
+  - id: Bus-Trebic-Terminal-L
+    sprite: trebic-bus-l
+    layouts: 8
+    generate: {model: vys_trebic_bus, side: L}
+    name_en: "Třebíč, železniční stanice, bus station, V-shaped shelters, blue railings, left side"
+    name_cs: "Třebíč, železniční stanice, autobusové nádraží, přístřešky tvaru V, modrá zábradlí, vlevo"
+    card: {name: "Třebíč station bus terminal", place: "Kraj Vysočina", Side: "Left side", section: "Bus stations"}
+    fields: {level: 6, enables_pax: 1, intro_year: 2015}
+
+  - id: Bus-Trebic-Terminal-P
+    sprite: trebic-bus-p
+    layouts: 8
+    generate: {model: vys_trebic_bus, side: P}
+    name_en: "Třebíč, železniční stanice, bus station, V-shaped shelters, blue railings, right side"
+    name_cs: "Třebíč, železniční stanice, autobusové nádraží, přístřešky tvaru V, modrá zábradlí, vpravo"
+    card: {name: "Třebíč station bus terminal", place: "Kraj Vysočina", Side: "Right side", section: "Bus stations"}
+    fields: {level: 6, enables_pax: 1, intro_year: 2015}
+
+  - id: Bus-HavlickuvBrod-L
+    sprite: hb-bus-l
+    layouts: 8
+    generate: {model: vys_hb_bus, side: L}
+    name_en: "Havlíčkův Brod, bus station, light roof on timber arms, orange posts, left side"
+    name_cs: "Havlíčkův Brod, autobusové nádraží, světlá střecha na dřevěných ramenech, oranžové sloupky, vlevo"
+    card: {name: "Havlíčkův Brod bus station", place: "Kraj Vysočina", Side: "Left side", section: "Bus stations"}
+    fields: {level: 6, enables_pax: 1, intro_year: 2010}
+
+  - id: Bus-HavlickuvBrod-P
+    sprite: hb-bus-p
+    layouts: 8
+    generate: {model: vys_hb_bus, side: P}
+    name_en: "Havlíčkův Brod, bus station, light roof on timber arms, orange posts, right side"
+    name_cs: "Havlíčkův Brod, autobusové nádraží, světlá střecha na dřevěných ramenech, oranžové sloupky, vpravo"
+    card: {name: "Havlíčkův Brod bus station", place: "Kraj Vysočina", Side: "Right side", section: "Bus stations"}
+    fields: {level: 6, enables_pax: 1, intro_year: 2010}
+
+  - id: Bus-NoveMesto-L
+    sprite: nmnm-bus-l
+    layouts: 8
+    generate: {model: vys_nmnm_bus, side: L}
+    name_en: "Nové Město na Moravě, bus station, flat steel frame roof, left side"
+    name_cs: "Nové Město na Moravě, autobusové nádraží, plochá střecha na ocelovém rámu, vlevo"
+    card: {name: "Nové Město na Moravě bus station", place: "Kraj Vysočina", Side: "Left side", section: "Bus stations"}
+    fields: {level: 6, enables_pax: 1, intro_year: 2012}
+
+  - id: Bus-NoveMesto-P
+    sprite: nmnm-bus-p
+    layouts: 8
+    generate: {model: vys_nmnm_bus, side: P}
+    name_en: "Nové Město na Moravě, bus station, flat steel frame roof, right side"
+    name_cs: "Nové Město na Moravě, autobusové nádraží, plochá střecha na ocelovém rámu, vpravo"
+    card: {name: "Nové Město na Moravě bus station", place: "Kraj Vysočina", Side: "Right side", section: "Bus stations"}
+    fields: {level: 6, enables_pax: 1, intro_year: 2012}

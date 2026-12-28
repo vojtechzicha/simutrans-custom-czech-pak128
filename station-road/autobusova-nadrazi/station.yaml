@@ -20,7 +20,8 @@
 #
 # ICOM1 is the look of ICOM transport's stations at Pelhřimov and Humpolec
 # (terracotta roof tops on blue steel, the white ICOM building); General is a
-# nondescript Czech bus station.
+# nondescript Czech bus station; Jihlava has the dark blue-grey roofs and the setts of ICOM's
+# station there (its building is not drawn).
 #
 # Sprites are generated: python tools/gen_busstation.py station-road/autobusova-nadrazi
 
@@ -104,3 +105,31 @@ objects:
     name_cs: "Budova autobusového nádraží"
     card: {name: "Bus station building", Look: "Neutral", section: "Bus stations"}
     fields: {type: extension, level: 3, enables_pax: 1, enables_post: 0, enables_ware: 0, intro_year: 1965}
+
+  # --- Jihlava: dark blue-grey roofs, lanes in setts ---
+  - id: Jihlava-Stands
+    sprite: jihlava-stands
+    layouts: 2
+    generate: {kind: stands, style: jihlava}
+    name_en: "Bus station stands, both sides (Jihlava)"
+    name_cs: "Stanoviště autobusového nádraží, oboustranná (Jihlava)"
+    card: {name: "Bus stands on both sides", Look: "Jihlava", section: "Bus stations"}
+    fields: {layover: 2, standbay: 1, level: 2, enables_pax: 1, enables_post: 0, enables_ware: 0, intro_year: 1985}
+
+  - id: Jihlava-StandWait
+    sprite: jihlava-standwait
+    layouts: 4
+    generate: {kind: standwait, style: jihlava}
+    name_en: "Bus station stand and waiting bay (Jihlava)"
+    name_cs: "Stanoviště a odstavné stání autobusového nádraží (Jihlava)"
+    card: {name: "Bus stand and waiting bay", Look: "Jihlava", section: "Bus stations"}
+    fields: {layover: 2, standbay: 2, level: 2, enables_pax: 1, enables_post: 0, enables_ware: 0, intro_year: 1985}
+
+  - id: Jihlava-Island
+    sprite: jihlava-island
+    layouts: 4
+    generate: {kind: island, style: jihlava}
+    name_en: "Bus station island (Jihlava)"
+    name_cs: "Ostrůvek autobusového nádraží (Jihlava)"
+    card: {name: "Bus station island", Look: "Jihlava", section: "Bus stations"}
+    fields: {type: extension, level: 1, enables_pax: 1, enables_post: 0, enables_ware: 0, intro_year: 1985}

@@ -172,11 +172,17 @@ SIGNS = {
     # Hradec Králové's terminals (photo Terminál hromadné dopravy 05): the square in the station's colour ("1") with the letter of the stand, the coloured strip ("2"), lines, a timetable
     "hk": Drawing(["P.......", "P1111111", "P1WWW111", "P1W11W11", "P1WWW111", "P1W11W11", "P1WWW111", "P1111111", "P2222222", "P2222222", "PWWWWWWW", "PWKKWKKW", "PWWWWWWW"],
                   ["PWWWWWWW", "PLLLWLLW", "PWWWWWWW", "PLLWLLLW", "PWWWWWWW", "PWWWWWWW"] + n_("P.......", 8), n_("PSSSSSSS", 6) + n_("P.......", 8), foot="P......."),
+    # Třebíč, the stands at the railway station: a dark tube, the blue square, under it the small blue plate with the number (photo Třebíč, žel. st., stanoviště 1 - 5); Havlíčkův Brod: the kraj's round sign and
+    # the number on an orange tube (photo Terminál Havlíčkův Brod 05)
+    "trebic_stand": Drawing(["BBBBBBBB", "BWWWWWWB", "BWKKKKWB", "BWKKKKWB", "BWWWWWWB", "BBBBBBBB", "...DD...", "..BBBBB.", "..BBWBB.", "..BBWBB.", "..BBBBB."], n_("...DD...", 18), foot="...DD..."),
     # Olomouc, the yellow tram pillar with the dark head; Beroun, the white pillar with the blue number
     "olomouc": Drawing(["DDDDDDDD", "DWWWWWWD", "DWKKKKWD", "DWKWWKWD", "DWKKKKWD", "DWWWWWWD", "DDDDDDDD", "YYYYYYYY"],
                        ["YWWWWWWY", "YLLLWLLY", "YWWWWWWY", "YLLWLLWY", "YWWWWWWY", "YLLLWLLY", "YWWWWWWY"] + n_("YYYYYYYY", 12), n_("YYYYYYYY", 19), foot="YYYYYYYY"),
     "beroun": Drawing(["WWWWWWWW", "WBBBBBBW", "WBWWWWBW", "WBKKKKBW", "WBWWWWBW", "WBBBBBBW", "WWWWWWWW", "WNNNNNNW", "WNNWWNNW", "WNNNWNNW", "WNNNWNNW", "WNNNWNNW", "WNNNNNNW", "WWWWWWWW"], ["WSSSSSSW", "WSLLLSSW", "WSSSSSSW", "WSLLSSSW", "WSSSSSSW"] + n_("WWWWWWWW", 12), n_("WWWWWWWW", 17), foot="WWWWWWWW"),
 }
+
+_v = SIGNS["vdv"]
+SIGNS["vdv_orange"] = Drawing(*[[r.replace("P", "o").replace("p", "o") for r in q] for q in (_v.up, _v.low, _v.back)], disc=_v.disc, foot="...oo...")
 
 
 # ----------------------------------------------------------------- marks

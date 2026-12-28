@@ -740,13 +740,16 @@ Ostrava's tram stops (`station-tram/msk-zastavky/`, `VZ-StationsMSK-tram.pak`, `
 
 `group: StationsZLK` (in `VZ-StationsZLK-road.pak` with the bus stations), made on 2026-12-22 after 48 stops photographed on Wikimedia Commons. `tools/stoprender/zlk_road.py` uses `village(...)` of `iredo_road.py`: the IDZK sign (`Stop-IDZK-*`, blue square with the striped Z) alone or with nine shelters, four of them the IREDO ones; its own are the walled hut with a tiled roof, the flat-roofed house and the steel box in green, yellow and blue (`STEEL`, one line per colour). `Stop-DSZO-*` is the blue city post of Zlín and Otrokovice.
 
-### Kraj Vysočina (`station-road/vys-zastavky/`, `station-rail/vys-nadrazi/`)
+### Kraj Vysočina (`station-road/vys-zastavky/`, `station-road/vys-terminaly/`, `station-rail/vys-nadrazi/`)
 
 `group: StationsVYS`, begun on 2026-12-28 from the Vysočina timetable session's list (`stations.md` in its registers folder, 51 objects in order of need) and the photographs named in the models.
 
 - **Village and town stops** (`tools/stoprender/vys_road.py`, orders 1 and 2): the round VDV sign alone and with the ten shelters of `iredo_road.py` / `zlk_road.py`, the two-post town signs of Jihlava and Třebíč alone and with the flat glass shelter; `-L`, `-P`, `-BS`.
 - **Railway** (`tools/stoprender/vys.py`, `tools/buildingrender/stations_vys.py`): the blue butterfly roof of Havlíčkův Brod, Žďár nad Sázavou (paved) and Jihlava (slabs), Třebíč's platform, and `red_attic`, one house in six skins for seven stations (orders 6, 7, 15).
-- **Still to do**: the other orders, first Jihlava město (3-5), Havlíčkův Brod, Jihlava, Žďár (8-12).
+- **Big stations** (orders 3-5, 8-14): Jihlava město (the orange building of June 2026, its free canopy with the round hole, the island platform), Havlíčkův Brod, Jihlava, Světlá nad Sázavou, Žďár nad Sázavou with the mosaic, Třebíč, Nové Město na Moravě. The order of the pieces, seen from the street, is at the top of `station.yaml`.
+- **Bus stations** (`station-road/vys-terminaly/`, `tools/stoprender/vys_bus.py`, `-L` / `-P`, orders 5, 12, 13, 16, 17): Žďár (`-Wall` under the concrete roof, `-Island`), the forecourt of Jihlava město, Třebíč's terminal, Havlíčkův Brod, Nové Město.
+- Jihlava's bus station is a style of the lane tiles (`station-road/autobusova-nadrazi`, order 18).
+- **Still to do**: the blue sheet hut (order 19), then the orders from 20 on.
 
 ### Everyday railway stations (`station-rail/bezne-stanice/`)
 
@@ -781,7 +784,8 @@ Each tile draws half an island along each stand edge. Two neighbouring lanes the
 
 Like the Prague stops, the tiles are drawn taller than the vehicles (`stretch: 1.8` in station.yaml, the owner's pick of 2026-11-30): every height is multiplied, the plan is not, the kerb is drawn 3.5 px and the canopy underside about 29 px up. The higher roof helps: at true height it covered the bus in the stand bay under it down to the wheels, while at 1.8 its image falls on the driving lane beside the island, so no rooflights are needed (fork harness, all 21 stands of the `standbays_pulse` layout taken). `--stretch S --out DIR` renders another factor without touching `sprites/`.
 
-Two styles:
+Three styles:
+- `Jihlava`: dark blue-grey corrugated roofs, lanes in granite setts (2026-12-28; no building).
 - `ICOM1`: ICOM transport's stations at Pelhřimov and Humpolec. Terracotta roof tops on blue steel (aerials), grey pavers with a red band, the white gabled ICOM building. Chosen over blue tops on 2026-11-29; `--roof blue --preview DIR` renders those for comparison.
 - `General`: a nondescript Czech station.
 

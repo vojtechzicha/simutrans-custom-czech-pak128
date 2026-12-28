@@ -1,6 +1,14 @@
 # Railway stations of the Kraj Vysočina (tools/stoprender/vys.py, tools/buildingrender/stations_vys.py), after the list of the Vysočina
-# timetable session of 28 December 2026 (stations.md) and the photographs named in the models. So far its orders 6 (the blue platform
-# roof), 7 (one house in six skins) and 15 (Třebíč's platform).
+# timetable session of 28 December 2026 (stations.md) and the photographs named in the models.
+#
+# Buildings in pieces, seen from the street from left to right:
+#   Jihlava město     Letters, Middle, Canopy (the free roof with the round hole goes on by itself)
+#   Havlíčkův Brod    Left, Glass, Right
+#   Jihlava           End, Middle, End
+#   Světlá n. Sáz.    Left, Right
+#   Žďár n. Sáz.      Wing, Hall, Wing (1-2x)
+#   Třebíč            Wing, Block, Wing
+# The platform of Jihlava město is an island: build the second track on the first one's far side (west or north).
 #
 # Sprites are generated: python tools/gen_stops.py station-rail/vys-nadrazi [--only SPRITE] [--preview DIR]
 
@@ -111,3 +119,154 @@ objects:
     name_cs: "Výpravní budova Pacov, oranžová, modrošedá střecha"
     card: {name: "Pacov station building", place: "Kraj Vysočina"}
     fields: {type: extension, level: 6, enables_pax: 1, enables_post: 1, intro_year: 1887}
+
+  - id: Building-JihlavaMesto-Letters
+    sprite: b_jm_letters
+    layouts: 4
+    generate: {building: vys_jm_letters, stretch: 1.2}
+    name_en: "Jihlava město station building, with the logo and the letters"
+    name_cs: "Výpravní budova Jihlava město, část s logem a nápisem"
+    card: {name: "Jihlava město station building", place: "Kraj Vysočina", Part: "Left end"}
+    fields: {type: extension, level: 8, enables_pax: 1, enables_post: 1, intro_year: 2026}
+
+  - id: Building-JihlavaMesto-Middle
+    sprite: b_jm_middle
+    layouts: 4
+    generate: {building: vys_jm_middle, stretch: 1.2}
+    name_en: "Jihlava město station building, middle with the box on the roof"
+    name_cs: "Výpravní budova Jihlava město, střed s nástavbou na střeše"
+    card: {name: "Jihlava město station building", place: "Kraj Vysočina", Part: "Middle"}
+    fields: {type: extension, level: 8, enables_pax: 1, enables_post: 1, intro_year: 2026}
+
+  - id: Building-JihlavaMesto-Canopy
+    sprite: b_jm_canopy
+    layouts: 4
+    generate: {building: vys_jm_canopy, stretch: 1.2}
+    name_en: "Jihlava město station building, free canopy with the round hole"
+    name_cs: "Výpravní budova Jihlava město, volné zastřešení s kruhovým otvorem"
+    card: {name: "Jihlava město station building", place: "Kraj Vysočina", Part: "Free canopy"}
+    fields: {type: extension, level: 8, enables_pax: 1, enables_post: 1, intro_year: 2026}
+
+  - id: Building-HavlickuvBrod-Left
+    sprite: b_hb_left
+    layouts: 4
+    generate: {building: vys_hb_left, stretch: 1.2}
+    name_en: "Havlíčkův Brod station building, left end wall with the low wing"
+    name_cs: "Výpravní budova Havlíčkův Brod, levá čelní stěna s nízkým křídlem"
+    card: {name: "Havlíčkův Brod station building", place: "Kraj Vysočina", Part: "Left end"}
+    fields: {type: extension, level: 8, enables_pax: 1, enables_post: 1, intro_year: 1975}
+
+  - id: Building-HavlickuvBrod-Glass
+    sprite: b_hb_glass
+    layouts: 4
+    generate: {building: vys_hb_glass, stretch: 1.2}
+    name_en: "Havlíčkův Brod station building, the glass wall"
+    name_cs: "Výpravní budova Havlíčkův Brod, prosklená stěna"
+    card: {name: "Havlíčkův Brod station building", place: "Kraj Vysočina", Part: "Glass hall"}
+    fields: {type: extension, level: 8, enables_pax: 1, enables_post: 1, intro_year: 1975}
+
+  - id: Building-HavlickuvBrod-Right
+    sprite: b_hb_right
+    layouts: 4
+    generate: {building: vys_hb_right, stretch: 1.2}
+    name_en: "Havlíčkův Brod station building, right end wall with the name"
+    name_cs: "Výpravní budova Havlíčkův Brod, pravá čelní stěna s názvem"
+    card: {name: "Havlíčkův Brod station building", place: "Kraj Vysočina", Part: "Right end"}
+    fields: {type: extension, level: 8, enables_pax: 1, enables_post: 1, intro_year: 1975}
+
+  - id: Building-Jihlava-Middle
+    sprite: b_jihlava_middle
+    layouts: 4
+    generate: {building: vys_jihlava_middle, stretch: 1.0}
+    name_en: "Jihlava station building, middle with the gable and the porch"
+    name_cs: "Výpravní budova Jihlava, střed se štítem a vstupem"
+    card: {name: "Jihlava station building", place: "Kraj Vysočina", Part: "Middle"}
+    fields: {type: extension, level: 8, enables_pax: 1, enables_post: 1, intro_year: 1904}
+
+  - id: Building-Jihlava-End
+    sprite: b_jihlava_end
+    layouts: 4
+    generate: {building: vys_jihlava_end, stretch: 1.0}
+    name_en: "Jihlava station building, end"
+    name_cs: "Výpravní budova Jihlava, krajní část"
+    card: {name: "Jihlava station building", place: "Kraj Vysočina", Part: "End"}
+    fields: {type: extension, level: 8, enables_pax: 1, enables_post: 1, intro_year: 1904}
+
+  - id: Building-Svetla-Left
+    sprite: b_svetla_left
+    layouts: 4
+    generate: {building: vys_svetla_left, stretch: 1.4}
+    name_en: "Světlá nad Sázavou station building, left half"
+    name_cs: "Výpravní budova Světlá nad Sázavou, levá polovina"
+    card: {name: "Světlá nad Sázavou station building", place: "Kraj Vysočina", Part: "Left half"}
+    fields: {type: extension, level: 6, enables_pax: 1, enables_post: 1, intro_year: 1870}
+
+  - id: Building-Svetla-Right
+    sprite: b_svetla_right
+    layouts: 4
+    generate: {building: vys_svetla_right, stretch: 1.4}
+    name_en: "Světlá nad Sázavou station building, right half"
+    name_cs: "Výpravní budova Světlá nad Sázavou, pravá polovina"
+    card: {name: "Světlá nad Sázavou station building", place: "Kraj Vysočina", Part: "Right half"}
+    fields: {type: extension, level: 6, enables_pax: 1, enables_post: 1, intro_year: 1870}
+
+  - id: Building-Zdar-Hall
+    sprite: b_zdar_hall
+    layouts: 4
+    generate: {building: vys_zdar_hall, stretch: 1.2}
+    name_en: "Žďár nad Sázavou station building, hall with the mosaic"
+    name_cs: "Výpravní budova Žďár nad Sázavou, hala s mozaikou"
+    card: {name: "Žďár nad Sázavou station building", place: "Kraj Vysočina", Part: "Hall"}
+    fields: {type: extension, level: 8, enables_pax: 1, enables_post: 1, intro_year: 1953}
+
+  - id: Building-Zdar-Wing
+    sprite: b_zdar_wing
+    layouts: 4
+    generate: {building: vys_zdar_wing, stretch: 1.2}
+    name_en: "Žďár nad Sázavou station building, yellow wing"
+    name_cs: "Výpravní budova Žďár nad Sázavou, žluté křídlo"
+    card: {name: "Žďár nad Sázavou station building", place: "Kraj Vysočina", Part: "Wing"}
+    fields: {type: extension, level: 8, enables_pax: 1, enables_post: 1, intro_year: 1953}
+
+  - id: Building-Trebic-Block
+    sprite: b_trebic_block
+    layouts: 4
+    generate: {building: vys_trebic_block, stretch: 1.2}
+    name_en: "Třebíč station building, block with the gables"
+    name_cs: "Výpravní budova Třebíč, hlavní část se štíty"
+    card: {name: "Třebíč station building", place: "Kraj Vysočina", Part: "Main block"}
+    fields: {type: extension, level: 8, enables_pax: 1, enables_post: 1, intro_year: 1886}
+
+  - id: Building-Trebic-Wing
+    sprite: b_trebic_wing
+    layouts: 4
+    generate: {building: vys_trebic_wing, stretch: 1.2}
+    name_en: "Třebíč station building, low wing with the veranda"
+    name_cs: "Výpravní budova Třebíč, nízké křídlo s verandou"
+    card: {name: "Třebíč station building", place: "Kraj Vysočina", Part: "Low wing"}
+    fields: {type: extension, level: 8, enables_pax: 1, enables_post: 1, intro_year: 1886}
+
+  - id: Building-NoveMesto
+    sprite: b_nove_mesto
+    layouts: 4
+    generate: {building: vys_nove_mesto, stretch: 1.2}
+    name_en: "Nové Město na Moravě station building, house and the dark hall"
+    name_cs: "Výpravní budova Nové Město na Moravě, dům a tmavá hala"
+    card: {name: "Nové Město na Moravě station building", place: "Kraj Vysočina"}
+    fields: {type: extension, level: 6, enables_pax: 1, enables_post: 1, intro_year: 2012}
+
+  - id: Rail-JihlavaMesto
+    sprite: jihlava-mesto
+    generate: {model: vys_jm_rail}
+    name_en: "Jihlava město platform, flat roof on round posts"
+    name_cs: "Nástupiště Jihlava město, plochá střecha na kulatých sloupech"
+    card: {name: "Jihlava město", place: "Kraj Vysočina", Roof: "Canopy"}
+    fields: {level: 8, enables_pax: 1, intro_year: 2026}
+
+  - id: Rail-JihlavaMesto-Open
+    sprite: jihlava-mesto-open
+    generate: {model: vys_jm_rail_open}
+    name_en: "Jihlava město platform, uncovered"
+    name_cs: "Nástupiště Jihlava město, nekryté"
+    card: {name: "Jihlava město", place: "Kraj Vysočina", Roof: "No roof"}
+    fields: {level: 6, enables_pax: 1, intro_year: 2026}

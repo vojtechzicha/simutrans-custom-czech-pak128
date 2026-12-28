@@ -103,6 +103,12 @@ STYLES = {
         under=(140, 142, 144), pave=(172, 170, 162), pave_joint=(140, 138, 130), band=None,
         kerb=(196, 194, 188), box=(236, 236, 232), panel=(52, 52, 56), bench=(116, 110, 100),
         bin=(150, 150, 146)),
+    # Jihlava, the station of ICOM transport: long roofs of dark blue-grey corrugated sheet on dark blue-grey posts, grey paving, lanes in granite setts (photos Jihlava autobusové nádraží 03 and 05, May 2026)
+    "jihlava": dict(
+        roof=(92, 104, 124), roof_rib=(70, 80, 100), trim=(56, 66, 86), steel=(58, 70, 92),
+        under=(96, 106, 122), pave=(164, 162, 156), pave_joint=(136, 134, 128), band=None,
+        kerb=(192, 190, 184), box=(236, 236, 232), panel=(38, 84, 160), bench=(134, 92, 60),
+        bin=(168, 166, 160), setts=(124, 122, 120)),
 }
 BLUE_ROOF = dict(roof=(46, 92, 168), roof_rib=(36, 78, 146))
 
@@ -135,6 +141,12 @@ class LaneGround:
         a = ctx.y
         ac = np.abs(c)
         col = noisy(ASPHALT, ctx.n1, 10)
+        if self.st.get("setts"):                    # granite setts in the lane, their rows across it
+            pa = 1 / 48
+            row = np.floor(a / pa).astype(int)
+            col = noisy(self.st["setts"], ctx.n1, 24)
+            j = grid_lines(c + (row % 2) * pa / 2 + 1, pa, 0.0035) | grid_lines(a, pa, 0.0035)
+            col[j] = col[j] - 22
         paint = np.zeros(len(c), bool)
         soft = np.zeros(len(c), bool)
         for sgn, kind in self.sides.items():
@@ -650,7 +662,7 @@ def main():
         obj = make_object(gen["kind"], style_for(gen, args.roof))
         if obj.layouts != o.get("layouts", 16):
             raise SystemExit(f"{o['sprite']}: kind {gen['kind']} has {obj.layouts} layouts, yaml says {o.get('layouts')}")
-        name = {"icom1": "vdv"}.get(gen["style"], "plain")
+        name = {"icom1": "vdv", "jihlava": "vdv"}.get(gen["style"], "plain")
         sheet, views = build_sheet(obj, (gen["kind"], name) if gen["kind"] in ("stands", "standwait") else None)
         if not args.roof:
             sheet.save(out_dir / f"{o['sprite']}.png", optimize=True)
