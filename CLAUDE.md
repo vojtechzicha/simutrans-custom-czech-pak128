@@ -375,6 +375,15 @@ Agency `IDPK` builds `VZ-IDPK-bus.pak` with the kraj's regional buses, all of AR
 - `YellowDoor` paints the lower leaves of every door but the front one, `SetraCap` the white cap over a Setra's windscreen. The Setra S 416 LE business (`SetraS416LE`) is the S 415 body with a longer wheelbase.
 - No photo was seen of the Rošero First and the Setra S 518 LE; their paint is assumed. The single Sprinter 316 has no object: body and seats are unknown.
 
+### Town fleets of the Ústecký kraj and Vysočina (`tools/busrender/more_towns.py`)
+
+Made on 2026-12-28 after the lists of the Ústecký and Vysočina timetable sessions and photographs named at each palette. It paints the bodies of `sor_town.py` and `solaris_town.py` and writes the yamls too (`--yaml`; `fam(like=…)` names the family whose figures are copied).
+
+- `MDTeplice` (`mdt`, yellow over blue: 30Tr, 32Tr, 33Tr, 28Tr), `DPUsti` (`dpmul`, white over red), `DPChomutov` (`dpchj`, white with a light blue band under a grey stripe), `DPJihlava` (`dpmj`, cream with a red band over a grey skirt), `MHDTrebic`, `MHDHavlickuvBrod`, `MHDZdar`.
+- Trolleybuses with a traction battery are objects of their own (`27Tr_battery`, `32Tr_battery`, `TNS_12_battery`, `engine_type: battery`) where the town also has cars that need the wire. The Ústí `27Tr` is the Urbino III body, `27Tr_battery` the Urbino IV one.
+- The 28Tr is drawn on the Urbino 15 III body (`28tr`); the DPMP 28Tr is still TommPa9's sheet.
+- **Not seen on a photo**: the SOR NSG 12 / 18 of Chomutov (front assumed); most rears. The Ústí Urbino 18, the Chomutov Urbanways and the Citelis of Havlíčkův Brod were seen only under adverts and wear the town's paint.
+
 ### Královéhradecký kraj (`vehicle-bus/iredo/`, `vehicle-bus/mhd-<town>/`)
 
 The kraj's regional buses are named after the integrated system: agency `IREDO` builds `VZ-IREDO-bus.pak`, which also holds the town lines integrated in IREDO (Náchod, Rychnov nad Kněžnou, Týniště, Vrchlabí, Dvůr Králové). Town systems outside IREDO get their own `MHD<Town>` pak (Trutnov, Špindlerův Mlýn, Jičín, Nová Paka, Kostelec nad Orlicí). As in Prague, there is one object per type × livery and the operator appears only in the livery display name.

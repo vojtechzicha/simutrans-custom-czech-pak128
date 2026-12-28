@@ -920,7 +920,7 @@ class TVeh(Veh):
                     return HEADL
                 return sh(F.get("corner", SILVER), f)
             if z > 0.98:
-                return sh(SILVER, f)
+                return sh(F.get("smile", SILVER), f)
             return sh(F["chin"], f)
         if a > HW - 0.10:
             return self.TRIM

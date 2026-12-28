@@ -14,8 +14,10 @@ colour), painted by SVeh on the Solaris model. The palettes of this module
     cant_zone      f(veh, u, z) -> True where the band over the windows is
                    black up to the roof edge (the DPMB 27Tr)
     arch           (colour, width): a band round each wheel arch
+    ac_front       colour of the A/C unit over the cab (Ústí: red)
     fair_wedge     colour of the wedges at the ends of the big roof fairings
     polecol        trolley pole colours (a key of dpo_solaris.POLECOL)
+    rear           also stripe (the row through the tail lamp tops, white otherwise)
     front          also stripe (the row through the headlight tops), apron
                    (the lower front up to the headlights), bumper_mid (the
                    bumper between the lamps), patch (colours of a chequered
@@ -109,6 +111,8 @@ class SVeh(DS.Solaris):
         return P.get("lower", P["body"])
 
     def tex_kit(self, p, u, k):
+        if self.P.get("ac_front") and k["a"] < 1.0 and k["b"] < 3.0:
+            return sh(self.P["ac_front"], p.face, DS.POD)      # the A/C unit over the cab in a colour of its own
         w = self.P.get("fair_wedge")
         if w and k["kind"] == "fair" and k["h"] >= 0.30 and p.face in ("left", "right"):
             r = min(1.0, max(0.0, (p.z - self.ZR - k.get("z0", 0.0)) / k["h"]))
@@ -134,6 +138,8 @@ class SVeh(DS.Solaris):
 
     def tex_rear(self, p):
         a = abs(p.t)
+        if self.P["rear"].get("stripe") and 0.80 <= p.z < 1.05 and a <= DS.HW - 0.28:
+            return sh(self.P["rear"]["stripe"], "rear")
         if p.z < 0.55 and not (a > DS.HW - 0.28 and p.z >= 0.55):
             return sh(self.P["rear"]["bumper"], "rear")
         return super().tex_rear(p)
