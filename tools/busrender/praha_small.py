@@ -509,6 +509,10 @@ CYTIOS = mk(SPRINTER, L=7.60, wtail=0.18, axles=[0.95, 4.70], hood=1.05,
 # Strakonice; photo 426561): every grey and red of scheme A turned white
 SPRINTER_W = mk(SPRINTER, livery=dict(kind="A", blocks_r=[], blocks_l=[], bands=[], rub=None,
                                       zcant=2.40, white=True))
+# plain white minibuses of the Liberecký kraj (28 Dec 2026, by the words of the bus register, no photographs seen): the Isuzu Citibus of Česká Lípa on the
+# Neocity's box, a metre longer; the Sprinters of Bus Design (Jablonec) and VDL (MidCity) on the Erduman's body
+CITIBUS_W = mk(NEOCITY, L=9.50, axles=[2.30, 7.25], doors=[(0.40, 1.45), (4.45, 5.80)], engine=(8.30, 9.50), glass=(0.20, 9.50), pods=[(3.40, 5.40, 0.20, 0.82, "ac")],
+               livery=dict(kind="A", blocks_r=[], blocks_l=[], bands=[], rub=None, zcant=2.60, white=True))
 
 # family dir -> {livery colour: model spec}
 FAMILIES = {
@@ -522,6 +526,9 @@ FAMILIES = {
     "vehicle-bus/pid/sprinter_city_35": {"pidsedocervena": SPR_CITY35},
     "vehicle-bus/pid/vehixel_cytios_4": {"pidsedocervena": CYTIOS},
     "vehicle-bus/jikord/sprinter_519_erduman": {"bila": SPRINTER_W},
+    "vehicle-bus/mhd-ceska-lipa/citibus": {"bila": CITIBUS_W},
+    "vehicle-bus/mhd-jablonec/sprinter_519_busdesign": {"bila": SPRINTER_W},
+    "vehicle-bus/idol/vdl_midcity": {"bila": SPRINTER_W},
 }
 
 # white repaint of scheme A (SPRINTER_W): (top, side) pair as GREY / RED

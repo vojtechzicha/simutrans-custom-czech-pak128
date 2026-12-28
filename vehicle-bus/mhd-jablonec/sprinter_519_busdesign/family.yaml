@@ -1,0 +1,47 @@
+agency: MHDJablonec
+type: "Sprinter_519_BusDesign"
+image_offset: [0, 0]         # buses: sprites carry their own lane placement
+# Windows light up at night only while passengers are aboard.
+windows_lit_when_loaded: true
+copyright: vojtechzicha
+display:
+  agency_en: "MHD Jablonec"
+  agency_cs: "MHD Jablonec"
+  family_en: "Bus Design Mercedes-Benz Sprinter 519 CDI"
+  family_cs: "Bus Design Mercedes-Benz Sprinter 519 CDI"
+
+# Mercedes-Benz Sprinter 519 CDI by Bus Design on the town lines of Jablonec nad Nisou (ČSAD Slaný): 32II-34II of 2025 and 2026, white by the
+# register's word; no photograph seen. Figures and sprite as the white Erduman Sprinter (SPRINTER_W);
+# regenerate with python tools/busrender/praha_small.py sprinter_519_busdesign.
+
+vehicles:
+  - id: "Sprinter_519_BusDesign"
+    display_id: "Sprinter 519 CDI Bus Design"
+    role_en: "minibus"
+    role_cs: "minibus"
+    row: 0
+    prev: []
+    next: []
+    fields:
+      cost: 190000
+      payload: 30
+      speed: 100
+      weight: 4
+      runningcost: 12
+      fixed_cost: 70
+      intro_year: 2025
+      intro_month: 1
+      retire_year: 2060
+      retire_month: 12
+      waytype: road
+      freight: Passagiere
+      length: 5
+      engine_type: diesel
+      power: 140
+      gear: 64
+      smoke: Diesel_small
+
+liveries:
+  - color: bila
+    name_en: "white · ČSAD Slaný"
+    name_cs: "bílá · ČSAD Slaný"

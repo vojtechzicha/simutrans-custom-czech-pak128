@@ -1,0 +1,48 @@
+agency: DPLiberec
+type: "T3R.PV"
+image_offset: [0, 0]       # sprites carry their own placement (upstream convention)
+# Windows light up at night only while passengers are aboard.
+windows_lit_when_loaded: true
+copyright: TommPa9, Lubak91
+
+display:
+  agency_en: "DPMLJ"
+  agency_cs: "DPMLJ"
+  family_en: "Tatra T3R.PV"
+  family_cs: "Tatra T3R.PV"
+
+# T3R.PV of Dopravní podnik měst Liberce a Jablonce nad Nisou (standard gauge), twelve cars of 2003-2008. Figures as the DPP one.
+# Sprite: Lubak91's T3 drawing (the VZ Olomouc T3R.P sheet) painted zone by zone.
+# Regenerate: python tools/tramrender/liberec.py
+
+vehicles:
+  - id: "T3R.PV"
+    role_en: "tram car"
+    role_cs: "tramvajový vůz"
+    row: 0
+    head: true                 # runs solo or with any other T3 of the town
+    tail: true
+    prev: ["T3R.PV", "t3m_04/T3M.04", "t3r_plf/T3R.PLF", "t3r_slf/T3R.SLF"]
+    next: ["T3R.PV", "t3m_04/T3M.04", "t3r_plf/T3R.PLF", "t3r_slf/T3R.SLF"]
+    fields:
+      cost: 880000
+      payload: 91
+      speed: 65
+      weight: 16
+      runningcost: 24
+      fixed_cost: 100
+      intro_year: 2003
+      intro_month: 1
+      retire_year: 2045
+      retire_month: 1
+      waytype: schiene_tram
+      freight: Passagiere
+      length: 11
+      engine_type: electric
+      power: 188
+      gear: 130
+
+liveries:
+  - color: dpmljzelenobila
+    name_en: "DPMLJ green-white"
+    name_cs: "DPMLJ zeleno-bílá"

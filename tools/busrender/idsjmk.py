@@ -57,6 +57,7 @@ import jmk_coaches as JC
 import pak_coaches as PC                                                # noqa: E402
 import plk as PK                                                        # noqa: E402  (Plzeňský kraj)
 import kvkraj as KV                                                     # noqa: E402  (Karlovarský kraj)
+import lbkraj as LK                 # noqa: E402  (Liberecký kraj)
 import zlk as Z                                                         # noqa: E402  (its paints)
 import praha_small as PS                                                # noqa: E402
 from iredo_models import BLACK                                          # noqa: E402
@@ -1089,6 +1090,7 @@ UHRADISTE = ("MHDUherskeHradiste", "MHD Uherské Hradiště", "MHD Uherské Hrad
 KROMERIZ = ("MHDKromeriz", "MHD Kroměříž", "MHD Kroměříž", "vehicle-bus/mhd-kromeriz")
 IREDO = ("IREDO", "IREDO", "IREDO", "vehicle-bus/iredo")
 PRAHA = ("Praha", "Praha", "Praha", "vehicle-bus/praha")
+IDOL = ("IDOL", "IDOL", "IDOL", "vehicle-bus/idol")
 IDPK = ("IDPK", "IDPK", "IDPK", "vehicle-bus/idpk")
 IDOK = ("IDOK", "IDOK", "IDOK", "vehicle-bus/idok")
 PMDP = ("PMDP", "PMDP", "PMDP", "vehicle-bus/pmdp")
@@ -1158,6 +1160,13 @@ LIVERY = {
     # plk.py
     "plzenskykraj": ("plzenskykraj", "Plzeňský kraj", "Plzeňský kraj"),
     "karlovarskykraj": ("karlovarskykraj", "Karlovarský kraj", "Karlovarský kraj"),
+    # lbkraj.py
+    "zluta-idol": ("lk-zluta", "yellow", "žlutá"),
+    "cervena-idol": ("lk-cervena", "red", "červená"),
+    "litourcervena": ("lk-litour", "LI TOUR red", "LI TOUR, červená"),
+    "seda-idol": ("lk-seda", "grey metallic", "šedá metalíza"),
+    "buslinezelena": ("buslinezelena", "BusLine green", "BusLine, zelená"),
+    "idol": ("idol", "white, IDOL", "bílá, IDOL"),
     # pak_coaches.py
     "transisere": ("pc-transisere", "Transisère white-yellow-blue", "Transisère bílo-žluto-modrá"),
     "cernametaliza": ("-", "black", "černá"),
@@ -1811,6 +1820,27 @@ FAMILIES = {
     "idok/sor_icn_12_3": fam(IDOK, "SOR_ICN_12_3", "SOR ICN 12,3", "iredo/sor_icn_12_3", [("karlovarskykraj", "Dopravní podnik Karlovy Vary")],
         "SOR ICN 12,3, 45 seats: 7 buses of Dopravní podnik Karlovy Vary since January 2025. White with the kraj's signs by the\n"
         "words of busportal 20504; no photo seen.", KV.SorICN123, intro=2025, intro_month=1),
+    # ------------------------------------------------------------ lbkraj.py (Liberecký kraj, 28 Dec 2026; words of the bus register, no photographs seen)
+    "idol/sor_cn_9_5": fam(IDOL, "SOR_CN_9_5", "SOR CN 9,5", "iredo/sor_cn_9_5", [("buslinezelena", "BusLine LK")],
+        "SOR CN 9,5: five buses of BusLine LK of 2014 in its older green (5L1 1204, 1205, 1206, 1215; 5L1 1201 on the town lines of\n"
+        "Česká Lípa).", type("LSorCN95", (M.SorCN95,), {"KHK_STICKER": False}), intro=2014),
+    "idol/sor_cn_10_5": fam(IDOL, "SOR_CN_10_5", "SOR CN 10,5", "iredo/sor_cn_10_5", [("zluta", "ČSAD Liberec", "zluta-idol")],
+        "SOR CN 10,5: ČSAD Liberec 8T8 7603 and 8T8 7604 (2013), yellow by the register's word.",
+        type("LSorCN105", (M.SorCN105,), {"KHK_STICKER": False}), intro=2013),
+    "idol/irisbus_crossway_le_12m": fam(IDOL, "Irisbus_Crossway_LE_12M", "Irisbus Crossway LE 12M", "iredo/irisbus_crossway_le_12m", [("cervena", "BusLine LK", "cervena-idol")],
+        "Irisbus Crossway LE 12M: BusLine LK 6L3 3350 and 6L3 3363 (2012), red by the register's word; their white IDOLKA and\nSíťovka stickers are left out.",
+        type("LIrisbusLE", (M.IrisbusCrosswayLE,), {"KHK_STICKER": False}), intro=2012),
+    "idol/crossway_le_city_14_5m": fam(IDOL, "Crossway_LE_City_14_5M", "Iveco Crossway LE CITY 14,5M", "idsok/crossway_le_city_14_5m", [("zluta", "BusLine LK", "zluta-idol")],
+        "Iveco Crossway LE CITY 14,5M: BusLine LK 6L4 5916 (2020, Jablonec), yellow by the register's word.",
+        type("LCity145", (M.CrosswayLECity145,), {"KHK_STICKER": False}), intro=2020),
+    "idol/intouro_ii_m": fam(IDOL, "Intouro_II_M", "Mercedes-Benz Intouro II M", "iredo/mercedes_intouro", [("idol", "ČSAD Liberec")],
+        "Mercedes-Benz Intouro II M: ČSAD Liberec 7L0 8633 and 7L0 8651 (2018, Frýdlant), white with the red IDOL stickers; drawn on\n"
+        "the body of the first Intouro (12.14 m).", type("LIntouroII", (CM.MercedesIntouro,), {"KHK_STICKER": False}), intro=2018),
+    "idol/setra_s_517_hd": fam(IDOL, "Setra_S_517_HD", "Setra S 517 HD", "iredo/setra_s_517_hd", [("litourcervena", "LI TOUR")],
+        "Setra S 517 HD: three coaches of LI TOUR (DMD 00016 of 2024 on line 000383), red with the operator's name by words.", PC.SetraS517HD, role=COACH),
+    "idol/tourismo_17_rhd": fam(IDOL, "Tourismo_17_RHD", "Mercedes-Benz Tourismo 17 RHD", "idzk/lions_coach_l", [("sedametaliza", "D.M.D-GROUP", "seda-idol")],
+        "Mercedes-Benz Tourismo 17 RHD, 14 m, three axles: two of D.M.D-GROUP (DMD 00007 of 2014 on line 000027), grey metallic by\n"
+        "the register's word. Figures as the Lion's Coach L.", coach(LK.TourismoRHD17), role=COACH, intro=2014),
     # ------------------------------------------------------------ pak_coaches.py (Pardubický kraj, Prague)
     "iredo/karosa_axer": fam(IREDO, "Karosa_Axer", "Karosa Axer", "mhd-nova-paka/karosa_axer", [("transisere", "POASS")],
         "Karosa Axer 12,8M (C 956.1076), high floor, drawn as the 12M like the one of Nová Paka: POASS\n"

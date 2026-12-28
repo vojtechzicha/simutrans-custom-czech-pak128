@@ -1,0 +1,47 @@
+agency: IDOL
+type: "VDL_MidCity"
+image_offset: [0, 0]         # buses: sprites carry their own lane placement
+# Windows light up at night only while passengers are aboard.
+windows_lit_when_loaded: true
+copyright: vojtechzicha
+display:
+  agency_en: "IDOL"
+  agency_cs: "IDOL"
+  family_en: "VDL MidCity"
+  family_cs: "VDL MidCity"
+
+# VDL MidCity on the Mercedes-Benz Sprinter: ČSAD Liberec 6L1 0875 and 6L1 0876 of 2020, white by the register's word; no photograph seen.
+# Figures and sprite as the white Erduman Sprinter (SPRINTER_W);
+# regenerate with python tools/busrender/praha_small.py vdl_midcity.
+
+vehicles:
+  - id: "VDL_MidCity"
+    display_id: "VDL MidCity"
+    role_en: "minibus"
+    role_cs: "minibus"
+    row: 0
+    prev: []
+    next: []
+    fields:
+      cost: 190000
+      payload: 30
+      speed: 100
+      weight: 4
+      runningcost: 12
+      fixed_cost: 70
+      intro_year: 2020
+      intro_month: 1
+      retire_year: 2060
+      retire_month: 12
+      waytype: road
+      freight: Passagiere
+      length: 5
+      engine_type: diesel
+      power: 140
+      gear: 64
+      smoke: Diesel_small
+
+liveries:
+  - color: bila
+    name_en: "white · ČSAD Liberec"
+    name_cs: "bílá · ČSAD Liberec"

@@ -51,3 +51,7 @@ liveries:
     name_en: "PID grey-red"
     name_cs: "PID šedo-červená"
     source: CD_840 body in PID grey (black window band, red blocks behind each cab, red panel right of centre on the fronts, yellow skirt edge)
+  - color: libereckykraj
+    name_en: "Liberecký kraj"
+    name_cs: "Liberecký kraj"
+    source: CD_840 body repainted in the Liberecký kraj / IDOL base layout (white body and roof, red doors, red bottom band sweeping up into red cab fronts, thin red windscreen frame, red IDOL rings behind the cabs); the eight per-car wrap variants are not modelled

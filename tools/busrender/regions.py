@@ -332,6 +332,16 @@ def stratos_mint():
                      T.disp(T.LEDW, frm=(0xF0A018, 0xF7A21B, 0xECEEE4)))
 
 
+def stratos_green():
+    """the same in ČSAD Liberec's full green (three buses of 2015, "zelená" by the register's word, no photograph seen)"""
+    old = MINT_ZONES["white"]
+    MINT_ZONES["white"] = ((0x3C, 0xA0, 0x4C), (0x4A, 0xAE, 0x5A))
+    try:
+        return stratos_mint()
+    finally:
+        MINT_ZONES["white"] = old
+
+
 def rosero_ideska():
     """VTPsim's Rošero First (the white Prague sheet) in the IDESKA petrol green
     with the green bar at the rear corner"""
@@ -558,6 +568,7 @@ LIVERY = {
     "gwbus": ("GW BUS white-blue", "GW BUS, bílo-modrá"),
     "dukzelena": ("DÚK green", "DÚK, zelená"),
     "svetlezelena": ("light green", "světle zelená"),
+    "zelena": ("green", "zelená"),
     "vdv": ("VDV white, green chevrons", "VDV, bílá se zelenými šipkami"),
     "icom": ("ICOM white-blue", "ICOM, bílo-modrá"),
     "icomzelena": ("ICOM pale green, blue roof", "ICOM, světle zelená, modrá střecha"),
@@ -623,11 +634,12 @@ FAMILIES = {
         "645, 654 (live map 10645, 10654), 11656 (2021), white with the IDOL logos\n"
         "(register 2026-11-03)."),
     "idol/stratos_le_37": fam(IDOL, None, "Stratos_LE_37", "SKD Iveco Stratos LE 37", MIDI,
-        [("svetlezelena", "ČSAD Liberec")],
+        [("svetlezelena", "ČSAD Liberec"), ("zelena", "ČSAD Liberec")],
         fields(290000, 37, 90, 5, 132, 5, 2016, run=15, fixed=80),
         "SKD Iveco Stratos LE 37 midibus. On PID lines 2026: ČSAD Liberec 759 (live map\n"
-        "10759), light green (photo seznam-autobusu 154795).",
-        rows={"svetlezelena": stratos_mint}, copyright="VTPsim",
+        "10759), light green (photo seznam-autobusu 154795); 761-763 of 2015 full green by the\n"
+        "register's word, no photo.",
+        rows={"svetlezelena": stratos_mint, "zelena": stratos_green}, copyright="VTPsim",
         sprite="VTPsim's Stratos LE 37 (the Prague sheet, vehicle-bus/praha/stratos_le_37)\n"
                "repainted by odis_town.repaint in tools/busrender/regions.py."),
     # ------------------------------------------------------------ JIKORD

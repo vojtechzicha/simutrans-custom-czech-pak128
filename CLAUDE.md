@@ -390,6 +390,15 @@ Made on 2026-12-28 after the vehicle list of the Jihočeský timetable session (
 - `VZ-JIKORD` (`regions.py`): GW BUS's white-blue (`gwbus`) on four Crossways, and the kraj's green `ideska` on the Crossways with the face of 2024 (types `…_2024` where the older face exists too) and on the MAN Lion's Intercity LE 12. The mixin `Stroke` lays the light green stroke over the window glass.
 - **Still to do**: the Crossway LE with the busem lettering (the session asked to wait), the Streetway ELEC of Český Krumlov, the Volvo 7900 of České Budějovice, StiBus.
 
+### Liberecký kraj (`vehicle-tram/dplj/`, `vehicle-bus/dplj/`, `idol/`, `mhd-ceska-lipa/`, `mhd-jablonec/`)
+
+Made on 2026-12-28 after the Liberecký timetable session's list (`LBK/2026-12-28/order_art_vehicles.md`, `vehicle_photos.md`).
+
+- **Trams** (`VZ-DPLiberec-tram`): `python tools/tramrender/liberec.py` paints T3R.PV and T3M.04 on the Olomouc T3R.P sheet and T3R.PLF and T3R.SLF on the Prague T3R.PLF sheet, zone by zone; the SLF takes the single-arm pantograph of the Plzeň sheet, shifted onto the same body. It reads those sheets at run time, so run it again after changing one of them. All four couple with each other. Left out: EVO 2 no. 84, T3SUCS, T3R.P.
+- **Town buses** (`VZ-DPLiberec-bus`, palettes in `tools/busrender/lbkraj.py`, listed in `more_towns.py`): white over an orange-yellow band and a green foot; the SORs with the black face and the green rear, the Urbino 18 with a green roof.
+- **Single regional buses** (`VZ-IDOL-bus` through `idsjmk.py`, `regions.py` and `praha_small.py`; `VZ-MHDCeskaLipa-bus`, `VZ-MHDJablonec-bus`): the paints by the words of the bus register only, no photographs seen. The Isuzu Citibus is drawn on the BMC Neocity's box, the Sprinters of Bus Design and VDL on the Erduman's.
+- ČD 841.3 in the kraj's colours is a second livery of `841_3` (`cd_rs1.py`). The Conecto of Česká Lípa in the paint of Třebíč is `VZ-IREDO-Conecto_LF-bilacervenypruh`.
+
 ### Town fleets of the Ústecký kraj and Vysočina (`tools/busrender/more_towns.py`)
 
 Made on 2026-12-28 after the lists of the Ústecký and Vysočina timetable sessions and photographs named at each palette. It paints the bodies of `sor_town.py` and `solaris_town.py` and writes the yamls too (`--yaml`; `fam(like=…)` names the family whose figures are copied).

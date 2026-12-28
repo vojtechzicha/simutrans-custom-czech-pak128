@@ -24,6 +24,7 @@ import iredo_coachmodels as CM       # noqa: E402
 import iredo_models as IM            # noqa: E402
 import jhkraj as JH                  # noqa: E402
 import jmk_coaches as JC             # noqa: E402
+import lbkraj                        # noqa: E402,F401  (the palettes of Liberec)
 import odis as O                     # noqa: E402
 import praha_man as PM               # noqa: E402
 import regions as R                  # noqa: E402
@@ -492,7 +493,25 @@ DS.MODELS["u18_4d"] = U18_4D
 DS.MODELS["29bb"] = DS.mk(DS.U10, real_len=8.95, axles=[2.10, 6.43], doors=[(0.38, 1.18), (3.85, 5.05)], sidedisp=(1.55, 2.75),
                           kit=[dict(a=1.70, b=5.30, h=0.40, hw=0.98, kind="fair", rf=0.50, rr=0.40), dict(a=6.30, b=7.90, h=0.22, hw=0.78, kind="fair")])
 
+LB = ("DPLiberec", ("DPMLJ", "DPMLJ"))
+LBL = ("dpmljzelenobila", "DPMLJ green-yellow-white", "DPMLJ zeleno-žluto-bílá")
+
 FAMILIES = [
+    # ---- Liberec (paints in lbkraj.py)
+    fam(B_ + "dplj/urbanway_12m_cng", *LB, "Urbanway_12M_CNG", "Iveco Urbanway 12M CNG", B_ + "dpmb/urbanway_12m_cng", ST.UW12_CNG, "lb_uw", LBL,
+        "Iveco Urbanway 12M CNG of Dopravní podnik měst Liberce a Jablonce nad Nisou, 17 buses of 2017 and 2018."),
+    fam(B_ + "dplj/urbanway_12m", *LB, "Urbanway_12M", "Iveco Urbanway 12M", B_ + "mdpo/urbanway_12m", ST.UW12, "lb_uw", LBL,
+        "Iveco Urbanway 12M of Dopravní podnik měst Liberce a Jablonce nad Nisou, about 15 buses of 2015-2017; drawn as\nthe CNG ones without their roof box."),
+    fam(B_ + "dplj/citelis_12m", *LB, "Citelis_12M", "Irisbus Citelis 12M", B_ + "mdpo/citelis_12m", ST.CIT12, "lb_cit", LBL,
+        "Irisbus Citelis 12M of Dopravní podnik měst Liberce a Jablonce nad Nisou, six buses of 2013 (704)."),
+    fam(B_ + "dplj/sor_ns_12", *LB, "SOR_NS_12", "SOR NS 12", B_ + "pmdp/sor_ns_12", ST.MOST_NS12, "lb_ns", LBL,
+        "SOR NS 12 of Dopravní podnik měst Liberce a Jablonce nad Nisou, 21 and more buses of 2020-2023 (733, 742)."),
+    fam(B_ + "dplj/sor_nsg_12", *LB, "SOR_NSG_12", "SOR NSG 12", B_ + "mdpo/sor_nsg_12", OT.NSG12, "lb_ns", LBL,
+        "SOR NSG 12 of Dopravní podnik měst Liberce a Jablonce nad Nisou, ten buses of 2024; painted as the NSG 18 (no\nphotograph seen)."),
+    fam(B_ + "dplj/sor_nsg_18", *LB, "SOR_NSG_18", "SOR NSG 18", B_ + "mhd-havirov/sor_nsg_18", OT.NSG18, "lb_ns", LBL,
+        "SOR NSG 18 of Dopravní podnik měst Liberce a Jablonce nad Nisou, 16 buses of 2024 (580, 581)."),
+    fam(B_ + "dplj/urbino_18_iv_cng", *LB, "Urbino_18_IV_CNG", "Solaris Urbino 18 CNG", B_ + "dpo/solarisurbino18_s4", "u18_4", "lb_sol4", LBL,
+        "Solaris Urbino 18 IV CNG of Dopravní podnik měst Liberce a Jablonce nad Nisou, ten buses of 2020 (590-599).", lens=[8, 6]),
     # ---- Jihočeský kraj (paints in jhkraj.py)
     fam(T_ + "dpmcb/33tr", *BU, "33Tr", "Škoda 33Tr SOR", T_ + "dszo/33tr", M["33tr"], "cb_ns", BUL,
         "Škoda 33Tr SOR with a traction battery of Dopravní podnik města České Budějovice, 35 cars of 2025 (412-446)."),
@@ -523,8 +542,8 @@ FAMILIES = [
     fam(B_ + "dpmcb/crossway_le_line_12m", *BU, "Crossway_LE_Line_12M", "Iveco Crossway LE LINE 12M", B_ + "dszo/crossway_le_line_12m", model(type("CbCrosswayLE", (IM.CrosswayLELine,), {}), JH.CbCrossway), None, BUL,
         "Iveco Crossway LE of DP města České Budějovice, about seven buses with the older ones (260, 261, ...).", sprite="body CrosswayLELine painted by tools/busrender/jhkraj.py"),
     fam(B_ + "dpmcb/29bb", *BU, "29BB", "Škoda 29BB", B_ + "mhd-zdar/sor_ebn_8", "29bb", "cb_29", BUL,
-        "Škoda 29BB, the electric midibus on the Solaris Urbino 8,9 LE of DP města České Budějovice, eleven buses of 2018\n(301-310 and one more). Places as the diesel Urbino 8,9 LE of the DPP; power and price assumed.",
-        lens=[6], payload=60, speed=80, weight=10, power=160, intro_year=2018, cost=640000),
+        "Škoda 29BB, the electric midibus on the Solaris Urbino 8,9 LE of DP města České Budějovice, eleven buses of 2018\n(301-310 and one more). Places, power and price are assumed.",
+        lens=[6], payload=60, speed=80, weight=10, power=160, intro_year=2018, retire_year=2060, cost=640000),
     fam(B_ + "mhd-jindrichuv-hradec/lions_city_12e", *JN, "Lions_City_12E", "MAN Lion's City 12E", B_ + "mhd-kromeriz/lions_city_12e", JH.jh_man, None, JNL,
         "MAN Lion's City 12E of ČSAD AUTOBUSY České Budějovice on the town lines of Jindřichův Hradec, four buses since\n1 January 2026 (EL2 92EU, EL2 93EU, EL8 41EX).", sprite="class JhMan of tools/busrender/jhkraj.py on the boxes of praha_man.py"),
     fam(B_ + "mhd-jindrichuv-hradec/urbanway_12m", *JN, "Urbanway_12M", "Iveco Urbanway 12M", B_ + "mdpo/urbanway_12m", ST.UW12, "jh_uw", JNL,

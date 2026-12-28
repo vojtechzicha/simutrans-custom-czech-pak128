@@ -341,7 +341,7 @@ FAMILIES = {
     "840": ["najbrt1", "libereckykraj"],
     "841": ["najbrt1"],
     "841_2": ["dukzelenobila", "hzlkremovacervena", "pardubickykraj", "pidsedocervena", "najbrt2", "svetlesheda"],
-    "841_3": ["pidsedocervena"],
+    "841_3": ["pidsedocervena", "libereckykraj"],
 }
 
 
