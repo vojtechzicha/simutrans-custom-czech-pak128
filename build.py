@@ -96,8 +96,8 @@ def basename_for(family: dict, livery: dict) -> str:
 
 
 SOURCE_ROOTS = {"family.yaml": "vehicle-", "station.yaml": "station-", "industry.yaml": "industry-",
-                "signal.yaml": "signal-", "building.yaml": "building-"}
-SET_YAMLS = ("station.yaml", "industry.yaml", "signal.yaml", "building.yaml")
+                "signal.yaml": "signal-", "building.yaml": "building-", "bridge.yaml": "bridge-"}
+SET_YAMLS = ("station.yaml", "industry.yaml", "signal.yaml", "building.yaml", "bridge.yaml")
 
 
 def mode_for(source_yaml: Path) -> str:
@@ -628,6 +628,51 @@ def stage_building_set(building_yaml: Path, out_dir: Path,
     return ok, fail
 
 
+# Bridge sets (bridge-<mode>/.../bridge.yaml): footbridges, drawn by
+# tools/gen_bridges.py. Sheet: row = season (0, 1 snow), columns 0-1 the span
+# north-south / east-west, 2-5 the end tile on flat ground for a bridge one
+# level up, 6-9 two levels up, each for a bridge that goes on to the north,
+# south, east and west; row 2 the cursor (col 0) and the icon (col 1). An end
+# on a slope takes the same picture. Everything is a back image: nobody drives
+# there.
+BRIDGE_IMAGES = ([("image", d, i) for i, d in enumerate(("ns", "ew"))]
+                 + [(k, d, c + i) for k, c in (("start", 2), ("ramp", 2), ("start2", 6), ("ramp2", 6))
+                    for i, d in enumerate("nsew")])
+
+
+def emit_bridge_dat(spec: dict, obj: dict, mode: str) -> str:
+    bn = station_basename(spec, obj)
+    credit = obj.get("copyright", spec.get("copyright"))
+    fields = dict(spec.get("defaults", {}))
+    fields.update(obj.get("fields", {}))
+    lines = ["obj=bridge", f"name={bn}", f"copyright={credit + ', ' if credit else ''}vojtechzicha",
+             f"waytype={MODE_WAYTYPES[mode]}"]
+    lines += [f"{k}={v}" for k, v in fields.items()]
+    lines += [f"icon=> {bn}.2.1", f"cursor={bn}.2.0", ""]
+    lines += [f"back{key}[{d}][{season}]={bn}.{season}.{col}" for season in (0, 1) for key, d, col in BRIDGE_IMAGES]
+    return "\n".join(lines) + "\n"
+
+
+def stage_bridge_set(bridge_yaml: Path, mode: str, out_dir: Path,
+                     tab_lines: dict[str, list[str]]) -> tuple[int, int]:
+    """Write the .dat/.png of every object of one bridge.yaml into out_dir."""
+    spec = yaml.safe_load(bridge_yaml.read_text(encoding="utf-8"))
+    ok = fail = 0
+    for obj in spec["objects"]:
+        bn = station_basename(spec, obj)
+        png_src = bridge_yaml.parent / "sprites" / f"{obj['sprite']}.png"
+        if not png_src.exists():
+            print(f"  [skip] {bn}: missing sprite {png_src}", file=sys.stderr)
+            fail += 1
+            continue
+        shutil.copy2(png_src, out_dir / f"{bn}.png")
+        (out_dir / f"{bn}.dat").write_text(emit_bridge_dat(spec, obj, mode), encoding="utf-8")
+        for lang in TAB_LANGS:
+            tab_lines[lang].extend(emit_station_tab_entries(spec, obj, lang))
+        ok += 1
+    return ok, fail
+
+
 # Languages emitted for each agency-mode pak. Filenames are <lang>.<pak_bn>.tab
 # (e.g. cz.VZ-CeskeDrahy-rail.tab) — Simutrans's translator::load_files_from_folder
 # only matches a DOT-separated language prefix/suffix, not the underscore form
@@ -676,6 +721,8 @@ def build_pak(agency: str, mode: str, family_yamls: list[Path]) -> tuple[int, in
                 s_ok, s_fail = stage_signal_set(fy, mode, out_dir, tab_lines)
             elif fy.name == "building.yaml":
                 s_ok, s_fail = stage_building_set(fy, out_dir, tab_lines)
+            elif fy.name == "bridge.yaml":
+                s_ok, s_fail = stage_bridge_set(fy, mode, out_dir, tab_lines)
             else:
                 s_ok, s_fail = stage_industry_set(fy, out_dir, tab_lines)
             ok += s_ok
@@ -834,7 +881,7 @@ def vz_cards() -> tuple[list[list[str]], list[str]]:
     objects of one mode that share a card without a switch to tell them apart."""
     rows, errors, seen = [], [], {}
     for source in all_families():
-        if source.name not in ("station.yaml", "signal.yaml"):
+        if source.name not in ("station.yaml", "signal.yaml", "bridge.yaml"):
             continue
         with source.open(encoding="utf-8") as fh:
             spec = yaml.safe_load(fh)

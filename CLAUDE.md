@@ -71,7 +71,7 @@ simutrans-custom-czech-pak128/
           <color>.png             # one consolidated 1024×N PNG per livery
 ```
 
-Transport modes: `vehicle-rail/`, `vehicle-bus/`, `vehicle-tram/`, `vehicle-trolleybus/`, `vehicle-water/` and `vehicle-air/` (no families yet). Bus, tram and trolleybus are separate modes rather than one generic `vehicle-road/`, so each pak holds one kind of rolling stock. The build script walks every `vehicle-*/...family.yaml` regardless of depth and groups by the `agency:` field plus the `vehicle-*` mode root. Family folder names are conventionally the slugified type (`814.0` → `814_0`); the agency folder name is organizational only — the canonical agency identifier is the `agency:` field inside `family.yaml`. Station objects live in parallel `station-*/` roots, city industries in `industry-*/` roots, rail signals in `signal-*/` roots and city buildings in `building-*/` roots (see "Stations", "Industries", "Signals" and "Buildings" below).
+Transport modes: `vehicle-rail/`, `vehicle-bus/`, `vehicle-tram/`, `vehicle-trolleybus/`, `vehicle-water/` and `vehicle-air/` (no families yet). Bus, tram and trolleybus are separate modes rather than one generic `vehicle-road/`, so each pak holds one kind of rolling stock. The build script walks every `vehicle-*/...family.yaml` regardless of depth and groups by the `agency:` field plus the `vehicle-*` mode root. Family folder names are conventionally the slugified type (`814.0` → `814_0`); the agency folder name is organizational only — the canonical agency identifier is the `agency:` field inside `family.yaml`. Station objects live in parallel `station-*/` roots, city industries in `industry-*/` roots, rail signals in `signal-*/` roots, city buildings in `building-*/` roots and footbridges in `bridge-*/` roots (see "Stations", "Industries", "Signals" and "Buildings" below).
 
 ## `family.yaml` schema
 
@@ -800,6 +800,15 @@ The halls are `type=villagehall` (`building_desc_t::village_hall` 40, fork d5554
 | `Renovovany` | `Stary` renovated: cream, white windows, darker tiles, flower beds | 1995 |
 
 The owner kept all four on 2026-12-02. Sheets are generated: `python tools/gen_buildings.py building-city/obecni-urad [--only SPRITE] [--preview DIR] [--reference PNG]`. Models are in `tools/buildingrender/village.py`, on the SDF renderer of `tools/stoprender/core.py`: each model is written facing south and is turned per layout by `Rot`, a real rotation, never the station mirror. The yaml's `stretch` (1.4) is measured against the native house. Native-based halls are in `tools/buildingrender/native.py`: the house frozen in `src/` as extracted (buildings have no image offset), with the turret rendered onto each view's ridge. `--preview` puts each layout on grass, with `--reference` tiles (e.g. a native house) at both ends.
+
+## Footbridges (`bridge.yaml`)
+
+`bridge-road/lavky/` (`group: Footbridges` → `VZ-Footbridges-road.pak`) holds the footbridges (lávky) of Pardubice hl.n. and Skalice nad Svitavou, asked for by the owner. `install: false` until they have seen them: the set is built into `dist/hold/` only. Models are in `tools/stoprender/footbridge.py`; `python tools/gen_bridges.py bridge-road/lavky` draws the sheets.
+
+- To the game a footbridge is a road bridge (`obj=bridge`) of any length. It runs from a free flat tile to a free flat tile over tracks and platforms; only the two end tiles must hold no stop.
+- A bridge from flat ground stands two levels up, 32 px, just over the drawn station roofs. A span's tile is drawn at that height, so its picture is modelled from the ground up and moved down 32 px (`DECK`), pillars included; the engine's own pillars are not used. One pillar stands on each tile's northern or western edge, the middle of an island platform.
+- `build.py` writes `backimage[ns|ew]`, `backramp` / `backstart` (one level) and `backramp2` / `backstart2` (two levels) for `n s e w`, each with a snow picture; the direction is where the bridge goes on. Ends on a slope take the same picture; only flat ends were tried.
+- The engine lays a piece of road in front of each end. Remove it, or connect it to nothing: then no city car drives over the footbridge.
 
 ## Signals (`signal.yaml`)
 

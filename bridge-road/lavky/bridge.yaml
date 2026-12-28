@@ -1,0 +1,25 @@
+# Footbridges over tracks and platforms (tools/stoprender/footbridge.py), at the owner's request: Pardubice hl.n. and Skalice nad Svitavou.
+#
+# In the game they are road bridges of any length, two levels up. Build one from a free flat tile on one side of the station to a free flat tile on the other. The engine lays a piece of road in
+# front of each end; remove it, then no city car finds its way up.
+#
+# Sprites are generated: python tools/gen_bridges.py bridge-road/lavky [--only SPRITE]
+
+group: Footbridges
+install: false          # built into dist/hold/ only: the owner has not seen them yet
+defaults: {topspeed: 30, cost: 5000, maintenance: 0, max_length: 0}
+
+objects:
+  - id: Pardubice
+    sprite: pardubice
+    generate: {model: pardubice}
+    name_en: "Pardubice hl.n. footbridge, red with a round roof, lifts"
+    name_cs: "Lávka Pardubice hl.n., červená s oblou střechou a výtahy"
+    fields: {intro_year: 2023}
+
+  - id: Skalice
+    sprite: skalice
+    generate: {model: skalice}
+    name_en: "Skalice nad Svitavou footbridge, grey steel"
+    name_cs: "Lávka Skalice nad Svitavou, šedá ocelová"
+    fields: {intro_year: 1965}
