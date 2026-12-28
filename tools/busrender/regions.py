@@ -183,6 +183,7 @@ class Vdv(M.Livery):
     GREEN = (0x8C, 0xC4, 0x3E)
     LIGHT = (0xC8, 0xE2, 0x9C)
     disp = (0x62, 0xD6, 0x4A)                           # green LED displays
+    led = disp                                          # the Setra faces read it under this name
 
     def chevron(self, bus, x, k):
         c = bus.colidx(x, 0.0)
@@ -243,8 +244,44 @@ class Icom(M.Livery):
         return self.NAVY
 
 
-for _lv in (Idol, Ideska, Busem, DukZelena, Vdv, Icom):
+
+class IcomZelena(Icom):
+    """TRADO-BUS's Setra S 418 LE business of 2024 (ICOM group, seven buses): the
+    whole body pale mint green, front, back and skirt, the roof and the roof edge
+    violet-blue, the logo of Icom in blue straight on the green (busphoto 1032616,
+    1033001, as described by the Vysocina timetable session, 2026-12-28)."""
+    slug = "icomzelena"
+    MINT = (0xB5, 0xD9, 0xBE)
+    VIOLET = (0x5B, 0x70, 0xBC)
+    body = MINT
+    roof = VIOLET
+    ac = VIOLET
+    bumper = None
+    seam = (0x8E, 0xB0, 0x98)
+
+    def side(self, bus, x, k, right):
+        return _decal(bus, x, k, right, bus.axles[1] + 0.25, sill(bus, x) - 1, self.LOGO,
+                      {"n": self.NAVY, "l": self.LIGHT})
+
+    def front(self, bus, v, k):
+        return None
+
+    def rear(self, bus, v, k):
+        return None
+
+    def screen_band(self, v):
+        return None
+
+for _lv in (Idol, Ideska, Busem, DukZelena, Vdv, Icom, IcomZelena):
     M.LIVERIES[_lv.slug] = _lv
+
+
+def _setra5(name):
+    """the Setra 500 bodies of pid.py (S 510 LE, S 515 LE) and the S 518 LE: the S 418 LE's body with the 500 front"""
+    import pid as P
+    if name == "518":
+        return type("SetraS518LE", (P.Setra500Face, CM.SetraS418LE), {"__doc__": "Setra S 518 LE", "__module__": __name__})
+    return {"515": P._SetraS515LE, "510": P._SetraS510LE}[name]
 
 
 # ====================================================================== repaints
@@ -519,6 +556,7 @@ LIVERY = {
     "svetlezelena": ("light green", "světle zelená"),
     "vdv": ("VDV white, green chevrons", "VDV, bílá se zelenými šipkami"),
     "icom": ("ICOM white-blue", "ICOM, bílo-modrá"),
+    "icomzelena": ("ICOM pale green, blue roof", "ICOM, světle zelená, modrá střecha"),
     "bila": ("white", "bílá"),
 }
 
@@ -644,6 +682,28 @@ FAMILIES = {
         "2026-11-23, 32 at the Pelhřimov garage, all in 'ICOM, bílo-modrá' (photos of\n"
         "7J0 8185: seznam-autobusu 398428, vhdfoto 23602). Stats as the IREDO / DÚK\n"
         "S 415 LE business, so it can replace the white stand-in."),
+    # the ICOM group on the pages of Vysocina (order of the Vysocina timetable session, 2026-12-28)
+    "vdv/setra_s_515_le": fam(VDV, _setra5("515"), "Setra_S_515_LE", "Setra S 515 LE", BUS,
+        [("icom", "ICOM transport"), ("vdv", "ICOM transport")],
+        fields(700000, 92, 100, 11, 260, 8, 2024, run=28, fixed=143),
+        "Setra S 515 LE of ICOM transport: about 50 buses white-blue (busphoto 1032620),\n"
+        "the newest ones in the VDV white with green arrows. Stats as the VZ-PID one."),
+    "vdv/setra_s_510_le": fam(VDV, _setra5("510"), "Setra_S_510_LE", "Setra S 510 LE", BUS,
+        [("icom", "ICOM transport"), ("vdv", "ICOM transport")],
+        fields(650000, 80, 100, 10, 250, 7, 2024, run=26, fixed=133),
+        "Setra S 510 LE of ICOM transport, about 18 buses: no photo was seen, the paint\n"
+        "is that of the S 515 LE. Stats as the VZ-PID one."),
+    "vdv/setra_s_518_le": fam(VDV, _setra5("518"), "Setra_S_518_LE", "Setra S 518 LE", BUS,
+        [("icom", "ICOM transport")],
+        fields(760000, 108, 100, 13, 290, 10, 2022, run=30, fixed=155),
+        "Setra S 518 LE of ICOM transport (busphoto 1033010, 731696). Stats as the\n"
+        "VZ-IDPK one."),
+    "vdv/setra_s_418_le_business": fam(VDV, CM.SetraS418LE, "Setra_S_418_LE_business", "Setra S 418 LE business", BUS,
+        [("icomzelena", "TRADO-BUS")],
+        fields(780000, 112, 100, 14, 290, 10, 2016, run=31, fixed=159),
+        "Setra S 418 LE business of TRADO-BUS (ICOM group), seven buses of 2024: all pale\n"
+        "green under a violet-blue roof (busphoto 1032616, 1033001). Stats as the\n"
+        "VZ-IREDO one."),
     # ------------------------------------------------------------ MSK coaches
     "odis/magelys_pro_12_2m": fam(ODIS, MagelysPro, "Magelys_Pro_12_2M", "Iveco Magelys PRO 12,2M", COACH,
         [("bila", "Zdeněk Jelínek")],

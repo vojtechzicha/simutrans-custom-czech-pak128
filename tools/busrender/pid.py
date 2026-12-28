@@ -280,7 +280,7 @@ class Setra500Face:
         if k == top - 2:
             if av > self.W2 - 0.07:
                 return M.BLACK
-            return M.LED if av < 0.95 else M.BLACK
+            return getattr(self.lv, "led", M.LED) if av < 0.95 else M.BLACK
         if k >= 4:
             if av > self.W2 - 0.07:
                 return M.BLACK
