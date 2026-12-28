@@ -1,0 +1,311 @@
+# Railway stations of the Ústecký kraj (tools/stoprender/ulk_rail.py, tools/buildingrender/stations_ulk.py), after the list of the Ústecký timetable
+# session of 28 December 2026 (stations_rail.md, nos. 1-8, 10, 11, 13, 20) and the photographs named in the models. What repeats along the lines (the
+# blue box shelter, the leaning hut, the platform with the white edge) is in station-rail/bezne-stanice.
+#
+# Buildings in pieces, seen from the street from left to right:
+#   Most                    Tower, Hall (1-2x), Block (1-3x)
+#   Děčín hl.n.             Block, Wing (1-2x), Middle, Wing (1-2x), Block
+#   Teplice v Čechách       Low, Wing (1-2x), Middle, Wing (1-2x), Low
+#   Ústí nad Labem hl.n.    Entrance, Wing (1-2x), End
+#   Lovosice                Wing, Hall, Wing (1-2x)
+#   Žatec                   Left, Middle or Entrance (1-2x), Right
+# The platforms are islands: build the second track on the first one's far side (west or north). Rail-Lovosice serves Roudnice nad Labem too, Rail-Most
+# also Jirkov zastávka.
+#
+# Sprites are generated: python tools/gen_stops.py station-rail/ulk-nadrazi [--only SPRITE] [--preview DIR]
+
+group: StationsULK
+stretch: 1.8
+
+preview_vehicle: {sheet: ../../vehicle-rail/ceske-drahy/814_0/sprites/najbrt2.png, row: 1, yoff: 4}
+
+objects:
+  - id: Building-Most-Tower
+    sprite: b-most-tower
+    layouts: 4
+    generate: {building: ulk_most_tower, stretch: 1.0}
+    name_en: "Most station building, tower of fourteen storeys"
+    name_cs: "Výpravní budova Most, věž o čtrnácti podlažích"
+    card: {name: "Most station building", place: "Ústecký kraj", Part: "Tower"}
+    fields: {type: extension, level: 8, enables_pax: 1, enables_post: 1, intro_year: 1978}
+
+  - id: Building-Most-Hall
+    sprite: b-most-hall
+    layouts: 4
+    generate: {building: ulk_most_hall, stretch: 1.0}
+    name_en: "Most station building, glass hall"
+    name_cs: "Výpravní budova Most, prosklená hala"
+    card: {name: "Most station building", place: "Ústecký kraj", Part: "Hall"}
+    fields: {type: extension, level: 8, enables_pax: 1, enables_post: 1, intro_year: 1978}
+
+  - id: Building-Most-Block
+    sprite: b-most-block
+    layouts: 4
+    generate: {building: ulk_most_block, stretch: 1.0}
+    name_en: "Most station building, long office block"
+    name_cs: "Výpravní budova Most, dlouhý kancelářský blok"
+    card: {name: "Most station building", place: "Ústecký kraj", Part: "Wing"}
+    fields: {type: extension, level: 8, enables_pax: 1, enables_post: 1, intro_year: 1978}
+
+  - id: Building-Decin-Block
+    sprite: b-decin-block
+    layouts: 4
+    generate: {building: ulk_decin_block, stretch: 1.0}
+    name_en: "Děčín hl.n. station building, sandstone block"
+    name_cs: "Výpravní budova Děčín hl.n., pískovcový blok"
+    card: {name: "Děčín hl.n. station building", place: "Ústecký kraj", Part: "End"}
+    fields: {type: extension, level: 8, enables_pax: 1, enables_post: 1, intro_year: 1851}
+
+  - id: Building-Decin-Middle
+    sprite: b-decin-middle
+    layouts: 4
+    generate: {building: ulk_decin_middle, stretch: 1.0}
+    name_en: "Děčín hl.n. station building, middle block with a gable"
+    name_cs: "Výpravní budova Děčín hl.n., střední blok se štítem"
+    card: {name: "Děčín hl.n. station building", place: "Ústecký kraj", Part: "Middle"}
+    fields: {type: extension, level: 8, enables_pax: 1, enables_post: 1, intro_year: 1851}
+
+  - id: Building-Decin-Wing
+    sprite: b-decin-wing
+    layouts: 4
+    generate: {building: ulk_decin_wing, stretch: 1.0}
+    name_en: "Děčín hl.n. station building, long wing"
+    name_cs: "Výpravní budova Děčín hl.n., dlouhé křídlo"
+    card: {name: "Děčín hl.n. station building", place: "Ústecký kraj", Part: "Wing"}
+    fields: {type: extension, level: 8, enables_pax: 1, enables_post: 1, intro_year: 1851}
+
+  - id: Building-Teplice-Middle
+    sprite: b-teplice-middle
+    layouts: 4
+    generate: {building: ulk_teplice_middle, stretch: 0.9}
+    name_en: "Teplice v Čechách station building, middle with two towers"
+    name_cs: "Výpravní budova Teplice v Čechách, střed se dvěma věžemi"
+    card: {name: "Teplice v Čechách station building", place: "Ústecký kraj", Part: "Middle"}
+    fields: {type: extension, level: 8, enables_pax: 1, enables_post: 1, intro_year: 1858}
+
+  - id: Building-Teplice-Wing
+    sprite: b-teplice-wing
+    layouts: 4
+    generate: {building: ulk_teplice_wing, stretch: 1.0}
+    name_en: "Teplice v Čechách station building, two-storey wing"
+    name_cs: "Výpravní budova Teplice v Čechách, dvoupatrové křídlo"
+    card: {name: "Teplice v Čechách station building", place: "Ústecký kraj", Part: "Wing"}
+    fields: {type: extension, level: 8, enables_pax: 1, enables_post: 1, intro_year: 1858}
+
+  - id: Building-Teplice-Low
+    sprite: b-teplice-low
+    layouts: 4
+    generate: {building: ulk_teplice_low, stretch: 1.0}
+    name_en: "Teplice v Čechách station building, low end"
+    name_cs: "Výpravní budova Teplice v Čechách, nízký konec"
+    card: {name: "Teplice v Čechách station building", place: "Ústecký kraj", Part: "End"}
+    fields: {type: extension, level: 8, enables_pax: 1, enables_post: 1, intro_year: 1858}
+
+  - id: Building-Usti-Entrance
+    sprite: b-usti-entrance
+    layouts: 4
+    generate: {building: ulk_usti_entrance, stretch: 1.0}
+    name_en: "Ústí nad Labem hl.n. station building, entrance with the big clock"
+    name_cs: "Výpravní budova Ústí nad Labem hl.n., vstup s velkými hodinami"
+    card: {name: "Ústí nad Labem hl.n. station building", place: "Ústecký kraj", Part: "Entrance"}
+    fields: {type: extension, level: 8, enables_pax: 1, enables_post: 1, intro_year: 2010}
+
+  - id: Building-Usti-Wing
+    sprite: b-usti-wing
+    layouts: 4
+    generate: {building: ulk_usti_wing, stretch: 1.0}
+    name_en: "Ústí nad Labem hl.n. station building, glass wing"
+    name_cs: "Výpravní budova Ústí nad Labem hl.n., prosklené křídlo"
+    card: {name: "Ústí nad Labem hl.n. station building", place: "Ústecký kraj", Part: "Wing"}
+    fields: {type: extension, level: 8, enables_pax: 1, enables_post: 1, intro_year: 2010}
+
+  - id: Building-Usti-End
+    sprite: b-usti-end
+    layouts: 4
+    generate: {building: ulk_usti_end, stretch: 1.0}
+    name_en: "Ústí nad Labem hl.n. station building, end with the yellow house"
+    name_cs: "Výpravní budova Ústí nad Labem hl.n., konec se žlutým domem"
+    card: {name: "Ústí nad Labem hl.n. station building", place: "Ústecký kraj", Part: "End"}
+    fields: {type: extension, level: 8, enables_pax: 1, enables_post: 1, intro_year: 2010}
+
+  - id: Building-Lovosice-Hall
+    sprite: b-lovosice-hall
+    layouts: 4
+    generate: {building: ulk_lovosice_hall, stretch: 1.1}
+    name_en: "Lovosice station building, tall hall in a white frame"
+    name_cs: "Výpravní budova Lovosice, vysoká hala v bílém rámu"
+    card: {name: "Lovosice station building", place: "Ústecký kraj", Part: "Hall"}
+    fields: {type: extension, level: 8, enables_pax: 1, enables_post: 1, intro_year: 1968}
+
+  - id: Building-Lovosice-Wing
+    sprite: b-lovosice-wing
+    layouts: 4
+    generate: {building: ulk_lovosice_wing, stretch: 1.1}
+    name_en: "Lovosice station building, low brick-red wing"
+    name_cs: "Výpravní budova Lovosice, nízké cihlově červené křídlo"
+    card: {name: "Lovosice station building", place: "Ústecký kraj", Part: "Wing"}
+    fields: {type: extension, level: 8, enables_pax: 1, enables_post: 1, intro_year: 1968}
+
+  - id: Building-Zatec-Left
+    sprite: b-zatec-left
+    layouts: 4
+    generate: {building: ulk_zatec_left, stretch: 1.1}
+    name_en: "Žatec station building, left end with a gable"
+    name_cs: "Výpravní budova Žatec, levý konec se štítem"
+    card: {name: "Žatec station building", place: "Ústecký kraj", Part: "Left end"}
+    fields: {type: extension, level: 8, enables_pax: 1, enables_post: 1, intro_year: 1871}
+
+  - id: Building-Zatec-Middle
+    sprite: b-zatec-middle
+    layouts: 4
+    generate: {building: ulk_zatec_middle, stretch: 1.1}
+    name_en: "Žatec station building, long middle"
+    name_cs: "Výpravní budova Žatec, dlouhý střed"
+    card: {name: "Žatec station building", place: "Ústecký kraj", Part: "Middle"}
+    fields: {type: extension, level: 8, enables_pax: 1, enables_post: 1, intro_year: 1871}
+
+  - id: Building-Zatec-Entrance
+    sprite: b-zatec-entrance
+    layouts: 4
+    generate: {building: ulk_zatec_entrance, stretch: 1.1}
+    name_en: "Žatec station building, middle with the round entrance"
+    name_cs: "Výpravní budova Žatec, střed s oblým vstupem"
+    card: {name: "Žatec station building", place: "Ústecký kraj", Part: "Entrance"}
+    fields: {type: extension, level: 8, enables_pax: 1, enables_post: 1, intro_year: 1871}
+
+  - id: Building-Zatec-Right
+    sprite: b-zatec-right
+    layouts: 4
+    generate: {building: ulk_zatec_right, stretch: 1.1}
+    name_en: "Žatec station building, right end with a gable"
+    name_cs: "Výpravní budova Žatec, pravý konec se štítem"
+    card: {name: "Žatec station building", place: "Ústecký kraj", Part: "Right end"}
+    fields: {type: extension, level: 8, enables_pax: 1, enables_post: 1, intro_year: 1871}
+
+  - id: Rail-Usti
+    sprite: usti
+    generate: {model: ulk_usti}
+    name_en: "Ústí nad Labem hl.n. platform, blue winged roof with oval holes"
+    name_cs: "Nástupiště Ústí nad Labem hl.n., modrá křídlová střecha s oválnými otvory"
+    card: {name: "Ústí nad Labem hl.n.", place: "Ústecký kraj", Roof: "Canopy"}
+    fields: {level: 8, enables_pax: 1, intro_year: 2010}
+
+  - id: Rail-Usti-Open
+    sprite: usti-open
+    generate: {model: ulk_usti_open}
+    name_en: "Ústí nad Labem hl.n. platform, uncovered"
+    name_cs: "Nástupiště Ústí nad Labem hl.n., nekryté"
+    card: {name: "Ústí nad Labem hl.n.", place: "Ústecký kraj", Roof: "No roof"}
+    fields: {level: 6, enables_pax: 1, intro_year: 2010}
+
+  - id: Rail-Decin
+    sprite: decin
+    generate: {model: ulk_decin}
+    name_en: "Děčín hl.n. platform, dark green umbrella roof"
+    name_cs: "Nástupiště Děčín hl.n., tmavě zelená deštníková střecha"
+    card: {name: "Děčín hl.n.", place: "Ústecký kraj", Roof: "Canopy"}
+    fields: {level: 8, enables_pax: 1, intro_year: 1985}
+
+  - id: Rail-Decin-Open
+    sprite: decin-open
+    generate: {model: ulk_decin_open}
+    name_en: "Děčín hl.n. platform, uncovered"
+    name_cs: "Nástupiště Děčín hl.n., nekryté"
+    card: {name: "Děčín hl.n.", place: "Ústecký kraj", Roof: "No roof"}
+    fields: {level: 6, enables_pax: 1, intro_year: 1985}
+
+  - id: Rail-Lovosice
+    sprite: anthracite
+    generate: {model: ulk_anthracite}
+    name_en: "Lovosice and Roudnice nad Labem platform, anthracite wing roof"
+    name_cs: "Nástupiště Lovosice a Roudnice nad Labem, antracitová křídlová střecha"
+    card: {name: "Lovosice and Roudnice nad Labem", place: "Ústecký kraj", Roof: "Canopy"}
+    fields: {level: 8, enables_pax: 1, intro_year: 2023}
+
+  - id: Rail-Lovosice-Open
+    sprite: anthracite-open
+    generate: {model: ulk_anthracite_open}
+    name_en: "Lovosice and Roudnice nad Labem platform, uncovered"
+    name_cs: "Nástupiště Lovosice a Roudnice nad Labem, nekryté"
+    card: {name: "Lovosice and Roudnice nad Labem", place: "Ústecký kraj", Roof: "No roof"}
+    fields: {level: 6, enables_pax: 1, intro_year: 2023}
+
+  - id: Rail-Most
+    sprite: v-most
+    generate: {model: ulk_v_most}
+    name_en: "Most platform, dark blue butterfly roof"
+    name_cs: "Nástupiště Most, tmavě modrá motýlová střecha"
+    card: {name: "Most", place: "Ústecký kraj", Roof: "Canopy"}
+    fields: {level: 8, enables_pax: 1, intro_year: 1978}
+
+  - id: Rail-Most-Open
+    sprite: v-most-open
+    generate: {model: ulk_v_most_open}
+    name_en: "Most platform, uncovered"
+    name_cs: "Nástupiště Most, nekryté"
+    card: {name: "Most", place: "Ústecký kraj", Roof: "No roof"}
+    fields: {level: 6, enables_pax: 1, intro_year: 1978}
+
+  - id: Rail-Bilina
+    sprite: v-bilina
+    generate: {model: ulk_v_bilina}
+    name_en: "Bílina platform, rust-brown butterfly roof"
+    name_cs: "Nástupiště Bílina, rezavě hnědá motýlová střecha"
+    card: {name: "Bílina", place: "Ústecký kraj", Roof: "Canopy"}
+    fields: {level: 8, enables_pax: 1, intro_year: 1978}
+
+  - id: Rail-Bilina-Open
+    sprite: v-bilina-open
+    generate: {model: ulk_v_bilina_open}
+    name_en: "Bílina platform, uncovered"
+    name_cs: "Nástupiště Bílina, nekryté"
+    card: {name: "Bílina", place: "Ústecký kraj", Roof: "No roof"}
+    fields: {level: 6, enables_pax: 1, intro_year: 1978}
+
+  - id: Rail-DolniZalezly
+    sprite: v-zalezly
+    generate: {model: ulk_v_zalezly}
+    name_en: "Dolní Zálezly platform, light grey butterfly roof"
+    name_cs: "Nástupiště Dolní Zálezly, světle šedá motýlová střecha"
+    card: {name: "Dolní Zálezly", place: "Ústecký kraj", Roof: "Canopy"}
+    fields: {level: 8, enables_pax: 1, intro_year: 1980}
+
+  - id: Rail-DolniZalezly-Open
+    sprite: v-zalezly-open
+    generate: {model: ulk_v_zalezly_open}
+    name_en: "Dolní Zálezly platform, uncovered"
+    name_cs: "Nástupiště Dolní Zálezly, nekryté"
+    card: {name: "Dolní Zálezly", place: "Ústecký kraj", Roof: "No roof"}
+    fields: {level: 6, enables_pax: 1, intro_year: 1980}
+
+  - id: Rail-ChomutovMesto
+    sprite: v-chomutov
+    generate: {model: ulk_v_chomutov}
+    name_en: "Chomutov město platform, brown butterfly roof"
+    name_cs: "Nástupiště Chomutov město, hnědá motýlová střecha"
+    card: {name: "Chomutov město", place: "Ústecký kraj", Roof: "Canopy"}
+    fields: {level: 8, enables_pax: 1, intro_year: 1980}
+
+  - id: Rail-ChomutovMesto-Open
+    sprite: v-chomutov-open
+    generate: {model: ulk_v_chomutov_open}
+    name_en: "Chomutov město platform, uncovered"
+    name_cs: "Nástupiště Chomutov město, nekryté"
+    card: {name: "Chomutov město", place: "Ústecký kraj", Roof: "No roof"}
+    fields: {level: 6, enables_pax: 1, intro_year: 1980}
+
+  - id: Rail-Teplice
+    sprite: v-teplice
+    generate: {model: ulk_v_teplice}
+    name_en: "Teplice v Čechách platform, blue posts, white roof edge"
+    name_cs: "Nástupiště Teplice v Čechách, modré sloupky, bílý okraj střechy"
+    card: {name: "Teplice v Čechách", place: "Ústecký kraj", Roof: "Canopy"}
+    fields: {level: 8, enables_pax: 1, intro_year: 1975}
+
+  - id: Rail-Teplice-Open
+    sprite: v-teplice-open
+    generate: {model: ulk_v_teplice_open}
+    name_en: "Teplice v Čechách platform, uncovered"
+    name_cs: "Nástupiště Teplice v Čechách, nekryté"
+    card: {name: "Teplice v Čechách", place: "Ústecký kraj", Roof: "No roof"}
+    fields: {level: 6, enables_pax: 1, intro_year: 1975}

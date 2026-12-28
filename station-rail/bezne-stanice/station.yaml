@@ -1134,3 +1134,59 @@ objects:
     name_cs: "Venkovské nástupiště (nízké, štěrk), dřevěný přístřešek se vzpěrami, hnědý"
     card: {name: "Country platform", Edge: "Low, gravel", Roof: "Braced timber, brown"}
     fields: {level: 6, enables_pax: 1, intro_year: 1990}
+
+  - id: Platform-Console-BlueBox
+    sprite: p_console_blue_box
+    generate: {model: reg_console_blue_box}
+    name_en: "Raised platform (slabs on consoles), royal blue box shelter"
+    name_cs: "Zvýšené nástupiště (desky na konzolách), sytě modrý přístřešek"
+    card: {name: "Country platform", Edge: "Slabs on consoles", Roof: "Blue box"}
+    fields: {level: 7, enables_pax: 1, intro_year: 2008}
+
+  - id: Platform-Low-BlueBox
+    sprite: p_low_blue_box
+    generate: {model: reg_low_blue_box}
+    name_en: "Country platform (low, gravel), royal blue box shelter"
+    name_cs: "Venkovské nástupiště (nízké, štěrk), sytě modrý přístřešek"
+    card: {name: "Country platform", Edge: "Low, gravel", Roof: "Blue box"}
+    fields: {level: 6, enables_pax: 1, intro_year: 2008}
+
+  - id: Platform-Low-LeaningHutBlue
+    sprite: p_low_leaning_blue
+    generate: {model: reg_low_leaning_blue}
+    name_en: "Country platform (low, gravel), light blue hut with leaning walls"
+    name_cs: "Venkovské nástupiště (nízké, štěrk), světle modrá čekárna s rozevřenými stěnami"
+    card: {name: "Country platform", Edge: "Low, gravel", Roof: "Leaning hut, blue"}
+    fields: {level: 6, enables_pax: 1, intro_year: 1975}
+
+  - id: Platform-Low-LeaningHutYellow
+    sprite: p_low_leaning_yellow
+    generate: {model: reg_low_leaning_yellow}
+    name_en: "Country platform (low, gravel), pale yellow hut with leaning walls"
+    name_cs: "Venkovské nástupiště (nízké, štěrk), světle žlutá čekárna s rozevřenými stěnami"
+    card: {name: "Country platform", Edge: "Low, gravel", Roof: "Leaning hut, yellow"}
+    fields: {level: 6, enables_pax: 1, intro_year: 1975}
+
+  - id: Platform-WhiteEdge-Open
+    sprite: p_white_open
+    generate: {model: reg_white_open}
+    name_en: "Country platform with a white edge"
+    name_cs: "Venkovské nástupiště s bílou hranou"
+    card: {name: "Country platform", Edge: "White edge", Roof: "No roof"}
+    fields: {level: 7, enables_pax: 1, intro_year: 2016}
+
+  - id: Platform-WhiteEdge-Glass
+    sprite: p_white_azd_glass
+    generate: {model: reg_white_azd_glass}
+    name_en: "Country platform with a white edge, glass shelter with a display"
+    name_cs: "Venkovské nástupiště s bílou hranou, skleněný přístřešek s displejem"
+    card: {name: "Country platform", Edge: "White edge", Roof: "Glass, white panel"}
+    fields: {level: 7, enables_pax: 1, intro_year: 2016}
+
+  - id: Platform-Ribbed-Teal
+    sprite: p_ribbed_teal
+    generate: {model: reg_ribbed_teal}
+    name_en: "Raised platform (light ribbed blocks), teal shelter"
+    name_cs: "Zvýšené nástupiště (světlé žebrované bloky), tyrkysový přístřešek"
+    card: {name: "Country platform", Edge: "Ribbed concrete", Roof: "Teal, corrugated sheet"}
+    fields: {level: 7, enables_pax: 1, intro_year: 2010}
