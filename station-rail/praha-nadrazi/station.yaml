@@ -339,3 +339,171 @@ objects:
     name_cs: "Praha-Dejvice, nádražní budova, třípodlažní střed, křídla s arkádami"
     card: {name: "Praha-Dejvice", place: "Praha"}
     fields: {type: extension, level: 8, enables_pax: 1, enables_post: 1, intro_year: 1873}
+
+  # ---------------------------------------------------------------- the owner's choice of 28 December 2026
+  # (registers/STC/2026-12-28/stations_rail.md; tools/stoprender/rail2.py, tools/buildingrender/stations_praha2.py;
+  # the years are estimates but Vršovice 2020 and Horní Počernice 2025).
+  # Pieces from left to right, seen from the street: Libeň Hall + Wing (repeats) + WingEnd; Uhříněves Wing + House;
+  # Horní Počernice House + Hall. Podbaba has outer platforms: its wall stands on the outside of the tracks.
+
+  - id: Rail-RajskaZahrada
+    sprite: rajska
+    generate: {model: rail_rajska}
+    name_en: "Praha-Rajská zahrada platform canopy (thin white roof on black posts)"
+    name_cs: "Praha-Rajská zahrada, zastřešení nástupiště (tenká bílá střecha na černých sloupcích)"
+    card: {name: "Praha-Rajská zahrada", place: "Praha", Roof: "Canopy"}
+    fields: {level: 8, enables_pax: 1, intro_year: 2023}
+
+  - id: Rail-RajskaZahrada-Open
+    sprite: rajska_open
+    generate: {model: rail_rajska_open}
+    name_en: "Praha-Rajská zahrada platform, uncovered"
+    name_cs: "Praha-Rajská zahrada, nekryté nástupiště"
+    card: {name: "Praha-Rajská zahrada", place: "Praha", Roof: "No roof"}
+    fields: {level: 6, enables_pax: 1, intro_year: 2023}
+
+  - id: Rail-Vrsovice
+    sprite: vrsovice
+    generate: {model: rail_vrsovice}
+    name_en: "Praha-Vršovice platform canopy (white roof like a shallow wing)"
+    name_cs: "Praha-Vršovice, zastřešení nástupiště (bílá střecha jako mělké křídlo)"
+    card: {name: "Praha-Vršovice", place: "Praha", Roof: "Canopy"}
+    fields: {level: 8, enables_pax: 1, intro_year: 2020}
+
+  - id: Rail-Vrsovice-Open
+    sprite: vrsovice_open
+    generate: {model: rail_vrsovice_open}
+    name_en: "Praha-Vršovice platform, uncovered"
+    name_cs: "Praha-Vršovice, nekryté nástupiště"
+    card: {name: "Praha-Vršovice", place: "Praha", Roof: "No roof"}
+    fields: {level: 6, enables_pax: 1, intro_year: 2020}
+
+  - id: Rail-Podbaba
+    sprite: podbaba
+    generate: {model: rail_podbaba}
+    name_en: "Praha-Podbaba platform canopy (green lean-to roof, yellow panels)"
+    name_cs: "Praha-Podbaba, zastřešení nástupiště (zelený přístřešek, žluté výplně)"
+    card: {name: "Praha-Podbaba", place: "Praha", Roof: "Canopy"}
+    fields: {level: 8, enables_pax: 1, intro_year: 2014}
+
+  - id: Rail-Podbaba-Open
+    sprite: podbaba_open
+    generate: {model: rail_podbaba_open}
+    name_en: "Praha-Podbaba platform, uncovered"
+    name_cs: "Praha-Podbaba, nekryté nástupiště"
+    card: {name: "Praha-Podbaba", place: "Praha", Roof: "No roof"}
+    fields: {level: 6, enables_pax: 1, intro_year: 2014}
+
+  - id: Rail-Kacerov
+    sprite: kacerov
+    generate: {model: rail_kacerov}
+    name_en: "Praha-Kačerov platform canopy (flat dark grey roof on black posts)"
+    name_cs: "Praha-Kačerov, zastřešení nástupiště (plochá tmavě šedá střecha na černých sloupcích)"
+    card: {name: "Praha-Kačerov", place: "Praha", Roof: "Canopy"}
+    fields: {level: 8, enables_pax: 1, intro_year: 2023}
+
+  - id: Rail-Kacerov-Open
+    sprite: kacerov_open
+    generate: {model: rail_kacerov_open}
+    name_en: "Praha-Kačerov platform, uncovered"
+    name_cs: "Praha-Kačerov, nekryté nástupiště"
+    card: {name: "Praha-Kačerov", place: "Praha", Roof: "No roof"}
+    fields: {level: 6, enables_pax: 1, intro_year: 2023}
+
+  - id: Rail-Kacerov-Wall
+    sprite: kacerov_wall
+    generate: {model: rail_kacerov_wall}
+    name_en: "Praha-Kačerov platform, the painted wall at its end"
+    name_cs: "Praha-Kačerov, nástupiště, malovaná zeď na konci"
+    card: {name: "Praha-Kačerov", place: "Praha", Roof: "Painted wall"}
+    fields: {level: 6, enables_pax: 1, intro_year: 2023}
+
+  - id: Building-Liben-Hall
+    sprite: b_liben_hall
+    layouts: 4
+    generate: {building: praha_liben_hall, stretch: 1.1}
+    name_en: "Praha-Libeň station building, hall of concrete and glass"
+    name_cs: "Praha-Libeň, nádražní budova, hala z betonu a skla"
+    card: {name: "Praha-Libeň", place: "Praha", Part: "Entrance hall"}
+    fields: {type: extension, level: 12, enables_pax: 1, enables_post: 1, intro_year: 1974}
+
+  - id: Building-Liben-Wing
+    sprite: b_liben_wing
+    layouts: 4
+    generate: {building: praha_liben_wing, stretch: 1.1}
+    name_en: "Praha-Libeň station building, blue office wing going on"
+    name_cs: "Praha-Libeň, nádražní budova, modré křídlo s kancelářemi, pokračuje"
+    card: {name: "Praha-Libeň", place: "Praha", Part: "Wing"}
+    fields: {type: extension, level: 6, enables_pax: 1, enables_post: 1, intro_year: 1974}
+
+  - id: Building-Liben-WingEnd
+    sprite: b_liben_end
+    layouts: 4
+    generate: {building: praha_liben_end, stretch: 1.1}
+    name_en: "Praha-Libeň station building, blue office wing with its end wall"
+    name_cs: "Praha-Libeň, nádražní budova, modré křídlo s kancelářemi, konec"
+    card: {name: "Praha-Libeň", place: "Praha", Part: "Wing, end"}
+    fields: {type: extension, level: 6, enables_pax: 1, enables_post: 1, intro_year: 1974}
+
+  - id: Building-RajskaZahrada-Tower
+    sprite: b_rajska_tower
+    layouts: 4
+    generate: {building: praha_rajska_tower, stretch: 1.1}
+    name_en: "Praha-Rajská zahrada, concrete lift tower with yellow stairs"
+    name_cs: "Praha-Rajská zahrada, betonová věž výtahu se žlutým schodištěm"
+    card: {name: "Praha-Rajská zahrada", place: "Praha", Part: "Tower"}
+    fields: {type: extension, level: 6, enables_pax: 1, enables_post: 1, intro_year: 2023}
+
+  - id: Building-Uhrineves-House
+    sprite: b_uhrineves_house
+    layouts: 4
+    generate: {building: praha_uhrineves_house, stretch: 1.2}
+    name_en: "Praha-Uhříněves station building, cream-yellow, black timber gables"
+    name_cs: "Praha-Uhříněves, nádražní budova, krémově žlutá, černé dřevěné štíty"
+    card: {name: "Praha-Uhříněves", place: "Praha", Part: "House"}
+    fields: {type: extension, level: 8, enables_pax: 1, enables_post: 1, intro_year: 1874}
+
+  - id: Building-Uhrineves-Wing
+    sprite: b_uhrineves_wing
+    layouts: 4
+    generate: {building: praha_uhrineves_wing, stretch: 1.2}
+    name_en: "Praha-Uhříněves station building, low wing with the water tower"
+    name_cs: "Praha-Uhříněves, nádražní budova, nízké křídlo s vodárnou"
+    card: {name: "Praha-Uhříněves", place: "Praha", Part: "Wing"}
+    fields: {type: extension, level: 5, enables_pax: 1, enables_post: 1, intro_year: 1874}
+
+  - id: Building-Sedlec
+    sprite: b_sedlec
+    layouts: 4
+    generate: {building: praha_sedlec, stretch: 1.2}
+    name_en: "Praha-Sedlec station building, green boarded gable over a porch"
+    name_cs: "Praha-Sedlec, budova zastávky, zelený dřevěný štít nad podloubím"
+    card: {name: "Praha-Sedlec", place: "Praha"}
+    fields: {type: extension, level: 5, enables_pax: 1, enables_post: 1, intro_year: 1900}
+
+  - id: Building-HorniPocernice-House
+    sprite: b_pocernice_house
+    layouts: 4
+    generate: {building: praha_pocernice_house, stretch: 1.2}
+    name_en: "Praha-Horní Počernice station building, cream house with flat gables"
+    name_cs: "Praha-Horní Počernice, nádražní budova, krémový dům s plochými štíty"
+    card: {name: "Praha-Horní Počernice", place: "Praha", Part: "House"}
+    fields: {type: extension, level: 8, enables_pax: 1, enables_post: 1, intro_year: 1874}
+
+  - id: Building-HorniPocernice-Hall
+    sprite: b_pocernice_hall
+    layouts: 4
+    generate: {building: praha_pocernice_hall, stretch: 1.2}
+    name_en: "Praha-Horní Počernice station building, hall with a stepped front"
+    name_cs: "Praha-Horní Počernice, nádražní budova, hala se stupňovitým průčelím"
+    card: {name: "Praha-Horní Počernice", place: "Praha", Part: "Hall"}
+    fields: {type: extension, level: 6, enables_pax: 1, enables_post: 1, intro_year: 1874}
+
+  - id: Building-Klanovice
+    sprite: b_klanovice
+    layouts: 4
+    generate: {building: praha_klanovice, stretch: 1.2}
+    name_en: "Praha-Klánovice station building, timber upper floor, green canopy"
+    name_cs: "Praha-Klánovice, nádražní budova, dřevěné patro, zelený přístřešek"
+    card: {name: "Praha-Klánovice", place: "Praha"}
+    fields: {type: extension, level: 8, enables_pax: 1, enables_post: 1, intro_year: 1960}

@@ -351,3 +351,310 @@ objects:
     name_cs: "Výpravní budova Březnice"
     card: {name: "Březnice station building", place: "Středočeský kraj"}
     fields: {type: extension, level: 8, enables_pax: 1, enables_post: 1, intro_year: 1975}
+
+  # ---------------------------------------------------------------- the owner's choice of 28 December 2026
+  # (registers/STC/2026-12-28/stations_rail.md; tools/stoprender/rail2.py, tools/buildingrender/stations_stc2.py;
+  # the years are estimates but Kladno and Srbsko 2025).
+  # Pieces from left to right, seen from the street: Roztoky Hall (repeats) + VillaLeft + VillaRight; Všetaty Small + Big;
+  # Řevnice Gable + End; Čáslav Left + Right; Strančice End + House; Velim End + Middle (repeats) + Dome;
+  # Stará Boleslav Cabin + Middle + End; Dobřichovice Left + Middle + Right; Lužná Left + Middle (repeats) + Right;
+  # Libčice Small + Big. Strančice's footbridge: one Rail-Strancice-Bridge on either outer platform, opposite each other,
+  # with exactly two tracks between them. Kladno's new house opens in 2027 and is still to be drawn.
+
+  - id: Rail-Kladno
+    sprite: kladno
+    generate: {model: stc_kladno}
+    name_en: "Kladno platform canopy (wide, folded silver-grey edge)"
+    name_cs: "Kladno, zastřešení nástupiště (široké, stříbrošedý lomený okraj)"
+    card: {name: "Kladno", place: "Středočeský kraj", Roof: "Canopy"}
+    fields: {level: 8, enables_pax: 1, intro_year: 2025}
+
+  - id: Rail-Kladno-Narrow
+    sprite: kladno_narrow
+    generate: {model: stc_kladno_narrow}
+    name_en: "Kladno platform canopy, narrow (outer platforms, Kladno-Ostrovec)"
+    name_cs: "Kladno, zastřešení nástupiště, úzké (krajní nástupiště, Kladno-Ostrovec)"
+    card: {name: "Kladno", place: "Středočeský kraj", Roof: "Narrow canopy"}
+    fields: {level: 7, enables_pax: 1, intro_year: 2025}
+
+  - id: Rail-Kladno-Open
+    sprite: kladno_open
+    generate: {model: stc_kladno_open}
+    name_en: "Kladno platform, uncovered"
+    name_cs: "Kladno, nekryté nástupiště"
+    card: {name: "Kladno", place: "Středočeský kraj", Roof: "No roof"}
+    fields: {level: 6, enables_pax: 1, intro_year: 2025}
+
+  - id: Rail-Strancice
+    sprite: strancice
+    generate: {model: stc_strancice}
+    name_en: "Strančice platform canopy (curved wing on white steel)"
+    name_cs: "Strančice, zastřešení nástupiště (prohnuté křídlo na bílé oceli)"
+    card: {name: "Strančice", place: "Středočeský kraj", Roof: "Canopy"}
+    fields: {level: 7, enables_pax: 1, intro_year: 2008}
+
+  - id: Rail-Strancice-Bridge
+    sprite: strancice_bridge
+    generate: {model: stc_strancice_bridge}
+    name_en: "Strančice platform, glass lift tower and footbridge over the track"
+    name_cs: "Strančice, nástupiště, prosklený výtah a lávka nad kolejí"
+    card: {name: "Strančice", place: "Středočeský kraj", Roof: "Footbridge over the track"}
+    fields: {level: 8, enables_pax: 1, intro_year: 2008}
+
+  - id: Rail-Strancice-Open
+    sprite: strancice_open
+    generate: {model: stc_strancice_open}
+    name_en: "Strančice platform, uncovered"
+    name_cs: "Strančice, nekryté nástupiště"
+    card: {name: "Strančice", place: "Středočeský kraj", Roof: "No roof"}
+    fields: {level: 6, enables_pax: 1, intro_year: 2008}
+
+  - id: Rail-Srbsko
+    sprite: srbsko
+    generate: {model: stc_srbsko}
+    name_en: "Srbsko platform, shelter with plates of rusty steel"
+    name_cs: "Srbsko, nástupiště, přístřešek s plechy z rezavé oceli"
+    card: {name: "Srbsko", place: "Středočeský kraj", Roof: "Shelter"}
+    fields: {level: 6, enables_pax: 1, intro_year: 2025}
+
+  - id: Rail-Srbsko-Open
+    sprite: srbsko_open
+    generate: {model: stc_srbsko_open}
+    name_en: "Srbsko platform, uncovered"
+    name_cs: "Srbsko, nekryté nástupiště"
+    card: {name: "Srbsko", place: "Středočeský kraj", Roof: "No roof"}
+    fields: {level: 5, enables_pax: 1, intro_year: 2025}
+
+  - id: Building-Roztoky-Hall
+    sprite: b_roztoky_hall
+    layouts: 4
+    generate: {building: stc_roztoky_hall, stretch: 1.2}
+    name_en: "Roztoky u Prahy station building, open green timber hall"
+    name_cs: "Roztoky u Prahy, nádražní budova, otevřená zelená dřevěná hala"
+    card: {name: "Roztoky u Prahy", place: "Středočeský kraj", Part: "Hall"}
+    fields: {type: extension, level: 6, enables_pax: 1, enables_post: 1, intro_year: 1905}
+
+  - id: Building-Roztoky-VillaLeft
+    sprite: b_roztoky_small
+    layouts: 4
+    generate: {building: stc_roztoky_small, stretch: 1.2}
+    name_en: "Roztoky u Prahy station building, villa, left half"
+    name_cs: "Roztoky u Prahy, nádražní budova, vila, levá půlka"
+    card: {name: "Roztoky u Prahy", place: "Středočeský kraj", Part: "Villa, left half"}
+    fields: {type: extension, level: 7, enables_pax: 1, enables_post: 1, intro_year: 1905}
+
+  - id: Building-Roztoky-VillaRight
+    sprite: b_roztoky_big
+    layouts: 4
+    generate: {building: stc_roztoky_big, stretch: 1.2}
+    name_en: "Roztoky u Prahy station building, villa, right half with the big gables"
+    name_cs: "Roztoky u Prahy, nádražní budova, vila, pravá půlka s velkými štíty"
+    card: {name: "Roztoky u Prahy", place: "Středočeský kraj", Part: "Villa, right half"}
+    fields: {type: extension, level: 8, enables_pax: 1, enables_post: 1, intro_year: 1905}
+
+  - id: Building-Vsetaty-Small
+    sprite: b_vsetaty_small
+    layouts: 4
+    generate: {building: stc_vsetaty_small, stretch: 1.2}
+    name_en: "Všetaty station building, half-timbered house, higher and narrower"
+    name_cs: "Všetaty, nádražní budova, hrázděný dům, vyšší a užší"
+    card: {name: "Všetaty", place: "Středočeský kraj", Part: "Higher house"}
+    fields: {type: extension, level: 7, enables_pax: 1, enables_post: 1, intro_year: 1900}
+
+  - id: Building-Vsetaty-Big
+    sprite: b_vsetaty_big
+    layouts: 4
+    generate: {building: stc_vsetaty_big, stretch: 1.2}
+    name_en: "Všetaty station building, half-timbered house with the gable to the tracks"
+    name_cs: "Všetaty, nádražní budova, hrázděný dům se štítem ke kolejím"
+    card: {name: "Všetaty", place: "Středočeský kraj", Part: "Gabled house"}
+    fields: {type: extension, level: 8, enables_pax: 1, enables_post: 1, intro_year: 1900}
+
+  - id: Building-Revnice-Gable
+    sprite: b_revnice_gable
+    layouts: 4
+    generate: {building: stc_revnice_gable, stretch: 1.2}
+    name_en: "Řevnice station building, lemon yellow, broad wine-brown gable"
+    name_cs: "Řevnice, nádražní budova, citronově žlutá, široký vínově hnědý štít"
+    card: {name: "Řevnice", place: "Středočeský kraj", Part: "With the gable"}
+    fields: {type: extension, level: 8, enables_pax: 1, enables_post: 1, intro_year: 1900}
+
+  - id: Building-Revnice-End
+    sprite: b_revnice_end
+    layouts: 4
+    generate: {building: stc_revnice_end, stretch: 1.2}
+    name_en: "Řevnice station building, lemon yellow, end with the annexe"
+    name_cs: "Řevnice, nádražní budova, citronově žlutá, konec s přístavkem"
+    card: {name: "Řevnice", place: "Středočeský kraj", Part: "End"}
+    fields: {type: extension, level: 7, enables_pax: 1, enables_post: 1, intro_year: 1900}
+
+  - id: Building-Caslav-Left
+    sprite: b_caslav_left
+    layouts: 4
+    generate: {building: stc_caslav_left, stretch: 1.2}
+    name_en: "Čáslav station building, brick-red, left half"
+    name_cs: "Čáslav, nádražní budova, cihlově červená, levá půlka"
+    card: {name: "Čáslav", place: "Středočeský kraj", Part: "Left half"}
+    fields: {type: extension, level: 8, enables_pax: 1, enables_post: 1, intro_year: 1869}
+
+  - id: Building-Caslav-Right
+    sprite: b_caslav_right
+    layouts: 4
+    generate: {building: stc_caslav_right, stretch: 1.2}
+    name_en: "Čáslav station building, brick-red, right half"
+    name_cs: "Čáslav, nádražní budova, cihlově červená, pravá půlka"
+    card: {name: "Čáslav", place: "Středočeský kraj", Part: "Right half"}
+    fields: {type: extension, level: 8, enables_pax: 1, enables_post: 1, intro_year: 1869}
+
+  - id: Building-Strancice-End
+    sprite: b_strancice_end
+    layouts: 4
+    generate: {building: stc_strancice_end, stretch: 1.2}
+    name_en: "Strančice station building, white with grey corner stones, end with the annexe"
+    name_cs: "Strančice, nádražní budova, bílá s šedými nárožími, konec s přístavkem"
+    card: {name: "Strančice", place: "Středočeský kraj", Part: "End"}
+    fields: {type: extension, level: 7, enables_pax: 1, enables_post: 1, intro_year: 1871}
+
+  - id: Building-Strancice-House
+    sprite: b_strancice_house
+    layouts: 4
+    generate: {building: stc_strancice_house, stretch: 1.2}
+    name_en: "Strančice station building, white with grey corner stones"
+    name_cs: "Strančice, nádražní budova, bílá s šedými nárožími"
+    card: {name: "Strančice", place: "Středočeský kraj", Part: "House"}
+    fields: {type: extension, level: 8, enables_pax: 1, enables_post: 1, intro_year: 1871}
+
+  - id: Building-Velim-End
+    sprite: b_velim_end
+    layouts: 4
+    generate: {building: stc_velim_end, stretch: 1.2}
+    name_en: "Velim station building, red roofs, end with the entrance"
+    name_cs: "Velim, nádražní budova, červené střechy, konec se vstupem"
+    card: {name: "Velim", place: "Středočeský kraj", Part: "End"}
+    fields: {type: extension, level: 6, enables_pax: 1, enables_post: 1, intro_year: 1908}
+
+  - id: Building-Velim-Middle
+    sprite: b_velim_middle
+    layouts: 4
+    generate: {building: stc_velim_middle, stretch: 1.2}
+    name_en: "Velim station building, red roofs, middle"
+    name_cs: "Velim, nádražní budova, červené střechy, střed"
+    card: {name: "Velim", place: "Středočeský kraj", Part: "Middle"}
+    fields: {type: extension, level: 5, enables_pax: 1, enables_post: 1, intro_year: 1908}
+
+  - id: Building-Velim-Dome
+    sprite: b_velim_dome
+    layouts: 4
+    generate: {building: stc_velim_dome, stretch: 1.2}
+    name_en: "Velim station building, red roofs, end with the high dome"
+    name_cs: "Velim, nádražní budova, červené střechy, konec s vysokou kupolí"
+    card: {name: "Velim", place: "Středočeský kraj", Part: "Dome"}
+    fields: {type: extension, level: 7, enables_pax: 1, enables_post: 1, intro_year: 1908}
+
+  - id: Building-StaraBoleslav-Cabin
+    sprite: b_boleslav_cabin
+    layouts: 4
+    generate: {building: stc_boleslav_cabin, stretch: 1.2}
+    name_en: "Stará Boleslav station building, black stone and brick, end with the cabin"
+    name_cs: "Stará Boleslav, nádražní budova, černý kámen a cihly, konec s budkou"
+    card: {name: "Stará Boleslav", place: "Středočeský kraj", Part: "With the cabin"}
+    fields: {type: extension, level: 7, enables_pax: 1, enables_post: 1, intro_year: 1873}
+
+  - id: Building-StaraBoleslav-Middle
+    sprite: b_boleslav_middle
+    layouts: 4
+    generate: {building: stc_boleslav_middle, stretch: 1.2}
+    name_en: "Stará Boleslav station building, black stone and brick, middle"
+    name_cs: "Stará Boleslav, nádražní budova, černý kámen a cihly, střed"
+    card: {name: "Stará Boleslav", place: "Středočeský kraj", Part: "Middle"}
+    fields: {type: extension, level: 8, enables_pax: 1, enables_post: 1, intro_year: 1873}
+
+  - id: Building-StaraBoleslav-End
+    sprite: b_boleslav_end
+    layouts: 4
+    generate: {building: stc_boleslav_end, stretch: 1.2}
+    name_en: "Stará Boleslav station building, black stone and brick, plain end"
+    name_cs: "Stará Boleslav, nádražní budova, černý kámen a cihly, prostý konec"
+    card: {name: "Stará Boleslav", place: "Středočeský kraj", Part: "End"}
+    fields: {type: extension, level: 7, enables_pax: 1, enables_post: 1, intro_year: 1873}
+
+  - id: Building-Dobrichovice-Left
+    sprite: b_dobrichovice_left
+    layouts: 4
+    generate: {building: stc_dobrichovice_left, stretch: 1.2}
+    name_en: "Dobřichovice station building, yellow villa, left end"
+    name_cs: "Dobřichovice, nádražní budova, žlutá vila, levý konec"
+    card: {name: "Dobřichovice", place: "Středočeský kraj", Part: "Left end"}
+    fields: {type: extension, level: 7, enables_pax: 1, enables_post: 1, intro_year: 1890}
+
+  - id: Building-Dobrichovice-Middle
+    sprite: b_dobrichovice_middle
+    layouts: 4
+    generate: {building: stc_dobrichovice_middle, stretch: 1.2}
+    name_en: "Dobřichovice station building, yellow villa, middle with the pediment"
+    name_cs: "Dobřichovice, nádražní budova, žlutá vila, střed s trojúhelným štítem"
+    card: {name: "Dobřichovice", place: "Středočeský kraj", Part: "Middle"}
+    fields: {type: extension, level: 8, enables_pax: 1, enables_post: 1, intro_year: 1890}
+
+  - id: Building-Dobrichovice-Right
+    sprite: b_dobrichovice_right
+    layouts: 4
+    generate: {building: stc_dobrichovice_right, stretch: 1.2}
+    name_en: "Dobřichovice station building, yellow villa, right end"
+    name_cs: "Dobřichovice, nádražní budova, žlutá vila, pravý konec"
+    card: {name: "Dobřichovice", place: "Středočeský kraj", Part: "Right end"}
+    fields: {type: extension, level: 7, enables_pax: 1, enables_post: 1, intro_year: 1890}
+
+  - id: Building-Luzna-Left
+    sprite: b_luzna_left
+    layouts: 4
+    generate: {building: stc_luzna_left, stretch: 1.2}
+    name_en: "Lužná u Rakovníka station building, white cut stone, left end"
+    name_cs: "Lužná u Rakovníka, nádražní budova, bílý kámen, levý konec"
+    card: {name: "Lužná u Rakovníka", place: "Středočeský kraj", Part: "Left end"}
+    fields: {type: extension, level: 8, enables_pax: 1, enables_post: 1, intro_year: 1883}
+
+  - id: Building-Luzna-Middle
+    sprite: b_luzna_middle
+    layouts: 4
+    generate: {building: stc_luzna_middle, stretch: 1.2}
+    name_en: "Lužná u Rakovníka station building, white cut stone, middle"
+    name_cs: "Lužná u Rakovníka, nádražní budova, bílý kámen, střed"
+    card: {name: "Lužná u Rakovníka", place: "Středočeský kraj", Part: "Middle"}
+    fields: {type: extension, level: 6, enables_pax: 1, enables_post: 1, intro_year: 1883}
+
+  - id: Building-Luzna-Right
+    sprite: b_luzna_right
+    layouts: 4
+    generate: {building: stc_luzna_right, stretch: 1.2}
+    name_en: "Lužná u Rakovníka station building, white cut stone, right end with the hut"
+    name_cs: "Lužná u Rakovníka, nádražní budova, bílý kámen, pravý konec s budkou"
+    card: {name: "Lužná u Rakovníka", place: "Středočeský kraj", Part: "Right end"}
+    fields: {type: extension, level: 8, enables_pax: 1, enables_post: 1, intro_year: 1883}
+
+  - id: Building-Krivoklat
+    sprite: b_krivoklat
+    layouts: 4
+    generate: {building: stc_krivoklat, stretch: 1.2}
+    name_en: "Křivoklát station building, mountain hut with a timber balcony"
+    name_cs: "Křivoklát, nádražní budova, horská chata s dřevěným balkonem"
+    card: {name: "Křivoklát", place: "Středočeský kraj"}
+    fields: {type: extension, level: 5, enables_pax: 1, enables_post: 1, intro_year: 1975}
+
+  - id: Building-Libcice-Small
+    sprite: b_libcice_small
+    layouts: 4
+    generate: {building: stc_libcice_small, stretch: 1.2}
+    name_en: "Libčice nad Vltavou station building, cream, red mansard, stair turret"
+    name_cs: "Libčice nad Vltavou, nádražní budova, krémová, červená mansarda, schodišťová věžička"
+    card: {name: "Libčice nad Vltavou", place: "Středočeský kraj", Part: "Smaller block"}
+    fields: {type: extension, level: 7, enables_pax: 1, enables_post: 1, intro_year: 1910}
+
+  - id: Building-Libcice-Big
+    sprite: b_libcice_big
+    layouts: 4
+    generate: {building: stc_libcice_big, stretch: 1.2}
+    name_en: "Libčice nad Vltavou station building, cream, red mansards, larger block"
+    name_cs: "Libčice nad Vltavou, nádražní budova, krémová, červené mansardy, větší blok"
+    card: {name: "Libčice nad Vltavou", place: "Středočeský kraj", Part: "Larger block"}
+    fields: {type: extension, level: 8, enables_pax: 1, enables_post: 1, intro_year: 1910}
