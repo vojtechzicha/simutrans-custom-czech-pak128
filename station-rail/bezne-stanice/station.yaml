@@ -1532,3 +1532,100 @@ objects:
     name_cs: "Venkovská nádražní budova, čekárna z roku 1953 s řadou sloupů, bílošedá"
     card: {name: "Country station house", Shape: "Pillar hall", Finish: "White-grey"}
     fields: {type: extension, level: 6, enables_pax: 1, enables_post: 1, intro_year: 1953}
+
+  - id: House-RedArches-Cream
+    sprite: b_arches_cream
+    layouts: 4
+    generate: {building: lbk_arches_cream, stretch: 1.3}
+    name_en: "Country station house, round red arches over the windows, cream and yellow"
+    name_cs: "Venkovská nádražní budova, červené oblouky nad okny, krémová se žlutou"
+    card: {name: "Country station house", Shape: "Red window arches", Finish: "Cream"}
+    fields: {type: extension, level: 6, enables_pax: 1, enables_post: 1, intro_year: 1898}
+
+  - id: House-RedArches-Yellow
+    sprite: b_arches_yellow
+    layouts: 4
+    generate: {building: lbk_arches_yellow, stretch: 1.3}
+    name_en: "Country station house, round red arches over the windows, yellow and white"
+    name_cs: "Venkovská nádražní budova, červené oblouky nad okny, žlutá s bílou"
+    card: {name: "Country station house", Shape: "Red window arches", Finish: "Yellow"}
+    fields: {type: extension, level: 6, enables_pax: 1, enables_post: 1, intro_year: 1898}
+
+  - id: House-ClippedVeranda-Cream
+    sprite: b_clipv_cream
+    layouts: 4
+    generate: {building: lbk_clipped_cream, stretch: 1.3}
+    name_en: "Country station house, clipped gable and a glazed veranda, cream, grey roof"
+    name_cs: "Venkovská nádražní budova, štít s valbičkou a prosklená veranda, krémová, šedá střecha"
+    card: {name: "Country station house", Shape: "Clipped gable, veranda", Finish: "Cream"}
+    fields: {type: extension, level: 6, enables_pax: 1, enables_post: 1, intro_year: 1899}
+
+  - id: House-ClippedVeranda-White
+    sprite: b_clipv_white
+    layouts: 4
+    generate: {building: lbk_clipped_white, stretch: 1.3}
+    name_en: "Country station house, clipped gable and a glazed veranda, white, red roof"
+    name_cs: "Venkovská nádražní budova, štít s valbičkou a prosklená veranda, bílá, červená střecha"
+    card: {name: "Country station house", Shape: "Clipped gable, veranda", Finish: "White"}
+    fields: {type: extension, level: 6, enables_pax: 1, enables_post: 1, intro_year: 1899}
+
+  - id: House-ClippedMiddle-Cream
+    sprite: b_clipm_cream
+    layouts: 4
+    generate: {building: lbk_clipped_plain, stretch: 1.3}
+    name_en: "Country station house, clipped gable in the middle, cream, rusty roof"
+    name_cs: "Venkovská nádražní budova, štít s valbičkou uprostřed, krémová, rezavá střecha"
+    card: {name: "Country station house", Shape: "Clipped gable in the middle", Finish: "Cream"}
+    fields: {type: extension, level: 6, enables_pax: 1, enables_post: 1, intro_year: 1899}
+
+  - id: House-RedStrips-White
+    sprite: b_strips_white
+    layouts: 4
+    generate: {building: lbk_strips_white, stretch: 1.3}
+    name_en: "Country station house, brick-red strips, white, red porch"
+    name_cs: "Venkovská nádražní budova, cihlově červené pásy, bílá, červené zádveří"
+    card: {name: "Country station house", Shape: "Brick-red strips", Finish: "White, red porch"}
+    fields: {type: extension, level: 6, enables_pax: 1, enables_post: 1, intro_year: 1902}
+
+  - id: House-RedStrips-OffWhite
+    sprite: b_strips_offwhite
+    layouts: 4
+    generate: {building: lbk_strips_white_plain, stretch: 1.3}
+    name_en: "Country station house, brick-red strips, off-white"
+    name_cs: "Venkovská nádražní budova, cihlově červené pásy, špinavě bílá"
+    card: {name: "Country station house", Shape: "Brick-red strips", Finish: "Off-white"}
+    fields: {type: extension, level: 6, enables_pax: 1, enables_post: 1, intro_year: 1902}
+
+  - id: House-RisingRoof-White
+    sprite: b_rising_white
+    layouts: 4
+    generate: {building: lbk_hut_white, stretch: 1.3}
+    name_en: "Country station house, halt hut with a roof rising to the track, white"
+    name_cs: "Venkovská nádražní budova, zastávková budka se střechou zdviženou ke koleji, bílá"
+    card: {name: "Country station house", Shape: "Hut, roof rising to the track", Finish: "White"}
+    fields: {type: extension, level: 4, enables_pax: 1, enables_post: 1, intro_year: 1960}
+
+  - id: House-RisingRoof-Grey
+    sprite: b_rising_grey
+    layouts: 4
+    generate: {building: lbk_hut_grey, stretch: 1.3}
+    name_en: "Country station house, halt hut with a roof rising to the track, grey"
+    name_cs: "Venkovská nádražní budova, zastávková budka se střechou zdviženou ke koleji, šedá"
+    card: {name: "Country station house", Shape: "Hut, roof rising to the track", Finish: "Grey"}
+    fields: {type: extension, level: 4, enables_pax: 1, enables_post: 1, intro_year: 1960}
+
+  - id: Platform-Ribbed-Logs
+    sprite: p_ribbed_logs
+    generate: {model: reg_ribbed_logs}
+    name_en: "Raised platform (ribbed concrete edge), open shelter of dark logs"
+    name_cs: "Zvýšené nástupiště (s žebrovou betonovou hranou), otevřený přístřešek z tmavých klád"
+    card: {name: "Country platform", Edge: "Ribbed concrete", Roof: "Dark logs"}
+    fields: {level: 7, enables_pax: 1, intro_year: 2010}
+
+  - id: Platform-Low-ConcreteShell
+    sprite: p_low_concrete_shell
+    generate: {model: reg_low_concrete_shell}
+    name_en: "Low platform, yellow bent concrete shell with a round hole"
+    name_cs: "Nízké nástupiště, žlutá ohnutá betonová skořepina s kulatým otvorem"
+    card: {name: "Country platform", Edge: "Low, gravel", Roof: "Bent concrete shell"}
+    fields: {level: 5, enables_pax: 1, intro_year: 1965}

@@ -797,7 +797,9 @@ Mimoň and Doksy (with its waiting house) are plain islands with their own shelt
 
 More station houses (nos. 9, 13-16, 18-20): Tanvald (two halves), Železný Brod, Frýdlant and Jablonné in three pieces, Jablonec, Hrádek, Chrastava, Semily.
 
-**Still to do**: `LBK/2026-12-28/stations_rail.md` nos. 21-30 and 34-51, `stations_road.md` nos. 9, 10, 13-16, the loops (N3-N8), the red post on two legs.
+**The smaller stations** (nos. 21-51, `tools/buildingrender/stations_lbk2.py`, none on the owner's map yet): Kořenov (Wing, Middle, Wing), the island building of Liberec (`Building-Liberec-Island`, `-Island-Middle` between two of them), Harrachov, Martinice, Hodkovice, Rokytnice, Raspenava, Zahrádky, Smržovka dolní nádraží, Stráž nad Nisou, Svor, Skalice, Jilemnice, Josefův Důl, Mníšek, Nové Město pod Smrkem, Sychrov, Jesenný, Desná, Rychnov. In the ordinary stations: `House-RedArches-<Cream|Yellow>` (Blíževedly, Stvolínky), `House-ClippedVeranda-<Cream|White>` and `House-ClippedMiddle-Cream` (Martinice - Rokytnice), `House-RedStrips-<White|OffWhite>` (Višňová, Černousy), `House-RisingRoof-<White|Grey>` (Syřenov, Sedlejovice), `Platform-Ribbed-Logs` (Harrachov) and `Platform-Low-ConcreteShell` (Spálov). By words only, without a photograph of today: Harrachov's house, Smržovka dolní nádraží, the blue of Sychrov, the colours of Rychnov and Nové Město, the rising huts.
+
+**Still to do**: `stations_road.md` nos. 9, 10, 13, 14, 16. The loops (N3-N8) need no objects of their own.
 
 ### Kraj Vysočina (`station-road/vys-zastavky/`, `station-road/vys-terminaly/`, `station-rail/vys-nadrazi/`)
 
