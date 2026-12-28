@@ -21,7 +21,8 @@ display:
 # normal (the 842-family Bdtn couples only in the same livery). Two sets run
 # in multiple with the 943 in the middle, e.g. 843 + 043 + 943 + 043 + 843
 # (Olomouc - Ostrava 2026), so a 943 may have another set behind it and a
-# 943-front another set ahead. An 843 also
+# 943-front another set ahead. Behind the electric 113 two 043 make the train
+# Tábor - Bechyně, so an 043 may follow a 113 and may end a train. An 843 also
 # runs in multiple with a whole 814.0 RegioNova set, ahead of it or behind it
 # and either way round (e.g. Krnov - Opava východ 2026); cross-family, so
 # Najbrt 2 only.
@@ -68,10 +69,11 @@ vehicles:
     role_cs: "přípojný vůz Btn 753"
     row: 1
     head: false
-    tail: false
-    prev: ["843", "043", "943", "943-front"]
+    tail: true                 # behind a 113 the last coach ends the train
+    prev: ["843", "043", "943", "943-front", "113/113"]
     next: ["043", "943", "943-front", "843"]
     couple_liveries: true
+    couple_sibling_liveries: prev
     fields:
       cost: 1323200
       payload: 72

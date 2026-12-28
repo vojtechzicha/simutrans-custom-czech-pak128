@@ -1,0 +1,178 @@
+# Railway stations of the Jihočeský kraj (tools/stoprender/jhc_rail.py, tools/buildingrender/stations_jhc.py), after the list of the Jihočeský timetable
+# session of 28 December 2026 (stations_rail.md, nos. 3, 4, 8-10, 13) and the photographs named in the models. The two shapes that serve many stations
+# (House-BrickTrim, House-HighGable) are in station-rail/bezne-stanice; the platforms of Tábor are VZ-StationsVYS-Rail-BlueButterfly.
+#
+# Buildings in pieces, seen from the street from left to right:
+#   Veselí nad Lužnicí      Left, Middle, Right, Annex
+#   Jindřichův Hradec       Left, Right, Wing
+#   Tábor                   House, Hall, House
+#   Písek                   Left, Right
+#   Volary                  VZ-Stations-House-HighGable-Cream, Volary-Wing with its open end outwards (from the tracks the wing is on the left)
+#
+# Sprites are generated: python tools/gen_stops.py station-rail/jhc-nadrazi [--only SPRITE] [--preview DIR]
+
+group: StationsJHC
+stretch: 1.8
+
+preview_vehicle: {sheet: ../../vehicle-rail/ceske-drahy/814_0/sprites/najbrt2.png, row: 1, yoff: 4}
+
+objects:
+  - id: Building-Veseli-Left
+    sprite: b-veseli-left
+    layouts: 4
+    generate: {building: jhc_veseli_left, stretch: 1.0}
+    name_en: "Veselí nad Lužnicí station building, left end, red brick"
+    name_cs: "Výpravní budova Veselí nad Lužnicí, levý konec, červené cihly"
+    card: {name: "Veselí nad Lužnicí station building", place: "Jihočeský kraj", Part: "Left end"}
+    fields: {type: extension, level: 8, enables_pax: 1, enables_post: 1, intro_year: 1888}
+
+  - id: Building-Veseli-Middle
+    sprite: b-veseli-middle
+    layouts: 4
+    generate: {building: jhc_veseli_middle, stretch: 1.0}
+    name_en: "Veselí nad Lužnicí station building, middle with the street gable"
+    name_cs: "Výpravní budova Veselí nad Lužnicí, střed se štítem do ulice"
+    card: {name: "Veselí nad Lužnicí station building", place: "Jihočeský kraj", Part: "Middle"}
+    fields: {type: extension, level: 8, enables_pax: 1, enables_post: 1, intro_year: 1888}
+
+  - id: Building-Veseli-Right
+    sprite: b-veseli-right
+    layouts: 4
+    generate: {building: jhc_veseli_right, stretch: 1.0}
+    name_en: "Veselí nad Lužnicí station building, right end, red brick"
+    name_cs: "Výpravní budova Veselí nad Lužnicí, pravý konec, červené cihly"
+    card: {name: "Veselí nad Lužnicí station building", place: "Jihočeský kraj", Part: "Right end"}
+    fields: {type: extension, level: 8, enables_pax: 1, enables_post: 1, intro_year: 1888}
+
+  - id: Building-Veseli-Annex
+    sprite: b-veseli-annex
+    layouts: 4
+    generate: {building: jhc_veseli_annex, stretch: 1.0}
+    name_en: "Veselí nad Lužnicí station building, low annex"
+    name_cs: "Výpravní budova Veselí nad Lužnicí, nízká přístavba"
+    card: {name: "Veselí nad Lužnicí station building", place: "Jihočeský kraj", Part: "Wing"}
+    fields: {type: extension, level: 8, enables_pax: 1, enables_post: 1, intro_year: 1888}
+
+  - id: Building-JindrichuvHradec-Left
+    sprite: b-hradec-left
+    layouts: 4
+    generate: {building: jhc_hradec_left, stretch: 1.0}
+    name_en: "Jindřichův Hradec station building, left half, red brick"
+    name_cs: "Výpravní budova Jindřichův Hradec, levá polovina, červené cihly"
+    card: {name: "Jindřichův Hradec station building", place: "Jihočeský kraj", Part: "Left end"}
+    fields: {type: extension, level: 8, enables_pax: 1, enables_post: 1, intro_year: 1888}
+
+  - id: Building-JindrichuvHradec-Right
+    sprite: b-hradec-right
+    layouts: 4
+    generate: {building: jhc_hradec_right, stretch: 1.0}
+    name_en: "Jindřichův Hradec station building, right half with the street gable"
+    name_cs: "Výpravní budova Jindřichův Hradec, pravá polovina se štítem do ulice"
+    card: {name: "Jindřichův Hradec station building", place: "Jihočeský kraj", Part: "Right end"}
+    fields: {type: extension, level: 8, enables_pax: 1, enables_post: 1, intro_year: 1888}
+
+  - id: Building-JindrichuvHradec-Wing
+    sprite: b-hradec-wing
+    layouts: 4
+    generate: {building: jhc_hradec_wing, stretch: 1.0}
+    name_en: "Jindřichův Hradec station building, low red wing"
+    name_cs: "Výpravní budova Jindřichův Hradec, nízké červené křídlo"
+    card: {name: "Jindřichův Hradec station building", place: "Jihočeský kraj", Part: "Wing"}
+    fields: {type: extension, level: 8, enables_pax: 1, enables_post: 1, intro_year: 1888}
+
+  - id: Building-Tabor-House
+    sprite: b-tabor-house
+    layouts: 4
+    generate: {building: jhc_tabor_house, stretch: 1.0}
+    name_en: "Tábor station building, yellow house"
+    name_cs: "Výpravní budova Tábor, žlutý dům"
+    card: {name: "Tábor station building", place: "Jihočeský kraj", Part: "House"}
+    fields: {type: extension, level: 8, enables_pax: 1, enables_post: 1, intro_year: 1871}
+
+  - id: Building-Tabor-Hall
+    sprite: b-tabor-hall
+    layouts: 4
+    generate: {building: jhc_tabor_hall, stretch: 1.0}
+    name_en: "Tábor station building, low hall"
+    name_cs: "Výpravní budova Tábor, nízká hala"
+    card: {name: "Tábor station building", place: "Jihočeský kraj", Part: "Hall"}
+    fields: {type: extension, level: 8, enables_pax: 1, enables_post: 1, intro_year: 1871}
+
+  - id: Building-Pisek-Left
+    sprite: b-pisek-left
+    layouts: 4
+    generate: {building: jhc_pisek_left, stretch: 1.0}
+    name_en: "Písek station building, left half"
+    name_cs: "Výpravní budova Písek, levá polovina"
+    card: {name: "Písek station building", place: "Jihočeský kraj", Part: "Left end"}
+    fields: {type: extension, level: 8, enables_pax: 1, enables_post: 1, intro_year: 1875}
+
+  - id: Building-Pisek-Right
+    sprite: b-pisek-right
+    layouts: 4
+    generate: {building: jhc_pisek_right, stretch: 1.0}
+    name_en: "Písek station building, right half"
+    name_cs: "Výpravní budova Písek, pravá polovina"
+    card: {name: "Písek station building", place: "Jihočeský kraj", Part: "Right end"}
+    fields: {type: extension, level: 8, enables_pax: 1, enables_post: 1, intro_year: 1875}
+
+  - id: Building-Putim
+    sprite: b-putim
+    layouts: 4
+    generate: {building: jhc_putim, stretch: 1.1}
+    name_en: "Putim station building, cream house with red strips"
+    name_cs: "Výpravní budova Putim, krémový dům s červenými pruhy"
+    card: {name: "Putim station building", place: "Jihočeský kraj"}
+    fields: {type: extension, level: 10, enables_pax: 1, enables_post: 1, intro_year: 1875}
+
+  - id: Building-Zahori
+    sprite: b-zahori
+    layouts: 4
+    generate: {building: jhc_zahori, stretch: 1.2}
+    name_en: "Záhoří station building, red brick house, yellow half-timber attic"
+    name_cs: "Výpravní budova Záhoří, červený cihlový dům se žlutým hrázděným podkrovím"
+    card: {name: "Záhoří station building", place: "Jihočeský kraj"}
+    fields: {type: extension, level: 10, enables_pax: 1, enables_post: 1, intro_year: 1889}
+
+  - id: Building-KardasovaRecice
+    sprite: b-recice
+    layouts: 4
+    generate: {building: jhc_recice, stretch: 1.2}
+    name_en: "Kardašova Řečice station building, orange-red brick house, half-timber attic"
+    name_cs: "Výpravní budova Kardašova Řečice, oranžovočervený cihlový dům s hrázděným podkrovím"
+    card: {name: "Kardašova Řečice station building", place: "Jihočeský kraj"}
+    fields: {type: extension, level: 10, enables_pax: 1, enables_post: 1, intro_year: 1888}
+
+  - id: Building-Bozejovice
+    sprite: b-bozejovice
+    layouts: 4
+    generate: {building: jhc_bozejovice, stretch: 1.2}
+    name_en: "Božejovice station building, brown-red brick house, half-timber attic"
+    name_cs: "Výpravní budova Božejovice, hnědočervený cihlový dům s hrázděným podkrovím"
+    card: {name: "Božejovice station building", place: "Jihočeský kraj"}
+    fields: {type: extension, level: 10, enables_pax: 1, enables_post: 1, intro_year: 1889}
+
+  - id: Building-Volary-Wing
+    sprite: b-volary-wing
+    layouts: 4
+    generate: {building: jhc_volary_wing, stretch: 1.1}
+    name_en: "Volary station building, two-storey wing"
+    name_cs: "Výpravní budova Volary, dvoupatrové křídlo"
+    card: {name: "Volary station building", place: "Jihočeský kraj", Part: "Wing"}
+    fields: {type: extension, level: 8, enables_pax: 1, enables_post: 1, intro_year: 1893}
+
+  - id: Rail-Veseli
+    sprite: veseli
+    generate: {model: jhc_veseli}
+    name_en: "Veselí nad Lužnicí platform, red butterfly roof"
+    name_cs: "Nástupiště Veselí nad Lužnicí, červená motýlová střecha"
+    card: {name: "Veselí nad Lužnicí", place: "Jihočeský kraj", Roof: "Canopy"}
+    fields: {level: 8, enables_pax: 1, intro_year: 2015}
+
+  - id: Rail-Veseli-Open
+    sprite: veseli-open
+    generate: {model: jhc_veseli_open}
+    name_en: "Veselí nad Lužnicí platform, uncovered"
+    name_cs: "Nástupiště Veselí nad Lužnicí, nekryté"
+    card: {name: "Veselí nad Lužnicí", place: "Jihočeský kraj", Roof: "No roof"}
+    fields: {level: 6, enables_pax: 1, intro_year: 2015}

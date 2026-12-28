@@ -1198,3 +1198,84 @@ objects:
     name_cs: "Zvýšené nástupiště (světlé žebrované bloky), sytě modrý přístřešek"
     card: {name: "Country platform", Edge: "Ribbed concrete", Roof: "Blue box"}
     fields: {level: 7, enables_pax: 1, intro_year: 2008}
+
+  - id: House-BrickTrim-Ochre
+    sprite: b_trim_ochre
+    layouts: 4
+    generate: {building: jhc_trim_ochre, stretch: 1.2}
+    name_en: "Country station house, ochre with brick trim"
+    name_cs: "Venkovská nádražní budova, okrová s cihlovým zdobením"
+    card: {name: "Country station house", Shape: "Brick trim, porch", Finish: "Ochre"}
+    fields: {type: extension, level: 7, enables_pax: 1, enables_post: 1, intro_year: 1875}
+
+  - id: House-BrickTrim-OchreGable
+    sprite: b_trim_ochre_gable
+    layouts: 4
+    generate: {building: jhc_trim_ochre_gable, stretch: 1.2}
+    name_en: "Country station house, ochre with brick trim and a small gable"
+    name_cs: "Venkovská nádražní budova, okrová s cihlovým zdobením a malým štítem"
+    card: {name: "Country station house", Shape: "Brick trim, porch", Finish: "Ochre, small gable"}
+    fields: {type: extension, level: 7, enables_pax: 1, enables_post: 1, intro_year: 1875}
+
+  - id: House-BrickTrim-Cream
+    sprite: b_trim_cream
+    layouts: 4
+    generate: {building: jhc_trim_cream, stretch: 1.2}
+    name_en: "Country station house, cream with brick trim"
+    name_cs: "Venkovská nádražní budova, krémová s cihlovým zdobením"
+    card: {name: "Country station house", Shape: "Brick trim, porch", Finish: "Cream"}
+    fields: {type: extension, level: 7, enables_pax: 1, enables_post: 1, intro_year: 1875}
+
+  - id: House-HighGable-Cream
+    sprite: b_high_cream
+    layouts: 4
+    generate: {building: jhc_high_cream, stretch: 1.2}
+    name_en: "Country station house, high, broad gable, cream"
+    name_cs: "Venkovská nádražní budova, vysoká se širokým štítem, krémová"
+    card: {name: "Country station house", Shape: "High, broad gable", Finish: "Cream"}
+    fields: {type: extension, level: 7, enables_pax: 1, enables_post: 1, intro_year: 1893}
+
+  - id: House-HighGable-Timber
+    sprite: b_high_timber
+    layouts: 4
+    generate: {building: jhc_high_timber, stretch: 1.2}
+    name_en: "Country station house, high, broad gable, veranda glazed in timber"
+    name_cs: "Venkovská nádražní budova, vysoká se širokým štítem, veranda zasklená v dřevě"
+    card: {name: "Country station house", Shape: "High, broad gable", Finish: "Cream, glazed veranda"}
+    fields: {type: extension, level: 7, enables_pax: 1, enables_post: 1, intro_year: 1893}
+
+  - id: House-HighGable-Ochre
+    sprite: b_high_ochre
+    layouts: 4
+    generate: {building: jhc_high_ochre, stretch: 1.2}
+    name_en: "Country station house, high, broad gable, ochre"
+    name_cs: "Venkovská nádražní budova, vysoká se širokým štítem, okrová"
+    card: {name: "Country station house", Shape: "High, broad gable", Finish: "Ochre"}
+    fields: {type: extension, level: 7, enables_pax: 1, enables_post: 1, intro_year: 1893}
+
+  - id: House-HighGable-Lemon
+    sprite: b_high_lemon
+    layouts: 4
+    generate: {building: jhc_high_lemon, stretch: 1.2}
+    name_en: "Country station house, high, broad gable, lemon-yellow"
+    name_cs: "Venkovská nádražní budova, vysoká se širokým štítem, citronově žlutá"
+    card: {name: "Country station house", Shape: "High, broad gable", Finish: "Lemon-yellow"}
+    fields: {type: extension, level: 7, enables_pax: 1, enables_post: 1, intro_year: 1893}
+
+  - id: House-HighGable-White
+    sprite: b_high_white
+    layouts: 4
+    generate: {building: jhc_high_white, stretch: 1.2}
+    name_en: "Country station house, high, broad gable, white, orange roof"
+    name_cs: "Venkovská nádražní budova, vysoká se širokým štítem, bílá, oranžová střecha"
+    card: {name: "Country station house", Shape: "High, broad gable", Finish: "White, orange roof"}
+    fields: {type: extension, level: 7, enables_pax: 1, enables_post: 1, intro_year: 1897}
+
+  - id: House-HighGable-Pale
+    sprite: b_high_pale
+    layouts: 4
+    generate: {building: jhc_high_pale, stretch: 1.2}
+    name_en: "Country station house, broad clipped gable, pale yellow"
+    name_cs: "Venkovská nádražní budova, široký štít s valbičkou, světle žlutá"
+    card: {name: "Country station house", Shape: "High, broad gable", Finish: "Pale yellow, clipped gable"}
+    fields: {type: extension, level: 7, enables_pax: 1, enables_post: 1, intro_year: 1889}
