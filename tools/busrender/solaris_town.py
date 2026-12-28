@@ -133,7 +133,9 @@ class SVeh(DS.Solaris):
         if F.get("apron") and z < 0.80 and not (DS.HW - 0.46 < a < DS.HW - 0.12):
             return sh(F["apron"], "front")
         if F.get("stripe") and inr(z, 0.80, 1.05):
-            return sh(F["stripe"], "front")
+            s = F["stripe"](p.t) if callable(F["stripe"]) else F["stripe"]
+            if s is not None:
+                return sh(s, "front")
         return super().tex_front(p, dz)
 
     def tex_rear(self, p):
@@ -152,7 +154,20 @@ DS.POLECOL.update({
     "dpmb27": ([(0.15, DS.rgb(0x404246)), (0.75, DS.rgb(0xA4A8AC)), (1.01, DS.rgb(0xF2C800))], DS.rgb(0xF2C800)),
     # DPMP 26Tr: yellow (photos of 323, 325, 328)
     "yellow": ([(0.12, DS.rgb(0x1E1E20)), (1.01, DS.rgb(0xF2C800))], DS.rgb(0x2A2A2C)),
+    # DPMP 28Tr: light grey with long yellow upper ends (Commons, 400 and 403)
+    "dpmp28": ([(0.10, DS.rgb(0x404246)), (0.42, DS.rgb(0xB4B8BC)), (1.01, DS.rgb(0xF2C800))], DS.rgb(0xF2C800)),
 })
+
+
+def dpmp28_band(v, p, u, right):
+    """the red band of the 28Tr, two pixel rows over the white skirt, with slanted ends: from the nose to the front wheel, then from
+    behind it to the tail, broken by the winged emblem in the middle (Commons "Pardubice, Škoda-28Tr-trolebuso, 28.jpeg")"""
+    if not v.Z0 + 0.25 <= p.z < v.Z0 + 0.75:
+        return None
+    a0, mid = v.axles[0], (v.axles[0] + v.axles[1]) / 2 + 0.60
+    if u < 0.55 or a0 + 0.55 <= u < a0 + 1.45 or 0.32 < abs(u - mid) < 0.62:
+        return None
+    return ST.DPMP_RED
 
 
 def dpmb27_black(v, u, z):
@@ -170,6 +185,11 @@ ST.TOWNS.update({
     "dpmb_27tr": dict(ST.TOWNS["dpmb_uw"], cant_zone=dpmb27_black, arch=(ST.DPMB_RED, 0.25), polecol="dpmb27"),
     # DPMP 26Tr: the raised red band and front stripe of dpmp_uw, yellow poles
     "dpmp_26tr": dict(ST.TOWNS["dpmp_uw"], polecol="yellow"),
+    # DPMP 28Tr (Commons: 400, 403, 405, 406): the red row over the windows, the thin red band low on the side, the emblem alone on the
+    # white front, yellow-green displays
+    "dpmp_28tr": dict(body=ST.WHITE, roof=ST.ROOFW, lower=ST.WHITE, cant=ST.DPMP_RED, decal=dpmp28_band, disp=(0xC4, 0xDA, 0x3E), polecol="dpmp28",
+                      front=dict(bumper=ST.WHITE, mask=ST.WHITE, stripe=lambda t: ST.DPMP_RED if abs(t) < 0.50 else None),
+                      rear=dict(bumper=ST.WHITE, panel=ST.WHITE, upper=ST.WHITE)),
     # MDPO 26Tr: the red row under the roof edge, the red lower body up to the
     # wheel-arch tops (photos of 310, 313)
     "mdpo_26tr": dict(ST.TOWNS["mdpo_uw"], cant=ST.MDPO_RED, skirt=(0.70, ST.MDPO_RED)),
@@ -214,6 +234,10 @@ ST.TOWNS.update({
 ST.TOWNS["pmdp_27tr"] = dict(ST.TOWNS["pmdp_26tr"], disp=ST.LEDG)
 ST.TOWNS["pmdp_u4"] = dict(ST.TOWNS["pmdp_u3"], disp=ST.AMBER)
 # 26TrNU: the Urbino IV 12 m with the traction fairing over the front half, the poles behind it, a low box at the rear
+# the Škoda 28Tr on the Urbino 15 III (more_towns.py paints it for Teplice and Ústí): the A/C unit over the cab, the traction fairing, the
+# poles over the tandem; the unit of the Pardubice cars stands up over the front dome
+MODELS["28tr"] = DS.mk(DS.U15, kit=[dict(a=0.30, b=1.45, h=0.20, hw=0.70, kind="fair"), dict(a=2.60, b=8.60, h=0.46, hw=1.04, kind="fair", rf=0.45, rr=0.30)], poles=(9.10, 0.30), polecol="26tr")
+MODELS["28tr_dpmp"] = dict(MODELS["28tr"], kit=[dict(a=0.60, b=2.10, h=0.32, hw=0.66, kind="fair")] + MODELS["28tr"]["kit"][1:])
 MODELS["26trnu"] = DS.mk(DS.U12, face="u4", rear="u4", frieze=DS.FRIEZE12,
                          kit=[dict(a=1.90, b=7.20, h=0.44, hw=1.06, kind="fair", rf=1.10, rr=0.50),
                               dict(a=9.20, b=11.10, h=0.24, hw=0.82, kind="fair")], poles=(7.60, 0.30), polecol="26tr")
@@ -250,6 +274,7 @@ PID = {"u10": ("pa", [(1.60, 3.50), (6.50, 8.30)])}
 FAMILIES = {
     "vehicle-trolleybus/dpmb/26tr": ([8], {"dpmbbilocervena": [("26tr", "dpmb_uw")]}),
     "vehicle-trolleybus/dpmp/26tr": ([8], {"dpmpbilocervena": [("26tr", "dpmp_26tr")]}),
+    "vehicle-trolleybus/dpmp/28tr": ([10], {"dpmpbilocervena": [("28tr_dpmp", "dpmp_28tr")]}),
     "vehicle-trolleybus/mdpo/26tr": ([8], {"mdpobilocervena": [("26tr", "mdpo_26tr"), ("26tr", "mdpo_26tr")]}),
     "vehicle-trolleybus/dpmb/27tr": ([8, 6], {"dpmbbilocervena": [("27tr", "dpmb_27tr")]}),
     "vehicle-trolleybus/dszo/26tr": ([8], {"dszozlutomodra": [("26tr", "dszo_sol")]}),

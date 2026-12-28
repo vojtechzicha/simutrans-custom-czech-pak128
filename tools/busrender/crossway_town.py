@@ -199,6 +199,34 @@ class CsadGreenMetallic(M.Livery):
 M.LIVERIES[CsadGreenMetallic.slug] = CsadGreenMetallic
 
 
+# DP Karlovy Vary (450-459; busportal 20504, January 2025, in the background): blue below, white above, patches of green and turquoise
+# triangles behind the front wheel, before the tail and beside the blue DPKV on the front, blue bumper; the colours of more_towns.py
+KV_BLUE, KV_GREEN, KV_TQ = (0x14, 0x90, 0xEA), (0x3A, 0xA2, 0x68), (0x06, 0xB0, 0xCC)
+
+
+class DpkvBands(TownBands):
+    slug = "t-dpkv"
+    body, roof, ac, bumper = WHITE, WHITE, WHITE, KV_BLUE
+    BANDS = (("skirt", 2, KV_BLUE),)
+    FRONT = {1: KV_BLUE, 3: lambda v: KV_BLUE if abs(v) < 0.40 else WHITE if abs(v) < 0.55 else KV_GREEN if abs(v) < 0.85 else KV_TQ}
+
+    def side(self, bus, x, k, right):
+        r = k - bus.SKIRT
+        for a, w in ((bus.axles[0] + 0.85, 4), (bus.real_len - 1.55, 3)):
+            c = int((x - a) // bus.pw())
+            if x >= a and c < w and r in (1, 2, 3) and abs(c - (w - 1) / 2) <= (r if c % 2 else 4 - r) * 0.5 + 0.1:
+                return KV_GREEN if (c + r) % 2 else KV_TQ
+        return super().side(bus, x, k, right)
+
+
+M.LIVERIES[DpkvBands.slug] = DpkvBands
+
+
+class OCrosswayLECityAmber(O.OCrosswayLECity):
+    """the LE CITY 12M NP with amber displays"""
+    DISP = M.LED
+
+
 class CrosswayLECity12Single(M.CrosswayLECity12):
     """Crossway LE CITY 12M with a single rear door (2-2-1)"""
     DOORS = ((0.32, 1.32, "le"), (5.10, 6.30, "le"), (9.90, 10.65, "le"))
@@ -227,6 +255,7 @@ def body(name):
 # family -> {livery colour: [(body, livery slug), ...] in sprite-row order}
 FAMILIES = {
     "brno/crossway_le_city_12m": {"idsjmk": [("CrosswayLECity12", "t-idsjmk")]},
+    "dpkv/crossway_le_city_12m_np": {"dpkvbilomodra": [("OCrosswayLECityAmber", "t-dpkv")]},
     "dpmb/crossway_le_city_12m": {"dpmbbilocervena": [("CrosswayLECity12NP", "t-dpmb")]},
     "dpmb/crossway_le_city_14_5m": {"dpmbbilocervena": [("CrosswayLECity145", "t-dpmb-145")]},
     "dpmb/crossway_le_line_12m": {"dpmbbilocervena": [("CrosswayLELine", "t-dpmb-line")]},

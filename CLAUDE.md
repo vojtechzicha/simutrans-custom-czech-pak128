@@ -379,7 +379,7 @@ Agency `IDPK` builds `VZ-IDPK-bus.pak` with the kraj's regional buses, all of AR
 
 Agency `IDOK` builds `VZ-IDOK-bus.pak` with the kraj's white buses (orders of the Karlovarský timetable session, 2026-12-28), one paint `karlovarskykraj`: white all over, on every side the kraj's sign (a V of a narrow blue and a taller red wedge with two dark lines of words) and the IDOK sign. The kraj's own since January 2024: `Rosero_First_CNG` (109) and `SOR_ICNG_10_5` (61); DPKV's bigger ones since January 2025: `Crossway_LE_Line_14_5M`, `Crossway_LE_Line_12M` (both with the Iveco face of 2024) and `SOR_ICN_12_3` (by words, no photo seen). `idsjmk.py` lists and builds them, the paint is in `tools/busrender/kvkraj.py`.
 
-The towns are in `more_towns.py`: `DPKarlovyVary` (`vehicle-bus/dpkv/`, blue below, white above, patches of green and turquoise triangles; Urbanway 12M CNG, 18M, 18M CNG, SOR NSG 12), `DPCheb` (white, the red cross with CH), `MHDSokolov` (MAN Lion's City 12C, white with a light blue stripe and the towns' arms) and `MDMarianskeLazne` (Škoda 30Tr, yellow all over).
+The towns are in `more_towns.py`: `DPKarlovyVary` (`vehicle-bus/dpkv/`, blue below, white above, patches of green and turquoise triangles; Urbanway 12M CNG, 18M, 18M CNG, SOR NSG 12 and, from `crossway_town.py`, the Crossway LE CITY 12M NP), `DPCheb` (white, the red cross with CH), `MHDSokolov` (MAN Lion's City 12C, white with a light blue stripe and the towns' arms) and `MDMarianskeLazne` (Škoda 30Tr, yellow all over).
 
 ### Town fleets of the Ústecký kraj and Vysočina (`tools/busrender/more_towns.py`)
 
@@ -388,7 +388,7 @@ Made on 2026-12-28 after the lists of the Ústecký and Vysočina timetable sess
 - `MDTeplice` (`mdt`, yellow over blue: 30Tr, 32Tr, 33Tr, 28Tr), `DPUsti` (`dpmul`, white over red), `DPChomutov` (`dpchj`, white with a light blue band under a grey stripe), `DPJihlava` (`dpmj`, cream with a red band over a grey skirt), `MHDTrebic`, `MHDHavlickuvBrod`, `MHDZdar`.
 - The second half of the lists came the same day: `DPDecin` (`dpdc`, white with the red town arms), `MHDLitomerice` (white with a sandy skyline), Teplice's Citywide and NovoCiti, the DÚK SOR NS 18 and Urbino 15 LE, and the single buses of Vysočina in `VZ-VDV` and `VZ-MHDZdar`. Their bodies come from the other modules (`model(cls, livery)`), so `body` may also be a function returning the rows.
 - Trolleybuses with a traction battery are objects of their own (`27Tr_battery`, `32Tr_battery`, `TNS_12_battery`, `engine_type: battery`) where the town also has cars that need the wire. The Ústí `27Tr` is the Urbino III body, `27Tr_battery` the Urbino IV one.
-- The 28Tr is drawn on the Urbino 15 III body (`28tr`); the DPMP 28Tr is still TommPa9's sheet.
+- The 28Tr is drawn on the Urbino 15 III body (`28tr`); since the same day the DPMP 28Tr too (`solaris_town.py`, the owner's yes to one drawing per type).
 - **Not seen on a photo**: the SOR NSG 12 / 18 of Chomutov (front assumed), the DÚK SOR NS 18, the NovoCiti of Litoměřice, the Lion's Coach, the older buses of Žďár; most rears. The Ústí Urbino 18, the Chomutov Urbanways and the Citelis of Havlíčkův Brod were seen only under adverts and wear the town's paint. **Still without an object**: Děčín's green Lion's City 12E / 18E (no photo), its Conecto LF G, the Lion's Intercity 12 and the Volvo 9700 (no body).
 
 ### Královéhradecký kraj (`vehicle-bus/iredo/`, `vehicle-bus/mhd-<town>/`)

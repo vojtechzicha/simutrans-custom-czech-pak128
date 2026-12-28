@@ -5,7 +5,7 @@ type: "28Tr"
 image_offset: [0, 0]
 # Windows light up at night only while passengers are aboard.
 windows_lit_when_loaded: true
-copyright: TommPa9
+copyright: vojtechzicha
 
 display:
   agency_en: "DPMP"
@@ -16,9 +16,9 @@ display:
 # Škoda 28Tr Solaris, 14.6 m three-axle trolleybus (Solaris Urbino 15 body),
 # built for Pardubice from 2008. DPMP still runs the last of them (404 and
 # 406-409 in early 2026; 400 and 401 went to Szeged). 43 seated / 92
-# standing, Škoda 33ML 3550 K/4 240 kW, 65 km/h. Sprite: TommPa9's Solaris
-# Trollino 15 AC (same 3-axle Urbino 15 body, from the DPO set), repainted to
-# the DPMP white-red (NRP) scheme.
+# standing, Škoda 33ML 3550 K/4 240 kW, 65 km/h. Sprite: original box-model render (vojtechzicha) of
+# tools/busrender/solaris_town.py on the Urbino 15 III, the body of the 28Tr of Teplice and Ústí (until
+# 28 December 2026 TommPa9's Trollino 15 AC repainted).
 
 vehicles:
   - id: "28Tr"

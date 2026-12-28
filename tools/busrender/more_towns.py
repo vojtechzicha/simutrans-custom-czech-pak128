@@ -431,10 +431,7 @@ EBN8 = ST.mk(H.EBN95, real_len=8.0, axles=[2.20, 5.90], doors=[(0.30, 1.40), (3.
              pods=[(1.20, 3.00, 0.28, 0.95, ST.FAIR), (5.20, 7.20, 0.28, 0.95, ST.FAIR)])
 
 # ---------------------------------------------------------------------- bodies the two modules lack
-# the Škoda 28Tr on the Urbino 15 III (photos above): the A/C unit over the cab, the traction fairing, the poles over the tandem
-SO.MODELS["28tr"] = DS.mk(DS.U15, kit=[dict(a=0.30, b=1.45, h=0.20, hw=0.70, kind="fair"),
-                                       dict(a=2.60, b=8.60, h=0.46, hw=1.04, kind="fair", rf=0.45, rr=0.30)],
-                          poles=(9.10, 0.30), polecol="26tr")
+# the Škoda 28Tr itself is MODELS["28tr"] of solaris_town.py
 SO.MODELS["u15le"] = DS.mk(DS.MODELS["u15"], doors=[(0.30, 1.20), (5.25, 6.55)], single=[0])
 # the A/C unit of the Ústí cars stands up over the front dome (photos of 412, 612, 202)
 UL_AC = dict(a=0.80, b=2.40, h=0.42, hw=0.72, kind="fair")
