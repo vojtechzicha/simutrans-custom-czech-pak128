@@ -6,6 +6,17 @@
 #   Frýdek-Místek   Low, Pavilion, Middle, Pavilion, Low
 #   Opava východ    LowLeft, SideLeft, Main (1-2x), SideRight, LowRight
 #   Ostrava střed   Wing, House, Wing
+#   Ostrava-Vítkovice  Hall, Wing (1-2x)
+#   Český Těšín     Pavilion, Low (1-3x), Pavilion
+#   Suchdol n. O.   Block, Hall, House
+#   Bohumín         Pavilion, Wing, Front, Wing, Pavilion
+#   Karviná hl.n.   Wing, Hall
+#   Studénka        Wing, Middle, Wing
+#   Bruntál         Wing, Middle, Wing
+#   Ostrava hl.n.   Hall, Office (the office's side is assumed)
+#   Havířov         Wing (1-2x), Hall
+#   Krnov           Tall, Low (1-2x)
+# Mošnov is one closed hall over both tracks: build the second track on the first one's far side (west or north).
 #
 # Sprites are generated: python tools/gen_stops.py station-rail/msk-nadrazi
 #                        [--only SPRITE] [--preview DIR]
@@ -188,3 +199,331 @@ objects:
     name_cs: "Výpravní budova Ostrava střed, křídlo"
     card: {name: "Ostrava střed station building", place: "Moravskoslezský kraj", Part: "Wing"}
     fields: {type: extension, level: 8, enables_pax: 1, enables_post: 1, intro_year: 1900}
+
+  - id: Rail-OstravaVitkovice
+    sprite: vitkovice
+    generate: {model: msk_vitkovice}
+    name_en: "Ostrava-Vítkovice platform, dark folded roof on turquoise posts"
+    name_cs: "Nástupiště Ostrava-Vítkovice, tmavá lomená střecha na tyrkysových sloupcích"
+    card: {name: "Ostrava-Vítkovice", place: "Moravskoslezský kraj", Roof: "Canopy"}
+    fields: {level: 8, enables_pax: 1, intro_year: 1967}
+
+  - id: Rail-OstravaVitkovice-Open
+    sprite: vitkovice-open
+    generate: {model: msk_vitkovice_open}
+    name_en: "Ostrava-Vítkovice platform, uncovered"
+    name_cs: "Nástupiště Ostrava-Vítkovice, nekryté"
+    card: {name: "Ostrava-Vítkovice", place: "Moravskoslezský kraj", Roof: "No roof"}
+    fields: {level: 6, enables_pax: 1, intro_year: 1967}
+
+  - id: Rail-SuchdolNadOdrou
+    sprite: suchdol
+    generate: {model: msk_suchdol}
+    name_en: "Suchdol nad Odrou platform, grey butterfly roof"
+    name_cs: "Nástupiště Suchdol nad Odrou, šedá motýlková střecha"
+    card: {name: "Suchdol nad Odrou", place: "Moravskoslezský kraj", Roof: "Canopy"}
+    fields: {level: 8, enables_pax: 1, intro_year: 1960}
+
+  - id: Rail-SuchdolNadOdrou-Open
+    sprite: suchdol-open
+    generate: {model: msk_suchdol_open}
+    name_en: "Suchdol nad Odrou platform, uncovered"
+    name_cs: "Nástupiště Suchdol nad Odrou, nekryté"
+    card: {name: "Suchdol nad Odrou", place: "Moravskoslezský kraj", Roof: "No roof"}
+    fields: {level: 6, enables_pax: 1, intro_year: 1960}
+
+  - id: Rail-Bohumin
+    sprite: bohumin
+    generate: {model: msk_bohumin}
+    name_en: "Bohumín platform, grey gabled roof on green iron posts"
+    name_cs: "Nástupiště Bohumín, šedá sedlová střecha na zelených litinových sloupech"
+    card: {name: "Bohumín", place: "Moravskoslezský kraj", Roof: "Canopy"}
+    fields: {level: 8, enables_pax: 1, intro_year: 1904}
+
+  - id: Rail-Bohumin-Stairs
+    sprite: bohumin-stairs
+    generate: {model: msk_bohumin_stairs}
+    name_en: "Bohumín platform, roof with the stairs to the subway"
+    name_cs: "Nástupiště Bohumín, střecha se schody do podchodu"
+    card: {name: "Bohumín", place: "Moravskoslezský kraj", Roof: "Canopy with stairs"}
+    fields: {level: 8, enables_pax: 1, intro_year: 1904}
+
+  - id: Rail-Bohumin-Open
+    sprite: bohumin-open
+    generate: {model: msk_bohumin_open}
+    name_en: "Bohumín platform, uncovered"
+    name_cs: "Nástupiště Bohumín, nekryté"
+    card: {name: "Bohumín", place: "Moravskoslezský kraj", Roof: "No roof"}
+    fields: {level: 6, enables_pax: 1, intro_year: 1904}
+
+  - id: Rail-Studenka
+    sprite: studenka
+    generate: {model: msk_studenka}
+    name_en: "Studénka platform, ribbed grey roof on dark posts"
+    name_cs: "Nástupiště Studénka, žebrovaná šedá střecha na tmavých sloupcích"
+    card: {name: "Studénka", place: "Moravskoslezský kraj", Roof: "Canopy"}
+    fields: {level: 8, enables_pax: 1, intro_year: 2000}
+
+  - id: Rail-Studenka-Open
+    sprite: studenka-open
+    generate: {model: msk_studenka_open}
+    name_en: "Studénka platform, uncovered"
+    name_cs: "Nástupiště Studénka, nekryté"
+    card: {name: "Studénka", place: "Moravskoslezský kraj", Roof: "No roof"}
+    fields: {level: 6, enables_pax: 1, intro_year: 2000}
+
+  - id: Rail-OstravaHlavni
+    sprite: ostrava
+    generate: {model: msk_ostrava}
+    name_en: "Ostrava hl.n. platform, rust-brown roof in blue steel frames"
+    name_cs: "Nástupiště Ostrava hl.n., rezavě hnědá střecha v modrých ocelových rámech"
+    card: {name: "Ostrava hl.n.", place: "Moravskoslezský kraj", Roof: "Canopy"}
+    fields: {level: 8, enables_pax: 1, intro_year: 1974}
+
+  - id: Rail-OstravaHlavni-Open
+    sprite: ostrava-open
+    generate: {model: msk_ostrava_open}
+    name_en: "Ostrava hl.n. platform, uncovered"
+    name_cs: "Nástupiště Ostrava hl.n., nekryté"
+    card: {name: "Ostrava hl.n.", place: "Moravskoslezský kraj", Roof: "No roof"}
+    fields: {level: 6, enables_pax: 1, intro_year: 1974}
+
+  - id: Rail-Havirov
+    sprite: havirov-rail
+    generate: {model: msk_havirov_rail}
+    name_en: "Havířov platform, thin white roof"
+    name_cs: "Nástupiště Havířov, tenká bílá střecha"
+    card: {name: "Havířov", place: "Moravskoslezský kraj", Roof: "Canopy"}
+    fields: {level: 8, enables_pax: 1, intro_year: 2021}
+
+  - id: Rail-Havirov-Open
+    sprite: havirov-rail-open
+    generate: {model: msk_havirov_rail_open}
+    name_en: "Havířov platform, uncovered"
+    name_cs: "Nástupiště Havířov, nekryté"
+    card: {name: "Havířov", place: "Moravskoslezský kraj", Roof: "No roof"}
+    fields: {level: 6, enables_pax: 1, intro_year: 2021}
+
+  - id: Rail-Mosnov
+    sprite: mosnov
+    generate: {model: msk_mosnov}
+    name_en: "Mošnov, Ostrava Airport platform, glazed train hall"
+    name_cs: "Nástupiště Mošnov, Ostrava Airport, prosklená hala"
+    card: {name: "Mošnov, Ostrava Airport", place: "Moravskoslezský kraj", Roof: "Hall"}
+    fields: {level: 10, enables_pax: 1, intro_year: 2015}
+
+  - id: Building-OstravaVitkovice-Hall
+    sprite: b-vitkovice-hall
+    layouts: 4
+    generate: {building: msk_vitkovice_hall, stretch: 1.2}
+    name_en: "Ostrava-Vítkovice station building, the glass hall on V supports"
+    name_cs: "Výpravní budova Ostrava-Vítkovice, skleněná hala na podpěrách tvaru V"
+    card: {name: "Ostrava-Vítkovice station building", place: "Moravskoslezský kraj", Part: "Glass hall"}
+    fields: {type: extension, level: 8, enables_pax: 1, enables_post: 1, intro_year: 1967}
+
+  - id: Building-OstravaVitkovice-Wing
+    sprite: b-vitkovice-wing
+    layouts: 4
+    generate: {building: msk_vitkovice_wing, stretch: 1.4}
+    name_en: "Ostrava-Vítkovice station building, office wing"
+    name_cs: "Výpravní budova Ostrava-Vítkovice, kancelářské křídlo"
+    card: {name: "Ostrava-Vítkovice station building", place: "Moravskoslezský kraj", Part: "Office wing"}
+    fields: {type: extension, level: 8, enables_pax: 1, enables_post: 1, intro_year: 1967}
+
+  - id: Building-CeskyTesin-Pavilion
+    sprite: b-tesin-pavilion
+    layouts: 4
+    generate: {building: msk_tesin_pavilion, stretch: 1.2}
+    name_en: "Český Těšín station building, brick pavilion"
+    name_cs: "Výpravní budova Český Těšín, cihlový pavilon"
+    card: {name: "Český Těšín station building", place: "Moravskoslezský kraj", Part: "Pavilion"}
+    fields: {type: extension, level: 8, enables_pax: 1, enables_post: 1, intro_year: 1889}
+
+  - id: Building-CeskyTesin-Low
+    sprite: b-tesin-low
+    layouts: 4
+    generate: {building: msk_tesin_low, stretch: 1.4}
+    name_en: "Český Těšín station building, low brick wing"
+    name_cs: "Výpravní budova Český Těšín, nízké cihlové křídlo"
+    card: {name: "Český Těšín station building", place: "Moravskoslezský kraj", Part: "Low wing"}
+    fields: {type: extension, level: 8, enables_pax: 1, enables_post: 1, intro_year: 1889}
+
+  - id: Building-SuchdolNadOdrou-Block
+    sprite: b-suchdol-block
+    layouts: 4
+    generate: {building: msk_suchdol_block, stretch: 1.2}
+    name_en: "Suchdol nad Odrou station building, yellow brick block with a railing on the roof"
+    name_cs: "Výpravní budova Suchdol nad Odrou, blok ze žlutých cihel se zábradlím na střeše"
+    card: {name: "Suchdol nad Odrou station building", place: "Moravskoslezský kraj", Part: "Main block"}
+    fields: {type: extension, level: 8, enables_pax: 1, enables_post: 1, intro_year: 1890}
+
+  - id: Building-SuchdolNadOdrou-Hall
+    sprite: b-suchdol-hall
+    layouts: 4
+    generate: {building: msk_suchdol_hall, stretch: 1.4}
+    name_en: "Suchdol nad Odrou station building, low hall with the veranda"
+    name_cs: "Výpravní budova Suchdol nad Odrou, nízká hala s verandou"
+    card: {name: "Suchdol nad Odrou station building", place: "Moravskoslezský kraj", Part: "Hall"}
+    fields: {type: extension, level: 8, enables_pax: 1, enables_post: 1, intro_year: 1890}
+
+  - id: Building-SuchdolNadOdrou-House
+    sprite: b-suchdol-house
+    layouts: 4
+    generate: {building: msk_suchdol_house, stretch: 1.2}
+    name_en: "Suchdol nad Odrou station building, red brick house"
+    name_cs: "Výpravní budova Suchdol nad Odrou, dům z červených cihel"
+    card: {name: "Suchdol nad Odrou station building", place: "Moravskoslezský kraj", Part: "House"}
+    fields: {type: extension, level: 8, enables_pax: 1, enables_post: 1, intro_year: 1890}
+
+  - id: Building-Bohumin-Front
+    sprite: b-bohumin-front
+    layouts: 4
+    generate: {building: msk_bohumin_front, stretch: 1.2}
+    name_en: "Bohumín station building, middle with the stepped gable"
+    name_cs: "Výpravní budova Bohumín, střed se stupňovitým štítem"
+    card: {name: "Bohumín station building", place: "Moravskoslezský kraj", Part: "Middle"}
+    fields: {type: extension, level: 8, enables_pax: 1, enables_post: 1, intro_year: 1904}
+
+  - id: Building-Bohumin-Wing
+    sprite: b-bohumin-wing
+    layouts: 4
+    generate: {building: msk_bohumin_wing, stretch: 1.4}
+    name_en: "Bohumín station building, low wing"
+    name_cs: "Výpravní budova Bohumín, nízké křídlo"
+    card: {name: "Bohumín station building", place: "Moravskoslezský kraj", Part: "Low wing"}
+    fields: {type: extension, level: 8, enables_pax: 1, enables_post: 1, intro_year: 1904}
+
+  - id: Building-Bohumin-Pavilion
+    sprite: b-bohumin-pavilion
+    layouts: 4
+    generate: {building: msk_bohumin_pavilion, stretch: 1.4}
+    name_en: "Bohumín station building, pavilion"
+    name_cs: "Výpravní budova Bohumín, pavilon"
+    card: {name: "Bohumín station building", place: "Moravskoslezský kraj", Part: "Pavilion"}
+    fields: {type: extension, level: 8, enables_pax: 1, enables_post: 1, intro_year: 1904}
+
+  - id: Building-KarvinaHlavni-Wing
+    sprite: b-karvina-wing
+    layouts: 4
+    generate: {building: msk_karvina_wing, stretch: 1.4}
+    name_en: "Karviná hl.n. station building, wing with the relief of miners"
+    name_cs: "Výpravní budova Karviná hl.n., křídlo s reliéfem horníků"
+    card: {name: "Karviná hl.n. station building", place: "Moravskoslezský kraj", Part: "Wing"}
+    fields: {type: extension, level: 8, enables_pax: 1, enables_post: 1, intro_year: 1965}
+
+  - id: Building-KarvinaHlavni-Hall
+    sprite: b-karvina-hall
+    layouts: 4
+    generate: {building: msk_karvina_hall, stretch: 1.2}
+    name_en: "Karviná hl.n. station building, hall with the clock"
+    name_cs: "Výpravní budova Karviná hl.n., hala s hodinami"
+    card: {name: "Karviná hl.n. station building", place: "Moravskoslezský kraj", Part: "Hall"}
+    fields: {type: extension, level: 8, enables_pax: 1, enables_post: 1, intro_year: 1965}
+
+  - id: Building-Studenka-Middle
+    sprite: b-studenka-middle
+    layouts: 4
+    generate: {building: msk_studenka_middle, stretch: 1.2}
+    name_en: "Studénka station building, glass middle with the clock"
+    name_cs: "Výpravní budova Studénka, skleněný střed s hodinami"
+    card: {name: "Studénka station building", place: "Moravskoslezský kraj", Part: "Middle"}
+    fields: {type: extension, level: 8, enables_pax: 1, enables_post: 1, intro_year: 2000}
+
+  - id: Building-Studenka-Wing
+    sprite: b-studenka-wing
+    layouts: 4
+    generate: {building: msk_studenka_wing, stretch: 1.4}
+    name_en: "Studénka station building, yellow wing"
+    name_cs: "Výpravní budova Studénka, žluté křídlo"
+    card: {name: "Studénka station building", place: "Moravskoslezský kraj", Part: "Wing"}
+    fields: {type: extension, level: 8, enables_pax: 1, enables_post: 1, intro_year: 1900}
+
+  - id: Building-Bruntal-Middle
+    sprite: b-bruntal-middle
+    layouts: 4
+    generate: {building: msk_bruntal_middle, stretch: 1.2}
+    name_en: "Bruntál station building, middle with the curved gable"
+    name_cs: "Výpravní budova Bruntál, střed s obloukovým štítem"
+    card: {name: "Bruntál station building", place: "Moravskoslezský kraj", Part: "Middle"}
+    fields: {type: extension, level: 8, enables_pax: 1, enables_post: 1, intro_year: 1900}
+
+  - id: Building-Bruntal-Wing
+    sprite: b-bruntal-wing
+    layouts: 4
+    generate: {building: msk_bruntal_wing, stretch: 1.4}
+    name_en: "Bruntál station building, wing"
+    name_cs: "Výpravní budova Bruntál, křídlo"
+    card: {name: "Bruntál station building", place: "Moravskoslezský kraj", Part: "Wing"}
+    fields: {type: extension, level: 8, enables_pax: 1, enables_post: 1, intro_year: 1900}
+
+  - id: Building-OstravaHlavni-Hall
+    sprite: b-ostrava-hall
+    layouts: 4
+    generate: {building: msk_ostrava_hall, stretch: 1.2}
+    name_en: "Ostrava hl.n. station building, silver hall in a blue frame"
+    name_cs: "Výpravní budova Ostrava hl.n., stříbrná hala v modrém rámu"
+    card: {name: "Ostrava hl.n. station building", place: "Moravskoslezský kraj", Part: "Hall"}
+    fields: {type: extension, level: 8, enables_pax: 1, enables_post: 1, intro_year: 1974}
+
+  - id: Building-OstravaHlavni-Office
+    sprite: b-ostrava-office
+    layouts: 4
+    generate: {building: msk_ostrava_office, stretch: 1.2}
+    name_en: "Ostrava hl.n. station building, office wing"
+    name_cs: "Výpravní budova Ostrava hl.n., kancelářské křídlo"
+    card: {name: "Ostrava hl.n. station building", place: "Moravskoslezský kraj", Part: "Office wing"}
+    fields: {type: extension, level: 8, enables_pax: 1, enables_post: 1, intro_year: 1974}
+
+  - id: Building-Havirov-Wing
+    sprite: b-havirov-wing
+    layouts: 4
+    generate: {building: msk_havirov_wing, stretch: 1.4}
+    name_en: "Havířov station building, new office wing"
+    name_cs: "Výpravní budova Havířov, nové kancelářské křídlo"
+    card: {name: "Havířov station building", place: "Moravskoslezský kraj", Part: "Office wing"}
+    fields: {type: extension, level: 8, enables_pax: 1, enables_post: 1, intro_year: 2021}
+
+  - id: Building-Havirov-Hall
+    sprite: b-havirov-hall
+    layouts: 4
+    generate: {building: msk_havirov_hall, stretch: 1.2}
+    name_en: "Havířov station building, stone hall"
+    name_cs: "Výpravní budova Havířov, kamenná hala"
+    card: {name: "Havířov station building", place: "Moravskoslezský kraj", Part: "Hall"}
+    fields: {type: extension, level: 8, enables_pax: 1, enables_post: 1, intro_year: 1969}
+
+  - id: Building-OpavaZapad
+    sprite: b-opava-zapad
+    layouts: 4
+    generate: {building: msk_opava_zapad, stretch: 1.4}
+    name_en: "Opava západ station building"
+    name_cs: "Výpravní budova Opava západ"
+    card: {name: "Opava západ station building", place: "Moravskoslezský kraj"}
+    fields: {type: extension, level: 8, enables_pax: 1, enables_post: 1, intro_year: 1900}
+
+  - id: Building-NovyJicinMesto
+    sprite: b-novy-jicin
+    layouts: 4
+    generate: {building: msk_novy_jicin, stretch: 1.4}
+    name_en: "Nový Jičín město station building"
+    name_cs: "Výpravní budova Nový Jičín město"
+    card: {name: "Nový Jičín město station building", place: "Moravskoslezský kraj"}
+    fields: {type: extension, level: 8, enables_pax: 1, enables_post: 1, intro_year: 1900}
+
+  - id: Building-Krnov-Tall
+    sprite: b-krnov-tall
+    layouts: 4
+    generate: {building: msk_krnov_tall, stretch: 1.4}
+    name_en: "Krnov station building, part with the upper floor"
+    name_cs: "Výpravní budova Krnov, část s patrem"
+    card: {name: "Krnov station building", place: "Moravskoslezský kraj", Part: "Main part"}
+    fields: {type: extension, level: 8, enables_pax: 1, enables_post: 1, intro_year: 1965}
+
+  - id: Building-Krnov-Low
+    sprite: b-krnov-low
+    layouts: 4
+    generate: {building: msk_krnov_low, stretch: 1.4}
+    name_en: "Krnov station building, low wing"
+    name_cs: "Výpravní budova Krnov, nízké křídlo"
+    card: {name: "Krnov station building", place: "Moravskoslezský kraj", Part: "Low wing"}
+    fields: {type: extension, level: 8, enables_pax: 1, enables_post: 1, intro_year: 1965}

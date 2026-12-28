@@ -1,7 +1,9 @@
 # English -> Czech for the card names, switches and values of cards.tsv and of the `card:` entries.
 # These words share the game's one text table: never add a word the game already uses for
 # something else (None, Post, Goods, General, Origin, …).
+1 and 2	1 a 2
 1950s	50. léta
+4 and 5	4 a 5
 AMT maglev track	Trať maglevu AMT
 Access ramp	Nájezdová rampa
 Adršpach	Adršpach
@@ -48,6 +50,8 @@ Black, red frame	Černý, červený rám
 Block post (hradlo)	Hradlo
 Blue steel	Modrý ocelový
 Boards	Návěstní tabule
+Bohumín	Bohumín
+Bohumín station building	Výpravní budova Bohumín
 Boskovice	Boskovice
 Both sides	Obě strany
 Bracket masts	Konzolové stožáry
@@ -60,6 +64,8 @@ Brno hl.n.	Brno hl.n.
 Brno-Královo Pole	Brno-Královo Pole
 Brno-Židenice	Brno-Židenice
 Broumov	Broumov
+Bruntál bus terminal	Terminál Bruntál
+Bruntál station building	Výpravní budova Bruntál
 Bulk cargo dock	Přístav na sypké materiály
 Bulk goods bunker	Zásobník sypkých hmot
 Bulk goods store	Sklad sypkých hmot
@@ -92,6 +98,7 @@ Canopy 5	Střecha 5
 Canopy 6	Střecha 6
 Canopy 7	Střecha 7
 Canopy 8	Střecha 8
+Canopy with stairs	Přístřešek se schody
 Car garage	Garáže
 Car yard	Odstavná plocha aut
 Catenary on lattice masts	Trakční vedení na příhradových stožárech
@@ -240,7 +247,9 @@ Hairpin stop post	Vlásenkový označník
 Hall	Hala
 Hall with the clock tower	Hala s hodinovou věží
 Hanušovice	Hanušovice
+Havířov	Havířov
 Havířov bus terminal	Terminál Havířov
+Havířov station building	Výpravní budova Havířov
 Heřmanův Městec bus terminal	Autobusový terminál Heřmanův Městec
 High	Vysoká
 High-speed catenary	Vysokorychlostní trakční vedení
@@ -276,6 +285,7 @@ Industrial siding in the road 30 km/h	Železniční vlečka ve vozovce 30 km/h
 Inner hall	Vnitřek haly
 International mail terminal	Mezinárodní poštovní terminál
 Island	Ostrůvek
+Jablunkov bus terminal	Terminál Jablunkov
 Jaroměř	Jaroměř
 Jaroměř bus terminal	Autobusový terminál Jaroměř
 Jičín	Jičín
@@ -284,6 +294,8 @@ K Barrandovu	K Barrandovu
 Karlštejn	Karlštejn
 Karolinka	Karolinka
 Karviná city stop	Městská zastávka Karviná
+Karviná hl.n. bus station	Autobusové nádraží Karviná hl.n.
+Karviná hl.n. station building	Výpravní budova Karviná hl.n.
 Kerbside loading bay	Nakládání u chodníku
 Kerbside parking	Parkování u chodníku
 Klatovy	Klatovy
@@ -293,7 +305,10 @@ Kolovec stop, plain	Kolovec bez berana
 Kolovec stop, updated	Inovovaný kolovec, nový IS
 Kolín	Kolín
 Kolín bus station	Autobusové nádraží Kolín
+Kopřivnice and Třinec bus stations	Autobusové nádraží Kopřivnice a Třinec
 Kralupy nad Vltavou	Kralupy nad Vltavou
+Krnov bus station	Autobusové nádraží Krnov
+Krnov station building	Výpravní budova Krnov
 Kroměříž	Kroměříž
 Kroměříž bus station	Autobusové nádraží Kroměříž
 Kutná Hora hl.n.	Kutná Hora hl.n.
@@ -452,6 +467,7 @@ Motorway 130 km/h	Dálnice 130 km/h
 Motorway 200 km/h	Dálnice 200 km/h
 Motorway end	Konec dálnice
 Motorway start	Začátek dálnice
+Mošnov, Ostrava Airport	Mošnov, Ostrava Airport
 Mělník bus station	Autobusové nádraží Mělník
 Mělník bus station building	Budova autobusového nádraží Mělník
 Na Knížecí	Na Knížecí
@@ -483,6 +499,8 @@ No roof	Bez střechy
 No street signs	Bez směrových tabulí
 Nová Paka bus terminal	Autobusový terminál Nová Paka
 Nový Bydžov	Nový Bydžov
+Nový Jičín bus station	Autobusové nádraží Nový Jičín
+Nový Jičín město station building	Výpravní budova Nový Jičín město
 Nymburk hl.n.	Nymburk hl.n.
 Náchod	Náchod
 Nádraží Veleslavín	Nádraží Veleslavín
@@ -490,6 +508,7 @@ ODIS bus stop	Autobusová zastávka ODIS
 ODIS city stop	Městská zastávka ODIS
 Ochre	Okrová
 Ochre and white	Okrová a bílá
+Office wing	Kancelářské křídlo
 Old	Staré
 Old asphalt	Starý asfalt
 Old brown brick	Staré hnědé cihly
@@ -517,17 +536,25 @@ One-way taxiway	Jednosměrná pojezdová dráha
 Opatov	Opatov
 Opava východ	Opava východ
 Opava východ station building	Výpravní budova Opava východ
+Opava západ station building	Výpravní budova Opava západ
 Open plastered	Otevřený omítnutý
 Open platform	Volné nástupiště
 Open shelter	Otevřený přístřešek
 Orange block	Oranžový blok
 Orange tiled ground	Oranžová dlažba
 Ornamental cast-iron stop	Označník s ozdobným litinovým rámem
+Ostrava hl.n.	Ostrava hl.n.
+Ostrava hl.n. forecourt	Přednádraží Ostrava hl.n.
+Ostrava hl.n. station building	Výpravní budova Ostrava hl.n.
 Ostrava střed station building	Výpravní budova Ostrava střed
 Ostrava tram stop	Tramvajová zastávka Ostrava
 Ostrava tram stop, plain	Tramvajová zastávka Ostrava, prostá
+Ostrava ÚAN bus station	Autobusové nádraží Ostrava ÚAN
+Ostrava-Hranečník bus terminal	Terminál Ostrava-Hranečník
 Ostrava-Svinov bus terminal	Terminál Ostrava-Svinov
 Ostrava-Svinov station building	Výpravní budova Ostrava-Svinov
+Ostrava-Vítkovice	Ostrava-Vítkovice
+Ostrava-Vítkovice station building	Výpravní budova Ostrava-Vítkovice
 Ostroměř	Ostroměř
 Otrokovice	Otrokovice
 Otrokovice station terminal	Terminál Otrokovice, železniční stanice
@@ -658,6 +685,7 @@ Rubber panels	Pryžové panely
 Rudoltice v Čechách	Rudoltice v Čechách
 Runway markings and lights	Značení a světla dráhy
 Rychnov nad Kněžnou	Rychnov nad Kněžnou
+Rýmařov bus terminal	Terminál Rýmařov
 SNFOS arrow tower	Věž SNFOS se šipkou
 SNFOS curved glass roof	Oblá skleněná střecha SNFOS
 SNFOS flat glass roof	Plochá skleněná střecha SNFOS
@@ -747,7 +775,11 @@ Street lamp Schréder Safir	Lampa Schréder Safir
 Street lamp Schréder Sidonia	Lampa Schréder Sidonia
 Street lamp with a red mast	Lampa s červeným stožárem
 Stránská skála	Stránská skála
+Studénka	Studénka
+Studénka station building	Výpravní budova Studénka
 Style	Provedení
+Suchdol nad Odrou	Suchdol nad Odrou
+Suchdol nad Odrou station building	Výpravní budova Suchdol nad Odrou
 Surface	Povrch
 Suspended monorail	Visutá dráha
 Suspended monorail stop	Zastávka visuté dráhy
@@ -909,6 +941,8 @@ Zábřeh na Moravě	Zábřeh na Moravě
 Česká Třebová town stop	Zastávka MHD Česká Třebová
 Česká Třebová, Terminál Jana Pernera	Česká Třebová, Terminál Jana Pernera
 Český Brod	Český Brod
+Český Těšín bus terminal	Terminál Český Těšín
+Český Těšín station building	Výpravní budova Český Těšín
 Čáslav station building	Nádražní budova Čáslav
 Říčany	Říčany
 Štěpánov	Štěpánov

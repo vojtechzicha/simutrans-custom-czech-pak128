@@ -55,3 +55,219 @@ objects:
     name_cs: "Terminál Ostrava-Svinov, dlouhá skleněná střecha, vpravo"
     card: {name: "Ostrava-Svinov bus terminal", place: "Moravskoslezský kraj", Side: "Right side", section: "Bus stations"}
     fields: {level: 6, enables_pax: 1, intro_year: 2006}
+
+  - id: Bus-Bruntal-L
+    sprite: bruntal-l
+    layouts: 8
+    generate: {model: msk_bruntal, side: L}
+    name_en: "Bruntál bus terminal, silver roof like a boat, left side"
+    name_cs: "Terminál Bruntál, stříbrná střecha jako loď, vlevo"
+    card: {name: "Bruntál bus terminal", place: "Moravskoslezský kraj", Side: "Left side", section: "Bus stations"}
+    fields: {level: 6, enables_pax: 1, intro_year: 2015}
+
+  - id: Bus-Bruntal-P
+    sprite: bruntal-p
+    layouts: 8
+    generate: {model: msk_bruntal, side: P}
+    name_en: "Bruntál bus terminal, silver roof like a boat, right side"
+    name_cs: "Terminál Bruntál, stříbrná střecha jako loď, vpravo"
+    card: {name: "Bruntál bus terminal", place: "Moravskoslezský kraj", Side: "Right side", section: "Bus stations"}
+    fields: {level: 6, enables_pax: 1, intro_year: 2015}
+
+  - id: Bus-KarvinaHlavni-L
+    sprite: karvina-l
+    layouts: 8
+    generate: {model: msk_karvina, side: L}
+    name_en: "Karviná hl.n. bus station, wave-shaped roof, left side"
+    name_cs: "Autobusové nádraží Karviná hl.n., vlnitá střecha, vlevo"
+    card: {name: "Karviná hl.n. bus station", place: "Moravskoslezský kraj", Side: "Left side", section: "Bus stations"}
+    fields: {level: 6, enables_pax: 1, intro_year: 1970}
+
+  - id: Bus-KarvinaHlavni-P
+    sprite: karvina-p
+    layouts: 8
+    generate: {model: msk_karvina, side: P}
+    name_en: "Karviná hl.n. bus station, wave-shaped roof, right side"
+    name_cs: "Autobusové nádraží Karviná hl.n., vlnitá střecha, vpravo"
+    card: {name: "Karviná hl.n. bus station", place: "Moravskoslezský kraj", Side: "Right side", section: "Bus stations"}
+    fields: {level: 6, enables_pax: 1, intro_year: 1970}
+
+  - id: Bus-NovyJicin-L
+    sprite: novy-jicin-l
+    layouts: 8
+    generate: {model: msk_blue_v, side: L}
+    name_en: "Nový Jičín bus station, roofs on blue posts, yellow railings, left side"
+    name_cs: "Autobusové nádraží Nový Jičín, střechy na modrých sloupech, žlutá zábradlí, vlevo"
+    card: {name: "Nový Jičín bus station", place: "Moravskoslezský kraj", Side: "Left side", section: "Bus stations"}
+    fields: {level: 6, enables_pax: 1, intro_year: 1985}
+
+  - id: Bus-NovyJicin-P
+    sprite: novy-jicin-p
+    layouts: 8
+    generate: {model: msk_blue_v, side: P}
+    name_en: "Nový Jičín bus station, roofs on blue posts, yellow railings, right side"
+    name_cs: "Autobusové nádraží Nový Jičín, střechy na modrých sloupech, žlutá zábradlí, vpravo"
+    card: {name: "Nový Jičín bus station", place: "Moravskoslezský kraj", Side: "Right side", section: "Bus stations"}
+    fields: {level: 6, enables_pax: 1, intro_year: 1985}
+
+  - id: Bus-Koprivnice-L
+    sprite: koprivnice-l
+    layouts: 8
+    generate: {model: msk_blue_v_plain, side: L}
+    name_en: "Kopřivnice and Třinec bus stations, roofs on blue posts, left side"
+    name_cs: "Autobusové nádraží Kopřivnice a Třinec, střechy na modrých sloupech, vlevo"
+    card: {name: "Kopřivnice and Třinec bus stations", place: "Moravskoslezský kraj", Side: "Left side", section: "Bus stations"}
+    fields: {level: 6, enables_pax: 1, intro_year: 1985}
+
+  - id: Bus-Koprivnice-P
+    sprite: koprivnice-p
+    layouts: 8
+    generate: {model: msk_blue_v_plain, side: P}
+    name_en: "Kopřivnice and Třinec bus stations, roofs on blue posts, right side"
+    name_cs: "Autobusové nádraží Kopřivnice a Třinec, střechy na modrých sloupech, vpravo"
+    card: {name: "Kopřivnice and Třinec bus stations", place: "Moravskoslezský kraj", Side: "Right side", section: "Bus stations"}
+    fields: {level: 6, enables_pax: 1, intro_year: 1985}
+
+  - id: Bus-OstravaUAN-L
+    sprite: uan-l
+    layouts: 8
+    generate: {model: msk_uan, side: L}
+    name_en: "Ostrava ÚAN bus station, arched roof with a blue edge, left side"
+    name_cs: "Autobusové nádraží Ostrava ÚAN, oblouková střecha s modrým okrajem, vlevo"
+    card: {name: "Ostrava ÚAN bus station", place: "Moravskoslezský kraj", Side: "Left side", section: "Bus stations"}
+    fields: {level: 6, enables_pax: 1, intro_year: 1995}
+
+  - id: Bus-OstravaUAN-P
+    sprite: uan-p
+    layouts: 8
+    generate: {model: msk_uan, side: P}
+    name_en: "Ostrava ÚAN bus station, arched roof with a blue edge, right side"
+    name_cs: "Autobusové nádraží Ostrava ÚAN, oblouková střecha s modrým okrajem, vpravo"
+    card: {name: "Ostrava ÚAN bus station", place: "Moravskoslezský kraj", Side: "Right side", section: "Bus stations"}
+    fields: {level: 6, enables_pax: 1, intro_year: 1995}
+
+  - id: Bus-Krnov-L
+    sprite: krnov-l
+    layouts: 8
+    generate: {model: msk_krnov, side: L}
+    name_en: "Krnov bus station, twin arched roof with ball lamps, left side"
+    name_cs: "Autobusové nádraží Krnov, dvojitá oblouková střecha s kulovými lampami, vlevo"
+    card: {name: "Krnov bus station", place: "Moravskoslezský kraj", Side: "Left side", section: "Bus stations"}
+    fields: {level: 6, enables_pax: 1, intro_year: 1995}
+
+  - id: Bus-Krnov-P
+    sprite: krnov-p
+    layouts: 8
+    generate: {model: msk_krnov, side: P}
+    name_en: "Krnov bus station, twin arched roof with ball lamps, right side"
+    name_cs: "Autobusové nádraží Krnov, dvojitá oblouková střecha s kulovými lampami, vpravo"
+    card: {name: "Krnov bus station", place: "Moravskoslezský kraj", Side: "Right side", section: "Bus stations"}
+    fields: {level: 6, enables_pax: 1, intro_year: 1995}
+
+  - id: Bus-Jablunkov-12-L
+    sprite: jablunkov-12-l
+    layouts: 8
+    generate: {model: msk_jablunkov_a, side: L}
+    name_en: "Jablunkov bus terminal, white ring roof, stands 1 and 2, left side"
+    name_cs: "Terminál Jablunkov, bílá prstencová střecha, stanoviště 1 a 2, vlevo"
+    card: {name: "Jablunkov bus terminal", place: "Moravskoslezský kraj", Side: "Left side", Pillars: "1 and 2", section: "Bus stations"}
+    fields: {level: 6, enables_pax: 1, intro_year: 2022}
+
+  - id: Bus-Jablunkov-12-P
+    sprite: jablunkov-12-p
+    layouts: 8
+    generate: {model: msk_jablunkov_a, side: P}
+    name_en: "Jablunkov bus terminal, white ring roof, stands 1 and 2, right side"
+    name_cs: "Terminál Jablunkov, bílá prstencová střecha, stanoviště 1 a 2, vpravo"
+    card: {name: "Jablunkov bus terminal", place: "Moravskoslezský kraj", Side: "Right side", Pillars: "1 and 2", section: "Bus stations"}
+    fields: {level: 6, enables_pax: 1, intro_year: 2022}
+
+  - id: Bus-Jablunkov-45-L
+    sprite: jablunkov-45-l
+    layouts: 8
+    generate: {model: msk_jablunkov_b, side: L}
+    name_en: "Jablunkov bus terminal, white ring roof, stands 4 and 5, left side"
+    name_cs: "Terminál Jablunkov, bílá prstencová střecha, stanoviště 4 a 5, vlevo"
+    card: {name: "Jablunkov bus terminal", place: "Moravskoslezský kraj", Side: "Left side", Pillars: "4 and 5", section: "Bus stations"}
+    fields: {level: 6, enables_pax: 1, intro_year: 2022}
+
+  - id: Bus-Jablunkov-45-P
+    sprite: jablunkov-45-p
+    layouts: 8
+    generate: {model: msk_jablunkov_b, side: P}
+    name_en: "Jablunkov bus terminal, white ring roof, stands 4 and 5, right side"
+    name_cs: "Terminál Jablunkov, bílá prstencová střecha, stanoviště 4 a 5, vpravo"
+    card: {name: "Jablunkov bus terminal", place: "Moravskoslezský kraj", Side: "Right side", Pillars: "4 and 5", section: "Bus stations"}
+    fields: {level: 6, enables_pax: 1, intro_year: 2022}
+
+  - id: Bus-Rymarov-L
+    sprite: rymarov-l
+    layouts: 8
+    generate: {model: msk_rymarov, side: L}
+    name_en: "Rýmařov bus terminal, timber and glass roof, left side"
+    name_cs: "Terminál Rýmařov, střecha ze dřeva a skla, vlevo"
+    card: {name: "Rýmařov bus terminal", place: "Moravskoslezský kraj", Side: "Left side", section: "Bus stations"}
+    fields: {level: 6, enables_pax: 1, intro_year: 2021}
+
+  - id: Bus-Rymarov-P
+    sprite: rymarov-p
+    layouts: 8
+    generate: {model: msk_rymarov, side: P}
+    name_en: "Rýmařov bus terminal, timber and glass roof, right side"
+    name_cs: "Terminál Rýmařov, střecha ze dřeva a skla, vpravo"
+    card: {name: "Rýmařov bus terminal", place: "Moravskoslezský kraj", Side: "Right side", section: "Bus stations"}
+    fields: {level: 6, enables_pax: 1, intro_year: 2021}
+
+  - id: Bus-CeskyTesin-L
+    sprite: tesin-l
+    layouts: 8
+    generate: {model: msk_tesin, side: L}
+    name_en: "Český Těšín bus terminal, flat roof over brick, left side"
+    name_cs: "Terminál Český Těšín, plochá střecha nad cihlou, vlevo"
+    card: {name: "Český Těšín bus terminal", place: "Moravskoslezský kraj", Side: "Left side", section: "Bus stations"}
+    fields: {level: 6, enables_pax: 1, intro_year: 2022}
+
+  - id: Bus-CeskyTesin-P
+    sprite: tesin-p
+    layouts: 8
+    generate: {model: msk_tesin, side: P}
+    name_en: "Český Těšín bus terminal, flat roof over brick, right side"
+    name_cs: "Terminál Český Těšín, plochá střecha nad cihlou, vpravo"
+    card: {name: "Český Těšín bus terminal", place: "Moravskoslezský kraj", Side: "Right side", section: "Bus stations"}
+    fields: {level: 6, enables_pax: 1, intro_year: 2022}
+
+  - id: Bus-Hranecnik-L
+    sprite: hranecnik-l
+    layouts: 8
+    generate: {model: msk_hranecnik, side: L}
+    name_en: "Ostrava-Hranečník bus terminal, milky glass in a blue grid, left side"
+    name_cs: "Terminál Ostrava-Hranečník, mléčné sklo v modrém roštu, vlevo"
+    card: {name: "Ostrava-Hranečník bus terminal", place: "Moravskoslezský kraj", Side: "Left side", section: "Bus stations"}
+    fields: {level: 6, enables_pax: 1, intro_year: 2015}
+
+  - id: Bus-Hranecnik-P
+    sprite: hranecnik-p
+    layouts: 8
+    generate: {model: msk_hranecnik, side: P}
+    name_en: "Ostrava-Hranečník bus terminal, milky glass in a blue grid, right side"
+    name_cs: "Terminál Ostrava-Hranečník, mléčné sklo v modrém roštu, vpravo"
+    card: {name: "Ostrava-Hranečník bus terminal", place: "Moravskoslezský kraj", Side: "Right side", section: "Bus stations"}
+    fields: {level: 6, enables_pax: 1, intro_year: 2015}
+
+  - id: Bus-OstravaHlavni-L
+    sprite: ostrava-band-l
+    layouts: 8
+    generate: {model: msk_ostrava_band, side: L}
+    name_en: "Ostrava hl.n. forecourt, flat roof with a silver edge, left side"
+    name_cs: "Přednádraží Ostrava hl.n., plochá střecha se stříbrným okrajem, vlevo"
+    card: {name: "Ostrava hl.n. forecourt", place: "Moravskoslezský kraj", Side: "Left side", section: "Bus stations"}
+    fields: {level: 6, enables_pax: 1, intro_year: 2007}
+
+  - id: Bus-OstravaHlavni-P
+    sprite: ostrava-band-p
+    layouts: 8
+    generate: {model: msk_ostrava_band, side: P}
+    name_en: "Ostrava hl.n. forecourt, flat roof with a silver edge, right side"
+    name_cs: "Přednádraží Ostrava hl.n., plochá střecha se stříbrným okrajem, vpravo"
+    card: {name: "Ostrava hl.n. forecourt", place: "Moravskoslezský kraj", Side: "Right side", section: "Bus stations"}
+    fields: {level: 6, enables_pax: 1, intro_year: 2007}
