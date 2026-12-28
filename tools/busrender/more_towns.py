@@ -22,6 +22,7 @@ import odis_town as OT               # noqa: E402
 import idsjmk as J                   # noqa: E402
 import iredo_coachmodels as CM       # noqa: E402
 import iredo_models as IM            # noqa: E402
+import jhkraj as JH                  # noqa: E402
 import jmk_coaches as JC             # noqa: E402
 import odis as O                     # noqa: E402
 import praha_man as PM               # noqa: E402
@@ -479,7 +480,61 @@ KAL = ("dpkvbilomodra", "DPKV white-blue", "DPKV bílo-modrá")
 MAN = "class {} of tools/busrender/more_towns.py on the boxes of praha_man.py"
 BOX = "body {} painted by tools/busrender/more_towns.py"
 
+BU = ("DPCeskeBudejovice", ("DPMČB", "DPMČB"))
+JN = ("MHDJindrichuvHradec", ("MHD Jindřichův Hradec", "MHD Jindřichův Hradec"))
+PI = ("MHDPisek", ("MHD Písek", "MHD Písek"))
+BUL = ("dpmcbcervena", "DPMČB red", "DPMČB červená")
+JNL = ("jhmodrozluta", "MHD Jindřichův Hradec blue-yellow", "MHD Jindřichův Hradec modro-žlutá")
+PIL = ("pisekzluta", "MHD Písek yellow with the blue arches", "MHD Písek žlutá s modrými oblouky")
+U18_4D = DS.mk(DS.MODELS["u18_4"], kit=[dict(a=2.30, b=6.20, h=0.30, hw=1.00, kind="fair", rf=1.00, rr=0.30), dict(a=12.30, b=13.90, h=0.26, hw=0.85, kind="fair")])
+DS.MODELS["u18_4d"] = U18_4D
+# the Škoda 29BB on the short Urbino 8,9 LE: single front door, the double one ahead of the rear axle, the battery box over the front half
+DS.MODELS["29bb"] = DS.mk(DS.U10, real_len=8.95, axles=[2.10, 6.43], doors=[(0.38, 1.18), (3.85, 5.05)], sidedisp=(1.55, 2.75),
+                          kit=[dict(a=1.70, b=5.30, h=0.40, hw=0.98, kind="fair", rf=0.50, rr=0.40), dict(a=6.30, b=7.90, h=0.22, hw=0.78, kind="fair")])
+
 FAMILIES = [
+    # ---- Jihočeský kraj (paints in jhkraj.py)
+    fam(T_ + "dpmcb/33tr", *BU, "33Tr", "Škoda 33Tr SOR", T_ + "dszo/33tr", M["33tr"], "cb_ns", BUL,
+        "Škoda 33Tr SOR with a traction battery of Dopravní podnik města České Budějovice, 35 cars of 2025 (412-446)."),
+    fam(T_ + "dpmcb/27tr", *BU, "27Tr", "Škoda 27Tr Solaris", T_ + "dszo/27tr", "27tr", "cb_sol", BUL,
+        "Škoda 27Tr Solaris on the Urbino 18 III of DP města České Budějovice, six cars (089-094), wires only.", lens=[8, 6]),
+    fam(T_ + "dpmcb/27tr_battery", *BU, "27Tr_battery", "Škoda 27Tr Solaris (battery)", T_ + "dszo/27tr", "27trp", "cb_sol4", BUL,
+        "Škoda 27Tr Solaris with a traction battery on the Urbino 18 IV of DP města České Budějovice, eleven cars of\n2018 (401-411): battery vehicles, so they may leave the wire.", lens=[8, 6], engine="battery"),
+    fam(T_ + "dpmcb/25tr", *BU, "25Tr", "Škoda 25Tr Irisbus", T_ + "dszo/25tr", ST.CIT25TR, "cb_cit", BUL,
+        "Škoda 25Tr Irisbus of DP města České Budějovice, nine cars (080-088), wires only. Seen on photographs under\nadverts only; the red is assumed, as the operator paints everything red since 2012."),
+    fam(B_ + "dpmcb/urbino_12_iv_cng", *BU, "Urbino_12_IV_CNG", "Solaris Urbino 12 CNG", B_ + "dpmo/solaris_urbino_12_iv", "u12_4", "cb_sol4", BUL,
+        "Solaris Urbino 12 IV CNG of DP města České Budějovice, 19 buses of 2018 (107-126).", lens=[8]),
+    fam(B_ + "dpmcb/urbino_18_iv_cng", *BU, "Urbino_18_IV_CNG", "Solaris Urbino 18 CNG", B_ + "dpo/solarisurbino18_s4", "u18_4", "cb_sol4", BUL,
+        "Solaris Urbino 18 IV CNG of DP města České Budějovice, five buses of 2018 (102-106).", lens=[8, 6]),
+    fam(B_ + "dpmcb/urbino_18_iv", *BU, "Urbino_18_IV", "Solaris Urbino 18", B_ + "pmdp/urbino_18_iv", "u18_4d", "cb_sol4", BUL,
+        "Solaris Urbino 18 IV of DP města České Budějovice, nine buses of 2021 (179-187).", lens=[8, 6]),
+    fam(B_ + "dpmcb/urbino_18_iii", *BU, "Urbino_18_III", "Solaris Urbino 18 III", B_ + "pmdp/urbino_18_iii", "u18_3", "cb_sol3w",
+        ("dpmcbcervenobila", "DPMČB red with a white band", "DPMČB červená s bílým pruhem"), "Solaris Urbino 18 III of DP města České Budějovice, three buses of 2015 (175, 176).", lens=[8, 6]),
+    fam(B_ + "dpmcb/citelis_12m", *BU, "Citelis_12M", "Irisbus Citelis 12M", B_ + "mdpo/citelis_12m", ST.CIT12, "cb_cit", BUL,
+        "Irisbus Citelis 12M of DP města České Budějovice, twelve buses."),
+    fam(B_ + "dpmcb/citelis_18m", *BU, "Citelis_18M", "Irisbus Citelis 18M", B_ + "dszo/citelis_18m", ST.CIT18, "cb_cit", BUL,
+        "Irisbus Citelis 18M of DP města České Budějovice, five buses; in the red of the 12M (no photograph seen)."),
+    fam(B_ + "dpmcb/urbanway_18m_hybrid", *BU, "Urbanway_18M_Hybrid", "Iveco Urbanway 18M Hybrid", B_ + "dpmhk/urbanway_18m_hybrid", M["uw18h"], "cb_uw", BUL,
+        "Iveco Urbanway 18M mild hybrid of DP města České Budějovice, six buses of March 2025 (188-193)."),
+    fam(B_ + "dpmcb/lions_city_18c", *BU, "Lions_City_18C", "MAN Lion's City 18C", B_ + "pid/lions_city_18c", JH.man18, None, BUL,
+        "MAN Lion's City 18C of DP města České Budějovice, five buses of August 2026 (194-198).", sprite="class CbMan18 of tools/busrender/jhkraj.py on the boxes of praha_man.py"),
+    fam(B_ + "dpmcb/lions_city_12c", *BU, "Lions_City_12C", "MAN Lion's City 12C", B_ + "praha/lions_city_12c", JH.man12, None, BUL,
+        "MAN Lion's City 12C of DP města České Budějovice, two buses of August 2026 (244, 245).", sprite="class CbMan12 of tools/busrender/jhkraj.py on the boxes of praha_man.py"),
+    fam(B_ + "dpmcb/crossway_le_line_12m", *BU, "Crossway_LE_Line_12M", "Iveco Crossway LE LINE 12M", B_ + "dszo/crossway_le_line_12m", model(type("CbCrosswayLE", (IM.CrosswayLELine,), {}), JH.CbCrossway), None, BUL,
+        "Iveco Crossway LE of DP města České Budějovice, about seven buses with the older ones (260, 261, ...).", sprite="body CrosswayLELine painted by tools/busrender/jhkraj.py"),
+    fam(B_ + "dpmcb/29bb", *BU, "29BB", "Škoda 29BB", B_ + "mhd-zdar/sor_ebn_8", "29bb", "cb_29", BUL,
+        "Škoda 29BB, the electric midibus on the Solaris Urbino 8,9 LE of DP města České Budějovice, eleven buses of 2018\n(301-310 and one more). Places as the diesel Urbino 8,9 LE of the DPP; power and price assumed.",
+        lens=[6], payload=60, speed=80, weight=10, power=160, intro_year=2018, cost=640000),
+    fam(B_ + "mhd-jindrichuv-hradec/lions_city_12e", *JN, "Lions_City_12E", "MAN Lion's City 12E", B_ + "mhd-kromeriz/lions_city_12e", JH.jh_man, None, JNL,
+        "MAN Lion's City 12E of ČSAD AUTOBUSY České Budějovice on the town lines of Jindřichův Hradec, four buses since\n1 January 2026 (EL2 92EU, EL2 93EU, EL8 41EX).", sprite="class JhMan of tools/busrender/jhkraj.py on the boxes of praha_man.py"),
+    fam(B_ + "mhd-jindrichuv-hradec/urbanway_12m", *JN, "Urbanway_12M", "Iveco Urbanway 12M", B_ + "mdpo/urbanway_12m", ST.UW12, "jh_uw", JNL,
+        "Iveco Urbanway 12M of ČSAD AUTOBUSY České Budějovice on the town lines of Jindřichův Hradec, five buses since\n1 January 2026."),
+    fam(B_ + "mhd-pisek/sor_ebn_11", *PI, "SOR_EBN_11", "SOR EBN 11", B_ + "dpmhk/sor_ebn_11", M["ebn11"], "pi_ebn", PIL,
+        "SOR EBN 11 of ČSAD AUTOBUSY České Budějovice on the town lines of Písek, four buses of 2020; painted as the EBN 8."),
+    fam(B_ + "mhd-pisek/sor_ebn_8", *PI, "SOR_EBN_8", "SOR EBN 8", B_ + "mhd-zdar/sor_ebn_8", EBN8, "pi_ebn", PIL,
+        "SOR EBN 8 of ČSAD AUTOBUSY České Budějovice on the town lines of Písek, one bus of 2020."),
+    fam(B_ + "mhd-pisek/urbanway_12m_cng", *PI, "Urbanway_12M_CNG", "Iveco Urbanway 12M CNG", B_ + "dpmb/urbanway_12m_cng", ST.UW12_CNG, "pi_uw", PIL,
+        "Iveco Urbanway 12M CNG of ČSAD AUTOBUSY České Budějovice on the town lines of Písek, two buses of 2020; painted\nas the EBN 8, no photograph seen."),
     # ---- Karlovarský kraj
     fam(B_ + "dpkv/urbanway_12m_cng", *KA, "Urbanway_12M_CNG", "Iveco Urbanway 12M CNG", B_ + "dpmb/urbanway_12m_cng", ST.UW12_CNG, "kv_uw", KAL,
         "Iveco Urbanway 12M CNG of Dopravní podnik Karlovy Vary (449, 468)."),

@@ -381,6 +381,15 @@ Agency `IDOK` builds `VZ-IDOK-bus.pak` with the kraj's white buses (orders of th
 
 The towns are in `more_towns.py`: `DPKarlovyVary` (`vehicle-bus/dpkv/`, blue below, white above, patches of green and turquoise triangles; Urbanway 12M CNG, 18M, 18M CNG, SOR NSG 12 and, from `crossway_town.py`, the Crossway LE CITY 12M NP), `DPCheb` (white, the red cross with CH), `MHDSokolov` (MAN Lion's City 12C, white with a light blue stripe and the towns' arms) and `MDMarianskeLazne` (Škoda 30Tr, yellow all over).
 
+### Jihočeský kraj (`vehicle-bus/dpmcb/`, `vehicle-trolleybus/dpmcb/`, `mhd-jindrichuv-hradec/`, `mhd-pisek/`, `jikord/`)
+
+Made on 2026-12-28 after the vehicle list of the Jihočeský timetable session (`JHC/2026-12-28/fleets.md`); the paints are in `tools/busrender/jhkraj.py`, the photographs named at each.
+
+- `DPCeskeBudejovice`: red all over, the 33Tr, Urbanways and MANs of 2025-26 a step darker; listed in `more_towns.py`. Trolleybuses 33Tr, 27Tr, `27Tr_battery`, 25Tr; eleven buses, among them the Škoda 29BB (`29bb`, the Urbino 8,9 LE as an electric midibus), whose power and price are assumed. The 25Tr was seen only under adverts, its red is assumed.
+- `MHDJindrichuvHradec` (blue and yellow) and `MHDPisek` (yellow, the blue arches of the bridge), also in `more_towns.py`.
+- `VZ-JIKORD` (`regions.py`): GW BUS's white-blue (`gwbus`) on four Crossways, and the kraj's green `ideska` on the Crossways with the face of 2024 (types `…_2024` where the older face exists too) and on the MAN Lion's Intercity LE 12. The mixin `Stroke` lays the light green stroke over the window glass.
+- **Still to do**: the Crossway LE with the busem lettering (the session asked to wait), the Streetway ELEC of Český Krumlov, the Volvo 7900 of České Budějovice, StiBus.
+
 ### Town fleets of the Ústecký kraj and Vysočina (`tools/busrender/more_towns.py`)
 
 Made on 2026-12-28 after the lists of the Ústecký and Vysočina timetable sessions and photographs named at each palette. It paints the bodies of `sor_town.py` and `solaris_town.py` and writes the yamls too (`--yaml`; `fam(like=…)` names the family whose figures are copied).

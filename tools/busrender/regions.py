@@ -39,6 +39,7 @@ from rj_buses import row_for                   # noqa: E402
 from rj_buscommon import save_rows, preview    # noqa: E402
 from iredo import fields, BUS, MIDI            # noqa: E402
 import praha_busair as BA                      # noqa: E402  (the Lion's Regio face)
+import jhkraj as JH                            # noqa: E402  (GW BUS, IDESKA on the buses of 2026)
 
 WHITE = (0xF2, 0xF2, 0xF0)
 
@@ -111,6 +112,8 @@ class Ideska(M.Livery):
             "w.ww.ww..w.ww..ww"]
 
     def side(self, bus, x, k, right):
+        if getattr(bus, "IDESKA_2026", False):
+            return JH.ideska_side(self, bus, x, k, right)
         L = bus.real_len
         band = bus.band_at(x)
         k0, k1 = band if band else (bus.R_BAND0, bus.R_TOP)
@@ -552,6 +555,7 @@ LIVERY = {
     "idol": ("white, IDOL", "bílá, IDOL"),
     "ideska": ("IDESKA petrol green", "IDESKA, tmavě zelená se zelenými pruhy"),
     "busem": ("white, busem", "bílá, busem"),
+    "gwbus": ("GW BUS white-blue", "GW BUS, bílo-modrá"),
     "dukzelena": ("DÚK green", "DÚK, zelená"),
     "svetlezelena": ("light green", "světle zelená"),
     "vdv": ("VDV white, green chevrons", "VDV, bílá se zelenými šipkami"),
@@ -635,11 +639,42 @@ FAMILIES = {
         "Prachatice), the IDESKA scheme (photo seznam-autobusu 453150)."),
     "jikord/crossway_line_10_8m": fam(JIKORD, CrosswayLine108, "Crossway_Line_10_8M",
         "Iveco Crossway LINE 10,8M", BUS,
-        [("busem", "ČSAD AUTOBUSY České Budějovice")],
+        [("busem", "ČSAD AUTOBUSY České Budějovice"), ("gwbus", "GW BUS")],
         fields(580000, 75, 100, 10, 210, 7, 2017),
         "Iveco Crossway LINE 10,8M high-floor interurban, doors 1-2-0. On PID lines\n"
         "(Příbramsko) 2026: ČSAD AUTOBUSY České Budějovice 17231 / 17233 (2017,\n"
-        "Písek), white with the busem lettering (photo seznam-autobusu 273658)."),
+        "Písek), white with the busem lettering (photo seznam-autobusu 273658). GW BUS runs\n"
+        "18 and more of them on the lines round České Budějovice (paint: busportal.cz 21459)."),
+    # the regional buses round České Budějovice, after the list of the Jihočeský timetable session (28 Dec 2026)
+    "jikord/crossway_line_12m": fam(JIKORD, JH.type_line12, "Crossway_Line_12M", "Iveco Crossway LINE 12M", BUS,
+        [("gwbus", "GW BUS")], fields(620000, 85, 100, 11, 235, 8, 2017),
+        "Iveco Crossway LINE 12M high-floor interurban, doors 1-1-0: ten and more buses of GW BUS\n"
+        "(paint: busportal.cz 21459)."),
+    "jikord/crossway_line_12m_2024": fam(JIKORD, JH.JCrosswayLine, "Crossway_Line_12M_2024", "Iveco Crossway LINE 12M (2024)", BUS,
+        [("ideska", "GW BUS")], fields(620000, 85, 100, 11, 235, 8, 2025),
+        "Iveco Crossway LINE 12M with the face of 2024 in the kraj's green, GW BUS 2026\n"
+        "(busportal.cz 21459)."),
+    "jikord/crossway_le_line_12m": fam(JIKORD, JH.type_le12, "Crossway_LE_Line_12M", "Iveco Crossway LE LINE 12M", BUS,
+        [("gwbus", "GW BUS")], fields(640000, 92, 100, 11, 243, 8, 2014, run=26, fixed=131),
+        "Iveco Crossway LE LINE 12M: about eleven buses of GW BUS of 2014-2022."),
+    "jikord/crossway_le_line_12m_2024": fam(JIKORD, JH.JCrosswayLE, "Crossway_LE_Line_12M_2024", "Iveco Crossway LE LINE 12M (2024)", BUS,
+        [("ideska", "ČSAD AUTOBUSY České Budějovice, BusLine")], fields(640000, 92, 100, 11, 243, 8, 2025, run=26, fixed=131),
+        "Iveco Crossway LE LINE 12M with the face of 2024 in the kraj's green: ČSAD AUTOBUSY České\n"
+        "Budějovice from January 2026, BusLine from October 2026 (busline.cz; its first two still\n"
+        "without the light green strokes). The strokes as on GW BUS's Crossway (busportal.cz 21459)."),
+    "jikord/crossway_le_line_13m": fam(JIKORD, _line13, "Crossway_LE_Line_13M", "Iveco Crossway LE LINE 13M", BUS,
+        [("gwbus", "GW BUS")], fields(660000, 98, 100, 12, 265, 9, 2014),
+        "Iveco Crossway LE LINE 13M: two buses of GW BUS (7C6 3333, Commons photo Zliv, zastávka\n"
+        "žel. st.; 8C8 9086)."),
+    "jikord/crossway_le_line_14_5m": fam(JIKORD, JH.JCrosswayLE145, "Crossway_LE_Line_14_5M", "Iveco Crossway LE LINE 14,5M", BUS,
+        [("ideska", "ČSAD AUTOBUSY České Budějovice")], fields(720000, 110, 100, 14, 265, 10, 2025, run=29, fixed=147),
+        "Iveco Crossway LE LINE 14,5M with the face of 2024 in the kraj's green, ČSAD AUTOBUSY České\n"
+        "Budějovice 2026 (its magazine Busem 33)."),
+    "jikord/lions_intercity_le_12": fam(JIKORD, None, "Lions_Intercity_LE_12", "MAN Lion's Intercity LE 12", BUS,
+        [("ideska", "GW BUS")], fields(650000, 86, 100, 12, 243, 8, 2020, run=26, fixed=131),
+        "MAN Lion's Intercity LE 12, 47 seats and 39 standing places: eight buses of GW BUS of 2026\n"
+        "in the kraj's green (1CI 3295, 1CI 3764, 1CI 3948; busportal.cz 21459).",
+        rows={"ideska": JH.ideska_man}, sprite="original box-model render (vojtechzicha): IdeskaMan of tools/busrender/jhkraj.py on\nthe Lion's Intercity body of praha_man.py."),
     "jikord/rosero_first": fam(JIKORD, None, "Rosero_First", "Rošero First FCLLI", MIDI,
         [("ideska", "BusLine jižní Čechy")],
         fields(300000, 38, 90, 6, 132, 5, 2021, run=15, fixed=82),
