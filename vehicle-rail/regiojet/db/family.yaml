@@ -11,7 +11,8 @@
 # cost, or rebuilt 2024-26 as Relax), Ap200 = Apmmz 18-90 (DB 126.1, wide end windows),
 # Bp200 = Bpmz 20-91 (DB 294.3 open 2nd class, 9 wide + 2x2 small windows), Bp200.9 =
 # the R8 reinforcement car with 18 bike places, Bp100 = Bpmbz 29-91 (wheelchair version,
-# pictogram on the door), Bp500 = Bpmmz 20-91 (DB 284.5, fresh 2026 repaints with a
+# pictogram on the door), Bp100.9 = the same with bike places (63 seats, one in every R9
+# train of 2027), Bp500 = Bpmmz 20-91 (DB 284.5, fresh 2026 repaints with a
 # light roof and skirt).
 # RJ car codes are used as vehicle ids (they are painted on every car and used in RJ
 # consist lists); display_id is the RJ car code
@@ -221,6 +222,28 @@ vehicles:
       fixed_cost: 260
       intro_year: 2026
       intro_month: 8
+      waytype: track
+      freight: Passagiere
+      length: 13
+    extended:
+      axles: 4
+
+  - id: "Bp100.9"
+    display_id: "Bp100.9 · Bpmbz 29-91"
+    role_en: "Low cost accessible coach with bike space"
+    role_cs: "vůz Low cost pro vozíčkáře a s místy pro kola"
+    row: 9
+    prev: any
+    next: any
+    fields:
+      cost: 2200000
+      payload: 63
+      speed: 200
+      weight: 42
+      runningcost: 28
+      fixed_cost: 260
+      intro_year: 2021
+      intro_month: 12
       waytype: track
       freight: Passagiere
       length: 13

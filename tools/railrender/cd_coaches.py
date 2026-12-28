@@ -94,6 +94,8 @@ CARS = {
     "Bdmtee275": ("Bdmtee 275", "Bo", 96, 160, 40, (1990, 6), 2035),
     "Bdmtee267": ("Bdmtee 267", "Bo", 78, 160, 41, (2019, 6), 2040),
     "Bdmtee263": ("Bdmtee 263", "Bbike", 74, 160, 40, (2008, 9), 2035),
+    "Bdmtee265": ("Bdmtee 265", "Bbike", 74, 160, 40, (2012, 6), 2035),
+    "Bdmtee266": ("Bdmtee 266", "Bbike", 74, 160, 40, (2012, 6), 2035),
     "Aee140": ("Aee 140", "A", 54, 160, 41, (2000, 6), None),
     "Apee139": ("Apee 139", "Ao", 60, 160, 41, (2002, 6), None),
     "Bee238": ("Bee 238", "B", 60, 160, 41, (2001, 6), None),
@@ -159,12 +161,15 @@ FAMILIES = {
 # Bdmpee 233, the 1st class + bistro ARmpee 829 / 832 and the WLABmee 823 sleeper."""),
     "coach_honecker": dict(type="Honecker", en="honecker", cs="honecker", cars=[
         ("Bdmtee281", "Bdmtee281", None, N2), ("Bdmtee275", "Bdmtee275", None, N2),
-        ("Bdmtee267", "Bdmtee267", None, N2), ("Bdmtee263", "Bdmtee263", None, N2)],
+        ("Bdmtee267", "Bdmtee267", None, N2), ("Bdmtee263", "Bdmtee263", None, N2),
+        ("Bdmtee265", "Bdmtee265", None, N2), ("Bdmtee266", "Bdmtee266", None, N2)],
         comment="""# "Honecker" UIC-X 26.4 m open coaches (Bautzen 1989-90), doors at 1/4 and 3/4 of
 # the length: Bdmtee 281 (two bike areas), 275 (one rebuilt into a service
 # compartment), the Bdmtee 263 (281 / 275 with a new interior, 74 seats and bike
 # hooks; outside still a 281: tilting windows, no AC) and the DPOV-refurbished
-# Bdmtee 267 (2019, fixed windows, still no AC)."""),
+# Bdmtee 267 (2019, fixed windows, still no AC). The Bdmtee 265 and 266 (74 + 8 seats,
+# 6 bikes; Sp Česká Třebová - Letovice) have tilting and fixed windows by turns and look
+# the same outside; the year they came is assumed (photographed in 2013)."""),
     "coach_uicy": dict(type="UICY", en="UIC-Y", cs="UIC-Y", cars=[
         ("Aee140", "Aee140", None, N2), ("Apee139", "Apee139", None, N2),
         ("Bee238", "Bee238", None, N2), ("Bpee237", "Bpee237", None, N2)],

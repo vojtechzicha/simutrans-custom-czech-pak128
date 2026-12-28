@@ -27,7 +27,8 @@ display:
 # - B 10 bmnouz (FPS Z1B-20 / XBN, 156A): 10 compartments + wheelchair place
 #   (drawing B10bmnouz-Z1B-FPS-a).
 # - B 9 mnopuvz (Pesa 154A-10 / 154Aa-10, HCP 159A): open, 72 seats, bicycle
-#   places (drawing B9mnopuvz-154A-Pesa-a).
+#   places (drawing B9mnopuvz-154A-Pesa-a). B 9 mnopuz (HCP 159A): the same without them (drawing
+#   B9mnopuz-159A-m-v2-a; EC 101, 103, 107, 203 and 205 of 2027).
 # - WRmnouz (61 51 88-70 190 / 194, 406A): restaurant car, black band, red
 #   line (drawing WRmnouz-m-a/b, photo 194-5 Warszawa Centralna Dec 2024).
 # - WRmnouz a (61 51 88-70 182 / 183, in the corridor sets Aug-Sep 2026): the
@@ -192,6 +193,30 @@ vehicles:
       fixed_cost: 320
       intro_year: 2010
       intro_month: 1
+      retire_year: 2040
+      retire_month: 1
+      waytype: track
+      freight: Passagiere
+      length: 13
+    extended:
+      axles: 4
+
+  - id: "B9mnopuz"
+    display_id: "B 9 mnopuz"
+    role_en: "2nd class open coach"
+    role_cs: "velkoprostorový vůz 2. třídy"
+    row: 6
+    prev: any
+    next: any
+    fields:
+      cost: 2300000
+      payload: 72
+      speed: 160
+      weight: 47
+      runningcost: 30
+      fixed_cost: 280
+      intro_year: 2014
+      intro_month: 12
       retire_year: 2040
       retire_month: 1
       waytype: track

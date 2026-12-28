@@ -30,7 +30,7 @@ COACHES = {
     "obb": (["A000", "A100", "AB000", "Bk000", "Bk100"],
             {"zluta": None, "zlutacervenastrecha": ["A000", "Bk000"]}),
     "sbb": (["Am000", "Am900", "Bp000"], {"zluta": None}),
-    "db": (["Am500", "Ak100", "Bm100", "Ap100", "Ap200", "Bp200", "Bp200.9", "Bp100", "Bp500"], {"zluta": None}),
+    "db": (["Am500", "Ak100", "Bm100", "Ap100", "Ap200", "Bp200", "Bp200.9", "Bp100", "Bp500", "Bp100.9"], {"zluta": None}),
     "astra": (["Bm000"], {"zluta": None}),
     "uicx": (["Bc100", "Bc300", "Bc200", "B200"], {"zluta": None}),
 }

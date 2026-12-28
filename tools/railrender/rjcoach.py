@@ -152,6 +152,7 @@ CARS = {
     "Bp200": ("Bpmz2091", {}),
     "Bp200.9": ("Bpmz2091", {"bike": True}),     # R8 reinforcement car, 18 bike places
     "Bp100": ("Bpmbz2991", {}),
+    "Bp100.9": ("Bpmbz2991", {"bike": True}),    # the same with bike places instead of some seats, R9
     "Bp500": ("Bpmz2091", {"rc": "light", "skirt": "light"}),   # fresh 2026 repaints
     "Bm000": ("Bmpz2090", {}),
     "Bc100": ("Bcmz5091", {}),

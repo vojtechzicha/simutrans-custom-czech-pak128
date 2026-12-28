@@ -428,6 +428,14 @@ def pkp_b9():
                                                      Mark(2.7, 3.5, 1.55, 1.85, 0x202226, side="b")])
 
 
+def pkp_b9z():
+    """B 9 mnopuz (HCP 159A): open 2nd class, 72 seats, no bicycle places: nine windows in a shorter band
+    (drawing B9mnopuz-159A-m-v2-a)."""
+    win = [Win(a, a + 1.25, "w") for a in (4.05, 5.95, 8.15, 10.4, 12.55, 14.8, 17.0, 19.2, 21.05)]
+    c = coach("B 9 mnopuz", windows=win, doors=PKP_DOORS, roof="ac")
+    return c, pkp_l1(P_GREEN, (3.95, 22.4), marks=numerals((2.35, 23.6)))
+
+
 def pkp_wr():
     """WRmnouz (61 51 88-70 19x, 406A): restaurant car, one entrance at the
     kitchen end; two kitchen windows, 7 dining windows (drawing
@@ -455,7 +463,7 @@ def pkp_wr_old():
 
 
 PKP_DAY_ROWS = [("A9emnouz", pkp_a9), ("B11mnouz", pkp_b11), ("B10bmnouz", pkp_b10b),
-                ("B9mnopuvz", pkp_b9), ("WRmnouz", pkp_wr), ("WRmnouz-a", pkp_wr_old)]
+                ("B9mnopuvz", pkp_b9), ("WRmnouz", pkp_wr), ("WRmnouz-a", pkp_wr_old), ("B9mnopuz", pkp_b9z)]
 
 
 # L2 night scheme (photos 134Ab 006-5 Budapest Jun 2019, 308A Świnoujście

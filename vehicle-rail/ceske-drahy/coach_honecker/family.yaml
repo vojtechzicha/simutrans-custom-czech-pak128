@@ -2,7 +2,9 @@
 # the length: Bdmtee 281 (two bike areas), 275 (one rebuilt into a service
 # compartment), the Bdmtee 263 (281 / 275 with a new interior, 74 seats and bike
 # hooks; outside still a 281: tilting windows, no AC) and the DPOV-refurbished
-# Bdmtee 267 (2019, fixed windows, still no AC).
+# Bdmtee 267 (2019, fixed windows, still no AC). The Bdmtee 265 and 266 (74 + 8 seats,
+# 6 bikes; Sp Česká Třebová - Letovice) have tilting and fixed windows by turns and look
+# the same outside; the year they came is assumed (photographed in 2013).
 # Original art drawn from scratch: box models from the vagonWEB scale side drawings,
 # rendered by tools/railrender/cdcoach.py (regenerate with
 # `python tools/railrender/cd_coaches.py coach_honecker`). Najbrt 2: RAL 7035 lower body,
@@ -109,6 +111,54 @@ vehicles:
       fixed_cost: 167
       intro_year: 2008
       intro_month: 9
+      retire_year: 2035
+      retire_month: 12
+      waytype: track
+      freight: Passagiere
+      length: 13
+    extended:
+      axles: 4
+
+  - id: "Bdmtee265"
+    display_id: "Bdmtee 265"
+    role_en: "2nd class coach with bicycle space"
+    role_cs: "vůz 2. třídy s prostorem pro kola"
+    row: 4
+    prev: any
+    next: any
+    fields:
+      cost: 1500000
+      payload: 74
+      speed: 160
+      weight: 40
+      runningcost: 26
+      fixed_cost: 167
+      intro_year: 2012
+      intro_month: 6
+      retire_year: 2035
+      retire_month: 12
+      waytype: track
+      freight: Passagiere
+      length: 13
+    extended:
+      axles: 4
+
+  - id: "Bdmtee266"
+    display_id: "Bdmtee 266"
+    role_en: "2nd class coach with bicycle space"
+    role_cs: "vůz 2. třídy s prostorem pro kola"
+    row: 5
+    prev: any
+    next: any
+    fields:
+      cost: 1500000
+      payload: 74
+      speed: 160
+      weight: 40
+      runningcost: 26
+      fixed_cost: 167
+      intro_year: 2012
+      intro_month: 6
       retire_year: 2035
       retire_month: 12
       waytype: track
