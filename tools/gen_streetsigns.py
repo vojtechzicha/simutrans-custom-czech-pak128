@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Draw the Czech street signs (signal-road/ulice/): one way (IP 4b), no entry (B 2), both on one tile, roundabout with give way (C 1 under P 4).
+"""Draw the Czech street signs (signal-road/ulice/): one way (IP 4b), no entry (B 2), both on one tile, roundabout with give way (C 1 under P 4), minimum speed (C 6a), road closed (B 1 over the barrier Z 2).
 
 Usage:
     python tools/gen_streetsigns.py signal-road/ulice/sprites [--preview PNG]
@@ -12,6 +12,8 @@ Traffic keeps right, and the viewer looks from the south-east, so plates turned 
   one way: at the end where the traffic comes in, on its right, facing it: N, S, W, E
   no entry (faces_exit=1): read by whoever would come in at the other end, so it faces S, N, E, W; on a bend the game goes by the way out
   roundabout: stands on the ring, on the first tile after an arm, and faces the driver coming from that arm: W, E, S, N
+  minimum speed: for both directions, a sign at each end of the road, on the right of the traffic that comes in there and facing it: N, S, W, E; its figures lean with the plate
+  road closed: at each end a barrier across the whole road, over its middle the round sign, facing whoever comes in there: N, S, W, E
 Sheet: 4 columns; row 0 the pictures; for the combined sign rows 1 and 2 its `part`s, the one way and the no entry sign alone (more than four pictures would make it a traffic light
 for older programs); the last row the cursor (col 0) and the 32x32 icon (col 1).
 """
@@ -41,6 +43,12 @@ RING = ["....BBBB....",                                       # three arrows, on
         "....BBBB...."]
 GIVE = ["RRRRRRRRRR", "RRWWWWWWRR", ".RRWWWWRR.", ".RRWWWWRR.", "..RRWWRR..", "..RRWWRR..", "...RRRR...", "....RR...."]
 
+DISC10 = ["...BBBB...", ".BBBBBBBB.", ".BBBBBBBB.", "BBBBBBBBBB", "BBBBBBBBBB", "BBBBBBBBBB", "BBBBBBBBBB", ".BBBBBBBB.", ".BBBBBBBB.", "...BBBB..."]
+DISC12 = ["....BBBB....", "..BBBBBBBB..", ".BBBBBBBBBB.", ".BBBBBBBBBB.", "BBBBBBBBBBBB", "BBBBBBBBBBBB", "BBBBBBBBBBBB", "BBBBBBBBBBBB", ".BBBBBBBBBB.", ".BBBBBBBBBB.", "..BBBBBBBB..", "....BBBB...."]
+DIGIT = {"0": ["WWW", "W.W", "W.W", "W.W", "WWW"], "1": ["W", "W", "W", "W", "W"], "3": ["WWW", "..W", ".WW", "..W", "WWW"], "5": ["WWW", "W..", "WWW", "..W", "WWW"], "8": ["WWW", "W.W", "WWW", "W.W", "WWW"]}
+CLOSED = ["..RRRRRR..", ".RRWWWWRR.", "RRWWWWWWRR", "RWWWWWWWWR", "RWWWWWWWWR", "RWWWWWWWWR", "RWWWWWWWWR", "RRWWWWWWRR", ".RRWWWWRR.", "..RRRRRR.."]
+MIDDLE = {"N": (92, 82), "S": (36, 110), "W": (36, 82), "E": (92, 110)}             # the middle of the road at each end of the tile
+
 # where the foot of the post stands on the tile, and which way the plate is turned
 CORNER = {"NW": (69, 66), "SE": (59, 125), "SW": (5, 93), "NE": (123, 98)}
 READ_FROM = {"N": "NW", "S": "SE", "W": "SW", "E": "NE"}                          # the corner of a sign that faces the driver coming from there
@@ -68,16 +76,52 @@ def face(kind: str, seen: bool, across: int) -> list[tuple[int, int, tuple]]:
         put(DISC, 17, plain=back)
         if seen:                                          # the bar lies across the road like the plate, with one step
             out.extend((i - 4, 20 + dz + ((i < 4) == (across > 0)), INK["W"]) for i in range(1, 7) for dz in (0, 1))
+    elif kind[:3] == "min":
+        n = kind[3:]
+        disc = DISC12 if len(n) == 3 else DISC10
+        put(disc, 17, plain=back)
+        if seen:                                          # every figure upright, the next one a step lower or higher, as the plate lies across the road
+            for k, (c, x) in enumerate(zip(n, ((-3, 1) if across > 0 else (-4, 0)) if len(n) == 2 else (-4, -2, 2))):
+                top = (24 if len(n) == 2 else 26) - (k if across > 0 else len(n) - 1 - k)
+                out.extend((x + i, top - j, INK["W"]) for j, r in enumerate(DIGIT[c]) for i, ch in enumerate(r) if ch != ".")
+    elif kind == "closed":
+        put(CLOSED, 14, plain=back)
     else:
         put(RING, 10, plain=back)
         put(GIVE, 22, plain=back)
     return out
 
 
+def barrier(img: Image.Image, X: int, Y: int, across: int) -> None:
+    """Z 2: a red and white board across the whole road (44 px on the widest city roads) on two feet"""
+    for x in (-18, 17):
+        for h in range(7):
+            img.putpixel((X + x, Y - h + (x // 2) * across), (*INK["p"], 255))
+        for d in (-2, -1, 1, 2):
+            img.putpixel((X + x + d, Y + (x // 2) * across), (*INK["p"], 255))
+    for x in range(-20, 20):
+        for h in range(6, 11):
+            img.putpixel((X + x, Y - h + (x // 2) * across), (*INK["RW"[((x + 20) // 5) % 2]], 255))
+
+
+def draw_closed(img: Image.Image, end: str) -> None:
+    (X, Y), seen, across = MIDDLE[end], end in "SE", 1 if end in "NS" else -1
+    F = face("closed", seen, across)
+    post = [(x, h, INK["P" if x else "p"]) for x in (-1, 0) for h in range(0 if seen else 11, 15 if seen else 22)]
+    if not seen:                                          # from behind the sign hangs before the board
+        barrier(img, X, Y, across)
+    for x, h, c in (post + F if seen else F + post):
+        img.putpixel((X + x, Y - h), (*c, 255))
+    if seen:
+        barrier(img, X, Y, across)
+
+
 def draw(img: Image.Image, kind: str, corner: str, facing: str) -> None:
+    if kind == "closed":
+        return draw_closed(img, facing)
     (X, Y), seen = CORNER[corner], facing in "SE"
     F = face(kind, seen, 1 if facing in "NS" else -1)
-    if kind == "roundabout" and corner in ("SW", "NE"):       # its disc is wider and would be cut at the tile's edge
+    if kind in ("roundabout", "min100") and corner in ("SW", "NE"):       # its disc is wider and would be cut at the tile's edge
         X, Y = (X + 2, Y + 1) if corner == "SW" else (X - 2, Y - 1)
     top, low = max(h for _, h, _ in F), min(h for x, h, _ in F if x in (-1, 0))
     post = [(x, h, INK["P" if x else "p"]) for x in (-1, 0) for h in range(0, low + 1 if seen else top - 1)]
@@ -89,8 +133,17 @@ SIGNS = {"oneway": [[[("oneway", *q)] for q in ONE_WAY]], "noentry": [[[("noentr
 SIGNS["oneway-noentry"] = [[a + b for a, b in zip(SIGNS["oneway"][0], SIGNS["noentry"][0])], SIGNS["oneway"][0], SIGNS["noentry"][0]]
 
 
+SIGNS.update({k: [[[(k, *q)] for q in ONE_WAY]] for k in ("closed", "min30", "min50", "min80", "min100")})
+
+
 def icon(kinds: list[str]) -> Image.Image:
     ic = Image.new("RGBA", (32, 32), (196, 198, 200, 255))
+    if kinds == ["closed"]:
+        t = Image.new("RGBA", (128, 128), (*BG, 0))
+        draw_closed(t, "S")
+        t = t.crop((20, 82, 52, 114))
+        ic.alpha_composite(t, (0, 2))
+        return ic
     for q, kind in enumerate(kinds):
         x0 = 16 if len(kinds) == 1 else 8 + 15 * q
         flat = [(i - 4, 17 + j, INK["B"]) for j in range(10) for i in range(8)] + [(i - 3, 25 - j, INK[ch]) for j, r in enumerate(ARROW) for i, ch in enumerate(r) if ch != "."]

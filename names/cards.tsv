@@ -543,18 +543,9 @@ ForkPlatformDisplay-Road	Departure display
 EndOfChoose	End of choosing		Pole=White pole
 EndOfChoose_Zn	End of choosing		Pole=Grey pole
 end_of_choose_point	End of choosing		Pole=Older drawing
-Minimum100	Minimum speed		Speed=100 km/h	Pole=White pole
-Minimum30	Minimum speed		Speed=30 km/h	Pole=White pole
-Minimum30_Zn	Minimum speed		Speed=30 km/h	Pole=Grey pole
-Minimum50	Minimum speed		Speed=50 km/h	Pole=White pole
-Minimum50_Zn	Minimum speed		Speed=50 km/h	Pole=Grey pole
-Minimum80	Minimum speed		Speed=80 km/h	Pole=White pole
-Minimum80_Zn	Minimum speed		Speed=80 km/h	Pole=Grey pole
 Policajt	Policeman at a crossroads	
 RisingBollards	Rising bollards	
 RoadGate	Road barrier	
-RoadClosed	Road closed		Pole=White pole
-RoadClosed_Zn	Road closed		Pole=Grey pole
 ForkStandSign-Road	Stand sign	
 TollGate	Toll gate	
 Traffic_Light	Traffic lights		Look=On posts

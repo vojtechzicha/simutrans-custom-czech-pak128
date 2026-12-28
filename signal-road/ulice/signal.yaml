@@ -1,5 +1,5 @@
-# Czech street signs (dist/VZ-Signs-road.pak), see CLAUDE.md "Road signs": one way, no entry, both on one tile and the roundabout. They replace OneWay, NoEntry
-# and RoundAbout (and their _Zn twins) of pak128.cs, which compat.tab turns into these when a save is loaded (legacy/pak128cs-road-signs/).
+# Czech street signs (dist/VZ-Signs-road.pak), see CLAUDE.md "Road signs": one way, no entry, both on one tile, the roundabout, minimum speed (C 6a) and road closed (B 1, Z 2).
+# They replace OneWay, NoEntry, RoundAbout, Minimum30/50/80/100 and RoadClosed (and their _Zn twins) of pak128.cs, which compat.tab turns into these when a save is loaded (legacy/pak128cs-road-signs/).
 # faces_exit and part[] are known only to the fork (simutrans-122.0 ebd58ac): the no entry sign goes by the way out of its tile.
 # Sheets are generated: python tools/gen_streetsigns.py signal-road/ulice/sprites
 group: Signs
@@ -30,3 +30,34 @@ objects:
   name_en: Roundabout, give way
   name_cs: Kruhový objezd, dej přednost v jízdě
   card: {name: "Roundabout"}
+# for both directions: no single_way, a picture at each end of the road for whoever comes in there
+- id: RoadClosed
+  sprite: closed
+  fields: {min_speed: 400, cost: 500, offset_left: 0}
+  name_en: Road closed
+  name_cs: Uzavřená silnice (zákaz vjezdu všech vozidel)
+  card: {name: "Road closed"}
+- id: Minimum-30
+  sprite: min30
+  fields: {min_speed: 30, cost: 500, offset_left: 0}
+  name_en: Minimum speed 30 km/h
+  name_cs: Nejnižší dovolená rychlost 30 km/h
+  card: {name: "Minimum speed", Speed: "30 km/h"}
+- id: Minimum-50
+  sprite: min50
+  fields: {min_speed: 50, cost: 500, offset_left: 0}
+  name_en: Minimum speed 50 km/h
+  name_cs: Nejnižší dovolená rychlost 50 km/h
+  card: {name: "Minimum speed", Speed: "50 km/h"}
+- id: Minimum-80
+  sprite: min80
+  fields: {min_speed: 80, cost: 500, offset_left: 0}
+  name_en: Minimum speed 80 km/h
+  name_cs: Nejnižší dovolená rychlost 80 km/h
+  card: {name: "Minimum speed", Speed: "80 km/h"}
+- id: Minimum-100
+  sprite: min100
+  fields: {min_speed: 100, cost: 500, offset_left: 0}
+  name_en: Minimum speed 100 km/h
+  name_cs: Nejnižší dovolená rychlost 100 km/h
+  card: {name: "Minimum speed", Speed: "100 km/h"}
