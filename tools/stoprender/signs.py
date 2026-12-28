@@ -15,7 +15,7 @@ import core
 
 INK = dict(B=(0x1C, 0x58, 0xC4), b=(0x1E, 0x7E, 0xC8), N=(0x24, 0x2C, 0x86), W=(0xF4, 0xF5, 0xF5), K=(0x1E, 0x20, 0x26), P=(0xB4, 0xBA, 0xBE), p=(0x8C, 0x92, 0x98), S=(0x9A, 0xA0, 0xA6),
            L=(0xC8, 0xCE, 0xD4), D=(0x3A, 0x40, 0x48), R=(0xD8, 0x28, 0x2E), r=(0xA8, 0x1E, 0x26), Y=(0xF4, 0xC8, 0x24), y=(0xC8, 0x9A, 0x2A), g=(0x2E, 0x86, 0x5A), O=(0x30, 0xA0, 0x46),
-           l=(0xC2, 0xD4, 0xE8), G=(0x5C, 0x62, 0x68), F=(0xE2, 0xE5, 0xE6), C=(0x1E, 0x34, 0xB4), o=(0xE4, 0x80, 0x22))
+           l=(0xC2, 0xD4, 0xE8), G=(0x5C, 0x62, 0x68), F=(0xE2, 0xE5, 0xE6), C=(0x1E, 0x34, 0xB4), o=(0xE4, 0x80, 0x22), E=(0x2F, 0x86, 0x4E), e=(0x22, 0x66, 0x3C))
 DISC = ["..BBBB..",
         ".BBBBBB.",
         "BBWWWWBB",
@@ -132,6 +132,16 @@ SIGNS = {
     "odis": Drawing(["..YYYYYYY", "..YWWWWWY", "..YWbbbWY", "..YWbWbWY", "..YWbbbWY", "..YWbWbWY", "..YWWWWWY", "..YbbbbbY", "..YYYYYYY", "..Y......"],
                     n_("..Y......", 2) + ["FFFFF....", "FWWWF....", "FLLWF....", "FWWWF....", "FLLWF....", "FFFFF...."] + n_("..Y......", 9), n_("..Y......", 2) + n_("YYYYY....", 6) + n_("..Y......", 9),
                     post=2, flag=True, foot="..Y......"),
+    # Opava: the tall yellow frame on two legs, below the timetable the orange plate with the silver bin (photo Opava východ, z Janské ulice); Havířov: the long green oval with the round sign and the cream name plate;
+    # Karviná and Frýdek-Místek: the flat green frame with rounded corners on one leg, the square sign, the green name strip, the tall timetable; the villages round them: two green tubes joined by a half circle
+    # (stations_regular.md, posts 1c, 12, 13 and N; street view, looked at only)
+    "opava": Drawing(["YYYYYYYY", "YBBBBBBY", "YBWWWWBY", "YBKKKKBY", "YBWWWWBY", "YBBBBBBY", "YYYYYYYY", "YbWWbWbY", "YYYYYYYY"],
+                     ["YWWWWWWY", "YLLWLLWY", "YWWWWWWY", "YLLLWLWY", "YYYYYYYY", "YooooooY", "YoSSSSoY", "YoPPPPoY", "YoPPPPoY", "YoSSSSoY", "YooooooY", "YYYYYYYY", "Y......Y", "Y......Y", "Y......Y"],
+                     n_("YSSSSSSY", 4) + ["YYYYYYYY"] + n_("YooooooY", 6) + ["YYYYYYYY"] + n_("Y......Y", 3), foot="Y......Y"),
+    "havirov": Drawing(["..EEEE..", ".EBBBBE.", "EBBWWBBE", "EBWKKWBE", "EBWKKWBE", "EBBWWBBE", "E.BBBB.E", "EWWWWWWE", "EWNNWNWE", "EWWWWWWE"],
+                       ["EFFFFFFE", "EFLLFLFE", "EFFFFFFE", "EFLFLLFE", "EFFFFFFE", "E......E", ".E....E.", "..EEEE.."] + n_("...Ee...", 7), n_("ESSSSSSE", 5) + ["E......E", ".E....E.", "..EEEE.."] + n_("...Ee...", 7), foot="...Ee..."),
+    "karvina": Drawing([".EEEEEE.", "EBBBBBBE", "EBWWWWBE", "EBKKKKBE", "EBKKKKBE", "EBWWWWBE", "EBBBBBBE", "EEEEEEEE", "EWWEWEWE", "EEEEEEEE"],
+                       ["EWWWWWWE", "ELLWLLWE", "EWWWWWWE", "ELLLWLWE", "EWWWWWWE", "ELLWLLWE", "EWWWWWWE", "EEEEEEEE"] + n_("...Ee...", 8), n_("EeeeeeeE", 7) + ["EEEEEEEE"] + n_("...Ee...", 8), foot="...Ee..."),
     # Ostrava before: the yellow fork with the rounded frame (photo Ostrava, Nová Ves, vodárna, zastávky)
     "dpo_old": Drawing(["..YYYY..", ".YBBBBY.", "YBWWWWBY", "YBWKKWBY", "YBWKKWBY", "YBWWWWBY", "YBBBBBBY", "YWWWWWWY", "YBBBBBBY", "YWWWWWWY", ".Y....Y.", "..YYYY.."],
                        n_("...Yy...", 2) + [".YYYYYY.", ".YWWWWY.", ".YLLLWY.", ".YWWWWY.", ".YLLLWY.", ".YYYYYY."] + n_("...Yy...", 8), n_("...Yy...", 2) + n_(".YYYYYY.", 6) + n_("...Yy...", 8), foot="...Yy..."),
@@ -181,6 +191,8 @@ SIGNS = {
     "beroun": Drawing(["WWWWWWWW", "WBBBBBBW", "WBWWWWBW", "WBKKKKBW", "WBWWWWBW", "WBBBBBBW", "WWWWWWWW", "WNNNNNNW", "WNNWWNNW", "WNNNWNNW", "WNNNWNNW", "WNNNWNNW", "WNNNNNNW", "WWWWWWWW"], ["WSSSSSSW", "WSLLLSSW", "WSSSSSSW", "WSLLSSSW", "WSSSSSSW"] + n_("WWWWWWWW", 12), n_("WWWWWWWW", 17), foot="WWWWWWWW"),
 }
 
+_v = SIGNS["arch"]
+SIGNS["arch_green"] = Drawing(*[[r.replace("P", "E").replace("p", "e") for r in q] for q in (_v.up, _v.low, _v.back)], disc=_v.disc, post=_v.post, short=[r.replace("P", "E").replace("p", "e") for r in _v.short])
 _v = SIGNS["vdv"]
 SIGNS["vdv_orange"] = Drawing(*[[r.replace("P", "o").replace("p", "o") for r in q] for q in (_v.up, _v.low, _v.back)], disc=_v.disc, foot="...oo...")
 

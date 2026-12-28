@@ -725,6 +725,8 @@ A station whose every platform tile has a roof is wrong: real roofs end after a 
 - **Numbers on a wall**: `numbered` lays a digit out on the pixel grid of the finished picture, one step per column, and picks the wall by its real direction (`ctx.n` is in the real frame, `ctx.a` / `ctx.c` are not). Drawn in the tile frame, the numbers showed on one road direction only.
 - **Assumed, not seen**: the side of the office wing at Ostrava hl.n., the outside of the Mošnov hall; Český Těšín's terminal and Hranečník follow the list's description. **Left out**: the footbridges of Třinec and Ostrava hl.n., which span all tracks, and the glazed stairs there.
 
+**Village and city stops** (`station-road/msk-zastavky/`, `tools/stoprender/msk_road.py`, 2026-12-28, after 134 stops looked at): the yellow `odis` post alone and with nine shelters, the city posts of Opava, Havířov, Karviná / Frýdek-Místek with their shelters, the green arch; `-L`, `-P`, `-BS`. Most shelters are those of the IREDO and Zlín sets in other colours: `tinted(shelter, {old colour: new colour})`. New are `white_hut` (the commonest of the kraj) and `a_frame` (Bystřice).
+
 Ostrava's tram stops (`station-tram/msk-zastavky/`, `VZ-StationsMSK-tram.pak`, `tools/stoprender/msk_tram.py`) were drawn after the list of the Moravskoslezský timetable session and Commons photographs; the owner had asked for them.
 
 - `Tram-Ostrava-<Ground>-<New|Old>[-Shelter]-<L|P>`: four grounds, two styles (anthracite since 2021; yellow post and blue shelter before), with or without a shelter. `Island` has a railing, `Fast` one between the two tracks, `Village` is line 5 with the huts of Horní and Dolní Lhota.

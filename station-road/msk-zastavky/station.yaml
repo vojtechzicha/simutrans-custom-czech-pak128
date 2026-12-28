@@ -1,0 +1,525 @@
+# The ordinary road stops of the Moravskoslezský kraj (tools/stoprender/msk_road.py), after the list of the Moravskoslezský timetable session
+# (stations_regular.md, orders A to N, 134 stops looked at): the yellow ODIS post alone and with nine shelters, the city stops of Opava, Havířov,
+# Karviná and Frýdek-Místek, the green arch. -L is the far kerb (north or west of the road), -P the near one, -BS has the shelter on the far
+# kerb and the sign alone on the other. Intro years are estimates.
+#
+# Sprites are generated: python tools/gen_stops.py station-road/msk-zastavky [--only SPRITE] [--preview DIR]
+
+group: StationsMSK
+stretch: 1.8
+
+preview_vehicle: {sheet: ../../vehicle-bus/odis/crossway_le_line_12m/sprites/transdev.png, row: 0, yoff: 0}
+
+objects:
+  - id: Stop-ODIS-Sign-Verge-L
+    sprite: verge-l
+    layouts: 8
+    generate: {model: msk_r_verge, side: L}
+    name_en: "Village stop, Moravskoslezský kraj, post in the verge, left side"
+    name_cs: "Zastávka na vsi, Moravskoslezský kraj, označník u krajnice, vlevo"
+    card: {name: "Village stop, Moravskoslezský kraj", place: "Moravskoslezský kraj", Side: "Left side", Ground: "Verge", Shelter: "Post only"}
+    fields: {level: 1, enables_pax: 1, intro_year: 2005}
+
+  - id: Stop-ODIS-Sign-Verge-P
+    sprite: verge-p
+    layouts: 8
+    generate: {model: msk_r_verge, side: P}
+    name_en: "Village stop, Moravskoslezský kraj, post in the verge, right side"
+    name_cs: "Zastávka na vsi, Moravskoslezský kraj, označník u krajnice, vpravo"
+    card: {name: "Village stop, Moravskoslezský kraj", place: "Moravskoslezský kraj", Side: "Right side", Ground: "Verge", Shelter: "Post only"}
+    fields: {level: 1, enables_pax: 1, intro_year: 2005}
+
+  - id: Stop-ODIS-Sign-Verge-BS
+    sprite: verge-bs
+    layouts: 8
+    generate: {model: msk_r_verge_bs, side: L}
+    name_en: "Village stop, Moravskoslezský kraj, post in the verge, both sides"
+    name_cs: "Zastávka na vsi, Moravskoslezský kraj, označník u krajnice, obě strany"
+    card: {name: "Village stop, Moravskoslezský kraj", place: "Moravskoslezský kraj", Side: "Both sides", Ground: "Verge", Shelter: "Post only"}
+    fields: {level: 1, enables_pax: 1, intro_year: 2005}
+
+  - id: Stop-ODIS-Sign-Paving-L
+    sprite: paving-l
+    layouts: 8
+    generate: {model: msk_r_paving, side: L}
+    name_en: "Village stop, Moravskoslezský kraj, post on a pavement, left side"
+    name_cs: "Zastávka na vsi, Moravskoslezský kraj, označník na chodníku, vlevo"
+    card: {name: "Village stop, Moravskoslezský kraj", place: "Moravskoslezský kraj", Side: "Left side", Ground: "Pavement", Shelter: "Post only"}
+    fields: {level: 1, enables_pax: 1, intro_year: 2005}
+
+  - id: Stop-ODIS-Sign-Paving-P
+    sprite: paving-p
+    layouts: 8
+    generate: {model: msk_r_paving, side: P}
+    name_en: "Village stop, Moravskoslezský kraj, post on a pavement, right side"
+    name_cs: "Zastávka na vsi, Moravskoslezský kraj, označník na chodníku, vpravo"
+    card: {name: "Village stop, Moravskoslezský kraj", place: "Moravskoslezský kraj", Side: "Right side", Ground: "Pavement", Shelter: "Post only"}
+    fields: {level: 1, enables_pax: 1, intro_year: 2005}
+
+  - id: Stop-ODIS-Sign-Paving-BS
+    sprite: paving-bs
+    layouts: 8
+    generate: {model: msk_r_paving_bs, side: L}
+    name_en: "Village stop, Moravskoslezský kraj, post on a pavement, both sides"
+    name_cs: "Zastávka na vsi, Moravskoslezský kraj, označník na chodníku, obě strany"
+    card: {name: "Village stop, Moravskoslezský kraj", place: "Moravskoslezský kraj", Side: "Both sides", Ground: "Pavement", Shelter: "Post only"}
+    fields: {level: 1, enables_pax: 1, intro_year: 2005}
+
+  - id: Stop-ODIS-Hut-L
+    sprite: hut-l
+    layouts: 8
+    generate: {model: msk_r_hut, side: L}
+    name_en: "Village stop, Moravskoslezský kraj, white hut with a deep dark roof edge, left side"
+    name_cs: "Zastávka na vsi, Moravskoslezský kraj, bílá čekárna s vysokou tmavou atikou, vlevo"
+    card: {name: "Village stop, Moravskoslezský kraj", place: "Moravskoslezský kraj", Side: "Left side", Ground: "Verge", Shelter: "White hut, dark roof edge"}
+    fields: {level: 3, enables_pax: 1, intro_year: 1980}
+
+  - id: Stop-ODIS-Hut-P
+    sprite: hut-p
+    layouts: 8
+    generate: {model: msk_r_hut, side: P}
+    name_en: "Village stop, Moravskoslezský kraj, white hut with a deep dark roof edge, right side"
+    name_cs: "Zastávka na vsi, Moravskoslezský kraj, bílá čekárna s vysokou tmavou atikou, vpravo"
+    card: {name: "Village stop, Moravskoslezský kraj", place: "Moravskoslezský kraj", Side: "Right side", Ground: "Verge", Shelter: "White hut, dark roof edge"}
+    fields: {level: 3, enables_pax: 1, intro_year: 1980}
+
+  - id: Stop-ODIS-Hut-BS
+    sprite: hut-bs
+    layouts: 8
+    generate: {model: msk_r_hut_bs, side: L}
+    name_en: "Village stop, Moravskoslezský kraj, white hut with a deep dark roof edge, both sides"
+    name_cs: "Zastávka na vsi, Moravskoslezský kraj, bílá čekárna s vysokou tmavou atikou, obě strany"
+    card: {name: "Village stop, Moravskoslezský kraj", place: "Moravskoslezský kraj", Side: "Both sides", Ground: "Verge", Shelter: "White hut, dark roof edge"}
+    fields: {level: 3, enables_pax: 1, intro_year: 1980}
+
+  - id: Stop-ODIS-Glass-L
+    sprite: glass-l
+    layouts: 8
+    generate: {model: msk_r_glass, side: L}
+    name_en: "Village stop, Moravskoslezský kraj, flat glass shelter, left side"
+    name_cs: "Zastávka na vsi, Moravskoslezský kraj, skleněný přístřešek s plochou střechou, vlevo"
+    card: {name: "Village stop, Moravskoslezský kraj", place: "Moravskoslezský kraj", Side: "Left side", Ground: "Pavement", Shelter: "Flat glass"}
+    fields: {level: 3, enables_pax: 1, intro_year: 2005}
+
+  - id: Stop-ODIS-Glass-P
+    sprite: glass-p
+    layouts: 8
+    generate: {model: msk_r_glass, side: P}
+    name_en: "Village stop, Moravskoslezský kraj, flat glass shelter, right side"
+    name_cs: "Zastávka na vsi, Moravskoslezský kraj, skleněný přístřešek s plochou střechou, vpravo"
+    card: {name: "Village stop, Moravskoslezský kraj", place: "Moravskoslezský kraj", Side: "Right side", Ground: "Pavement", Shelter: "Flat glass"}
+    fields: {level: 3, enables_pax: 1, intro_year: 2005}
+
+  - id: Stop-ODIS-Glass-BS
+    sprite: glass-bs
+    layouts: 8
+    generate: {model: msk_r_glass_bs, side: L}
+    name_en: "Village stop, Moravskoslezský kraj, flat glass shelter, both sides"
+    name_cs: "Zastávka na vsi, Moravskoslezský kraj, skleněný přístřešek s plochou střechou, obě strany"
+    card: {name: "Village stop, Moravskoslezský kraj", place: "Moravskoslezský kraj", Side: "Both sides", Ground: "Pavement", Shelter: "Flat glass"}
+    fields: {level: 3, enables_pax: 1, intro_year: 2005}
+
+  - id: Stop-ODIS-Timber-L
+    sprite: timber-l
+    layouts: 8
+    generate: {model: msk_r_timber, side: L}
+    name_en: "Village stop, Moravskoslezský kraj, timber cabin, dark brown roof, left side"
+    name_cs: "Zastávka na vsi, Moravskoslezský kraj, dřevěná čekárna, tmavě hnědá střecha, vlevo"
+    card: {name: "Village stop, Moravskoslezský kraj", place: "Moravskoslezský kraj", Side: "Left side", Ground: "Verge", Shelter: "Timber cabin"}
+    fields: {level: 3, enables_pax: 1, intro_year: 1995}
+
+  - id: Stop-ODIS-Timber-P
+    sprite: timber-p
+    layouts: 8
+    generate: {model: msk_r_timber, side: P}
+    name_en: "Village stop, Moravskoslezský kraj, timber cabin, dark brown roof, right side"
+    name_cs: "Zastávka na vsi, Moravskoslezský kraj, dřevěná čekárna, tmavě hnědá střecha, vpravo"
+    card: {name: "Village stop, Moravskoslezský kraj", place: "Moravskoslezský kraj", Side: "Right side", Ground: "Verge", Shelter: "Timber cabin"}
+    fields: {level: 3, enables_pax: 1, intro_year: 1995}
+
+  - id: Stop-ODIS-Timber-BS
+    sprite: timber-bs
+    layouts: 8
+    generate: {model: msk_r_timber_bs, side: L}
+    name_en: "Village stop, Moravskoslezský kraj, timber cabin, dark brown roof, both sides"
+    name_cs: "Zastávka na vsi, Moravskoslezský kraj, dřevěná čekárna, tmavě hnědá střecha, obě strany"
+    card: {name: "Village stop, Moravskoslezský kraj", place: "Moravskoslezský kraj", Side: "Both sides", Ground: "Verge", Shelter: "Timber cabin"}
+    fields: {level: 3, enables_pax: 1, intro_year: 1995}
+
+  - id: Stop-ODIS-Arched-L
+    sprite: arched-l
+    layouts: 8
+    generate: {model: msk_r_arched, side: L}
+    name_en: "Village stop, Moravskoslezský kraj, glass shelter with two arches, left side"
+    name_cs: "Zastávka na vsi, Moravskoslezský kraj, skleněný přístřešek se dvěma oblouky, vlevo"
+    card: {name: "Village stop, Moravskoslezský kraj", place: "Moravskoslezský kraj", Side: "Left side", Ground: "Pavement", Shelter: "Two arches"}
+    fields: {level: 3, enables_pax: 1, intro_year: 2000}
+
+  - id: Stop-ODIS-Arched-P
+    sprite: arched-p
+    layouts: 8
+    generate: {model: msk_r_arched, side: P}
+    name_en: "Village stop, Moravskoslezský kraj, glass shelter with two arches, right side"
+    name_cs: "Zastávka na vsi, Moravskoslezský kraj, skleněný přístřešek se dvěma oblouky, vpravo"
+    card: {name: "Village stop, Moravskoslezský kraj", place: "Moravskoslezský kraj", Side: "Right side", Ground: "Pavement", Shelter: "Two arches"}
+    fields: {level: 3, enables_pax: 1, intro_year: 2000}
+
+  - id: Stop-ODIS-Arched-BS
+    sprite: arched-bs
+    layouts: 8
+    generate: {model: msk_r_arched_bs, side: L}
+    name_en: "Village stop, Moravskoslezský kraj, glass shelter with two arches, both sides"
+    name_cs: "Zastávka na vsi, Moravskoslezský kraj, skleněný přístřešek se dvěma oblouky, obě strany"
+    card: {name: "Village stop, Moravskoslezský kraj", place: "Moravskoslezský kraj", Side: "Both sides", Ground: "Pavement", Shelter: "Two arches"}
+    fields: {level: 3, enables_pax: 1, intro_year: 2000}
+
+  - id: Stop-ODIS-Curved-L
+    sprite: curved-l
+    layouts: 8
+    generate: {model: msk_r_curved, side: L}
+    name_en: "Village stop, Moravskoslezský kraj, shelter with a rounded roof, left side"
+    name_cs: "Zastávka na vsi, Moravskoslezský kraj, přístřešek s oblou střechou, vlevo"
+    card: {name: "Village stop, Moravskoslezský kraj", place: "Moravskoslezský kraj", Side: "Left side", Ground: "Pavement", Shelter: "Rounded roof"}
+    fields: {level: 3, enables_pax: 1, intro_year: 2000}
+
+  - id: Stop-ODIS-Curved-P
+    sprite: curved-p
+    layouts: 8
+    generate: {model: msk_r_curved, side: P}
+    name_en: "Village stop, Moravskoslezský kraj, shelter with a rounded roof, right side"
+    name_cs: "Zastávka na vsi, Moravskoslezský kraj, přístřešek s oblou střechou, vpravo"
+    card: {name: "Village stop, Moravskoslezský kraj", place: "Moravskoslezský kraj", Side: "Right side", Ground: "Pavement", Shelter: "Rounded roof"}
+    fields: {level: 3, enables_pax: 1, intro_year: 2000}
+
+  - id: Stop-ODIS-Curved-BS
+    sprite: curved-bs
+    layouts: 8
+    generate: {model: msk_r_curved_bs, side: L}
+    name_en: "Village stop, Moravskoslezský kraj, shelter with a rounded roof, both sides"
+    name_cs: "Zastávka na vsi, Moravskoslezský kraj, přístřešek s oblou střechou, obě strany"
+    card: {name: "Village stop, Moravskoslezský kraj", place: "Moravskoslezský kraj", Side: "Both sides", Ground: "Pavement", Shelter: "Rounded roof"}
+    fields: {level: 3, enables_pax: 1, intro_year: 2000}
+
+  - id: Stop-ODIS-NamePlate-L
+    sprite: nameplate-l
+    layouts: 8
+    generate: {model: msk_r_nameplate, side: L}
+    name_en: "Village stop, Moravskoslezský kraj, shingle roof with a name plate, left side"
+    name_cs: "Zastávka na vsi, Moravskoslezský kraj, šindelová střecha s cedulí, vlevo"
+    card: {name: "Village stop, Moravskoslezský kraj", place: "Moravskoslezský kraj", Side: "Left side", Ground: "Verge", Shelter: "Name plate, shingle roof"}
+    fields: {level: 3, enables_pax: 1, intro_year: 2000}
+
+  - id: Stop-ODIS-NamePlate-P
+    sprite: nameplate-p
+    layouts: 8
+    generate: {model: msk_r_nameplate, side: P}
+    name_en: "Village stop, Moravskoslezský kraj, shingle roof with a name plate, right side"
+    name_cs: "Zastávka na vsi, Moravskoslezský kraj, šindelová střecha s cedulí, vpravo"
+    card: {name: "Village stop, Moravskoslezský kraj", place: "Moravskoslezský kraj", Side: "Right side", Ground: "Verge", Shelter: "Name plate, shingle roof"}
+    fields: {level: 3, enables_pax: 1, intro_year: 2000}
+
+  - id: Stop-ODIS-NamePlate-BS
+    sprite: nameplate-bs
+    layouts: 8
+    generate: {model: msk_r_nameplate_bs, side: L}
+    name_en: "Village stop, Moravskoslezský kraj, shingle roof with a name plate, both sides"
+    name_cs: "Zastávka na vsi, Moravskoslezský kraj, šindelová střecha s cedulí, obě strany"
+    card: {name: "Village stop, Moravskoslezský kraj", place: "Moravskoslezský kraj", Side: "Both sides", Ground: "Verge", Shelter: "Name plate, shingle roof"}
+    fields: {level: 3, enables_pax: 1, intro_year: 2000}
+
+  - id: Stop-ODIS-Tilted-L
+    sprite: tilted-l
+    layouts: 8
+    generate: {model: msk_r_tilted, side: L}
+    name_en: "Village stop, Moravskoslezský kraj, glass wing tilted up, left side"
+    name_cs: "Zastávka na vsi, Moravskoslezský kraj, skleněné křídlo šikmo vzhůru, vlevo"
+    card: {name: "Village stop, Moravskoslezský kraj", place: "Moravskoslezský kraj", Side: "Left side", Ground: "Pavement", Shelter: "Tilted roof"}
+    fields: {level: 3, enables_pax: 1, intro_year: 2015}
+
+  - id: Stop-ODIS-Tilted-P
+    sprite: tilted-p
+    layouts: 8
+    generate: {model: msk_r_tilted, side: P}
+    name_en: "Village stop, Moravskoslezský kraj, glass wing tilted up, right side"
+    name_cs: "Zastávka na vsi, Moravskoslezský kraj, skleněné křídlo šikmo vzhůru, vpravo"
+    card: {name: "Village stop, Moravskoslezský kraj", place: "Moravskoslezský kraj", Side: "Right side", Ground: "Pavement", Shelter: "Tilted roof"}
+    fields: {level: 3, enables_pax: 1, intro_year: 2015}
+
+  - id: Stop-ODIS-Tilted-BS
+    sprite: tilted-bs
+    layouts: 8
+    generate: {model: msk_r_tilted_bs, side: L}
+    name_en: "Village stop, Moravskoslezský kraj, glass wing tilted up, both sides"
+    name_cs: "Zastávka na vsi, Moravskoslezský kraj, skleněné křídlo šikmo vzhůru, obě strany"
+    card: {name: "Village stop, Moravskoslezský kraj", place: "Moravskoslezský kraj", Side: "Both sides", Ground: "Pavement", Shelter: "Tilted roof"}
+    fields: {level: 3, enables_pax: 1, intro_year: 2015}
+
+  - id: Stop-ODIS-Tiled-L
+    sprite: tiled-l
+    layouts: 8
+    generate: {model: msk_r_tiled, side: L}
+    name_en: "Village stop, Moravskoslezský kraj, walled hut with a tiled roof, left side"
+    name_cs: "Zastávka na vsi, Moravskoslezský kraj, zděná čekárna s taškovou střechou, vlevo"
+    card: {name: "Village stop, Moravskoslezský kraj", place: "Moravskoslezský kraj", Side: "Left side", Ground: "Verge", Shelter: "Tiled roof"}
+    fields: {level: 3, enables_pax: 1, intro_year: 1980}
+
+  - id: Stop-ODIS-Tiled-P
+    sprite: tiled-p
+    layouts: 8
+    generate: {model: msk_r_tiled, side: P}
+    name_en: "Village stop, Moravskoslezský kraj, walled hut with a tiled roof, right side"
+    name_cs: "Zastávka na vsi, Moravskoslezský kraj, zděná čekárna s taškovou střechou, vpravo"
+    card: {name: "Village stop, Moravskoslezský kraj", place: "Moravskoslezský kraj", Side: "Right side", Ground: "Verge", Shelter: "Tiled roof"}
+    fields: {level: 3, enables_pax: 1, intro_year: 1980}
+
+  - id: Stop-ODIS-Tiled-BS
+    sprite: tiled-bs
+    layouts: 8
+    generate: {model: msk_r_tiled_bs, side: L}
+    name_en: "Village stop, Moravskoslezský kraj, walled hut with a tiled roof, both sides"
+    name_cs: "Zastávka na vsi, Moravskoslezský kraj, zděná čekárna s taškovou střechou, obě strany"
+    card: {name: "Village stop, Moravskoslezský kraj", place: "Moravskoslezský kraj", Side: "Both sides", Ground: "Verge", Shelter: "Tiled roof"}
+    fields: {level: 3, enables_pax: 1, intro_year: 1980}
+
+  - id: Stop-ODIS-AFrame-L
+    sprite: aframe-l
+    layouts: 8
+    generate: {model: msk_r_aframe, side: L}
+    name_en: "Village stop, Moravskoslezský kraj, timber A-frame of Bystřice, left side"
+    name_cs: "Zastávka na vsi, Moravskoslezský kraj, dřevěné áčko z Bystřice, vlevo"
+    card: {name: "Village stop, Moravskoslezský kraj", place: "Moravskoslezský kraj", Side: "Left side", Ground: "Verge", Shelter: "Timber A-frame"}
+    fields: {level: 3, enables_pax: 1, intro_year: 2005}
+
+  - id: Stop-ODIS-AFrame-P
+    sprite: aframe-p
+    layouts: 8
+    generate: {model: msk_r_aframe, side: P}
+    name_en: "Village stop, Moravskoslezský kraj, timber A-frame of Bystřice, right side"
+    name_cs: "Zastávka na vsi, Moravskoslezský kraj, dřevěné áčko z Bystřice, vpravo"
+    card: {name: "Village stop, Moravskoslezský kraj", place: "Moravskoslezský kraj", Side: "Right side", Ground: "Verge", Shelter: "Timber A-frame"}
+    fields: {level: 3, enables_pax: 1, intro_year: 2005}
+
+  - id: Stop-ODIS-AFrame-BS
+    sprite: aframe-bs
+    layouts: 8
+    generate: {model: msk_r_aframe_bs, side: L}
+    name_en: "Village stop, Moravskoslezský kraj, timber A-frame of Bystřice, both sides"
+    name_cs: "Zastávka na vsi, Moravskoslezský kraj, dřevěné áčko z Bystřice, obě strany"
+    card: {name: "Village stop, Moravskoslezský kraj", place: "Moravskoslezský kraj", Side: "Both sides", Ground: "Verge", Shelter: "Timber A-frame"}
+    fields: {level: 3, enables_pax: 1, intro_year: 2005}
+
+  - id: Stop-Opava-Sign-L
+    sprite: opava-l
+    layouts: 8
+    generate: {model: msk_r_opava, side: L}
+    name_en: "Opava city stop, post, left side"
+    name_cs: "Zastávka MHD Opava, označník, vlevo"
+    card: {name: "Opava city stop", place: "Moravskoslezský kraj", Side: "Left side", Shelter: "Post only"}
+    fields: {level: 2, enables_pax: 1, intro_year: 2008}
+
+  - id: Stop-Opava-Sign-P
+    sprite: opava-p
+    layouts: 8
+    generate: {model: msk_r_opava, side: P}
+    name_en: "Opava city stop, post, right side"
+    name_cs: "Zastávka MHD Opava, označník, vpravo"
+    card: {name: "Opava city stop", place: "Moravskoslezský kraj", Side: "Right side", Shelter: "Post only"}
+    fields: {level: 2, enables_pax: 1, intro_year: 2008}
+
+  - id: Stop-Opava-Sign-BS
+    sprite: opava-bs
+    layouts: 8
+    generate: {model: msk_r_opava_bs, side: L}
+    name_en: "Opava city stop, post, both sides"
+    name_cs: "Zastávka MHD Opava, označník, obě strany"
+    card: {name: "Opava city stop", place: "Moravskoslezský kraj", Side: "Both sides", Shelter: "Post only"}
+    fields: {level: 2, enables_pax: 1, intro_year: 2008}
+
+  - id: Stop-Opava-Glass-L
+    sprite: opava-glass-l
+    layouts: 8
+    generate: {model: msk_r_opava_glass, side: L}
+    name_en: "Opava city stop, dark green glass shelter, left side"
+    name_cs: "Zastávka MHD Opava, tmavě zelený skleněný přístřešek, vlevo"
+    card: {name: "Opava city stop", place: "Moravskoslezský kraj", Side: "Left side", Shelter: "Green steel"}
+    fields: {level: 4, enables_pax: 1, intro_year: 2008}
+
+  - id: Stop-Opava-Glass-P
+    sprite: opava-glass-p
+    layouts: 8
+    generate: {model: msk_r_opava_glass, side: P}
+    name_en: "Opava city stop, dark green glass shelter, right side"
+    name_cs: "Zastávka MHD Opava, tmavě zelený skleněný přístřešek, vpravo"
+    card: {name: "Opava city stop", place: "Moravskoslezský kraj", Side: "Right side", Shelter: "Green steel"}
+    fields: {level: 4, enables_pax: 1, intro_year: 2008}
+
+  - id: Stop-Opava-Glass-BS
+    sprite: opava-glass-bs
+    layouts: 8
+    generate: {model: msk_r_opava_glass_bs, side: L}
+    name_en: "Opava city stop, dark green glass shelter, both sides"
+    name_cs: "Zastávka MHD Opava, tmavě zelený skleněný přístřešek, obě strany"
+    card: {name: "Opava city stop", place: "Moravskoslezský kraj", Side: "Both sides", Shelter: "Green steel"}
+    fields: {level: 4, enables_pax: 1, intro_year: 2008}
+
+  - id: Stop-Havirov-Sign-L
+    sprite: havirov-l
+    layouts: 8
+    generate: {model: msk_r_havirov, side: L}
+    name_en: "Havířov city stop, green oval post, left side"
+    name_cs: "Zastávka MHD Havířov, zelený oválný označník, vlevo"
+    card: {name: "Havířov city stop", place: "Moravskoslezský kraj", Side: "Left side", Shelter: "Post only"}
+    fields: {level: 2, enables_pax: 1, intro_year: 2008}
+
+  - id: Stop-Havirov-Sign-P
+    sprite: havirov-p
+    layouts: 8
+    generate: {model: msk_r_havirov, side: P}
+    name_en: "Havířov city stop, green oval post, right side"
+    name_cs: "Zastávka MHD Havířov, zelený oválný označník, vpravo"
+    card: {name: "Havířov city stop", place: "Moravskoslezský kraj", Side: "Right side", Shelter: "Post only"}
+    fields: {level: 2, enables_pax: 1, intro_year: 2008}
+
+  - id: Stop-Havirov-Sign-BS
+    sprite: havirov-bs
+    layouts: 8
+    generate: {model: msk_r_havirov_bs, side: L}
+    name_en: "Havířov city stop, green oval post, both sides"
+    name_cs: "Zastávka MHD Havířov, zelený oválný označník, obě strany"
+    card: {name: "Havířov city stop", place: "Moravskoslezský kraj", Side: "Both sides", Shelter: "Post only"}
+    fields: {level: 2, enables_pax: 1, intro_year: 2008}
+
+  - id: Stop-Havirov-Arched-L
+    sprite: havirov-arched-l
+    layouts: 8
+    generate: {model: msk_r_havirov_arched, side: L}
+    name_en: "Havířov city stop, dark green shelter with arches, left side"
+    name_cs: "Zastávka MHD Havířov, tmavě zelený přístřešek s obloučky, vlevo"
+    card: {name: "Havířov city stop", place: "Moravskoslezský kraj", Side: "Left side", Shelter: "Small vaults, green"}
+    fields: {level: 4, enables_pax: 1, intro_year: 2008}
+
+  - id: Stop-Havirov-Arched-P
+    sprite: havirov-arched-p
+    layouts: 8
+    generate: {model: msk_r_havirov_arched, side: P}
+    name_en: "Havířov city stop, dark green shelter with arches, right side"
+    name_cs: "Zastávka MHD Havířov, tmavě zelený přístřešek s obloučky, vpravo"
+    card: {name: "Havířov city stop", place: "Moravskoslezský kraj", Side: "Right side", Shelter: "Small vaults, green"}
+    fields: {level: 4, enables_pax: 1, intro_year: 2008}
+
+  - id: Stop-Havirov-Arched-BS
+    sprite: havirov-arched-bs
+    layouts: 8
+    generate: {model: msk_r_havirov_arched_bs, side: L}
+    name_en: "Havířov city stop, dark green shelter with arches, both sides"
+    name_cs: "Zastávka MHD Havířov, tmavě zelený přístřešek s obloučky, obě strany"
+    card: {name: "Havířov city stop", place: "Moravskoslezský kraj", Side: "Both sides", Shelter: "Small vaults, green"}
+    fields: {level: 4, enables_pax: 1, intro_year: 2008}
+
+  - id: Stop-Karvina-Sign-L
+    sprite: karvina-l
+    layouts: 8
+    generate: {model: msk_r_karvina, side: L}
+    name_en: "Karviná and Frýdek-Místek city stop, green post, left side"
+    name_cs: "Zastávka MHD Karviná a Frýdek-Místek, zelený označník, vlevo"
+    card: {name: "Karviná and Frýdek-Místek city stop", place: "Moravskoslezský kraj", Side: "Left side", Shelter: "Post only"}
+    fields: {level: 2, enables_pax: 1, intro_year: 2008}
+
+  - id: Stop-Karvina-Sign-P
+    sprite: karvina-p
+    layouts: 8
+    generate: {model: msk_r_karvina, side: P}
+    name_en: "Karviná and Frýdek-Místek city stop, green post, right side"
+    name_cs: "Zastávka MHD Karviná a Frýdek-Místek, zelený označník, vpravo"
+    card: {name: "Karviná and Frýdek-Místek city stop", place: "Moravskoslezský kraj", Side: "Right side", Shelter: "Post only"}
+    fields: {level: 2, enables_pax: 1, intro_year: 2008}
+
+  - id: Stop-Karvina-Sign-BS
+    sprite: karvina-bs
+    layouts: 8
+    generate: {model: msk_r_karvina_bs, side: L}
+    name_en: "Karviná and Frýdek-Místek city stop, green post, both sides"
+    name_cs: "Zastávka MHD Karviná a Frýdek-Místek, zelený označník, obě strany"
+    card: {name: "Karviná and Frýdek-Místek city stop", place: "Moravskoslezský kraj", Side: "Both sides", Shelter: "Post only"}
+    fields: {level: 2, enables_pax: 1, intro_year: 2008}
+
+  - id: Stop-Karvina-Glass-L
+    sprite: karvina-glass-l
+    layouts: 8
+    generate: {model: msk_r_karvina_glass, side: L}
+    name_en: "Karviná and Frýdek-Místek city stop, black glass shelter with a poster case, left side"
+    name_cs: "Zastávka MHD Karviná a Frýdek-Místek, černý skleněný přístřešek s vitrínou, vlevo"
+    card: {name: "Karviná and Frýdek-Místek city stop", place: "Moravskoslezský kraj", Side: "Left side", Shelter: "Black, poster case"}
+    fields: {level: 4, enables_pax: 1, intro_year: 2008}
+
+  - id: Stop-Karvina-Glass-P
+    sprite: karvina-glass-p
+    layouts: 8
+    generate: {model: msk_r_karvina_glass, side: P}
+    name_en: "Karviná and Frýdek-Místek city stop, black glass shelter with a poster case, right side"
+    name_cs: "Zastávka MHD Karviná a Frýdek-Místek, černý skleněný přístřešek s vitrínou, vpravo"
+    card: {name: "Karviná and Frýdek-Místek city stop", place: "Moravskoslezský kraj", Side: "Right side", Shelter: "Black, poster case"}
+    fields: {level: 4, enables_pax: 1, intro_year: 2008}
+
+  - id: Stop-Karvina-Glass-BS
+    sprite: karvina-glass-bs
+    layouts: 8
+    generate: {model: msk_r_karvina_glass_bs, side: L}
+    name_en: "Karviná and Frýdek-Místek city stop, black glass shelter with a poster case, both sides"
+    name_cs: "Zastávka MHD Karviná a Frýdek-Místek, černý skleněný přístřešek s vitrínou, obě strany"
+    card: {name: "Karviná and Frýdek-Místek city stop", place: "Moravskoslezský kraj", Side: "Both sides", Shelter: "Black, poster case"}
+    fields: {level: 4, enables_pax: 1, intro_year: 2008}
+
+  - id: Stop-FrydekMistek-Glass-L
+    sprite: frydek-glass-l
+    layouts: 8
+    generate: {model: msk_r_frydek_glass, side: L}
+    name_en: "Karviná and Frýdek-Místek city stop, blue shelter of Frýdek-Místek, left side"
+    name_cs: "Zastávka MHD Karviná a Frýdek-Místek, modrý přístřešek z Frýdku-Místku, vlevo"
+    card: {name: "Karviná and Frýdek-Místek city stop", place: "Moravskoslezský kraj", Side: "Left side", Shelter: "Blue steel"}
+    fields: {level: 4, enables_pax: 1, intro_year: 2008}
+
+  - id: Stop-FrydekMistek-Glass-P
+    sprite: frydek-glass-p
+    layouts: 8
+    generate: {model: msk_r_frydek_glass, side: P}
+    name_en: "Karviná and Frýdek-Místek city stop, blue shelter of Frýdek-Místek, right side"
+    name_cs: "Zastávka MHD Karviná a Frýdek-Místek, modrý přístřešek z Frýdku-Místku, vpravo"
+    card: {name: "Karviná and Frýdek-Místek city stop", place: "Moravskoslezský kraj", Side: "Right side", Shelter: "Blue steel"}
+    fields: {level: 4, enables_pax: 1, intro_year: 2008}
+
+  - id: Stop-FrydekMistek-Glass-BS
+    sprite: frydek-glass-bs
+    layouts: 8
+    generate: {model: msk_r_frydek_glass_bs, side: L}
+    name_en: "Karviná and Frýdek-Místek city stop, blue shelter of Frýdek-Místek, both sides"
+    name_cs: "Zastávka MHD Karviná a Frýdek-Místek, modrý přístřešek z Frýdku-Místku, obě strany"
+    card: {name: "Karviná and Frýdek-Místek city stop", place: "Moravskoslezský kraj", Side: "Both sides", Shelter: "Blue steel"}
+    fields: {level: 4, enables_pax: 1, intro_year: 2008}
+
+  - id: Stop-Arch-Green-L
+    sprite: arch-l
+    layouts: 8
+    generate: {model: msk_r_arch, side: L}
+    name_en: "Village stop, Moravskoslezský kraj, green two-legged arch, left side"
+    name_cs: "Zastávka na vsi, Moravskoslezský kraj, zelený dvounohý oblouk, vlevo"
+    card: {name: "Village stop, Moravskoslezský kraj", place: "Moravskoslezský kraj", Side: "Left side", Ground: "Verge", Shelter: "Two-legged arch"}
+    fields: {level: 1, enables_pax: 1, intro_year: 1990}
+
+  - id: Stop-Arch-Green-P
+    sprite: arch-p
+    layouts: 8
+    generate: {model: msk_r_arch, side: P}
+    name_en: "Village stop, Moravskoslezský kraj, green two-legged arch, right side"
+    name_cs: "Zastávka na vsi, Moravskoslezský kraj, zelený dvounohý oblouk, vpravo"
+    card: {name: "Village stop, Moravskoslezský kraj", place: "Moravskoslezský kraj", Side: "Right side", Ground: "Verge", Shelter: "Two-legged arch"}
+    fields: {level: 1, enables_pax: 1, intro_year: 1990}
+
+  - id: Stop-Arch-Green-BS
+    sprite: arch-bs
+    layouts: 8
+    generate: {model: msk_r_arch_bs, side: L}
+    name_en: "Village stop, Moravskoslezský kraj, green two-legged arch, both sides"
+    name_cs: "Zastávka na vsi, Moravskoslezský kraj, zelený dvounohý oblouk, obě strany"
+    card: {name: "Village stop, Moravskoslezský kraj", place: "Moravskoslezský kraj", Side: "Both sides", Ground: "Verge", Shelter: "Two-legged arch"}
+    fields: {level: 1, enables_pax: 1, intro_year: 1990}
