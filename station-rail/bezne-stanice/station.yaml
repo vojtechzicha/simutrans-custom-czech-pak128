@@ -1441,3 +1441,37 @@ objects:
     name_cs: "Zvýšené nástupiště (světlé žebrované bloky), hladký betonový přístřešek"
     card: {name: "Country platform", Edge: "Ribbed concrete", Roof: "Concrete hood"}
     fields: {level: 7, enables_pax: 1, intro_year: 2005}
+
+  - id: Platform-Ribbed-RailingBlue
+    sprite: p_ribbed_railing_blue
+    generate: {model: reg_ribbed_railing_blue}
+    name_en: "Raised platform (light ribbed blocks), bright blue railing"
+    name_cs: "Zvýšené nástupiště (světlé žebrované bloky), jasně modré zábradlí"
+    card: {name: "Country platform", Edge: "Ribbed concrete", Roof: "Blue railing"}
+    fields: {level: 7, enables_pax: 1, intro_year: 2005}
+
+  - id: Platform-Ribbed-RailingBlueGlass
+    sprite: p_ribbed_railing_blue_glass
+    generate: {model: reg_ribbed_railing_blue_glass}
+    name_en: "Raised platform (light ribbed blocks), bright blue railing, blue glass shelter"
+    name_cs: "Zvýšené nástupiště (světlé žebrované bloky), jasně modré zábradlí, modrý prosklený přístřešek"
+    card: {name: "Country platform", Edge: "Ribbed concrete", Roof: "Blue railing, blue glass shelter"}
+    fields: {level: 7, enables_pax: 1, intro_year: 2005}
+
+  - id: House-TimberTop-Orange
+    sprite: b_timbertop_orange
+    layouts: 4
+    generate: {building: lbk_kind10_orange, stretch: 1.2}
+    name_en: "Country station house, dark brick with a timber top storey, orange tiles, porch"
+    name_cs: "Venkovská nádražní budova, tmavé cihly s dřevěným podkrovím, oranžové tašky, veranda"
+    card: {name: "Country station house", Shape: "Dark brick, timber top storey", Finish: "Orange tiles, porch"}
+    fields: {type: extension, level: 7, enables_pax: 1, enables_post: 1, intro_year: 1900}
+
+  - id: House-TimberTop-Grey
+    sprite: b_timbertop_grey
+    layouts: 4
+    generate: {building: lbk_kind10_grey, stretch: 1.2}
+    name_en: "Country station house, dark brick with a timber top storey, grey sheet roof"
+    name_cs: "Venkovská nádražní budova, tmavé cihly s dřevěným podkrovím, šedá plechová střecha"
+    card: {name: "Country station house", Shape: "Dark brick, timber top storey", Finish: "Grey sheet roof"}
+    fields: {type: extension, level: 7, enables_pax: 1, enables_post: 1, intro_year: 1900}

@@ -284,8 +284,27 @@ def two_villas(wall, strip, roof, board_, veranda):
     return model
 
 
+def pisek_an(rot, snow):
+    """Písek, the house of the bus station: two storeys, flat roof, pale yellow with one brick-red bay in the middle, in it the glass entrance and PÍSEK in white letters above, a lower red-brown part at the right (photo Písek, autobusové nádraží po rekonstrukci, May 2026)"""
+    Y, B_, H = (244, 224, 150), (178, 82, 60), m(7.4)
+    F = ((m(1.2), m(2.8)), (m(4.6), m(6.2)))
+    kw = dict(trim=(246, 246, 240), socle=(150, 146, 138), socle_z=m(0.5), **KW)
+    S = block(rot, snow, 0.04, 0.80, 0.34, 0.76, H, Y, None, floors=F, xs=[0.10, 0.19, 0.28, 0.60, 0.68, 0.75], w=0.050, nside=3, shape=None, **kw)
+
+    def bay(ctx):
+        out = flat(B_, 6)(ctx)
+        g = seen(ctx, "S") & (np.abs(ctx.x - 0.44) < 0.070) & (ctx.z < m(3.2))
+        out = paint(paint(out, g, (60, 62, 66)), g & (np.mod(ctx.x, 0.035) > 0.007) & (ctx.z < m(3.0)), (120, 144, 156))
+        g = seen(ctx, "S") & (np.abs(np.abs(ctx.x - 0.44) - 0.035) < 0.022) & (ctx.z > m(4.6)) & (ctx.z < m(6.2))
+        out = paint(out, g, PANE)
+        return paint(out, seen(ctx, "S") & (np.abs(ctx.x - 0.44) < 0.075) & (np.abs(ctx.z - m(3.9)) < m(0.32)) & (np.mod(ctx.x - 0.365, 0.031) < 0.021), (246, 246, 242))
+    S += [rot.solid(box(0.34, 0.54, 0.33, 0.785, 0, H + m(0.7)), mat=bay), rot.solid(box(0.34, 0.54, 0.33, 0.785, H + m(0.7) - 0.1, H + m(0.8)), (150, 146, 140), snow=True), gutter(rot, 0.035, 0.805, 0.335, 0.765, H - 0.3, m(0.35), (206, 200, 184)), flat_roof(rot, 0.035, 0.805, 0.335, 0.765, H - 0.2, (140, 138, 134))]
+    S += block(rot, snow, 0.80, 0.97, 0.36, 0.72, m(4.0), (150, 74, 58), None, floors=((m(1.2), m(2.8)),), n=2, w=0.050, nside=2, shape=None, **kw) + [flat_roof(rot, 0.80, 0.97, 0.36, 0.72, m(4.0) - 0.4, (140, 138, 134))]
+    return S + apron(rot, 0.5, 0.5, (190, 188, 182), (190, 188, 182))
+
+
 W_ = (252, 250, 242)
-MODELS = {"jhc_strakonice_left": strakonice(False), "jhc_strakonice_right": strakonice(True), "jhc_strakonice_roof": strakonice_roof, "jhc_velenice_left": velenice_wing(False), "jhc_velenice_right": velenice_wing(True), "jhc_velenice_middle": velenice_middle,
+MODELS = {"jhc_pisek_an": pisek_an, "jhc_strakonice_left": strakonice(False), "jhc_strakonice_right": strakonice(True), "jhc_strakonice_roof": strakonice_roof, "jhc_velenice_left": velenice_wing(False), "jhc_velenice_right": velenice_wing(True), "jhc_velenice_middle": velenice_middle,
           "jhc_protivin_left": protivin_end(False), "jhc_protivin_right": protivin_end(True), "jhc_protivin_middle": protivin_middle, "jhc_krumlov": krumlov, "jhc_krumlov_box": krumlov_box,
           "jhc_smid_cream": small_middle((246, 236, 200), W_, tiles((206, 104, 66), dark=0.86), (140, 40, 44)), "jhc_smid_yellow": small_middle((246, 226, 104), W_, tiles((120, 72, 60), dark=0.86), (150, 52, 44)), "jhc_smid_ochre": small_middle((240, 202, 110), (252, 242, 206), tiles((202, 98, 62), dark=0.86), (226, 222, 210)),
           "jhc_villas_yellow": two_villas((238, 212, 140), W_, tiles((132, 76, 62), dark=0.86), (112, 48, 42), ((122, 104, 90), (122, 48, 42))), "jhc_villas_cream": two_villas((244, 234, 204), (250, 246, 230), tiles((142, 80, 62), dark=0.86), (84, 56, 44), ((128, 86, 66), (84, 56, 44)))}

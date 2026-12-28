@@ -111,6 +111,13 @@ SIGNS = {
     # Jihočeský kraj since the summer of 2026: the disc with a blue cap and foot and nothing in its white middle, on one tube with a light grey case (photos Valtínov, autobusová zastávka; Bus Vyšší Brod, klášter)
     "jhc": Drawing(["..BBBB..", ".BBBBBB.", "BBWWWWBB", "BWWWWWWB", "BWWWWWWB", "BBWWWWBB", ".BBBBBB.", "..BBBB.."], n_("...Pp...", 6) + [".LLLLLL.", ".LWWWWL.", ".LGGWGL.", ".LWWWWL.", ".LGWGGL.", ".LWWWWL.", ".LLLLLL."] + n_("...Pp...", 7),
                    n_("...Pp...", 6) + n_(".LLLLLL.", 7) + n_("...Pp...", 7), disc=8),
+    # Liberec, the stands of the bus station: a green frame with a rounded top, a green disc with the white number, a black strip, the timetable below (photo Liberec Bus Station 1)
+    "liberec_an": Drawing([".eEEEEe.", "eEEEEEEe", "EEWEWWEE", "EEWEEWEE", "EEWEWEEE", "EEWEWWEE", "eEEEEEEe", ".eEEEEe.", "eKKKKKKe", "eKFFFKKe", "eKKKKKKe"], ["eWWWWWWe", "eWLLWLWe", "eWWWWWWe", "eWLWLLWe", "eWWWWWWe", "eEEEEEEe"] + n_("e......e", 7), n_("eEEEEEEe", 6) + n_("e......e", 7), foot="e......e"),
+    # České Budějovice, the city's posts: two light grey uprights with the square blue sign, the name plate and a timetable (photo ČBu, bus stop Větrná 01); the steel slab of the bigger stops with the black strip of red letters and the
+    # blue bin (photo České Budějovice - nová zastávka E.Rošického)
+    "dpmcb": Drawing(["BBBBBBBB", "BWWWWWWB", "BWKKKKWB", "BWKKKKWB", "BWWWWWWB", "BBBBBBBB", "PFFFFFFP", "PFNNNOFP", "PFFFFFFP"], ["PSSSSSSP", "PSWWWWSP", "PSLLWLSP", "PSWWWWSP", "PSLWLLSP", "PSWWWWSP", "PSSSSSSP"] + n_("P......P", 8), n_("PSSSSSSP", 7) + n_("P......P", 8), foot="P......P"),
+    "dpmcb_led": Drawing(["KKKKKKKK", "KBBBBBBK", "KBWWWWBK", "KBKKKKBK", "KBWWWWBK", "KBBBBBBK", "KFKFKFFK", "KFFFFFFK", "KKKKKKKK", "KRRKRRRK", "KRKRRKRK", "KKKKKKKK"], ["SLLLLLLS", "SLWWWWLS", "SLGGWGLS", "SLWWWWLS", "SLLLLLLS", "SLWWWWLS", "SLGWGGLS", "SLWWWWLS", "SLLLLLLS"] + n_("SNNNNNNS", 5) + n_("SLLLLLLS", 2),
+                         n_("SLLLLLLS", 16), foot="SLLLLLLS"),
     # Tábor, the stands of the bus station: an orange square with a black number over a white board (photos and street view of 2022)
     "tabor": Drawing(["oooooooo", "oKoKKKoo", "oKoKoKoo", "oKoKoKoo", "oKoKoKoo", "oKoKKKoo", "oooooooo", "WWWWWWWW", "WLLWLLWW", "WWWWWWWW", "WLWLLLWW", "WWWWWWWW"], n_("...Pp...", 3) + [".SSSSSS.", ".SWWWWS.", ".SLLWLS.", ".SWWWWS.", ".SSSSSS."] + n_("...Pp...", 6), n_("...Pp...", 3) + n_(".SSSSSS.", 5) + n_("...Pp...", 6)),
     # Karlovarský kraj: the disc with a blue cap and foot, in its white middle the V of a red and a blue wedge and two dark lines with a red one between them, no name plate; the light grey board with a dark blue band for the stop's name

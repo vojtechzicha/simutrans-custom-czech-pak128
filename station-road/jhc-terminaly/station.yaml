@@ -1,5 +1,5 @@
 # Bus stations of the Jihočeský kraj (tools/stoprender/jhc_bus.py), after the list of the Jihočeský timetable session of 28 December 2026
-# (stations_road.md, nos. 7 and 8) and the photographs named in the models. -L is the far kerb (north or west of the road), -P the near one,
+# (stations_road.md, nos. 3-8) and the photographs named in the models. -L is the far kerb (north or west of the road), -P the near one,
 # -BS both. One roof in three colours serves six towns more; the object is named after one of them, its display name lists them.
 # The hall of Tábor, seen from the street from left to right: Wing, Hall, Wing.
 #
@@ -136,3 +136,102 @@ objects:
     name_cs: "Tábor, budova autobusového nádraží, nízké bílé křídlo"
     card: {name: "Tábor bus station building", place: "Jihočeský kraj", Part: "Wing", section: "Bus stations"}
     fields: {type: extension, level: 9, enables_pax: 1, enables_post: 1, intro_year: 1985}
+
+  - id: Bus-CeskeBudejovice-L
+    sprite: mercury-l
+    layouts: 8
+    generate: {model: jhc_bus_mercury, side: L}
+    name_en: "České Budějovice, bus station, sail roof on the Mercury centre, left side"
+    name_cs: "České Budějovice, autobusové nádraží, plachtová střecha na centru Mercury, vlevo"
+    card: {name: "České Budějovice bus station", place: "Jihočeský kraj", Side: "Left side", section: "Bus stations"}
+    fields: {level: 6, enables_pax: 1, intro_year: 2007}
+
+  - id: Bus-CeskeBudejovice-P
+    sprite: mercury-p
+    layouts: 8
+    generate: {model: jhc_bus_mercury, side: P}
+    name_en: "České Budějovice, bus station, sail roof on the Mercury centre, right side"
+    name_cs: "České Budějovice, autobusové nádraží, plachtová střecha na centru Mercury, vpravo"
+    card: {name: "České Budějovice bus station", place: "Jihočeský kraj", Side: "Right side", section: "Bus stations"}
+    fields: {level: 6, enables_pax: 1, intro_year: 2007}
+
+  - id: Bus-CeskeBudejovice-BS
+    sprite: mercury-bs
+    layouts: 8
+    generate: {model: jhc_bus_mercury, side: BS}
+    name_en: "České Budějovice, bus station, sail roof on the Mercury centre, both sides"
+    name_cs: "České Budějovice, autobusové nádraží, plachtová střecha na centru Mercury, po obou stranách"
+    card: {name: "České Budějovice bus station", place: "Jihočeský kraj", Side: "Both sides", section: "Bus stations"}
+    fields: {level: 9, enables_pax: 1, intro_year: 2007}
+
+  - id: Bus-CeskyKrumlov-L
+    sprite: krumlov-l
+    layouts: 8
+    generate: {model: jhc_bus_krumlov, side: L}
+    name_en: "Český Krumlov, bus station, white sail roof, left side"
+    name_cs: "Český Krumlov, autobusové nádraží, bílá plachtová střecha, vlevo"
+    card: {name: "Český Krumlov bus station", place: "Jihočeský kraj", Side: "Left side", section: "Bus stations"}
+    fields: {level: 6, enables_pax: 1, intro_year: 2012}
+
+  - id: Bus-CeskyKrumlov-P
+    sprite: krumlov-p
+    layouts: 8
+    generate: {model: jhc_bus_krumlov, side: P}
+    name_en: "Český Krumlov, bus station, white sail roof, right side"
+    name_cs: "Český Krumlov, autobusové nádraží, bílá plachtová střecha, vpravo"
+    card: {name: "Český Krumlov bus station", place: "Jihočeský kraj", Side: "Right side", section: "Bus stations"}
+    fields: {level: 6, enables_pax: 1, intro_year: 2012}
+
+  - id: Bus-CeskyKrumlov-BS
+    sprite: krumlov-bs
+    layouts: 8
+    generate: {model: jhc_bus_krumlov, side: BS}
+    name_en: "Český Krumlov, bus station, white sail roof, both sides"
+    name_cs: "Český Krumlov, autobusové nádraží, bílá plachtová střecha, po obou stranách"
+    card: {name: "Český Krumlov bus station", place: "Jihočeský kraj", Side: "Both sides", section: "Bus stations"}
+    fields: {level: 9, enables_pax: 1, intro_year: 2012}
+
+  - id: Bus-Strakonice
+    sprite: strakonice
+    layouts: 8
+    generate: {model: jhc_bus_strakonice, side: L}
+    name_en: "Strakonice, bus station, big flat roof over the lane, both sides"
+    name_cs: "Strakonice, autobusové nádraží, velká plochá střecha nad pruhem, po obou stranách"
+    card: {name: "Strakonice bus station", place: "Jihočeský kraj", Side: "Both sides", section: "Bus stations"}
+    fields: {level: 10, enables_pax: 1, intro_year: 2018}
+
+  - id: Bus-Pisek-L
+    sprite: pisek-l
+    layouts: 8
+    generate: {model: jhc_bus_pisek, side: L}
+    name_en: "Písek, bus station, light grey roof, red strips, left side"
+    name_cs: "Písek, autobusové nádraží, světle šedá střecha, červené pruhy, vlevo"
+    card: {name: "Písek bus station", place: "Jihočeský kraj", Side: "Left side", section: "Bus stations"}
+    fields: {level: 6, enables_pax: 1, intro_year: 2026}
+
+  - id: Bus-Pisek-P
+    sprite: pisek-p
+    layouts: 8
+    generate: {model: jhc_bus_pisek, side: P}
+    name_en: "Písek, bus station, light grey roof, red strips, right side"
+    name_cs: "Písek, autobusové nádraží, světle šedá střecha, červené pruhy, vpravo"
+    card: {name: "Písek bus station", place: "Jihočeský kraj", Side: "Right side", section: "Bus stations"}
+    fields: {level: 6, enables_pax: 1, intro_year: 2026}
+
+  - id: Bus-Pisek-BS
+    sprite: pisek-bs
+    layouts: 8
+    generate: {model: jhc_bus_pisek, side: BS}
+    name_en: "Písek, bus station, light grey roof, red strips, both sides"
+    name_cs: "Písek, autobusové nádraží, světle šedá střecha, červené pruhy, po obou stranách"
+    card: {name: "Písek bus station", place: "Jihočeský kraj", Side: "Both sides", section: "Bus stations"}
+    fields: {level: 9, enables_pax: 1, intro_year: 2026}
+
+  - id: Building-PisekBus
+    sprite: b-pisek
+    layouts: 4
+    generate: {building: jhc_pisek_an, stretch: 1.4}
+    name_en: "Písek, bus station building"
+    name_cs: "Písek, budova autobusového nádraží"
+    card: {name: "Písek bus station building", place: "Jihočeský kraj", section: "Bus stations"}
+    fields: {type: extension, level: 8, enables_pax: 1, enables_post: 1, intro_year: 1985}

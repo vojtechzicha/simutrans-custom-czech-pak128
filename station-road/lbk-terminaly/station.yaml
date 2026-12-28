@@ -1,0 +1,282 @@
+# Bus stations of the Liberecký kraj (tools/stoprender/lbk_bus.py, halls in tools/buildingrender/stations_lbk.py), after the list of the Liberecký timetable
+# session of 28 December 2026 (stations_road.md, nos. 1-8) and the photographs named in the models. -L is the far kerb (north or west of the road), -P the
+# near one, -BS both. Turnov is one roof over the lane with stands on both kerbs; lanes side by side make the whole terminal.
+# Česká Lípa, seen from the street from left to right: Hall (once or twice), Wing.
+#
+# Sprites are generated: python tools/gen_stops.py station-road/lbk-terminaly [--only SPRITE] [--preview DIR]
+
+group: StationsLBK
+stretch: 1.8
+
+preview_vehicle: {sheet: ../../vehicle-bus/dplj/sor_ns_12/sprites/dpmljzelenobila.png, row: 0, yoff: 0}
+
+objects:
+  - id: Bus-Liberec-L
+    sprite: liberec-l
+    layouts: 8
+    generate: {model: lbk_bus_liberec, side: L}
+    name_en: "Liberec, bus station, green steel arcades, left side"
+    name_cs: "Liberec, autobusové nádraží, zelené ocelové arkády, vlevo"
+    card: {name: "Liberec bus station", place: "Liberecký kraj", Side: "Left side", section: "Bus stations"}
+    fields: {level: 6, enables_pax: 1, intro_year: 1995}
+
+  - id: Bus-Liberec-P
+    sprite: liberec-p
+    layouts: 8
+    generate: {model: lbk_bus_liberec, side: P}
+    name_en: "Liberec, bus station, green steel arcades, right side"
+    name_cs: "Liberec, autobusové nádraží, zelené ocelové arkády, vpravo"
+    card: {name: "Liberec bus station", place: "Liberecký kraj", Side: "Right side", section: "Bus stations"}
+    fields: {level: 6, enables_pax: 1, intro_year: 1995}
+
+  - id: Bus-Liberec-BS
+    sprite: liberec-bs
+    layouts: 8
+    generate: {model: lbk_bus_liberec, side: BS}
+    name_en: "Liberec, bus station, green steel arcades, both sides"
+    name_cs: "Liberec, autobusové nádraží, zelené ocelové arkády, po obou stranách"
+    card: {name: "Liberec bus station", place: "Liberecký kraj", Side: "Both sides", section: "Bus stations"}
+    fields: {level: 9, enables_pax: 1, intro_year: 1995}
+
+  - id: Bus-Turnov
+    sprite: turnov
+    layouts: 8
+    generate: {model: lbk_bus_turnov, side: L}
+    name_en: "Turnov, bus station, concrete slab over the lane, both sides"
+    name_cs: "Turnov, autobusové nádraží, betonová deska nad pruhem, po obou stranách"
+    card: {name: "Turnov bus station", place: "Liberecký kraj", Side: "Both sides", section: "Bus stations"}
+    fields: {level: 10, enables_pax: 1, intro_year: 2008}
+
+  - id: Bus-Semily-L
+    sprite: semily-l
+    layouts: 8
+    generate: {model: lbk_bus_semily, side: L}
+    name_en: "Semily, bus station, anthracite wing roof, left side"
+    name_cs: "Semily, autobusové nádraží, antracitová křídlová střecha, vlevo"
+    card: {name: "Semily bus station", place: "Liberecký kraj", Side: "Left side", section: "Bus stations"}
+    fields: {level: 6, enables_pax: 1, intro_year: 2024}
+
+  - id: Bus-Semily-P
+    sprite: semily-p
+    layouts: 8
+    generate: {model: lbk_bus_semily, side: P}
+    name_en: "Semily, bus station, anthracite wing roof, right side"
+    name_cs: "Semily, autobusové nádraží, antracitová křídlová střecha, vpravo"
+    card: {name: "Semily bus station", place: "Liberecký kraj", Side: "Right side", section: "Bus stations"}
+    fields: {level: 6, enables_pax: 1, intro_year: 2024}
+
+  - id: Bus-Semily-BS
+    sprite: semily-bs
+    layouts: 8
+    generate: {model: lbk_bus_semily, side: BS}
+    name_en: "Semily, bus station, anthracite wing roof, both sides"
+    name_cs: "Semily, autobusové nádraží, antracitová křídlová střecha, po obou stranách"
+    card: {name: "Semily bus station", place: "Liberecký kraj", Side: "Both sides", section: "Bus stations"}
+    fields: {level: 9, enables_pax: 1, intro_year: 2024}
+
+  - id: Bus-Hradek-L
+    sprite: hradek-l
+    layouts: 8
+    generate: {model: lbk_bus_hradek, side: L}
+    name_en: "Hrádek nad Nisou, bus station, white winged roof, left side"
+    name_cs: "Hrádek nad Nisou, autobusové nádraží, bílá křídlová střecha, vlevo"
+    card: {name: "Hrádek nad Nisou bus station", place: "Liberecký kraj", Side: "Left side", section: "Bus stations"}
+    fields: {level: 6, enables_pax: 1, intro_year: 2026}
+
+  - id: Bus-Hradek-P
+    sprite: hradek-p
+    layouts: 8
+    generate: {model: lbk_bus_hradek, side: P}
+    name_en: "Hrádek nad Nisou, bus station, white winged roof, right side"
+    name_cs: "Hrádek nad Nisou, autobusové nádraží, bílá křídlová střecha, vpravo"
+    card: {name: "Hrádek nad Nisou bus station", place: "Liberecký kraj", Side: "Right side", section: "Bus stations"}
+    fields: {level: 6, enables_pax: 1, intro_year: 2026}
+
+  - id: Bus-Hradek-BS
+    sprite: hradek-bs
+    layouts: 8
+    generate: {model: lbk_bus_hradek, side: BS}
+    name_en: "Hrádek nad Nisou, bus station, white winged roof, both sides"
+    name_cs: "Hrádek nad Nisou, autobusové nádraží, bílá křídlová střecha, po obou stranách"
+    card: {name: "Hrádek nad Nisou bus station", place: "Liberecký kraj", Side: "Both sides", section: "Bus stations"}
+    fields: {level: 9, enables_pax: 1, intro_year: 2026}
+
+  - id: Bus-CeskaLipa-L
+    sprite: lipa-l
+    layouts: 8
+    generate: {model: lbk_bus_lipa, side: L}
+    name_en: "Česká Lípa, bus station, brown roof on red posts, left side"
+    name_cs: "Česká Lípa, autobusové nádraží, hnědá střecha na červených sloupcích, vlevo"
+    card: {name: "Česká Lípa bus station", place: "Liberecký kraj", Side: "Left side", section: "Bus stations"}
+    fields: {level: 6, enables_pax: 1, intro_year: 1978}
+
+  - id: Bus-CeskaLipa-P
+    sprite: lipa-p
+    layouts: 8
+    generate: {model: lbk_bus_lipa, side: P}
+    name_en: "Česká Lípa, bus station, brown roof on red posts, right side"
+    name_cs: "Česká Lípa, autobusové nádraží, hnědá střecha na červených sloupcích, vpravo"
+    card: {name: "Česká Lípa bus station", place: "Liberecký kraj", Side: "Right side", section: "Bus stations"}
+    fields: {level: 6, enables_pax: 1, intro_year: 1978}
+
+  - id: Bus-CeskaLipa-BS
+    sprite: lipa-bs
+    layouts: 8
+    generate: {model: lbk_bus_lipa, side: BS}
+    name_en: "Česká Lípa, bus station, brown roof on red posts, both sides"
+    name_cs: "Česká Lípa, autobusové nádraží, hnědá střecha na červených sloupcích, po obou stranách"
+    card: {name: "Česká Lípa bus station", place: "Liberecký kraj", Side: "Both sides", section: "Bus stations"}
+    fields: {level: 9, enables_pax: 1, intro_year: 1978}
+
+  - id: Bus-NovyBor-L
+    sprite: bor-l
+    layouts: 8
+    generate: {model: lbk_bus_bor, side: L}
+    name_en: "Nový Bor, bus station, white steel gate, left side"
+    name_cs: "Nový Bor, autobusové nádraží, bílá trubková brána, vlevo"
+    card: {name: "Nový Bor bus station", place: "Liberecký kraj", Side: "Left side", section: "Bus stations"}
+    fields: {level: 6, enables_pax: 1, intro_year: 1980}
+
+  - id: Bus-NovyBor-P
+    sprite: bor-p
+    layouts: 8
+    generate: {model: lbk_bus_bor, side: P}
+    name_en: "Nový Bor, bus station, white steel gate, right side"
+    name_cs: "Nový Bor, autobusové nádraží, bílá trubková brána, vpravo"
+    card: {name: "Nový Bor bus station", place: "Liberecký kraj", Side: "Right side", section: "Bus stations"}
+    fields: {level: 6, enables_pax: 1, intro_year: 1980}
+
+  - id: Bus-NovyBor-BS
+    sprite: bor-bs
+    layouts: 8
+    generate: {model: lbk_bus_bor, side: BS}
+    name_en: "Nový Bor, bus station, white steel gate, both sides"
+    name_cs: "Nový Bor, autobusové nádraží, bílá trubková brána, po obou stranách"
+    card: {name: "Nový Bor bus station", place: "Liberecký kraj", Side: "Both sides", section: "Bus stations"}
+    fields: {level: 9, enables_pax: 1, intro_year: 1980}
+
+  - id: Bus-Tanvald-L
+    sprite: tanvald-l
+    layouts: 8
+    generate: {model: lbk_bus_tanvald, side: L}
+    name_en: "Tanvald, bus station, mast with the white sail, left side"
+    name_cs: "Tanvald, autobusové nádraží, stožár s bílou plachtou, vlevo"
+    card: {name: "Tanvald bus station", place: "Liberecký kraj", Side: "Left side", Roof: "Mast with a sail", section: "Bus stations"}
+    fields: {level: 6, enables_pax: 1, intro_year: 2010}
+
+  - id: Bus-Tanvald-P
+    sprite: tanvald-p
+    layouts: 8
+    generate: {model: lbk_bus_tanvald, side: P}
+    name_en: "Tanvald, bus station, mast with the white sail, right side"
+    name_cs: "Tanvald, autobusové nádraží, stožár s bílou plachtou, vpravo"
+    card: {name: "Tanvald bus station", place: "Liberecký kraj", Side: "Right side", Roof: "Mast with a sail", section: "Bus stations"}
+    fields: {level: 6, enables_pax: 1, intro_year: 2010}
+
+  - id: Bus-Tanvald-BS
+    sprite: tanvald-bs
+    layouts: 8
+    generate: {model: lbk_bus_tanvald, side: BS}
+    name_en: "Tanvald, bus station, mast with the white sail, both sides"
+    name_cs: "Tanvald, autobusové nádraží, stožár s bílou plachtou, po obou stranách"
+    card: {name: "Tanvald bus station", place: "Liberecký kraj", Side: "Both sides", Roof: "Mast with a sail", section: "Bus stations"}
+    fields: {level: 9, enables_pax: 1, intro_year: 2010}
+
+  - id: Bus-Tanvald-Wall-L
+    sprite: tanvald-wall-l
+    layouts: 8
+    generate: {model: lbk_bus_tanvald_wall, side: L}
+    name_en: "Tanvald, bus station, dark blue wall, left side"
+    name_cs: "Tanvald, autobusové nádraží, tmavě modrá stěna, vlevo"
+    card: {name: "Tanvald bus station", place: "Liberecký kraj", Side: "Left side", Roof: "Blue wall", section: "Bus stations"}
+    fields: {level: 6, enables_pax: 1, intro_year: 2010}
+
+  - id: Bus-Tanvald-Wall-P
+    sprite: tanvald-wall-p
+    layouts: 8
+    generate: {model: lbk_bus_tanvald_wall, side: P}
+    name_en: "Tanvald, bus station, dark blue wall, right side"
+    name_cs: "Tanvald, autobusové nádraží, tmavě modrá stěna, vpravo"
+    card: {name: "Tanvald bus station", place: "Liberecký kraj", Side: "Right side", Roof: "Blue wall", section: "Bus stations"}
+    fields: {level: 6, enables_pax: 1, intro_year: 2010}
+
+  - id: Bus-Harrachov-L
+    sprite: harrachov-l
+    layouts: 8
+    generate: {model: lbk_bus_harrachov, side: L}
+    name_en: "Harrachov, bus station, long shingled roof, left side"
+    name_cs: "Harrachov, autobusové nádraží, dlouhá šindelová střecha, vlevo"
+    card: {name: "Harrachov bus station", place: "Liberecký kraj", Side: "Left side", Roof: "Shingled roof", section: "Bus stations"}
+    fields: {level: 6, enables_pax: 1, intro_year: 1985}
+
+  - id: Bus-Harrachov-P
+    sprite: harrachov-p
+    layouts: 8
+    generate: {model: lbk_bus_harrachov, side: P}
+    name_en: "Harrachov, bus station, long shingled roof, right side"
+    name_cs: "Harrachov, autobusové nádraží, dlouhá šindelová střecha, vpravo"
+    card: {name: "Harrachov bus station", place: "Liberecký kraj", Side: "Right side", Roof: "Shingled roof", section: "Bus stations"}
+    fields: {level: 6, enables_pax: 1, intro_year: 1985}
+
+  - id: Bus-Harrachov-BS
+    sprite: harrachov-bs
+    layouts: 8
+    generate: {model: lbk_bus_harrachov, side: BS}
+    name_en: "Harrachov, bus station, long shingled roof, both sides"
+    name_cs: "Harrachov, autobusové nádraží, dlouhá šindelová střecha, po obou stranách"
+    card: {name: "Harrachov bus station", place: "Liberecký kraj", Side: "Both sides", Roof: "Shingled roof", section: "Bus stations"}
+    fields: {level: 9, enables_pax: 1, intro_year: 1985}
+
+  - id: Bus-Harrachov-Museum-L
+    sprite: harrachov-museum-l
+    layouts: 8
+    generate: {model: lbk_bus_harrachov_museum, side: L}
+    name_en: "Harrachov, bus station, roof end with the ski museum, left side"
+    name_cs: "Harrachov, autobusové nádraží, konec střechy s muzeem lyží, vlevo"
+    card: {name: "Harrachov bus station", place: "Liberecký kraj", Side: "Left side", Roof: "Shingled roof, ski museum", section: "Bus stations"}
+    fields: {level: 6, enables_pax: 1, intro_year: 2003}
+
+  - id: Bus-Harrachov-Museum-P
+    sprite: harrachov-museum-p
+    layouts: 8
+    generate: {model: lbk_bus_harrachov_museum, side: P}
+    name_en: "Harrachov, bus station, roof end with the ski museum, right side"
+    name_cs: "Harrachov, autobusové nádraží, konec střechy s muzeem lyží, vpravo"
+    card: {name: "Harrachov bus station", place: "Liberecký kraj", Side: "Right side", Roof: "Shingled roof, ski museum", section: "Bus stations"}
+    fields: {level: 6, enables_pax: 1, intro_year: 2003}
+
+  - id: Building-CeskaLipaBus-Hall
+    sprite: b-lipa-hall
+    layouts: 4
+    generate: {building: lbk_lipa_an, stretch: 1.4}
+    name_en: "Česká Lípa, bus station building, long block with the name"
+    name_cs: "Česká Lípa, budova autobusového nádraží, dlouhý blok s nápisem"
+    card: {name: "Česká Lípa bus station building", place: "Liberecký kraj", Part: "Hall", section: "Bus stations"}
+    fields: {type: extension, level: 8, enables_pax: 1, enables_post: 1, intro_year: 1978}
+
+  - id: Building-CeskaLipaBus-Wing
+    sprite: b-lipa-wing
+    layouts: 4
+    generate: {building: lbk_lipa_an_wing, stretch: 1.4}
+    name_en: "Česká Lípa, bus station building, wing with corner windows"
+    name_cs: "Česká Lípa, budova autobusového nádraží, křídlo s rohovými okny"
+    card: {name: "Česká Lípa bus station building", place: "Liberecký kraj", Part: "Wing", section: "Bus stations"}
+    fields: {type: extension, level: 8, enables_pax: 1, enables_post: 1, intro_year: 1978}
+
+  - id: Building-NovyBorBus
+    sprite: b-bor
+    layouts: 4
+    generate: {building: lbk_bor_an, stretch: 1.4}
+    name_en: "Nový Bor, bus station building"
+    name_cs: "Nový Bor, budova autobusového nádraží"
+    card: {name: "Nový Bor bus station building", place: "Liberecký kraj", section: "Bus stations"}
+    fields: {type: extension, level: 6, enables_pax: 1, enables_post: 1, intro_year: 1980}
+
+  - id: Building-TanvaldBus-Snack
+    sprite: b-tanvald-snack
+    layouts: 4
+    generate: {building: lbk_tanvald_snack, stretch: 1.4}
+    name_en: "Tanvald, bus station building, round snack house"
+    name_cs: "Tanvald, budova autobusového nádraží, kulaté občerstvení"
+    card: {name: "Tanvald bus station building", place: "Liberecký kraj", Part: "Snack house", section: "Bus stations"}
+    fields: {type: extension, level: 3, enables_pax: 1, enables_post: 1, intro_year: 2010}

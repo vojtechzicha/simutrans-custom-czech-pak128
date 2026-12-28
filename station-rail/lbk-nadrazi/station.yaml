@@ -1,5 +1,5 @@
 # Railway stations of the Liberecký kraj (tools/stoprender/lbk_rail.py, tools/buildingrender/stations_lbk.py), after the list of the Liberecký timetable
-# session of 28 December 2026 (stations_rail.md, nos. 1, 2, 4, 5, 8, 17, 31-33: what stands on the owner's map) and the photographs named in the models. The
+# session of 28 December 2026 (stations_rail.md, nos. 1-8, 17, 31-33) and the photographs named in the models. The
 # brick house of the line Liberec - Česká Lípa (no. 11) is VZ-Stations-House-OneStorey-PlainBrick.
 #
 # Buildings in pieces, seen from the street from left to right:
@@ -199,3 +199,35 @@ objects:
     name_cs: "Nástupiště Česká Lípa, nekryté"
     card: {name: "Česká Lípa", place: "Liberecký kraj", Roof: "No roof"}
     fields: {level: 7, enables_pax: 1, intro_year: 2023}
+
+  - id: Rail-Chrastava
+    sprite: chrastava
+    generate: {model: lbk_chrastava}
+    name_en: "Chrastava platform, timber roof on tree-like columns"
+    name_cs: "Nástupiště Chrastava, dřevěná střecha na stromových sloupech"
+    card: {name: "Chrastava", place: "Liberecký kraj", Roof: "Canopy"}
+    fields: {level: 8, enables_pax: 1, intro_year: 2026}
+
+  - id: Rail-Semily
+    sprite: semily
+    generate: {model: lbk_semily}
+    name_en: "Semily platform, anthracite winged roof"
+    name_cs: "Nástupiště Semily, antracitová křídlová střecha"
+    card: {name: "Semily", place: "Liberecký kraj", Roof: "Canopy"}
+    fields: {level: 8, enables_pax: 1, intro_year: 2024}
+
+  - id: Rail-Hradek
+    sprite: hradek
+    generate: {model: lbk_hradek}
+    name_en: "Hrádek nad Nisou platform, white winged roof"
+    name_cs: "Nástupiště Hrádek nad Nisou, bílá křídlová střecha"
+    card: {name: "Hrádek nad Nisou", place: "Liberecký kraj", Roof: "Canopy"}
+    fields: {level: 8, enables_pax: 1, intro_year: 2026}
+
+  - id: Rail-Semily-Open
+    sprite: pale-open
+    generate: {model: lbk_pale_open}
+    name_en: "Semily platform, uncovered (also Chrastava and Hrádek nad Nisou)"
+    name_cs: "Nástupiště Semily, nekryté (též Chrastava a Hrádek nad Nisou)"
+    card: {name: "Semily", place: "Liberecký kraj", Roof: "No roof"}
+    fields: {level: 7, enables_pax: 1, intro_year: 2024}

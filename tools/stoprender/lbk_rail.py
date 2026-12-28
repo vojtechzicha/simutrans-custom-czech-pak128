@@ -97,3 +97,49 @@ lipa.island = True
 lipa.rooflights = {"zmin": 13.0}
 MODELS = {"lbk_liberec": liberec(), "lbk_liberec_stairs": liberec(True), "lbk_liberec5": liberec5, "lbk_liberec_open": open_platform(base=(176, 170, 162), line=YELLOW, post=(150, 156, 160), kind="cobra", bench=(118, 124, 130)),
           "lbk_lipa": lipa, "lbk_lipa_open": open_platform(base=(196, 192, 184), line=YELLOW, post=(70, 74, 80), kind="led", bench=(52, 54, 60))}
+
+
+def chrastava(tile):
+    """Chrastava (June 2026): a nearly flat roof of light laminated timber, each column a tree with four slanting arms, a thin dark edge, glass at the stairs, dark blue boards; after dated photographs on Mapy.com, looked at only by the timetable session and described in its list"""
+    a0, a1, sp = *ends(tile, 0.04), side(tile)
+    z0, W = 13.4, (214, 160, 96)
+
+    def sheet(ctx):
+        out = noisy((132, 134, 134), ctx, 5)
+        return np.where((ctx.n[:, 2] < 0.35)[:, None], np.array((74, 72, 72), float), out)
+    S = [platform(tile, base=(190, 188, 182), line=YELLOW), bar(tile, (a0, -0.01, z0 + 0.8), (a1, CAN_C, z0 + 1.7), mat=sheet), bar(tile, (a0 + 0.01, -0.01, z0 - 0.4), (a1 - 0.01, CAN_C - 0.006, z0 + 0.8), W)]
+    P = []
+    for a in every(tile, 1 / 2, 1 / 4):
+        P += [Solid(lambda p, a=a: sd_cyl_z(p, a, 0.075, 0.0130, PLAT_Z, 8.0), W, sp, snow=False)] + [Solid(lambda p, a=a, da=da, c=c: sd_capsule(p, (a, 0.075, 7.4), (a + da, c, z0), 0.75), W, sp, snow=False) for da, c in ((-0.10, 0.155), (0.10, 0.155), (-0.10, 0.020), (0.10, 0.020))]
+    return S + nocut(P) + benches(tile, (150, 154, 156), (90, 94, 98), at=(0.0, 0.5, 1.0), c=0.05)
+
+
+def winged(edge, post, top, base):
+    def model(tile):
+        """Semily: a long winged roof rising from one row of dark square posts, anthracite outside with a pale underside (photos Semily - nádraží po rekonstrukci (stav září 2024) (2); Semily nádraží 2024 (1)); in white on round black posts Hrádek nad Nisou (October 2026, dated photographs described in the list)"""
+        a0, a1, sp = *ends(tile, 0.04), side(tile)
+        z0 = 12.6
+
+        def rz(c):
+            return z0 + 2.8 * np.clip(np.asarray(c) / CAN_C, 0, 1)
+
+        def sheet(ctx):
+            out = noisy(top, ctx, 5)
+            out = np.where((np.mod(ctx.a, 0.07) < 0.008)[:, None], out - 12, out)
+            return np.where((ctx.n[:, 2] < 0.35)[:, None], np.array(edge, float), out)
+        S = [platform(tile, base=base, line=YELLOW), Solid(lambda p: sd_profile(p, a0, a1, -0.01, CAN_C, rz, 0.9), mat=sheet, part=sp), bar(tile, (a0, CAN_C - 0.006, z0 + 2.0), (a1, CAN_C + 0.003, z0 + 3.8), edge)]
+        P = [bar(tile, (a - 0.012, 0.022, PLAT_Z), (a + 0.012, 0.046, z0 + 0.8), post) for a in every(tile, 1 / 2, 1 / 4)]
+        for on, e in ((tile.end_a0, a0), (tile.end_a1, a1)):
+            if on:
+                P.append(bar(tile, (e - 0.006, 0.0, z0 - 1.6), (e + 0.006, 0.090, z0 + 0.4), mat=lambda ctx: np.where(((np.abs(ctx.z - z0 + 0.6) < 0.6) & (ctx.c < 0.080) & (np.mod(ctx.c, 0.018) < 0.012))[:, None], np.array((244, 246, 248), float), np.array((34, 58, 124), float))))
+        return S + nocut(P) + benches(tile, (150, 154, 156), (84, 88, 94), at=(0.0, 0.5, 1.0), c=0.07)
+    model.island = True
+    model.rooflights = {"zmin": 13.0}
+    return model
+
+
+chrastava.island = True
+chrastava.rooflights = {"zmin": 13.0}
+PALE = (194, 192, 186)
+MODELS.update({"lbk_chrastava": chrastava, "lbk_semily": winged((60, 66, 76), (52, 58, 68), (92, 98, 106), PALE), "lbk_hradek": winged((240, 242, 242), (40, 42, 46), (204, 208, 210), PALE),
+               "lbk_pale_open": open_platform(base=PALE, line=YELLOW, post=(110, 116, 122), kind="led", bench=(150, 154, 156))})

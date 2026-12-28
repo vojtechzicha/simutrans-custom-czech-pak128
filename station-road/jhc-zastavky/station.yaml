@@ -306,3 +306,111 @@ objects:
     name_cs: "Zastávka na vsi, Jihočeský kraj, zděná čekárna s otevřenou předsíní, obě strany"
     card: {name: "Village stop, Jihočeský kraj", place: "Jihočeský kraj", Side: "Both sides", Ground: "Verge", Shelter: "Hut with a porch"}
     fields: {level: 3, enables_pax: 1, intro_year: 1975}
+
+  - id: Stop-DPMCB-Sign-L
+    sprite: dpmcb_sign-l
+    layouts: 8
+    generate: {model: dpmcb_sign, side: L}
+    name_en: "City stop, České Budějovice, city post, post only, left side"
+    name_cs: "Zastávka MHD, České Budějovice, městský označník, jen označník, vlevo"
+    card: {name: "City stop, České Budějovice", place: "Jihočeský kraj", Side: "Left side", Sign: "City post", Shelter: "Post only"}
+    fields: {level: 2, enables_pax: 1, intro_year: 2008}
+
+  - id: Stop-DPMCB-Sign-P
+    sprite: dpmcb_sign-p
+    layouts: 8
+    generate: {model: dpmcb_sign, side: P}
+    name_en: "City stop, České Budějovice, city post, post only, right side"
+    name_cs: "Zastávka MHD, České Budějovice, městský označník, jen označník, vpravo"
+    card: {name: "City stop, České Budějovice", place: "Jihočeský kraj", Side: "Right side", Sign: "City post", Shelter: "Post only"}
+    fields: {level: 2, enables_pax: 1, intro_year: 2008}
+
+  - id: Stop-DPMCB-Sign-BS
+    sprite: dpmcb_sign-bs
+    layouts: 8
+    generate: {model: dpmcb_sign_bs, side: L}
+    name_en: "City stop, České Budějovice, city post, post only, both sides"
+    name_cs: "Zastávka MHD, České Budějovice, městský označník, jen označník, po obou stranách"
+    card: {name: "City stop, České Budějovice", place: "Jihočeský kraj", Side: "Both sides", Sign: "City post", Shelter: "Post only"}
+    fields: {level: 2, enables_pax: 1, intro_year: 2008}
+
+  - id: Stop-DPMCB-Shelter-L
+    sprite: dpmcb_shelter-l
+    layouts: 8
+    generate: {model: dpmcb_shelter, side: L}
+    name_en: "City stop, České Budějovice, city post, light grey glass shelter, left side"
+    name_cs: "Zastávka MHD, České Budějovice, městský označník, světle šedý prosklený přístřešek, vlevo"
+    card: {name: "City stop, České Budějovice", place: "Jihočeský kraj", Side: "Left side", Sign: "City post", Shelter: "Light grey glass"}
+    fields: {level: 2, enables_pax: 1, intro_year: 2008}
+
+  - id: Stop-DPMCB-Shelter-P
+    sprite: dpmcb_shelter-p
+    layouts: 8
+    generate: {model: dpmcb_shelter, side: P}
+    name_en: "City stop, České Budějovice, city post, light grey glass shelter, right side"
+    name_cs: "Zastávka MHD, České Budějovice, městský označník, světle šedý prosklený přístřešek, vpravo"
+    card: {name: "City stop, České Budějovice", place: "Jihočeský kraj", Side: "Right side", Sign: "City post", Shelter: "Light grey glass"}
+    fields: {level: 2, enables_pax: 1, intro_year: 2008}
+
+  - id: Stop-DPMCB-Shelter-BS
+    sprite: dpmcb_shelter-bs
+    layouts: 8
+    generate: {model: dpmcb_shelter_bs, side: L}
+    name_en: "City stop, České Budějovice, city post, light grey glass shelter, both sides"
+    name_cs: "Zastávka MHD, České Budějovice, městský označník, světle šedý prosklený přístřešek, po obou stranách"
+    card: {name: "City stop, České Budějovice", place: "Jihočeský kraj", Side: "Both sides", Sign: "City post", Shelter: "Light grey glass"}
+    fields: {level: 2, enables_pax: 1, intro_year: 2008}
+
+  - id: Stop-DPMCB-Display-Sign-L
+    sprite: dpmcb_led_sign-l
+    layouts: 8
+    generate: {model: dpmcb_led_sign, side: L}
+    name_en: "City stop, České Budějovice, steel slab with a display, post only, left side"
+    name_cs: "Zastávka MHD, České Budějovice, ocelový označník s displejem, jen označník, vlevo"
+    card: {name: "City stop, České Budějovice", place: "Jihočeský kraj", Side: "Left side", Sign: "Steel slab with a display", Shelter: "Post only"}
+    fields: {level: 2, enables_pax: 1, intro_year: 2008}
+
+  - id: Stop-DPMCB-Display-Sign-P
+    sprite: dpmcb_led_sign-p
+    layouts: 8
+    generate: {model: dpmcb_led_sign, side: P}
+    name_en: "City stop, České Budějovice, steel slab with a display, post only, right side"
+    name_cs: "Zastávka MHD, České Budějovice, ocelový označník s displejem, jen označník, vpravo"
+    card: {name: "City stop, České Budějovice", place: "Jihočeský kraj", Side: "Right side", Sign: "Steel slab with a display", Shelter: "Post only"}
+    fields: {level: 2, enables_pax: 1, intro_year: 2008}
+
+  - id: Stop-DPMCB-Display-Sign-BS
+    sprite: dpmcb_led_sign-bs
+    layouts: 8
+    generate: {model: dpmcb_led_sign_bs, side: L}
+    name_en: "City stop, České Budějovice, steel slab with a display, post only, both sides"
+    name_cs: "Zastávka MHD, České Budějovice, ocelový označník s displejem, jen označník, po obou stranách"
+    card: {name: "City stop, České Budějovice", place: "Jihočeský kraj", Side: "Both sides", Sign: "Steel slab with a display", Shelter: "Post only"}
+    fields: {level: 2, enables_pax: 1, intro_year: 2008}
+
+  - id: Stop-DPMCB-Display-Shelter-L
+    sprite: dpmcb_led_shelter-l
+    layouts: 8
+    generate: {model: dpmcb_led_shelter, side: L}
+    name_en: "City stop, České Budějovice, steel slab with a display, light grey glass shelter, left side"
+    name_cs: "Zastávka MHD, České Budějovice, ocelový označník s displejem, světle šedý prosklený přístřešek, vlevo"
+    card: {name: "City stop, České Budějovice", place: "Jihočeský kraj", Side: "Left side", Sign: "Steel slab with a display", Shelter: "Light grey glass"}
+    fields: {level: 2, enables_pax: 1, intro_year: 2008}
+
+  - id: Stop-DPMCB-Display-Shelter-P
+    sprite: dpmcb_led_shelter-p
+    layouts: 8
+    generate: {model: dpmcb_led_shelter, side: P}
+    name_en: "City stop, České Budějovice, steel slab with a display, light grey glass shelter, right side"
+    name_cs: "Zastávka MHD, České Budějovice, ocelový označník s displejem, světle šedý prosklený přístřešek, vpravo"
+    card: {name: "City stop, České Budějovice", place: "Jihočeský kraj", Side: "Right side", Sign: "Steel slab with a display", Shelter: "Light grey glass"}
+    fields: {level: 2, enables_pax: 1, intro_year: 2008}
+
+  - id: Stop-DPMCB-Display-Shelter-BS
+    sprite: dpmcb_led_shelter-bs
+    layouts: 8
+    generate: {model: dpmcb_led_shelter_bs, side: L}
+    name_en: "City stop, České Budějovice, steel slab with a display, light grey glass shelter, both sides"
+    name_cs: "Zastávka MHD, České Budějovice, ocelový označník s displejem, světle šedý prosklený přístřešek, po obou stranách"
+    card: {name: "City stop, České Budějovice", place: "Jihočeský kraj", Side: "Both sides", Sign: "Steel slab with a display", Shelter: "Light grey glass"}
+    fields: {level: 2, enables_pax: 1, intro_year: 2008}

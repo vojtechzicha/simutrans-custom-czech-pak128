@@ -76,3 +76,12 @@ for _x in (False, True):
         MODELS[f"jhc_{_g}{_e}"] = village(sign, None, _g, _x)
     for _n, (_f, _g) in KINDS.items():
         MODELS[f"jhc_{_n}{_e}"] = village(sign, _f, _g, _x)
+
+
+# České Budějovice, the city network: the two posts, alone and with the standard shelter
+for _p in ("dpmcb", "dpmcb_led"):
+    def _sign(tile, _p=_p):
+        return signs.post(tile, _p)
+    for _x in (False, True):
+        MODELS[f"{_p}_sign" + ("_bs" if _x else "")] = village(_sign, None, "paving", _x)
+        MODELS[f"{_p}_shelter" + ("_bs" if _x else "")] = village(_sign, glass, "paving", _x)

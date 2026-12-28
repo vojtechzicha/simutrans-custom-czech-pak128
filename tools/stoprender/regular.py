@@ -668,10 +668,10 @@ SHELTERS = {"open": None, "blue_box": blue_box, "leaning_blue": leaning_hut((158
             "white_box": white_box(), "yellow_box": white_box(sides=(240, 206, 96), edge=(112, 128, 126)), "double_box": white_box(edge=(150, 74, 56), double=True), "cut_corners": cut_corners, "split_blocks": split_blocks,
             "braced_teal": braced((34, 134, 114), (238, 230, 204)), "braced_blue": braced((104, 126, 146), (238, 230, 204)), "braced_brown": braced((112, 76, 52), (214, 210, 200)), "green_passage": green_passage,
             "stairs_arched": stairs(), "stairs_flat": stairs(flat=True), "stairs_island": stairs(half=True),
-            "steel_hut_grey": steel_hut((192, 196, 196)), "steel_hut_red": steel_hut((142, 54, 46), windows=True, board=False), "concrete_hood": concrete_hood((186, 184, 176)), "concrete_hood_green": concrete_hood((78, 146, 74))}
+            "railing_blue": None, "railing_blue_glass": glazed((52, 120, 200), (122, 172, 214), True), "steel_hut_grey": steel_hut((192, 196, 196)), "steel_hut_red": steel_hut((142, 54, 46), windows=True, board=False), "concrete_hood": concrete_hood((186, 184, 176)), "concrete_hood_green": concrete_hood((78, 146, 74))}
 _ULK = ("blue_box", "leaning_blue", "leaning_yellow", "azd_glass")
 _KVK = ("white_box", "yellow_box", "double_box", "cut_corners", "split_blocks", "braced_teal", "braced_blue", "braced_brown")
-_ONE = {"leaning_sheet": "low", "arched_sheet": "console", "red_tiles": "ribbed", "long_canopy": "ribbed", "green_passage": "console", "stairs_arched": "console", "stairs_flat": "console", "stairs_island": "ribbed", "steel_hut_grey": "low", "steel_hut_red": "low", "concrete_hood": "low", "concrete_hood_green": "low", "leaning_blue": "low", "leaning_yellow": "low", "azd_glass": "white"}          # drawn on one slab only
+_ONE = {"leaning_sheet": "low", "arched_sheet": "console", "red_tiles": "ribbed", "long_canopy": "ribbed", "green_passage": "console", "stairs_arched": "console", "stairs_flat": "console", "stairs_island": "ribbed", "railing_blue": "ribbed", "railing_blue_glass": "ribbed", "steel_hut_grey": "low", "steel_hut_red": "low", "concrete_hood": "low", "concrete_hood_green": "low", "leaning_blue": "low", "leaning_yellow": "low", "azd_glass": "white"}          # drawn on one slab only
 
 
 def stop(kind, shelter):
@@ -686,6 +686,9 @@ def stop(kind, shelter):
             S = white_slab(tile) if kind == "white" else slab(tile, kind)
         if kind == "console":
             S += fence(tile, (146, 138, 128), z)
+        if shelter in ("railing_blue", "railing_blue_glass"):                     # the line Liberec - Tanvald - Železný Brod: a bright mid-blue tube railing with upright bars (photos Jablonec nad Nisou IMG 9044; Tanvald - stacja kolejowa)
+            a0, a1 = ends(tile, 0.04)
+            S += fence(tile, (62, 132, 206), z) + [box(tile, (a - 0.002, 0.005, z), (a + 0.002, 0.010, z + 3.9), (62, 132, 206)) for a in np.arange(1 / 42, 1.0, 1 / 21) if a0 < a < a1]
         if shelter not in ("long_canopy", "green_passage", "stairs_arched", "stairs_flat", "stairs_island") and (kind != "narrow" or shelter == "open"):
             S += lamps(tile, post, SODIUM, lamp, at=(0.12,)) if lamp == "cobra" else lamps(tile, post, kind=lamp, at=(0.12,))
         if SHELTERS[shelter] is not None:
