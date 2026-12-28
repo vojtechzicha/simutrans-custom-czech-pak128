@@ -986,7 +986,6 @@ Zábřeh na Moravě	Zábřeh na Moravě
 Železná Ruda město station building	Výpravní budova Železná Ruda město
 Železná Ruda-Alžbětín station building	Výpravní budova Železná Ruda-Alžbětín
 Židlochovice	Židlochovice
-Blue, closed, with windows	Modrá, krytá, s okny
 Village stop, Kraj Vysočina	Zastávka na vsi, Kraj Vysočina
 Kraj Vysočina	Kraj Vysočina
 Town stop, Jihlava	Městská zastávka, Jihlava
@@ -1000,3 +999,9 @@ Batelov station building	Výpravní budova Batelov
 Třešť station building	Výpravní budova Třešť
 Telč station building	Výpravní budova Telč
 Pacov station building	Výpravní budova Pacov
+Sign	Označník
+With a departure board	S tabulí odjezdů
+Footbridge over the track	Lávka nad kolejí
+Footbridge with stairs	Lávka se schodištěm
+Stairs, other half	Druhá půlka schodiště
+With the footbridge	S východem na lávku

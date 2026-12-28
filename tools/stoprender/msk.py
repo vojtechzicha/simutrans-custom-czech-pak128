@@ -12,6 +12,7 @@ from hkk import bar
 from metro import ends, noisy, side, wall_part
 from pak_road import both, nocut
 from rail import CAN_C, PLAT_Z, YELLOW, benches, edge_sign, open_platform, platform, stairs
+import msk_bridge
 import signs
 from zlk_st import clear, v_bus
 
@@ -466,6 +467,7 @@ MODELS.update({
     "msk_studenka": studenka, "msk_studenka_open": open_platform(base=ST_BASE, line=YELLOW, post=(150, 156, 160), kind="cobra", bench=(46, 84, 150)),
     "msk_ostrava": ostrava_hl, "msk_ostrava_open": open_platform(base=HL_BASE, tactile=False, post=(150, 156, 160), kind="cobra", bench=(60, 84, 140)),
     "msk_havirov_rail": havirov_rail, "msk_havirov_rail_open": open_platform(base=HA_BASE, line=YELLOW, post=(120, 126, 132), kind="led", bench=(120, 92, 70)),
+    "msk_vitkovice_over": msk_bridge.over(vitkovice), "msk_vitkovice_stairs": msk_bridge.stairs(VI_BASE), "msk_vitkovice_stairs_back": msk_bridge.stairs(VI_BASE, back=True),
     "msk_mosnov": mosnov,
     "msk_bruntal": clear(bruntal, (186, 190, 194)), "msk_karvina": clear(karvina_bus, (150, 154, 156)), "msk_blue_v": _blue_v((226, 184, 48), (166, 160, 154)), "msk_blue_v_plain": _blue_v(None, (150, 148, 146)),
     "msk_uan": clear(_arched(0.036, True), (230, 232, 226)), "msk_krnov": clear(_arched(0.070, False), (230, 232, 226)), "msk_jablunkov_a": clear(_jablunkov((((206, 48, 44), "1"), ((232, 130, 40), "2"))), (196, 198, 198)),

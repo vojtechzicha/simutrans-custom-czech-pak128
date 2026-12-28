@@ -2,6 +2,8 @@
 # platforms, built like the Barrandov stops: the second track's stop on the first
 # one's near side (east or south). Výstaviště-Tower is one tile of the
 # Výstaviště platforms, with the dispatcher's cabin; use it once.
+# Every stop exists twice: with Brno's plain post and, as -LED, with the departure
+# board on top of it, which about half of the real tram stops have.
 #
 # stretch: heights drawn this many times the vehicles' 4 px/m, like the Prague
 # stops and the pak128.cs station art; a building sets its own.
@@ -24,7 +26,15 @@ objects:
     generate: {model: brno_bohunice}
     name_en: "Nemocnice Bohunice (white steel, teal glass)"
     name_cs: "Nemocnice Bohunice (bílá ocel, zelené sklo)"
-    card: {name: "Nemocnice Bohunice", place: "Brno"}
+    card: {name: "Nemocnice Bohunice", place: "Brno", Sign: "Post only"}
+    fields: {level: 4, enables_pax: 1, intro_year: 2022}
+
+  - id: Tram-NemocniceBohunice-LED
+    sprite: bohunice-led
+    generate: {model: brno_bohunice_led}
+    name_en: "Nemocnice Bohunice (white steel, teal glass), departure board"
+    name_cs: "Nemocnice Bohunice (bílá ocel, zelené sklo), tabule odjezdů"
+    card: {name: "Nemocnice Bohunice", place: "Brno", Sign: "With a departure board"}
     fields: {level: 4, enables_pax: 1, intro_year: 2022}
 
   - id: Tram-Jirova
@@ -32,7 +42,15 @@ objects:
     generate: {model: brno_jirova, stretch: 1.6}
     name_en: "Jírova (underground station)"
     name_cs: "Jírova (podzemní stanice)"
-    card: {name: "Jírova", place: "Brno"}
+    card: {name: "Jírova", place: "Brno", Sign: "Post only"}
+    fields: {level: 4, enables_pax: 1, intro_year: 1998}
+
+  - id: Tram-Jirova-LED
+    sprite: jirova-led
+    generate: {model: brno_jirova_led, stretch: 1.6}
+    name_en: "Jírova (underground station), departure board"
+    name_cs: "Jírova (podzemní stanice), tabule odjezdů"
+    card: {name: "Jírova", place: "Brno", Sign: "With a departure board"}
     fields: {level: 4, enables_pax: 1, intro_year: 1998}
 
   - id: Tram-StranskaSkala
@@ -40,7 +58,15 @@ objects:
     generate: {model: brno_stranska_skala}
     name_en: "Stránská skála (curved timber shelter)"
     name_cs: "Stránská skála (oblouková dřevěná čekárna)"
-    card: {name: "Stránská skála", place: "Brno"}
+    card: {name: "Stránská skála", place: "Brno", Sign: "Post only"}
+    fields: {level: 3, enables_pax: 1, intro_year: 1950}
+
+  - id: Tram-StranskaSkala-LED
+    sprite: stranska_skala-led
+    generate: {model: brno_stranska_skala_led}
+    name_en: "Stránská skála (curved timber shelter), departure board"
+    name_cs: "Stránská skála (oblouková dřevěná čekárna), tabule odjezdů"
+    card: {name: "Stránská skála", place: "Brno", Sign: "With a departure board"}
     fields: {level: 3, enables_pax: 1, intro_year: 1950}
 
   - id: Tram-Vystaviste
@@ -48,7 +74,15 @@ objects:
     generate: {model: brno_vystaviste}
     name_en: "Výstaviště - hlavní vstup"
     name_cs: "Výstaviště - hlavní vstup"
-    card: {name: "Výstaviště, main entrance", place: "Brno", Look: "With a shelter"}
+    card: {name: "Výstaviště, main entrance", place: "Brno", Look: "With a shelter", Sign: "Post only"}
+    fields: {level: 3, enables_pax: 1, intro_year: 1956}
+
+  - id: Tram-Vystaviste-LED
+    sprite: vystaviste-led
+    generate: {model: brno_vystaviste_led}
+    name_en: "Výstaviště - hlavní vstup, departure board"
+    name_cs: "Výstaviště - hlavní vstup, tabule odjezdů"
+    card: {name: "Výstaviště, main entrance", place: "Brno", Look: "With a shelter", Sign: "With a departure board"}
     fields: {level: 3, enables_pax: 1, intro_year: 1956}
 
   - id: Tram-Vystaviste-Tower
@@ -56,5 +90,5 @@ objects:
     generate: {model: brno_vystaviste_tower, stretch: 1.6}
     name_en: "Výstaviště - hlavní vstup, dispatcher's cabin"
     name_cs: "Výstaviště - hlavní vstup, dispečerská věž"
-    card: {name: "Výstaviště, main entrance", place: "Brno", Look: "With the cabin"}
+    card: {name: "Výstaviště, main entrance", place: "Brno", Look: "With the cabin", Sign: "Post only"}
     fields: {level: 3, enables_pax: 1, intro_year: 1956}

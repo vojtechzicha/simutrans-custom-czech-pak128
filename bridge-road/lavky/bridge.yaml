@@ -1,5 +1,4 @@
-# Footbridges over tracks and platforms (tools/stoprender/footbridge.py), at the owner's request: Pardubice hl.n., Skalice nad Svitavou and
-# Ostrava-Vítkovice.
+# Footbridges over tracks and platforms (tools/stoprender/footbridge.py), at the owner's request: Pardubice hl.n. and Skalice nad Svitavou.
 #
 # In the game they are road bridges of any length, two levels up. Build one from a free flat tile on one side of the station to a free flat tile on the other. The engine lays a piece of road in
 # front of each end; remove it, then no city car finds its way up.
@@ -25,11 +24,3 @@ objects:
     name_cs: "Lávka Skalice nad Svitavou, šedá ocelová"
     card: {name: "Footbridge", Look: "Grey steel, open"}
     fields: {intro_year: 1965}
-
-  - id: Vitkovice
-    sprite: vitkovice
-    generate: {model: vitkovice}
-    name_en: "Ostrava-Vítkovice footbridge, closed, blue steel and glass"
-    name_cs: "Lávka Ostrava-Vítkovice, krytá, modrá ocel a sklo"
-    card: {name: "Footbridge", Look: "Blue, closed, with windows"}
-    fields: {intro_year: 1967}

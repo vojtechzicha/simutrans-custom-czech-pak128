@@ -6,7 +6,8 @@
 #   Frýdek-Místek   Low, Pavilion, Middle, Pavilion, Low
 #   Opava východ    LowLeft, SideLeft, Main (1-2x), SideRight, LowRight
 #   Ostrava střed   Wing, House, Wing
-#   Ostrava-Vítkovice  Hall, Wing (1-2x)
+#   Ostrava-Vítkovice  Hall, Bridge, Wing (1-2x); in line with Bridge across the tracks: Rail-…-Bridge on platform 1, -Bridge-Stairs on
+#                   the island's near track, -Bridge-StairsBack on its far track, all in one row of tiles
 #   Český Těšín     Pavilion, Low (1-3x), Pavilion
 #   Suchdol n. O.   Block, Hall, House
 #   Bohumín         Pavilion, Wing, Front, Wing, Pavilion
@@ -216,6 +217,30 @@ objects:
     card: {name: "Ostrava-Vítkovice", place: "Moravskoslezský kraj", Roof: "No roof"}
     fields: {level: 6, enables_pax: 1, intro_year: 1967}
 
+  - id: Rail-OstravaVitkovice-Bridge
+    sprite: vitkovice-bridge
+    generate: {model: msk_vitkovice_over}
+    name_en: "Ostrava-Vítkovice platform, the footbridge passing over platform and track"
+    name_cs: "Nástupiště Ostrava-Vítkovice, lávka nad nástupištěm a kolejí"
+    card: {name: "Ostrava-Vítkovice", place: "Moravskoslezský kraj", Roof: "Footbridge over the track"}
+    fields: {level: 8, enables_pax: 1, intro_year: 1967}
+
+  - id: Rail-OstravaVitkovice-Bridge-Stairs
+    sprite: vitkovice-bridge-stairs
+    generate: {model: msk_vitkovice_stairs}
+    name_en: "Ostrava-Vítkovice platform, the footbridge crossing the track to its stairs"
+    name_cs: "Nástupiště Ostrava-Vítkovice, lávka přes kolej se schodištěm"
+    card: {name: "Ostrava-Vítkovice", place: "Moravskoslezský kraj", Roof: "Footbridge with stairs"}
+    fields: {level: 8, enables_pax: 1, intro_year: 1967}
+
+  - id: Rail-OstravaVitkovice-Bridge-StairsBack
+    sprite: vitkovice-bridge-stairs-back
+    generate: {model: msk_vitkovice_stairs_back}
+    name_en: "Ostrava-Vítkovice platform, the other half of the footbridge stairs"
+    name_cs: "Nástupiště Ostrava-Vítkovice, druhá půlka schodiště lávky"
+    card: {name: "Ostrava-Vítkovice", place: "Moravskoslezský kraj", Roof: "Stairs, other half"}
+    fields: {level: 8, enables_pax: 1, intro_year: 1967}
+
   - id: Rail-SuchdolNadOdrou
     sprite: suchdol
     generate: {model: msk_suchdol}
@@ -328,6 +353,15 @@ objects:
     name_en: "Ostrava-Vítkovice station building, office wing"
     name_cs: "Výpravní budova Ostrava-Vítkovice, kancelářské křídlo"
     card: {name: "Ostrava-Vítkovice station building", place: "Moravskoslezský kraj", Part: "Office wing"}
+    fields: {type: extension, level: 8, enables_pax: 1, enables_post: 1, intro_year: 1967}
+
+  - id: Building-OstravaVitkovice-Bridge
+    sprite: b-vitkovice-bridge
+    layouts: 4
+    generate: {building: msk_vitkovice_bridge, stretch: 1.4}
+    name_en: "Ostrava-Vítkovice station building, the part the footbridge leaves from"
+    name_cs: "Výpravní budova Ostrava-Vítkovice, část s východem na lávku"
+    card: {name: "Ostrava-Vítkovice station building", place: "Moravskoslezský kraj", Part: "With the footbridge"}
     fields: {type: extension, level: 8, enables_pax: 1, enables_post: 1, intro_year: 1967}
 
   - id: Building-CeskyTesin-Pavilion

@@ -120,10 +120,9 @@ def zidlochovice(tile):
 
 
 # ----------------------------------------------------------------- tram stops
-def ids_sign(tile, a=0.22, c=0.335):
-    """The IDS JMK stop sign: a dark grey post, the blue square with the white
-    vehicle and the white panel of line numbers under it"""
-    return signs.tram(tile, "ids_tram", 0.35, tram.PLAT_Z, short=True)
+def ids_sign(tile, short=True):
+    """Brno's stop post of today (signs.brno); in full height where no roof is over it"""
+    return signs.tram(tile, "brno_tram", 0.35, tram.PLAT_Z, short=short)
 
 
 def paved(tile, base, edge=(150, 78, 66), joint=0.035, plat_z=tram.PLAT_Z, c0=0.0):
@@ -277,7 +276,7 @@ def vystaviste(tower):
                                                      (0.90 - 0.29 * t + 0.012, 0.165, tram.PLAT_Z + 8.6 * t + 0.4)), steel, part=sp))
         else:
             S += rail.lamps(tile, steel, rail.LED, "mushroom", at=(0.6,), h=14.0)
-        return S + ids_sign(tile)
+        return S + ids_sign(tile, short=False)
     return model
 
 
@@ -290,10 +289,9 @@ KERB, BPZ = bus.KERB, bus.PLAT_Z
 B_EDGE = bus.EDGE                  # canopies end short of the bus
 
 
-def bus_sign(tile, a=0.2, c=bus.SIGN_C, yellow=False):
-    """The stand sign on the kerb: the IDS JMK blue head, or Kyjov's yellow
-    timetable box with the white number cube"""
-    return signs.stand(tile, "kyjov" if yellow else "ids")
+def bus_sign(tile, name, **ink):
+    """the stand sign: every bus station has its own (signs.py)"""
+    return signs.stand(tile, name, **ink)
 
 
 def zvonarka_side(tile, steel, soffit):
@@ -380,7 +378,7 @@ def hodonin(tile):
         S.append(Solid(lambda p, z=z: sd_box(p, (a0, 0.006, z - 0.25), (a1, 0.014, z + 0.25)), white, part=sp, snow=False))
     for ar in bus.every(tile, 1 / 8):
         S.append(Solid(lambda p, ar=ar: sd_box(p, (ar - 0.004, 0.004, BPZ), (ar + 0.004, 0.016, 6.2)), white, part=sp, snow=False))
-    return S + bus_sign(tile) + bus.furniture(tile)
+    return S + bus_sign(tile, "hodonin") + bus.furniture(tile)
 
 
 def kyjov(tile):
@@ -410,7 +408,7 @@ def kyjov(tile):
     for ar in bus.every(tile, 1 / 3, 1 / 6):
         for cc in (0.02, 0.110):
             S.append(Solid(lambda p, ar=ar, cc=cc: sd_box(p, (ar - 0.006, cc - 0.006, BPZ), (ar + 0.006, cc + 0.006, zb)), blue, part=sp))
-    return S + bus_sign(tile, yellow=True) + bus.furniture(tile)
+    return S + bus_sign(tile, "kyjov") + bus.furniture(tile)
 
 
 def breclav_bus(tile):
@@ -437,7 +435,7 @@ def breclav_bus(tile):
         S.append(Solid(lambda p, ar=ar: sd_cyl_z(p, ar, 0.07, 0.008, BPZ, 13.6), steel, part=sp))
     for ar in bus.every(tile, 1 / 4):
         S.append(Solid(lambda p, ar=ar: sd_cyl_z(p, ar, 0.155, 0.007, 0, 4.4), (232, 234, 232), part=sp))
-    return S + bus_sign(tile) + bus.furniture(tile)
+    return S + bus_sign(tile, "breclav") + bus.furniture(tile)
 
 
 def znojmo_bus(tile):
@@ -464,7 +462,7 @@ def znojmo_bus(tile):
     if a0 <= 0.40 and 0.60 <= a1:
         S.append(Solid(lambda p: sd_box(p, (0.43, 0.104, 10.6), (0.57, 0.118, 12.4)), (30, 32, 36), part=sp, snow=False))
         S.append(Solid(lambda p: sd_box(p, (0.45, 0.112, 11.2), (0.55, 0.121, 11.8)), (214, 48, 40), part=sp, snow=False))
-    return S + bus_sign(tile) + bus.furniture(tile)
+    return S + bus_sign(tile, "znojmo") + bus.furniture(tile)
 
 
 for _m in (hodonin, kyjov, breclav_bus, znojmo_bus):
@@ -495,4 +493,6 @@ MODELS = {
 }
 MODELS["jmk_zidlochovice"].island = True
 for _k in ("brno_zvonarka", "brno_zvonarka_1988"):
-    MODELS[_k] = signs.signed(MODELS[_k], "ids", both=True)
+    MODELS[_k] = signs.signed(MODELS[_k], "brno", both=True)
+for _k in ("brno_bohunice", "brno_jirova", "brno_stranska_skala", "brno_vystaviste"):
+    MODELS[_k + "_led"] = signs.renamed(MODELS[_k], {"brno_tram": "brno_tram_led"})        # with the LED board on the post

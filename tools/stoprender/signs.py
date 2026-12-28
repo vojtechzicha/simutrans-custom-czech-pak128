@@ -15,7 +15,7 @@ import core
 
 INK = dict(B=(0x1C, 0x58, 0xC4), b=(0x1E, 0x7E, 0xC8), N=(0x24, 0x2C, 0x86), W=(0xF4, 0xF5, 0xF5), K=(0x1E, 0x20, 0x26), P=(0xB4, 0xBA, 0xBE), p=(0x8C, 0x92, 0x98), S=(0x9A, 0xA0, 0xA6),
            L=(0xC8, 0xCE, 0xD4), D=(0x3A, 0x40, 0x48), R=(0xD8, 0x28, 0x2E), r=(0xA8, 0x1E, 0x26), Y=(0xF4, 0xC8, 0x24), y=(0xC8, 0x9A, 0x2A), g=(0x2E, 0x86, 0x5A), O=(0x30, 0xA0, 0x46),
-           l=(0xC2, 0xD4, 0xE8), G=(0x5C, 0x62, 0x68), F=(0xE2, 0xE5, 0xE6))
+           l=(0xC2, 0xD4, 0xE8), G=(0x5C, 0x62, 0x68), F=(0xE2, 0xE5, 0xE6), C=(0x1E, 0x34, 0xB4), o=(0xE4, 0x80, 0x22))
 DISC = ["..BBBB..",
         ".BBBBBB.",
         "BBWWWWBB",
@@ -53,7 +53,7 @@ class Drawing:
 
     def __init__(self, up, low, back=None, post=3, disc=0, flag=False, foot="...Pp...", short=None):
         self.up, self.low, self.back, self.post, self.disc, self.flag = up, low, back or low, post, disc, flag
-        self.short = short or (up + n_(foot, 20 - len(up)))
+        self.short = short or (up + n_(foot, max(3, 20 - len(up))))
         assert len({len(x) for x in self.up + self.low + self.back + self.short}) == 1 and len(self.low) == len(self.back), up
 
 
@@ -71,13 +71,14 @@ def pid(vehicle):
     return Drawing(up, low, back, short=up + n_("R......R", 7) + ["RRRRRRRR"])
 
 
-def ids(vehicle):
-    """Brno, IDS JMK: the blue square in an ochre frame, the navy name strip, the boxes with the line numbers, a dark timetable case, a red tube (photos Brno, Údolní, označník zastávky Úvoz (dolů);
-    Brno, Barvičova, označník zastávky ve smyčce)"""
-    v = n_("yBKKKKBy", 2) if vehicle == "bus" else n_("yBWKKWBy", 2)
-    up = ["yyyyyyyy", "yBBBBBBy", "yBWWWWBy", *v, "yBWWWWBy", "yBBBBBBy", "yNNNNNNy", "yWWWWWWy", "yWKWWKWy", "yyyyyyyy"]
-    low = n_("...Rr...", 2) + [".DDDDDD.", ".DYYYYD.", ".DWWWWD.", ".DLLLWD.", ".DWWWWD.", ".DLLWWD.", ".DDDDDD."] + n_("...Rr...", 7)
-    return Drawing(up, low, n_("...Rr...", 2) + n_(".DDDDDD.", 7) + n_("...Rr...", 7), foot="...Rr...")
+def brno(vehicle, led=False):
+    """Brno today, for buses, trolleybuses and trams (photo Brno, zastávka Faměrovo náměstí; the owner's choice of 28 December 2026 over the ochre post of 2010): one upright plate, the blue square,
+    the blue band with the name and the red one below it (request stop), the lines, a light grey tube, a deep blue timetable case; led: the black board with red digits on top, at about half of the
+    tram stops"""
+    v = n_("BWKKKKWB", 2) if vehicle == "bus" else ["BWKKKKWB", "BWKWWKWB", "BWKKKKWB"]        # the bus from the side, the tram from the front
+    up = ["DDDDDDDD", "DRRDRRRD", "DDDDDDDD", "...Pp..."] * led + ["BBBBBBBB", "BWWWWWWB", *v, "BWWWWWWB", "BBBBBBBB", "WWWWWWWW", "NNNNNNNN", "RRRRRRRR", "WWWWWWWW", "WKWLLLLW", "WWWWWWWW"]
+    low = n_("...Pp...", 3) + ["CCCCCCC.", "CWWCWWC.", "CLWCLWC.", "CWWCWWC.", "CWLCWLC.", "CWWCWWC.", "CCCCCCC."] + n_("...Pp...", 6)
+    return Drawing(up, low, n_("...Pp...", 3) + n_("CCCCCCC.", 7) + n_("...Pp...", 6))
 
 
 def flag_post(plate, text="W"):
@@ -132,9 +133,15 @@ SIGNS = {
     # Ostrava before: the yellow fork with the rounded frame (photo Ostrava, Nová Ves, vodárna, zastávky)
     "dpo_old": Drawing(["..YYYY..", ".YBBBBY.", "YBWWWWBY", "YBWKKWBY", "YBWKKWBY", "YBWWWWBY", "YBBBBBBY", "YWWWWWWY", "YBBBBBBY", "YWWWWWWY", ".Y....Y.", "..YYYY.."],
                        n_("...Yy...", 2) + [".YYYYYY.", ".YWWWWY.", ".YLLLWY.", ".YWWWWY.", ".YLLLWY.", ".YYYYYY."] + n_("...Yy...", 8), n_("...Yy...", 2) + n_(".YYYYYY.", 6) + n_("...Yy...", 8), foot="...Yy..."),
-    "pid": pid("bus"), "pid_tram": pid("tram"), "ids": ids("bus"), "ids_tram": ids("tram"),
-    # Kyjov: the yellow timetable box under the white cube with the number
-    "kyjov": Drawing([".WWWWWW.", ".WWNNWW.", ".WWWNWW.", ".WWWNWW.", ".WWWNWW.", ".WWWWWW.", "...yy...", "YYYYYYYY", "YWWWWWWY", "YLLLWLWY", "YWWWWWWY", "YLLWLLWY", "YWWWWWWY", "YYYYYYYY"], n_("Y......Y", 12), foot="Y......Y"),
+    "pid": pid("bus"), "pid_tram": pid("tram"), "brno": brno("bus"), "brno_tram": brno("tram"), "brno_tram_led": brno("tram", led=True),
+    # the bus stations of the Jihomoravský kraj, each with its own posts (pictures of 2021-2023 looked up by the Pardubice timetable session, posts_bus_stations.md): Kyjov, the orange timetable case on
+    # two legs under a white cube with the number; Znojmo, a grey post with the blue plate, the bus in a white oval, over the number and a white board; Hodonín, the same oval over the red strip with
+    # the stand, which really hangs from the roof; Břeclav, the black board with the yellow number over grey timetable boards
+    "kyjov": Drawing([".WWWWWW.", ".WWNNWW.", ".WWWNWW.", ".WWWNWW.", ".WWWNWW.", ".WWWWWW.", "...oo...", "oooooooo", "oWWWWWWo", "oLLLWLWo", "oWWWWWWo", "oLLWLLWo", "oWWWWWWo", "oooooooo"], n_("o......o", 12), foot="o......o"),
+    "znojmo": Drawing(["BBBBBBBB", "BBWWWWBB", "BWKKKKWB", "BWKKKKWB", "BBWWWWBB", "BBBBBBBB", "WWWKKWWW", "WWWWKWWW", "WWWWKWWW", "WWWWWWWW"],
+                      n_("...Pp...", 2) + ["FFFFFFFF", "FLLWLLWF", "FWWWWWWF", "FLLWLLWF", "FFFFFFFF"] + n_("...Pp...", 9), n_("...Pp...", 2) + n_("SSSSSSSS", 5) + n_("...Pp...", 9)),
+    "hodonin": Drawing(["BBBBBBBB", "BBWWWWBB", "BWKKKKWB", "BWKKKKWB", "BBWWWWBB", "BBBBBBBB", "RRRRRRRR", "RWWRWWWR", "RRRRRRRR"], n_("...Pp...", 17)),
+    "breclav": Drawing(["KKKKKKKK", "KKKYYKKK", "KKKKYKKK", "KKKKYKKK", "KKKKYKKK", "KKKKKKKK", ".P....P.", "FFFFFFFF", "FLLWLLWF", "FWWWWWWF", "FLLWLLWF", "FFFFFFFF"], n_(".P....P.", 12), foot=".P....P."),
     # Hradec Králové city (photo Zastávka Moravské Předměstí): two light uprights, the square with bus and trolleybus, the lines, the clock, long timetables
     "dpmhk": Drawing(["KKKKKKKK", "FFFFFFFF", "FBBBBBBF", "FBWWWWBF", "FBKKKKBF", "FBWWWWBF", "FBKKKKBF", "FBBBBBBF", "FWWWWWWF", "FWKKWKWF", "FWWWWWWF", "FGDDDDGF", "FFFFFFFF"],
                      ["FWWWWWWF", "FYYWLLWF", "FWWWWWWF", "FLLWYYWF", "FWWWWWWF", "FYYWLLWF", "FWWWWWWF", "FFFFFFFF", "FSSSSSSF", "FFFFFFFF"] + n_("F......F", 6), n_("FSSSSSSF", 10) + n_("F......F", 6), foot="F......F"),
@@ -164,8 +171,9 @@ SIGNS = {
     "hk": Drawing(["P.......", "P1111111", "P1WWW111", "P1W11W11", "P1WWW111", "P1W11W11", "P1WWW111", "P1111111", "P2222222", "P2222222", "PWWWWWWW", "PWKKWKKW", "PWWWWWWW"],
                   ["PWWWWWWW", "PLLLWLLW", "PWWWWWWW", "PLLWLLLW", "PWWWWWWW", "PWWWWWWW"] + n_("P.......", 8), n_("PSSSSSSS", 6) + n_("P.......", 8), foot="P......."),
     # Olomouc, the yellow tram pillar with the dark head; Beroun, the white pillar with the blue number
-    "olomouc": Drawing(["DDDDDD", "DWWWWD", "DWKKWD", "DWKKWD", "DWWWWD", "DDDDDD", "YYYYYY"], ["YWWWWY", "YLLLWY", "YWWWWY", "YLLWWY", "YWWWWY", "YLLLWY", "YWWWWY"] + n_("YYYYYY", 12), n_("YYYYYY", 19), post=2, foot="YYYYYY"),
-    "beroun": Drawing(["WWWWWWWW", "WNNNNNNW", "WNNWWNNW", "WNNNWNNW", "WNNNWNNW", "WNNNNNNW", "WWWWWWWW"], ["WSSSSSSW", "WSLLLSSW", "WSSSSSSW", "WSLLSSSW", "WSSSSSSW"] + n_("WWWWWWWW", 12), n_("WWWWWWWW", 17), foot="WWWWWWWW"),
+    "olomouc": Drawing(["DDDDDDDD", "DWWWWWWD", "DWKKKKWD", "DWKWWKWD", "DWKKKKWD", "DWWWWWWD", "DDDDDDDD", "YYYYYYYY"],
+                       ["YWWWWWWY", "YLLLWLLY", "YWWWWWWY", "YLLWLLWY", "YWWWWWWY", "YLLLWLLY", "YWWWWWWY"] + n_("YYYYYYYY", 12), n_("YYYYYYYY", 19), foot="YYYYYYYY"),
+    "beroun": Drawing(["WWWWWWWW", "WBBBBBBW", "WBWWWWBW", "WBKKKKBW", "WBWWWWBW", "WBBBBBBW", "WWWWWWWW", "WNNNNNNW", "WNNWWNNW", "WNNNWNNW", "WNNNWNNW", "WNNNWNNW", "WNNNNNNW", "WWWWWWWW"], ["WSSSSSSW", "WSLLLSSW", "WSSSSSSW", "WSLLSSSW", "WSSSSSSW"] + n_("WWWWWWWW", 12), n_("WWWWWWWW", 17), foot="WWWWWWWW"),
 }
 
 
@@ -255,6 +263,19 @@ def tram(tile, name, c, z=0.0, **k):
     """on a tram platform: only on the tile with its head; short=True under a canopy"""
     at_a1 = ew(tile) == bool(tile.near)
     return [Mark(tile, name, c, z=z, off=k.pop("off", 0.11), **k)] if (tile.end_a1 if at_a1 else tile.end_a0) else []
+
+
+def renamed(model, names):
+    """the same station with other signs: {drawing now: drawing instead}"""
+    def with_other(tile, **params):
+        S = model(tile, **params)
+        for m in S:
+            if isinstance(m, Mark):
+                m.name = names.get(m.name, m.name)
+        return S
+    with_other.__dict__.update(model.__dict__)
+    with_other.__doc__ = model.__doc__
+    return with_other
 
 
 def signed(model, name, both=False, **k):

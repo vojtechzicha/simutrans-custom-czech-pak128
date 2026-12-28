@@ -345,6 +345,31 @@ def vitkovice_wing(rot, snow):
     return S + apron(rot, y0, y1, STREET, TRACK)
 
 
+def vitkovice_bridge(rot, snow):
+    """Ostrava-Vítkovice, the piece the footbridge leaves from: the office wing with the violet block on its roof, out of which the closed way of msk_bridge.py runs at first-floor height to the
+    tracks (photos Ostrava-Vítkovice (GM-00-084), (GM-00-087))"""
+    import core
+    import msk_bridge as B
+    s = core.STRETCH[1]
+    x0, x1, top = 0.5 - B.HW, 0.5 + B.HW, (B.DECK + B.WALL) / s
+
+    def way(ctx):
+        return B.windows(np.where(np.abs(ctx.x - 0.5) > B.HW - 0.004, ctx.y, ctx.x), ctx.z * s - B.DECK)
+
+    def violet(ctx):
+        out = flat(V_VIOLET, 14)(ctx)
+        out = np.where(((np.mod(ctx.x + ctx.y, 0.020) < 0.004) | (np.mod(ctx.z, 1.3) < 0.25))[:, None], out + 12, out)
+        return paint(out, seen(ctx, "S") & (ctx.z > m(7.9)) & (ctx.z < m(9.0)) & (np.mod(ctx.x, 0.075) > 0.010), (108, 138, 152))
+    S = vitkovice_wing(rot, snow)
+    S += [rot.solid(box(0.27, 0.73, 0.262, 0.60, 0, m(9.6)), mat=violet), rot.solid(box(0.258, 0.742, 0.250, 0.612, m(9.6), m(9.95)), (244, 244, 240), snow=True),
+          flat_roof(rot, 0.258, 0.742, 0.250, 0.612, m(9.9), (168, 166, 162)),
+          rot.solid(box(x0, x1, 0.0, 0.27, (B.DECK - 2.6) / s, B.DECK / s), (92, 94, 98)), rot.solid(box(x0, x1, 0.0, 0.27, B.DECK / s, top), mat=way),
+          rot.solid(box(x0 - 0.008, x1 + 0.008, 0.0, 0.27, top, top + 1.5 / s), mat=lambda ctx: np.where((ctx.n[:, 2] > 0.5)[:, None], np.array(B.ROOF, float), np.array(B.BLUE, float)), snow=True)]
+    for x in (x0 + 0.020, x1 - 0.020):
+        S.append(rot.solid(box(x - 0.011, x + 0.011, 0.045, 0.067, 0, (B.DECK - 2.6) / s), B.BLUE))
+    return S
+
+
 # ----------------------------------------------------------------- Český Těšín, Suchdol nad Odrou: one brick pattern
 T_RED, T_YEL, T_WIN = (186, 84, 56), (222, 178, 108), (94, 66, 52)
 
@@ -790,7 +815,7 @@ MODELS = {
     "msk_opava_side_r": _opava(A0, 0.90, m(8.0), 2, 5, (False, True)),
     "msk_opava_low_l": _opava(0.06, A1, m(4.5), 1, 4, (True, False)), "msk_opava_low_r": _opava(A0, 0.94, m(4.5), 1, 4, (False, True)),
     "msk_stred_house": stred_house, "msk_stred_wing": stred_wing,
-    "msk_vitkovice_hall": vitkovice_hall, "msk_vitkovice_wing": vitkovice_wing, "msk_tesin_pavilion": tesin_pavilion, "msk_tesin_low": tesin_low,
+    "msk_vitkovice_hall": vitkovice_hall, "msk_vitkovice_wing": vitkovice_wing, "msk_vitkovice_bridge": vitkovice_bridge, "msk_tesin_pavilion": tesin_pavilion, "msk_tesin_low": tesin_low,
     "msk_suchdol_house": suchdol_house, "msk_suchdol_hall": suchdol_hall, "msk_suchdol_block": suchdol_block,
     "msk_bohumin_front": bohumin_front, "msk_bohumin_wing": bohumin_wing, "msk_bohumin_pavilion": bohumin_pavilion,
     "msk_karvina_hall": karvina_hall, "msk_karvina_wing": karvina_wing, "msk_studenka_middle": studenka_middle, "msk_studenka_wing": studenka_wing,

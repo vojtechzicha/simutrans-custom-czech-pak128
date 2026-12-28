@@ -1,5 +1,5 @@
-"""Footbridges over the tracks (group Footbridges, bridge.yaml): the red covered one of Pardubice hl.n., the open grey steel one of Skalice nad Svitavou and the closed one
-of Ostrava-Vítkovice.
+"""Footbridges over the tracks (group Footbridges, bridge.yaml): the red covered one of Pardubice hl.n. and the open grey steel one of Skalice nad Svitavou.
+The closed one of Ostrava-Vítkovice is made of station pieces (msk_bridge.py).
 
 In the game a footbridge is a road bridge nobody needs to drive on: any number of tiles long, over tracks and platforms, its deck 32 px above the ground, just over the station roofs. Frame of
 core.py: a along the bridge, c across it, z screen px from the ground (STRETCH is not used: the heights here are the drawn ones). The deck is modelled at DECK above the ground; the span's
@@ -171,59 +171,4 @@ def skalice(kind, d, h=DECK):
     return S
 
 
-# ----------------------------------------------------------------- Ostrava-Vítkovice
-VBLUE, VDARK, VCREAM, VWHITE, VROOF, VTILE = (56, 124, 176), (40, 62, 92), (232, 224, 200), (222, 224, 220), (104, 110, 118), (226, 172, 48)
-
-
-def _corridor(d, x0, x1, z0, w, cream=False):
-    """the closed way of 1967: a light parapet under a band of windows in blue steel, a flat roof with a blue edge; cream: the stair hall, glazed all over with milky panes in a dark blue grid"""
-    a0, a1 = d.a(x0, x1)
-
-    def wall(ctx):
-        z = ctx.z - z0
-        along = np.where(np.abs(ctx.c - 0.5) > w - 0.004, ctx.a, ctx.c)          # the side or the end (ctx.n is in the real frame)
-        if cream:
-            grid = (np.mod(along, 0.050) < 0.008) | (np.mod(z, 4.6) < 0.9)
-            out = np.where(grid[:, None], np.array(VDARK, float), np.array(VCREAM, float))
-        else:
-            pane = (z > 5.4) & (z < 11.6)
-            out = np.where(pane[:, None], np.array((150, 178, 192), float), noisy(VWHITE, ctx, 5))
-            out = np.where((pane & (np.mod(along, 0.0625) < 0.009) | (np.abs(z - 5.2) < 0.5))[:, None], np.array(VBLUE, float), out)
-        return np.where(((z < 0.6) | (z > 11.8))[:, None], np.array(VBLUE, float), out)
-    return [box((a0, 0.5 - w, z0 - 2.4), (a1, 0.5 + w, z0), (92, 94, 98), snow=False), box((a0, 0.5 - w, z0), (a1, 0.5 + w, z0 + 12.6), mat=wall),
-            box((a0, 0.5 - w - 0.010, z0 + 12.6), (a1, 0.5 + w + 0.010, z0 + 14.0), VBLUE, mat=lambda ctx: np.where((ctx.n[:, 2] > 0.5)[:, None], noisy(VROOF, ctx, 6), np.array(VBLUE, float)), snow=True)]
-
-
-def vitkovice(kind, d, h=DECK):
-    """Ostrava-Vítkovice (1967, photos Ostrava-Vítkovice (GM-00-006), (GM-00-076), (GM-00-084), (GM-00-085), (GM-00-087)): the closed footbridge from the hall to the island platform, light
-    parapets under windows in blue steel on blue columns; its stairs start in a hall of milky glass and run down between blue railings over a wall of yellow tiles"""
-    w = 0.135
-    if kind == "span":
-        S = _corridor(d, 0.0, 1.0, DECK, w)
-        a = 0.020
-        for c in (0.5 - w + 0.020, 0.5 + w - 0.020):
-            S.append(box((a - 0.012, c - 0.012, 0), (a + 0.012, c + 0.012, DECK - 2.4), VBLUE))
-        return S + [box((a - 0.010, 0.5 - w + 0.010, DECK - 5.0), (a + 0.010, 0.5 + w - 0.010, DECK - 2.4), VBLUE)]
-    if kind == "slope":
-        return on_slope(_corridor(d, 0.0, 1.0, h, w), d, h)
-    x0, x1 = 0.04, 0.60
-
-    def line(p):
-        return h * np.clip((d.x(p) - x0) / (x1 - x0), 0, 1)
-
-    def tiled(p):                                             # the wall under the stairs
-        z = p[2] / ZW
-        lo = np.maximum(x0 + 0.02 - d.x(p), d.x(p) - x1 - 0.02) * TW
-        return np.maximum(np.maximum(lo, (np.abs(p[1] / TW - 0.5) - W + 0.004) * TW), np.maximum(z - line(p) + 1.6, -z) * ZW * 0.65)
-
-    def tiles(ctx):
-        out = noisy(VTILE, ctx, 6)
-        return np.where((np.mod(ctx.z, 2.0) < 0.35)[:, None], out - 26, out)
-    S = _corridor(d, x1, 1.0, h, w, cream=True) + _stairs(d, x0, x1, h, VBLUE, (170, 172, 174)) + [Solid(tiled, mat=tiles, part="back", snow=False)]
-    for x in (x1 + 0.03, 0.97):
-        a = d.a(x, x)[0]
-        S += [box((a - 0.012, c - 0.012, 0), (a + 0.012, c + 0.012, h - 2.4), VBLUE) for c in (0.5 - w + 0.020, 0.5 + w - 0.020)]
-    return S
-
-
-MODELS = {"pardubice": pardubice, "skalice": skalice, "vitkovice": vitkovice}
+MODELS = {"pardubice": pardubice, "skalice": skalice}

@@ -66,7 +66,7 @@ def sumperk_bus(tile):
     for ar in bus.every(tile, 1 / 2, 1 / 4):
         S.append(Solid(lambda p, ar=ar: sd_box(p, (ar - 0.022, 0.050, BPZ), (ar + 0.022, 0.080, 13.6)), conc, part=sp))
         S.append(Solid(lambda p, ar=ar: sd_profile(p, ar - 0.010, ar + 0.010, 0.0, B_EDGE, lambda c: rz(c) - 1.4, 1.4), blue, part=sp))
-    return S + bus_sign(tile) + bus.furniture(tile)
+    return S + bus_sign(tile, "plain", _1=(96, 102, 108)) + bus.furniture(tile)
 
 
 def prerov_bus(tile):
@@ -167,7 +167,7 @@ def mohelnice_bus(tile):
     S.append(Solid(lambda p: sd_box(p, (a0, 0.0, zb), (a1, B_EDGE, zt)), mat=slab, part=sp))
     for ar in bus.every(tile, 1 / 2, 1 / 4):
         S.append(Solid(lambda p, ar=ar: sd_box(p, (ar - 0.018, 0.050, BPZ), (ar + 0.018, 0.084, zb)), conc, part=sp))
-    return S + bus_sign(tile) + bus.furniture(tile, bench=(176, 124, 72))
+    return S + bus_sign(tile, "plain", _1=(96, 102, 108)) + bus.furniture(tile, bench=(176, 124, 72))
 
 
 for _m in (sumperk_bus, prerov_bus, olomouc_bus, mohelnice_bus):
