@@ -239,7 +239,7 @@ def _st_z(c):
     return 13.0 + 4.6 * np.clip(np.asarray(c) / CAN_C, 0, 1) ** 1.7
 
 
-def strancice(tile):
+def strancice(tile, wall=True):
     """Strančice, the platform roof: a wing of dark brown-grey sheet curved up towards the track on white steel ribs and slanting white legs, glass behind (photos Strančice, nádraží (2), August 2026; Strančice, nádražní budova, z lávky)"""
     a0, a1 = ends(tile, 0.04)
 
@@ -247,16 +247,23 @@ def strancice(tile):
         out = noisy(ST_R, ctx, 5)
         return np.where((np.mod(ctx.a, 1 / 20) < 0.012)[:, None], out - 14, out)
     S = [platform(tile, base=ST_BASE, line=YELLOW), Solid(lambda p: sd_profile(p, a0, a1, -0.012, CAN_C, _st_z, 0.7), mat=top, part=side(tile)), _box(tile, (a0, CAN_C - 0.010, 16.6), (a1, CAN_C, 18.6), ST_W, snow=True)]
-    if tile.near:
+    if tile.near and wall:
         S.append(_box(tile, (a0, -0.014, 12.4), (a1, -0.004, 13.9), ST_W, snow=True))
     S += [Solid(lambda p, a=a: sd_profile(p, a - 0.007, a + 0.007, -0.012, CAN_C, lambda c: _st_z(c) - 1.0, 1.0), ST_W, part=side(tile), snow=False) for a in every(tile, 1 / 8)]
     for a in every(tile, 1 / 4, 1 / 8):
         S += [Solid(lambda p, a=a: sd_capsule(p, (a, 0.090, PLAT_Z), (a, 0.040, 13.2), 0.75), ST_W, part=side(tile), snow=False), Solid(lambda p, a=a: sd_capsule(p, (a, 0.090, PLAT_Z + 3), (a, 0.235, 15.4), 0.55), ST_W, part=side(tile), snow=False)]
-    S += [_box(tile, (a0, 0.010, PLAT_Z + 0.8), (a1, 0.014, 11.4), (196, 214, 216), glass=0.6)] + [_box(tile, (a - 0.004, 0.006, PLAT_Z), (a + 0.004, 0.016, 12.8), ST_W) for a in every(tile, 1 / 8)]
+    if wall:
+        S += [_box(tile, (a0, 0.010, PLAT_Z + 0.8), (a1, 0.014, 11.4), (196, 214, 216), glass=0.6)] + [_box(tile, (a - 0.004, 0.006, PLAT_Z), (a + 0.004, 0.016, 12.8), ST_W) for a in every(tile, 1 / 8)]
     return S + benches(tile, (120, 124, 128), at=(0.25, 0.75), c=0.075, w=0.050)
 
 
-strancice.rooflights = {}
+def strancice_island(tile):
+    """the same roof over an island: two wings rising to their own tracks from a gutter in the middle, no glass wall between them (a form for the owner's map, where Strančice has two islands)"""
+    a0, a1 = ends(tile, 0.04)
+    return strancice(tile, wall=False) + [_box(tile, (a0, -0.012, 12.6), (a1, 0.022, 14.2), ST_W, snow=True)]
+
+
+strancice.rooflights, strancice_island.rooflights, strancice_island.island = {}, {}, True
 SB_DECK, SB_HW = 34.0, 0.105                    # the footbridge: drawn height of its deck in screen px, half its width
 
 
@@ -342,6 +349,6 @@ MODELS = {
     "rail_vrsovice": vrsovice, "rail_vrsovice_open": open_platform(base=(188, 187, 183), post=(150, 154, 158), bench=(92, 96, 100), line=YELLOW),
     "rail_podbaba": podbaba, "rail_podbaba_open": podbaba_open,
     "stc_kladno": kladno, "stc_kladno_narrow": kladno_narrow, "stc_kladno_open": open_platform(base=KL_BASE, post=KL_P, bench=KL_P, line=YELLOW),
-    "stc_strancice": strancice, "stc_strancice_bridge": strancice_bridge, "stc_strancice_open": open_platform(base=ST_BASE, post=(196, 200, 200), bench=(120, 124, 128), line=YELLOW),
+    "stc_strancice": strancice, "stc_strancice_island": strancice_island, "stc_strancice_bridge": strancice_bridge, "stc_strancice_open": open_platform(base=ST_BASE, post=(196, 200, 200), bench=(120, 124, 128), line=YELLOW),
     "stc_srbsko": srbsko(True), "stc_srbsko_open": srbsko(False),
 }

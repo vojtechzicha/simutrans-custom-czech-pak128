@@ -393,6 +393,14 @@ objects:
     card: {name: "Strančice", place: "Středočeský kraj", Roof: "Canopy"}
     fields: {level: 7, enables_pax: 1, intro_year: 2008}
 
+  - id: Rail-Strancice-Island
+    sprite: strancice_island
+    generate: {model: stc_strancice_island}
+    name_en: "Strančice platform canopy for an island (two curved wings on white steel)"
+    name_cs: "Strančice, zastřešení ostrovního nástupiště (dvě prohnutá křídla na bílé oceli)"
+    card: {name: "Strančice", place: "Středočeský kraj", Roof: "Canopy over an island"}
+    fields: {level: 8, enables_pax: 1, intro_year: 2008}
+
   - id: Rail-Strancice-Bridge
     sprite: strancice_bridge
     generate: {model: stc_strancice_bridge}
