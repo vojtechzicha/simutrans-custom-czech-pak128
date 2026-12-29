@@ -44,6 +44,7 @@ import bus  # noqa: E402
 import tram  # noqa: E402
 import rail  # noqa: E402
 import rail2  # noqa: E402
+import jmk2  # noqa: E402
 import brno  # noqa: E402
 import brno_city  # noqa: E402
 import brno_own  # noqa: E402
@@ -106,6 +107,7 @@ import stations_lbk  # noqa: E402
 import stations_lbk2  # noqa: E402
 import stations_stc  # noqa: E402
 import stations_stc2  # noqa: E402
+import stations_jmk2  # noqa: E402
 import stations_praha  # noqa: E402
 import stations_praha2  # noqa: E402
 import stations_vys  # noqa: E402
@@ -123,8 +125,8 @@ def merged(*modules):
     return out
 
 
-MODELS = merged(metro, metro_ug, bus, tram, rail, rail2, brno, brno_city, brno_own, olk, pak, pak_road, iredo_road, regular, low, hkk, zlk_st, stc, plk_road, plk_bus, zlk_road, vys_road, vys, vys_bus, vys_bus2, kvk, msk_tram, msk, msk_road, jhc_road, kvk_bus, kvk_road, ulk_road, lbk_road, lbk_tram, ulk_tram, ulk_bus, ulk_rail, jhc_rail, jhc_bus, lbk_rail, lbk_bus, plk_rail, plk_tram)
-BUILDINGS = merged(stations, stations_olk, stations_pak, stations_regular, stations_hkk, stations_zlk, stations_stc, stations_stc2, stations_praha, stations_praha2, stations_msk, stations_plk, stations_plk2, stations_kvk2, stations_kvk, stations_ulk, stations_ulk3, stations_ulk2, stations_jhc, stations_jhc2, stations_jhc4, stations_jhc3, stations_lbk2, stations_lbk, stations_vys2, stations_vys3, stations_vys)
+MODELS = merged(metro, metro_ug, bus, tram, rail, rail2, jmk2, brno, brno_city, brno_own, olk, pak, pak_road, iredo_road, regular, low, hkk, zlk_st, stc, plk_road, plk_bus, zlk_road, vys_road, vys, vys_bus, vys_bus2, kvk, msk_tram, msk, msk_road, jhc_road, kvk_bus, kvk_road, ulk_road, lbk_road, lbk_tram, ulk_tram, ulk_bus, ulk_rail, jhc_rail, jhc_bus, lbk_rail, lbk_bus, plk_rail, plk_tram)
+BUILDINGS = merged(stations, stations_olk, stations_pak, stations_regular, stations_hkk, stations_zlk, stations_stc, stations_stc2, stations_jmk2, stations_praha, stations_praha2, stations_msk, stations_plk, stations_plk2, stations_kvk2, stations_kvk, stations_ulk, stations_ulk3, stations_ulk2, stations_jhc, stations_jhc2, stations_jhc4, stations_jhc3, stations_lbk2, stations_lbk, stations_vys2, stations_vys3, stations_vys)
 TILE = core.TILE
 KEY = core.KEY
 

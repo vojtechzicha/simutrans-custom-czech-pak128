@@ -106,3 +106,299 @@ objects:
     name_cs: "Židlochovice, nádražní budova"
     card: {name: "Židlochovice", place: "Jihomoravský kraj"}
     fields: {type: extension, level: 4, enables_pax: 1, enables_post: 1, intro_year: 1895}
+
+  # ---- the second choice, 29 December 2026 (tools/stoprender/jmk2.py, tools/buildingrender/stations_jmk2.py). The houses are pieces in a row along the track,
+  # from left to right seen from the street: Hodonín Left + Middle + Right; Bílovice House + Veranda; Adamov Second + Bridge + House; Veselí nad Moravou
+  # End + Middle (repeats, may be left out) + Tower; Moravský Písek Left + Middle (may be left out) + Right; Blansko End + Hall + Wing; Strážnice House + Wing;
+  # Rájec-Jestřebí Left + Right; Sokolnice-Telnice Left + Middle + Right; Petrov u Strážnice Canopy + Round. Adamov's footbridge starts at the stair building
+  # Building-Adamov-Bridge; in one row across the tracks a Rail-Adamov-Bridge stands on every track it crosses, and the last one must have its platform on the outer side.
+
+  - id: Rail-Adamov
+    sprite: adamov
+    generate: {model: jmk_adamov}
+    name_en: "Adamov platform canopy (white edge, orange below)"
+    name_cs: "Adamov, zastřešení nástupiště (bílý okraj, zespodu oranžové)"
+    card: {name: "Adamov", place: "Jihomoravský kraj", Roof: "Canopy"}
+    fields: {level: 8, enables_pax: 1, intro_year: 2023}
+
+  - id: Rail-Adamov-Bridge
+    sprite: adamov_bridge
+    generate: {model: jmk_adamov_bridge}
+    name_en: "Adamov platform, lift tower with coloured glass, stairs and footbridge over the track"
+    name_cs: "Adamov, nástupiště, výtah s barevnými skly, schody a lávka nad kolejí"
+    card: {name: "Adamov", place: "Jihomoravský kraj", Roof: "Footbridge over the track"}
+    fields: {level: 8, enables_pax: 1, intro_year: 2023}
+
+  - id: Rail-Adamov-Open
+    sprite: adamov_open
+    generate: {model: jmk_adamov_open}
+    name_en: "Adamov platform, uncovered"
+    name_cs: "Adamov, nekryté nástupiště"
+    card: {name: "Adamov", place: "Jihomoravský kraj", Roof: "No roof"}
+    fields: {level: 6, enables_pax: 1, intro_year: 2023}
+
+  - id: Rail-VeseliMoravou
+    sprite: veseli_moravou
+    generate: {model: jmk_veseli}
+    name_en: "Veselí nad Moravou platform canopy (orange butterfly roof)"
+    name_cs: "Veselí nad Moravou, zastřešení nástupiště (oranžová motýlková střecha)"
+    card: {name: "Veselí nad Moravou", place: "Jihomoravský kraj", Roof: "Canopy"}
+    fields: {level: 8, enables_pax: 1, intro_year: 1960}
+
+  - id: Rail-VeseliMoravou-Open
+    sprite: veseli_moravou_open
+    generate: {model: jmk_veseli_open}
+    name_en: "Veselí nad Moravou platform, uncovered"
+    name_cs: "Veselí nad Moravou, nekryté nástupiště"
+    card: {name: "Veselí nad Moravou", place: "Jihomoravský kraj", Roof: "No roof"}
+    fields: {level: 6, enables_pax: 1, intro_year: 1960}
+
+  - id: Rail-Blansko
+    sprite: blansko
+    generate: {model: jmk_blansko}
+    name_en: "Blansko platform canopy (dark red sheet on blue posts)"
+    name_cs: "Blansko, zastřešení nástupiště (tmavě červený plech na modrých sloupech)"
+    card: {name: "Blansko", place: "Jihomoravský kraj", Roof: "Canopy"}
+    fields: {level: 8, enables_pax: 1, intro_year: 1998}
+
+  - id: Rail-Blansko-Open
+    sprite: blansko_open
+    generate: {model: jmk_blansko_open}
+    name_en: "Blansko platform, uncovered"
+    name_cs: "Blansko, nekryté nástupiště"
+    card: {name: "Blansko", place: "Jihomoravský kraj", Roof: "No roof"}
+    fields: {level: 6, enables_pax: 1, intro_year: 1998}
+
+  - id: Building-Hodonin-Left
+    sprite: b_hodonin_left
+    layouts: 4
+    generate: {building: jmk_hodonin_left, stretch: 1.2}
+    name_en: "Hodonín station building, yellow with red roofs, left pavilion"
+    name_cs: "Hodonín, nádražní budova, žlutá s červenými střechami, levý pavilon"
+    card: {name: "Hodonín", place: "Jihomoravský kraj", Part: "Left end"}
+    fields: {type: extension, level: 8, enables_pax: 1, enables_post: 1, intro_year: 1841}
+
+  - id: Building-Hodonin-Middle
+    sprite: b_hodonin_middle
+    layouts: 4
+    generate: {building: jmk_hodonin_middle, stretch: 1.2}
+    name_en: "Hodonín station building, yellow with red roofs, low middle"
+    name_cs: "Hodonín, nádražní budova, žlutá s červenými střechami, nízký střed"
+    card: {name: "Hodonín", place: "Jihomoravský kraj", Part: "Middle"}
+    fields: {type: extension, level: 8, enables_pax: 1, enables_post: 1, intro_year: 1841}
+
+  - id: Building-Hodonin-Right
+    sprite: b_hodonin_right
+    layouts: 4
+    generate: {building: jmk_hodonin_right, stretch: 1.2}
+    name_en: "Hodonín station building, yellow with red roofs, right pavilion"
+    name_cs: "Hodonín, nádražní budova, žlutá s červenými střechami, pravý pavilon"
+    card: {name: "Hodonín", place: "Jihomoravský kraj", Part: "Right end"}
+    fields: {type: extension, level: 8, enables_pax: 1, enables_post: 1, intro_year: 1841}
+
+  - id: Building-Bilovice-House
+    sprite: b_bilovice_house
+    layouts: 4
+    generate: {building: jmk_bilovice_house, stretch: 1.05}
+    name_en: "Bílovice nad Svitavou station building, white villa with a pointed tower"
+    name_cs: "Bílovice nad Svitavou, nádražní budova, bílá vila se špičatou věží"
+    card: {name: "Bílovice nad Svitavou", place: "Jihomoravský kraj", Part: "House"}
+    fields: {type: extension, level: 7, enables_pax: 1, enables_post: 1, intro_year: 1913}
+
+  - id: Building-Bilovice-Veranda
+    sprite: b_bilovice_veranda
+    layouts: 4
+    generate: {building: jmk_bilovice_veranda, stretch: 1.05}
+    name_en: "Bílovice nad Svitavou station building, long timber veranda"
+    name_cs: "Bílovice nad Svitavou, nádražní budova, dlouhá dřevěná veranda"
+    card: {name: "Bílovice nad Svitavou", place: "Jihomoravský kraj", Part: "Veranda"}
+    fields: {type: extension, level: 5, enables_pax: 1, enables_post: 1, intro_year: 1913}
+
+  - id: Building-Adamov-House
+    sprite: b_adamov_house
+    layouts: 4
+    generate: {building: jmk_adamov_house, stretch: 1.2}
+    name_en: "Adamov station building, beige-grey house with a low part"
+    name_cs: "Adamov, nádražní budova, béžovošedý dům s nízkou částí"
+    card: {name: "Adamov", place: "Jihomoravský kraj", Part: "House"}
+    fields: {type: extension, level: 7, enables_pax: 1, enables_post: 1, intro_year: 2023}
+
+  - id: Building-Adamov-Bridge
+    sprite: b_adamov_house_bridge
+    layouts: 4
+    generate: {building: jmk_adamov_house_bridge, stretch: 1.2}
+    name_en: "Adamov station building, white stair building the footbridge starts from"
+    name_cs: "Adamov, nádražní budova, bílá schodišťová budova, od které vede lávka"
+    card: {name: "Adamov", place: "Jihomoravský kraj", Part: "With the footbridge"}
+    fields: {type: extension, level: 8, enables_pax: 1, enables_post: 1, intro_year: 2023}
+
+  - id: Building-Adamov-Second
+    sprite: b_adamov_second
+    layouts: 4
+    generate: {building: jmk_adamov_second, stretch: 1.2}
+    name_en: "Adamov station building, second house with two rows of windows"
+    name_cs: "Adamov, nádražní budova, druhý dům se dvěma řadami oken"
+    card: {name: "Adamov", place: "Jihomoravský kraj", Part: "Second house"}
+    fields: {type: extension, level: 6, enables_pax: 1, enables_post: 1, intro_year: 2023}
+
+  - id: Building-VeseliMoravou-End
+    sprite: b_veseli_end
+    layouts: 4
+    generate: {building: jmk_veseli_end, stretch: 1.15}
+    name_en: "Veselí nad Moravou station building, plain end of the long house"
+    name_cs: "Veselí nad Moravou, nádražní budova, hladký konec dlouhého domu"
+    card: {name: "Veselí nad Moravou", place: "Jihomoravský kraj", Part: "End"}
+    fields: {type: extension, level: 8, enables_pax: 1, enables_post: 1, intro_year: 1955}
+
+  - id: Building-VeseliMoravou-Middle
+    sprite: b_veseli_middle
+    layouts: 4
+    generate: {building: jmk_veseli_middle, stretch: 1.15}
+    name_en: "Veselí nad Moravou station building, middle of the long house"
+    name_cs: "Veselí nad Moravou, nádražní budova, střed dlouhého domu"
+    card: {name: "Veselí nad Moravou", place: "Jihomoravský kraj", Part: "Middle"}
+    fields: {type: extension, level: 9, enables_pax: 1, enables_post: 1, intro_year: 1955}
+
+  - id: Building-VeseliMoravou-Tower
+    sprite: b_veseli_tower
+    layouts: 4
+    generate: {building: jmk_veseli_tower, stretch: 1.15}
+    name_en: "Veselí nad Moravou station building, end with the higher blocks"
+    name_cs: "Veselí nad Moravou, nádražní budova, konec s vyššími bloky"
+    card: {name: "Veselí nad Moravou", place: "Jihomoravský kraj", Part: "Tower"}
+    fields: {type: extension, level: 8, enables_pax: 1, enables_post: 1, intro_year: 1955}
+
+  - id: Building-MoravskyPisek-Left
+    sprite: b_pisek_left
+    layouts: 4
+    generate: {building: jmk_pisek_left, stretch: 1.15}
+    name_en: "Moravský Písek station building, left end with a tower"
+    name_cs: "Moravský Písek, nádražní budova, levý konec s věží"
+    card: {name: "Moravský Písek", place: "Jihomoravský kraj", Part: "Left end"}
+    fields: {type: extension, level: 8, enables_pax: 1, enables_post: 1, intro_year: 1887}
+
+  - id: Building-MoravskyPisek-Middle
+    sprite: b_pisek_middle
+    layouts: 4
+    generate: {building: jmk_pisek_middle, stretch: 1.15}
+    name_en: "Moravský Písek station building, long low middle"
+    name_cs: "Moravský Písek, nádražní budova, dlouhý nízký střed"
+    card: {name: "Moravský Písek", place: "Jihomoravský kraj", Part: "Middle"}
+    fields: {type: extension, level: 7, enables_pax: 1, enables_post: 1, intro_year: 1887}
+
+  - id: Building-MoravskyPisek-Right
+    sprite: b_pisek_right
+    layouts: 4
+    generate: {building: jmk_pisek_right, stretch: 1.15}
+    name_en: "Moravský Písek station building, right end with a tower"
+    name_cs: "Moravský Písek, nádražní budova, pravý konec s věží"
+    card: {name: "Moravský Písek", place: "Jihomoravský kraj", Part: "Right end"}
+    fields: {type: extension, level: 8, enables_pax: 1, enables_post: 1, intro_year: 1887}
+
+  - id: Building-Blansko-End
+    sprite: b_blansko_end
+    layouts: 4
+    generate: {building: jmk_blansko_end, stretch: 1.2}
+    name_en: "Blansko station building, beige wing with the glazed bay"
+    name_cs: "Blansko, nádražní budova, béžové křídlo s proskleným výklenkem"
+    card: {name: "Blansko", place: "Jihomoravský kraj", Part: "End"}
+    fields: {type: extension, level: 7, enables_pax: 1, enables_post: 1, intro_year: 1998}
+
+  - id: Building-Blansko-Hall
+    sprite: b_blansko_hall
+    layouts: 4
+    generate: {building: jmk_blansko_hall, stretch: 1.2}
+    name_en: "Blansko station building, brick hall with yellow panels"
+    name_cs: "Blansko, nádražní budova, cihlová hala se žlutými panely"
+    card: {name: "Blansko", place: "Jihomoravský kraj", Part: "Entrance hall"}
+    fields: {type: extension, level: 10, enables_pax: 1, enables_post: 1, intro_year: 1998}
+
+  - id: Building-Blansko-Wing
+    sprite: b_blansko_wing
+    layouts: 4
+    generate: {building: jmk_blansko_wing, stretch: 1.2}
+    name_en: "Blansko station building, dark red wing with the restaurant"
+    name_cs: "Blansko, nádražní budova, tmavě červené křídlo s restaurací"
+    card: {name: "Blansko", place: "Jihomoravský kraj", Part: "Wing"}
+    fields: {type: extension, level: 7, enables_pax: 1, enables_post: 1, intro_year: 1998}
+
+  - id: Building-Straznice-House
+    sprite: b_straznice_house
+    layouts: 4
+    generate: {building: jmk_straznice_house, stretch: 1.2}
+    name_en: "Strážnice station building, yellow with painted flowers"
+    name_cs: "Strážnice, nádražní budova, žlutá s malovanými květy"
+    card: {name: "Strážnice", place: "Jihomoravský kraj", Part: "House"}
+    fields: {type: extension, level: 7, enables_pax: 1, enables_post: 1, intro_year: 1887}
+
+  - id: Building-Straznice-Wing
+    sprite: b_straznice_wing
+    layouts: 4
+    generate: {building: jmk_straznice_wing, stretch: 1.2}
+    name_en: "Strážnice station building, low wing with painted flowers"
+    name_cs: "Strážnice, nádražní budova, nízké křídlo s malovanými květy"
+    card: {name: "Strážnice", place: "Jihomoravský kraj", Part: "Wing"}
+    fields: {type: extension, level: 5, enables_pax: 1, enables_post: 1, intro_year: 1960}
+
+  - id: Building-Rajec-Left
+    sprite: b_rajec_left
+    layouts: 4
+    generate: {building: jmk_rajec_left, stretch: 1.2}
+    name_en: "Rájec-Jestřebí station building, white with black timber, left half"
+    name_cs: "Rájec-Jestřebí, nádražní budova, bílá s černým trámovím, levá polovina"
+    card: {name: "Rájec-Jestřebí", place: "Jihomoravský kraj", Part: "Left half"}
+    fields: {type: extension, level: 7, enables_pax: 1, enables_post: 1, intro_year: 1940}
+
+  - id: Building-Rajec-Right
+    sprite: b_rajec_right
+    layouts: 4
+    generate: {building: jmk_rajec_right, stretch: 1.2}
+    name_en: "Rájec-Jestřebí station building, white with black timber, right half"
+    name_cs: "Rájec-Jestřebí, nádražní budova, bílá s černým trámovím, pravá polovina"
+    card: {name: "Rájec-Jestřebí", place: "Jihomoravský kraj", Part: "Right half"}
+    fields: {type: extension, level: 7, enables_pax: 1, enables_post: 1, intro_year: 1940}
+
+  - id: Building-Sokolnice-Left
+    sprite: b_sokolnice_left
+    layouts: 4
+    generate: {building: jmk_sokolnice_left, stretch: 1.2}
+    name_en: "Sokolnice-Telnice station building, left wing with a gabled end"
+    name_cs: "Sokolnice-Telnice, nádražní budova, levé křídlo se štítem"
+    card: {name: "Sokolnice-Telnice", place: "Jihomoravský kraj", Part: "Left end"}
+    fields: {type: extension, level: 6, enables_pax: 1, enables_post: 1, intro_year: 1870}
+
+  - id: Building-Sokolnice-Middle
+    sprite: b_sokolnice_middle
+    layouts: 4
+    generate: {building: jmk_sokolnice_middle, stretch: 1.2}
+    name_en: "Sokolnice-Telnice station building, middle with two gabled bays"
+    name_cs: "Sokolnice-Telnice, nádražní budova, střed se dvěma štíty"
+    card: {name: "Sokolnice-Telnice", place: "Jihomoravský kraj", Part: "Middle"}
+    fields: {type: extension, level: 8, enables_pax: 1, enables_post: 1, intro_year: 1870}
+
+  - id: Building-Sokolnice-Right
+    sprite: b_sokolnice_right
+    layouts: 4
+    generate: {building: jmk_sokolnice_right, stretch: 1.2}
+    name_en: "Sokolnice-Telnice station building, right wing with a gabled end"
+    name_cs: "Sokolnice-Telnice, nádražní budova, pravé křídlo se štítem"
+    card: {name: "Sokolnice-Telnice", place: "Jihomoravský kraj", Part: "Right end"}
+    fields: {type: extension, level: 6, enables_pax: 1, enables_post: 1, intro_year: 1870}
+
+  - id: Building-Petrov-Canopy
+    sprite: b_petrov_canopy
+    layouts: 4
+    generate: {building: jmk_petrov_canopy, stretch: 1.4}
+    name_en: "Petrov u Strážnice station building, open part under the blue canopy"
+    name_cs: "Petrov u Strážnice, nádražní budova, otevřená část pod modrou stříškou"
+    card: {name: "Petrov u Strážnice", place: "Jihomoravský kraj", Part: "Canopy"}
+    fields: {type: extension, level: 4, enables_pax: 1, enables_post: 1, intro_year: 1975}
+
+  - id: Building-Petrov-Round
+    sprite: b_petrov_round
+    layouts: 4
+    generate: {building: jmk_petrov_round, stretch: 1.4}
+    name_en: "Petrov u Strážnice station building, round glass waiting room"
+    name_cs: "Petrov u Strážnice, nádražní budova, kulatá prosklená čekárna"
+    card: {name: "Petrov u Strážnice", place: "Jihomoravský kraj", Part: "Waiting hall"}
+    fields: {type: extension, level: 5, enables_pax: 1, enables_post: 1, intro_year: 1975}
