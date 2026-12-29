@@ -558,6 +558,7 @@ IDOL = ("IDOL", "IDOL", "IDOL", "vehicle-bus/idol")
 JIKORD = ("JIKORD", "IDESKA", "IDESKA", "vehicle-bus/jikord")
 DUK = ("DUK", "DÚK", "DÚK", "vehicle-bus/duk")
 VDV = ("VDV", "VDV", "VDV", "vehicle-bus/vdv")
+STRAKONICE = ("MHDStrakonice", "MHD Strakonice", "MHD Strakonice", "vehicle-bus/mhd-strakonice")
 ODIS = ("ODIS", "ODIS", "ODIS", "vehicle-bus/odis")      # coaches of long-distance lines from MSK
 
 LIVERY = {
@@ -682,9 +683,20 @@ FAMILIES = {
         "the big busem as on its 13M (no photograph of a 12M by its plate).",
         rows={"busem": lambda: [row_for(JH.busem_line12, "busem")]}),
     "jikord/crossway_line_12m_2024": fam(JIKORD, JH.JCrosswayLine, "Crossway_Line_12M_2024", "Iveco Crossway LINE 12M (2024)", BUS,
-        [("ideska", "GW BUS")], fields(620000, 85, 100, 11, 235, 8, 2025),
-        "Iveco Crossway LINE 12M with the face of 2024 in the kraj's green, GW BUS 2026\n"
-        "(busportal.cz 21459)."),
+        [("ideska", "GW BUS"), ("gwbus", "GW BUS")], fields(620000, 85, 100, 11, 235, 8, 2025),
+        "Iveco Crossway LINE 12M with the face of 2024: GW BUS 2026 in the kraj's green and three in its\n"
+        "own white and blue (1CE 2399, 1CE 2465, 1CH 8904; both on the picture of busportal.cz 21459).",
+        rows={"gwbus": lambda: [row_for(JH.GwCrosswayLine2024, "gwbus")]}),
+    "jikord/crossway_line_10_8m_2024": fam(JIKORD, type("JCrosswayLine108", (JH.Stroke, JH.O.CrosswayFace2024, CrosswayLine108), {"__module__": __name__}), "Crossway_Line_10_8M_2024", "Iveco Crossway LINE 10,8M (2024)", BUS,
+        [("ideska", "GW BUS, COMETT PLUS")], fields(580000, 75, 100, 10, 210, 7, 2025),
+        "Iveco Crossway LINE 10,8M with the face of 2024 in the kraj's green: seven buses of GW BUS\n"
+        "(1CH 7963, 1CH 8272) and two of COMETT PLUS (1CF 5212, 1CJ 2436). No photograph of this length\n"
+        "seen, the strokes as on the LINE 12M (busportal.cz 21459)."),
+    "mhd-strakonice/lions_city_12c": fam(STRAKONICE, None, "Lions_City_12C", "MAN Lion's City 12C", BUS,
+        [("bila", "ČSAD STTRANS")], fields(660000, 90, 90, 11, 243, 8, 2019, run=25, fixed=130),
+        "MAN Lion's City 12C, diesel: the town buses of Strakonice (1CA 6446 white by the operator's list,\n"
+        "its COOP sticker left out; 1CH 3826 under an advert). No photograph seen.",
+        rows={"bila": JH.white_man12}, sprite="original box-model render (vojtechzicha): WhiteMan12 of tools/busrender/jhkraj.py on the\nLion's City body of praha_man.py."),
     "jikord/crossway_le_line_12m": fam(JIKORD, JH.type_le12, "Crossway_LE_Line_12M", "Iveco Crossway LE LINE 12M", BUS,
         [("gwbus", "GW BUS"), ("busem", "ČSAD AUTOBUSY České Budějovice")], fields(640000, 92, 100, 11, 243, 8, 2014, run=26, fixed=131),
         "Iveco Crossway LE LINE 12M: about eleven buses of GW BUS of 2014-2022, and ČSAD AUTOBUSY České\n"

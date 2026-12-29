@@ -390,7 +390,8 @@ Made on 2026-12-28 after the vehicle list of the Jihočeský timetable session (
 - `VZ-JIKORD` (`regions.py`): GW BUS's white-blue (`gwbus`) on four Crossways, and the kraj's green `ideska` on the Crossways with the face of 2024 (types `…_2024` where the older face exists too) and on the MAN Lion's Intercity LE 12. The mixin `Stroke` lays the light green stroke over the window glass.
 - The busem buses of ČSAD AUTOBUSY České Budějovice (`busem`): the big lettering between the axles on both sides, partly on the glass with a white outline, its birds left of the word (`jhkraj.BigBusem`, a mixin for any box body; the Dekstra through `busem_dekstra`). Photographs: `registers/JHC/2026-12-28/lettering.md`. Assumed: the LE LINE 10,8M and the LINE 12M, the door side of the Dekstra. GW BUS's white-blue MANs are `GwMan` and `GwMan13`, without the red GW BUS, which no picture of them shows.
 - The Crossway 13 m, high and low floor, has two axles (the maker's data sheets; corrected on 2026-12-29).
-- **Still to do**: ČSAD AUTOBUSY's SOR C 10,5 and Magelys PRO (no picture of today's paint), the Streetway ELEC of Český Krumlov, the Volvo 7900 of České Budějovice, StiBus.
+- `MHDStrakonice` → `VZ-MHDStrakonice-bus` (listed in `regions.py`): the white MAN Lion's City 12C of ČSAD STTRANS, by words.
+- **Still to do**: ČSAD AUTOBUSY's SOR C 10,5 and Magelys PRO, STTRANS's Lion's City M and Crossway LINE 10,8M (no picture of today's paint), the Streetway ELEC of Český Krumlov, the Volvo 7900 of České Budějovice, StiBus.
 
 ### Liberecký kraj (`vehicle-tram/dplj/`, `vehicle-bus/dplj/`, `idol/`, `mhd-ceska-lipa/`, `mhd-jablonec/`)
 

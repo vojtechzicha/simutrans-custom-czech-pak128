@@ -296,6 +296,15 @@ class BigBusem:
         return self.INK[fig[r][i]] if 0 <= i < len(fig[r]) and fig[r][i] != "." else c
 
 
+class GwCrosswayLine2024(O.CrosswayFace2024, M.CrosswayLine):
+    """GW BUS's Crossway LINE 12M with the face of 2024 in its own white and blue (busportal.cz 21459), the display in the livery's colour"""
+    KHK_STICKER = False
+
+    def front_face(self, v, av, k, d):
+        c = super().front_face(v, av, k, d)
+        return self.lv.disp if c == M.LED else c
+
+
 type_line12 = type("GwCrosswayLine", (M.CrosswayLine,), {"KHK_STICKER": False, "__module__": __name__})
 type_le12 = type("GwCrosswayLE", (M.CrosswayLELine,), {"KHK_STICKER": False, "__module__": __name__})
 busem_le12 = type("BusemCrosswayLE", (BigBusem, M.CrosswayLELine), {"__module__": __name__})
@@ -395,6 +404,18 @@ class GwMan13(GwMan):
 
 
 gw_man, gw_man13 = _man(GwMan), _man(GwMan13)
+
+
+class WhiteMan12(PM.NewGen):
+    """the diesel Lion's City 12C in plain white: the town buses of Strakonice (ČSAD STTRANS), by words"""
+    reds, hatches = [], []
+
+    def c(self, p, face):
+        return super().c(PM.WHITE if any(p is q for q in (PM.GREY, PM.GREY_SK, PM.RED_A, PM.RED_A_SK, PM.AC_A)) else p, face)
+
+
+def white_man12():
+    return [[np.array(t)[:, :, :3].copy() for t in PM.build_row(WhiteMan12, "A", PM.V12, label="WhiteMan12")]]
 
 
 def busem_dekstra():
