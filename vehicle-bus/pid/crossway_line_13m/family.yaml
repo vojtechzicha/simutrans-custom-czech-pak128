@@ -13,7 +13,7 @@ display:
   family_en: "Iveco Crossway LINE 13M"
   family_cs: "Iveco Crossway LINE 13M"
 
-# Iveco Crossway LINE 13M high-floor interurban, tag axle: KAD 1422 in PID 2021
+# Iveco Crossway LINE 13M high-floor interurban, two axles: KAD 1422 in PID 2021
 # grey-red (pidsedocervena).
 # Sprite: original box-model render (vojtechzicha): CrosswayLine13 of
 # iredo_models.py painted in the PID liveries of tools/busrender/pid.py.

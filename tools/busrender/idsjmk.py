@@ -1263,7 +1263,7 @@ FAMILIES = {
         "white-blue.", JCrossway),
     "idsjmk/crossway_line_13m": fam(JMK, "Crossway_Line_13M", "Iveco Crossway LINE 13M",
         "pid/crossway_line_13m", [("psotabilozluta", "ZDS Psota")],
-        "Iveco Crossway LINE 13M high-floor interurban, tag axle: one of ZDS Psota on line 817\n"
+        "Iveco Crossway LINE 13M high-floor interurban, two axles: one of ZDS Psota on line 817\n"
         "(register; the paint as on the operator's other buses).", JCrossway13),
     "idsjmk/crossway_pro_12m": fam(JMK, "Crossway_Pro_12M", "Iveco Crossway PRO 12M",
         "idol/crossway_pro_12m", [("adosabilohneda", "ADOSA")],
@@ -1512,7 +1512,7 @@ FAMILIES = {
         "Iveco Crossway, as drawn (/vuz/106841).", coach(Z.TqmLE12)),
     "idsok/crossway_le_line_13m": fam(IDSOK, "Crossway_LE_Line_13M", "Iveco Crossway LE LINE 13M",
         "pid/crossway_le_line_13m", [("bila", "ARRIVA autobusy", "bila-idsok")],
-        "Iveco Crossway LE LINE 13M, tag axle: 3 of ARRIVA autobusy, Olomouc, lines 340, 343 and 351\n"
+        "Iveco Crossway LE LINE 13M, two axles: 3 of ARRIVA autobusy, Olomouc, lines 340, 343 and 351\n"
         "(2TA 3355), white.", coach(P._CrosswayLELine13)),
     "idsok/crossway_le_city_12m_np": fam(IDSOK, "Crossway_LE_City_12M_NP", "Iveco Crossway LE CITY 12M NP",
         "pid/crossway_le_city_12m_np", [("bila", "FTL", "bila-idsok")],
@@ -1757,7 +1757,7 @@ FAMILIES = {
         "/vuz/55546), yellow, doors 1-2-0.", coach(Z.TqmLE108)),
     "idzk/crossway_le_line_13m": fam(IDZK, "Crossway_LE_Line_13M", "Iveco Crossway LE LINE 13M",
         "pid/crossway_le_line_13m", [("zelena", "Z-Group bus", "zelena-zlk")],
-        "Iveco Crossway LE LINE 13M, tag axle: 14 of Z-Group bus (Kroměříž, Vsetín, Holešov; ex\n"
+        "Iveco Crossway LE LINE 13M, two axles: 14 of Z-Group bus (Kroměříž, Vsetín, Holešov; ex\n"
         "Slovakia), plain green (3K7 9527, /vuz/45772).", coach(P._CrosswayLELine13)),
     "idzk/crossway_le_city_10_8m": fam(IDZK, "Crossway_LE_City_10_8M", "Iveco Crossway LE CITY 10,8M",
         "mhd-zabreh/crossway_le_city_10_8m", [("idzk", "ČSAD BUS Uherské Hradiště")],

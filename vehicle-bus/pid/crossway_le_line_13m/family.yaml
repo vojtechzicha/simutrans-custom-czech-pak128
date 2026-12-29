@@ -13,7 +13,7 @@ display:
   family_en: "Iveco Crossway LE LINE 13M"
   family_cs: "Iveco Crossway LE LINE 13M"
 
-# Iveco Crossway LE LINE 13M, tag axle: 2 buses (Arriva Střední Čechy, 2014) in
+# Iveco Crossway LE LINE 13M, two axles: 2 buses (Arriva Střední Čechy, 2014) in
 # PID 2021 grey-red (pidsedocervena).
 # Sprite: original box-model render (vojtechzicha): CrosswayLELine of
 # iredo_models.py painted in the PID liveries of tools/busrender/pid.py.

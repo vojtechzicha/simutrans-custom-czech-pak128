@@ -13,7 +13,7 @@ display:
   family_en: "Iveco Crossway PRO 13M"
   family_cs: "Iveco Crossway PRO 13M"
 
-# Iveco Crossway PRO 13M, three axles. Trutnov MHD reserve since 2024: 6E7 6343
+# Iveco Crossway PRO 13M, two axles. Trutnov MHD reserve since 2024: 6E7 6343
 # (2015, ex Germany), white with the small light-blue Arriva logo (photo 418274).
 # Sprite: original box-model render (vojtechzicha): CrosswayPro13 of
 # tools/busrender/iredo_models.py with the livery of khk_town.py.

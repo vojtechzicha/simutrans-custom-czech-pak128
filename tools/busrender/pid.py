@@ -249,10 +249,10 @@ PCrosswayLELineElec = body("PCrosswayLELineElec", _CrosswayLELineElec)
 
 
 class _CrosswayLELine13(M.CrosswayLELine):
-    """Iveco Crossway LE LINE 12M stretched to the 13M: tag axle, the middle door
-    further back"""
+    """Iveco Crossway LE LINE 12M stretched to the 13M: 12.965 m on two axles, wheelbase
+    6.945 m (the maker's data sheet), the middle door further back"""
     real_len = 13.0
-    axles = (2.65, 9.30, 10.65)
+    axles = (2.65, 9.60)
     DOORS = ((0.32, 1.32, "le"), (5.60, 6.80, "le"))
     BAND = ((0.0, 13.0, 6, 11),)
     AC = (2.5, 6.2)
@@ -993,7 +993,7 @@ FAMILIES = dict([
         f_(660000, 98, 100, 12, 27, 135, 2014, 9, "diesel", 265, 54, smoke=SMOKE),
         [(A("Arriva Střední Čechy"), "pid-a")],
         PCrosswayLELine13,
-        "Iveco Crossway LE LINE 13M, tag axle: 2 buses (Arriva Střední Čechy, 2014) in " + GR),
+        "Iveco Crossway LE LINE 13M, two axles: 2 buses (Arriva Střední Čechy, 2014) in " + GR),
     fam("setra_s_515_le", "Setra_S_515_LE", "Setra S 515 LE", BUS,
         f_(700000, 92, 100, 11, 28, 143, 2024, 8, "diesel", 260, 54, smoke=SMOKE),
         [(A("ČSAD Benešov, UMBRELLA, ČSAD Slaný"), "pid-a")],
@@ -1100,7 +1100,7 @@ FAMILIES = dict([
         f_(650000, 88, 100, 12, 26, 133, 2018, 9, "diesel", 265, 54, smoke=SMOKE),
         [(A("KAD"), "pid-a")],
         PCrosswayLine13,
-        "Iveco Crossway LINE 13M high-floor interurban, tag axle: KAD 1422 in " + GR),
+        "Iveco Crossway LINE 13M high-floor interurban, two axles: KAD 1422 in " + GR),
     fam("crossway_le_line_12m_hybrid", "Crossway_LE_Line_12M_Hybrid",
         "Iveco Crossway LE LINE 12M Hybrid", BUS,
         f_(700000, 92, 100, 12, 28, 143, 2023, 8, "diesel", 243, 54, smoke=SMOKE),

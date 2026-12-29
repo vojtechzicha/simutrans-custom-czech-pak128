@@ -13,7 +13,7 @@ display:
   family_en: "Iveco Crossway LINE 13M"
   family_cs: "Iveco Crossway LINE 13M"
 
-# Iveco Crossway LINE 13M high-floor interurban, tag axle: one of ZDS Psota on line 817
+# Iveco Crossway LINE 13M high-floor interurban, two axles: one of ZDS Psota on line 817
 # (register; the paint as on the operator's other buses).
 # Sprite: original box-model render (vojtechzicha), body Regio of
 # tools/busrender/odis.py; regenerate with tools/busrender/idsjmk.py.

@@ -591,7 +591,7 @@ FAMILIES = {
     "idol/crossway_line_13m": fam(IDOL, M.CrosswayLine13, "Crossway_Line_13M", "Iveco Crossway LINE 13M", BUS,
         [("idol", "BusLine LK, ČSAD Liberec")],
         fields(650000, 88, 100, 12, 265, 9, 2018),
-        "Iveco Crossway LINE 13M high-floor interurban, tag axle, doors 1-2-0. On PID\n"
+        "Iveco Crossway LINE 13M high-floor interurban, two axles, doors 1-2-0. On PID\n"
         "lines (Mladoboleslavsko, Mělnicko) 2026: BusLine LK 270 (2025, photo\n"
         "seznam-autobusu 433880), white with the IDOL logos, and ČSAD Liberec 11695\n"
         "(register 'VKT, bílá', the IDOL logos on photo seznam-autobusu 435867)."),

@@ -785,7 +785,7 @@ FAMILIES = {
                        fields=f_(680000, 85, 100, 12, 27, 139, 2017, 9, "diesel", 265, 54,
                                  smoke="Diesel_small"))],
         liveries=[("arrivabila", "white", "bílá", rj_rows(TuCrosswayPro13, "arrivabila"))],
-        note="Iveco Crossway PRO 13M, three axles. Trutnov MHD reserve since 2024: 6E7 6343\n"
+        note="Iveco Crossway PRO 13M, two axles. Trutnov MHD reserve since 2024: 6E7 6343\n"
              "(2015, ex Germany), white with the small light-blue Arriva logo (photo 418274).",
         sprite=RENDER_CW.format(cls="CrosswayPro13")),
     # ------------------------------------------------------------ Špindlerův Mlýn

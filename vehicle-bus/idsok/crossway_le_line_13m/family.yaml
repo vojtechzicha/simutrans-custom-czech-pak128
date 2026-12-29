@@ -13,7 +13,7 @@ display:
   family_en: "Iveco Crossway LE LINE 13M"
   family_cs: "Iveco Crossway LE LINE 13M"
 
-# Iveco Crossway LE LINE 13M, tag axle: 3 of ARRIVA autobusy, Olomouc, lines 340, 343 and 351
+# Iveco Crossway LE LINE 13M, two axles: 3 of ARRIVA autobusy, Olomouc, lines 340, 343 and 351
 # (2TA 3355), white.
 # Sprite: original box-model render (vojtechzicha), body _CrosswayLELine13 of
 # tools/busrender/pid.py; regenerate with tools/busrender/idsjmk.py.

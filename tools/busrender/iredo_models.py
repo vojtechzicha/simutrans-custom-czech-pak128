@@ -1007,15 +1007,16 @@ class CrosswayLine(CrosswayLELine):
 
 
 class CrosswayLine13(CrosswayLine):
+    """Iveco Crossway LINE 13M: 12.96 m on two axles, wheelbase 7.065 m (the maker's data sheet; photographs of 7C6 1593), the narrow second door right before the rear wheel"""
     real_len = 13.0
-    axles = (2.65, 9.30, 10.65)
-    DOORS = ((0.30, 1.28, "hf"), (6.60, 7.55, "hf"))
+    axles = (2.65, 9.72)
+    DOORS = ((0.30, 1.28, "hf"), (8.05, 9.00, "hf"))
     BAND = ((0.0, 13.0, 6, 11),)
     AC = (2.5, 6.2)
 
     def pillars(self, right):
         if right:
-            return (2.62, 4.10, 5.60, 7.60, 9.10, 10.6, 12.0)
+            return (2.62, 4.10, 5.60, 7.10, 9.10, 10.6, 12.0)
         return (2.62, 4.10, 5.60, 7.10, 8.60, 10.1, 11.6)
 
 
@@ -1142,7 +1143,7 @@ class IrisbusCrosswayLE128(IrisbusFace, CrosswayLELine):
 
 
 class CrosswayPro13(CrosswayLine13):
-    """Iveco Crossway PRO 13M: the LINE 13M body (tag axle) with the PRO's
+    """Iveco Crossway PRO 13M: the LINE 13M body (two axles) with the PRO's
     high window line; drawn as the LINE 13M with fixed windows."""
 
 
