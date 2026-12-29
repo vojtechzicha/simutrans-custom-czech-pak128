@@ -254,48 +254,54 @@ class JCrosswayLine(Stroke, O.CrosswayFace2024, M.CrosswayLine):
 
 
 # ---------------------------------------------------------------------- the big busem lettering
-class BusemVelky(M.Livery):
-    """ČSAD AUTOBUSY České Budějovice, white with the big blue busem lettering (body mixin BigBusem draws it); front and rear plain, no picture of them seen"""
-    slug = "busemvelky"
-    sticker = False
-
-
-M.LIVERIES[BusemVelky.slug] = BusemVelky
-
-
 class BigBusem:
-    """body mixin: the big blue busem between the axles, half on the panel and half on the glass, with a white outline there, and behind the b its birds in red and yellow (Commons, Třeboň, autobus busem u autobusového nádraží (01).jpg, 2017: a Crossway LE 12M, door side; the letters go over the middle door).
-    The driver's side is taken to be the same as seen. Rows from the top: two over the lower edge of the glass, one across it, two on the panel"""
+    """body mixin: the big blue busem between the axles on both sides, left of it as seen its birds in red and yellow; where a letter lies on the glass it has a white outline (photographs, named in registers/JHC/2026-12-28/lettering.md: LE 12M P6 and P16, LINE 13M P3 to P5, LINE 10,8M P2). The letters are drawn three pixels high,
+    WIDE for the straight views (0.25 m a column), NARROW for the diagonal ones (0.375 m); DROP: on the long high-floor bodies the word stands under the glass and only the b and the upper birds reach into it"""
     KHK_STICKER = False
+    DROP = False
     INK = {"b": (0x1E, 0x4C, 0xA6), "w": (0xF4, 0xF5, 0xF5), "y": (0xF2, 0xC2, 0x1A), "r": (0xD8, 0x28, 0x2C)}
-    # drawn for the straight views (0.25 m a column) and for the diagonal ones (0.375 m)
-    WIDE = [".yy.www..................",
-            "...rwbwwwwwwwwwwwwwwwwww.",
-            "rr..wbbbwbwbwwbbwbbbwbbbbbw",
-            "r.y..b.b.b.b..b..bb..b.b.b",
-            ".r...bbb.bbb.bb..bbb.b.b.b"]
-    NARROW = [".y.ww............",
-              "r.wbwwwwwwwwwwwww.",
-              "r.wbbwbwbwbbwbwbbbw",
-              ".y.bb.b.b.b..b.bbb",
-              ".r.bb.bbb.b..b.b.b"]
+    WIDE = [".y.ww...................",
+            "r.wbwwwwwwwwwwwwwwwwwwww",
+            "r.wbbbwbwbwwbbwbbbwbbbbb",
+            ".y.b.b.b.b..b..bb..b.b.b",
+            ".r.bbb.bbb.bb..bbb.b.b.b"]
+    NARROW = [".y.w...........",
+              "r.wbwwwwwwwwwww",
+              "r.wbbwbwbwbwbbb",
+              ".y.bb.b.b.b.b.b",
+              ".r.bb.bbb.b.b.b"]
+    WIDE_D = [".y......................",
+              "r.wbw...................",
+              "r..bbb.b.b..bb.bbb.bbbbb",
+              ".y.b.b.b.b..b..bb..b.b.b",
+              ".r.bbb.bbb.bb..bbb.b.b.b"]
+    NARROW_D = [".y.............",
+                "r.wb...........",
+                "r..bb.b.b.b.bbb",
+                ".y.bb.b.b.b.b.b",
+                ".r.bb.bbb.b.b.b"]
+
     def side(self, u, z, right):
         c = super().side(u, z, right)
-        fig = self.WIDE if self.pw() < 0.30 else self.NARROW
-        x, k = self.X(u), self.row(z)
-        n, top = max(len(r) for r in fig), (self.band_at(x) or (self.R_BAND0,))[0] + 2
-        if not 0 <= top - k < len(fig):
+        if self.wheel(u, z) is not None:
             return c
-        w = n * self.pw()
-        mid = (self.axles[0] + self.axles[1]) / 2
+        wide = self.pw() < 0.30
+        fig = (self.WIDE_D if wide else self.NARROW_D) if self.DROP else (self.WIDE if wide else self.NARROW)
+        x, k = self.X(u), self.row(z)
+        r = (self.band_at(x) or (self.R_BAND0,))[0] + (1 if self.DROP else 2) - k
+        if not 0 <= r < len(fig):
+            return c
+        w, mid = len(fig[0]) * self.pw(), (self.axles[0] + self.axles[1]) / 2
         i = self.colidx(x, mid + w / 2, backwards=True) if right else self.colidx(x, mid - w / 2)
-        row = fig[top - k]
-        return self.INK[row[i]] if 0 <= i < len(row) and row[i] != "." else c
+        return self.INK[fig[r][i]] if 0 <= i < len(fig[r]) and fig[r][i] != "." else c
 
 
 type_line12 = type("GwCrosswayLine", (M.CrosswayLine,), {"KHK_STICKER": False, "__module__": __name__})
 type_le12 = type("GwCrosswayLE", (M.CrosswayLELine,), {"KHK_STICKER": False, "__module__": __name__})
 busem_le12 = type("BusemCrosswayLE", (BigBusem, M.CrosswayLELine), {"__module__": __name__})
+busem_le108 = type("BusemCrosswayLE108", (BigBusem, M.CrosswayLELine108), {"__module__": __name__})
+busem_line12 = type("BusemCrosswayLine", (BigBusem, M.CrosswayLine), {"DROP": True, "__module__": __name__})
+busem_line13 = type("BusemCrosswayLine13", (BigBusem, M.CrosswayLine13), {"DROP": True, "__module__": __name__})
 
 
 def ideska_side(lv, bus, x, k, right):
@@ -349,3 +355,69 @@ class IdeskaMan(RedMan, PM.IntercityLE):
 
 
 ideska_man = _man(IdeskaMan)
+
+
+class GwMan(RedMan, PM.IntercityLE):
+    """MAN Lion's Intercity LE of GW BUS (cs-dopravak.cz, December 2022 and April 2024; zdopravy.cz, spring 2024): white, the blue skirt in bands with thin white lines along the whole length, a short orange-red stripe at the rear corner, blue bumpers; the red GW BUS was not on them at the handover, and no later picture was found"""
+    BODY = PM.WHITE
+    BLUE, MID, STRIPE = pal((0x1E, 0x62, 0xCC)), pal((0x86, 0xB2, 0xE6)), pal((0xE0, 0x46, 0x2A))
+    disp = PM.LIME
+
+    def _k(self, p, face):
+        return PM.rgb(p[PM.shade_key(self.view, face)])
+
+    def skirt_pal(self, u, right):
+        return self.BLUE
+
+    def lower_extra(self, face, u, h, pu, ph, right):
+        r = int((h - self.SKIRT) // ph)
+        if r <= 2:
+            return self._k(self.MID if r == 1 else self.BLUE, face)
+        return self._k(self.STRIPE, face) if r == 3 and u >= self.L - 1.25 else None
+
+    def front(self, face, v, h, pv, ph):
+        c = super().front(face, v, h, pv, ph)
+        return self._k(self.BLUE, face) if h < self.SKIRT + ph else c
+
+    def rear(self, face, v, h, pv, ph):
+        c = super().rear(face, v, h, pv, ph)
+        return self._k(self.BLUE, face) if h < self.SKIRT + ph else c
+
+
+class GwMan13(GwMan):
+    """the LE 13: 70 cm more between the axles, two axles like the LE 12 (MAN's press text: 13.14 m against 12.44 m)"""
+    L = 12.98
+    axles = [2.70, 9.49]
+    doors_r = [(0.30, 1.20), (7.25, 8.45)]
+    posts_r = [3.20, 4.90, 6.60, 10.25, 11.60]
+    posts_l = [1.60, 3.20, 4.90, 6.55, 8.10, 9.55, 10.90, 11.95]
+    hatches = []
+
+
+gw_man, gw_man13 = _man(GwMan), _man(GwMan13)
+
+
+def busem_dekstra():
+    """the Dekstra LE 37 of ČSAD AUTOBUSY České Budějovice (9C2 6335, the operator's magazine 25, January 2022: driver's side and front): white, the big busem further back than on the Crossway, its birds a little behind the middle and partly on the glass, the word ending over the rear wheel, the small one on the bonnet.
+    Door side after the operator's older minibuses on the Daily (magazine 16): birds before the rear wheel, the word towards the front door"""
+    import khk_small as KS
+
+    class RBusem(KS.RLivery):
+        sticker = False
+        FIG = BigBusem.NARROW_D
+        START = {"L": 0.42, "R": 0.24}                              # where the birds begin, counted from the left end as seen
+
+        def _ink(self, px, r):
+            c = int(px.seen() - self.START[px.vis] * px.N) if px.vis in self.START else -1
+            return BigBusem.INK.get(self.FIG[r][c]) if 0 <= r < len(self.FIG) and 0 <= c < len(self.FIG[0]) else None
+
+        def side(self, px):
+            return self._ink(px, px.rk + 1)
+
+        def glass(self, px):
+            return self._ink(px, px.rk + 1) if px.rk >= -1 else None
+
+        def front(self, px):
+            return BigBusem.INK["b"] if 0.50 <= px.h < 0.60 and 0.34 <= px.lr < 0.62 else None
+    KS.RLIVERIES["busem"] = RBusem
+    return [KS.repaint_job(KS.LF38_BASE, KS.LF38_SPEC, ac=(0.70, 0.90), sticker=False, pods=False)("busem")]
