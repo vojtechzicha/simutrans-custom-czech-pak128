@@ -253,8 +253,49 @@ class JCrosswayLine(Stroke, O.CrosswayFace2024, M.CrosswayLine):
     """Crossway LINE 12M, high floor, with the face of 2024 (busportal.cz 21459)"""
 
 
+# ---------------------------------------------------------------------- the big busem lettering
+class BusemVelky(M.Livery):
+    """ČSAD AUTOBUSY České Budějovice, white with the big blue busem lettering (body mixin BigBusem draws it); front and rear plain, no picture of them seen"""
+    slug = "busemvelky"
+    sticker = False
+
+
+M.LIVERIES[BusemVelky.slug] = BusemVelky
+
+
+class BigBusem:
+    """body mixin: the big blue busem between the axles, half on the panel and half on the glass, with a white outline there, and behind the b its birds in red and yellow (Commons, Třeboň, autobus busem u autobusového nádraží (01).jpg, 2017: a Crossway LE 12M, door side; the letters go over the middle door).
+    The driver's side is taken to be the same as seen. Rows from the top: two over the lower edge of the glass, one across it, two on the panel"""
+    KHK_STICKER = False
+    INK = {"b": (0x1E, 0x4C, 0xA6), "w": (0xF4, 0xF5, 0xF5), "y": (0xF2, 0xC2, 0x1A), "r": (0xD8, 0x28, 0x2C)}
+    # drawn for the straight views (0.25 m a column) and for the diagonal ones (0.375 m)
+    WIDE = [".yy.www..................",
+            "...rwbwwwwwwwwwwwwwwwwww.",
+            "rr..wbbbwbwbwwbbwbbbwbbbbbw",
+            "r.y..b.b.b.b..b..bb..b.b.b",
+            ".r...bbb.bbb.bb..bbb.b.b.b"]
+    NARROW = [".y.ww............",
+              "r.wbwwwwwwwwwwwww.",
+              "r.wbbwbwbwbbwbwbbbw",
+              ".y.bb.b.b.b..b.bbb",
+              ".r.bb.bbb.b..b.b.b"]
+    def side(self, u, z, right):
+        c = super().side(u, z, right)
+        fig = self.WIDE if self.pw() < 0.30 else self.NARROW
+        x, k = self.X(u), self.row(z)
+        n, top = max(len(r) for r in fig), (self.band_at(x) or (self.R_BAND0,))[0] + 2
+        if not 0 <= top - k < len(fig):
+            return c
+        w = n * self.pw()
+        mid = (self.axles[0] + self.axles[1]) / 2
+        i = self.colidx(x, mid + w / 2, backwards=True) if right else self.colidx(x, mid - w / 2)
+        row = fig[top - k]
+        return self.INK[row[i]] if 0 <= i < len(row) and row[i] != "." else c
+
+
 type_line12 = type("GwCrosswayLine", (M.CrosswayLine,), {"KHK_STICKER": False, "__module__": __name__})
 type_le12 = type("GwCrosswayLE", (M.CrosswayLELine,), {"KHK_STICKER": False, "__module__": __name__})
+busem_le12 = type("BusemCrosswayLE", (BigBusem, M.CrosswayLELine), {"__module__": __name__})
 
 
 def ideska_side(lv, bus, x, k, right):

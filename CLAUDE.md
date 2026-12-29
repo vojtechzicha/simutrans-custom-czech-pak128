@@ -388,7 +388,8 @@ Made on 2026-12-28 after the vehicle list of the Jihočeský timetable session (
 - `DPCeskeBudejovice`: red all over, the 33Tr, Urbanways and MANs of 2025-26 a step darker; listed in `more_towns.py`. Trolleybuses 33Tr, 27Tr, `27Tr_battery`, 25Tr; eleven buses, among them the Škoda 29BB (`29bb`, the Urbino 8,9 LE as an electric midibus), whose power and price are assumed. The 25Tr was seen only under adverts, its red is assumed.
 - `MHDJindrichuvHradec` (blue and yellow) and `MHDPisek` (yellow, the blue arches of the bridge), also in `more_towns.py`.
 - `VZ-JIKORD` (`regions.py`): GW BUS's white-blue (`gwbus`) on four Crossways, and the kraj's green `ideska` on the Crossways with the face of 2024 (types `…_2024` where the older face exists too) and on the MAN Lion's Intercity LE 12. The mixin `Stroke` lays the light green stroke over the window glass.
-- **Still to do**: the Crossway LE with the busem lettering (the session asked to wait), the Streetway ELEC of Český Krumlov, the Volvo 7900 of České Budějovice, StiBus.
+- The busem buses of ČSAD AUTOBUSY České Budějovice: `busemvelky`, the big lettering between the axles that runs up into the glass (`jhkraj.BigBusem`, proved by a photograph for the Crossway LE LINE 12M only), and the older `busem`, small at the lower rear, on the high-floor LINE 10,8M.
+- **Still to do**: the busem lettering on the LE LINE 10,8M, LINE 12M and 13M, SOR C 10,5, Dekstra LE 37 and Magelys PRO, and GW BUS's MAN Lion's Intercity LE 12 and 13 (the timetable session looks for pictures), the Streetway ELEC of Český Krumlov, the Volvo 7900 of České Budějovice, StiBus.
 
 ### Liberecký kraj (`vehicle-tram/dplj/`, `vehicle-bus/dplj/`, `idol/`, `mhd-ceska-lipa/`, `mhd-jablonec/`)
 

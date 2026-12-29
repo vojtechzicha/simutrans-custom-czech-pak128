@@ -565,6 +565,7 @@ LIVERY = {
     "idol": ("white, IDOL", "bílá, IDOL"),
     "ideska": ("IDESKA petrol green", "IDESKA, tmavě zelená se zelenými pruhy"),
     "busem": ("white, busem", "bílá, busem"),
+    "busemvelky": ("white, big busem lettering", "bílá, velký nápis busem"),
     "gwbus": ("GW BUS white-blue", "GW BUS, bílo-modrá"),
     "dukzelena": ("DÚK green", "DÚK, zelená"),
     "svetlezelena": ("light green", "světle zelená"),
@@ -667,8 +668,12 @@ FAMILIES = {
         "Iveco Crossway LINE 12M with the face of 2024 in the kraj's green, GW BUS 2026\n"
         "(busportal.cz 21459)."),
     "jikord/crossway_le_line_12m": fam(JIKORD, JH.type_le12, "Crossway_LE_Line_12M", "Iveco Crossway LE LINE 12M", BUS,
-        [("gwbus", "GW BUS")], fields(640000, 92, 100, 11, 243, 8, 2014, run=26, fixed=131),
-        "Iveco Crossway LE LINE 12M: about eleven buses of GW BUS of 2014-2022."),
+        [("gwbus", "GW BUS"), ("busemvelky", "ČSAD AUTOBUSY České Budějovice")], fields(640000, 92, 100, 11, 243, 8, 2014, run=26, fixed=131),
+        "Iveco Crossway LE LINE 12M: about eleven buses of GW BUS of 2014-2022, and ČSAD AUTOBUSY České\n"
+        "Budějovice's older ones with the big busem lettering (Commons, Třeboň, autobus busem u autobusového\n"
+        "nádraží (01).jpg, 2017, door side; the other side, front and rear not seen). Its plain white ones of\n"
+        "2022 use VZ-IREDO's bilapk.",
+        rows={"busemvelky": lambda: [row_for(JH.busem_le12, "busemvelky")]}),
     "jikord/crossway_le_line_12m_2024": fam(JIKORD, JH.JCrosswayLE, "Crossway_LE_Line_12M_2024", "Iveco Crossway LE LINE 12M (2024)", BUS,
         [("ideska", "ČSAD AUTOBUSY České Budějovice, BusLine")], fields(640000, 92, 100, 11, 243, 8, 2025, run=26, fixed=131),
         "Iveco Crossway LE LINE 12M with the face of 2024 in the kraj's green: ČSAD AUTOBUSY České\n"
