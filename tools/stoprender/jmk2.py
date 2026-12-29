@@ -75,7 +75,7 @@ def adamov_span(c0, c1, add, cap=None):
         add(lambda p: np.maximum(np.abs(p[1] - cap * TW) - 0.45, np.maximum(off(p) - AD_HW * TW, np.maximum(-1.6 - zz(p), zz(p) - AD_H - 1.0) * 0.5)), (186, 192, 194), None, False)
 
 
-def adamov_bridge(tile):
+def adamov_bridge(tile, c1=1.0):
     """Adamov, the platform under the footbridge: the white lattice bridge goes over platform and track to the edge of the tile, where the next piece or the stair building at the house meets it; beside it, on the side away from the platform roof, the lift tower of grey ribbed concrete with its box of blue, turquoise, violet and yellow panes, on the other side the orange-red
     stairs inside a slanting white lattice cage (photos Adamov, nádraží, březen 2024 01, 03 and 10). One such tile stands on every track the bridge crosses, all in one row, beginning at Building-Adamov-Bridge"""
     sp = side(tile)
@@ -93,7 +93,8 @@ def adamov_bridge(tile):
         return np.where((np.abs(z - AD_DECK + 0.4) < 0.7)[:, None], np.array(AD_L, float), out)
     S += [_box(tile, (t0, -0.008, PLAT_Z), (t1, ct, zt), mat=tower), _box(tile, (t0 - 0.008, -0.010, zt), (t1 + 0.008, ct + 0.008, zt + 0.7), AD_L, snow=True)]
     S.append(_box(tile, (t0 + 0.040, ct, PLAT_Z), (t1 - 0.040, ct + 0.004, PLAT_Z + 5.2), (196, 200, 202)))
-    adamov_span(0.0, 1.0, lambda fn, col, mat, snow: S.append(Solid(fn, col, "front", 0.0, mat, snow)), cap=0.003)
+    part = "front" if c1 == 1.0 else sp
+    adamov_span(0.0, c1, lambda fn, col, mat, snow: S.append(Solid(fn, col, part, 0.0, mat, snow)), cap=0.003 if c1 == 1.0 else c1 - 0.003)
     # the stairs along the platform
     b0, b1, cs = 0.015, 0.5 - AD_HW, 0.098
     zd = px(AD_DECK) - PLAT_Z
@@ -118,7 +119,12 @@ def adamov_bridge(tile):
     return S
 
 
-adamov_bridge.island = True
+def adamov_bridge_end(tile):
+    """Adamov, the end of the footbridge over the last island: tower and stairs as adamov_bridge, the bridge closed at the platform's edge and not going over the track (for the owner's map, where a hillside begins right behind the last track)"""
+    return adamov_bridge(tile, 0.125)
+
+
+adamov_bridge.island = adamov_bridge_end.island = True
 
 # ----------------------------------------------------------------- Veselí nad Moravou
 VE_O, VE_BASE = (240, 156, 40), (180, 178, 172)
@@ -157,7 +163,7 @@ veseli.island, veseli.rooflights = True, {}
 BL_BASE = (164, 160, 154)
 BL_BLUE, BL_RED = (42, 66, 140), (168, 46, 48)
 MODELS = {
-    "jmk_adamov": adamov, "jmk_adamov_open": open_platform(base=AD_BASE, post=(158, 164, 168), bench=AD_B, line=YELLOW), "jmk_adamov_bridge": adamov_bridge,
+    "jmk_adamov": adamov, "jmk_adamov_open": open_platform(base=AD_BASE, post=(158, 164, 168), bench=AD_B, line=YELLOW), "jmk_adamov_bridge": adamov_bridge, "jmk_adamov_bridge_end": adamov_bridge_end,
     "jmk_veseli": veseli, "jmk_veseli_open": open_platform(base=VE_BASE, post=(150, 156, 160), bench=(56, 60, 64), line=YELLOW),
     # Blansko (photo Blansko (DSC00283), 2018): an almost flat roof of dark red corrugated sheet on red beams and one row of dark blue steel posts
     "jmk_blansko": v_canopy(BL_BLUE, (118, 44, 46), (150, 62, 58), (138, 58, 58), BL_BASE, fascia=BL_RED, rise=1.4, z0=13.6, tactile=False, line=(222, 186, 60)),

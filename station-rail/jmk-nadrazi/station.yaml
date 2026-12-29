@@ -110,8 +110,9 @@ objects:
   # ---- the second choice, 29 December 2026 (tools/stoprender/jmk2.py, tools/buildingrender/stations_jmk2.py). The houses are pieces in a row along the track,
   # from left to right seen from the street: Hodonín Left + Middle + Right; Bílovice House + Veranda; Adamov Second + Bridge + House; Veselí nad Moravou
   # End + Middle (repeats, may be left out) + Tower; Moravský Písek Left + Middle (may be left out) + Right; Blansko End + Hall + Wing; Strážnice House + Wing;
-  # Rájec-Jestřebí Left + Right; Sokolnice-Telnice Left + Middle + Right; Petrov u Strážnice Canopy + Round. Adamov's footbridge starts at the stair building
-  # Building-Adamov-Bridge; in one row across the tracks a Rail-Adamov-Bridge stands on every track it crosses, and the last one must have its platform on the outer side.
+  # Rájec-Jestřebí Left + Right; Sokolnice-Telnice Left + Middle + Right, or on two tiles HalfLeft + HalfRight; Petrov u Strážnice Canopy + Round. Adamov's footbridge starts at the stair building
+  # Building-Adamov-Bridge; in one row across the tracks a Rail-Adamov-Bridge stands on every track it crosses; the last
+  # one must have its platform on the outer side, or be a Rail-Adamov-BridgeEnd, which closes the bridge over an island.
 
   - id: Rail-Adamov
     sprite: adamov
@@ -127,6 +128,14 @@ objects:
     name_en: "Adamov platform, lift tower with coloured glass, stairs and footbridge over the track"
     name_cs: "Adamov, nástupiště, výtah s barevnými skly, schody a lávka nad kolejí"
     card: {name: "Adamov", place: "Jihomoravský kraj", Roof: "Footbridge over the track"}
+    fields: {level: 8, enables_pax: 1, intro_year: 2023}
+
+  - id: Rail-Adamov-BridgeEnd
+    sprite: adamov_bridge_end
+    generate: {model: jmk_adamov_bridge_end}
+    name_en: "Adamov platform, lift tower with coloured glass and stairs, end of the footbridge"
+    name_cs: "Adamov, nástupiště, výtah s barevnými skly a schody, konec lávky"
+    card: {name: "Adamov", place: "Jihomoravský kraj", Roof: "End of the footbridge"}
     fields: {level: 8, enables_pax: 1, intro_year: 2023}
 
   - id: Rail-Adamov-Open
@@ -384,6 +393,24 @@ objects:
     name_cs: "Sokolnice-Telnice, nádražní budova, pravé křídlo se štítem"
     card: {name: "Sokolnice-Telnice", place: "Jihomoravský kraj", Part: "Right end"}
     fields: {type: extension, level: 6, enables_pax: 1, enables_post: 1, intro_year: 1870}
+
+  - id: Building-Sokolnice-HalfLeft
+    sprite: b_sokolnice_half_left
+    layouts: 4
+    generate: {building: jmk_sokolnice_half_left, stretch: 1.2}
+    name_en: "Sokolnice-Telnice station building, whole house on two tiles, left half"
+    name_cs: "Sokolnice-Telnice, nádražní budova, celý dům na dvou polích, levá polovina"
+    card: {name: "Sokolnice-Telnice", place: "Jihomoravský kraj", Part: "Left half"}
+    fields: {type: extension, level: 9, enables_pax: 1, enables_post: 1, intro_year: 1870}
+
+  - id: Building-Sokolnice-HalfRight
+    sprite: b_sokolnice_half_right
+    layouts: 4
+    generate: {building: jmk_sokolnice_half_right, stretch: 1.2}
+    name_en: "Sokolnice-Telnice station building, whole house on two tiles, right half"
+    name_cs: "Sokolnice-Telnice, nádražní budova, celý dům na dvou polích, pravá polovina"
+    card: {name: "Sokolnice-Telnice", place: "Jihomoravský kraj", Part: "Right half"}
+    fields: {type: extension, level: 9, enables_pax: 1, enables_post: 1, intro_year: 1870}
 
   - id: Building-Petrov-Canopy
     sprite: b_petrov_canopy

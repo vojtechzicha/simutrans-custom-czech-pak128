@@ -697,6 +697,22 @@ def sokolnice_side(rot, snow):
     return S + [chimney(rot, x, y, H + m(1.6), H + m(3.6), (196, 186, 166), 0.014) for x, y in ((0.32, 0.60), (0.74, 0.60))] + [end_board(rot, xa - 0.007, 0.46, 0.68, m(3.2), m(4.0))] + apron(rot, 0.5, 0.5, STREET, TRACK)
 
 
+def sokolnice_half(rot, snow):
+    """Sokolnice-Telnice, the left half of the whole house on one tile: the gabled cross house, the low wing and half of the two-storey middle with its corner bay; the right half is its mirror image (for places with two tiles; the same photographs)"""
+    rot = Clip(rot)
+    y0, y1, H, bands = 0.38, 0.76, m(7.4), ((m(4.0), 0.55),)
+    fl = ((m(1.2), m(3.0)), (m(4.8), m(6.2)))
+    a = 0.58
+    S = block(rot, snow, a, 1.42, y0, y1, H, SO_W, None, floors=fl, xs=(0.80, 0.94), w=0.040, nside=2, extra=_so_walls(a, 9, y0, y1, bands), doors=((0.94, 0.042, m(2.9)),), door=SO_D, **SO_KW)
+    S += [rot.solid(hip_prism(a - 0.036, 1.456, y0 - 0.036, y1 + 0.036, H, H + m(2.8), 0.42), mat=season_snow(sheet_metal(SO_R, 0.024), snow, 0.5))]
+    S += block(rot, snow, a - 0.004, 0.725, y0 - 0.026, y1 + 0.026, H + m(0.5), SO_W, None, floors=fl, n=1, w=0.040, nside=0, extra=_so_walls(a - 0.004, 0.725, y0 - 0.026, y1 + 0.026, bands), **SO_KW) + _so_gable(rot, snow, a - 0.004, 0.725, y0 - 0.026, y1 + 0.026, H + m(0.5), m(1.9), 0.034)
+    xa, xb, HL = 0.05, 0.31, m(4.3)
+    S += _so_low(rot, snow, xb, a, (0.38, 0.455, 0.53))
+    S += block(rot, snow, xa, xb, 0.35, 0.80, HL, SO_W, None, floors=((m(1.2), m(3.0)),), n=2, w=0.040, nside=3, extra=_so_walls(xa, xb, 0.35, 0.80), **SO_KW) + _so_gable(rot, snow, xa, xb, 0.35, 0.80, HL, m(2.4), 0.040)
+    S += [chimney(rot, 0.86, 0.57, H + m(2.0), H + m(4.0), (196, 186, 166), 0.016), chimney(rot, 0.45, 0.60, HL + m(1.6), HL + m(3.4), (196, 186, 166), 0.013)]
+    return S + [track_board(rot, 0.86, 1.0, y0 - 0.002, m(3.5), m(4.4)), board(rot, 0.86, 1.0, y1 + 0.002, m(3.5), m(4.4)), end_board(rot, xa - 0.007, 0.46, 0.68, m(3.2), m(4.0))] + apron(rot, 0.5, 0.5, STREET, TRACK)
+
+
 # ----------------------------------------------------------------- Petrov u Strážnice
 PE_W, PE_G, PE_B, PE_T, PE_L = (242, 238, 222), (146, 148, 150), (72, 146, 206), (150, 166, 182), (134, 138, 140)
 
@@ -777,4 +793,4 @@ MODELS = {"jmk_hodonin_left": hodonin_pavilion, "jmk_hodonin_middle": hodonin_mi
           "jmk_blansko_end": blansko_end, "jmk_blansko_hall": blansko_hall, "jmk_blansko_wing": blansko_wing,
           "jmk_rajec_left": rajec_side, "jmk_rajec_right": flipped(rajec_side),
           "jmk_sokolnice_left": sokolnice_side, "jmk_sokolnice_middle": sokolnice_middle, "jmk_sokolnice_right": flipped(sokolnice_side),
-          "jmk_petrov_round": petrov_round, "jmk_petrov_canopy": petrov_canopy}
+          "jmk_sokolnice_half_left": sokolnice_half, "jmk_sokolnice_half_right": flipped(sokolnice_half), "jmk_petrov_round": petrov_round, "jmk_petrov_canopy": petrov_canopy}
