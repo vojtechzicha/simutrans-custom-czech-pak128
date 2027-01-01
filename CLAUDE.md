@@ -224,6 +224,16 @@ The ÖBB railjet (`vehicle-rail/obb/railjet`) is the CZR set (Lubak91) ported 1:
 
 Articulated units are modelled on one u axis and each car's tile keeps only its own pixels. Lettering must read left to right as seen: on the +v side screen-left is the vehicle's rear, on the -v side its front. Locomotives are drawn about 2–3 px taller than coaches, like the natives (ČD 363, 380, ÖBB 1216).
 
+### 3D models from Blender (`tools/blendrender/`)
+
+Since 2027-01-01, for trains in the soft, photo-like style of CZTR ("Czech realistic replacement", the OpenTTD set the owner likes). The first one is the RegioFox `vehicle-rail/ceske-drahy/847_regiofox/` (type `847_RegioFox`, display "RegioFox 3D"), a train of its own beside the drawn `847`, so the owner can form an opinion; nothing of the old family changed.
+
+- A vehicle is one Blender script (`cd_847.py`: body from measured outlines, paint as a function of x, y, z). `python tools/blendrender/sheet.py [family] [--preview DIR]` renders the eight directions twice, in colour and as masks (passengers' glass, 1st class stripe, lamps), and averages them down to the sheet. About 15 s; needs Blender 5 and a Metal GPU.
+- **Check the shape against measurements**: `--check DIR` renders the model straight from the side and from the places of three photographs. The first nose was up to 0.9 m too low, which only the outline of the scale drawing showed.
+- Scale: 3.667 px/m across and up; along the track 24.5 m is length 12, so a 22.2 m RegioFox section is 11 (the drawn 847 has 9). The owner: keep the model's real size, don't fit it to the old art.
+- Edges and the ground shadow are half transparent (RGBA sheet, makeobj keeps 32 steps). Lit glass, lamps and the yellow 1st class stripe are set as full pixels after the averaging; blended in, the stripe was lost.
+- Tried and not in the fork yet: sheets stored at double size that the game uses when zoomed in.
+
 ### Painted rail sprites (`tools/railpaint/`)
 
 Every ČD diesel and electric unit family (`vehicle-rail/ceske-drahy/`) is painted, not rendered: its sheets are zone-map repaints of upstream pak128.CS / pak128_czr drawings (TommPa9, Sim and others), so they keep the native pak128.cs look and shading. `body.py` builds a per-pixel zone map of one sprite row from row rules in the pure views (ne/sw sides, nw/se ends), and `warp.py` carries it into the diagonal views (each is a sheared copy of a pure view). Every pixel gets a zone, a row offset k and a position u along the car. `paint.py` then recolours zone by zone, multiplying by each pixel's shade factor so the original lighting survives. `palette.py` holds the shared colours: Najbrt, PID, ČD red-cream, IDPK, the battery-unit scheme and JMK.
