@@ -3,14 +3,11 @@
 # the railjet pair keeps its native coupling: 1216-front must lead, 1216-rear must
 # trail (the same sheet, row 1 is the reversed-cab drawing).
 #
-# Sprites: original art, rendered from a box model in the 2026-09-26 render style
-# (tools/railrender/style.py); regenerate with
-# `python tools/railrender/cd_loco_classic.py 1216`. The railjet sheet's row 1 is the
-# same Taurus turned round (tail lights at the travel front). Figures as in the upstream pak.
+# Figures as in the upstream pak.
 
 agency: CeskeDrahy
 type: "1216"
-copyright: vojtechzicha      # original art, drawn from scratch
+copyright: vojtechzicha      # original art: a 3D model rendered by tools/blendrender
 windows_lit_when_loaded: false
 
 display:
@@ -18,6 +15,10 @@ display:
   agency_cs: "ČD"
   family_en: "Siemens Taurus"
   family_cs: "Siemens Taurus"
+
+# Sprites: a 3D model in the new style (January 2027). One Taurus body: nose, cab arch, door and
+# windows off a square-on photograph of EU44-005. `<livery>@2x.png` is the same sheet at double
+# size, shown when zoomed in. Regenerate: `python tools/blendrender/sheet.py ceske-drahy/1216`.
 
 vehicles:
   - id: "1216"

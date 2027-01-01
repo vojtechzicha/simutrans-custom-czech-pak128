@@ -16,15 +16,10 @@
 #            louvres, white stripe at headlight level, sapphire lower body and
 #            cab roof, yellow ploughs.
 # The Euro 2012 wrap, the 2018 tricolour and the Kometa Expres advert are not shipped.
-#
-# Sprites: TommPa9's pak128.cs drawings (CD_380_Messerschmitt = cd109e,
-# CD_380_Messerschmitt_(balkan) = najbrt2), extracted from the compiled pak and
-# shifted to source coordinates; static sheets (they looked better than the
-# box-model render in tools/railrender/cd_loco_modern.py, no longer written). Length 9.
 
 agency: CeskeDrahy
 type: "380"
-copyright: TommPa9      # upstream art (pak128.cs / CZR)
+copyright: vojtechzicha      # original art: a 3D model rendered by tools/blendrender
 windows_lit_when_loaded: false
 
 display:
@@ -32,6 +27,10 @@ display:
   agency_cs: "ČD"
   family_en: "Škoda 109E"
   family_cs: "Škoda 109E"
+
+# Sprites: a 3D model in the new style (January 2027). Outline, doors, ribs and roof off
+# vagonWEB's side drawing, length 18.0 m. `<livery>@2x.png` is the same sheet at double size,
+# shown when zoomed in. Regenerate: `python tools/blendrender/sheet.py ceske-drahy/380`.
 
 vehicles:
   - id: "380"

@@ -1,6 +1,6 @@
 agency: PKPIntercity
 type: "EU44"
-copyright: vojtechzicha      # original art, rendered from a box model
+copyright: vojtechzicha      # original art: a 3D model rendered by tools/blendrender
 # Locomotive: no passengers, so the cab glass is plain and never lights up.
 windows_lit_when_loaded: false
 
@@ -29,11 +29,9 @@ display:
 #   towards the logo.
 # The one-off advertising wraps (Olympic team, Euro 2012) are left out.
 #
-# Sheets: original art, the livery-parametric Taurus body of
-# tools/railrender/cd_loco_classic.py painted by tools/railrender/taurus.py,
-# rendered in the 2026-09-26 style (tools/railrender/style.py: dark roof gutter, light
-# pantograph arms with a dark head bar, style.polish).
-# Regenerate with `python tools/railrender/taurus.py pkp-intercity/eu44`.
+# Sprites: a 3D model in the new style (January 2027). One Taurus body: nose, cab arch, door and
+# windows off a square-on photograph of EU44-005. `<livery>@2x.png` is the same sheet at double
+# size, shown when zoomed in. Regenerate: `python tools/blendrender/sheet.py pkp-intercity/eu44`.
 
 vehicles:
   - id: "EU44"

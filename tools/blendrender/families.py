@@ -112,3 +112,8 @@ FAMILIES["regiojet/362_2"]=dict(script="eso.py",metres=(16.8,)*6,lamps=V*6,liver
 FAMILIES["ceske-drahy/151"]=dict(script="e4992.py",metres=(16.74,),lamps=V,liveries=none("najbrt1_2","najbrt2","csdzelenokremova","fakulta"))
 FAMILIES["ceske-drahy/242"]=dict(script="plechac.py",metres=(16.44,),lamps=V,liveries=none("cervenokremova","najbrt2","najbrt1_2"))
 for path,liv in (("ceske-drahy/111",none("najbrt2","najbrt1_2","csdzelenokremova")),("ceske-drahy/113",none("oranzovokremova","zelenokremova","csdzelenokremova")),("ceske-drahy/210",none("najbrt2","modrokremova","cervenozluta"))): FAMILIES[path]=dict(script="zehlicka.py",metres=(14.4,),lamps=V,liveries=liv)
+FAMILIES["ceske-drahy/380"]=dict(script="e109.py",metres=(18.0,),lamps=V,liveries=none("cd109e","najbrt2"))
+FAMILIES["ceske-drahy/1216"]=dict(script="taurus.py",metres=(19.58,)*2,lamps=V*2,liveries=dict(najbrt2=dict(rows=(0,)),railjet={}))
+FAMILIES["obb/1216"]=dict(script="taurus.py",metres=(19.58,)*2,lamps=V*2,liveries=dict(railjet={},obbcervena=dict(rows=(0,))))
+FAMILIES["obb/1116"]=dict(script="taurus.py",metres=(19.28,),lamps=V,liveries=none("obbcervena","cityjet"))
+FAMILIES["pkp-intercity/eu44"]=dict(script="taurus.py",metres=(19.58,),lamps=V,liveries=none("intercity","intercitypruh"))
