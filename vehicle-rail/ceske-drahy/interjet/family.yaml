@@ -15,10 +15,13 @@ display:
   family_cs: "InterJet"
 
 # Sprites: a 3D model in the new style (January 2027). One model for all Siemens Viaggio Comfort
-# sets (`viaggio.py`): doors, display, window bands and lettering solved by perspective from
-# photographs; no free photograph of the InterJet was found, so its doors follow the earlier
-# drawing and its paint the ComfortJet. `<livery>@2x.png` is the same sheet at double size, shown
-# when zoomed in. Regenerate: `python tools/blendrender/sheet.py ceske-drahy/interjet`.
+# sets (`viaggio.py`). Separate windows (eleven in the Ampz, ten in the Bmpz), one door a side at
+# the end towards the first class, and the plain ČD sign tell the InterJet from the railjet and
+# the ComfortJet; read off photographs on railcolornews.com (6 January 2022), the bays solved by
+# perspective. The number of windows of the Bdmpz 896 is less sure. The blue is the same as on
+# every Najbrt 2 coach, as photographs of both side by side show; the ribbed steel-blue roof is
+# their own. `<livery>@2x.png` is the same sheet at double size, shown when zoomed in. Regenerate:
+# `python tools/blendrender/sheet.py ceske-drahy/interjet`.
 
 vehicles:
   - id: "Bdmpz896-1"

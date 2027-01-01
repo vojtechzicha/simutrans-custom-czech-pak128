@@ -3,6 +3,10 @@
 # The order of doors, display, window band and lettering solved by perspective (equal window bays of 2.02 m) from "9 CD Afmpz890 73 54 80-91 005-9 Graz
 # Hbf 030316", "Graz Hbf 2023 1" and "ČD ComfortJet test train"; faces after "Siemens AG Viaggio Comfort "Railjet CD" (15330014110)", "Česke Drahy
 # 8091 001 in Judendorf-Straßengel" and "L04 873 Innotrans 2024, Steuerwagen 80-90 019" (Wikimedia Commons).
+# Colours and the differences between the sets (January 2027): the blue is that of every Najbrt 2 coach (measured beside coaches in "ComfortJet at Brno
+# hlavní nádraží, 2026-12-20" and "ComfortJet, Brno hl.n"), the ribbed roof and the hood a steel blue; ComfortJet off the side-on "Afmpz880 Sedlec" and
+# "Test of ČD ComfortJet at Copenhagen Central Station 05, 12"; InterJet (separate windows, one door a side) off photographs on railcolornews.com
+# (6 January 2022), looked at only, its bays solved by perspective.
 # c = metres from the end on the cab car's side, u = metres from the left end as the side is seen.
 import sys,os,numpy as np
 sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
@@ -10,11 +14,23 @@ from loco import *
 from coach import skirts
 L=26.4; WE=.16; OBB=FAM.startswith("obb"); O={}
 SEC=section([(.92,1.395),(1.25,1.412),(3.20,1.412),(3.46,1.38)],4.05,2.7)
-S_,N_,W_=(58,150,214),(34,56,120),(222,225,227); BK=(24,26,30)
+S_,N_,W_=SKY,(20,46,108),(208,212,214); BK=(24,26,30); STEEL=(66,90,140)                     # the blue of every Najbrt 2 train; roof and hood
 # ---------------------------------------------------------------- the cars: doors, window bands (from, to, bays), single windows, display, yellow line, lettering (kind, from, z, height)
 ECO=dict(doors=[(1.05,2.15)],bands=[(4.3,23.3,9)],disp=(3.3,3.75),logo=(23.5,),words=[(4.6,2.2),(21.3,2.2)],cdl=8.6)
 CARS=dict(eco=ECO,
     end=dict(doors=[(1.05,2.15)],bands=[(4.3,18.2,7)],ones=[(19.9,21.4)],disp=(3.3,3.75),logo=(21.9,),words=[(4.6,2.2)],cdl=8.6,loco=True,bike=18.9),
+    # ComfortJet: one window band, the name on the white of every car
+    c883=dict(doors=[(24.6,25.7)],bands=[(3.0,21.5,9)],cdl=19.2,cj=4.9,loco=True,bike=23.1),
+    c885=dict(doors=[(.7,1.8)],bands=[(3.2,23.4,10)],cdl=5.0,cj=19.4),
+    c881=dict(doors=[(.7,1.8)],bands=[(2.85,23.6,13)],cdl=5.0,cj=19.4,yellow=(1.9,25.9)),
+    c884=dict(doors=[(5.4,6.5)],bands=[(7.6,24.0,8)],ones=[(1.3,2.6)],disp=(4.0,4.65),cdl=18.0,cj=2.2,wheel=8.55),
+    c882=dict(doors=[(6.2,7.3)],bands=[(8.3,12.2,2),(13.0,24.2,5)],disp=(4.6,5.2),words=[(16.9,3.4)],cdl=2.0,cj=21.2),
+    c880=dict(doors=[(6.37,7.45),(25.0,26.05)],bands=[(8.1,22.3,9)],disp=(4.8,5.45),cdl=19.9,cj=9.1,yellow=(7.6,24.9),cab=True),
+    # InterJet: separate windows, one door a side, at the end towards the first class
+    i894=dict(doors=[(.7,1.85)],ones=[(2.68+2*i,4.18+2*i) for i in range(11)],disp=(24.65,24.95),cdl=5.6,yellow=(2.0,25.9),loco0=True),
+    i897=dict(doors=[(6.4,7.5)],ones=[(8.5,9.9)]+[(11.25+1.85*i,12.65+1.85*i) for i in range(7)],disp=(4.8,5.3),cdl=9.0),
+    i895=dict(doors=[(.7,1.85)],ones=[(4.0+1.95*i,5.5+1.95*i) for i in range(10)],disp=(2.6,3.0),cdl=6.0),
+    i896=dict(doors=[(.7,1.85)],ones=[(4.0+2*i,5.5+2*i) for i in range(9)],disp=(2.6,3.0),cdl=6.0,loco=True),
     bistro=dict(doors=[(6.2,7.4)],bands=[(8.4,12.3,2),(13.1,24.3,5)],disp=(4.6,5.2),logo=(3.9,),words=[(8.5,1.0),(16.9,3.4)],cdl=2.2,yellow=(7.6,12.4)),
     cabcar=dict(doors=[(6.42,7.57),(24.85,25.95)],bands=[(8.2,23.4,8)],disp=(4.88,5.50),logo=(4.35,),words=[(8.6,2.1),(22.5,1.2)],cdl=16.4,yellow=(7.7,24.7),cab=True),
     two=dict(doors=[(.75,1.85),(24.55,25.65)],bands=[(3.9,22.3,9)],disp=(3.0,3.45),logo=(22.4,),words=[(4.2,2.2)],cdl=8.6),
@@ -24,8 +40,8 @@ CARS=dict(eco=ECO,
 # the cars of each family in the order of the sheet: (car, True = the cab's side is at the rear)
 T_,F_=True,False
 ROW={"ceske-drahy/railjet":[("end",T_)]+[("eco",T_)]*4+[("bistro",T_),("cabcar",T_),("cabcar",F_),("bistro",F_)]+[("eco",F_)]*4+[("end",F_)],
-     "ceske-drahy/interjet":[("last",T_),("two",T_),("two",T_),("bike",T_),("first",T_),("first",F_),("bike",F_),("two",F_),("two",F_),("last",F_)],
-     "ceske-drahy/comfortjet":[("end",T_),("first1",T_),("bike",T_),("eco",T_),("rest",T_),("cabcar",T_),("cabcar",F_)],
+     "ceske-drahy/interjet":[(k,T_) for k in ("i896","i895","i895","i897","i894")]+[(k,F_) for k in ("i894","i897","i895","i895","i896")],
+     "ceske-drahy/comfortjet":[("c883",T_),("c881",T_),("c884",T_),("c885",T_),("c882",T_),("c880",T_),("c880",F_)],
      "obb/railjet":[(k,t) for t in (T_,F_) for k in ("oend","two","obist","otwo","ocab")]}[FAM]
 CARS["first1"]=dict(ECO,yellow=(2.3,25.3),words=[(4.6,1.2),(22.0,1.2)]); CARS["rest"]={k:v for k,v in CARS["bistro"].items() if k!="yellow"}
 _n=lambda k,**o:{**{a:b for a,b in CARS[k].items() if a!="yellow"},**o}; CARS["oend"]=_n("two",loco=True,bike=23.2,logo=()); CARS["otwo"]=_n("two",words=[(4.2,1.2)]); CARS["obist"]=_n("bistro"); CARS["ocab"]=_n("cabcar",doors=[(6.42,7.57)])
@@ -36,31 +52,36 @@ def nose(z): return float(pchip(PZ,PM,np.array([min(max(z,PZ[0]),PZ[-1])]))[0])
 def arch(z): return np.interp(z,[1.1,2.3,2.8,3.2,3.42,3.56],[1.15,1.32,1.58,2.02,2.55,3.3])        # where the front ends and its white edge begins
 def cd(p,K,c,u,z,f,at):
     """Najbrt blue over white, navy line between; on the cab car a wave"""
-    p.put(z>0,S_); p.put(z<1.92,N_); p.put(z<1.75,W_); p.put(f&(z>3.37),W_); t=LIV; y=K.get("yellow"); y and p.thin(f&(z>3.19)&(z<3.35)&(c>y[0])&(c<y[1]),(236,186,36)); return dict(roof=(104,112,138),edge=3.54,door=N_,skirt=(196,199,200),band=BK,low=N_,wd=N_,ld=S_)
+    p.put(z>0,S_); p.put(z<1.92,N_); p.put(z<1.75,W_); p.put(f&(z>3.37),W_); t=LIV; y=K.get("yellow"); y and p.thin(f&(z>3.19)&(z<3.35)&(c>y[0])&(c<y[1]),(236,186,36)); return dict(roof=STEEL,edge=3.54,door=N_,skirt=(186,190,192),band=BK,low=N_,wd=N_,ld=S_)
 def rj(p,K,c,u,z,f,at):
     """ÖBB railjet: bright red over the maroon window band, dark grey below"""
     R=(172,26,36); M_=(118,20,32); G=(56,58,66); p.put(z>0,R); k=f&(z<3.10)&(z>1.9); p.put(k&(z<2.98),M_); p.put(z<1.92,(206,38,40)); p.put(z<1.76,G); letters(p,f&(z>1.0),u,z,at(10.4,3.6),1.14,.46,"railjet",(92,94,102),.9,.12)
     return dict(roof=(66,69,75),edge=3.54,door=None,skirt=(150,152,154),band=(26,24,30),low=G,wd=(196,40,42),ld=(190,192,196))
 def paint(p,K,turn,lead):
     x,z,f=p.x,p.z,p.flank; c=x if turn else L-x; u=np.where(p.y>0,L-x,x); same=(p.y>0)!=turn; at=lambda a,w: np.where(same,a,L-a-w); ay=p.ay; O.clear(); cab=K.get("cab"); O.update((rj if OBB else cd)(p,K,c,u,z,f,at)); ed=O["edge"]
-    far=~f&((c>L/2) if cab else True); p.put(far&(z<3.9),(38,40,43)); p.put(z>ed,O["roof"]); p.seam(np.abs(z-ed)<.016,.62); rb=z>ed+.03; p.c[rb&(np.mod(ay+.04,.17)<.045)]*=.76
+    far=~f&((c>L/2) if cab else True); p.put(far&(z<3.9),(38,40,43)); OBB or p.put(~f&(z<3.9)&((c>L/2)&bool(K.get("loco"))|(c<L/2)&bool(K.get("loco0"))),(52,70,122)); p.put(z>ed,O["roof"]); p.seam(np.abs(z-ed)<.016,.62); rb=z>ed+.03; p.c[rb&(np.mod(ay+.04,.17)<.045)]*=.76
     if cab: front(p,c,u,z,f,turn,ed,same)
     for a,b in K["doors"]:
         q=f&(c>a)&(c<b)&(z<3.24); O["door"] and p.put(q,O["door"],.35); p.put(q&((np.minimum(c-a,b-c)<.04)|(z>3.20)),(20,24,44)); m=(a+b)/2; p.put(f&rr(c,z,m-.17,m+.17,1.35,2.98,.12),(22,24,28),.15); p.put(f&rr(c,z,m-.06,m+.06,2.55,2.75,.02),(210,214,216))
-    for a,b,n in K["bands"]:
+    for a,b,n in K.get("bands",()):
         p.put(f&rr(c,z,a,b,2.02,3.0,.14),O["band"],.18); g=np.linspace(a+.06,b-.06,n+1); [p.glass(f&rr(c,z,i+.06,j-.06,2.10,2.92,.07),True) for i,j in zip(g[:-1],g[1:])]
     for a,b in K.get("ones",()): p.put(f&rr(c,z,a,b,2.02,3.0,.14),O["band"],.18); p.glass(f&rr(c,z,a+.10,b-.10,2.10,2.92,.07),True)
-    a,b=K["disp"]; p.put(f&rr(c,z,a,b,2.28,2.86,.04),(22,24,28),.2); p.put(f&rr(c,z,a+.08,b-.08,2.52,2.72,.01),(214,120,40))
+    if "disp" in K: a,b=K["disp"]; p.put(f&rr(c,z,a,b,2.28,2.86,.04),(22,24,28),.2); b-a>.42 and p.put(f&rr(c,z,a+.08,b-.08,2.52,2.72,.01),(214,120,40))
     for a in K.get("logo",()):
         if OBB: letters(p,f,u,z,at(a,1.8),2.60 if len(K["doors"])>1 else 2.98,.26,"railjet",O["ld"],.62,.12)
         elif FAM.endswith("railjet"): z0=2.96 if cab else 2.98; cdlogo(p,f&same,u,z,a,z0,.24,(226,230,234)); cdlogo(p,f&~same,u,z,L-a-1.75,z0,.24,(226,230,234)); letters(p,f,u,z,at(a,1.75)+.42,z0,.24,"railjet",(226,230,234),.62,.12)
-    for a,w in K["words"]: p.word(f&(z>1.30)&(z<1.60),np.where(same,u,u-(L-2*a-w)),a,a+w,1.34,1.56,O["wd"],size=.085,much=.6)
+    if "cj" in K:                                                          # Comfort light blue, Jet dark and taller
+        a=K["cj"]; letters(p,f,u,z,at(a,2.75),1.24,.36,"Comfort",(70,148,204),.60); letters(p,f,u,z,at(a,2.75)+1.82,1.24,.46,"Jet",N_,.58)
+    if "wheel" in K: k=K["wheel"]; p.put(f&(np.abs(np.hypot(c-k,z-2.34)-.17)<.04),(228,232,234)); p.put(f&(np.hypot(c-k,z-2.78)<.07),(228,232,234)); p.put(f&(np.abs(c-k)<.04)&(z>2.34)&(z<2.72),(228,232,234))
+    for a,w in K.get("words",()): p.word(f&(z>1.30)&(z<1.60),np.where(same,u,u-(L-2*a-w)),a,a+w,1.34,1.56,O["wd"],size=.085,much=.6)
     if not OBB: a=K["cdl"]; [cdlogo(p,f&(same==s),u,z,a if s else L-a-2.1,1.30,.34,N_) for s in (True,False)]; p.word(f,np.where(same,u,u-(L-2*a-2.1)),a+.65,a+2.1,1.36,1.58,S_,size=.075)
-    if "bike" in K: [p.put(f&(np.abs(np.hypot(c-K["bike"]-e*.27,z-2.42)-.20)<.04),(226,230,234)) for e in (-1,1)]; p.put(f&(np.abs(z-2.56)<.035)&(np.abs(c-K["bike"])<.27),(226,230,234))
+    if "bike" in K:                                                        # the white bicycle: wheels, frame, saddle, handlebar
+        k,zc,WB=K["bike"],2.30,(228,232,234); [p.put(f&(np.abs(np.hypot(c-k-e*.40,z-zc)-.25)<.045),WB) for e in (-1,1)]
+        for a,b,g,h in ((-.40,0,-.12,.40),(-.12,.40,.26,.40),(.26,.40,-.02,0),(-.02,0,-.40,0),(.40,0,.22,.56),(-.24,.48,0,.48),(.12,.58,.32,.58)): vx,vz=g-a,h-b; t=np.clip(((c-k-a)*vx+(z-zc-b)*vz)/(vx*vx+vz*vz),0,1); p.put(f&(np.hypot(c-k-a-t*vx,z-zc-b-t*vz)<.045),WB)
     for a in ([2.9] if not cab else [])+[L-2.9]: p.put(f&rr(c,z,a-.11,a+.11,1.08,1.34,.02),(190,32,34))
     p.weather(ed,dirt=.9,soot=[(L*.3,0,4,.9,.14)],ends=(1.2,L-1.2))
 def front(p,c,u,z,f,turn,ed,same):
-    e=-1 if turn else 1; ay=p.ay; yy=p.y*e; m=c; hood=(118,18,28) if OBB else N_; rim=(210,212,214) if not OBB else (196,30,36); a=arch(z)
+    e=-1 if turn else 1; ay=p.ay; yy=p.y*e; m=c; hood=(118,18,28) if OBB else (50,70,126); rim=(210,212,214) if not OBB else (196,30,36); a=arch(z)
     if OBB: R=(186,28,36); w=f&(m<6.42); p.put(w,R); p.put(w&(z<np.interp(m,[1.2,2.6,4.2,5.6],[1.0,1.36,1.86,2.3]))&(z<np.interp(m,[4.0,5.2,6.42],[2.3,1.95,1.92])),(210,50,34)); p.put(w&(z<np.interp(m,[4.6,5.4,6.42],[.9,1.45,1.76])),(56,58,66)); hood=(34,36,40)
     else:
         w=f&(m<6.42); p.put(w&(z<3.37),S_); hi=np.interp(m,[1.7,2.4,3.3,4.4,5.4,6.42],[.9,1.18,1.56,1.80,1.90,1.92]); lo=np.interp(m,[3.9,4.05,4.4,5.0,5.8,6.42],[1.02,1.20,1.45,1.62,1.72,1.75]); p.put(w&(z<hi),N_); p.put(w&(m>3.9)&(z<lo)&(z>1.02),W_)
@@ -68,7 +89,7 @@ def front(p,c,u,z,f,turn,ed,same):
     b=f&(m>a+.24)&(m<3.35)&(z>2.34+.12*(m-1.3))&(z<3.26); p.put(b,BK,.15); t=f&(m>3.48)&(m<4.35)&(z<3.25)&(z>2.72)&((z-2.72)>(m-3.48)*.62); p.put(t,BK,.15); g=b&(m>2.1)&(m<2.95)&(z>2.50)&(z<3.14); p.glass(g,False,(60,72,80))
     s=p.nx*e>.05; OBB and p.put(s&(m<2.9)&(z<2.42),(186,28,36)); OBB and p.put(s&(m<2.9)&(z>2.42)&(ay>1.10),(196,30,36))
     if VEC:
-        p.put(s&(m<2.9)&(z>2.24)&(z<2.60),(206,210,212)); q=s&(m<1.6)&(z<2.24); p.put(q&(ay<1.36),S_); [p.put(q&(ay<.86)&(np.abs(z-k)<.045),(22,42,92)) for k in (1.46,1.62,1.78,1.94,2.10)]; cdlogo(p,s,yy,z,-.26,2.30,.24,N_); p.word(s,yy,.34,.92,2.34,2.50,N_,size=.06)
+        p.put(s&(m<2.9)&(z>2.24)&(z<2.60),(206,210,212)); q=s&(m<1.6)&(z<2.24); p.put(q&(ay<1.36),(30,96,168)); [p.put(q&(ay<.86)&(np.abs(z-k)<.045),(18,38,86)) for k in (1.46,1.62,1.78,1.94,2.10)]; cdlogo(p,s,yy,z,-.26,2.30,.24,N_); p.word(s,yy,.34,.92,2.34,2.50,N_,size=.06)
         hw=np.interp(z,[2.64,3.72],[1.22,1.00]); w=s&(m<2.4)&(z>2.64)&(z<3.72)&(ay<hw); p.put(w,BK,.2); i=w&(ay<hw-.07)&(ay>.03)&(z>2.72)&(z<3.64); p.glass(i,False,(62,74,82)); p.put(i&(z>3.36),(140,150,154),.3); p.put(s&(z>3.76)&(z<3.97)&(ay<.24)&(m<2.9),(206,210,212)); zl,yl=1.78,1.12; le=s&(m<1.6)&(ay>.92)&(ay<1.34)&(z>1.50)&(z<2.20)
     else:
         hw=np.interp(z,[2.42,3.62],[1.24,1.02]); w=s&(m<2.3)&(z>2.42)&(z<3.62)&(ay<hw); p.put(w,BK,.2); i=w&(ay<hw-.07)&(z>2.62)&(z<3.54); p.glass(i,False,(62,74,82)); p.put(i&(z>3.26),(140,150,154),.3); [p.put(w&(np.abs(yy-k*.14-(z-2.5)*k*.30)<.028)&(z<3.25),(12,12,14)) for k in (-1,1)]; p.put(s&(np.abs(z-2.40)<.022)&(ay<1.36)&(m<2),(16,18,22))
@@ -86,7 +107,7 @@ def car(K,turn):
         for end in (0,1):                                                  # 0 = the cab's side
             if cab and end==0: continue
             a=lambda d:(d if end==0 else L-d); e=1 if (end==0)!=turn else -1; RB=(30,31,33)
-            if cbuf and end==1:
+            if cbuf and end==1 or K.get("loco0") and end==0:
                 bc(a(.10),a(.3),-.70,.70,1.0,3.3,(44,45,48),.9); [rod((X(a(.125)),s*.76,1.02),(X(a(.125)),s*.76,3.28),.25,RB,.95,12) for s in (-1,1)]; rod((X(a(.125)),-.82,3.3),(X(a(.125)),.82,3.3),.25,RB,.95,12); buffers(X(a(0)),e,z=1.05,y=.875,rect=True,col=(48,49,51),reach=.35); hook(X(a(.06)),e,1.02); hoses(X(a(.2)),e)
             else: [bc(a(.0+k*.05),a(.05+k*.05),-1.31-.02*(k%2),1.31+.02*(k%2),1.05,3.42,RB if k%2 else (44,45,48),.95) for k in range(4)]; bc(a(0),a(.2),-1.05,1.05,3.4,3.78,RB,.95); bc(a(0),a(.3),-.3,.3,.7,1.1,(40,40,42),.8)
         if cab:

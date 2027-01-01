@@ -23,8 +23,8 @@ def rj(p,m,u,z,f,t):
     C=(146,26,42); p.put(z>0,C); b=np.interp(t,[0,4,8,12,15.4,19.6],[2.30,2.28,2.20,1.98,1.70,1.44]); p.put(f&(z<b),(74,77,84)); p.put(f&(z>b)&(z<b+.20)&(t<16.2),(222,42,38)); letters(p,f,u,z,np.where(p.y>0,8.2,8.0),2.44,.80,"railjet",(186,104,114),.66,.12); p.word(f,u,L-6.2,L-4.3,2.9,3.06,(214,190,194),size=.07)
     return dict(sole=(62,64,70),flogo="railjet",fl=(226,196,200),top=(64,30,40),roof=(128,34,46),win=(30,26,32))
 def cdrj(p,m,u,z,f,t):
-    S_=(58,150,214); N_=(34,56,120); p.put(z>0,S_); b=np.interp(t,[0,3.4,7,11,14.6],[2.50,2.46,2.16,1.74,1.44]); p.put(f&(z<b),W_); p.put(f&(z>b)&(z<b+.13)&(t<14.8),N_); r=np.interp(t,[13.4,15.2,16.8,19.6],[1.40,1.72,2.14,2.34]); p.put(f&(z<r)&(t>13.6),N_); p.put((~f)|(m<arch(z))&(z<3.75),N_); p.put(z>3.66,S_)
-    cdlogo(p,f,u,z,4.5,2.78,.34,W_); letters(p,f,u,z,5.2,2.78,.36,"railjet",W_,.66,.12); cdlogo(p,f,u,z,L-7.2,2.60,.34,W_); p.word(f,u,L-6.5,L-5.0,2.66,2.90,W_,size=.09); return dict(sole=(58,62,70),flogo="railjet",fl=W_,top=N_,roof=(58,130,190),win=(30,32,40),plough=(214,172,34),hood=N_)
+    S_=SKY; N_=(20,46,108); W_=(208,212,214); p.put(z>0,S_); b=np.interp(t,[0,3.4,7,11,14.6],[2.50,2.46,2.16,1.74,1.44]); p.put(f&(z<b),W_); p.put(f&(z>b)&(z<b+.13)&(t<14.8),N_); r=np.interp(t,[13.4,15.2,16.8,19.6],[1.40,1.72,2.14,2.34]); p.put(f&(z<r)&(t>13.6),N_); p.put((~f)|(m<arch(z))&(z<3.75),N_); p.put(z>3.66,S_)
+    cdlogo(p,f,u,z,4.5,2.78,.34,W_); letters(p,f,u,z,5.2,2.78,.36,"railjet",W_,.66,.12); cdlogo(p,f,u,z,L-7.2,2.60,.34,W_); p.word(f,u,L-6.5,L-5.0,2.66,2.90,W_,size=.09); return dict(sole=(58,62,70),flogo="railjet",fl=W_,top=(50,70,126),roof=(36,106,176),win=(30,32,40),plough=(214,172,34),hood=(50,70,126))
 def n2(p,m,u,z,f,t):
     p.put(z>0,SKY); p.put(z<2.02,W_); p.put((m<arch(z))&(z>3.3)|(z>3.62),NAVY); cdlogo(p,f,u,z,6.6,2.50,.46,W_); p.word(f,u,7.6,9.6,2.58,2.90,W_,size=.10); return dict(sole=NAVY,flogo="cd",fl=W_,roof=NAVY,plough=(226,178,34))
 def pkp(p,m,u,z,f,t):

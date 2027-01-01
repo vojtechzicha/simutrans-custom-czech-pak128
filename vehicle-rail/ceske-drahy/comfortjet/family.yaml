@@ -19,10 +19,13 @@ display:
   family_cs: "ComfortJet"
 
 # Sprites: a 3D model in the new style (January 2027). One model for all Siemens Viaggio Comfort
-# sets (`viaggio.py`): doors, display, window bands and lettering solved by perspective from
-# photographs; the cab car has the face of the Vectron (InnoTrans 2024). `<livery>@2x.png` is the
-# same sheet at double size, shown when zoomed in. Regenerate: `python tools/blendrender/sheet.py
-# ceske-drahy/comfortjet`.
+# sets (`viaggio.py`). One long window band, the ComfortJet lettering on the white of every car
+# and the big white bicycle on the Bdmpz 883; the order of doors, windows and lettering is read
+# off the side-on photograph "Afmpz880 Sedlec" and those of the test in Copenhagen (Wikimedia
+# Commons). The cab car has the face of the Vectron. The blue is the same as on every Najbrt 2
+# coach, as photographs of both side by side show; the ribbed steel-blue roof is their own.
+# `<livery>@2x.png` is the same sheet at double size, shown when zoomed in. Regenerate: `python
+# tools/blendrender/sheet.py ceske-drahy/comfortjet`.
 
 vehicles:
   - id: "Bdmpz883"
