@@ -125,6 +125,7 @@ def roof(o,G):
             elif kind=="fair": trap(x0,x1,w,z0,zt,col,.45,.15,low=z0+.14)
             elif kind=="gas": trap(x0,x1,w,z0,zt,col,.60,.18,low=z0+.20)
             elif kind=="cool": trap(x0,x1,w,z0,zt,(214,214,208),.16,.06); box((x0+x1)/2-.30,(x0+x1)/2+.25,-w*.55,w*.55,zt,zt+.012,(120,124,128),.7)      # the small unit over the cab
+            elif kind=="tower": box(x0,x1,-w,w,z0,G.ROOF+.15,o["roof"],.5,.05); trap(x0-.02,x1+.45,w+.02,G.ROOF+.10,zt,(36,38,41),.50,.12)      # the Streetway: the foot in the colour of the roof, a black cap that slopes forward
             elif kind=="flat": box(x0,x1,-w,w,zt-.10,zt+.012,dk(.93),.6,.02); [box(x0+(x1-x0)*q/3-.014,x0+(x1-x0)*q/3+.014,-w+.04,w-.04,zt,zt+.018,dk(.66),.7) for q in (1,2)]
             elif kind=="rack": [rod((x0,s*w,zt),(x1,s*w,zt),.05,(168,172,175)) for s in (-1,1)]; [rod((x0+(x1-x0)*q,s*w,z0),(x0+(x1-x0)*q,s*w,zt),.045,(150,154,157)) for s in (-1,1) for q in (0,.33,.66,1)]
             else: box(x0,x1,-w,w,z0,zt,c[0] if c else (66,69,72),.7,.03)

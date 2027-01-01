@@ -19,7 +19,7 @@ def bricks(p,m,x,z,R,Lf,G): q=p.flank&(z<G.BZ)&(m>1.9); r_=np.floor(z/.2); n=noi
 def mark(p,m,x,z,R,Lf,G): p.put(Lf&(np.hypot(m-G.A0+1.1,z-.82)<.20),W_)
 def demo(p,m,x,z,R,Lf,G):
     O_=(226,120,34); c=np.interp(m,[5,8.6,10.2,G.B],[G.BZ+.10,G.BZ+.18,2.45,2.50]); w=np.interp(m,[5,9,10.5,G.B],[.10,.20,.34,.40]); p.put(p.flank&(m>5)&(np.abs(z-c)<w),O_); p.put(p.flank&(m>5)&(np.abs(z-c)<w)&(np.mod(m+z,.34)<.07),(236,200,160))
-def krnov_(p,m,x,z,R,Lf,G): chevrons(p,m,x,z,R,Lf)
+def krnov_(p,m,x,z,R,Lf,G): q=z<G.BZ-.02; chevrons(p,m,x,z,R&q,Lf&q)                     # the arrows end below the windows
 def wave(p,m,x,z,R,Lf,G): p.put(p.flank&(z<.66+.40*np.maximum.reduce([np.exp(-((m-a)/1.05)**2) for a,_ in G.AX])),(188,28,36))
 def cab(p,m,x,z,R,Lf,G): p.put(Lf&(m<G.A0-.55)&(z>.70)&(z<G.BZ+.1),(8,9,10),.42)
 def jh(p,m,x,z,R,Lf,G):                                                    # Jindřichův Hradec: the town's sign behind the front wheel
