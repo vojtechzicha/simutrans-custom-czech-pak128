@@ -1,6 +1,6 @@
 agency: GWTrainRegio
 type: "845"
-copyright: vojtechzicha
+copyright: vojtechzicha      # original art: a 3D model rendered by tools/blendrender
 
 # Windows light up at night only while passengers are aboard.
 windows_lit_when_loaded: true
@@ -25,13 +25,6 @@ display:
 # trailer, 28 t, with the small 1st-class section on R25. Same body and model
 # as the Arriva 845 (see vehicle-rail/arriva/845).
 #
-# Sprites: drawn from scratch with the pak128 box raycaster in
-# tools/railrender/db628.py (regenerate with
-# `python tools/railrender/gwtr.py 845`). Row 0 = 845 motor car (cab at its
-# front, headlights), row 1 = 945 driving trailer (cab at its rear, tail
-# lights), row 2 = an 845 motor car turned round as the rear car of a
-# twin-motor pair. Each car is 11 carunits long; the joint closes at 11 + 11.
-#
 # Liveries (research: gwtr.cz, zdopravy.cz, seznam-autobusu.cz fleet register):
 #   oranzovozelena     GWTR orange with dark-green cab ends and lime stripes,
 #                      9 units (R25 + Šumava). GWTR keeps it on the 628s; the
@@ -44,6 +37,12 @@ display:
 # Coupling: the 845 always leads its unit; the 945 or the turned motor car
 # trails. Units of either livery couple in multiple (couple_liveries
 # prev/next) while the two cars of one unit match.
+#
+# Sprites: a 3D model in the new style (January 2027). One body for the 628.2 of every operator;
+# side layout measured on a broadside photograph, face and roof after photographs.
+# `<livery>@2x.png` is the same sheet at double size, shown when zoomed in. Regenerate: `python
+# tools/blendrender/sheet.py gw-train-regio/845`.
+# Row 2 is a motor car turned round, the rear car of a pair of two motor cars.
 
 vehicles:
   - id: "845"

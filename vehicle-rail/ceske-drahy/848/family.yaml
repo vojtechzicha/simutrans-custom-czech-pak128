@@ -1,6 +1,6 @@
 agency: CeskeDrahy
 type: "848"
-copyright: vojtechzicha
+copyright: vojtechzicha      # original art: a 3D model rendered by tools/blendrender
 
 # Windows light up at night only while passengers are aboard.
 windows_lit_when_loaded: true
@@ -19,13 +19,12 @@ display:
 # 38.7 m, 108 seats + 103 standing, 59 t empty, 550 kW MTU diesel-electric in the
 # power module, 120 km/h, axles 2'Bo'2'.
 #
-# Three sections like the real unit: two passenger end cars resting on the short
-# central power module (engine box + the powered bogie). Sprites: original box
-# render (vojtechzicha), the Arriva 848 GTW model of tools/railrender/gtw.py in
-# Najbrt 2, written by tools/railrender/cd_848.py (the owner's pick over the
-# repainted ZSSK 840 drawing, 2026-10-20); section lengths 8 + 3 + 8 as gtw.py
-# (the real joints). The only buildable consist is front car + power module +
-# rear car.
+# Sprites: a 3D model in the new style (January 2027). One body for the GTW of ČD and Arriva; side
+# layout after the maker's drawing, face, roof and paint after photographs. `<livery>@2x.png` is
+# the same sheet at double size, shown when zoomed in. Regenerate: `python
+# tools/blendrender/sheet.py ceske-drahy/848`.
+# Sections 17.30 + 4.06 + 17.30 m: the lengths 8 + 3 + 8 are the real 38.66 m together, and each
+# section is drawn at its true place, so the joints close. Only whole units can be built.
 
 vehicles:
   - id: "848-front"
@@ -121,4 +120,12 @@ liveries:
     # sapphire cap, sky-blue windscreen surround and lamp panel with the ČD logo,
     # sapphire stripe, white cheeks, black skirt with a yellow edge. The two 2026
     # promotional wraps (848.016 "Konicko", 848.026 "Jesenicko") are not modelled.
-    source: original box render (gtw.py model, cd_848.py livery) from photos
+  - color: jeseniky
+    name_en: "Olomoucký kraj, Jeseníky"
+    name_cs: "Olomoucký kraj, Jeseníky"
+    # wrap of June 2026: one end blue with yellow doors, the other yellow with blue doors, a
+    # landscape below the windows, a green module
+  - color: konicko
+    name_en: "Olomoucký kraj, Konicko"
+    name_cs: "Olomoucký kraj, Konicko"
+    # the same with a black module and a dark landscape

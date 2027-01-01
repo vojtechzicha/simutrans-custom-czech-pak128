@@ -75,14 +75,20 @@ def build(name,liv,tmp):
     f=FAMILIES[name]; rows=len(f["metres"]); d=Path(tmp); thin=f["liveries"][liv]; has=range(rows)
     if isinstance(thin,dict): has=thin.get("rows",has); thin=thin.get("thin")
     said=[int(v["fields"]["length"]) for v in sorted(yaml.safe_load((ROOT/"vehicle-rail"/name/"family.yaml").read_text(encoding="utf-8"))["vehicles"],key=lambda v:v["row"])]
-    want=[length(m) for m in f["metres"]]
+    want=[length(m) for m in f["metres"]]; at=want; scale={}
+    if "lengths" in f:                                                          # a unit whose joints fall between whole lengths: one scale for all of it, each section at its true place
+        want=list(f["lengths"]); M=f["metres"]; u=f.get("unit",rows); at=[]
+        for i in range(rows):
+            j=i//u*u; q=sum(want[j:j+u])/sum(M[j:j+u]); at.append(2*(q*(sum(M[j:i])+M[i]/2)-sum(want[j:i])))
+            if length(sum(M[j:j+u]))!=sum(want[j:j+u]): sys.exit(f"{name}: {sum(M[j:j+u])} m are {length(sum(M[j:j+u]))}, not {want[j:j+u]}")
+        scale={"SQUEEZE":str(round(q*4*r2/PPM,5))}
     if sorted(set(said))!=sorted(set(want)): sys.exit(f"{name}: length in family.yaml is {said}, {f['metres']} m are {want}")
     def render(views):
         """both passes of the given [(row, column)], the colours and the masks at the same time"""
         cols=",".join(map(str,sorted({c for _,c in views}))); rs=",".join(map(str,sorted({r for r,_ in views}))); jobs=[]
         for kind,env,samples in (("c",{},"32"),("m",{"MASK":"1"},"8")):
             (d/kind).mkdir(parents=True,exist_ok=True)
-            jobs.append(subprocess.Popen(["blender","-b","-P",str(HERE/f["script"]),"--",str(d/kind),cols,str(SS),samples],env={**os.environ,"FAMILY":name,"LIVERY":liv,"ROWS":rs,**env},stdout=subprocess.PIPE,stderr=subprocess.STDOUT,text=True))
+            jobs.append(subprocess.Popen(["blender","-b","-P",str(HERE/f["script"]),"--",str(d/kind),cols,str(SS),samples],env={**os.environ,"FAMILY":name,"LIVERY":liv,"ROWS":rs,**scale,**env},stdout=subprocess.PIPE,stderr=subprocess.STDOUT,text=True))
         for j in jobs:
             log=j.communicate()[0]
             if j.returncode or "Traceback" in log: sys.exit(log[-3000:])
@@ -101,7 +107,7 @@ def build(name,liv,tmp):
     for r in has:
         for c in range(8):
             a=colour(d/"c"/f"c{r+1}_{c}.png"); m=png16(d/"m"/f"c{r+1}_{c}.png"); m[...,:3]*=m[...,3:4]
-            for k,s in zip((1,2),sheets): n=128*k; s[r*n:r*n+n,c*n:c*n+n]=cell(a,m,c,want[r],f["lamps"][r],thin,k)
+            for k,s in zip((1,2),sheets): n=128*k; s[r*n:r*n+n,c*n:c*n+n]=cell(a,m,c,at[r],f["lamps"][r],thin,k)
     for s in sheets: s[s[...,3]==0]=(*KEY,0)
     return [Image.fromarray(s,"RGBA") for s in sheets]
 

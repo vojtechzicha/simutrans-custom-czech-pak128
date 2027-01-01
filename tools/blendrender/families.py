@@ -1,6 +1,8 @@
 """Every family with a 3D model, for sheet.py: its script, the metres of each sheet row (over the buffers or couplers, for a
 section of a unit to the middle of the joint), its lamps (head, tail, both = white in front and red behind, or None) and per
 livery the colour of the thin line that is kept in full colour (None = no line) or dict(thin=colour, rows=(rows it has)).
+`lengths` is for a unit whose joints fall between whole lengths (GTW 17.30 + 4.06 + 17.30 m = 8 + 3 + 8): one scale for the whole
+unit, each section drawn at its true place; `unit` = rows of one unit if the sheet has several.
 `script` is shared by every family with the same body; it reads FAMILY and LIVERY."""
 YELLOW=(236,186,36); RED=(206,34,32)
 
@@ -48,3 +50,12 @@ for path,liv in (("arriva/846",none("arrivamodra","bilooranzova")),("leo-express
     FAMILIES[path]=dict(script="lint.py",metres=(20.905,20.905),lamps=("head","tail"),liveries=liv)
 for path,liv in (("arriva/832",none("arrivamodra","bilooranzova")),("leo-express/832",none("bilooranzova"))):
     FAMILIES[path]=dict(script="lint.py",metres=(27.26,),lamps=("both",),liveries=liv)
+# DB 628.2 + 928.2, 22.7 m a car
+for path,rows,liv in (("arriva/845",2,none("arrivamodra","arrivamodrabezpruhu","tyrkysovokremova","dbcervena")),("gw-train-regio/845",3,none("oranzovozelena","dukzelenooranzova")),("regiojet/628_2",2,none("dukzelenozluta","regiojetzluta"))):
+    FAMILIES[path]=dict(script="db628.py",metres=(22.7,)*rows,lamps=("head","tail","tail")[:rows],liveries=liv)
+# Stadler GTW 2/6: cab car 17.30 m, power module 4.06 m
+for path,liv in (("ceske-drahy/848",none("najbrt2","jeseniky","konicko")),("arriva/848",none("arrivamodra","jihomoravskykraj","plzenskykraj"))):
+    FAMILIES[path]=dict(script="gtw.py",metres=(17.30,4.06,17.30),lengths=(8,3,8),lamps=("head",None,"tail"),liveries=liv)
+# Siemens Desiro Classic, 41.7 m
+for path,liv in (("arriva/642",none("arrivamodra","crystalvalley","dbcervena")),("ceske-drahy/642",none("dukzelenobila")),("db-regio/642",none("dbcervena","vvo")),("die-landerbahn/642",none("trilex","trilexzelena"))):
+    FAMILIES[path]=dict(script="desiro.py",metres=(20.85,20.85),lamps=("head","tail"),liveries=liv)

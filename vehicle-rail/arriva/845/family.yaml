@@ -1,6 +1,6 @@
 agency: Arriva
 type: "845"
-copyright: vojtechzicha
+copyright: vojtechzicha      # original art: a 3D model rendered by tools/blendrender
 
 # Windows light up at night only while passengers are aboard.
 windows_lit_when_loaded: true
@@ -29,17 +29,6 @@ display:
 # single-leaf door behind each cab on both sides plus one inner-end door per
 # car on the car's own left side (so they alternate along the unit).
 #
-# Sprites: drawn from scratch with the pak128 box raycaster; the sheets are
-# written by tools/railrender/db628.py (regenerate with
-# `python tools/railrender/arriva.py 845`)
-# (geometry + a colour table per livery; do not paint the sheets by hand).
-# Row 0 = 845 motor car (cab at its front, headlights), row 1 = 945 driving
-# trailer (cab at its rear, tail lights). Each car is modelled 11 carunits
-# long (22.7 m / 11 = 2.06 m per carunit) on one unit axis and rendered on the
-# calibrated front anchor, so the joint closes at length 11 + 11.
-# Side layout measured on the broadside of 945.205 (Kačice, Dec 2019) and
-# checked on 845.104 / 845.301 / 845.317 / 945.107 / 945.318 photos.
-#
 # Liveries (all worn in Arriva service):
 #   arrivamodra       Arriva Blue 2019-, ≈47 units: sky blue with a continuous
 #                     anthracite window band from the cab door to the gangway
@@ -66,6 +55,11 @@ display:
 # 945 may be followed by the next unit's 845, so 2-4 units run in multiple.
 # couple_liveries prev/next: units of any livery couple end to end while the
 # two cars of one unit keep the same livery.
+#
+# Sprites: a 3D model in the new style (January 2027). One body for the 628.2 of every operator;
+# side layout measured on a broadside photograph, face and roof after photographs.
+# `<livery>@2x.png` is the same sheet at double size, shown when zoomed in. Regenerate: `python
+# tools/blendrender/sheet.py arriva/845`.
 
 vehicles:
   - id: "845"

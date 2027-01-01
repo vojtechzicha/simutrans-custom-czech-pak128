@@ -89,7 +89,7 @@ def run(cars,check=None):
         return
     for n,(make,metres,turned) in enumerate(cars,1):
         if ROWS and n-1 not in ROWS: continue
-        clear(); make(); F=squeeze(metres); n_=min(RES,int((metres+9)*SS/2)*2); sc.render.resolution_x=sc.render.resolution_y=n_; cam.ortho_scale=n_/SS      # a short car needs a smaller picture
+        clear(); make(); F=float(os.environ.get("SQUEEZE",0)) or squeeze(metres); n_=min(RES,int((metres+9)*SS/2)*2); sc.render.resolution_x=sc.render.resolution_y=n_; cam.ortho_scale=n_/SS      # a short car needs a smaller picture
         for c in COLS:
             dx,dy=STEP[c]; an=math.atan2(-2*dy,dx)+(math.pi if turned else 0)
             root.rotation_euler=(0,0,an); root.scale=(F,1,1); root.location=(-math.cos(an)*F*metres/2,-math.sin(an)*F*metres/2,0)   # the car's middle at the picture's middle

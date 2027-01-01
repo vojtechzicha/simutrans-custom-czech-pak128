@@ -1,8 +1,8 @@
 agency: RegioJet
 type: "628.2"
-copyright: vojtechzicha      # original art, drawn from scratch
+copyright: vojtechzicha      # original art: a 3D model rendered by tools/blendrender
 # no image_offset: the rail default [0, 4] matches the renderer's anchors
-
+#
 # Windows light up at night only while passengers are aboard.
 windows_lit_when_loaded: true
 
@@ -41,13 +41,10 @@ display:
 # mid-car below the windows. Sources: Commons "628 302 Usti" (27 Sep 2021),
 # "REGIOJET 628 307 Uporiny" (12 Sep 2020), vagonWEB drawing 628-duk-a.
 #
-# Sprites: drawn from scratch with the pak128.cs-calibrated box renderer, the
-# geometry of the Arriva 845 (tools/railrender/db628.py, the same ex-DB 628.2)
-# with the RegioJet livery added by tools/railrender/rj_628.py (regenerate:
-# python tools/railrender/rj_628.py). Row 0 = 628 motor car (cab at its front,
-# headlights), row 1 = 928 driving trailer (cab at its rear, tail lights). Each
-# car is 11 carunits long (22.7 m / 11 = 2.06 m per carunit) on one unit axis,
-# so the joint closes at length 11 + 11. Only the complete unit is buildable.
+# Sprites: a 3D model in the new style (January 2027). One body for the 628.2 of every operator;
+# side layout measured on a broadside photograph, face and roof after photographs.
+# `<livery>@2x.png` is the same sheet at double size, shown when zoomed in. Regenerate: `python
+# tools/blendrender/sheet.py regiojet/628_2`.
 
 vehicles:
   - id: "628"
@@ -106,3 +103,7 @@ liveries:
   - color: dukzelenozluta
     name_en: "DÚK green-yellow"
     name_cs: "DÚK zeleno-žlutá"
+  - color: regiojetzluta
+    name_en: "RegioJet yellow"
+    name_cs: "RegioJet žlutá"
+    # Bratislava - Komárno, 2016/17 to December 2019: yellow with a dark grey window band and mask
