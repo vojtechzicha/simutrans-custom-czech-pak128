@@ -83,3 +83,5 @@ for path,lamps,liv in (("ceske-drahy/440",H3,dict(najbrt1_2=YELLOW,najbrt2=YELLO
                        ("regiojet/640_2",H3,none("dukzelenozluta")),("regiojet/650_2",H2,none("dukzelenozluta")),
                        ("ceske-drahy/660_0",H3,dict(najbrt2=YELLOW)),("ceske-drahy/660_1",("head",None,None,None,"tail"),dict(najbrt2=YELLOW))):
     FAMILIES[path]=dict(script="panter.py",metres=(26.45,)*len(lamps),lamps=lamps,liveries=liv)
+# ČD CityElefant, 26.4 m a car
+FAMILIES["ceske-drahy/471"]=dict(script="cityelefant.py",metres=(26.4,)*3,lamps=H3,liveries=dict(cityelefantcervena=None,pidsedocervena=YELLOW,najbrt1=YELLOW,najbrt2=YELLOW,ledovec=YELLOW,pid20let=YELLOW,pid25let=None,odis=None,ropmoravskoslezsko=None))

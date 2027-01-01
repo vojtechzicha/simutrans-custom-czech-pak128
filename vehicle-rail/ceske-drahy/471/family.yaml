@@ -1,6 +1,6 @@
 agency: CeskeDrahy
 type: "471"
-copyright: TommPa9
+copyright: vojtechzicha      # original art: a 3D model rendered by tools/blendrender
 
 # Windows light up at night only while passengers are aboard.
 windows_lit_when_loaded: true
@@ -16,18 +16,20 @@ display:
 # 2000 kW, 140 km/h, 3 kV DC. 82 units in service in 2026 (Praha / Středočeský
 # kraj, Bohumín); the EMU 400 order replaces them from about 2030.
 #
-# Sprites: the pak128.CS 471 drawing by TommPa9 (CD_471_Esus_I/II/III, one
-# silhouette in three liveries) repainted by tools/railpaint/cd_471.py with a
-# zone map per livery: rows
-# (upper deck, between the decks / end-section windows, lower deck, skirt) and
-# car segments (end sections, doors, double-deck middle); thin grey pantograph.
-# Liveries in service in 2026 (research: atlasvozu.cz per-car lists, photos):
-# the 2006 CityElefant white / light blue / red scheme with the cab swoosh, PID
-# grey-red (painted 471 060, film wraps since 2023), Najbrt 1 (028–030,
-# 061–075) and Najbrt 2 (076–083). The original "ledovec" scheme ended in 2024.
+# The first units (to 027) have a framed windscreen and a square third lamp, the later ones a
+# glazed mask; the model has both, by livery.
+# Liveries in service in 2026 (atlasvozu.cz per-car lists, photos): the 2006 CityElefant white /
+# light blue / red scheme with the cab swoosh, PID grey-red (painted 471 060, film wraps since
+# 2023), Najbrt 1 (028-030, 061-075), Najbrt 2 (076-083) and ODIS red (025). Historical: the
+# original "ledovec" scheme (ended in 2024), 20 years of PID (011, 2012), 25 years of PID (018,
+# 2017) and Karviná (081, 2012-14).
 #
 # Units run in pairs on the busy PID lines: a 971 couples to the 471 of the next
 # unit in any livery, while the cars inside one unit match.
+#
+# Sprites: a 3D model in the new style (January 2027). Windows, doors and the pantograph well are
+# measured on photographs, the 071 square on. `<livery>@2x.png` is the same sheet at double size,
+# shown when zoomed in. Regenerate: `python tools/blendrender/sheet.py ceske-drahy/471`.
 
 vehicles:
   - id: "471"
@@ -123,3 +125,27 @@ liveries:
   - color: najbrt2
     name_en: "Najbrt 2"
     name_cs: "Najbrt 2"
+  - color: ledovec
+    name_en: "iceberg"
+    name_cs: "ledovec"
+    # The delivery scheme from 1997: white, blue through the single-deck windows, a thin red line,
+    # red doors; last seen on 471.016 in 2024.
+  - color: pid20let
+    name_en: "20 years of PID"
+    name_cs: "20 let PID"
+    # 471.011 in 2012, 1992-2012: a blue and a red arc behind the cab, blue and red bands towards
+    # the joints.
+  - color: pid25let
+    name_en: "25 years of PID"
+    name_cs: "25 let PID"
+    # 471.018 in 2017: blue above, white, red along the bottom, grey round the doors (zdopravy.cz,
+    # 25 September 2017).
+  - color: odis
+    name_en: "ODIS red"
+    name_cs: "ODIS červená"
+    # 471.025 since April 2026: red all over with white doors.
+  - color: ropmoravskoslezsko
+    name_en: "ROP Moravskoslezsko"
+    name_cs: "ROP Moravskoslezsko"
+    # 471.081 Karviná, 2012-14: yellow doors, big white and gold numbers, the cab navy behind a
+    # white and sky blue sweep.
