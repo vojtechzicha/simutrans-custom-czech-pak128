@@ -85,3 +85,22 @@ def city(v,V):
     q=CITY.get(v)
     if not q: return V
     V=dict(V,**{k:q[k] for k in("B","J","AX","DR","parts","gap","slide","bar","panel","bz","VL") if k in q},WR=q["R"],WL=q["L"],SR=q["SR"],SL=q["SL"],hop=0,drv=None,**({"reds":list(q["pid"])} if "pid" in q else {})); V["leaves"]={d[0]:q.get("leaf",2) for d in q["DR"]}; return V
+# ---------------------------------------------------------------- SOR CN, CNG, BN, BNG: SOR's sheets and measure/sor_cn.py. Over the second door the belt slopes from 1.47 to 1.67 m and the roof edge from 2.36 to 2.55 m (hump); panes off the pictures of every length
+def _P(*q): return tuple((a+.04,b-.04) for a,b in zip(q,q[1:]))
+_CN={                                                                       # length, rear axle, the second door, posts on the right before and behind it, on the left before, behind; panes with sliding tops right, left
+ "8_5":(8.40,5.94,(3.40,4.83),(1.48,2.80,3.40),(4.83,6.10,7.35,7.87),(1.45,2.80,3.40),(4.83,6.10,7.35,7.87),(1,3),(0,4)),
+ "9_5":(9.60,6.79,(4.20,5.60),(1.48,2.90,4.20),(5.60,6.94,8.20,9.04),(1.45,2.96,4.20),(5.60,6.94,8.20,9.04),(1,2),(1,3,4)),
+ "10_5":(10.75,7.94,(5.47,6.83),(1.48,2.85,4.13,5.47),(6.83,8.13,9.41,10.24),(1.45,2.88,4.10,5.43),(6.83,8.03,9.27,10.10),(1,4),(1,2,4,5)),
+ "12":(11.79,8.52,(6.07,7.43),(1.48,2.86,3.98,5.14,6.07),(7.43,8.91,10.24,11.24),(1.45,2.88,4.10,5.30,6.07),(7.43,8.91,10.24,11.24),(1,2,5),(1,2,5,6)),
+ "12_3":(12.29,9.02,(6.45,7.93),(1.48,2.86,4.13,5.35,6.45),(7.93,9.39,10.60,11.74),(1.45,2.99,4.17,5.32,6.45),(7.93,9.39,10.60,11.74),(1,2,5),(1,2,5,6))}
+def sorcn(fam,n,gas,AC):
+    """the body of a family: fam = agency/family, n = how many doors the table has"""
+    f=fam.split("/")[1]; k=next(q for q in ("12_3","10_5","9_5","8_5","12") if f.endswith(q)); L,a1,D2,rf,rb,lf,lb,sr,sl=_CN[k]; bn="_bn" in f; DR=[(.64,1.44,1),(*D2,2)]
+    if bn and k=="12" and fam.startswith("dpp"): n=4
+    if n>2 and k=="12": DR.append((9.08,10.46,2)); rb=(7.43,9.08) if n==3 else (7.43,9.08); rb2=(10.46,11.24)
+    elif n>2: DR.append({"10_5":(8.50,9.42,1),"9_5":(7.35,8.24,1)}[k]); rb2=(DR[-1][1],rb[-1]); rb=(D2[1],DR[-1][0]) if k=="9_5" else (D2[1],DR[-1][0])
+    else: rb2=()
+    if n==4: DR.insert(1,(3.30,4.62,2)); R=_P(1.48,2.09,3.30)+_P(4.62,D2[0])
+    else: R=_P(*((1.48,2.09,3.40,4.70,6.07) if bn and k=="12" else rf))
+    SR=[R[i] for i in sr if i<len(R) and n<4]; r2=_P(*rb); SR+=[r2[i-len(rf)+1] for i in sr if i>=len(rf)-1 and 0<=i-len(rf)+1<len(r2) and n==2]; R+=r2+(_P(*rb2) if rb2 else ()); X=_P(*lf); Y=(( D2[0]+.04,D2[1]-.04),); Z=_P(*lb); Lp=X+Y+Z; SL=[Lp[i] for i in sl if i<len(Lp)]
+    return dict(B=L,AX=(2.34,a1),DR=tuple(sorted(DR)),R=R,L=Lp,SR=tuple(SR) or ((0,0),),SL=tuple(SL),hump=None if fam=="mhd-havirov/sor_bng_10_5" else (D2[0],D2[1],.195),bz=([.30,.53,1.52],[1.05,1.14,1.47]),slide=(2.05,2.32),rear=L-1.42,band=(-1,L-lb[-1]),AC={"10_5":(1.85,6.60),"12":(1.95,7.40),"12_3":(1.95,7.70)}.get(k,AC[:2])+(.78,.56) if gas else {"10_5":(2.76,5.12),"12":(2.20,5.40),"12_3":(2.20,5.40)}.get(k,AC[:2])+(.80,.15),gas=gas)

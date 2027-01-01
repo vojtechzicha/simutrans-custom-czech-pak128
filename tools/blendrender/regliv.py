@@ -29,9 +29,18 @@ def bila(G): return P()
 def bilapk(G): return P(extra=mark(lambda p,s,u,z,a,G:p.put(s&rr(u,z,a,a+.45,.62,.84,.05),(0,104,176)))(G,G.DR[0][1]+.25,G.DR[0][1]+.7))
 def bilosediva(G): return P(low=[(.68,(120,123,126))])
 def arrivabila(G): return P(extra=mark(lambda p,s,u,z,a,G:p.word(s,u,a,a+1.5,.72,.98,(60,170,210),size=.09))(G,mid(G),mid(G)+1.5))
-def transdev(G):                                                              # the big red figure behind the front axle
-    def f(p,s,u,z,a,G): c=(200,26,34); h=G.BZ-.42; v=z-.42; p.put(s&(np.hypot(u-a-.50,v-h*.88)<.17),c); p.put(s&(np.abs(u-a-.46-(v-h*.45)*.25)<.20)&(v>h*.05)&(v<h*.74),c); p.put(s&(np.abs(v-h*.46-(u-a-.5)*.55)<.13)&(u>a-.05)&(u<a+1.30),c); p.put(s&(np.abs(v-h*.16+(u-a-.5)*.45)<.13)&(u>a+.45)&(u<a+1.25),c)
-    return P(extra=mark(f)(G,mid(G),mid(G)+1.3))
+FIG=[(.68,.98),(.67,1.05),(1.09,1.09),(1.51,1.13),(1.87,1.21),(1.87,1.15),(1.58,.95),(1.53,.67),(1.35,.26),(1.14,.27),(1.20,.63),(1.06,.65),(.87,.31),(.68,.31),(.94,.78),(1.02,.94)]
+def inside(u,z,P):
+    """the points within a polygon"""
+    o=np.zeros(u.shape,bool)
+    for (x0,y0),(x1,y1) in zip(P,P[1:]+P[:1]): c=((y0>z)!=(y1>z)); o^=c&(u<(x1-x0)*(z-y0)/((y1-y0) or 1e-9)+x0)
+    return o
+def transdev(G):                                                              # "TransdevSorMoravskyBeroun2" (84-1012), 82-1001: the red man with his arc between the wheels, the small word behind the front door
+    c=(204,40,52); a0=max(G.A0+.78,1.5); D=[d[0] for d in G.DR if d[0]>a0+.3]; r=min([G.AX[1][0]-.75]+D); w=1.87; k=min(1.,max(.55,(r-a0-.1)/w))
+    def f(p,s,u,z,a,G):
+        v=(z-.26)/k+.26; x=(u-a)/k; an=np.degrees(np.arctan2(v-.76,x-.69))%360; p.put(s&(z<G.BZ)&(np.abs(np.hypot(x-.69,v-.76)-.625)<.072)&(an>68)&(an<236),c); p.put(s&(np.hypot(x-1.37,v-1.33)<.10),c); p.put(s&inside(x,v,FIG),c)
+    def g(p,s,u,z,a,G): p.word(s,u,a,a+.85,1.13,1.28,c,size=.09)
+    return P(extra=and_(mark(f)(G,a0,a0+w*k),mark(g)(G,1.62,2.47) if G.A0>2.2 else (lambda *q:None)))
 def cds(G):                                                                   # all over yellow, CDS in red, NÁCHOD in black
     def f(p,s,u,z,a,G): letters(p,s,u,z,a,.46,G.BZ-.58,"CDS",(204,30,30),.84); G.w>2.5 and p.word(s,u,a+1.65,a+2.9,.56,.84,(30,31,33),size=.10)
     return P((252,200,8),extra=mark(f)(G,mid(G),mid(G)+2.9))
@@ -129,20 +138,22 @@ def plzenskykraj(G):                                                          # 
     def f(p,m,x,z,R,Lf): q=p.flank&(z<G.BZ-.06); p.put(q&(noise(np.floor(m/.24)*.24,np.floor(z/.2)*.2,.2,21)>.87),t(Y)); p.put(q&(noise(np.floor(m/.24)*.24,np.floor(z/.2)*.2,.2,23)>.90),t((120,190,70)))
     return P(low=[(G.BZ-.06,B_)],chin=B_,rear=B_,rbump=B_,extra=f,late=lambda p,m,x,z,R,Lf:[p.put(R&(m>a+.06)&(m<b-.06)&(z>.42)&(z<1.18),t(Y)) for a,b in D])
 # ---- Moravskoslezský kraj
-RING=dict(red=((236,120,110),(206,44,44),(150,28,34)),green=((150,206,120),(74,164,70),(30,104,56)),kraj=((160,164,168),(206,44,44),(44,92,176)))
-def ring(G,c):                                                                # the kraj's ring over the rear axle: three bands of twelve segments, open at the lower front
-    C=RING[c]; r0=G.AX[-1][0]+.4 if len(G.AX)<3 else G.AX[1][0]+.9
-    def l(p,m,x,z,R,Lf):
-        d=np.hypot(m-r0,z-1.42); an=np.arctan2(z-1.42,np.where(p.y>0,1,1)*(m-r0)); op=(an<-1.6)&(an>-2.9); q=p.flank&~op&(np.mod(an*12/6.2832,1)>.12)
-        [p.put(q&(np.abs(d-e)<.115),t(k),.25) for e,k in zip((.52,.76,1.00),C)]
+RING=dict(red=((238,178,158),(204,40,52),(186,64,54)),green=((168,214,138),(74,164,70),(112,190,92)),kraj=((166,172,173),(204,40,52),(44,92,176)))      # outer, middle, inner band
+def ring(G,c):                                                                # the kraj's ring behind the rear axle: an outer and two inner bands cut into segments, open at the lower front ("Dolní Lomná, autobus", 84-1012; on the Crossway 51-1006)
+    C=RING[c]; sor=getattr(G,"kind","")=="cn"; a1=G.AX[1][0]; r0,z0,R=(a1+.57,1.40,.84) if sor else (a1+1.05,1.18,.78)
+    def l(p,m,x,z,R_,Lf):
+        v=p.z-z0; d=np.hypot(m-r0,v)/R; an=np.degrees(np.arctan2(v,m-r0))%360; q=p.flank&~((an>184)&(an<258))&(np.abs(np.mod(an+15,30)-15)*d*R>.9)
+        [p.put(q&(d>e)&(d<f),t(k),.25) for (e,f),k in zip(((.58,1.0),(.41,.57),(.24,.40)),C)]
     return l
 def odisbila(G): return P(late=ring(G,"kraj"))
 def odiszelkruh(G): return P(late=ring(G,"green"))
 def odiscervkruh(G): return P(late=ring(G,"red"))
 def odiscerveno(G):                                                           # signal red, a line of folk ornament under the windows, the big white ODIS
     R_=(224,26,34); return P(R_,extra=and_(lambda p,m,x,z,R,Lf:p.put(p.flank&(z<G.BZ-.06)&(z>G.BZ-.20)&(np.mod(m,.24)<.13),W_),mark(lambda p,s,u,z,a,G:letters(p,s,u,z,a,.44,G.BZ-.72,"ODIS",W_,.86))(G,mid(G),mid(G)+2.3)))
-def csad3(G):                                                                 # 3ČSAD: the green skirt, a white band at least as tall, the green rising at the rear corner
-    g=(87,166,57); return P(low=[(.66,g)],chin=g,rbump=g,extra=lambda p,m,x,z,R,Lf:p.put(p.flank&(z<G.BZ)&(x<1.5-1.35*np.clip((z-.66)/(G.BZ-.66),0,1)),t(g)))
+def csad3(G):                                                                 # 3ČSAD ("SOR CNG12 č. 628 in Zlatník", 43-1106, the Crossway 51-1006): green up to the moulding, a white bonnet between green lamps, ČSAD and its round sign behind the front door
+    g,d=(87,166,57),(28,128,58); z1={"cn":.937,"cw":1.05,"uw":.75,"nb":.765}.get(getattr(G,"kind",""),.80)
+    def f(p,s,u,z,a,G): h=G.BZ-z1; letters(p,s,u,z,a,z1+h*.30,h*.42,"CSAD",d,.80); p.put(s&(np.abs(np.hypot(u-a-h*2.15,z-z1-h*.48)-h*.24)<h*.055),d); p.put(s&(np.abs(u-a-h*2.15)<h*.04)&(np.abs(z-z1-h*.48)<h*.2),d)
+    return P(low=[(z1,g)],chin=g,rbump=g,extra=mark(f)(G,1.75,1.75+2.45*(G.BZ-z1)))
 def csad3zel(G): v=csad3(G); return dict(v,late=ring(G,"green"))
 def csadzelena(G): g=(38,114,46); return P(g,roof=(48,128,56),extra=lambda p,m,x,z,R,Lf:(p.put(p.flank&(z<G.BZ)&(x<2.4)&(noise(m,z,.35,5)>.58),t((70,168,68))),p.put(Lf&(np.abs(m-G.A0-1.3)<.10)&(z>.52)&(z<.98),W_)))
 def transdevruh(G): v=transdev(G); return dict(v,late=ring(G,"red"))
@@ -159,7 +170,7 @@ def litomerice(G):                                                            # 
     def f(p,m,x,z,R,Lf): h=.44+.34*noise(np.floor(m/.42)*.42,0*z,.3,17); p.put(p.flank&(z<h)&(m>1.4)&(z<G.BZ),t((206,180,130))); p.put(p.flank&(z<G.BZ-.02)&(np.abs(m-G.A0+.72)<.16),t((204,152,60)))
     return P(extra=f)
 def comett(G): return P(chin=(216,216,216))
-def dppx(G,roof=WH): return dict(dpp(G),sill=RD,roof=t(roof),cant=t(roof),cap=t(roof),rtop=t(roof),pod=t(roof),arch=None,foot=None,extra=None)
+def dppx(G,roof=WH): return dict(dpp(G),sill=None if getattr(G,"kind","")=="cn" else RD,bonnet=(22,24,28) if G.B<9 else None,roof=t(roof),cant=t(roof),cap=t(roof),rtop=t(roof),pod=t(roof),arch=None,foot=None,extra=None)
 def veolia(G): z=getattr(G,"rub",None) or 1.06; return P((214,28,34),roof=(224,34,38),low=[(z,(160,164,168))],chin=(160,164,168),rbump=(160,164,168))          # red, silver-grey below the belt line
 def arrivacity(G): return P((206,34,42),extra=mark(lambda p,s,u,z,a,G:p.word(s,u,a,a+1.5,.66,.96,W_,size=.10))(G,mid(G),mid(G)+1.5))
 def stenbus(G): return P((66,178,186),low=[(.72,(246,200,20))],sill=(246,200,20))

@@ -22,6 +22,15 @@ def prodoor(p,s,m,a,b,z,d0,d1,G):
     if a<1: p.put(q&(z>level(G,m)),BLK,.35); p.glass(q&(m>a+.07)&(m<b-.08)&(z>level(G,m)+.09)&(z<d1-.08),True); p.put(s&rr(m,z,a+.20,b-.11,.48,1.10,.16),BLK,.35); p.glass(s&rr(m,z,a+.26,b-.17,.54,1.04,.13),True)
     else: p.put(q&(z>.56),BLK,.35); p.glass(q&(m>a+.08)&(m<b-.08)&(z>.66)&(z<d1-.08),True)
     p.seam(s&(m>a-.02)&(m<b+.02)&(z>d0)&(z<d1+.02)&~((m>a+.015)&(m<b-.015)&(z<d1-.01)),.35)
+def cndoor(p,s,m,a,b,z,G,n,full):
+    """the doors of the low-entry SOR (measure/sor_cn.py): the front one has a panel in the colour of the body under its slanting glass and a dark pane below the moulding, the others are glass down to the moulding at 0.94 m and painted below, or glass all the way on Prague's"""
+    q=s&(m>a)&(m<b)&(z>.27)&(z<2.33); c=(a+b)/2
+    if a<1:
+        sl=1.15+.30*np.clip((m-a)/(b-a),0,1); u=q&(z>sl); p.put(u,BLK,.4); p.glass(u&(m>a+.08)&(m<b-.08)&(z>sl+.07)&(z<2.25),True); l=q&(z<.955); p.put(l,BLK,.4); p.glass(l&(m>a+.07)&(m<b-.07)&(z>.36)&(z<.88),True)
+    else:
+        lo=.30 if full else .955; p.put(q&(z>lo),BLK,.4)
+        for i in range(n): x0,x1=a+(b-a)*i/n,a+(b-a)*(i+1)/n; p.glass(q&(m>x0+.06)&(m<x1-.06)&(z>lo+.06)&(z<2.25),True)
+    p.put(s&(z>.27)&(z<2.36)&((np.abs(m-a)<.028)|(np.abs(m-b)<.028)|((n==2)&(np.abs(m-c)<.030))),(26,28,31))
 def level(G,m):
     """the lower edge of the windows at m metres from the front: a number, or a line of points (Crossway, SOR)"""
     return np.interp(m,G.bz[0],G.bz[1]) if getattr(G,"bz",None) else G.BZ
@@ -33,7 +42,11 @@ def sides(p,m,x,z,o,G):
     p.put(z>-9,top,.35); bands(p,z<BZ+.01,z,o["low"]); p.put((z>=BZ)&(z<G.EDGE)&(ay>1.0),o["cant"] or top); side=fl|(m<1.0)|(x<.6)
     if G.style=="band": a0,b0=(G.band or (-1,99)); p.put(fl&(z>BZ)&(z<GT)&(m>a0)&(m<G.B-b0 if b0<90 else True),BLK,.42)
     o["cantline"] and p.put((ay>1.0)&(z>GT)&(z<GT+.12),o["cantline"]); o["sill"] and p.put(fl&(z>BZ-.11)&(z<BZ+.05),o["sill"])
-    rb=getattr(G,"rub",None); rb and p.put(fl&(np.abs(z-rb)<.026)&(rings(G.AX,m,z)>.60),(44,47,51))      # the dark moulding along the side
+    fm=getattr(G,"film",None)                                                # the black film of the CN 12,3: under the raised windows, so that the belt looks straight, and up the edge of the roof
+    if fm: fm!="roof" and p.put(fl&(p.z>1.47)&(p.z<1.72)&(m>G.hump[0]-.1)&(x>G.band[1]),BLK,.42); p.put((ay>1.02)&(z>G.GT-.02)&(z<2.49-.14*np.clip((m-G.hump[0])/(G.hump[1]-G.hump[0]),0,1))&(m<G.hump[1])&(m>.9),BLK,.35)
+    if getattr(G,"cnd",None):                                                # the dark moulding, a step higher at the engine
+        k_=m>G.rear-.20; p.put(fl&(np.abs(z-.937)<.022)&(m>.45)&(m<G.rear)&(rings(G.AX,m,z)>.55),(40,43,47)); p.put(fl&(np.abs(p.z-1.273)<.024)&(m>G.rear-.02)&(x>.22),(40,43,47)); p.seam(Lf&(m>G.rear+.08)&(x>.66)&(p.z>.62)&(p.z<1.20)&(np.mod(p.z,.07)<.032),.45)
+    rb=None if getattr(G,"cnd",None) else getattr(G,"rub",None); rb and p.put(fl&(np.abs(z-rb)<.026)&(rings(G.AX,m,z)>.60),(44,47,51))      # the dark moulding along the side
     cr=getattr(G,"crease",None); cr and p.seam(fl&(np.abs(z-cr)<.014)&(rings(G.AX,m,z)>.60),.72)        # the joint between the upper and the lower panels
     d0=np.hypot(m-G.A0,z-WD/2); o["arch"] and p.put(fl&(d0<.78)&(z>.5)&(z<BZ),o["arch"]); o["arch_line"] and p.put(fl&(rings(G.AX,m,z)>.66)&(rings(G.AX,m,z)<.80)&(z<BZ),o["arch_line"]); p.seam(fl&(rings(G.AX,m,z)<.645),.35)
     o["extra"] and o["extra"](p,m,x,z,R,Lf)
@@ -60,6 +73,7 @@ def sides(p,m,x,z,o,G):
         for a,b in D:
             n_=getattr(G,"leaves",{}).get(a) or (2 if b-a>.90 else 1)
             if getattr(G,"pro",False): prodoor(p,s,m,a,b,z,d0,d1,G); continue
+            if getattr(G,"cnd",None): cndoor(p,s,m,a,b,z,G,n_,a>1 and G.cnd=="full"); continue
             if kind=="plug": plugdoor(p,s,m,a,b,d0,d1,o["door"],rim=.075,bot=.16,n=n_)
             else: leafdoor(p,s,m,a,b,d0,d1,o["door"],n=n_*(2 if kind=="fold" else 1),glass=(.20,None),joint=(24,26,29))
             o["foot"] and p.put(s&(m>a+.02)&(m<b-.02)&(z<d0+.17),o["foot"]); n_==2 and [p.put(s&(np.abs(z-(1.34-.95*(e*(m-c)-.16)))<.030)&(e*(m-c)>.16)&(e*(m-c)<(b-a)/2-.10),o["bar"]) for c,e in ((a,1),(b,-1))]
@@ -72,7 +86,7 @@ def sides(p,m,x,z,o,G):
     o["late"] and o["late"](p,m,x,z,R,Lf)
 def step(G,m):
     """the hump of the low-entry SOR: how much higher the upper body is at m metres from the front (G.hump = from, to, height)"""
-    h=getattr(G,"hump",None); return h[2]*sm((m-h[0])/(h[1]-h[0])) if h else 0.0
+    h=getattr(G,"hump",None); return h[2]*(np.clip((m-h[0])/(h[1]-h[0]),0,1) if getattr(G,"WR",None) else sm((m-h[0])/(h[1]-h[0]))) if h else 0.0
 def paint(o,G):
     def f(p,m,k):
         x=G.B-m; Z=p.z-step(G,m)*np.clip((p.z-1.20)/.35,0,1); sides(p,m,x,Z,o,G); G.face(p,m,p.z,p.y,p.ay,(p.nx>.28)&(m<1.3),o,G); G.back(p,x,Z,-p.y,p.ay,(p.nx<-.45)&(x<.9),o,G)
