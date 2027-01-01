@@ -33,3 +33,8 @@ for path,rows,liv in (("ceske-drahy/809",1,none("najbrt1","najbrt2","cervenokrem
                       ("railway-capital/810",1,none("polomacenyrc")),
                       ("railway-capital/811",2,none("oranzova","blonski"))):
     FAMILIES[path]=dict(script="m152.py",metres=(13.97,)*rows,lamps=("both",)*rows,liveries=liv)
+# RegioNova, rebuilt from the M 152.0: cab cars 14.22 m, the middle car of the Trio 13.97 m
+NOVA=("zlutozelena","najbrt2","pidsedocervena")
+FAMILIES["ceske-drahy/814_0"]=dict(script="m814.py",metres=(14.22,)*4,lamps=("head","tail","head","tail"),liveries=none(*NOVA,"plzenskykraj","pardubickykraj","vysocina","ropmoravskoslezsko","loutky","hereret"))
+FAMILIES["ceske-drahy/814_2"]=dict(script="m814.py",metres=(14.22,13.97,14.22),lamps=("head",None,"tail"),liveries=none(*NOVA))
+FAMILIES["gw-train-regio/814_5"]=dict(script="m814.py",metres=(14.22,)*4,lamps=("head","tail","head","tail"),liveries=none("oranzovozelena"))

@@ -1,6 +1,6 @@
 agency: GWTrainRegio
 type: "814.5"
-copyright: Sim
+copyright: vojtechzicha      # original art: a 3D model rendered by tools/blendrender
 
 # Windows light up at night only while passengers are aboard.
 windows_lit_when_loaded: true
@@ -23,9 +23,11 @@ display:
 #   [914.5 + 814.5]                   cab car leads (rows 0 + 1)
 #   [814.5-reverse + 914.5-reverse]   motor car leads (rows 2 + 3)
 #
-# Sprites: zone-map repaint of the ČD 814.0 sheets (Sim's pak128.CS art),
-# written by tools/railrender/gwtr_m152.py (regenerate with
-# `python tools/railrender/gwtr.py 814_5`).
+# Sprites: a 3D model in the new style (January 2027). One model for the RegioNovas, measured on
+# photographs (1 px) and scaled to the 28.44 m of a unit; the 914 has one more low window on its
+# left side. Every car is drawn in both directions, so nothing is turned by the build.
+# `<livery>@2x.png` is the same sheet at double size, shown when zoomed in. Regenerate: `python
+# tools/blendrender/sheet.py gw-train-regio/814_5`.
 
 vehicles:
   - id: "914.5"
