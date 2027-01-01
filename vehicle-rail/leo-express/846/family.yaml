@@ -1,6 +1,6 @@
 agency: LeoExpress
 type: "846"
-copyright: vojtechzicha      # original art, drawn from scratch
+copyright: vojtechzicha      # original art: a 3D model rendered by tools/blendrender
 
 # Windows light up at night only while passengers are aboard.
 windows_lit_when_loaded: true
@@ -27,14 +27,10 @@ display:
 # seznam-autobusu.cz, railcolornews), photos letohrad_2023 (846.284),
 # usti_2022 + lint41_le_2024 (846.286), kraliky_2026 (846.284, Aug 2026).
 #
-# Sprites are rendered from a 3D box model, not painted: the shared LINT script
-# tools/railrender/lint.py (`sheet("lint41", "bilooranzova", out)`; regenerate
-# with `python tools/railrender/leo.py 846`), which uses the pak128 raycaster
-# tools/railrender/render.py + railkit.py calibrated on native pak128.cs rail art. Car lengths 10 + 10 (pak128.cs rail scale ~2.09 m per carunit);
-# row 0 = car A (846.2xx, leading cab, headlights), row 1 = car B (846.7xx,
-# trailing cab, tail lights). Each car is anchored at its own front, so the
-# Jakobs bogie and the bellows meet at the joint in every direction (checked
-# with tools/consist_preview.py). Only the complete unit is buildable.
+# Sprites: a 3D model in the new style (January 2027). One script for the LINT 41 and the LINT 27,
+# sides after the broadside photographs measured for the first drawing, face after photographs of
+# the Leo Express and Arriva units. `<livery>@2x.png` is the same sheet at double size, shown when
+# zoomed in. Regenerate: `python tools/blendrender/sheet.py leo-express/846`.
 
 vehicles:
   - id: "846-A"

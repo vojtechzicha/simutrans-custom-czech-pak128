@@ -1,6 +1,6 @@
 agency: Arriva
 type: "846"
-copyright: vojtechzicha      # original art, drawn from scratch
+copyright: vojtechzicha      # original art: a 3D model rendered by tools/blendrender
 
 # Windows light up at night only while passengers are aboard.
 windows_lit_when_loaded: true
@@ -29,12 +29,10 @@ display:
 # Sources: zdopravy.cz 10 Apr 2020 (wrap), 55p.cz Arriva Zlín 2026 roster,
 # seznam-autobusu.cz; photos of 846/832 at Uherské Hradiště and Salaška.
 #
-# Sprites are rendered from the shared LINT 3D box model (tools/railrender/lint.py
-# of the Leo Express set, `sheet("lint41", <livery>, out)`) with the Arriva
-# colour tables of tools/railrender/arriva_lint.py (regenerate with
-# `python tools/railrender/arriva.py 846`). Car lengths 10 + 10; row 0 = car A
-# (846.2xx, leading cab, headlights), row 1 = car B (846.7xx, trailing cab, tail
-# lights). Units couple in multiple (A-B-A-B...), in any livery mix.
+# Sprites: a 3D model in the new style (January 2027). One script for the LINT 41 and the LINT 27,
+# sides after the broadside photographs measured for the first drawing, face after photographs of
+# the Leo Express and Arriva units. `<livery>@2x.png` is the same sheet at double size, shown when
+# zoomed in. Regenerate: `python tools/blendrender/sheet.py arriva/846`.
 
 vehicles:
   - id: "846-A"

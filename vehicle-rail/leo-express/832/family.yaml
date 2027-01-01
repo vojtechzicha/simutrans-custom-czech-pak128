@@ -1,6 +1,6 @@
 agency: LeoExpress
 type: "832"
-copyright: vojtechzicha      # original art, drawn from scratch
+copyright: vojtechzicha      # original art: a 3D model rendered by tools/blendrender
 
 # Windows light up at night only while passengers are aboard.
 windows_lit_when_loaded: true
@@ -25,12 +25,11 @@ display:
 # lint27_cz/usti_lint27_2022.jpg (832.127), geometry cross-checked on the Arriva
 # LINT 27 near-broadside lint_arriva_zlin/lint27_arriva_salaska.jpg.
 #
-# Sprite rendered from a 3D box model by the shared LINT script
-# tools/railrender/lint.py (`sheet("lint27", "bilooranzova", out)`, pak128
-# raycaster tools/railrender/render.py + railkit.py; regenerate with
-# `python tools/railrender/leo.py 832`). Length 13 (~2.1 m per carunit);
-# row 0 shows cabs at both ends: headlights at the front end, tail lights at the
-# rear end of the same sprite (no bidirectional support in this Simutrans).
+# Sprites: a 3D model in the new style (January 2027). One script for the LINT 41 and the LINT 27,
+# sides after the broadside photographs measured for the first drawing, face after photographs of
+# the Leo Express and Arriva units. `length: 14` is the model's own size (27.26 m; the drawing had
+# 13). `<livery>@2x.png` is the same sheet at double size, shown when zoomed in. Regenerate:
+# `python tools/blendrender/sheet.py leo-express/832`.
 
 vehicles:
   - id: "832"
@@ -54,7 +53,7 @@ vehicles:
       retire_month: 12
       waytype: track
       freight: Passagiere
-      length: 13
+      length: 14
       engine_type: diesel
       power: 315
       smoke: Diesel_small

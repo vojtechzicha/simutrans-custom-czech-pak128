@@ -1,6 +1,6 @@
 agency: LeoExpress
 type: "648"
-copyright: vojtechzicha      # original art, drawn from scratch
+copyright: vojtechzicha      # original art: a 3D model rendered by tools/blendrender
 
 # Windows light up at night only while passengers are aboard.
 windows_lit_when_loaded: true
@@ -27,13 +27,10 @@ display:
 # zdopravy.cz, seznam-autobusu.cz), photos lint41_sk/bratislava_trains_2024
 # (near-broadside, both cars), bratislava_hln, bratislava_hlst_6 (front).
 #
-# Sprites rendered from a 3D box model by the shared LINT script
-# tools/railrender/lint.py (`sheet("lint41", "modrostribrnazluta", out)`, pak128
-# raycaster tools/railrender/render.py + railkit.py; regenerate with
-# `python tools/railrender/leo.py 648`); geometry identical to the 846.
-# Car lengths 10 + 10; row 0 = car A (648 2xx, leading cab, headlights),
-# row 1 = car B (648 7xx, trailing cab, tail lights). Only the complete unit is
-# buildable.
+# Sprites: a 3D model in the new style (January 2027). One script for the LINT 41 and the LINT 27,
+# sides after the broadside photographs measured for the first drawing, face after photographs of
+# the Leo Express and Arriva units. `<livery>@2x.png` is the same sheet at double size, shown when
+# zoomed in. Regenerate: `python tools/blendrender/sheet.py leo-express/648`.
 
 vehicles:
   - id: "648-A"
