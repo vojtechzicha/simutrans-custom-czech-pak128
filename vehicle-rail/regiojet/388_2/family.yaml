@@ -19,17 +19,10 @@
 #   "POOL" (388.2 Pool locos, all 1388; drawing 388-2-RJP-a, photos 8 218-8 227).
 #   The 1388 exists only in this livery (per-vehicle `liveries:`), so zluta.png has
 #   one row and zlutapool.png two (row 0 = 388.2, row 1 = 1388, identical bodies).
-#
-# Sprites: original art rendered from a box model, tools/railrender/rj_locos.py
-# (class Traxx, gen "t3"); regenerate with `python tools/railrender/regiojet.py
-# 388_2`. Length 10 like the native 19 m locos.
-# Rendered in the 2026-09-26 render style (tools/railrender/style.py, applied in
-# tools/railrender/rj_style.py; regenerate with `python tools/railrender/regiojet.py 388_2`):
-# dark gutter row where the grey roof shoulder meets the yellow body; light pantograph arms with a dark head bar.
 
 agency: RegioJet
 type: "388.2"
-copyright: vojtechzicha      # original art, drawn from scratch
+copyright: vojtechzicha      # original art: a 3D model rendered by tools/blendrender
 windows_lit_when_loaded: false
 
 display:
@@ -37,6 +30,11 @@ display:
   agency_cs: "RegioJet"
   family_en: "TRAXX 3 F160 MS"
   family_cs: "TRAXX 3 F160 MS"
+
+# Sprites: a 3D model in the new style (January 2027). Every measure of the TRAXX off a nearly
+# square-on side photograph of 386 202; length 18.9 m = 9 (was 10 with the old sheets).
+# `<livery>@2x.png` is the same sheet at double size, shown when zoomed in. Regenerate: `python
+# tools/blendrender/sheet.py regiojet/388_2`.
 
 vehicles:
   - id: "388.2"
@@ -58,7 +56,7 @@ vehicles:
       engine_type: electric
       power: 5600
       gear: 160
-      length: 10
+      length: 9
     extended:
       axles: 4
 
@@ -83,7 +81,7 @@ vehicles:
       engine_type: electric
       power: 5600
       gear: 160
-      length: 10
+      length: 9
     extended:
       axles: 4
 

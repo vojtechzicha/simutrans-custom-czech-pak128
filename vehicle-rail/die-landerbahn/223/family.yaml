@@ -1,6 +1,6 @@
 agency: DieLanderbahn
 type: "223"
-copyright: vojtechzicha      # original art, rendered from a box model
+copyright: vojtechzicha      # original art: a 3D model rendered by tools/blendrender
 # Locomotive: no passengers, so the cab glass is plain and never lights up.
 windows_lit_when_loaded: false
 
@@ -10,16 +10,13 @@ display:
   family_en: "Siemens ER 20 Hercules"
   family_cs: "Siemens ER 20 Hercules"
 
-# Siemens ER 20 "Hercules" (Eurorunner), DB class 223, Die Laenderbahn (DLB,
-# Netinera) 223 061 - 072, ex-Vogtlandbahn / Arriva, in the alex scheme. They
-# haul the Bavorsky expres (alex, RE 25 / EC Praha - Plzen - Domazlice - Furth
-# im Wald - Schwandorf - Regensburg - Muenchen) between Plzen and Schwandorf;
-# the Czech leg is Plzen - Domazlice - Ceska Kubice (line 180, not
-# electrified). Seen in 2026: 223 065, 068, 069, 071 (vagonWEB), and 063, 066,
-# 070, 072 in the photo record in CZ. Diesel-electric Bo'Bo', MTU 16V 4000,
-# 2,000 kW, 140 km/h, 80 t; 19.28 m over buffers, 2.87 m wide, 4.26 m high,
-# bogie centres 10.36 m (side markings). Drawn at length 10 like the other
-# 19 m locomotives (Vectron, pak128.cs 1216 / 1116 / ES64U2).
+# Siemens ER 20 "Hercules" (Eurorunner), DB class 223, Die Laenderbahn (DLB, Netinera) 223 061 -
+# 072, ex-Vogtlandbahn / Arriva, in the alex scheme. They haul the Bavorsky expres (alex, RE 25
+# / EC Praha - Plzen - Domazlice - Furth im Wald - Schwandorf - Regensburg - Muenchen) between
+# Plzen and Schwandorf; the Czech leg is Plzen - Domazlice - Ceska Kubice (line 180, not
+# electrified). Seen in 2026: 223 065, 068, 069, 071 (vagonWEB), and 063, 066, 070, 072 in the
+# photo record in CZ. Diesel-electric Bo'Bo', MTU 16V 4000, 2,000 kW, 140 km/h, 80 t; 19.28 m
+# over buffers, 2.87 m wide, 4.26 m high, bogie centres 10.36 m (side markings)
 #
 # Livery alex (photos: 223 068 Domazlice side-on, 223 065 "alexa" Plzen 2024,
 # 223 070 Plzen front, 223 063 Schwandorf 2024, 223 066 Lindau, 223 067/071/072;
@@ -34,10 +31,10 @@ display:
 # side panels with only the roof shoulder white. 223 072's "Griass di Allgaeu"
 # advert is not drawn.
 #
-# Sprites are rendered from a box model, original art, in the 2026-09-26 render
-# style (tools/railrender/style.py: dark line under the white roof shoulder and
-# the cab domes, no 1-px "= alex" logos, polish post-process):
-# tools/railrender/er20.py (regenerate with `python tools/railrender/er20.py`).
+# Sprites: a 3D model in the new style (January 2027). Doors, louvres, cab band and nose from a
+# photograph of 223 068 at Domažlice whose camera was solved with the known bogie distances,
+# length 19.28 m. `<livery>@2x.png` is the same sheet at double size, shown when zoomed in.
+# Regenerate: `python tools/blendrender/sheet.py die-landerbahn/223`.
 
 vehicles:
   - id: "223"

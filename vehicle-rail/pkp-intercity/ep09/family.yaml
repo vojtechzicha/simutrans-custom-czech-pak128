@@ -1,6 +1,6 @@
 agency: PKPIntercity
 type: "EP09"
-copyright: vojtechzicha      # original art, rendered from a box model
+copyright: vojtechzicha      # original art: a 3D model rendered by tools/blendrender
 # Locomotive: no passengers, so the cab glass is plain and never lights up.
 windows_lit_when_loaded: false
 
@@ -10,13 +10,10 @@ display:
   family_en: "Pafawag 104E"
   family_cs: "Pafawag 104E"
 
-# PKP Intercity EP09 (Pafawag 104E, 47 built 1986-1997, 45 left), 3 kV DC
-# only. On Czech track in 2026 only the border legs Chałupki / Zebrzydowice -
-# Bohumín: IC 416/417 Carpatia, EC Silesia, IC Polonia, Sobieski (EP09 005,
-# 007, 008, 009, 013, 023, 029, 032, 033, 046 seen). 16.74 m over buffers,
-# 2.974 m wide, 4.30 m high, Bo'Bo', 83.5 t, 2 920 kW, 160 km/h. Drawn at
-# length 8 like every 16-17 m pak128.cs loco. intro = the transfer of the
-# class to PKP Intercity (2008).
+# PKP Intercity EP09 (Pafawag 104E, 47 built 1986-1997, 45 left), 3 kV DC only. On Czech track
+# in 2026 only the border legs Chałupki / Zebrzydowice - Bohumín: IC 416/417 Carpatia, EC
+# Silesia, IC Polonia, Sobieski (EP09 005, 007, 008, 009, 013, 023, 029, 032, 033, 046 seen).
+# 16.74 m over buffers, 2.974 m wide, 4.30 m high, Bo'Bo', 83.5 t, 2 920 kW, 160 km/h.
 #
 # Livery intercity = the current PKP Intercity loco scheme (vagonWEB drawing
 # EP09-IC2; photos EP09-008/017/027/047 Kraków Główny 2024, EP09-013 Poznań
@@ -27,11 +24,10 @@ display:
 # same from either side) carrying the orange "iC" + blue outlined "C" and
 # "PKP INTERCITY", white door handrails, red-brown single-arm pantographs.
 #
-# Sprites are rendered from a box model (tools/railrender/pkp_locos.py),
-# rendered in the 2026-09-26 style (tools/railrender/style.py: dark roof gutter, light
-# pantograph arms with a dark head bar, style.polish); the halftone fade of the blue band is drawn
-# as a clean edge and the small PKP INTERCITY lettering left out (1-px noise).
-# Regenerate with `python tools/railrender/pkp_locos.py ep09`.
+# Sprites: a 3D model in the new style (January 2027). Doors, windows and louvres solved on two
+# photographs, length 16.74 m; the places of the bogies are estimated. `<livery>@2x.png` is the
+# same sheet at double size, shown when zoomed in. Regenerate: `python tools/blendrender/sheet.py
+# pkp-intercity/ep09`.
 
 vehicles:
   - id: "EP09"
@@ -63,3 +59,8 @@ liveries:
   - color: intercity
     name_en: "PKP Intercity"
     name_cs: "PKP Intercity"
+  - color: rodzyn
+    name_en: "historical yellow-brown"
+    name_cs: "historická žluto-hnědá"
+    # EP09-046 \"Rodzyn\" in the first paint of the class, seen on the Carpatia from Bohumín in
+    # July 2026.
