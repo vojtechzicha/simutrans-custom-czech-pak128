@@ -95,3 +95,7 @@ FAMILIES["obb/4746"]=dict(script="desiroml.py",metres=(24.67,25.80,24.67),lamps=
 for path,metres,liv in (("regiojet/654",(25.85,25.85),none("dukzelenozluta")),("regiojet/655",(25.8,23.9,25.8),none("pidsedocervena")),("regiojet/666",(26.5,26.0,26.0,26.5),none("zluta")),("regiojet/667",(26.5,26.0,26.5),none("zluta")),
                         ("koleje-slaskie/21wea",(22.0,16.5,22.0),none("bilomodra","niebonadbeskidami")),("koleje-slaskie/22wed",(22.0,16.45,16.45,22.0),none("bilomodra"))):
     FAMILIES[path]=dict(script="pesa.py",metres=metres,lamps=("head",)+(None,)*(len(metres)-2)+("tail",),liveries=liv)
+# Newag Impuls (Jakobs bogies: 21.5-21.65 m end sections = 11, 15.9-16.3 m middle ones = 8)
+for path,metres,liv in (("koleje-dolnoslaskie/45we",(21.5,15.95,15.9,15.9,21.55),none("bilozluta")),("koleje-dolnoslaskie/31we",(21.5,15.95,15.9,21.55),none("bilozluta")),("koleje-slaskie/31webc",(21.65,16.3,16.3,21.65),none("bilomodra"))):
+    FAMILIES[path]=dict(script="impuls.py",metres=metres,lamps=("head",)+(None,)*(len(metres)-2)+("tail",),liveries=liv)
+FAMILIES["regiojet/665"]=dict(script="sirius.py",metres=(22.0,16.8,16.8,16.8,16.8,22.0),lamps=("head",None,None,None,None,"tail"),liveries=none("antracitovozluta","seda"))

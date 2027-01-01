@@ -1,8 +1,8 @@
 agency: RegioJet
 type: "665"
-copyright: vojtechzicha      # original art, drawn from scratch
+copyright: vojtechzicha      # original art: a 3D model rendered by tools/blendrender
 # no image_offset: the rail default [0, 4] matches the renderer's anchors
-
+#
 # Windows light up at night only while passengers are aboard.
 windows_lit_when_loaded: true
 
@@ -40,18 +40,11 @@ display:
 # nose skirt. Sources: Commons "RegioJet CRRC 665 001" (FilFee, 26 Nov 2024),
 # "20250806 Regiojet 665002" (Alex Noble), vagonWEB drawings 665-rj-1..6-a.
 #
-# Sprites: drawn from scratch with the pak128.cs-calibrated box renderer,
-# tools/railrender/rj_665.py (regenerate: python tools/railrender/rj_665.py).
-# All positions come from the vagonWEB composite drawing (10 px = 1 m).
-# Car lengths at 26.4 m = 13 cu: head sections 22.0 m -> 11, intermediate
-# 16.8 m -> 8 (11 + 8 + 8 + 8 + 8 + 11 = 54 cu); the unit is modelled on one
-# axis and every section is rendered with its front on the Simutrans anchor,
-# so the five joints (black bellows over a Jacobs bogie) close in all 8 views
-# (tools/consist_preview.py). One row per section in consist order; section 1
-# (relax end, headlights) leads, section 6 (business end, raised pantograph,
-# tail lights) trails. Passenger + door glass = lit specials; windscreen and
-# cab side windows plain. Only the complete unit is buildable.
-# Stats scaled from the Leo Express FLIRT (vehicle-rail/leo-express/480).
+# Sprites: a 3D model in the new style (January 2027). Windows, doors and lettering after
+# vagonWEB's side drawing, the nose line and the cab window measured on a broadside photograph of
+# 665.002. Six sections on Jakobs bogies (11 + 8 x 4 + 11). Only the complete unit is buildable.
+# `<livery>@2x.png` is the same sheet at double size, shown when zoomed in. Regenerate: `python
+# tools/blendrender/sheet.py regiojet/665`.
 
 vehicles:
   - id: "665-1"
@@ -208,3 +201,9 @@ liveries:
   - color: antracitovozluta
     name_en: "anthracite-yellow"
     name_cs: "antracitovo-žlutá"
+  - color: seda
+    name_en: "plain grey"
+    name_cs: "šedá"
+    # 665.002 in its first months with RegioJet, February to May 2024: the grey of CRRC with the
+    # white REGIOJET, without the yellow stripe and arc; the doors have a yellow frame only
+    # (Wikimedia Commons, "665 002" at Decin and Velky Osek).

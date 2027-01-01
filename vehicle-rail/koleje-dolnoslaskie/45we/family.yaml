@@ -1,8 +1,8 @@
 agency: KolejeDolnoslaskie
 type: "45WE"
-copyright: vojtechzicha      # original art, drawn from scratch
+copyright: vojtechzicha      # original art: a 3D model rendered by tools/blendrender
 # no image_offset: the rail default [0, 4] matches the renderer's anchors
-
+#
 # Windows light up at night only while passengers are aboard.
 windows_lit_when_loaded: true
 
@@ -35,16 +35,11 @@ display:
 # 45WE-021A / 027A / 028A 2017, 45WE-020E Wrocław 2024, 45WE Sędzisław 2023
 # (research/ops/photos/kd + Wikimedia Commons "45WE").
 #
-# Sprites: rendered from a box model with the pak128 raycaster,
-# tools/railrender/impuls.py (regenerate: python tools/railrender/impuls.py 45we).
-# Section lengths 10, 8, 8, 8, 10 carunits (end sections 21.5 m nose -> Jakobs
-# centre, middle sections 16 m; 44 cu = 90.4 m like the FLIRT 480): the whole
-# unit is one model and every row is rendered with its front on the Simutrans
-# anchor (sections start at 0, 10, 18, 26, 34 cu), so the joints meet in all
-# 8 views (checked with tools/consist_preview.py). Door, window and roof
-# positions from the vagonweb drawing (10 px = 1 m), 5 windows behind the
-# logo per the photos. Headlights on A, tail lights on E. Units couple in
-# multiple (A-...-E-A-...-E). Costs follow the Leo Express FLIRT 480.
+# Sprites: a 3D model in the new style (January 2027). One script draws the Newag Impuls of both
+# generations; measures after vagonWEB's side drawings, faces and roofs after photographs. The end
+# sections of about 21.5 m are 11 long, the middle ones of 16 m 8. `<livery>@2x.png` is the same
+# sheet at double size, shown when zoomed in. Regenerate: `python tools/blendrender/sheet.py
+# koleje-dolnoslaskie/45we`.
 
 vehicles:
   - id: "45WE-A"
@@ -70,7 +65,7 @@ vehicles:
       retire_month: 1
       waytype: track
       freight: Passagiere
-      length: 10
+      length: 11
       engine_type: electric
       power: 1000
       gear: 130
@@ -178,7 +173,7 @@ vehicles:
       retire_month: 1
       waytype: track
       freight: Passagiere
-      length: 10
+      length: 11
       engine_type: electric
       power: 1000
       gear: 130

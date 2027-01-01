@@ -1,8 +1,8 @@
 agency: KolejeDolnoslaskie
 type: "31WE"
-copyright: vojtechzicha      # original art, drawn from scratch
+copyright: vojtechzicha      # original art: a 3D model rendered by tools/blendrender
 # no image_offset: the rail default [0, 4] matches the renderer's anchors
-
+#
 # Windows light up at night only while passengers are aboard.
 windows_lit_when_loaded: true
 
@@ -25,10 +25,11 @@ display:
 # ŚLĄSK" on the left-hand side (photos 31WE-022A Jelenia Góra 2025, 31WE
 # Wrocław Aug 2025, 31WE-023 Wrocław 2020, 31WE-022D Lichkov, 31WE-021 Lichkov).
 #
-# Sprites: tools/railrender/impuls.py (python tools/railrender/impuls.py 31we),
-# the 45WE model with four sections: lengths 10, 8, 8, 10 carunits (21.5 m end
-# sections, 16 m middle sections; 36 cu = 73.1 m for 74.4 m), sections start at
-# 0, 10, 18, 26 cu. Headlights on A, tail lights on D. Units couple in multiple.
+# Sprites: a 3D model in the new style (January 2027). One script draws the Newag Impuls of both
+# generations; measures after vagonWEB's side drawings, faces and roofs after photographs. The end
+# sections of about 21.5 m are 11 long, the middle ones of 16 m 8. `<livery>@2x.png` is the same
+# sheet at double size, shown when zoomed in. Regenerate: `python tools/blendrender/sheet.py
+# koleje-dolnoslaskie/31we`.
 
 vehicles:
   - id: "31WE-A"
@@ -54,7 +55,7 @@ vehicles:
       retire_month: 1
       waytype: track
       freight: Passagiere
-      length: 10
+      length: 11
       engine_type: electric
       power: 1000
       gear: 130
@@ -136,7 +137,7 @@ vehicles:
       retire_month: 1
       waytype: track
       freight: Passagiere
-      length: 10
+      length: 11
       engine_type: electric
       power: 1000
       gear: 130
