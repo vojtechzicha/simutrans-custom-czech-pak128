@@ -2,7 +2,7 @@
 import importlib,json,os,subprocess,sys,tempfile,numpy as np
 from PIL import Image,ImageDraw,ImageFilter
 H=os.path.dirname(os.path.abspath(__file__)); B=os.path.dirname(H); sys.path[:0]=[H,B]; from solve import solve; from families import FAMILIES
-fam,mod,out=sys.argv[1:4]; M=importlib.import_module(mod); R=solve(M.O,M.GUESS,M.PH,tie=M.TIE); F,c,d=R[:3]; k,l=fam.rsplit("/",1); S=[int(x) if x.isdigit() else x for x in sys.argv[4:]] or sorted(M.PH); cuts=getattr(M,"CUTS",[FAMILIES[k]["metres"][0]]); sh=getattr(M,"SHIFT",0.)                    # CUTS = where the rows end, SHIFT = the nose lies so far before m = 0 of the readings
+fam,mod,out=sys.argv[1:4]; M=importlib.import_module(mod); R=M.cams([int(x) for x in sys.argv[4:] if x.isdigit()]) if hasattr(M,"cams") else solve(M.O,M.GUESS,M.PH,tie=M.TIE,HW=getattr(M,"HW",1.275)); F,c,d=R[:3]; k,l=fam.rsplit("/",1); S=[int(x) if x.isdigit() else x for x in sys.argv[4:]] or sorted(M.PH); cuts=getattr(M,"CUTS",[FAMILIES[k]["metres"][0]]); sh=getattr(M,"SHIFT",0.)                    # CUTS = where the rows end, SHIFT = the nose lies so far before m = 0 of the readings
 with tempfile.TemporaryDirectory() as t:
     json.dump({f"p{p}":[getattr(M,"ROW",{}).get(p,0),cuts[getattr(M,"ROW",{}).get(p,0)],[float(v)+(sh if i==0 else 0) for i,v in enumerate(c[p])],float(F[p]),*M.PH[p][:2]] for p in S},open(t+"/c.json","w"))
     r=subprocess.run(["blender","-b","-P",f"{B}/{FAMILIES[k]['script']}","--",t,"all","29","24"],env={**os.environ,"FAMILY":k,"LIVERY":l,"CAMS":t+"/c.json"},capture_output=True,text=True)

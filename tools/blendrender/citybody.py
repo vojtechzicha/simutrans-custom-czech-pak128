@@ -40,6 +40,7 @@ def sides(p,m,x,z,o,G):
     z0,z1=G.W; W,V=windows(G); cabs=[(Lf,*G.drv)] if G.drv else []
     for s,a,b,c in cabs:
         G.style=="bays" and p.put(s&rr(m,z,a-.05,b+.05,c-.05,z1+.05,.10),BLK,.42); p.glass(s&rr(m,z,a,b,c,z1,.07),False)
+    if getattr(G,"panel",None): p.put(fl&(m>G.panel)&(x>.12)&(z>.70)&(z<G.EDGE),o.get("corner_rear") or BLK,.42)      # the black corner in front of the tail
     for s,q in ((R,getattr(G,"GR",None)),(Lf,getattr(G,"VL",None))):                # measured grilles
         if q: p.seam(s&(m>q[0])&(m<q[1])&(z>q[2])&(z<q[3])&(np.mod(z,.10)<.045),.50)
     gl=getattr(G,"grilleL",None) if not getattr(G,"WR",None) else None; gl and p.seam(Lf&(x<gl[0])&(x>gl[1])&(z>gl[2])&(z<gl[3])&(np.mod(z,.10)<.045),.48)
@@ -50,7 +51,9 @@ def sides(p,m,x,z,o,G):
             z0_=up(a,b) if s is Lf or not getattr(G,"bzR",None) else max(float(np.interp(t_,*G.bzR)) for t_ in (a,b))+z0-G.BZ
             G.style=="bays" and p.put(s&rr(m,z,a-.05,b+.05,z0_-.05,z1+.05,.10),BLK,.42); p.glass(s&rr(m,z,a,b,z0_,z1,.06),True); G.hop and p.put(s&(m>a)&(m<b)&(np.abs(z-G.hop)<.014),(50,53,56))
     for s,Q in ((R,getattr(G,"SR",())),(Lf,getattr(G,"SL",()))):                 # the sliding windows along the top of a pane
-        for a,b in Q: q=s&(m>a+.03)&(m<b-.03)&(z>G.slide[0])&(z<G.slide[1]); p.put(q&((z<G.slide[0]+.03)|(z>G.slide[1]-.03)|(np.abs(m-(a+b)/2)<.02)),(34,36,39))
+        for a,b in Q:
+            if getattr(G,"bar",False): p.put(s&(m>a)&(m<b)&(np.abs(z-G.slide[0]-.05)<.05),(34,36,39)); continue      # a tilting pane: only its lower rail shows
+            q=s&(m>a+.03)&(m<b-.03)&(z>G.slide[0])&(z<G.slide[1]); p.put(q&((z<G.slide[0]+.03)|(z>G.slide[1]-.03)|(np.abs(m-(a+b)/2)<.02)),(34,36,39))
     if getattr(G,"sash",None): a,b,c,d=G.sash; p.put(Lf&rr(m,z,a-.04,b+.04,c-.04,d+.04,.06)&~rr(m,z,a,b,c,d,.05),(30,32,35)); p.put(Lf&(m<G.sash_end)&(np.abs(z-G.sash_sill)<.03),(24,25,28))
     kind,d0,d1=G.door; n_=1
     for s,D in ((R,G.DR),(Lf,G.DL)):
@@ -124,8 +127,9 @@ def tone(c):
 def convert(P,G,decals):
     """a palette of the old tables -> what the paint needs"""
     t=lambda c:None if c is None else tone(c); b=P["body"]; lo=P.get("lower",b); BZ=G.BZ; L=[]
-    if P.get("skirt"): L.append((.30+P["skirt"][0]+.10,t(P["skirt"][1])))
-    if P.get("stripe"): a,c,col=P["stripe"]; a+=.30; c+=.34; c=max(c,(L[-1][0] if L else a)+.19); L+=[(a,t(lo)),(c,t(col))] if not L or a>L[-1][0]+.05 else [(c,t(col))]
+    uw=G.kind=="uw"                                                            # the Urbanway's bands end at its dark moulding, 0.75 m up
+    if P.get("skirt"): L.append((.25+P["skirt"][0] if uw else .30+P["skirt"][0]+.10,t(P["skirt"][1])))
+    if P.get("stripe"): a,c,col=P["stripe"]; a+=.25 if uw else .30; c+=.25 if uw else .34; c=max(c,(L[-1][0] if L else a)+.19); L+=[(a,t(lo)),(c,t(col))] if not L or a>L[-1][0]+.05 else [(c,t(col))]
     for zt,col in P.get("bands") or []: L.append((zt,t(col)))
     L=sorted(L,key=lambda q:q[0])+[(9,t(lo))]; F=P.get("front") or {}; Q=P.get("rear") or {}; rf=P.get("roof",b); ds=[decals[P[k]] for k in ("decal","overlay") if P.get(k) in decals]; d=(lambda *q:[f(*q) for f in ds]) if ds else None; pole=P.get("poles") or {}
     R_=dict(S,low=L,roof=t(rf),cant=t(P.get("cant")) or t(rf),cantline=t(P.get("roofedge")),sill=t(P.get("sill")),body=t(b),nose=t(F.get("nose") or F.get("mask") or b),mask=t(F.get("mask")),chin=t(F.get("bumper") or lo),chin2=t(F.get("chin")),corner=t(F.get("corner")),band=t(F.get("band")),fstripe=t(F.get("stripe")),

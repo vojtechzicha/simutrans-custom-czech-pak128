@@ -5,12 +5,13 @@ from busface import *
 import busliv, buslogo, regliv
 from busmakes import TYPES
 from bus_data import PAL,VAR,USE,EXTRA
+from bodies import city
 def main():
     face,vs,pal=(EXTRA.get(FAM) or USE.get(f"{FAM}/{LIV}") or EXTRA[f"{FAM}/{LIV}"])[:3]; kind="".join(c for c in face if c.isalpha()); R_=[]; lens=[]
     for v in (vs if len(set(vs))>1 else vs[:1]):
-        V=dict(VAR[v]); T=dict(TYPES[face if face in TYPES else kind]); poles=V.pop("poles",None); rack=V.pop("rack",None); V["AX"]=[(m,"s" if i==0 or (i==2 and False) else "t") for i,m in enumerate(V["AX"])]; V["parts"]=list(V["parts"])+([(rack[0],rack[1],.82,rack[2],"rack")] if rack else [])
+        V=city(v,dict(VAR[v])); V.update(PARTS.get(FAM,{})); T=dict(TYPES[face if face in TYPES else kind]); poles=V.pop("poles",None); rack=V.pop("rack",None); V["AX"]=[(m,"s" if i==0 or (i==2 and False) else "t") for i,m in enumerate(V["AX"])]; V["parts"]=list(V["parts"])+([(rack[0],rack[1],.82,rack[2],"rack")] if rack else [])
         G=body({**T,**V,"kind":kind,"EL":poles is not None or T.get("EL",False),**TUNE.get(v,{})}); o=convert(PAL[pal],G,buslogo.D) if pal in PAL else {**S,**dict(body=None,nose=None,mask=None,corner=None,band=None,fstripe=None,chin2=None,pod_ac=None),**(regliv.paint_of(FAM,LIV,G) if pal=="reg" else busliv.TOWN[LIV](G))}
-        o["nose"]=o["nose"] or o["low"][-1][1]; o.update(FIX.get((pal,kind),{})); pal=="dpmb_27tr" and o.update(extra=lambda p,m,x,z,R,Lf,G=G:buslogo.black27(p,m,x,z,R,Lf,G)); R_+=rows(spec(G,o))
+        o["nose"]=o["nose"] or o["low"][-1][1]; o.update(FIX.get((pal,kind),{})); f_=PHOTO.get((pal,kind)); f_ and o.update(f_(G)); pal=="dpmb_27tr" and o.update(extra=lambda p,m,x,z,R,Lf,G=G:buslogo.black27(p,m,x,z,R,Lf,G)); R_+=rows(spec(G,o))
     go(R_)
 # corrections of single bodies and palettes after photographs
 TUNE={}
@@ -19,4 +20,23 @@ FIX={("kv_uw","uw"):dict(fstripe=[(-1.3,-.85,_KT),(-.85,-.55,_KG),(-.55,-.42,_W)
      ("kv_uw18","uw"):dict(fstripe=[(-1.3,-.35,_KG),(-.35,-.18,_W),(-.18,.60,_KB),(.60,1.3,_W)]),
      ("cheb_uw","uw"):dict(fstripe=[(-.40,-.22,tone((214,32,48))),(-.10,.35,tone((214,32,48)))]),
      ("tabor_uwc","uw"):dict(fstripe=[(-1.3,0,(24,25,27)),(0,1.3,tone((245,96,28)))])}
+# ---------------------------------------------------------------- the Urbanway's paints held against photographs (Commons): what the palettes had wrong
+_N,_R,_Y,_G,_DR=[tone(c) for c in ((32,44,84),(214,34,44),(240,160,32),(16,130,98),(168,28,40))]; _GR=tone((176,178,180))
+def _dpmp(G):                                                                 # "Iveco Urbanway 12M CNG 224, Pardubice": all white, the dark red band lies under the moulding with slanting gaps and the crest, grey girders before the tail
+    def e(p,m,x,z,R,Lf):
+        q=p.flank&(z>.49)&(z<.72)&(m>1.15); g=np.zeros_like(m,bool)
+        for a,b in ((4.05,4.30),(5.35,5.60),(5.95,6.20),(G.B-5.2,G.B-4.95),(G.B-2.35,G.B-1.15)): s=(z-.60)*.9; g=g|((m>a+s)&(m<b+s))
+        p.put(q&~g,_DR); p.put(p.flank&(np.abs(z-.475)<.018)&(m>1.15)&~g,(70,72,76)); c=p.flank&(np.hypot(m-5.78,z-.62)<.13); p.put(c,_DR); p.put(c&(np.hypot(m-5.78,z-.62)<.05),_W)
+        t_=p.flank&(z>.49)&(z<.72)&(m>G.B-2.3)&(m<G.B-1.2); p.put(t_&(np.abs(np.mod(m,.36)-.18-(z-.60)*.75)<.035)|t_&(np.abs(np.mod(m,.36)-.18+(z-.60)*.75)<.035),_GR)
+    return dict(low=[(9,_W)],chin=_W,rbump=_W,extra=e,cantline=_DR,cant=_W,fz=.66,fstripe=[(-.74,-.13,_DR),(.13,.74,_DR),(-.06,.06,_DR)])
+def _lb(G): return dict(low=[(.42,_G),(.75,_Y),(9,_W)],pods=True,podfoot=_G,chin=_Y,rbump=_Y,cantline=_G,cant=_W)      # Liberec 531, 535: the yellow pods stand on the green foot, a green line along the roof edge
+def _mlb(G):                                                                  # "Mladá Boleslav, náměstí Republiky, autobus MHD 33" and "Jičínská (02)": white gutter under the red roof, black pillars round the screen, red nose on a navy bumper
+    return dict(low=[(.75,_N),(1.0,_R),(9,_W)],cantline=_W,nose=_R,chin=_N,rbump=_N,cap=(20,22,27),pillar=(17,18,21),pod_ac=None)
+def _tabor(G): return dict(low=[(9,_W)],chin=_W,rbump=_W,fz=.66,fstripe=[(-.05,.30,(26,27,29)),(.30,.72,tone((226,70,30)))])      # "Tábor, Sídl. Nad Lužnicí, linka 10": white all over, Comett's sign on the nose
+def _kladno(G):                                                               # "Kněževes (PZ), Na Staré silnici, autobus 319" (8857): the red band right under the windows runs on over the nose along its crease, the rest is white
+    c=tone((222,32,40)); return dict(low=[(1.04,_W),(9,c)],chin=_W,rbump=_W,crescent=c,extra=lambda p,m,x,z,R,Lf:[p.put(p.flank&(np.hypot(m-a,z-.98)<.16),(150,34,40)) for a in (4.35,)])
+PHOTO={("dpmp_uw","uw"):_dpmp,("kladno_uw","uw"):_kladno,("lb_uw","uw"):_lb,("dpmlb_uw","uw"):_mlb,("tabor_uwc","uw"):_tabor,**{(k,"uw"):(lambda G:dict(pods=True)) for k in ("dpmb_uw","mdpo_uw","hb_uw","most_uw")}}
+_TOP=(.55,2.25,.62,.26,"ac"); _H12=(5.65,10.46,1.05,.42,"gas"); _D12=(11.14,11.90,.98,.20,"dark")
+PARTS={"mdpo/urbanway_12m":dict(parts=(_TOP,_H12,_D12)),"mdpo/urbanway_10_5m":dict(parts=((.45,1.55,.62,.26,"ac"),(1.65,5.9,1.05,.42,"gas"),(9.60,10.36,.98,.20,"dark"))),"dplj/urbanway_12m_cng":dict(parts=(_TOP,_H12,_D12)),
+       "mhd-tabor/urbanway_12m_cng":dict(parts=((.95,6.3,1.05,.42,"gas"),(6.45,8.9,.95,.18,"ac"),_D12))}
 if __name__=="__main__": main()

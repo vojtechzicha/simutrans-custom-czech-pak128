@@ -223,11 +223,18 @@ def ricany(G): g=(96,196,56); return P(low=[(.72,g)],chin=g,rbump=g,rear=WH,fstr
 def sokolov(G): return P(extra=lambda p,m,x,z,R,Lf:(p.put(p.flank&(z>.66)&(z<.84)&(m>1.5),t((110,180,226))),p.put(p.flank&(m>G.A0+.9)&(m<G.A0+1.3)&(z>.88)&(z<1.12),t((206,40,44)))))
 def poulicka(G): return P((214,28,34),pod=(214,28,34))
 def mhdusti(G): return P(extra=lambda p,m,x,z,R,Lf:p.put(p.flank&(np.abs(z-.62)<.05)&(m>1.4),t((206,40,44))))
-def valmez(G):                                                                # red, VALMEZ in white across the windows
+VAL=[("V",0.,0,[(0,1),(.42,0),(.84,1)]),("A",1.02,14,[(0,0),(.42,1),(.84,0)]),("A",1.02,14,[(.18,.38),(.66,.38)]),("L",2.10,0,[(.05,.72),(.05,0),(.50,0)]),("M",2.75,-24,[(0,0),(.12,.72),(.40,.28),(.68,.72),(.80,0)]),("E",3.95,0,[(.55,.95),(.05,.95),(.05,.10),(.55,.10)]),("E",3.95,0,[(.05,.52),(.48,.52)]),("Z",4.70,20,[(0,.86),(.55,.86),(0,.10),(.55,.10)])]
+def strokes(p,q,u,z,u0,z0,h,L,w,col):
+    """letters as thin lines: L = (name, place, turned by degrees, points), everything in heights h"""
+    for _,a,t_,P in L:
+        c,s=np.cos(np.radians(t_)),np.sin(np.radians(t_)); P=[(u0+h*(a+.35+(x-.35)*c-(y-.5)*s),z0+h*(.5+(x-.35)*s+(y-.5)*c)) for x,y in P]
+        for (x0,y0),(x1,y1) in zip(P[:-1],P[1:]): dx,dy=x1-x0,y1-y0; k=np.clip(((u-x0)*dx+(z-y0)*dy)/(dx*dx+dy*dy),0,1); p.put(q&(np.hypot(u-x0-k*dx,z-y0-k*dy)<w),col)
+def valmez(G):                                                                # "Vozový park MHD Valašské Meziříčí": red, VALMEZ in thin dancing letters on the glass, the town's shield before the front wheel
     def l(p,m,x,z,R,Lf):
-        w=min(6.2,G.B-3.6)
-        for s,u,a in both(R,Lf,m,G.A0+.5,G.A0+.5+w,G): letters(p,s,u,z,a,.92,1.20,"VALMEZ",W_,w/6/1.20*.86)
-    return P((214,28,34),late=l)
+        w=min(5.35,G.B-4.3)
+        for s,u,a in both(R,Lf,m,G.B*.415,G.B*.415+w,G): strokes(p,s&(z>G.BZ),u,z,a,G.BZ+.12,w/5.35,VAL,.055,W_)
+        for s,u,a in both(R,Lf,m,1.05,1.50,G): p.put(s&(z>.52)&(z<1.0)&(np.abs(u-a-.225)<.21*np.clip((z-.50)/.2,0,1))&~((np.abs(u-a-.225)<.14)&(z>.66)&(z<.93)),W_)
+    return P((214,28,34),pod=(214,28,34),late=l)
 def valassko(G):                                                              # meadows over a dark forest, yellow figures with red scarves from the folk songs, blue sky at the roof edge and round the rear
     M_,F_,B_=(78,168,60),(36,122,48),(74,156,216)
     def f(p,m,x,z,R,Lf):
