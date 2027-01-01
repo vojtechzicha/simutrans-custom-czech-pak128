@@ -65,7 +65,3 @@ def dk(c, f):
 RC_RED = (178, 30, 40)
 RC_CREAM = (234, 222, 184)
 RC_ROOF = (168, 168, 163)
-
-# marks
-PLATE_RED = (200, 34, 44)
-TEXT_GREY = (80, 84, 90)

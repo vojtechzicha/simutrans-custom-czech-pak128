@@ -1,5 +1,7 @@
 #!/usr/bin/env python3
-"""Regenerate every RegioJet rail sprite sheet from its model.
+"""OLD STYLE, only for the sheets still made this way; new trains: tools/blendrender (since 2027-01-01).
+
+Regenerate the RegioJet rail sprite sheets that still come from box models.
 
     python tools/railrender/regiojet.py                 # all families
     python tools/railrender/regiojet.py obb 386_2       # only these family dirs
@@ -35,7 +37,7 @@ COACHES = {
     "uicx": (["Bc100", "Bc300", "Bc200", "B200"], {"zluta": None}),
 }
 # model scripts of the other families; each exposes JOBS like the coach jobs below
-MODULES = ["rj_locos", "rj_pesa", "rj_665", "rj_regiopanter", "rj_628", "rj_shunters",
+MODULES = ["rj_locos", "rj_pesa", "rj_665", "rj_regiopanter", "rj_shunters",
            "rj_style"]   # last: the 2026-09-26 loco style replaces the rj_locos / rj_shunters jobs
 
 

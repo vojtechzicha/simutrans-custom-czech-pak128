@@ -9,15 +9,12 @@ have no generator of their own.
     python tools/railrender/ops.py --preview DIR   # also write 4x previews to DIR
 
 Covered here: KŽC 749 / 751 (kzc_t478.py), the ČSD green Y coaches
-(kzc_yvoz.py), Bix / RBix (kzc_bix.py), MBM rail M 131.1 and its Blm trailer
+(kzc_yvoz.py), Bix / RBix (kzc_bix.py), the Blm trailer of MBM rail
 (mbm_hurvinek.py) and MBM rail 708 (mbm_708.py). ZSSK 361.1 is TommPa9's
 Peršing repainted by tools/railpaint/ops_eso.py.
 
 The other rendered families of this set regenerate with their own model
 scripts (each has a main):
-  ops_regiosprinter.py  die-landerbahn-cz/654, azd-praha/818
-  ops_desiro.py         die-landerbahn/642 (trilex), db-regio/642
-  db612.py              db-regio/612
   er20.py               die-landerbahn/223
   ops_coaches.py        obb/ic, obb/nightjet, die-landerbahn/alexvozy
   es_coaches.py         european-sleeper/vozy
@@ -29,8 +26,7 @@ scripts (each has a main):
   obb_dosto.py, obb_cityshuttle.py, obb_cityjet.py   obb/dosto, cityshuttle, 4746
   zssk_coaches.py       zssk/vozy_z, vozy_y, wlabmee
   mav_pkp_coaches.py    mav/*, pkp-intercity/vozy, nocni
-Repaints of upstream art (RS1 650, 810 / 811 / 813 families, 830 / 851, KŽC Bmx,
-ÖBB 1116 / 1216, PKP EU44) are painted from pak128.CS sheets and are not
+Repaints of upstream art (KŽC Bmx, ÖBB 1116 / 1216, PKP EU44) are painted from pak128.CS sheets and are not
 regenerated from a model.
 """
 import os
@@ -61,7 +57,6 @@ def jobs():
         out["kzc/" + fam] = [(c, (lambda m=m: kzc_t478.rows(m)), [fam]) for c, m in livs]
     out["kzc/y_vozy"] = [("csdzelena", kzc_yvoz.rows, kzc_yvoz.LABELS)]
     out["kzc/bix"] = [("polomaceny", kzc_bix.rows, kzc_bix.LABELS)]
-    out["mbm-rail/m131_1"] = [("vinova", lambda: mbm_hurvinek.render_rows(mbm_hurvinek.M131), ["M131.1"])]
     out["mbm-rail/blm"] = [("tmavocervena", lambda: mbm_hurvinek.render_rows(mbm_hurvinek.BLM), ["Blm"])]
     out["mbm-rail/708"] = [("oranzovomodra", mbm_708.render_rows, ["708"])]
     return out

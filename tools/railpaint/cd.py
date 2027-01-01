@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
 """OLD STYLE, only for the sheets still made this way; new trains: tools/blendrender (since 2027-01-01).
 
-Regenerate every painted ČD rail sheet (the DMUs and EMUs of
+Regenerate every painted ČD rail sheet (the EMUs of
 VZ-CeskeDrahy-rail, and the Eso and Brejlovec locomotives on TommPa9's
 drawings) by running the family painters in this folder.
 
     python tools/railpaint/cd.py                   # every painted ČD family
-    python tools/railpaint/cd.py 810 471 650_2     # only these family dirs
+    python tools/railpaint/cd.py 471 650_2         # only these family dirs
     python tools/railpaint/cd.py --preview DIR     # also write previews to DIR/<painter>/
 
 Each painter runs in its own process: paint.py caches per-body shading by body
@@ -23,11 +23,6 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 # painter module -> the family dirs it writes (single-family painters take no
 # family arguments)
 PAINTERS = {
-    "cd_sukafon": ["809", "810", "811"],
-    "cd_rs1": ["840", "841", "841_2", "841_3"],
-    "cd_84x_85x": ["842", "843", "854"],
-    "cd_642": ["642"],
-    "cd_814": ["814_0", "814_2"],
     "cd_471": ["471"],
     "cd_680": ["680"],
     "cd_emu": ["440", "640", "640_1", "640_2", "650", "650_2", "690_2", "530", "550",
