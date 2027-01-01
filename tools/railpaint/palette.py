@@ -23,7 +23,7 @@ PID_DOOR = (38, 40, 41)
 PID_DGREY = (75, 77, 70)
 
 # Plzeňský kraj (IDPK) on the RegioPanter: the values measured for the Arriva 650
-# (tools/railrender/regiopanter_idpk.py), shared with the ČD 650.2
+# shared with the ČD 650.2
 IDPK_BLUE = (22, 94, 188)
 IDPK_DOOR = (246, 200, 28)
 IDPK_YELLOW = (248, 210, 34)

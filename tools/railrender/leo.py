@@ -4,7 +4,7 @@
 Regenerate the Leo Express sprite sheets that still come from box models.
 
     python tools/railrender/leo.py                 # all families
-    python tools/railrender/leo.py 480 talgo6      # only these family dirs
+    python tools/railrender/leo.py 193 talgo6      # only these family dirs
     python tools/railrender/leo.py --preview DIR   # also write 4x previews to DIR
 
 Writes vehicle-rail/leo-express/<family>/sprites/<livery>.png. Needs numpy and
@@ -26,12 +26,11 @@ from render import DIRS  # noqa: E402
 
 def jobs():
     """family dir -> list of (livery, rows-callable, preview labels)."""
-    import ric, flirt, talgo
+    import ric, talgo
     return {
         "193": [(liv, (lambda liv=liv: vectron_rows(liv)), ["193"]) for liv in ("bilooranzova", "railpool")],
         "ic": [("sedooranzova", lambda: ric.rows_for("sedooranzova", ric.KINDS), ric.KINDS)],
         "bvcmz": [("rdcmodra", lambda: ric.rows_for("rdcmodra", ["Bvcmz"]), ["Bvcmz"])],
-        "480": [(liv, (lambda liv=liv: flirt.render_unit(liv)), flirt.LABELS) for liv in flirt.LIVERIES],
         "talgo6": [("bilooranzova", talgo.render_rows, [k for k, _ in talgo.ROWS])],
     }
 

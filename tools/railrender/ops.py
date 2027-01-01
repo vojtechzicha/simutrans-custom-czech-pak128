@@ -22,8 +22,7 @@ scripts (each has a main):
   ops_vectron.py        pkp-intercity/vectron
   zssk_vectron.py       zssk/193
   pkp_locos.py          pkp-intercity/ep09, eu07
-  impuls.py, elf2.py    koleje-dolnoslaskie/*, koleje-slaskie/*
-  obb_dosto.py, obb_cityshuttle.py, obb_cityjet.py   obb/dosto, cityshuttle, 4746
+  obb_dosto.py, obb_cityshuttle.py   obb/dosto, cityshuttle
   zssk_coaches.py       zssk/vozy_z, vozy_y, wlabmee
   mav_pkp_coaches.py    mav/*, pkp-intercity/vozy, nocni
 Repaints of upstream art (KŽC Bmx, ÖBB 1116 / 1216, PKP EU44) are painted from pak128.CS sheets and are not

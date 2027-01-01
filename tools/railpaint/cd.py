@@ -1,16 +1,14 @@
 #!/usr/bin/env python3
 """OLD STYLE, only for the sheets still made this way; new trains: tools/blendrender (since 2027-01-01).
 
-Regenerate every painted ČD rail sheet (the EMUs of
-VZ-CeskeDrahy-rail, and the Eso and Brejlovec locomotives on TommPa9's
-drawings) by running the family painters in this folder.
+Regenerate the painted ČD rail sheets that are left (the Eso and Brejlovec
+locomotives on TommPa9's drawings) by running the family painters in this folder.
 
     python tools/railpaint/cd.py                   # every painted ČD family
-    python tools/railpaint/cd.py 471 650_2         # only these family dirs
+    python tools/railpaint/cd.py 362 754           # only these family dirs
     python tools/railpaint/cd.py --preview DIR     # also write previews to DIR/<painter>/
 
-Each painter runs in its own process: paint.py caches per-body shading by body
-name, so painters must not share one interpreter. Writes
+Each painter runs in its own process. Writes
 vehicle-rail/ceske-drahy/<family>/sprites/<livery>.png; a clean run leaves
 `git status` unchanged.
 """
@@ -20,17 +18,11 @@ import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 
-# painter module -> the family dirs it writes (single-family painters take no
-# family arguments)
+# painter module -> the family dirs it writes
 PAINTERS = {
-    "cd_471": ["471"],
-    "cd_680": ["680"],
-    "cd_emu": ["440", "640", "640_1", "640_2", "650", "650_2", "690_2", "530", "550",
-               "660_0", "660_1"],
     "cd_eso": ["362", "162", "163", "371"],
     "cd_brejlovec": ["754", "750_7", "750"],
 }
-SINGLE = {"cd_471", "cd_680"}
 
 
 def main():
@@ -50,7 +42,7 @@ def main():
         if not want:
             continue
         cmd = [sys.executable, os.path.join(HERE, mod + ".py")]
-        if mod not in SINGLE and args:
+        if args:
             cmd += want
         if prev:
             d = os.path.join(prev, mod)

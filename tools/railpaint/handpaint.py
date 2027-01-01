@@ -14,9 +14,7 @@ Every solid pixel of the base sheet gets
 The face tops are exact. In the pure views (ne / sw sides, nw / se ends) they
 are fixed rows; in the diagonal views each column is aligned to the pure
 view's row profile across all reference liveries and the result is forced onto
-exact 2:1 stairs, so one-row stripes stay one row in every view. (railpaint's
-body.py / warp.py maps diagonal rows through a rounded shear and is off by one
-in every other column, which breaks 1-px stripes on these small sheets.)
+exact 2:1 stairs, so one-row stripes stay one row in every view.
 
 Liveries are painted either by rules on (face, K) or by transferring the layout
 of one of his own sheets in that livery: every template colour maps to a zone
