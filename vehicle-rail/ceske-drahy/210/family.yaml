@@ -12,18 +12,12 @@
 # line, dark-blue frame, white ČD logo; modrokremova (210.021, 045) - ČD 1990s
 # dark blue with a cream stripe, cream V on the hood ends and a cream cab top;
 # cervenozluta (210.059) - the same layout in red with yellow.
-#
-# Sprites: original art, rendered from a box model with the pak128.cs-calibrated
-# renderer in the 2026-09-26 render style (tools/railrender/style.py: dark roof
-# gutters, grouped hood louvres, no 1-px lettering, quiet end rails only, polish
-# pass); regenerate with `python tools/railrender/cd_loco_centrecab.py 210`.
-# Length 7 (14.4 m at 26.4 m = 13 cu).
 
 agency: CeskeDrahy
 type: "210"
-copyright: vojtechzicha      # original art, drawn from scratch
+copyright: vojtechzicha      # original art: a 3D model rendered by tools/blendrender
 # no image_offset: the rail default [0, 4] matches the renderer's anchors
-
+#
 # Locomotive: no passengers, so the cab glass is plain and never lights up.
 windows_lit_when_loaded: false
 
@@ -32,6 +26,11 @@ display:
   agency_cs: "ČD"
   family_en: '"Jezevec"'
   family_cs: '"Jezevec"'
+
+# Sprites: a 3D model in the new style (January 2027). Every measure off the maker's type drawing
+# of the 113: 14.4 m over the buffers, bogies 6.3 m apart. `<livery>@2x.png` is the same sheet at
+# double size, shown when zoomed in. Regenerate: `python tools/blendrender/sheet.py
+# ceske-drahy/210`.
 
 vehicles:
   - id: "210"

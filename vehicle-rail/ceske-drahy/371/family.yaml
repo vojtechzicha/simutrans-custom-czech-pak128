@@ -6,25 +6,16 @@
 # Sources: research loco_census.md (zdopravy.cz "Poslední dva bastardi", Deník),
 # Commons "CZ Class 371 of ČD in Najbrt livery" (371 001, 003, 004, 015).
 #
-# Body: the Škoda 16.8 m family, but with five small square windows high on both
-# sides instead of portholes and the louvre band; two raised resistor blocks.
-#
 # Liveries:
 #   najbrt2   light blue upper body, white band over the lamps, dark blue sill and
 #             buffer beam, grey roof, white ČD logos.
 #   najbrt1_2 light grey cab ends and fronts, a dark blue wedge behind each cab,
 #             light blue between, dark grey sill.
 #   cervenozluta  red upper body, a yellow line, a cream band, red sill (371 005 "Pepin").
-#
-# Sprites: TommPa9's pak128.cs drawing CD_371_Bastard (the class's own details),
-# repainted by tools/railpaint/cd_eso.py: Najbrt 2 by rule from the photos, every other
-# livery from his own sheet in that livery, all in the shared ČD colours with a dark
-# roof gutter (variant E3, chosen by the user on 2026-10-10). Regenerate with
-# `python tools/railpaint/cd_eso.py 371`. Length 8.
 
 agency: CeskeDrahy
 type: "371"
-copyright: TommPa9      # his pak128.cs Eso / Peršing / Bastard, repainted
+copyright: vojtechzicha      # original art: a 3D model rendered by tools/blendrender
 windows_lit_when_loaded: false
 
 display:
@@ -32,6 +23,11 @@ display:
   agency_cs: "ČD"
   family_en: '"Bastard"'
   family_cs: '"Bastard"'
+
+# Sprites: a 3D model in the new style (January 2027). One script draws every Škoda of this 16.8 m
+# body; measures off a square-on photograph of RegioJet 162 114 with its lengths on the frame.
+# `<livery>@2x.png` is the same sheet at double size, shown when zoomed in. Regenerate: `python
+# tools/blendrender/sheet.py ceske-drahy/371`.
 
 vehicles:
   - id: "371"

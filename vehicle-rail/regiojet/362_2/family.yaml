@@ -10,8 +10,7 @@
 # One vehicle entry per loco, each restricted to its own livery (`liveries:`); the
 # rows are fixed indices in declaration order, so each sheet leaves the earlier
 # rows empty (csdmodrozluta 1 row, fnmzelenosediva 2, zluta 3, zlutosediva 4).
-# Only the four schemes confirmed by photos are shipped; 362.214, 215 and 216
-# (unknown schemes) and 362.218 (green, no photo) are not.
+# 362.214, 215 and 216 (unknown schemes) are not shipped.
 # - 362.212 (ex 162.112), 4/2025, csdmodrozluta: CSD "unifikace 88" blue with a
 #   broad yellow waist band wrapping round the cab fronts, cream roof, roof edge and
 #   louvre band, yellow-framed windscreens, yellow pantographs and ploughs, red
@@ -26,16 +25,10 @@
 #   upper front round the windscreens, light grey lamp band with the red number
 #   plate, dark grey lower side band, sill and buffer beams, no logos.
 # Side A (+v) carries the portholes, side B (-v) the louvre band, as on the 162.
-#
-# Sprites: TommPa9's pak128.cs Eso drawing (CD_162 details) repainted by
-# tools/railpaint/ops_eso.py, like the ČD 162 / 362 (2026-10-10): csdmodrozluta on the
-# layout of his CSD_ES_499.1, zluta with his own "|| REGIOJET" from his RJ 162 sheet,
-# the other two by rule. Regenerate with `python tools/railpaint/ops_eso.py
-# regiojet/362_2`. Length 8 like the native CD 363.
 
 agency: RegioJet
 type: "362.2"
-copyright: TommPa9      # his pak128.cs Eso, repainted
+copyright: vojtechzicha      # original art: a 3D model rendered by tools/blendrender
 windows_lit_when_loaded: false
 
 display:
@@ -43,6 +36,11 @@ display:
   agency_cs: "RegioJet"
   family_en: "Škoda 99E dual-system"
   family_cs: "Škoda 99E dvousystémová"
+
+# Sprites: a 3D model in the new style (January 2027). One script draws every Škoda of this 16.8 m
+# body; measures off a square-on photograph of RegioJet 162 114 with its lengths on the frame.
+# `<livery>@2x.png` is the same sheet at double size, shown when zoomed in. Regenerate: `python
+# tools/blendrender/sheet.py regiojet/362_2`.
 
 vehicles:
   - id: "362.212"
@@ -145,6 +143,56 @@ vehicles:
     extended:
       axles: 4
 
+  - id: "362.217"
+    display_id: "362.2"
+    role_en: "electric locomotive"
+    role_cs: "elektrická lokomotiva"
+    row: 4
+    liveries: [modrobila]
+    prev: any
+    next: any
+    fields:
+      cost: 4600000
+      payload: 0
+      speed: 140
+      weight: 86
+      runningcost: 155
+      fixed_cost: 2200
+      intro_year: 2026
+      intro_month: 10
+      waytype: track
+      engine_type: electric
+      power: 3480
+      gear: 150
+      length: 8
+    extended:
+      axles: 4
+
+  - id: "362.218"
+    display_id: "362.2"
+    role_en: "electric locomotive"
+    role_cs: "elektrická lokomotiva"
+    row: 5
+    liveries: [zelenozluta]
+    prev: any
+    next: any
+    fields:
+      cost: 4600000
+      payload: 0
+      speed: 140
+      weight: 86
+      runningcost: 155
+      fixed_cost: 2200
+      intro_year: 2026
+      intro_month: 5
+      waytype: track
+      engine_type: electric
+      power: 3480
+      gear: 150
+      length: 8
+    extended:
+      axles: 4
+
 liveries:
   - color: csdmodrozluta
     name_en: "ČSD blue-yellow"
@@ -158,3 +206,13 @@ liveries:
   - color: zlutosediva
     name_en: "yellow-grey"
     name_cs: "žluto-šedivá"
+  - color: modrobila
+    name_en: "blue-white"
+    name_cs: "modro-bílá"
+    # 362.217 as ES 499.1002: blue-violet with a white belt, a white front with a red V
+    # (zeleznicni-magazin.cz).
+  - color: zelenozluta
+    name_en: "green-yellow"
+    name_cs: "zeleno-žlutá"
+    # 362.218 since May 2026: green with a broad yellow belt, yellow windscreen frames and
+    # pantographs (zeleznicni-magazin.cz).

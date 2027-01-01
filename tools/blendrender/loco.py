@@ -57,3 +57,24 @@ def regiojet_word(p,q,u,z,u0,z0,h,c1=(196,34,40),c2=(28,64,150)):
     """|| REGIOJET, red and blue, leaning"""
     for k in (0,.42): p.put(q&(np.abs(u-u0-(k+.12)*h-.22*(z-z0))<.10*h)&(z>z0)&(z<z0+h),c1)
     e=letters(p,q,u,z,u0+1.05*h,z0,h,"REGIO",c1,.66,.22); return letters(p,q,u,z,e,z0,h,"JET",c2,.66,.22)
+def cdlogo(p,q,u,z,u0,z0,h,col):
+    """ČD in its rounded frame, h high, its left end at u0"""
+    a=(u-u0)/h; b=(z-z0)/h; fr=rr(a,b,0,1.75,0,1,.3)&~rr(a,b,.15,1.60,.15,.85,.18); C=(np.hypot(a-.55,b-.5)<.27)&~((np.hypot(a-.55,b-.5)<.13)|(a>.62)&(np.abs(b-.5)<.12)); D=(a>.85)&(a<1.38)&(b>.23)&(b<.77)&~((a>.99)&(a<1.24)&(b>.36)&(b<.64)); p.put(q&(fr|C|D),col)
+def diamond(x,z0,top,col=(150,44,40),head=(58,60,64),w=.72):
+    """a pantograph of the old kind with arms on both sides, top=None = lowered"""
+    for X in (-.55,.55):
+        for Y in (-.52,.52): insulator(x+X,Y,z0,z0+.22)
+        rod((x+X,-.60,z0+.26),(x+X,.60,z0+.26),.08,col)
+    for Y in (-.52,.52): rod((x-.6,Y,z0+.26),(x+.6,Y,z0+.26),.08,col)
+    up=top is not None; h=top if up else z0+.50; kz=z0+.30+((h-z0-.30)*.48 if up else .06); kx=1.15 if up else 1.45
+    for e in (-1,1):
+        for s in (-1,1): rod((x+e*.30,s*.42,z0+.28),(x+e*kx,s*.50,kz),.075,col); rod((x+e*kx,s*.50,kz),(x+e*.12,s*.40,h-.10),.06,col)
+        rod((x+e*kx,-.55,kz),(x+e*kx,.55,kz),.06,col); rod((x+e*kx,-.50,kz),(x+e*.12,.40,h-.10),.035,col)
+    for d in (-.17,.17):
+        q=[(x+d,y,h-z) for y,z in ((-w-.16,.24),(-w,.06),(-w+.18,0),(w-.18,0),(w,.06),(w+.16,.24))]; [rod(a,b,.07,head) for a,b in zip(q[:-1],q[1:])]
+def front_end(at,bx,e,beam,plough=YEL,width=1.38,depth=(.40,.66),z=(.62,1.235),reach=.42,tank=None,step=None,split=True,rect=True):
+    """buffer beam, buffers, hook, hoses and the split plough of an old locomotive"""
+    bx(*depth,-width,width,*z,beam,.6,.03); buffers(at(0),e,z=1.05,y=.875,rect=rect,col=(44,46,48),reach=reach); hook(at(.08),e,1.02); hoses(at(depth[0]-.06),e,ys=(.30,.46),z0=.45,z1=.95)
+    if plough is not None: [bx(depth[0]-.06,depth[0]+.22,s*.72-.50,s*.72+.50,.20,.56,plough,.5,.03) for s in (-1,1)] if split else bx(depth[0]-.06,depth[0]+.22,-1.22,1.22,.20,.56,plough,.5,.03)
+    if tank: [prim("cyl",(at(tank),s*1.0,.68),(.52,.46,.46),(96,99,100),.5,axis="y") for s in (-1,1)]
+    if step: steps(at(step),1.34,(.36,.60,.84),YEL)

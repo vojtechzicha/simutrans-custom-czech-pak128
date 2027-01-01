@@ -106,3 +106,9 @@ FAMILIES["dpp/m1"]=dict(script="metro.py",metres=(19.521,19.206,19.206,19.206,19
 V=("both",)
 for path,liv in (("ceske-drahy/193",none("vectron","vectronrsl","rslbila","vuz","vanoce")),("ceske-drahy/384",none("cd384")),("leo-express/193",none("bilooranzova","railpool")),("regiojet/193",none("zluta")),("zssk/193",none("pohyb")),
                  ("pkp-intercity/vectron",none("balticexpress","kierunekeuropa","gmpbila","cargounitkrajina","adriaticexpress"))): FAMILIES[path]=dict(script="vectron.py",metres=(18.98,),lamps=V,liveries=liv)
+for path,liv in (("ceske-drahy/162",none("najbrt2","najbrt1_2","zelenokremova")),("ceske-drahy/163",none("najbrt2","zelenozluta","najbrt1_2")),("ceske-drahy/362",none("najbrt2","najbrt1_2","modrokremova","es4991","modrozluta","runczech")),
+                 ("ceske-drahy/371",none("najbrt2","najbrt1_2","cervenozluta")),("regiojet/162",none("zluta")),("zssk/361_1",none("cervenobila","korporatni")),("zsr/362",none("modrobezova"))): FAMILIES[path]=dict(script="eso.py",metres=(16.8,),lamps=V,liveries=liv)
+FAMILIES["regiojet/362_2"]=dict(script="eso.py",metres=(16.8,)*6,lamps=V*6,liveries={l:dict(rows=(r,)) for r,l in enumerate(("csdmodrozluta","fnmzelenosediva","zluta","zlutosediva","modrobila","zelenozluta"))})       # one locomotive a row
+FAMILIES["ceske-drahy/151"]=dict(script="e4992.py",metres=(16.74,),lamps=V,liveries=none("najbrt1_2","najbrt2","csdzelenokremova","fakulta"))
+FAMILIES["ceske-drahy/242"]=dict(script="plechac.py",metres=(16.44,),lamps=V,liveries=none("cervenokremova","najbrt2","najbrt1_2"))
+for path,liv in (("ceske-drahy/111",none("najbrt2","najbrt1_2","csdzelenokremova")),("ceske-drahy/113",none("oranzovokremova","zelenokremova","csdzelenokremova")),("ceske-drahy/210",none("najbrt2","modrokremova","cervenozluta"))): FAMILIES[path]=dict(script="zehlicka.py",metres=(14.4,),lamps=V,liveries=liv)

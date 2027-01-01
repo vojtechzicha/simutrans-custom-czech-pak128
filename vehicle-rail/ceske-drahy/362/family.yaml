@@ -12,25 +12,15 @@
 # Body as 162 plus the AC main switch box on the roof.
 #
 # Liveries:
-#   najbrt2   (about 68) light blue upper body, white band over the lamps, dark blue
-#             sill and buffer beam, grey roof, white ČD logos.
-#   najbrt1_2 (about 9: 030, 042, 055, 062, 080, 087, 109, 111, 131) light grey cab
-#             ends and fronts with a light blue window band, a dark blue wedge
-#             behind each cab and light blue between, dark grey sill, light roof.
-#   modrokremova  dark blue with a cream band (TommPa9's CD 362 "Rychlé Eso" scheme,
-#             kept because savegames run it).
-# Not shipped (one-offs): 362.001 orange 1980 scheme, 362.078 ČSD retro, advertising
-# on 081 and 110.
-#
-# Sprites: TommPa9's pak128.cs drawing CD_362_Rychle_Eso (the class's own details),
-# repainted by tools/railpaint/cd_eso.py: Najbrt 2 by rule from the photos, every other
-# livery from his own sheet in that livery, all in the shared ČD colours with a dark
-# roof gutter (variant E3, chosen by the user on 2026-10-10). Regenerate with
-# `python tools/railpaint/cd_eso.py 362`. Length 8.
+# najbrt2   (about 68) light blue upper body, white band over the lamps, dark blue sill and
+#   buffer beam, grey roof, white ČD logos. najbrt1_2 (about 9: 030, 042, 055, 062, 080, 087,
+#   109, 111, 131) light grey cab ends and fronts with a light blue window band, a dark blue
+#   wedge behind each cab and light blue between, dark grey sill, light roof.
+# Not shipped: the advertising on 081, 110 and 161.
 
 agency: CeskeDrahy
 type: "362"
-copyright: TommPa9      # his pak128.cs Eso / Peršing / Bastard, repainted
+copyright: vojtechzicha      # original art: a 3D model rendered by tools/blendrender
 windows_lit_when_loaded: false
 
 display:
@@ -38,6 +28,11 @@ display:
   agency_cs: "ČD"
   family_en: '"Eso"'
   family_cs: '"Eso"'
+
+# Sprites: a 3D model in the new style (January 2027). One script draws every Škoda of this 16.8 m
+# body; measures off a square-on photograph of RegioJet 162 114 with its lengths on the frame.
+# `<livery>@2x.png` is the same sheet at double size, shown when zoomed in. Regenerate: `python
+# tools/blendrender/sheet.py ceske-drahy/362`.
 
 vehicles:
   - id: "362"
@@ -73,3 +68,17 @@ liveries:
   - color: modrokremova
     name_en: "blue-cream"
     name_cs: "modro-krémová"
+  - color: es4991
+    name_en: "ES 499.1 orange"
+    name_cs: "ES 499.1 oranžová"
+    # 362.001 as the prototype ES 499.1001 of 1980: orange, a blue and white frame round the
+    # louvres; in service in the register of atlasvozu.cz.
+  - color: modrozluta
+    name_en: "blue-yellow"
+    name_cs: "modro-žlutá"
+    # 362.078 in the blue of 1988 with the yellow belt and orange pantographs; in service in the
+    # register of atlasvozu.cz.
+  - color: runczech
+    name_en: "RunCzech"
+    name_cs: "RunCzech"
+    # 362.027 in near black and teal with white lettering (photograph of 28 February 2026).

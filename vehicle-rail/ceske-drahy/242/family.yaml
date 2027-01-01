@@ -1,13 +1,11 @@
-# ČD class 242 (Škoda 73E, ex ČSD S 499.02), "Plecháč". Practically withdrawn in
-# 2025-26; kept because savegames still run it.
+# ČD class 242 (Škoda 73E, ex ČSD S 499.02), "Plecháč". Hardly
+# used any more in 2025-26; 12 still stand as in service in the register of atlasvozu.cz.
 #
-# Sprites: TommPa9's pak128.cs drawing (CD_242_Plechac),
-# extracted from the compiled pak and shifted to source coordinates; static sheets.
 # Figures as in the upstream pak.
 
 agency: CeskeDrahy
 type: "242"
-copyright: TommPa9      # upstream art (pak128.cs / CZR)
+copyright: vojtechzicha      # original art: a 3D model rendered by tools/blendrender
 windows_lit_when_loaded: false
 
 display:
@@ -15,6 +13,10 @@ display:
   agency_cs: "ČD"
   family_en: '"Plecháč"'
   family_cs: '"Plecháč"'
+
+# Sprites: a 3D model in the new style (January 2027). Length 16.44 m; louvre, windows and wheels
+# off vagonWEB's side drawing. `<livery>@2x.png` is the same sheet at double size, shown when
+# zoomed in. Regenerate: `python tools/blendrender/sheet.py ceske-drahy/242`.
 
 vehicles:
   - id: "242"
@@ -46,3 +48,11 @@ liveries:
   - color: cervenokremova
     name_en: "red-cream"
     name_cs: "červeno-krémová"
+  - color: najbrt2
+    name_en: "Najbrt 2"
+    name_cs: "Najbrt 2"
+    # Light blue upper body, white band, dark blue sill and roof, for instance 242 238.
+  - color: najbrt1_2
+    name_en: "Najbrt 1.2"
+    name_cs: "Najbrt 1.2"
+    # Light grey cabs, dark blue behind them, light blue between, for instance 242 237.

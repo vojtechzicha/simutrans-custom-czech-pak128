@@ -12,19 +12,13 @@
 # stripe at the lamp line, dark-blue frame with the white ČD logo, yellow
 # ploughs, white handrails. najbrt1_2 (111.010, 019) - light grey body with a
 # dark-blue-over-light-blue trapezoid on each hood side, dark frame. Not
-# shipped: 111.011 ČSD historical green, 111.001 red-cream (museum).
-#
-# Sprites: original art, rendered from a box model with the pak128.cs-calibrated
-# renderer in the 2026-09-26 render style (tools/railrender/style.py: dark roof
-# gutters, grouped hood louvres, no 1-px lettering, quiet end rails only, polish
-# pass); regenerate with `python tools/railrender/cd_loco_centrecab.py 111`.
-# Length 7 (14.4 m at 26.4 m = 13 cu).
+# shipped: 111.001 red-cream (museum).
 
 agency: CeskeDrahy
 type: "111"
-copyright: vojtechzicha      # original art, drawn from scratch
+copyright: vojtechzicha      # original art: a 3D model rendered by tools/blendrender
 # no image_offset: the rail default [0, 4] matches the renderer's anchors
-
+#
 # Locomotive: no passengers, so the cab glass is plain and never lights up.
 windows_lit_when_loaded: false
 
@@ -33,6 +27,11 @@ display:
   agency_cs: "ČD"
   family_en: '"Tyristorka"'
   family_cs: '"Tyristorka"'
+
+# Sprites: a 3D model in the new style (January 2027). Every measure off the maker's type drawing
+# of the 113: 14.4 m over the buffers, bogies 6.3 m apart. `<livery>@2x.png` is the same sheet at
+# double size, shown when zoomed in. Regenerate: `python tools/blendrender/sheet.py
+# ceske-drahy/111`.
 
 vehicles:
   - id: "111"
@@ -65,3 +64,7 @@ liveries:
   - color: najbrt1_2
     name_en: "Najbrt 1.2"
     name_cs: "Najbrt 1.2"
+  - color: csdzelenokremova
+    name_en: "ČSD green"
+    name_cs: "ČSD zelená"
+    # 111 011 as E 458.1011: dark green hoods, cream cab, grey frame.

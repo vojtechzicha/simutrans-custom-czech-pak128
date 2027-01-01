@@ -1,16 +1,9 @@
-# ŽSR class 362: the Škoda 69E (ČSD ES 499.1 "Eso") dual-system locomotive in the
-# 1990s ŽSR scheme, dark blue with a beige band. Ported because the user's save runs
-# TommPa9's pak128.cs ZSR_362_Pershing; the user wants it kept as a ŽSR loco
-# (2026-10-10), not merged into the ČD 362. Figures as in the upstream pak.
-#
-# Sprites: TommPa9's ZSR_362_Pershing repainted by tools/railpaint/ops_eso.py like
-# the ČD Eso family (variant E3): his layout in the shared colours, a dark roof
-# gutter, his yellow pantographs. Regenerate with
-# `python tools/railpaint/ops_eso.py zsr/362`. Length 8 like the native.
+# ŽSR class 362: the Škoda 69E (ČSD ES 499.1 "Eso") dual-system locomotive in the 1990s ŽSR
+# scheme, dark blue with a beige band. Figures as in the upstream pak.
 
 agency: ZSR
 type: "362"
-copyright: TommPa9      # his pak128.cs ZSR 362 Peršing, repainted
+copyright: vojtechzicha      # original art: a 3D model rendered by tools/blendrender
 # Locomotive: no passengers, so the cab glass is plain and never lights up.
 windows_lit_when_loaded: false
 
@@ -19,6 +12,11 @@ display:
   agency_cs: "ŽSR"
   family_en: "Škoda 69E Peršing"
   family_cs: "Škoda 69E Peršing"
+
+# Sprites: a 3D model in the new style (January 2027). One script draws every Škoda of this 16.8 m
+# body; measures off a square-on photograph of RegioJet 162 114 with its lengths on the frame.
+# `<livery>@2x.png` is the same sheet at double size, shown when zoomed in. Regenerate: `python
+# tools/blendrender/sheet.py zsr/362`.
 
 vehicles:
   - id: "362"

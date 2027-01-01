@@ -1,13 +1,12 @@
-# ČD class 151 (Škoda 65E, ex ČSD E 499.2 rebuilt for 160 km/h), "Krysa". Withdrawn
-# from regular service 7 Mar 2025; kept because savegames still run it.
+# ČD class 151 (Škoda 65E, ex ČSD E 499.2 rebuilt for 160 km/h), "Krysa". Off the
+# regular duties since 7 March 2025; 12 of 13 still stand as in service in the register of
+# atlasvozu.cz (11 of them in Najbrt 2).
 #
-# Sprites: TommPa9's pak128.cs drawing (CD_151_Krysa_(balkan)),
-# extracted from the compiled pak and shifted to source coordinates; static sheets.
 # Figures as in the upstream pak.
 
 agency: CeskeDrahy
 type: "151"
-copyright: TommPa9      # upstream art (pak128.cs / CZR)
+copyright: vojtechzicha      # original art: a 3D model rendered by tools/blendrender
 windows_lit_when_loaded: false
 
 display:
@@ -15,6 +14,10 @@ display:
   agency_cs: "ČD"
   family_en: '"Krysa"'
   family_cs: '"Krysa"'
+
+# Sprites: a 3D model in the new style (January 2027). Length 16.74 m; louvres, windows and doors
+# solved on two side photographs of 151 023. `<livery>@2x.png` is the same sheet at double size,
+# shown when zoomed in. Regenerate: `python tools/blendrender/sheet.py ceske-drahy/151`.
 
 vehicles:
   - id: "151"
@@ -46,3 +49,15 @@ liveries:
   - color: najbrt1_2
     name_en: "Najbrt 1.2"
     name_cs: "Najbrt 1.2"
+  - color: najbrt2
+    name_en: "Najbrt 2"
+    name_cs: "Najbrt 2"
+    # Light blue, white band, dark blue sill, for instance 151 007.
+  - color: csdzelenokremova
+    name_en: "ČSD green-cream"
+    name_cs: "ČSD zeleno-krémová"
+    # 151 023 as E 499.2023.
+  - color: fakulta
+    name_en: "Faculty of Transport Pardubice"
+    name_cs: "Dopravní fakulta Pardubice"
+    # 151 006, dark blue with white and red rays from the cabs (photograph of February 2025).

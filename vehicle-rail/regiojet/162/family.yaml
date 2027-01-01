@@ -19,15 +19,11 @@
 # small logo on the right. The FNM green/grey that only 162.112 wore until 2012 is
 # not shipped (outside the 2026 scope; it returns on 362.220).
 #
-# Sprites: TommPa9's pak128.cs Eso drawing (CD_162 details) repainted in RJ yellow by
-# tools/railpaint/ops_eso.py, like the ČD 162 / 362 (2026-10-10). The big
-# "|| REGIOJET" is his own, taken pixel for pixel from his RJ 162 sheet. Regenerate
-# with `python tools/railpaint/ops_eso.py regiojet/162`. Length 8 like the native
-# CD 363 (same body family).
+# The big "|| REGIOJET" is his own, taken pixel for pixel from his RJ 162 sheet.
 
 agency: RegioJet
 type: "162"
-copyright: TommPa9      # his pak128.cs Eso and RJ 162, repainted
+copyright: vojtechzicha      # original art: a 3D model rendered by tools/blendrender
 windows_lit_when_loaded: false
 
 display:
@@ -35,6 +31,11 @@ display:
   agency_cs: "RegioJet"
   family_en: "Škoda 99E"
   family_cs: "Škoda 99E"
+
+# Sprites: a 3D model in the new style (January 2027). One script draws every Škoda of this 16.8 m
+# body; measures off a square-on photograph of RegioJet 162 114 with its lengths on the frame.
+# `<livery>@2x.png` is the same sheet at double size, shown when zoomed in. Regenerate: `python
+# tools/blendrender/sheet.py regiojet/162`.
 
 vehicles:
   - id: "162"

@@ -11,21 +11,14 @@
 # Liveries (all three carry heritage paint; the user accepted them for this
 # class): oranzovokremova - 113.001 factory orange with a cream upper cab and
 # cab roof, black frame, since its 2019 overhaul as E 426.0001; zelenokremova -
-# 113.002 and, since its 2023 rebuild, 113.003: green with a cream stripe round
-# hoods and cab, cream V on the hood ends, cream upper cab. The orange warning
-# stripes 113.002 has on its hood ends are left out (113.003 does not have them).
-#
-# Sprites: original art, rendered from a box model with the pak128.cs-calibrated
-# renderer in the 2026-09-26 render style (tools/railrender/style.py: dark roof
-# gutters, grouped hood louvres, no 1-px lettering, quiet end rails only, polish
-# pass); regenerate with `python tools/railrender/cd_loco_centrecab.py 113`.
-# Length 7 (14.4 m at 26.4 m = 13 cu).
+# 113.003 since its 2023 rebuild: green with a cream stripe round hoods and cab, cream V on
+# the hood ends, cream upper cab; csdzelenokremova - 113.002, see below.
 
 agency: CeskeDrahy
 type: "113"
-copyright: vojtechzicha      # original art, drawn from scratch
+copyright: vojtechzicha      # original art: a 3D model rendered by tools/blendrender
 # no image_offset: the rail default [0, 4] matches the renderer's anchors
-
+#
 # Locomotive: no passengers, so the cab glass is plain and never lights up.
 windows_lit_when_loaded: false
 
@@ -34,6 +27,11 @@ display:
   agency_cs: "ČD"
   family_en: '"Žehlička"'
   family_cs: '"Žehlička"'
+
+# Sprites: a 3D model in the new style (January 2027). Every measure off the maker's type drawing
+# of the 113: 14.4 m over the buffers, bogies 6.3 m apart. `<livery>@2x.png` is the same sheet at
+# double size, shown when zoomed in. Regenerate: `python tools/blendrender/sheet.py
+# ceske-drahy/113`.
 
 vehicles:
   - id: "113"
@@ -66,3 +64,8 @@ liveries:
   - color: zelenokremova
     name_en: "green-cream"
     name_cs: "zeleno-krémová"
+  - color: csdzelenokremova
+    name_en: "ČSD green"
+    name_cs: "ČSD zelená"
+    # 113 002 as E 426.0002: dark green with a cream cab and an orange warning stripe across the
+    # hood ends (Železničář 11/2023).
