@@ -98,7 +98,7 @@ def main():
     def one(t):
         n,l=t
         if A.check:
-            d=Path(A.check).resolve()/l; d.mkdir(parents=True,exist_ok=True)
+            d=Path(A.check).resolve()/n/l; d.mkdir(parents=True,exist_ok=True)
             r=subprocess.run(["blender","-b","-P",str(HERE/FAMILIES[n]["script"]),"--",str(d)],env={**os.environ,"FAMILY":n,"LIVERY":l,"CHECK":"1"},stdout=subprocess.PIPE,stderr=subprocess.STDOUT,text=True)
             if r.returncode or "Traceback" in r.stdout: sys.exit(r.stdout[-3000:])
             return print(d)

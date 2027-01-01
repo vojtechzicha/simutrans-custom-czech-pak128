@@ -58,8 +58,8 @@ locomotive types a savegame still runs.
 | ČD řada 754 ("Brejlovec") | Najbrt 2, Najbrt 1.2, Najbrt 1, červeno-žlutá, modro-krémová |
 | ČD řada 794 (CZ LOKO shunter) | Najbrt 2 |
 | ČD řada 799 ("Adéla" depot shunter) | oranžovo-modrá, Najbrt 2 |
-| ČD řada 809 ("Šukafon") | Najbrt 1, Najbrt 2, červeno-krémová, červeno-žlutá |
-| ČD řada 810 ("Šukafon") + 010 trailer | Najbrt 1, Najbrt 2, červeno-krémová; 810 also in Pardubický kraj and PID červeno-modro-bílá |
+| ČD řada 809 ("Šukafon") | Najbrt 1, Najbrt 2, červeno-krémová, červeno-žlutá, ČD 1994, ČSD krémovo-červená, oranžový polep |
+| ČD řada 810 ("Šukafon") + 010 trailer | Najbrt 1, Najbrt 2, červeno-krémová; 810 also in Pardubický kraj and PID červeno-modro-bílá, ČD 1994, ČSD krémovo-červená, červeno-žlutá, Znojmo - Retz, višňová, oranžový polep |
 | ČD řada 811 (RegioMouse) + 012 trailer | Najbrt 2, Moravskoslezský kraj |
 | ČD řada 814.0 (RegioNova) | žluto-zelená, Najbrt 2, Plzeňský kraj, Pardubický kraj, Kraj Vysočina, PID šedo-červená |
 | ČD řada 814.2 (RegioNova Trio) | žluto-zelená, Najbrt 2, PID šedo-červená |

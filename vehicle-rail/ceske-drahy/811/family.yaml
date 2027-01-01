@@ -1,6 +1,6 @@
 agency: CeskeDrahy
 type: "811"
-copyright: Sim
+copyright: vojtechzicha      # original art: a 3D model rendered by tools/blendrender
 
 # Windows light up at night only while passengers are aboard.
 windows_lit_when_loaded: true
@@ -17,6 +17,11 @@ display:
 # visible change is the flat A/C unit centred on the roof. Still in service in 2026
 # around Suchdol nad Odrou. (Not the 1997 prototype 811, nor the Slovak 811
 # "mandarinka" with its new cab.) Standing capacity is unpublished; 40 as on the 810.
+#
+# Sprites: a 3D model in the new style (January 2027). One body for all cars of the M 152.0
+# family, measured on photographs (1 px). `length: 7` is the model's own size (13.97 m).
+# `<livery>@2x.png` is the same sheet at double size, shown when zoomed in. Regenerate: `python
+# tools/blendrender/sheet.py ceske-drahy/811`.
 
 vehicles:
   - id: "811"
@@ -77,9 +82,6 @@ vehicles:
     extended:
       axles: 2
 
-# Sprites: the Sim pak128.CS 810 body repainted from photos (811 476, 811 444,
-# 811 173), plus the roof A/C unit; row 1 the Sim Btax (010) body in the same
-# scheme for the 012 (tools/railpaint/cd_sukafon.py).
 liveries:
   - color: najbrt2
     name_en: "Najbrt 2, Moravskoslezský kraj"

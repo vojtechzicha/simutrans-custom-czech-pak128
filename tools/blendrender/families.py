@@ -20,3 +20,16 @@ for path,liv in {"ceske-drahy/840":none("najbrt1","libereckykraj"),
                  "agilis/650":none("agilis"),
                  "die-landerbahn/650":none("vogtlandbahn","oberpfalzbahn","egronet","trilex")}.items():
     FAMILIES[path]=dict(script="rs1.py",metres=(25.5,),lamps=("both",),liveries=liv)
+# ČSD M 152.0: 810, 809, their trailers and the rebuilt 811 and 816, 13.97 m
+CAR=lambda *n:{k:dict(rows=(0,)) for k in n}                       # liveries the trailer never had
+for path,rows,liv in (("ceske-drahy/809",1,none("najbrt1","najbrt2","cervenokremova","cervenozluta","ods","polomaceny","oranzovakampan")),
+                      ("ceske-drahy/810",2,{**none("najbrt1","najbrt2","cervenokremova","ods","polomaceny"),**CAR("pardubickykraj","pidcervenomodrobila","cervenozluta","znojmoretz","visnova","oranzovakampan")}),
+                      ("ceske-drahy/811",2,none("najbrt2")),
+                      ("gw-train-regio/810",2,{**none("oranzovozelena"),**CAR("zlutocerna","blonski")}),
+                      ("kzc/809",1,none("najbrt1")),
+                      ("kzc/810",2,{**none("polomaceny"),**CAR("polomacenysedy","polomacenyzlutypruh")}),
+                      ("azd-praha/810",2,none("modrozluta")),
+                      ("gepard-express/810",1,none("polomacenygepard")),
+                      ("railway-capital/810",1,none("polomacenyrc")),
+                      ("railway-capital/811",2,none("oranzova","blonski"))):
+    FAMILIES[path]=dict(script="m152.py",metres=(13.97,)*rows,lamps=("both",)*rows,liveries=liv)

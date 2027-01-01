@@ -1,6 +1,6 @@
 agency: GWTrainRegio
 type: "810"
-copyright: Sim
+copyright: vojtechzicha      # original art: a 3D model rendered by tools/blendrender
 
 # Windows light up at night only while passengers are aboard.
 windows_lit_when_loaded: true
@@ -20,16 +20,16 @@ display:
 # 13.97 m, 20 t, 155 kW, 80 km/h. Single railcars that also run 2-3 coupled,
 # 810s and 816s mixed; GWTR has no 010 trailers.
 #
-# Sprites: zone-map repaints of the ČD 810 sheet (Sim's pak128.CS art), the
-# 816 with its roof AC box; written by tools/railrender/gwtr_m152.py
-# (regenerate with `python tools/railrender/gwtr.py 810`). Row 0 = 810,
-# row 1 = 816.
-#
 # Liveries:
 #   oranzovozelena  GWTR orange with dark-green cab ends and lime stripes
 #                   (810 492, 536, 543, 623; all four 816s).
 #   zlutocerna      the earlier GW yellow with black details, 810 602 only
 #                   (since 2012).
+#
+# Sprites: a 3D model in the new style (January 2027). One body for all cars of the M 152.0
+# family, measured on photographs (1 px). `length: 7` is the model's own size (13.97 m).
+# `<livery>@2x.png` is the same sheet at double size, shown when zoomed in. Regenerate: `python
+# tools/blendrender/sheet.py gw-train-regio/810`.
 
 vehicles:
   - id: "810"
@@ -96,3 +96,8 @@ liveries:
   - color: zlutocerna
     name_en: "yellow-black"
     name_cs: "žluto-černá"
+  - color: blonski
+    name_en: "Blonski"
+    name_cs: "Blonski"
+    # 810 499 and 543 as they came from Slovakia: crimson round the windows, white below, grey
+    # foot

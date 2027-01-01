@@ -71,7 +71,7 @@ sc.render.engine="CYCLES"; p=bpy.context.preferences.addons["cycles"].preference
 for d in p.devices: d.use=d.type=="METAL"
 sc.cycles.device="GPU"; sc.cycles.samples=SAMPLES; sc.cycles.use_denoising=False; sc.cycles.max_bounces=3
 sc.render.resolution_x=sc.render.resolution_y=RES; sc.render.film_transparent=True; sc.view_settings.view_transform="Raw" if MASK else "Standard"
-sc.render.image_settings.file_format="PNG"; sc.render.image_settings.color_mode="RGBA"; sc.render.image_settings.color_depth="16"
+sc.render.image_settings.file_format="PNG"; sc.render.image_settings.color_mode="RGBA"; sc.render.image_settings.color_depth="16"; sc.render.image_settings.compression=0; sc.render.use_persistent_data=True
 
 STEP=[(-4,-2),(0,-2.828),(4,-2),(5.657,0),(4,2),(0,2.828),(-4,2),(-5.657,0)]
 def clear():
@@ -89,7 +89,7 @@ def run(cars,check=None):
         return
     for n,(make,metres,turned) in enumerate(cars,1):
         if ROWS and n-1 not in ROWS: continue
-        clear(); make(); F=squeeze(metres)
+        clear(); make(); F=squeeze(metres); n_=min(RES,int((metres+9)*SS/2)*2); sc.render.resolution_x=sc.render.resolution_y=n_; cam.ortho_scale=n_/SS      # a short car needs a smaller picture
         for c in COLS:
             dx,dy=STEP[c]; an=math.atan2(-2*dy,dx)+(math.pi if turned else 0)
             root.rotation_euler=(0,0,an); root.scale=(F,1,1); root.location=(-math.cos(an)*F*metres/2,-math.sin(an)*F*metres/2,0)   # the car's middle at the picture's middle

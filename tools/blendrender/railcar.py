@@ -104,7 +104,7 @@ def axle(X,d=.84,box=True):
 def buffers(x,e,z=1.05,y=.875,rect=False,col=(58,56,54),reach=.6):
     """the two buffers of an end, heads at x (outermost), e = +1 front / -1 rear"""
     for s in (-1,1):
-        prim("cyl",(x-e*reach/2,s*y,z),(reach,.20,.20),(70,67,63),.6,axis="x"); prim("box",(x-e*reach*.85,s*y,z),(.10,.34,.34),(64,61,58),.7)
+        prim("cyl",(x-e*(reach/2+.03),s*y,z),(reach-.06,.20,.20),(70,67,63),.6,axis="x"); prim("box",(x-e*reach*.85,s*y,z),(.10,.34,.34),(64,61,58),.7)
         if rect: prim("box",(x-e*.03,s*y,z),(.06,.62,.34),col,.55,bev=.02)
         else: prim("cyl",(x-e*.03,s*y,z),(.06,.45,.45),col,.5,axis="x")
 def hook(x,e,z=1.02):

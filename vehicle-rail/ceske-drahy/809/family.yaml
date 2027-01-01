@@ -1,6 +1,6 @@
 agency: CeskeDrahy
 type: "809"
-copyright: Sim
+copyright: vojtechzicha      # original art: a 3D model rendered by tools/blendrender
 
 # Windows light up at night only while passengers are aboard.
 windows_lit_when_loaded: true
@@ -12,8 +12,13 @@ display:
   family_cs: '"Šukafon"'
 
 # Single railcar: 28 class 810s converted 1994-96 for driver-only operation
-# (ticket sales by the driver). Interior changes only, so body and livery zones
-# are the 810's. Source: pak128cs rail-psg mail/810/809.dat (CD_809).
+# (ticket sales by the driver). Interior changes only, so body and liveries
+# are the 810's.
+#
+# Sprites: a 3D model in the new style (January 2027). One body for all cars of the M 152.0
+# family, measured on photographs (1 px). `length: 7` is the model's own size (13.97 m).
+# `<livery>@2x.png` is the same sheet at double size, shown when zoomed in. Regenerate: `python
+# tools/blendrender/sheet.py ceske-drahy/809`.
 
 vehicles:
   - id: "809"
@@ -41,8 +46,6 @@ vehicles:
     extended:
       axles: 2
 
-# Sprites: the Sim pak128.CS 810 body repainted from photos (same art as the 810
-# railcar in each livery; tools/railpaint/cd_sukafon.py).
 liveries:
   - color: najbrt1
     name_en: "Najbrt 1"
@@ -65,3 +68,16 @@ liveries:
     # ČSD "unifik 88": red body with a golden-yellow band below the windows that
     # crosses the doors and runs round the fronts; only 809 281 (repainted 2006,
     # still in service 2025/26)
+  - color: ods
+    name_en: "ČD 1994, blue-yellow-grey"
+    name_cs: "ČD 1994, modro-žluto-šedá"
+    # about 150 cars from 1994: pale grey, a dark blue trapezium round the windows and blue foot,
+    # yellow faces
+  - color: polomaceny
+    name_en: "ČSD cream-red"
+    name_cs: "ČSD krémovo-červená"
+    # the delivery scheme: cream down to the waist, red below, dark grey roof
+  - color: oranzovakampan
+    name_en: "orange campaign wrap"
+    name_cs: "oranžový reklamní polep"
+    # 2009, 26 cars for a few weeks: orange with yellow flowers, red plough

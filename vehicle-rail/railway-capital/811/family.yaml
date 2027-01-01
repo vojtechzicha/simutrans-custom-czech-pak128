@@ -1,6 +1,6 @@
 agency: RailwayCapital
 type: "811"
-copyright: Sim
+copyright: vojtechzicha      # original art: a 3D model rendered by tools/blendrender
 
 # Windows light up at night only while passengers are aboard.
 windows_lit_when_loaded: true
@@ -36,11 +36,10 @@ display:
 #             the 811.020 set (Litvínov). No R/C logo.
 # The red-white-blue tricolour 811.021 wore in 2020-24 is not current.
 #
-# Sprites: the Sim pak128.CS 810 / Btax 780 bodies (same silhouettes as the
-# upstream 811_ZSR / 811_blonski / 011 sheets, which are recolours of them),
-# repainted zone by zone; the 811 fronts get paired headlamps (tail lamp +
-# unlit lamp at the rear end), with the ČD 810 zone-map painter (one-off
-# painter script, not in the repo). Row 0 = 811, row 1 = trailer. Length 7.
+# Sprites: a 3D model in the new style (January 2027). One body for all cars of the M 152.0
+# family, measured on photographs (1 px). `length: 7` is the model's own size (13.97 m).
+# `<livery>@2x.png` is the same sheet at double size, shown when zoomed in. Regenerate: `python
+# tools/blendrender/sheet.py railway-capital/811`.
 
 vehicles:
   - id: "811"

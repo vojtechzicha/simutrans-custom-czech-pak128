@@ -1,6 +1,6 @@
 agency: RailwayCapital
 type: "810"
-copyright: Sim
+copyright: vojtechzicha      # original art: a 3D model rendered by tools/blendrender
 
 # Windows light up at night only while passengers are aboard.
 windows_lit_when_loaded: true
@@ -29,9 +29,10 @@ display:
 # photo of them in RCAS service (or of their paint) was found, and every
 # photographed 2022-2025 RCAS 810 train ran solo, so no trailer is shipped.
 #
-# Sprite: the Sim pak128.CS 810 body (rail-psg mail/810) repainted zone by
-# zone with the ČD 810 zone-map painter (one-off painter script, not in the
-# repo). Length 7 like the ČD 810 family.
+# Sprites: a 3D model in the new style (January 2027). One body for all cars of the M 152.0
+# family, measured on photographs (1 px). `length: 7` is the model's own size (13.97 m).
+# `<livery>@2x.png` is the same sheet at double size, shown when zoomed in. Regenerate: `python
+# tools/blendrender/sheet.py railway-capital/810`.
 
 vehicles:
   - id: "810"

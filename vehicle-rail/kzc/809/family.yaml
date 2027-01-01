@@ -1,6 +1,6 @@
 agency: KZC
 type: "809"
-copyright: Sim
+copyright: vojtechzicha      # original art: a 3D model rendered by tools/blendrender
 
 # Windows light up at night only while passengers are aboard.
 windows_lit_when_loaded: true
@@ -22,9 +22,10 @@ display:
 # body; the drawing shows no ČD (or KŽC) logos, only the red number plate
 # mid-side. No photo of it in KŽC service was found.
 #
-# Sprite: the ČD 809/810 Najbrt 1 art (Sim pak128.CS 810 body, zone-map
-# repaint) without the ČD logos; made with the ČD 810 zone-map painter
-# (one-off painter script, not in the repo).
+# Sprites: a 3D model in the new style (January 2027). One body for all cars of the M 152.0
+# family, measured on photographs (1 px). `length: 7` is the model's own size (13.97 m).
+# `<livery>@2x.png` is the same sheet at double size, shown when zoomed in. Regenerate: `python
+# tools/blendrender/sheet.py kzc/809`.
 
 vehicles:
   - id: "809"

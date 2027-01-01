@@ -1,6 +1,6 @@
 agency: KZC
 type: "810"
-copyright: Sim
+copyright: vojtechzicha      # original art: a 3D model rendered by tools/blendrender
 
 # Windows light up at night only while passengers are aboard.
 windows_lit_when_loaded: true
@@ -46,11 +46,10 @@ display:
 # Every variant: yellow lower edge of the buffer beam, gold KŽC winged emblem
 # centred on the fronts, gold M 152 number at lower left.
 #
-# Sprites: the Sim pak128.CS 810 / Btax 780 bodies (rail-psg mail/810),
-# repainted zone by zone with the ČD zone-map painter (one-off painter
-# script, not in the repo).
-# Row 0 = 810, row 1 = 010 (only in the `polomaceny` sheet). Length 7 like
-# the ČD 810 family.
+# Sprites: a 3D model in the new style (January 2027). One body for all cars of the M 152.0
+# family, measured on photographs (1 px). `length: 7` is the model's own size (13.97 m).
+# `<livery>@2x.png` is the same sheet at double size, shown when zoomed in. Regenerate: `python
+# tools/blendrender/sheet.py kzc/810`.
 
 vehicles:
   - id: "810"
