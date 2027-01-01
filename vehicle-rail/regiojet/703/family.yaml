@@ -1,6 +1,7 @@
 agency: RegioJet
 type: "703"
 copyright: vojtechzicha      # original art: a 3D model rendered by tools/blendrender
+centred: true                # every vehicle is drawn in the middle of its cell, build.py puts it in its place
 # no image_offset: the rail default [0, 4] matches the renderer's anchors
 #
 # Locomotive: no passengers, so the cab glass is plain and never lights up.
@@ -56,7 +57,7 @@ vehicles:
       power: 169
       smoke: Diesel
       gear: 170
-      length: 4
+      length: 5
     extended:
       axles: 2
 

@@ -154,7 +154,7 @@ def trap(x0,x1,w,z0,z1,col,cx=.25,cy=.3,top=None,low=None):
     zs=z0+.45*(z1-z0) if low is None else low; a=[(x,y) for x,y in ((x0,-w),(x1,-w),(x1,w),(x0,w))]; b=[(x0+cx,-w+cy),(x1-cx,-w+cy),(x1-cx,w-cy),(x0+cx,w-cy)]; S=[(i,(i+1)%4,4+(i+1)%4,4+i) for i in range(4)]
     quads([(x,y,z0) for x,y in a]+[(x,y,zs) for x,y in a],S,col); quads([(x,y,zs) for x,y in a]+[(x,y,z1) for x,y in b],S,tuple(min(255,int(c*1.12)) for c in col)); quads([(x,y,z1) for x,y in b],[(0,1,2,3)],top or col,.5)
 def insulator(x,y,z0,z1,col=(104,58,44),d=.17): prim("cyl",(x,y,(z0+z1)/2),(d,d,z1-z0),col,.35)
-WIRE=6.95                                                           # height of the contact strip of a raised pantograph: it touches the wire of pak128.cs in the game
+WIRE=5.21                                                           # height of the contact strip of a raised pantograph: it touches the wire of pak128.cs in the game
 def pantograph(x,e,z0,top=WIRE,col=(92,96,102),head=(58,60,64),w=.80,reach=1.75,upper=None):
     """a single arm pantograph on the roof z0, its foot at x, the knee towards e (+1 front, -1 rear); top=None = lowered"""
     for X in (-.45,.45):

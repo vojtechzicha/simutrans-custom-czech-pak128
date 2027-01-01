@@ -1,6 +1,7 @@
 agency: DieLanderbahn
 type: "642"
 copyright: vojtechzicha      # original art: a 3D model rendered by tools/blendrender
+centred: true                # every vehicle is drawn in the middle of its cell, build.py puts it in its place
 
 # Windows light up at night only while passengers are aboard.
 windows_lit_when_loaded: true
@@ -65,7 +66,7 @@ vehicles:
       retire_month: 12
       waytype: track
       freight: Passagiere
-      length: 10
+      length: 14
       engine_type: diesel
       power: 275
       smoke: Diesel_small
@@ -96,7 +97,7 @@ vehicles:
       retire_month: 12
       waytype: track
       freight: Passagiere
-      length: 10
+      length: 14
       engine_type: diesel
       power: 275
       smoke: Diesel_small

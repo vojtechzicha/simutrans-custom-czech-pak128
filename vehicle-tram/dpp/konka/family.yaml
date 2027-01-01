@@ -1,6 +1,7 @@
 agency: DPPraha
 type: "Konka"
 copyright: vojtechzicha      # original art: a 3D model rendered by tools/blendrender
+centred: true                # every vehicle is drawn in the middle of its cell, build.py puts it in its place
 
 display:
   agency_en: "DPP"
@@ -39,7 +40,7 @@ vehicles:
       retire_month: 1
       waytype: schiene_tram
       freight: None
-      length: 1
+      length: 2
       engine_type: bio
       power: 1
       gear: 250
@@ -65,7 +66,7 @@ vehicles:
       retire_month: 1
       waytype: schiene_tram
       freight: None
-      length: 1
+      length: 2
       engine_type: bio
       power: 2
       gear: 500
@@ -91,7 +92,7 @@ vehicles:
       retire_month: 1
       waytype: schiene_tram
       freight: None
-      length: 2
+      length: 3
       engine_type: bio
       power: 4
       gear: 1000
@@ -118,7 +119,7 @@ vehicles:
       retire_month: 1
       waytype: schiene_tram
       freight: Passagiere
-      length: 3
+      length: 4
 
   - id: "Ringhoffer1876"
     role_en: "horse tram car (Ringhoffer 1876)"
@@ -142,7 +143,7 @@ vehicles:
       retire_month: 1
       waytype: schiene_tram
       freight: Passagiere
-      length: 3
+      length: 4
 
   - id: "Ringhoffer1885"
     role_en: "horse tram car (Ringhoffer 1885)"
@@ -166,7 +167,7 @@ vehicles:
       retire_month: 1
       waytype: schiene_tram
       freight: Passagiere
-      length: 3
+      length: 4
 
 liveries:
   - color: historicka

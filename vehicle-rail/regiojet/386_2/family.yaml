@@ -15,6 +15,7 @@
 agency: RegioJet
 type: "386.2"
 copyright: vojtechzicha      # original art: a 3D model rendered by tools/blendrender
+centred: true                # every vehicle is drawn in the middle of its cell, build.py puts it in its place
 # Locomotive: no passengers, cab glass in plain colours, never lit.
 windows_lit_when_loaded: false
 
@@ -25,7 +26,7 @@ display:
   family_cs: "Bombardier TRAXX F140 MS2e"
 
 # Sprites: a 3D model in the new style (January 2027). Every measure of the TRAXX off a nearly
-# square-on side photograph of 386 202; length 18.9 m = 9 (was 10 with the old sheets).
+# square-on side photograph of 386 202; length 18.9 m.
 # `<livery>@2x.png` is the same sheet at double size, shown when zoomed in. Regenerate: `python
 # tools/blendrender/sheet.py regiojet/386_2`.
 
@@ -49,7 +50,7 @@ vehicles:
       engine_type: electric
       power: 5600
       gear: 160
-      length: 9
+      length: 12
     extended:
       axles: 4
 

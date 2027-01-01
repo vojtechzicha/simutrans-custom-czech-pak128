@@ -3,6 +3,7 @@ type: "03T"
 # Windows light up at night only while passengers are aboard.
 windows_lit_when_loaded: true
 copyright: vojtechzicha      # original art: a 3D model rendered by tools/blendrender
+centred: true                # every vehicle is drawn in the middle of its cell, build.py puts it in its place
 
 display:
   agency_en: "DPMB"
@@ -54,7 +55,7 @@ vehicles:
       retire_month: 12
       waytype: schiene_tram
       freight: Passagiere
-      length: 3
+      length: 5
       engine_type: electric
       power: 180
 
@@ -80,7 +81,7 @@ vehicles:
       retire_month: 12
       waytype: schiene_tram
       freight: Passagiere
-      length: 4
+      length: 5
 
   - id: "03T_3"
     display_id: "03T"
@@ -104,7 +105,7 @@ vehicles:
       retire_month: 12
       waytype: schiene_tram
       freight: Passagiere
-      length: 3
+      length: 4
       engine_type: electric
       power: 180
 

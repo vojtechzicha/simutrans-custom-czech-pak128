@@ -1,6 +1,7 @@
 agency: MBMRail
 type: "708"
 copyright: vojtechzicha      # original art: a 3D model rendered by tools/blendrender
+centred: true                # every vehicle is drawn in the middle of its cell, build.py puts it in its place
 # a locomotive carries no passengers: plain cab glass, no lit windows
 windows_lit_when_loaded: false
 
@@ -51,7 +52,7 @@ vehicles:
       power: 300
       smoke: Diesel_black
       gear: 130
-      length: 5
+      length: 6
     extended:
       axles: 2
 

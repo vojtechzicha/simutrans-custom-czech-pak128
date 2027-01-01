@@ -1,6 +1,7 @@
 agency: RegioJet
 type: "654"
 copyright: vojtechzicha      # original art: a 3D model rendered by tools/blendrender
+centred: true                # every vehicle is drawn in the middle of its cell, build.py puts it in its place
 # no image_offset for rail: the default [0, 4] matches the renderer's anchors
 #
 # Windows light up at night only while passengers are aboard.
@@ -68,7 +69,7 @@ vehicles:
       intro_month: 12
       waytype: track
       freight: Passagiere
-      length: 13
+      length: 17
       engine_type: electric
       power: 1600
       gear: 130
@@ -94,7 +95,7 @@ vehicles:
       intro_month: 12
       waytype: track
       freight: Passagiere
-      length: 13
+      length: 17
     extended:
       axles: 4
 

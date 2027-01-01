@@ -27,6 +27,7 @@
 agency: CeskeDrahy
 type: "754"
 copyright: vojtechzicha      # original art: a 3D model rendered by tools/blendrender
+centred: true                # every vehicle is drawn in the middle of its cell, build.py puts it in its place
 windows_lit_when_loaded: false
 
 display:
@@ -60,7 +61,7 @@ vehicles:
       power: 1460
       smoke: Diesel
       gear: 180
-      length: 8
+      length: 11
     extended:
       axles: 4
 

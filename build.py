@@ -62,6 +62,8 @@ BUILD = ROOT / "build"
 DIST = ROOT / "dist"
 
 DIRECTIONS = ["w", "nw", "n", "ne", "e", "se", "s", "sw"]
+# pixels of one carunit of travel in each of these directions
+CARUNIT_STEP = [(-4, -2), (0, -2 * 2**.5), (4, -2), (4 * 2**.5, 0), (4, 2), (0, 2 * 2**.5), (-4, 2), (-4 * 2**.5, 0)]
 
 
 def load_dotenv(path: Path) -> None:
@@ -182,6 +184,16 @@ def emit_dat(family: dict, livery: dict, siblings: dict | None = None) -> str:
     # Pixel offset makeobj applies to every image. The historical [0, 4] suits the
     # rail sources; road sprites drawn to the pak128.cs lane convention need [0, 0].
     x_off, y_off = family.get("image_offset", [0, 4])
+    # centred: the 3D models of tools/blendrender are drawn in the middle of their
+    # cells, or vehicles longer than half a tile would not fit; the picture moves back
+    # by the pixels of sheet.py's middle(). Keep the two in step.
+    def offset(vehicle: dict, direction: int) -> str:
+        dx = dy = 0
+        if family.get("centred"):
+            length = int({**vehicle["fields"], **livery.get("fields", {})}["length"])
+            sx, sy = CARUNIT_STEP[direction]
+            dx, dy = round((4 - length / 2) * sx), round((4 - length / 2) * sy)
+        return f"{x_off + dx},{y_off + dy}"
 
     for v in vehicles:
         obj_name = f"{bn}-{slug(v['id'])}"
@@ -208,17 +220,17 @@ def emit_dat(family: dict, livery: dict, siblings: dict | None = None) -> str:
         empty_bn = f"{bn}{UNLIT_SUFFIX}" if lit_when_loaded else bn
         for col, d in enumerate(DIRECTIONS):
             src_col = (col + 4) % 8 if reverse else col
-            lines.append(f"emptyimage[{d}]={empty_bn}.{v['row']}.{src_col},{x_off},{y_off}")
+            lines.append(f"emptyimage[{d}]={empty_bn}.{v['row']}.{src_col},{offset(v, col)}")
         if lit_when_loaded:
             for col, d in enumerate(DIRECTIONS):
                 src_col = (col + 4) % 8 if reverse else col
-                lines.append(f"freightimage[{d}]={bn}.{v['row']}.{src_col},{x_off},{y_off}")
+                lines.append(f"freightimage[{d}]={bn}.{v['row']}.{src_col},{offset(v, col)}")
         elif v.get("loaded_row") is not None:
             # a separately drawn loaded image (e.g. passengers at the windows of an
             # upstream port) on its own sheet row
             for col, d in enumerate(DIRECTIONS):
                 src_col = (col + 4) % 8 if reverse else col
-                lines.append(f"freightimage[{d}]={bn}.{v['loaded_row']}.{src_col},{x_off},{y_off}")
+                lines.append(f"freightimage[{d}]={bn}.{v['loaded_row']}.{src_col},{offset(v, col)}")
         lines.append("")
         can_head = v.get("head", True)
         can_tail = v.get("tail", True)

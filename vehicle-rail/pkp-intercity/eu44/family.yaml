@@ -1,6 +1,7 @@
 agency: PKPIntercity
 type: "EU44"
 copyright: vojtechzicha      # original art: a 3D model rendered by tools/blendrender
+centred: true                # every vehicle is drawn in the middle of its cell, build.py puts it in its place
 # Locomotive: no passengers, so the cab glass is plain and never lights up.
 windows_lit_when_loaded: false
 
@@ -15,7 +16,6 @@ display:
 # 010) work the border legs Chałupki / Zebrzydowice - Petrovice u K. -
 # Dětmarovice - Bohumín: EC Silesia, IC Polonia, Sobieski, Porta Moravica,
 # Olza, Danubius. 19.58 m over buffers, Bo'Bo', 86-87 t, 6.4 MW, 230 km/h.
-# Drawn at length 10 like the ÖBB 1216 (same body).
 #
 # Liveries (photos EU44-010 Kraków Główny, EU44-003 Berlin Hbf 2024, EU44-002
 # at Dětmarovice 24 Jul 2026 = in CZ):
@@ -55,7 +55,7 @@ vehicles:
       engine_type: electric
       power: 6400
       gear: 160
-      length: 10
+      length: 13
     extended:
       axles: 4
 

@@ -4,6 +4,7 @@
 agency: ZSR
 type: "362"
 copyright: vojtechzicha      # original art: a 3D model rendered by tools/blendrender
+centred: true                # every vehicle is drawn in the middle of its cell, build.py puts it in its place
 # Locomotive: no passengers, so the cab glass is plain and never lights up.
 windows_lit_when_loaded: false
 
@@ -40,7 +41,7 @@ vehicles:
       engine_type: electric
       power: 3480
       gear: 133
-      length: 8
+      length: 11
     extended:
       axles: 4
 

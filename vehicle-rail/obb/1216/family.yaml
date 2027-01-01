@@ -1,6 +1,7 @@
 agency: OBB
 type: "1216"
 copyright: vojtechzicha      # original art: a 3D model rendered by tools/blendrender
+centred: true                # every vehicle is drawn in the middle of its cell, build.py puts it in its place
 # Locomotive: no passengers, so the cab glass is plain and never lights up.
 windows_lit_when_loaded: false
 
@@ -56,7 +57,7 @@ vehicles:
       engine_type: electric
       power: 6400
       gear: 160
-      length: 10
+      length: 13
     extended:
       axles: 4
 
@@ -83,7 +84,7 @@ vehicles:
       engine_type: electric
       power: 6400
       gear: 160
-      length: 10
+      length: 13
     extended:
       axles: 4
 

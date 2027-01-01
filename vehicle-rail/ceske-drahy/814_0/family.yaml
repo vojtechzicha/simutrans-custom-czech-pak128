@@ -1,6 +1,7 @@
 agency: CeskeDrahy
 type: "814.0"
 copyright: vojtechzicha      # original art: a 3D model rendered by tools/blendrender
+centred: true                # every vehicle is drawn in the middle of its cell, build.py puts it in its place
 
 # Windows light up at night only while passengers are aboard.
 windows_lit_when_loaded: true
@@ -22,10 +23,8 @@ display:
 #   [914 + 814.0]                   cab car leads (rows 0 + 1)
 #   [814.0-reverse + 914-reverse]   motor car leads (rows 2 + 3)
 #
-# Rows 1 and 3 are rows 2 and 0 turned round (the Sim drawings of a rear car
-# are the front car with the direction columns shifted by 4, moved one carunit
-# forward and with the lamps swapped, so the lit headlights stay at the leading
-# end). Constraints reject single cars and cross-mixed orientations. The two
+# Rows 1 and 3 are rows 2 and 0 turned round, with the lamps swapped, so the lit
+# headlights stay at the leading end. Constraints reject single cars and cross-mixed orientations. The two
 # cars of one set wear the same livery; whole sets run in multiple, in either
 # orientation and any livery (the lead car of a set takes the rear car of the
 # set ahead, the rear car the lead car of the set behind). A set also runs in
@@ -63,7 +62,7 @@ vehicles:
       retire_month: 5
       waytype: track
       freight: Passagiere
-      length: 7
+      length: 9
     extended:
       axles: 2
 
@@ -90,7 +89,7 @@ vehicles:
       retire_month: 5
       waytype: track
       freight: Passagiere
-      length: 7
+      length: 9
       engine_type: diesel
       power: 242
       smoke: Diesel
@@ -122,7 +121,7 @@ vehicles:
       retire_month: 5
       waytype: track
       freight: Passagiere
-      length: 7
+      length: 9
       engine_type: diesel
       power: 242
       smoke: Diesel
@@ -154,7 +153,7 @@ vehicles:
       retire_month: 5
       waytype: track
       freight: Passagiere
-      length: 7
+      length: 9
     extended:
       axles: 2
 

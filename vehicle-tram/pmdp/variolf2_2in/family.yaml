@@ -3,6 +3,7 @@ type: "VarioLF2_2IN"
 # Windows light up at night only while passengers are aboard.
 windows_lit_when_loaded: true
 copyright: vojtechzicha      # original art: a 3D model rendered by tools/blendrender
+centred: true                # every vehicle is drawn in the middle of its cell, build.py puts it in its place
 
 display:
   agency_en: "PMDP"
@@ -51,7 +52,7 @@ vehicles:
       retire_year: 2050
       waytype: schiene_tram
       freight: Passagiere
-      length: 6
+      length: 8
       engine_type: electric
       power: 240
 
@@ -75,7 +76,7 @@ vehicles:
       retire_year: 2050
       waytype: schiene_tram
       freight: Passagiere
-      length: 6
+      length: 8
       engine_type: electric
       power: 240
 

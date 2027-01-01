@@ -22,6 +22,7 @@
 agency: CeskeDrahy
 type: "799"
 copyright: vojtechzicha      # original art: a 3D model rendered by tools/blendrender
+centred: true                # every vehicle is drawn in the middle of its cell, build.py puts it in its place
 windows_lit_when_loaded: false
 
 display:
@@ -55,7 +56,7 @@ vehicles:
       power: 37
       smoke: Diesel
       gear: 250
-      length: 4
+      length: 5
     extended:
       axles: 2
 

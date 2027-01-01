@@ -3,6 +3,7 @@ type: "EVO1"
 # Windows light up at night only while passengers are aboard.
 windows_lit_when_loaded: true
 copyright: vojtechzicha      # original art: a 3D model rendered by tools/blendrender
+centred: true                # every vehicle is drawn in the middle of its cell, build.py puts it in its place
 
 display:
   agency_en: "DPMO"
@@ -42,7 +43,7 @@ vehicles:
       freight: Passagiere
       power: 260
       engine_type: electric
-      length: 8
+      length: 11
 
 liveries:
   - color: dpmobilomodrocervena

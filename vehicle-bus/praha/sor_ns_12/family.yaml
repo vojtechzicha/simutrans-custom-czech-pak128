@@ -1,6 +1,7 @@
 agency: Praha
 type: "SOR_NS_12"
 image_offset: [0, 0]         # buses: sprites carry their own lane placement
+centred: true                # every vehicle is drawn in the middle of its cell, build.py puts it in its place
 # Windows light up at night only while passengers are aboard.
 windows_lit_when_loaded: true
 copyright: vojtechzicha      # original art (build.py requires the key)
@@ -27,7 +28,7 @@ display:
 # roof pod, cant and front cap, black glazing band, white band, red lower body;
 # front: black mask, silver lamp clusters, white centre, red bumper, silver
 # wing (photos of 1752 side, 1759 front).
-# Sprite: 3D model tools/blendrender/sor_ns.py, rendered by tools/blendrender/sheet.py in the scale of the trains (12 m = 6, 18.75 m = 5 + 4).
+# Sprite: 3D model tools/blendrender/sor_ns.py, rendered by tools/blendrender/sheet.py in the scale of the trains.
 
 vehicles:
   - id: "SOR_NS_12"
@@ -50,7 +51,7 @@ vehicles:
       retire_month: 12
       waytype: road
       freight: Passagiere
-      length: 6
+      length: 8
       engine_type: diesel
       power: 210
       gear: 54

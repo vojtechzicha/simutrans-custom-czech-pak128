@@ -16,6 +16,7 @@
 agency: CeskeDrahy
 type: "210"
 copyright: vojtechzicha      # original art: a 3D model rendered by tools/blendrender
+centred: true                # every vehicle is drawn in the middle of its cell, build.py puts it in its place
 # no image_offset: the rail default [0, 4] matches the renderer's anchors
 #
 # Locomotive: no passengers, so the cab glass is plain and never lights up.
@@ -52,7 +53,7 @@ vehicles:
       engine_type: electric
       power: 880
       gear: 180
-      length: 7
+      length: 10
     extended:
       axles: 4
 

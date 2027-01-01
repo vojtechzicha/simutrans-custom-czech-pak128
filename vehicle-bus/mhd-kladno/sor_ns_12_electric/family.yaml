@@ -4,6 +4,7 @@ copyright: vojtechzicha
 
 # Sprites carry their own lane placement.
 image_offset: [0, 0]
+centred: true                # every vehicle is drawn in the middle of its cell, build.py puts it in its place
 # Windows light up at night only while passengers are aboard.
 windows_lit_when_loaded: true
 
@@ -19,7 +20,7 @@ display:
 # windows, white skirt strip, dark bottom edge; black front mask with red
 # headlight corners; black upper rear and bumper, white middle.
 # Data: 12 m, 34 + 72 = 106 passengers, 160 kW, 274 kWh, 80 km/h, 12.35 t.
-# Sprite: 3D model tools/blendrender/sor_ns.py, rendered by tools/blendrender/sheet.py in the scale of the trains (12 m = 6, 18.75 m = 5 + 4).
+# Sprite: 3D model tools/blendrender/sor_ns.py, rendered by tools/blendrender/sheet.py in the scale of the trains.
 
 vehicles:
   - id: "SOR_NS_12_electric"
@@ -44,7 +45,7 @@ vehicles:
       engine_type: battery
       power: 160
       gear: 53
-      length: 6
+      length: 8
       retire_year: 2050
       retire_month: 1
 

@@ -1,6 +1,7 @@
 agency: DPPraha
 type: "Petrin2026"
 copyright: vojtechzicha      # original art: a 3D model rendered by tools/blendrender
+centred: true                # every vehicle is drawn in the middle of its cell, build.py puts it in its place
 
 # Windows light up at night only while passengers are aboard.
 windows_lit_when_loaded: true
@@ -55,7 +56,7 @@ vehicles:
       intro_month: 9
       waytype: track
       freight: Passagiere
-      length: 6
+      length: 8
       engine_type: battery
     extended:
       axles: 4

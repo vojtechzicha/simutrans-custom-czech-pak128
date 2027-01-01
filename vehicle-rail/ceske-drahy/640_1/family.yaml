@@ -1,6 +1,7 @@
 agency: CeskeDrahy
 type: "640.1"
 copyright: vojtechzicha      # original art: a 3D model rendered by tools/blendrender
+centred: true                # every vehicle is drawn in the middle of its cell, build.py puts it in its place
 
 # Windows light up at night only while passengers are aboard.
 windows_lit_when_loaded: true
@@ -46,7 +47,7 @@ vehicles:
       retire_month: 12
       waytype: track
       freight: Passagiere
-      length: 13
+      length: 17
       engine_type: Electric
       power: 680
       gear: 180
@@ -74,7 +75,7 @@ vehicles:
       retire_month: 12
       waytype: track
       freight: Passagiere
-      length: 13
+      length: 17
       engine_type: Electric
       power: 680
       gear: 180
@@ -103,7 +104,7 @@ vehicles:
       retire_month: 12
       waytype: track
       freight: Passagiere
-      length: 13
+      length: 17
       engine_type: Electric
       power: 680
       gear: 180

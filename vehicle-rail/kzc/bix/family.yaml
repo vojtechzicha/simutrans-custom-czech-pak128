@@ -1,6 +1,7 @@
 agency: KZC
 type: "Bix"
 copyright: vojtechzicha      # original art: a 3D model rendered by tools/blendrender
+centred: true                # every vehicle is drawn in the middle of its cell, build.py puts it in its place
 # Windows light up at night only while passengers are aboard.
 windows_lit_when_loaded: true
 
@@ -51,7 +52,7 @@ vehicles:
       retire_month: 1
       waytype: track
       freight: Passagiere
-      length: 9
+      length: 12
     extended:
       axles: 4
 
@@ -74,7 +75,7 @@ vehicles:
       retire_month: 1
       waytype: track
       freight: Passagiere
-      length: 9
+      length: 12
     extended:
       axles: 4
 

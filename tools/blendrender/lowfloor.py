@@ -153,7 +153,7 @@ def roof(o):
         a=P+1.2
         while a<B-1.8:
             b=a+(1.5,2.1,1.2,1.8)[int(a*3)%4]
-            if on(G0+a) and on(G0+b) and all(abs(j-a)>.45 and abs(j-b)>.45 and not a<j<b for j in J): h=(.10,.16,.07,.13)[int(a*5)%4]; box(at(G0+b),at(G0+a),-.72 if int(a*7)%2 else -.60,.60 if int(a*7)%2 else .72,q,q+h,gr if int(a*7)%3 else tuple(int(c*.9) for c in o["gear"]),.8,.03); [box(at(G0+b)+.2+.22*j,at(G0+b)+.26+.22*j,-.5,.5,q+h-.01,q+h+.012,(36,39,42),.9) for j in range(4)]
+            if b<B-1.2 and on(G0+a) and on(G0+b) and all(abs(j-a)>.45 and abs(j-b)>.45 and not a<j<b for j in J): h=(.10,.16,.07,.13)[int(a*5)%4]; box(at(G0+b),at(G0+a),-.72 if int(a*7)%2 else -.60,.60 if int(a*7)%2 else .72,q,q+h,gr if int(a*7)%3 else tuple(int(c*.9) for c in o["gear"]),.8,.03); [box(at(G0+b)+.2+.22*j,at(G0+b)+.26+.22*j,-.5,.5,q+h-.01,q+h+.012,(36,39,42),.9) for j in range(4)]
             a=b+.18
     return f
 def below(k,at,on):

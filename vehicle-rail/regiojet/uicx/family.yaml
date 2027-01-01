@@ -13,6 +13,7 @@
 agency: RegioJet
 type: "UICX"
 copyright: vojtechzicha      # original art: a 3D model rendered by tools/blendrender
+centred: true                # every vehicle is drawn in the middle of its cell, build.py puts it in its place
 windows_lit_when_loaded: true
 
 display:
@@ -46,7 +47,7 @@ vehicles:
       intro_month: 10
       waytype: track
       freight: Passagiere
-      length: 13
+      length: 17
     extended:
       axles: 4
 
@@ -68,7 +69,7 @@ vehicles:
       intro_month: 1
       waytype: track
       freight: Passagiere
-      length: 13
+      length: 17
     extended:
       axles: 4
 
@@ -90,7 +91,7 @@ vehicles:
       intro_month: 5
       waytype: track
       freight: Passagiere
-      length: 13
+      length: 17
     extended:
       axles: 4
 
@@ -112,7 +113,7 @@ vehicles:
       intro_month: 12
       waytype: track
       freight: Passagiere
-      length: 13
+      length: 17
     extended:
       axles: 4
 

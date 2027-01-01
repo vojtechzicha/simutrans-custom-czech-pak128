@@ -117,6 +117,7 @@ vehicles:
     #                         # locomotives and coaches (loco-hauled stock, the front of a Talgo set)
     # loaded_row: 3           # sheet row of a separately drawn loaded image (upstream ports whose
     #                         # loaded image differs; families without windows_lit_when_loaded only)
+    # (family) centred: true  # 3D models: every vehicle is drawn in the middle of its cell and build.py shifts it by its length
     # reverse: false          # if true, share another row's sprites but rotate direction labels 180°
     #                         # (col index shifts by +4 mod 8 — used for the rear motor of a trio)
     # couple_liveries: false  # if true, each prev/next partner id resolves to that vehicle in EVERY
@@ -199,17 +200,20 @@ Convention: a vehicle's windows light up at night **only while passengers are ab
 - **City buses are next** (owner, 1 January 2027: "infrastructure is last, continue with city buses (not regional buses)"). The SOR NS is the first body, done in all 39 families; the owner looks at it before the other bodies follow. Until a body is redone, and for regional buses, ships, stations, buildings and signs, the methods described in their sections hold.
 - CZTR is inspiration, our trains are our own models. Its sets are under CC BY-SA 3.0; converting its sprites (tried on 2027-01-01, it works) would put that licence on our sheets, so only if the owner asks for it.
 
-#### Scale: all match the 847
+#### Scale: one for everything, a third bigger than the first 847
 
-- Across and up 1 px = 1/3.667 m, for locomotives too (the old ones were drawn 2-3 px taller than coaches; no more).
-- Along the track `length` = metres x 11 / 22.2, rounded (`kit.length`): 7.5 m = 4, 14 m = 7, 16.5 m = 8, 19 m = 9, a 22.2 m section of the 847 = 11, 24.5 m = 12, 26.4 m = 13. Metres over the couplers or buffers, for a section of a unit up to the middle of the joint. `sheet.py` refuses a family.yaml that says otherwise, and the model fills its `length` exactly, so joints close.
-- Trams too: a T3 (14.65 m from car to car) = 7, a KT8D5 (31.2 m) = 6 + 3 + 6. Metres over the couplers as the cars stand coupled. When lengths change, trams in a save close up by themselves: the game puts vehicles right that stand more than one unit off, on loading (tested on 1 January 2027, 635 trams, 19 small gaps gone within 8 game minutes).
+Since 1 January 2027 (owner: "committing to larger scale"). The first scale, 3.667 px a metre, was right on paper but small in the game: buses and trams were blobs at normal zoom, and streets and the space between tracks looked empty. At +33 % a 12 m bus is 8 units long like every bus of the pakset, the pakset's track fits the trains, and a set of the metro is exactly 4 tiles.
+
+- Across and up 1 m = 4.889 px (`kit.PPM`), for locomotives too.
+- Along the track `length` = metres x 0.661, rounded (`kit.length`): 7.5 m = 5, 12 m = 8, 16.5 m = 11, 19 m = 13, a 22.2 m section of the 847 = 15, 24.5 m = 16, 26.4 m = 17. One tile = 24.2 m. Metres over the couplers or buffers, for a section of a unit up to the middle of the joint. `sheet.py` refuses a family.yaml that says otherwise, and the model fills its `length` exactly, so joints close.
+- Trams too: a T3 (14.65 m from car to car) = 10, a KT8D5 (31.2 m) = 8 + 5 + 8. Metres over the couplers as the cars stand coupled. When lengths change, trams in a save close up by themselves: the game puts vehicles right that stand more than one unit off, on loading (tested on 1 January 2027, 635 trams, 19 small gaps gone within 8 game minutes).
 - Keep the model's real size; never fit it to the old sheet, its outline or its `length`. Every vehicle of a train shares one scale and one rail line. (Fitting each car to our old outline made a double-decker and a single-decker uneven.)
-- A train that gets longer may no longer fit a platform: see "Before it ships".
+- **A vehicle stands in the middle of its cell** (`centred: true` in the family.yaml). A coach of 17 units would not fit 128 px at the place where the game wants it (see "Section placement"), so `sheet.py` draws every vehicle centred and `build.py` adds the shift of (4 - length / 2) units to the image offset of each direction. `sheet.py` refuses a yaml without the key.
+- A train that gets longer may no longer fit a platform: see "Before it ships". Only the cars that stand at the platform take passengers.
 
 #### How big everything else is (owner, 1 January 2027)
 
-The scale of the 847 holds for the whole world: 1 m = 3.667 px up and across, one tile = 32.3 m along the track. Measured that day, the old surroundings are too big next to it: buses 1.5 times in length, cars 2.3, people 1.9, stops 2.0, the gauge of the track 1.6; the pakset's blocks of flats are right (1.08). Making the trains 20 % bigger instead was looked at and dropped: parallel tracks would look no fuller (14 % of a tile instead of 11 %), and the metro's 3-tile platforms would be too short. The space between tracks is filled by redrawing the track.
+The scale holds for the whole world: 1 m = 4.889 px up and across, one tile = 24.2 m along the track. Measured against it, the old surroundings are: buses 1.1 times in length, cars 1.7, people 1.4, stops 1.5, the gauge of the track 1.2, wagons and the pakset's houses 0.8. The lanes of the pakset's roads fit a street of 8.7 m, so only their drawing changes, not where vehicles drive.
 
 | | Size |
 | --- | --- |
@@ -231,9 +235,9 @@ One value per kind, set in one place. Order: city buses and trolleybuses, then r
    **Check the joints too**, coupled at the game's spacing and in a diagonal view. The end wall of a coach without a cab stands 0.2-0.3 m behind the buffer faces, not 0.6, and its rubber gangway reaches them: measure it on a photograph of two coupled cars. The 043 and 054 first had gaps of 1.3 m, and the owner saw it in the game.
 4. **Sheets**: an entry in `families.py` (script, metres of every row, lamps, liveries), then `python tools/blendrender/sheet.py [operator/family[/livery]] [--preview DIR] [--jobs N]`. It renders the eight directions in colour and as masks and writes `<livery>.png` and `<livery>@2x.png`, about 15 s a livery. Needs Blender 5 and a Metal GPU.
    - **The graphics card fails without an error** when it is busy: noise, black squares, flat silhouettes (all three came on 1 January 2027, more often with 4 jobs). `sheet.py` looks at every view for it and repeats it; still look at every sheet before it ships.
-   - A unit whose joints fall between whole lengths has `lengths` in `families.py` (GTW 17.30 + 4.06 + 17.30 m = 8 + 3 + 8): one scale for the whole unit, each section at its true place. Never squeeze or stretch a short module to a whole length. The five metro cars are 10 + 9 + 10 + 9 + 10 the same way, each on a row of its own.
+   - A unit whose joints fall between whole lengths has `joints=True` in `families.py` (GTW 17.30 + 4.06 + 17.30 m; `kit.share` gives the sections their lengths): one scale for the whole unit, each section at its true place. Never squeeze or stretch a short module to a whole length. The five metro cars are 13 + 13 + 13 + 12 + 13 the same way, each on a row of its own.
    - The old savers refuse to write over a sheet that has an `@2x` twin.
-5. **Pantographs** (`railcar.pantograph`): one raised, the others lowered, head at `WIRE` 6.95 m. That is where it touches the wire of pak128.cs; the true height left a gap. Over tram track the wire is higher: `TWIRE` 7.20 m in `tram.py`. Roof boxes are `trap`, high-voltage lines `insulator` and `rod`.
+5. **Pantographs** (`railcar.pantograph`): one raised, the others lowered, head at `WIRE` 5.21 m. That is where it touches the wire of pak128.cs. Over tram track the wire is higher: `TWIRE` 5.40 m in `tram.py`. Roof boxes are `trap`, high-voltage lines `insulator` and `rod`.
 6. **Set as full pixels, never blended**: passengers' glass in the lit special `4D4D4D` (cab glass stays plain), one lamp pixel a lamp (`FFFF53` in front, `FF211D` at the rear), and any thin line that matters, such as the yellow 1st class stripe, drawn about twice its height (owner: blended in it was "less visible than in photos").
 7. **A white or light grey roof needs `kit.light_roof`**, or domes and steps in it can't be seen (owner, comparing PID and Plzeň with Najbrt). Strengthening light and shadow in the finished picture was tried instead and only bleached the white.
 
@@ -282,7 +286,7 @@ A livery is only new paint on the same model. Lettering is a hint, not text. A l
 **Coaches.** A new coach is a row in `coach_data.py` (length, windows, doors, air conditioning, roof type; metres from the left as the side is seen) and a line in `families.py`; a new livery is a function in `coach.py` that returns the colours of roof, doors, skirt and ends. The body types are `z` (flat UIC-Z roof, smooth skirts between the bogies), `y`, `x` (sloping roof ends) and `db`. `-front` / `-rear` cars are the same row with `turn`. The tables of MÁV, PKP and ZSSK still hold bands from the old pixel drawings; only the functions `mav`, `pkp`, `zssk` know what they mean.
 
 **Trams** share `tram.py` on top of `loco.py`. A tram is described once, in metres from its front, and `section` cuts it into the rows of the sheet.
-- The spec holds the joints (`cuts`), the cross section, `front` and `rear`, `paint(p, m, k)`, the bogies and what stands on the roof; `go(rows(spec))` runs it. In `families.py` a tram has `mode="tram"` (`_tram`), and `lengths` if it has joints; every section gets a row of its own.
+- The spec holds the joints (`cuts`), the cross section, `front` and `rear`, `paint(p, m, k)`, the bogies and what stands on the roof; `go(rows(spec))` runs it. In `families.py` a tram has `mode="tram"` (`_tram`), and `joints=True` if it has joints; every section gets a row of its own.
 - A livery is a function that paints the walls and returns what differs: doors, mask, lamps, pantograph, display. The doors are on the right side, `p.side(-1)`.
 - A bogie under a joint is drawn by halves, one in each section; a lamp seen round the corner needs `tcorner`, because `corner` counts from the end of the section.
 - A photograph at an angle gives the whole side when three points on it are known (ends, joints): m = (p u + q) / (r u + 1). Published bogie distances fix the joints: 7.5 m on the Varios and the KT8D5.
@@ -295,9 +299,9 @@ A livery is only new paint on the same model. Lettering is a hint, not text. A l
 **Buses** (since 1 January 2027) share `bus.py` on top of `tram.py`: wheels in arches cut out of the skin, mirrors, route displays. A bus is described in metres from its front like a tram; the doors are on the right, z is measured from the road.
 
 - One script per body, with every town that runs it: `sor_ns.py` is the SOR NS with NS 12, NS 18, NSG 12, NSG 18 and the electric ones (ENS 12). `TOWN` maps a livery to its function, which returns only what differs from `S` (bands of the lower body, the strip up the pillar, nose, rear, displays). `families.py` has `_bus` (mode `bus`), `sheet.py` puts it in its lane (`LANE`).
-- 12 m = 6, 18.75 m = 5 + 4 (`lengths`). The lane is where the vehicles of pak128.cs drive.
+- 12 m = 8, 18.75 m = 7 + 5 (`joints`). The lane is where the vehicles of pak128.cs drive.
 - The electric NS has two roofs: flat (Hradec Králové, Olomouc and the green cars of 2018) and tall (since 2024). It has no engine tower, so its rear window goes across.
-- **A mark that tells a town apart must be seen** (owner on Chomutov and Karviná: "the blue is hardly visible"): a band of the lower body at least 0.35 m high, better 0.45 (a pixel is 0.31 m), a word or sign drawn larger than it is. Look at every livery at normal zoom too.
+- **A mark that tells a town apart must be seen** (owner on Chomutov and Karviná: "the blue is hardly visible"): a band of the lower body at least 0.3 m high, better 0.45 (a pixel is 0.2 m across, 0.24 m up and down the side), a word or sign drawn larger than it is. Look at every livery at normal zoom too.
 - `lift` in `railcar.hull` raises the roof towards an end.
 - A body that is done is taken out of the tables of `tools/busrender/`, so the old tools can't write over it. The trolleybuses on the NS body (32Tr, 33Tr, TNS 12, TNS 18) are still the old drawings.
 - **Not seen on a photograph**: see the head of `sor_ns.py`.
@@ -567,7 +571,7 @@ This Simutrans build does **not** support `bidirectional=1` (auto-flip) or `can_
 
 ### Section placement for `length` ≠ 8 (gaps at the joints)
 
-For drawn and box-rendered road vehicles; `tools/blendrender/sheet.py` places trains and trams by itself.
+For drawn and box-rendered road vehicles. 3D models are drawn in the middle of their cell and shifted by `build.py` (`centred: true`).
 
 Simutrans anchors every vehicle at its **front** and places the next vehicle's anchor `length` carunits behind it (16 carunits = 1 tile; `convoi_t`: `dist = driven - vlen`). A sprite drawn like a native 8-carunit section (body centred in the tile) has its body centre 4 carunits behind its anchor. So a section of length `L` must have its body shifted **along its direction of travel by (4 − L/2) carunits** relative to a tile-centred drawing: `L = 12` → 2 carunits backward, `L = 10` → 1 backward, `L = 6` → 1 forward. Centring every section regardless of length leaves gaps or overlaps between sections of different lengths (a 12 + 6 tram drawn centred shows a 3-carunit gap). The body must also be `L` carunits long (1 carunit = 1.5 m in these sprites).
 
@@ -575,7 +579,7 @@ Screen pixels per carunit of travel: n/s/e/w `(±4, ±2)`, ne/sw `(±5.66, 0)`, 
 
 The lead section of an articulated road vehicle must be at most 8 carunits, as on every native bus. A bus stops with its front near the middle of the stop tile, so a longer lead section puts the next section's anchor on the tile before. On a curve that section is then drawn turned (SOR NB 18 at 9 + 5, 2026-10-29).
 
-Check every multi-section vehicle with `python tools/consist_preview.py <sheet.png> <len0,len1,...> <out.png>` (lengths in consist order, lead first; `--rows` to pick sprite rows). It composites the rows with the engine's spacing and draw order in all 8 directions; sections must meet at the joints in every view.
+Check every multi-section vehicle with `python tools/consist_preview.py <sheet.png> <len0,len1,...> <out.png>` (lengths in consist order, lead first; `--rows` to pick sprite rows, `--centred` for 3D models). It composites the rows with the engine's spacing and draw order in all 8 directions; sections must meet at the joints in every view.
 
 ### Simple 2-car (cab + motor), e.g. 814.0
 

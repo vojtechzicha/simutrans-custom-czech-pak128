@@ -3,6 +3,7 @@ type: "T3R_P"
 # Windows light up at night only while passengers are aboard.
 windows_lit_when_loaded: true
 copyright: vojtechzicha      # original art: a 3D model rendered by tools/blendrender
+centred: true                # every vehicle is drawn in the middle of its cell, build.py puts it in its place
 
 display:
   agency_en: "DPMO"
@@ -37,7 +38,7 @@ vehicles:
       weight: 16
       power: 160
       gear: 130
-      length: 7
+      length: 10
       runningcost: 24
       fixed_cost: 100
       intro_year: 2000

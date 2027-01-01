@@ -21,6 +21,7 @@
 agency: CeskeDrahy
 type: "743.2"
 copyright: vojtechzicha      # original art: a 3D model rendered by tools/blendrender
+centred: true                # every vehicle is drawn in the middle of its cell, build.py puts it in its place
 
 # Locomotive: no passengers, so the cab glass is plain and never lights up.
 windows_lit_when_loaded: false
@@ -57,7 +58,7 @@ vehicles:
       power: 1000
       smoke: Diesel
       gear: 170
-      length: 7
+      length: 9
     extended:
       axles: 4
 

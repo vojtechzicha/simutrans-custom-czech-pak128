@@ -12,12 +12,13 @@ a 3-carunit gap). This tool composites the sheet rows with the engine's spacing
 for all 8 directions so such errors are visible before going in-game.
 
 Usage:
-    python tools/consist_preview.py <sheet.png> <len0,len1,...> <out.png> [--rows r0,r1,...] [--zoom 4]
+    python tools/consist_preview.py <sheet.png> <len0,len1,...> <out.png> [--rows r0,r1,...] [--zoom 4] [--centred]
 
 `len*` are the family.yaml `length` values in consist order (lead vehicle first);
 `--rows` picks the sprite row of each vehicle (default 0, 1, 2, ...). Use the
 same row twice for vehicles that share a row (e.g. reverse:true rear motors are
-not modelled; preview those separately).
+not modelled; preview those separately). `--centred` is for the 3D models (`centred: true` in the
+family.yaml), whose vehicles are drawn in the middle of their cells.
 """
 import argparse
 import numpy as np
@@ -38,13 +39,14 @@ def load_row(path, row):
     return [im[row * 128:(row + 1) * 128, c * 128:(c + 1) * 128] for c in range(8)]
 
 
-def compose(rows, lengths, d, size=320):
+def compose(rows, lengths, d, size=420, centred=False):
     canvas = np.zeros((size, size, 3), np.uint8); canvas[:, :] = BG
     vx, vy = PER_CU[d]
     placed = []
     back = 0
     for i, tiles in enumerate(rows):
-        placed.append((i, 96 - back * vx, 96 - back * vy))
+        move = 4 - lengths[i] / 2 if centred else 0        # what build.py adds to the image offset
+        placed.append((i, 146 + round(move * vx) - back * vx, 146 + round(move * vy) - back * vy))
         back += lengths[i]
     # painter's order like the engine: farther up the screen first
     for i, ox, oy in sorted(placed, key=lambda p: (p[2], p[1])):
@@ -59,14 +61,14 @@ def compose(rows, lengths, d, size=320):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("sheet"); ap.add_argument("lengths"); ap.add_argument("out")
-    ap.add_argument("--rows"); ap.add_argument("--zoom", type=int, default=4)
+    ap.add_argument("--rows"); ap.add_argument("--zoom", type=int, default=4); ap.add_argument("--centred", action="store_true")
     a = ap.parse_args()
     lengths = [int(x) for x in a.lengths.split(",")]
     rows_idx = [int(x) for x in a.rows.split(",")] if a.rows else list(range(len(lengths)))
     rows = [load_row(a.sheet, r) for r in rows_idx]
     tiles = []
     for d in DIRS:
-        c = compose(rows, lengths, d)
+        c = compose(rows, lengths, d, centred=a.centred)
         ys, xs = np.where(np.any(c != np.array(BG), axis=2))
         c = c[max(0, ys.min() - 3):ys.max() + 4, max(0, xs.min() - 3):xs.max() + 4]
         tiles.append((d, Image.fromarray(c).resize((c.shape[1] * a.zoom, c.shape[0] * a.zoom), Image.NEAREST)))

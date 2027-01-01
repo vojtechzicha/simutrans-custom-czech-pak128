@@ -1,8 +1,8 @@
 """Every family with a 3D model, for sheet.py: its script, the metres of each sheet row (over the buffers or couplers, for a
 section of a unit to the middle of the joint), its lamps (head, tail, both = white in front and red behind, or None) and per
 livery the colour of the thin line that is kept in full colour (None = no line) or dict(thin=colour, rows=(rows it has)).
-`lengths` is for a unit whose joints fall between whole lengths (GTW 17.30 + 4.06 + 17.30 m = 8 + 3 + 8): one scale for the whole
-unit, each section drawn at its true place; `unit` = rows of one unit if the sheet has several.
+`joints` is for a unit whose joints fall between whole lengths (GTW 17.30 + 4.06 + 17.30 m): one scale for the whole unit, each section
+drawn at its true place, and kit.share() gives the sections their lengths; `unit` = rows of one unit if the sheet has several.
 `script` is shared by every family with the same body; it reads FAMILY and LIVERY."""
 YELLOW=(236,186,36); RED=(206,34,32)
 
@@ -55,13 +55,13 @@ for path,rows,liv in (("arriva/845",2,none("arrivamodra","arrivamodrabezpruhu","
     FAMILIES[path]=dict(script="db628.py",metres=(22.7,)*rows,lamps=("head","tail","tail")[:rows],liveries=liv)
 # Stadler GTW 2/6: cab car 17.30 m, power module 4.06 m
 for path,liv in (("ceske-drahy/848",none("najbrt2","jeseniky","konicko")),("arriva/848",none("arrivamodra","jihomoravskykraj","plzenskykraj"))):
-    FAMILIES[path]=dict(script="gtw.py",metres=(17.30,4.06,17.30),lengths=(8,3,8),lamps=("head",None,"tail"),liveries=liv)
+    FAMILIES[path]=dict(script="gtw.py",metres=(17.30,4.06,17.30),joints=True,lamps=("head",None,"tail"),liveries=liv)
 # Siemens Desiro Classic, 41.7 m
 for path,liv in (("arriva/642",none("arrivamodra","crystalvalley","dbcervena")),("ceske-drahy/642",none("dukzelenobila")),("db-regio/642",dict(dbcervena=YELLOW,vvo=YELLOW)),("die-landerbahn/642",none("trilex","trilexzelena"))):
     FAMILIES[path]=dict(script="desiro.py",metres=(20.85,20.85),lamps=("head","tail"),liveries=liv)
 # Siemens-Duewag RegioSprinter, 24.8 m in three modules
 for path,rows,liv in (("azd-praha/818",3,none("svestkovadraha")),("die-landerbahn-cz/654",3,none("vogtlandbahn")),("gw-train-regio/818",6,none("oranzovozelena"))):
-    FAMILIES[path]=dict(script="regiosprinter.py",metres=(10.20,4.40,10.20)*(rows//3),lengths=(5,2,5)*(rows//3),unit=3,lamps=("head",None,"tail")*(rows//3),liveries=liv)
+    FAMILIES[path]=dict(script="regiosprinter.py",metres=(10.20,4.40,10.20)*(rows//3),joints=True,unit=3,lamps=("head",None,"tail")*(rows//3),liveries=liv)
 # DB 612, 51.75 m
 FAMILIES["db-regio/612"]=dict(script="db612.py",metres=(25.875,25.875),lamps=("head","tail"),liveries=dict(dbcervena=YELLOW))
 # M 152.0 rebuilt by ŽOS Zvolen into two-car units with new faces, 28.82 m
@@ -99,9 +99,9 @@ for path,metres,liv in (("regiojet/654",(25.85,25.85),none("dukzelenozluta")),("
 for path,metres,liv in (("koleje-dolnoslaskie/45we",(21.5,15.95,15.9,15.9,21.55),none("bilozluta")),("koleje-dolnoslaskie/31we",(21.5,15.95,15.9,21.55),none("bilozluta")),("koleje-slaskie/31webc",(21.65,16.3,16.3,21.65),none("bilomodra"))):
     FAMILIES[path]=dict(script="impuls.py",metres=metres,lamps=("head",)+(None,)*(len(metres)-2)+("tail",),liveries=liv)
 FAMILIES["regiojet/665"]=dict(script="sirius.py",metres=(22.0,16.8,16.8,16.8,16.8,22.0),lamps=("head",None,None,None,None,"tail"),liveries=none("antracitovozluta","seda"))
-# Prague metro: a set of five cars is 96.4-96.7 m = 48 units long, exactly three tiles; its joints fall between whole lengths
-FAMILIES["dpp/81_71m"]=dict(script="metro.py",metres=(19.398,19.21,19.21,19.21,19.398),lengths=(10,9,10,9,10),lamps=("head",None,None,None,"tail"),liveries=none("sedocervena","bilocervena"))
-FAMILIES["dpp/m1"]=dict(script="metro.py",metres=(19.521,19.206,19.206,19.206,19.521),lengths=(10,9,10,9,10),lamps=("head",None,None,None,"tail"),liveries=none("stribrnocervena","vodafone","emirates","komercnibanka"))
+# Prague metro: a set of five cars is 96.4-96.7 m = 64 units long, exactly four tiles; its joints fall between whole lengths
+FAMILIES["dpp/81_71m"]=dict(script="metro.py",metres=(19.398,19.21,19.21,19.21,19.398),joints=True,lamps=("head",None,None,None,"tail"),liveries=none("sedocervena","bilocervena"))
+FAMILIES["dpp/m1"]=dict(script="metro.py",metres=(19.521,19.206,19.206,19.206,19.521),joints=True,lamps=("head",None,None,None,"tail"),liveries=none("stribrnocervena","vodafone","emirates","komercnibanka"))
 # ---- locomotives
 V=("both",)
 for path,liv in (("ceske-drahy/193",none("vectron","vectronrsl","rslbila","vuz","vanoce")),("ceske-drahy/384",none("cd384")),("leo-express/193",none("bilooranzova","railpool")),("regiojet/193",none("zluta")),("zssk/193",none("pohyb")),
@@ -157,8 +157,8 @@ _coach("ceske-drahy/coach_studenka",YELLOW,najbrt2=None,najbrt1=(3,4,5,6,7,8)); 
 FAMILIES["leo-express/talgo6"]=dict(script="talgo.py",metres=(12.2,13.1,13.1,13.1,13.1,12.4),lamps=("head",None,None,None,None,"tail"),liveries=none("bilooranzova"))
 # ---- trailers of the old railcars
 FAMILIES["kzc/bix"]=dict(script="privesy.py",metres=(18.5,18.5),lamps=(None,None),liveries=none("polomaceny")); FAMILIES["kzc/bmx"]=dict(script="privesy.py",metres=(24.72,),lamps=(None,),liveries=none("polomaceny")); FAMILIES["mbm-rail/blm"]=dict(script="privesy.py",metres=(12.2,),lamps=(None,),liveries=none("tmavocervena"))
-# ======== trams (mode tram): one scale with the trains, 1 m = 3.667 px; `lengths` of the articulated ones draw every section at its true place
-def _tram(path,script,metres,lamps,liveries,lengths=None): FAMILIES[path]=dict(mode="tram",script=script,metres=tuple(metres),lamps=tuple(lamps),liveries=liveries,**({"lengths":tuple(lengths)} if lengths else {}))
+# ======== trams (mode tram): one scale with the trains; `joints` of the articulated ones draws every section at its true place
+def _tram(path,script,metres,lamps,liveries,joints=False): FAMILIES[path]=dict(mode="tram",script=script,metres=tuple(metres),lamps=tuple(lamps),liveries=liveries,**({"joints":True} if joints else {}))
 for _p,_l in (("dpo/t3",("dpomodrozluta",)),("dpo/t3sucs",("dpomodrozluta",)),("dpmo/tatra_t3rp",("dpmobilomodrocervena",)),("dplj/t3r_pv",("dpmljzelenobila",)),("dplj/t3m_04",("dpmljzelenobila",)),("dp-most-litvinov/t3m3",("mostzlutocervena",))): _tram(_p,"t3.py",(14.65,),("both",),none(*_l))
 for _p,_l in (("dplj/t3r_plf",("dpmljzelenobila",)),("dplj/t3r_slf",("dpmljzelenobila",))): _tram(_p,"t3.py",(16.1,),("both",),none(*_l))
 for _p,_m,_l in (("dpmb/t3r",14.65,("dpmbsedobilocervena",)),("dpmb/t3r_ev",14.65,("dpmbsedobilocervena",)),("dpmb/t3r_pv",14.65,("dpmbsedobilocervena",)),("dpmb/t3g",14.65,("dpmbsedobilocervena",)),("dpmb/t3p",14.65,("dpmbsedobilocervena",)),("dpp/t3m2_dvc",14.65,("dppcervenokremova",)),
@@ -167,23 +167,23 @@ _A="dpomodrozluta","dpotyrkysova"; _O="dpmobilomodrocervena"; _M="mostzlutocerve
 for _p,_m,_l in (("dpo/variolf",(16.1,),_A),("dpo/variolf2",(11.8,11.8),_A),("dpo/variolf2_plus",(11.8,11.8),("stribrna",)),("dpo/variolf3",(11.8,7.5,11.8),_A),("dpo/variolf3_s2",(11.8,7.5,11.8),_A),("dpmo/variolf",(16.1,),(_O,)),("dpmo/variolf_plus_o",(16.1,16.1),(_O,)),("dpmo/evo1",(16.1,),(_O,)),("dpmo/evo1_o",(16.1,16.1),(_O,)),
                  ("dp-most-litvinov/vario_lf_plus",(16.1,),(_M,)),("dp-most-litvinov/vario_lfr_s",(16.1,),(_M,)),("dp-most-litvinov/evo1",(16.1,),(_M,)),("dp-most-litvinov/evo2",(12.2,10.45),(_M,)),("dpmb/vario_lfr_e",(16.1,),("dpmbsedobilocervena",)),("dpmb/vario_lf2r_e",(11.8,11.8),("dpmbsedobilocervena",)),("dpmb/evo2",(12.2,10.45),("dpmbbilocervena",)),
                  ("pmdp/vario_lfr_s",(16.1,),(_P,)),("pmdp/variolf2_2in",(11.8,11.8),(_P,)),("pmdp/evo2",(12.2,10.45),(_P,))):
-    _s=len(_m)==1 or _p.endswith("_o"); _tram(_p,"vario.py",_m,("both",)*len(_m),none(*_l),None if _s else {2:(6,6),3:(6,3,6)}[len(_m)] if _m[0]==11.8 else (6,5))
+    _s=len(_m)==1 or _p.endswith("_o"); _tram(_p,"vario.py",_m,("both",)*len(_m),none(*_l),not _s)
 for _p,_m in (("dpp/t1",13.95),("dpp/t2",14.65),("dpp/t2r",14.65)): _tram(_p,"t1.py",(_m,),("both",),none("historicka"))
 _K=(11.87,7.5,11.87)
-for _p,_l in (("dpo/kt8d5r_n1",_A),("dpmb/kt8d5n",("dpmbsedobilocervena",)),("dpmb/kt8d5r_n2",("dpmbsedobilocervena",)),("dpp/kt8d5_rn2p",("pidsedocervena","dppcervenobiloseda")),("pmdp/kt8d5r_n2p",(_P,))): _tram(_p,"kt8.py",_K,("both",)*3,none(*_l),(6,3,6))
+for _p,_l in (("dpo/kt8d5r_n1",_A),("dpmb/kt8d5n",("dpmbsedobilocervena",)),("dpmb/kt8d5r_n2",("dpmbsedobilocervena",)),("dpp/kt8d5_rn2p",("pidsedocervena","dppcervenobiloseda")),("pmdp/kt8d5r_n2p",(_P,))): _tram(_p,"kt8.py",_K,("both",)*3,none(*_l),True)
 for _p,_l in (("dpo/t6a5",("dpomodrozluta",)),("dpmb/t6a5",("dpmbsedobilocervena",))): _tram(_p,"kt8.py",(15.4,15.4),("both",)*2,none(*_l))
-_tram("dpmb/k3r_n","t3.py",(10.55,8.25,10.55),("both",)*3,none("dpmbsedobilocervena"),(5,5,5))
+_tram("dpmb/k3r_n","t3.py",(10.55,8.25,10.55),("both",)*3,none("dpmbsedobilocervena"),True)
 _T=(6.52,7.65,6.52)
-for _p,_l in (("dpo/ltm1008_astra",("dpomodrozluta",)),("dpo/t2001_trio",("dpomodrozluta",)),("dpmo/inekon_01_trio",(_O,)),("dpmb/03t_anitra",("dpmbbilocervena",)),("pmdp/03t_astra",("pmdpzlutoseda",))): _tram(_p,"astra.py",_T,("both",)*3,none(*_l),(3,4,3))
-_tram("pmdp/05t_vektra","astra.py",(6.52,7.65,4.19,7.65,6.52),("both",)*5,none("skodabilomodra"),(3,4,2,4,3))
-for _p,_m,_w,_l in (("dpmb/13t",(6.5,6.8,4.25,6.8,6.5),(3,)*5,("dpmbbilocervena",)),("dpp/14t",(6.5,6.8,4.25,6.8,6.5),(3,)*5,("pidsedocervena","dppstribrnocervenocerna")),("dpp/15t",(11.25,9.5,11.25),(6,4,6),("dppstribrnocervena",)),("dpp/15t4",(11.25,9.5,11.25),(6,4,6),("dppbilocervena",)),
-                    ("dpp/52t",(10.45,3.9,3.89,3.9,10.45),(5,2,2,2,5),("pidsedocervena",)),("dpmb/45t",(11.05,9.5,11.05),(6,4,6),("dpmbbilocervena",)),("pmdp/40t",(9.6,10.54,9.6),(5,5,5),(_P,)),("dpo/39t_forcitysmart",(12.7,14.5),(6,7),("dpotyrkysova",)),("dpo/tangonf2",(14.1,11.4),(7,6),("dpotyrkysova",))):
-    _tram(_p,"lowfloor.py",_m,("both",)*len(_m),none(*_l),_w)
+for _p,_l in (("dpo/ltm1008_astra",("dpomodrozluta",)),("dpo/t2001_trio",("dpomodrozluta",)),("dpmo/inekon_01_trio",(_O,)),("dpmb/03t_anitra",("dpmbbilocervena",)),("pmdp/03t_astra",("pmdpzlutoseda",))): _tram(_p,"astra.py",_T,("both",)*3,none(*_l),True)
+_tram("pmdp/05t_vektra","astra.py",(6.52,7.65,4.19,7.65,6.52),("both",)*5,none("skodabilomodra"),True)
+for _p,_m,_l in (("dpmb/13t",(6.5,6.8,4.25,6.8,6.5),("dpmbbilocervena",)),("dpp/14t",(6.5,6.8,4.25,6.8,6.5),("pidsedocervena","dppstribrnocervenocerna")),("dpp/15t",(11.25,9.5,11.25),("dppstribrnocervena",)),("dpp/15t4",(11.25,9.5,11.25),("dppbilocervena",)),
+                    ("dpp/52t",(10.45,3.9,3.89,3.9,10.45),("pidsedocervena",)),("dpmb/45t",(11.05,9.5,11.05),("dpmbbilocervena",)),("pmdp/40t",(9.6,10.54,9.6),(_P,)),("dpo/39t_forcitysmart",(12.7,14.5),("dpotyrkysova",)),("dpo/tangonf2",(14.1,11.4),("dpotyrkysova",))):
+    _tram(_p,"lowfloor.py",_m,("both",)*len(_m),none(*_l),True)
 for _p,_m in (("dpp/ringhoffer",(9.6,)),("dpp/trabuko",(12.1,12.1)),("dpp/krizik_1891",(7.4,5.8,7.4,5.8)),("dpp/konka",(2.6,2.6,4.9,6.3,6.3,6.6,6.6,6.3,6.3)),("dpmb/konka",(2.6,2.6,4.9,6.5))): _tram(_p,"historic.py",_m,("both",)*len(_m),none("historicka"))
 # ---------------------------------------------------------------- the Petřín funicular
 for _p,_m,_l in (("dpp/lanovka_1985",12.1,"kremovozelena"),("dpp/lanovka_2026",12.3,"bilocerna")): FAMILIES[_p]=dict(script="funicular.py",metres=(_m,),lamps=("both",),liveries=none(_l))
 # ======== buses and trolleybuses (modes bus, trolleybus): the same scale, drawn in the lane they drive in
-def _bus(path,script,metres,lamps,liveries,lengths=None,mode="bus"): FAMILIES[path]=dict(mode=mode,script=script,metres=tuple(metres),lamps=tuple(lamps),liveries=liveries,**({"lengths":tuple(lengths)} if lengths else {}))
+def _bus(path,script,metres,lamps,liveries,joints=False,mode="bus"): FAMILIES[path]=dict(mode=mode,script=script,metres=tuple(metres),lamps=tuple(lamps),liveries=liveries,**({"joints":True} if joints else {}))
 _N12={"praha/sor_ns_12":("pidsedocervena","pidcervenomodrobila"),"dpp/ens_12":("pidsedocervena",),"dpmb/sor_ns_12":("dpmbbilocervena",),"mhd-trinec/sor_ns_12":("trinecbilozelena",),"dp-most-litvinov/sor_ns_12":("mostzlutocervena",),
       "dplj/sor_ns_12":("dpmljzelenobila",),"dplj/sor_nsg_12":("dpmljzelenobila",),"dpmhk/sor_ns_12":("dpmhkcervenozlutobila",),"dpmhk/sor_ns_12_electric":("dpmhkcervenozlutobila",),"dpmo/sor_ns_12_electric":("dpmobilomodrocervena",),
       "dpmul/sor_ns_12":("dpmulbilocervena",),"dszo/sor_ns_12":("dszozlutomodra",),"mdpo/sor_ns_12_electric":("mdpobilagrafika",),"mdpo/sor_nsg_12":("mdpobilocervena",),"mhd-frydek-mistek/sor_ns_12_electric":("zelenametaliza","frydekmistekpolep"),
@@ -193,4 +193,4 @@ _N12={"praha/sor_ns_12":("pidsedocervena","pidcervenomodrobila"),"dpp/ens_12":("
 _N18={"praha/sor_ns_18":("pidsedocervena",),"dpp/sor_ns_18":("dppcervenobila",),"dp-most-litvinov/sor_ns_18":("mostzlutocervena",),"dpmhk/sor_ns_18":("dpmhkcervenozlutobila",),"dpmul/sor_ns_18":("dpmulbilocervena",),"pmdp/sor_ns_18":("pmdpcervenocernobila",),
       "mhd-kladno/sor_ns_18_electric":("kladnobilocervena",),"dpchj/sor_nsg_18":("dpchjbilomodra",),"dplj/sor_nsg_18":("dpmljzelenobila",),"mhd-havirov/sor_nsg_18":("havirovmodra",)}
 for _p,_l in _N12.items(): _bus(_p,"sor_ns.py",(12.0,),("both",),none(*_l))
-for _p,_l in _N18.items(): _bus(_p,"sor_ns.py",(11.10,7.65),("head","tail"),none(*_l),(5,4))
+for _p,_l in _N18.items(): _bus(_p,"sor_ns.py",(11.10,7.65),("head","tail"),none(*_l),True)

@@ -1,6 +1,7 @@
 agency: PKPIntercity
 type: "EN"
 copyright: vojtechzicha      # original art: a 3D model rendered by tools/blendrender
+centred: true                # every vehicle is drawn in the middle of its cell, build.py puts it in its place
 # Windows light up at night only while passengers are aboard.
 windows_lit_when_loaded: true
 
@@ -27,7 +28,7 @@ display:
 # - WLAB 10 mnouz 305Ad: 26.4 m sleeper, 10 compartments, entrance at one end
 #   (drawing WLABmnouz-305Ad-m-a).
 # - WLAB 9 bmnouz 308A: 24.5 m sleeper, 9 compartments incl. an accessible
-#   one, length 12 (drawing WLAB9bnouz-308A-m-a/b, photo 308A Świnoujście
+#   one (drawing WLAB9bnouz-308A-m-a/b, photo 308A Świnoujście
 #   2017).
 #
 # Livery "blue-white" = PKP IC night scheme (photos Bc 10 mnouz 134Ab 006-5
@@ -66,7 +67,7 @@ vehicles:
       retire_month: 1
       waytype: track
       freight: Passagiere
-      length: 13
+      length: 17
     extended:
       axles: 4
 
@@ -90,7 +91,7 @@ vehicles:
       retire_month: 1
       waytype: track
       freight: Passagiere
-      length: 13
+      length: 17
     extended:
       axles: 4
 
@@ -114,7 +115,7 @@ vehicles:
       retire_month: 1
       waytype: track
       freight: Passagiere
-      length: 12
+      length: 16
     extended:
       axles: 4
 

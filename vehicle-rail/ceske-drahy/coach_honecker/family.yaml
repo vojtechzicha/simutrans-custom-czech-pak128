@@ -10,6 +10,7 @@
 agency: CeskeDrahy
 type: "Honecker"
 copyright: vojtechzicha      # original art: a 3D model rendered by tools/blendrender
+centred: true                # every vehicle is drawn in the middle of its cell, build.py puts it in its place
 windows_lit_when_loaded: true
 
 display:
@@ -45,7 +46,7 @@ vehicles:
       retire_month: 12
       waytype: track
       freight: Passagiere
-      length: 13
+      length: 17
     extended:
       axles: 4
 
@@ -69,7 +70,7 @@ vehicles:
       retire_month: 12
       waytype: track
       freight: Passagiere
-      length: 13
+      length: 17
     extended:
       axles: 4
 
@@ -94,7 +95,7 @@ vehicles:
       retire_month: 12
       waytype: track
       freight: Passagiere
-      length: 13
+      length: 17
     extended:
       axles: 4
 
@@ -119,7 +120,7 @@ vehicles:
       retire_month: 12
       waytype: track
       freight: Passagiere
-      length: 13
+      length: 17
     extended:
       axles: 4
 
@@ -144,7 +145,7 @@ vehicles:
       retire_month: 12
       waytype: track
       freight: Passagiere
-      length: 13
+      length: 17
     extended:
       axles: 4
 
@@ -169,7 +170,7 @@ vehicles:
       retire_month: 12
       waytype: track
       freight: Passagiere
-      length: 13
+      length: 17
     extended:
       axles: 4
 

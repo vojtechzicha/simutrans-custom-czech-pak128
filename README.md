@@ -380,8 +380,8 @@ All of them, units, locomotives and coaches, are 3D models in the new style, and
 
 **Trains and trams, the new style (since January 2027):** every new or changed one is a 3D model of our own,
 rendered in Blender by `tools/blendrender/`. Look inspired by CZTR ("Czech realistic replacement", OpenTTD),
-shape measured on scale drawings and checked against photographs, all in one scale (that of the
-ČD 847), soft edges, ground shadow, lit windows, and a second sheet at double size for zooming in. How to
+shape measured on scale drawings and checked against photographs, all in one scale (4.9 px a
+metre, a 12 m bus is 8 units long), soft edges, ground shadow, lit windows, and a second sheet at double size for zooming in. How to
 make one is in [`CLAUDE.md`](CLAUDE.md), "Trains and trams: the new style". Buses, trolleybuses, ships, stations
 and buildings will move to this style later; until then they are made as follows.
 

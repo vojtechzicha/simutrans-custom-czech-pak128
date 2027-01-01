@@ -3,6 +3,7 @@ type: "05T"
 # Windows light up at night only while passengers are aboard.
 windows_lit_when_loaded: true
 copyright: vojtechzicha      # original art: a 3D model rendered by tools/blendrender
+centred: true                # every vehicle is drawn in the middle of its cell, build.py puts it in its place
 
 display:
   agency_en: "PMDP"
@@ -38,7 +39,7 @@ vehicles:
       retire_month: 4
       waytype: schiene_tram
       freight: Passagiere
-      length: 3
+      length: 4
       engine_type: electric
       power: 540
       gear: 100
@@ -64,7 +65,7 @@ vehicles:
       retire_month: 4
       waytype: schiene_tram
       freight: Passagiere
-      length: 4
+      length: 5
 
   - id: "05T_3"
     role_en: "middle section"
@@ -87,7 +88,7 @@ vehicles:
       retire_month: 4
       waytype: schiene_tram
       freight: Passagiere
-      length: 2
+      length: 3
 
   - id: "05T_4"
     role_en: "fourth section"
@@ -110,7 +111,7 @@ vehicles:
       retire_month: 4
       waytype: schiene_tram
       freight: Passagiere
-      length: 4
+      length: 5
 
   - id: "05T_5"
     role_en: "rear section"
@@ -133,7 +134,7 @@ vehicles:
       retire_month: 4
       waytype: schiene_tram
       freight: Passagiere
-      length: 3
+      length: 4
 
 liveries:
   - color: skodabilomodra

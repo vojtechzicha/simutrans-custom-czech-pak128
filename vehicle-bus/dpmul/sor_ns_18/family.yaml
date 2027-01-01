@@ -2,6 +2,7 @@ agency: DPUsti
 type: "SOR_NS_18"
 # Sprites carry their own lane placement.
 image_offset: [0, 0]
+centred: true                # every vehicle is drawn in the middle of its cell, build.py puts it in its place
 # Windows light up at night only while passengers are aboard.
 windows_lit_when_loaded: true
 copyright: vojtechzicha
@@ -14,7 +15,7 @@ display:
 
 # SOR NS 18 of DP města Ústí nad Labem, six buses of 2024 (811-816).
 # Figures as vehicle-bus/dp-most-litvinov/sor_ns_18.
-# Sprite: 3D model tools/blendrender/sor_ns.py, rendered by tools/blendrender/sheet.py in the scale of the trains (12 m = 6, 18.75 m = 5 + 4).
+# Sprite: 3D model tools/blendrender/sor_ns.py, rendered by tools/blendrender/sheet.py in the scale of the trains.
 
 vehicles:
   - id: "SOR_NS_18-A"
@@ -39,7 +40,7 @@ vehicles:
       retire_month: 1
       waytype: road
       freight: Passagiere
-      length: 5
+      length: 7
       engine_type: diesel
 
   - id: "SOR_NS_18-B"
@@ -64,7 +65,7 @@ vehicles:
       retire_month: 1
       waytype: road
       freight: Passagiere
-      length: 4
+      length: 5
       engine_type: diesel
       power: 243
       gear: 62

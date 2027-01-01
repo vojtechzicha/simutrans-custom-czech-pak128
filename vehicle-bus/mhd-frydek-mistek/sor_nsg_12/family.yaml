@@ -4,6 +4,7 @@ copyright: vojtechzicha
 
 # Sprites carry their own lane placement.
 image_offset: [0, 0]
+centred: true                # every vehicle is drawn in the middle of its cell, build.py puts it in its place
 # Windows light up at night only while passengers are aboard.
 windows_lit_when_loaded: true
 
@@ -16,7 +17,7 @@ display:
 # SOR NSG 12 (CNG), 700-714 (2020) and 721-722 (2023), Frýdek-Místek city wrap:
 # grey with the light-blue lower body and rear, a dark line along it over the
 # front half, CNG fairing and A/C unit.
-# Sprite: 3D model tools/blendrender/sor_ns.py, rendered by tools/blendrender/sheet.py in the scale of the trains (12 m = 6, 18.75 m = 5 + 4).
+# Sprite: 3D model tools/blendrender/sor_ns.py, rendered by tools/blendrender/sheet.py in the scale of the trains.
 
 vehicles:
   - id: "SOR_NSG_12"
@@ -41,7 +42,7 @@ vehicles:
       engine_type: diesel
       power: 213
       gear: 53
-      length: 6
+      length: 8
       retire_year: 2050
       retire_month: 1
 

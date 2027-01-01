@@ -23,8 +23,10 @@ the owner's. Later the other vehicles, stations and buildings follow.
 - [x] Every electric and battery unit, 29 families, and the Prague metro (1 January 2027).
 - [x] Every locomotive, 44 families, and every coach and control car, 38 families (1 January 2027).
 - [x] Every tram, 68 families (1 January 2027).
-- [ ] City buses, body by body (not the regional ones yet): the SOR NS is done, 39 families (1 January 2027), and waits for the
-  owner's look. Then the trolleybuses on the same body (32Tr, 33Tr, TNS 12, TNS 18), SOR NB, Urbanway, Citelis, Streetway, Solaris, MAN,
+- [x] Everything above drawn again a third larger, 470 sheets (1 January 2027, the owner: "committing to larger scale").
+- [ ] Platforms for the longer trains, in the owner's save: 101 metro and 14 railway platforms done, 31 metro platforms and many at railway stations can only
+  grow with new track. The owner rebuilds Vyškov, Hradec Králové hl. n., Staré Město and Masarykovo nádraží.
+- [ ] City buses, body by body (not the regional ones yet): the SOR NS is done, 39 families (1 January 2027), and the owner has seen it. Then the trolleybuses on the same body (32Tr, 33Tr, TNS 12, TNS 18), SOR NB, Urbanway, Citelis, Streetway, Solaris, MAN,
   Crossway LE and the small ones. Photographs wanted: NSG of Chomutov, NS of Karviná and Krnov.
 - [x] The two cars of the Petřín funicular (1 January 2027): no rail vehicle is left in the old style.
 - [ ] Trams, better sources wanted: photographs of Křižík's cars and the Trabuko, lengths of the historic cars, a side view of

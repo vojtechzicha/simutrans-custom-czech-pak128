@@ -1,6 +1,7 @@
 agency: CeskeDrahy
 type: "680"
 copyright: vojtechzicha      # original art: a 3D model rendered by tools/blendrender
+centred: true                # every vehicle is drawn in the middle of its cell, build.py puts it in its place
 
 # Windows light up at night only while passengers are aboard.
 windows_lit_when_loaded: true
@@ -15,7 +16,7 @@ display:
 # in 2026): 681 + 081 + 683 + 084 + 684 + 082 + 682, where 681 / 682 are the cab
 # cars and 681 / 683 / 684 / 682 the powered ones (4 x 980 kW = 3920 kW).
 # Approved for 200 km/h (design 230); regular service from Dec 2005.
-# End cars 27.65 m (length 14), the others 25.9 m (length 13).
+# End cars 27.65 m , the others 25.9 m .
 #
 # Sprites: a 3D model in the new style (January 2027). Until then the cars were drawn a unit
 # shorter; the whole train is 93 long now instead of 86, which still fits six tiles.
@@ -44,7 +45,7 @@ vehicles:
       retire_month: 1
       waytype: track
       freight: Passagiere
-      length: 14
+      length: 18
       engine_type: Electric
       power: 980
       gear: 190
@@ -72,7 +73,7 @@ vehicles:
       retire_month: 1
       waytype: track
       freight: Passagiere
-      length: 13
+      length: 17
     extended:
       axles: 4
 
@@ -97,7 +98,7 @@ vehicles:
       retire_month: 1
       waytype: track
       freight: Passagiere
-      length: 13
+      length: 17
       engine_type: Electric
       power: 980
       gear: 190
@@ -125,7 +126,7 @@ vehicles:
       retire_month: 1
       waytype: track
       freight: Passagiere
-      length: 13
+      length: 17
     extended:
       axles: 4
 
@@ -150,7 +151,7 @@ vehicles:
       retire_month: 1
       waytype: track
       freight: Passagiere
-      length: 13
+      length: 17
       engine_type: Electric
       power: 980
       gear: 190
@@ -178,7 +179,7 @@ vehicles:
       retire_month: 1
       waytype: track
       freight: Passagiere
-      length: 13
+      length: 17
     extended:
       axles: 4
 
@@ -203,7 +204,7 @@ vehicles:
       retire_month: 1
       waytype: track
       freight: Passagiere
-      length: 14
+      length: 18
       engine_type: Electric
       power: 980
       gear: 190

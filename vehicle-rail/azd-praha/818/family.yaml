@@ -1,6 +1,7 @@
 agency: AZDPraha
 type: "818"
 copyright: vojtechzicha      # original art: a 3D model rendered by tools/blendrender
+centred: true                # every vehicle is drawn in the middle of its cell, build.py puts it in its place
 
 # Windows light up at night only while passengers are aboard.
 windows_lit_when_loaded: true
@@ -67,7 +68,7 @@ vehicles:
       retire_month: 12
       waytype: track
       freight: Passagiere
-      length: 5
+      length: 7
       engine_type: diesel
       power: 198
       smoke: Diesel_small
@@ -97,7 +98,7 @@ vehicles:
       retire_month: 12
       waytype: track
       freight: Passagiere
-      length: 2
+      length: 3
     extended:
       axles: 2
 
@@ -123,7 +124,7 @@ vehicles:
       retire_month: 12
       waytype: track
       freight: Passagiere
-      length: 5
+      length: 6
       engine_type: diesel
       power: 198
       smoke: Diesel_small

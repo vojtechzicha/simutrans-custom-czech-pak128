@@ -9,9 +9,9 @@ pixels and writes <family>/sprites/<livery>.png with soft (half transparent) edg
 shadow, and <livery>@2x.png, the same at double size, which the fork shows when zoomed in. Needs Blender 5 (`blender` on the PATH) and a Metal GPU; a run takes about 15 s. Two runs on
 one machine give the same sheet; another Blender version may not, so commit the sheet.
 
-Scale, the same for every train (owner, January 2027: all match the 847): 1 px = 1/3.667 m across and up. Along
-the track a vehicle is squeezed to `length` = metres x 11 / 22.2, rounded (a section of the 847 is 22.2 m and 11
-long, a 24.5 m coach 12, a 26.4 m one 13). kit.length() works it out and the family.yaml must say the same.
+Scale, the same for everything (owner, January 2027): 1 px = 1/4.889 m across and up. Along the track a vehicle is squeezed to
+`length` = metres x 0.661, rounded (a section of the 847 is 22.2 m and 15 long, a 24.5 m coach 16, a 26.4 m one 17, a 12 m bus 8).
+kit.length() works it out and the family.yaml must say the same.
 """
 import argparse,os,subprocess,sys,tempfile
 from concurrent.futures import ThreadPoolExecutor
@@ -19,7 +19,7 @@ from pathlib import Path
 import numpy as np
 import yaml
 from families import FAMILIES
-from kit import PPM,length
+from kit import PPM,length,share
 from PIL import Image
 
 HERE=Path(__file__).resolve().parent; ROOT=HERE.parent.parent
@@ -29,9 +29,13 @@ GROUND=[(59,89.5),(64,81.7),(69,89.5),(60.5,92),(59,89.5),(64,88.7),(69,89.5),(6
 LANE=[(58,85),(74,89),(84,96),(66,106),(46,96),(50,90),(66,86),(65,92)]                  # the same for a bus in its lane, as the road vehicles of pak128.cs stand
 KEY=(231,255,255); GLASS=(0x4D,0x4D,0x4D); HEAD=(0xFF,0xFF,0x53); TAIL=(0xFF,0x21,0x1D)
 
-def average(a,c,length,k,ground=GROUND):
+def middle(length,c):
+    """how far the middle of a vehicle of this length lies from that of one 8 long. Every vehicle is drawn in the middle of its cell, or the long ones would not fit
+    in it; build.py (`centred: true`) moves the picture back by the same pixels"""
+    return round((4-length/2)*STEP[c][0]),round((4-length/2)*STEP[c][1])
+def average(a,c,length,k,ground=GROUND,mid=(0,0)):
     """premultiplied picture -> mean over each pixel of the cell (128 x 128, or k times that)"""
-    H,W=a.shape[:2]; n=128*k; q=SS/PPM/k; st=STEP[c]; gx=(ground[c][0]+(4-length/2)*st[0])*k; gy=(ground[c][1]+(4-length/2)*st[1])*k
+    H,W=a.shape[:2]; n=128*k; q=SS/PPM/k; st=STEP[c]; gx=(ground[c][0]+(4-length/2)*st[0]-mid[0])*k; gy=(ground[c][1]+(4-length/2)*st[1]-mid[1])*k
     I=np.zeros((H+1,W+1,a.shape[2])); I[1:,1:]=a.cumsum(0,dtype=np.float64).cumsum(1)
     def s(v,n): v=np.clip(v,0,n); i=np.minimum(np.floor(v).astype(int),n-1); return i,v-i
     xi,xf=s(W/2+(np.arange(n+1)-gx)*q,W); yi,yf=s(H/2+(np.arange(n+1)-gy)*q,H); xf=xf[None,:,None]; yf=yf[:,None,None]
@@ -42,13 +46,13 @@ def png16(f):
     """a 16 bit RGBA png as floats; Pillow reads only 8 bits of it, which is enough here"""
     return np.asarray(Image.open(f).convert("RGBA")).astype(np.float32)/255
 
-def cell(a,m,c,length,lamp,thin,k,ground=GROUND):
-    o=average(a,c,length,k,ground); al=o[...,3]; rgb=o[...,:3]/np.maximum(al,1e-3)[...,None]*255
+def cell(a,m,c,length,lamp,thin,k,ground=GROUND,mid=(0,0)):
+    o=average(a,c,length,k,ground,mid); al=o[...,3]; rgb=o[...,:3]/np.maximum(al,1e-3)[...,None]*255
     solid=al>.9
     p=np.where(solid[...,None],rgb,0); n=np.zeros_like(p); w=np.zeros(al.shape+(1,))        # a little sharper
     for dy,dx in ((0,1),(1,0),(0,-1),(-1,0)): n+=np.roll(p,(dy,dx),(0,1)); w+=np.roll(solid,(dy,dx),(0,1))[...,None]
     rgb=np.where(solid[...,None]&(w>0),rgb+.35/k*(rgb-n/np.maximum(w,1)),rgb)
-    m=average(m,c,length,k,ground)
+    m=average(m,c,length,k,ground,mid)
     out=np.dstack([rgb,np.where(solid,255,np.where(al<.06,0,al*255))]).clip(0,255).round().astype(np.uint8)
     def put(w,colour): out[w]=(*colour,255)
     put(solid&((m[...,0]-m[...,2] if lamp=="both" else m[...,0])>(.62 if k==1 else .85)),GLASS)
@@ -75,15 +79,16 @@ def build(name,liv,tmp):
     """-> the sheet, the sheet at double size"""
     f=FAMILIES[name]; rows=len(f["metres"]); d=Path(tmp); thin=f["liveries"][liv]; has=range(rows)
     if isinstance(thin,dict): has=thin.get("rows",has); thin=thin.get("thin")
-    said=[int(v["fields"]["length"]) for v in sorted(yaml.safe_load((ROOT/f"vehicle-{f.get('mode','rail')}"/name/"family.yaml").read_text(encoding="utf-8"))["vehicles"],key=lambda v:v["row"])]
+    Y=yaml.safe_load((ROOT/f"vehicle-{f.get('mode','rail')}"/name/"family.yaml").read_text(encoding="utf-8")); said={v["row"]:int(v["fields"]["length"]) for v in Y["vehicles"]}
+    if not Y.get("centred"): sys.exit(f"{name}: family.yaml needs `centred: true`")
     want=[length(m) for m in f["metres"]]; at=want; scale={}
-    if "lengths" in f:                                                          # a unit whose joints fall between whole lengths: one scale for all of it, each section at its true place
-        want=list(f["lengths"]); M=f["metres"]; u=f.get("unit",rows); at=[]
+    if f.get("joints"):                                                          # a unit whose joints fall between whole lengths: one scale for all of it, each section at its true place
+        M=f["metres"]; want=list(share(M,f.get("unit"))); u=f.get("unit",rows); at=[]
         for i in range(rows):
             j=i//u*u; q=sum(want[j:j+u])/sum(M[j:j+u]); at.append(2*(q*(sum(M[j:i])+M[i]/2)-sum(want[j:i])))
             if length(sum(M[j:j+u]))!=sum(want[j:j+u]): sys.exit(f"{name}: {sum(M[j:j+u])} m are {length(sum(M[j:j+u]))}, not {want[j:j+u]}")
         scale={"SQUEEZE":str(round(q*4*r2/PPM,5))}
-    if sorted(set(said))!=sorted(set(want)): sys.exit(f"{name}: length in family.yaml is {said}, {f['metres']} m are {want}")
+    if any(want[r]!=l for r,l in said.items()): sys.exit(f"{name}: length in family.yaml is {said}, {f['metres']} m are {want}")
     def render(views):
         """both passes of the given [(row, column)], the colours and the masks at the same time"""
         cols=",".join(map(str,sorted({c for _,c in views}))); rs=",".join(map(str,sorted({r for r,_ in views}))); jobs=[]
@@ -112,7 +117,7 @@ def build(name,liv,tmp):
     for r in has:
         for c in range(8):
             a=colour(d/"c"/f"c{r+1}_{c}.png"); m=png16(d/"m"/f"c{r+1}_{c}.png"); m[...,:3]*=m[...,3:4]
-            for k,s in zip((1,2),sheets): n=128*k; s[r*n:r*n+n,c*n:c*n+n]=cell(a,m,c,at[r],f["lamps"][r],thin,k,LANE if f.get("mode") in ("bus","trolleybus") else GROUND)
+            for k,s in zip((1,2),sheets): n=128*k; s[r*n:r*n+n,c*n:c*n+n]=cell(a,m,c,at[r],f["lamps"][r],thin,k,LANE if f.get("mode") in ("bus","trolleybus") else GROUND,middle(want[r],c))
     for s in sheets: s[s[...,3]==0]=(*KEY,0)
     return [Image.fromarray(s,"RGBA") for s in sheets]
 

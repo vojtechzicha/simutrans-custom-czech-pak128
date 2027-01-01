@@ -1,6 +1,7 @@
 agency: OBB
 type: "1116"
 copyright: vojtechzicha      # original art: a 3D model rendered by tools/blendrender
+centred: true                # every vehicle is drawn in the middle of its cell, build.py puts it in its place
 # Locomotive: no passengers, so the cab glass is plain and never lights up.
 windows_lit_when_loaded: false
 
@@ -16,7 +17,6 @@ display:
 # sets, REX3/REX41 Wien FJB - Gmünd - České Velenice, REX "Silva Nortica" to
 # České Velenice, the Chopin/Carpatia/Metropol portions München - Wien -
 # Břeclav. 19.28 m over buffers, 3.00 m wide, Bo'Bo', 86 t, 6.4 MW, 230 km/h.
-# Drawn at length 10 like the native 1016/1216.
 #
 # Livery obbcervena (photos 1116 057 at České Budějovice jižní zastávka, 1116
 # 186 at České Budějovice 2024): ÖBB red, dark-grey solebar band, white "ÖBB"
@@ -49,7 +49,7 @@ vehicles:
       engine_type: electric
       power: 6400
       gear: 160
-      length: 10
+      length: 13
     extended:
       axles: 4
 

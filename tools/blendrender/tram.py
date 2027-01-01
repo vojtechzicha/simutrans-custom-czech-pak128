@@ -5,7 +5,7 @@ A spec is a dict: cuts = (0, joints .., length); sec = the cross section; front(
 rear measured from the rear end (None = like the front); paint(p, m, k) colours the points of section k; bogies = [(m, wheelbase, wheel)];
 roof(at) builds what stands on the roof of the section it is called for; cut(m, y, z) = where there is no skin; bellow = (half width, bottom, top)."""
 from loco import *
-TWIRE=7.20                                                                 # where the head of a raised pantograph touches the tram wire of pak128.cs (checked in the game)
+TWIRE=5.40                                                                 # where the head of a raised pantograph touches the tram wire of pak128.cs (checked in the game)
 AMB=(250,178,54); DK=(24,26,30); RUBB=(30,32,35)
 def tbogie(X,wb=1.9,d=.70,frame=(58,56,53),y=1.0,half=0):
     """a small tram bogie, half hidden behind the skirt; half = 1 / -1: only its front / rear half, for a bogie under a joint"""

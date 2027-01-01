@@ -2,6 +2,7 @@ agency: DPPraha
 type: "ENS_12"
 # Sprites carry their own lane placement.
 image_offset: [0, 0]
+centred: true                # every vehicle is drawn in the middle of its cell, build.py puts it in its place
 # Windows light up at night only while passengers are aboard.
 windows_lit_when_loaded: true
 copyright: vojtechzicha
@@ -22,7 +23,7 @@ display:
 # across the grey battery fairings, red block on the lower front, yellow door
 # steps. Replaces the upstream CZR-Praha-SorNS12 placeholder (old PID livery,
 # no roof batteries).
-# Sprite: 3D model tools/blendrender/sor_ns.py, rendered by tools/blendrender/sheet.py in the scale of the trains (12 m = 6, 18.75 m = 5 + 4).
+# Sprite: 3D model tools/blendrender/sor_ns.py, rendered by tools/blendrender/sheet.py in the scale of the trains.
 
 vehicles:
   - id: "ENS_12"
@@ -44,7 +45,7 @@ vehicles:
       retire_month: 12
       waytype: road
       freight: Passagiere
-      length: 6
+      length: 8
       engine_type: battery
       power: 160
       gear: 53

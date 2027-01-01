@@ -1,6 +1,7 @@
 agency: KZC
 type: "830"
 copyright: vojtechzicha      # original art: a 3D model rendered by tools/blendrender
+centred: true                # every vehicle is drawn in the middle of its cell, build.py puts it in its place
 
 # Windows light up at night only while passengers are aboard.
 windows_lit_when_loaded: true
@@ -31,7 +32,7 @@ display:
 #
 # Sprites: a 3D model in the new style (January 2027). Both sides solved from the row of equal
 # windows on photographs (2-3 cm), face, roof and paint after photographs. The body has its real
-# 21.24 m (length 11). `<livery>@2x.png` is the same sheet at double size, shown when zoomed in.
+# 21.24 m. `<livery>@2x.png` is the same sheet at double size, shown when zoomed in.
 # Regenerate: `python tools/blendrender/sheet.py kzc/830`.
 # The railcars run solo, in multiple (830.209 + Bix + Bixovna + 831.183 on the
 # Mochov trip) or with loco-hauled trailers, so they couple with anything.
@@ -56,7 +57,7 @@ vehicles:
       retire_month: 1
       waytype: track
       freight: Passagiere
-      length: 11
+      length: 14
       engine_type: diesel
       power: 301
       smoke: Diesel
@@ -84,7 +85,7 @@ vehicles:
       retire_month: 1
       waytype: track
       freight: Passagiere
-      length: 11
+      length: 14
       engine_type: diesel
       power: 309
       smoke: Diesel

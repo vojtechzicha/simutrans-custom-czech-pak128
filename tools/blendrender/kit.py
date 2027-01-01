@@ -1,11 +1,21 @@
 """What the Blender models share. Plain numpy, no bpy."""
 import numpy as np
 
-# ---- the scale of every train (owner, January 2027: all match the 847)
-PPM=11/3                                  # pixels at normal zoom for a metre across and up
+# ---- the scale of everything (owner, 1 January 2027: a third larger than the first 847, so that types can be told apart at normal zoom). It is the scale of
+# the pakset's own railway: its gauge, its wires, a 12 m bus = 8. One tile = 16 units = 24.2 m along, 18.5 m across.
+PPM=44/9                                  # pixels at normal zoom for a metre across and up
 def length(metres):
-    """`length` of a vehicle in the yaml: a section of the 847 is 22.2 m and 11 long, a 24.5 m coach 12, a 26.4 m one 13"""
-    return round(metres*11/22.2)
+    """`length` of a vehicle in the yaml: a section of the 847 (22.2 m) is 15, a 24.5 m coach 16, a 26.4 m one 17, a 12 m bus 8"""
+    return round(metres*UNIT)
+UNIT=11/22.2*4/3                          # units for a metre along the track
+def share(metres,unit=None):
+    """the lengths of a unit whose joints fall between whole lengths: its sum as near as it goes, the rest to the sections that need it most"""
+    u=unit or len(metres); out=[]
+    for j in range(0,len(metres),u):
+        q=[m*UNIT for m in metres[j:j+u]]; w=[int(x) for x in q]
+        for k in sorted(range(len(q)),key=lambda k:w[k]-q[k])[:round(sum(q))-sum(w)]: w[k]+=1
+        out+=w
+    return tuple(out)
 def squeeze(metres):
     """how much shorter than wide and high it is drawn, so that it fills exactly its `length`"""
     return round(length(metres)*4*2**.5/(metres*PPM),5)

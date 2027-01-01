@@ -29,6 +29,7 @@
 agency: RegioJet
 type: "362.2"
 copyright: vojtechzicha      # original art: a 3D model rendered by tools/blendrender
+centred: true                # every vehicle is drawn in the middle of its cell, build.py puts it in its place
 windows_lit_when_loaded: false
 
 display:
@@ -64,7 +65,7 @@ vehicles:
       engine_type: electric
       power: 3480
       gear: 150
-      length: 8
+      length: 11
     extended:
       axles: 4
 
@@ -89,7 +90,7 @@ vehicles:
       engine_type: electric
       power: 3480
       gear: 150
-      length: 8
+      length: 11
     extended:
       axles: 4
 
@@ -114,7 +115,7 @@ vehicles:
       engine_type: electric
       power: 3480
       gear: 150
-      length: 8
+      length: 11
     extended:
       axles: 4
 
@@ -139,7 +140,7 @@ vehicles:
       engine_type: electric
       power: 3480
       gear: 150
-      length: 8
+      length: 11
     extended:
       axles: 4
 
@@ -164,7 +165,7 @@ vehicles:
       engine_type: electric
       power: 3480
       gear: 150
-      length: 8
+      length: 11
     extended:
       axles: 4
 
@@ -189,7 +190,7 @@ vehicles:
       engine_type: electric
       power: 3480
       gear: 150
-      length: 8
+      length: 11
     extended:
       axles: 4
 

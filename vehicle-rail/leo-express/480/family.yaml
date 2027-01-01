@@ -1,6 +1,7 @@
 agency: LeoExpress
 type: "480"
 copyright: vojtechzicha      # original art: a 3D model rendered by tools/blendrender
+centred: true                # every vehicle is drawn in the middle of its cell, build.py puts it in its place
 # no image_offset: the rail default [0, 4] matches the renderer's anchors
 #
 # Windows light up at night only while passengers are aboard.
@@ -64,7 +65,7 @@ vehicles:
       retire_month: 1
       waytype: track
       freight: Passagiere
-      length: 10
+      length: 14
       engine_type: electric
       power: 1000
       gear: 130
@@ -93,7 +94,7 @@ vehicles:
       retire_month: 1
       waytype: track
       freight: Passagiere
-      length: 8
+      length: 11
     extended:
       axles: 2
 
@@ -119,7 +120,7 @@ vehicles:
       retire_month: 1
       waytype: track
       freight: Passagiere
-      length: 8
+      length: 11
     extended:
       axles: 2
 
@@ -145,7 +146,7 @@ vehicles:
       retire_month: 1
       waytype: track
       freight: Passagiere
-      length: 8
+      length: 11
     extended:
       axles: 2
 
@@ -171,7 +172,7 @@ vehicles:
       retire_month: 1
       waytype: track
       freight: Passagiere
-      length: 10
+      length: 14
       engine_type: electric
       power: 1000
       gear: 130

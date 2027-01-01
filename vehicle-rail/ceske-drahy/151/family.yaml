@@ -7,6 +7,7 @@
 agency: CeskeDrahy
 type: "151"
 copyright: vojtechzicha      # original art: a 3D model rendered by tools/blendrender
+centred: true                # every vehicle is drawn in the middle of its cell, build.py puts it in its place
 windows_lit_when_loaded: false
 
 display:
@@ -35,7 +36,7 @@ vehicles:
       weight: 82
       power: 4000
       gear: 160
-      length: 8
+      length: 11
       intro_year: 2009
       intro_month: 10
       retire_year: 2999

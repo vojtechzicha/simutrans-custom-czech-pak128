@@ -2,6 +2,7 @@ agency: DPChomutov
 type: "SOR_NSG_12"
 # Sprites carry their own lane placement.
 image_offset: [0, 0]
+centred: true                # every vehicle is drawn in the middle of its cell, build.py puts it in its place
 # Windows light up at night only while passengers are aboard.
 windows_lit_when_loaded: true
 copyright: vojtechzicha
@@ -15,7 +16,7 @@ display:
 # SOR NSG 12 of DP měst Chomutova a Jirkova, three buses of December 2026 (283-285); no photograph
 # was seen, the front is assumed.
 # Figures as vehicle-bus/mdpo/sor_nsg_12.
-# Sprite: 3D model tools/blendrender/sor_ns.py, rendered by tools/blendrender/sheet.py in the scale of the trains (12 m = 6, 18.75 m = 5 + 4).
+# Sprite: 3D model tools/blendrender/sor_ns.py, rendered by tools/blendrender/sheet.py in the scale of the trains.
 
 vehicles:
   - id: "SOR_NSG_12"
@@ -40,7 +41,7 @@ vehicles:
       retire_month: 1
       waytype: road
       freight: Passagiere
-      length: 6
+      length: 8
       engine_type: diesel
       power: 213
       gear: 53

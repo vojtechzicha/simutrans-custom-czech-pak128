@@ -1,6 +1,7 @@
 agency: DPPraha
 type: "M1"
 copyright: vojtechzicha      # original art: a 3D model rendered by tools/blendrender
+centred: true                # every vehicle is drawn in the middle of its cell, build.py puts it in its place
 # no image_offset: the rail default [0, 4] matches the renderer's anchors
 #
 # Windows light up at night only while passengers are aboard.
@@ -28,8 +29,8 @@ display:
 #
 # Sprites: a 3D model in the new style (January 2027). One script draws both types of the Prague
 # metro; doors, windows and heights of the 81-71M are measured on a broadside photograph, the M1
-# follows photographs from the Kačerov depot. A set is 96.4-96.7 m = 48 units long (10 + 9 + 10 +
-# 9 + 10), exactly three tiles; every car has a row of its own, because the joints fall between
+# follows photographs from the Kačerov depot. A set is 96.4-96.7 m = 64 units long (13 + 13 + 13 +
+# 12 + 13), exactly four tiles; every car has a row of its own, because the joints fall between
 # whole lengths. Only the complete set of five is buildable. `<livery>@2x.png` is the same sheet
 # at double size, shown when zoomed in. Regenerate: `python tools/blendrender/sheet.py dpp/m1`.
 
@@ -55,7 +56,7 @@ vehicles:
       intro_month: 6
       waytype: track
       freight: Passagiere
-      length: 10
+      length: 13
       engine_type: electric
     extended:
       axles: 4
@@ -81,7 +82,7 @@ vehicles:
       intro_month: 6
       waytype: track
       freight: Passagiere
-      length: 9
+      length: 13
       engine_type: electric
     extended:
       axles: 4
@@ -95,7 +96,7 @@ vehicles:
     tail: false
     prev: ["M1.2-2"]
     next: ["M1.2-4"]
-    fields: {<<: *mid, length: 10}    # the joints of the set fall between whole lengths
+    fields: {<<: *mid, length: 13}    # the joints of the set fall between whole lengths
     extended:
       axles: 4
 
@@ -108,7 +109,7 @@ vehicles:
     tail: false
     prev: ["M1.3"]
     next: ["M1.1-rear"]
-    fields: *mid
+    fields: {<<: *mid, length: 12}
     extended:
       axles: 4
 
@@ -121,7 +122,7 @@ vehicles:
     tail: true
     prev: ["M1.2-4"]
     next: []
-    fields: *cab
+    fields: {<<: *cab, length: 13}
     extended:
       axles: 4
 

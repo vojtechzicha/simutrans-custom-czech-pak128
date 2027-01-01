@@ -16,6 +16,7 @@
 agency: CeskeDrahy
 type: "371"
 copyright: vojtechzicha      # original art: a 3D model rendered by tools/blendrender
+centred: true                # every vehicle is drawn in the middle of its cell, build.py puts it in its place
 windows_lit_when_loaded: false
 
 display:
@@ -49,7 +50,7 @@ vehicles:
       engine_type: electric
       power: 3080
       gear: 140
-      length: 8
+      length: 11
     extended:
       axles: 4
 
