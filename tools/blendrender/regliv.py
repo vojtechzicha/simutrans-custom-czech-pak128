@@ -15,11 +15,19 @@ def P(body=WH,roof=None,low=(),chin=None,nose=None,rear=None,rbump=None,extra=No
     for a in("sill","cant","cantline","cap","pod","pod_ac","rtop","rframe","fstripe"):
         if a in k: k[a]=t(k[a]) if k[a] is not None and not callable(k[a]) else k[a]
     d.update(k); return d
+_loco_letters=letters; FITW=[None]
+def letters(p,q,u,z,u0,z0,h,text,col,wide=.62,slant=0,gap=1):
+    """loco.letters, but a word never gets wider than the place its mark has between axle and door: first the letters get narrower, then lower"""
+    W=FITW[0]
+    if W:
+        k=5*W/((5+gap)*len(text)*h)
+        if k<wide: wide=max(k,.50); h2=min(h,5*W/((5+gap)*len(text)*wide)); z0+=(h-h2)/2; h=h2
+    return _loco_letters(p,q,u,z,u0,z0,h,text,col,wide,slant,gap)
 def mark(f):
-    """a decoration f(p, mask, u = metres along the side as one reads it, z, a = its left end) put at from .. to metres from the front on both sides"""
+    """a decoration f(p, mask, u = metres along the side as one reads it, z, a = its left end) put at from .. to metres from the front on both sides; it ends before the rear wheel, on the door side before the next door"""
     def g(G,a,b):
-        D=[d for d,_ in G.DR if d>a]; lim=(min(D)-.12) if D else G.B-.4; br=min(b,lim)       # on the door side a mark ends before the next door
-        def h(p,m,x,z,R,Lf): G.w=b-a; f(p,Lf,m,z,a,G); G.w=br-a; f(p,R,-m,z,-br,G)
+        D=[d for d,_ in G.DR if d>a]; r=min([x for x,*_ in G.AX if x>a+1] or [G.B])-.62; b=min(b,r) if a<r-1 else b; lim=(min(D)-.12) if D else G.B-.4; br=min(b,lim)
+        def h(p,m,x,z,R,Lf): G.w=FITW[0]=b-a; f(p,Lf,m,z,a,G); G.w=FITW[0]=br-a; f(p,R,-m,z,-br,G); FITW[0]=None
         return h
     return g
 mid=lambda G:G.A0+.75                                                         # just behind the front wheel
@@ -96,11 +104,13 @@ def tqm(G):                                                                   # 
     return P((246,202,12),led=WHITE_LED,extra=f)
 def rvs(G): return P((244,230,160),roof=(246,234,176),low=[(.80,(48,132,220))],chin=(244,230,160),rbump=(244,230,160))
 def krodos(G): return P(extra=lambda p,m,x,z,R,Lf:p.put(p.flank&(z>.72)&(z<G.BZ-.04),t((74,156,230))),rear=(74,156,230),rbump=WH)
-def zgroup(G):                                                                # two hills behind the front axle, the round emblem with its tree over the rear
-    g,N=(70,164,76),(34,46,104)
-    def f(p,m,x,z,R,Lf): a=G.A0+.7; p.put(p.flank&(z<G.BZ)&(z<.36+.62*np.exp(-((m-a-.9)/.62)**2)),t(N)); p.put(p.flank&(z<G.BZ)&(z<.36+.48*np.exp(-((m-a-1.7)/.70)**2)),t(g))
-    def l(p,m,x,z,R,Lf): r=np.hypot(x-1.45,z-1.55); p.put(p.flank&(r<1.02)&(r>.80),t(g)); p.put(p.flank&(r<.80)&(z<1.45),t(N)); p.put(p.flank&(np.hypot(x-1.45,z-1.78)<.42),t(N)); p.put(p.flank&(r<.80)&(z<1.0),t(g))
-    return P(extra=f,late=l)
+def zgroup(G):                                                                # "Kroměříž, Crossway (2 generace)" (7Z7 0104, places off measure/crossway_2024.py): a navy hill and a green one before it behind the front wheel; over the rear axle a tall thin green ring from the skirt to the roof, navy above, green below, a white tree, a navy hill down to the corner
+    V,N=(38,140,66),(44,50,100); a0,a1=G.A0,G.AX[1][0]; c=a1+1.45; top=getattr(G,"GT",2.85)
+    def l(p,m,x,z,R,Lf):
+        q=p.flank&(z>.28); w=q&(z<level(G,m)); s=lambda u:np.clip(u,-1,1); p.put(w&(z<.30+.87*np.cos(s((m-a0-1.90)/1.55)*np.pi/2)**1.2)&(m>a0+.45)&(m<a0+3.4),N); p.put(w&(z<.25+.62*np.cos(s((m-a0-2.45)/1.1)*np.pi/2)**.8)&(np.abs(m-a0-2.45)<1.1),V)
+        zc=(top+.35)/2; k=np.hypot((m-c)/1.12,(z-zc)/(top-zc)); p.put(q&(z<.25+1.15*np.cos(s((m-c-.9)/1.5)*np.pi/2))&(m>c)&(m<G.B-.1)&(z<level(G,m)),N); p.put(q&(z<.25+1.10*np.cos(s((m-c+.75)/1.0)*np.pi/2))&(np.abs(m-c+.75)<1.0)&(z<level(G,m)),V)
+        p.put(q&(k<.88)&(z>1.25),N,.3); p.put(q&(k<.88)&(z>1.25)&(z<1.9-.9*(m-c+1)),V,.3); p.put(q&(k<1)&(k>.88),V,.3); [p.put(q&(k<.88)&(np.abs(m-c-d*(z-.45)*.55)<.085)&(z<1.45),W_) for d in(-1,0,1)]
+    return P(late=l)
 def retrobus(G): return P((248,166,32))
 def retroblue(G): return P((246,164,28),roof=(90,152,214),rframe=K)                                                   # the light blue roof of the coach's earlier paint
 def retroblack(G): return P((246,164,28),roof=(32,32,36),rframe=K)                                                     # black from the windows up
@@ -117,7 +127,18 @@ def tisnovlow(G): return P(extra=lambda p,m,x,z,R,Lf:[p.put(p.flank&(np.abs(z-c)
 def dukz(G): return P((68,174,72),roof=(84,188,86))
 def vvautobusy(G): N=(34,46,110); return P(low=[(.92,N)],rear=N,rbump=N,cantline=None,extra=lambda p,m,x,z,R,Lf:(p.put(p.flank&(np.abs(z-.98)<.04),t((96,160,226))),p.put((x<.9)&(z<G.EDGE),t(N))))
 # ---- Ústecký, Liberecký, Jihočeský, Karlovarský, Plzeňský kraj, Vysočina
-def duk(G): return P((74,172,44),roof=(98,190,68))
+def star(p,q,u,z,c,zc,r):
+    """DÚK's four arrows: blue left, orange right, green up, red down"""
+    a,b=u-c,z-zc
+    for k,l,c_ in ((-a,b,(64,132,200)),(a,b,(236,140,40)),(b,a,(120,200,90)),(-b,a,(206,44,40))): p.put(q&(k>.10*r)&(k<r)&(np.abs(l)<np.where(k>.5*r,r-k,.20*r)),c_)
+def duk(G):                                                                   # off 105 in "Rumburk, Komenského, autobus DÚK" and the picture of the side: all green; the star and the kraj's name behind the front wheel, a white slogan between the rear door and the rear wheel, on the tail the star under two lines
+    W=(236,246,232); a,b=mid(G),G.AX[-1][0]
+    def f(p,m,x,z,R,Lf):
+        for s,u,c in both(R,Lf,m,a,a+2.3,G): star(p,s,u,z,c+.42,1.00,.36); [p.word(s,u,c+.92,c+2.0-.2*i,1.14-.17*i,1.25-.17*i,W,size=.08) for i in range(3)]
+        for s,u,c in both(R,Lf,m,b+.75,G.B-.4,G): p.word(s&(z<level(G,m)),u,c,c+2.2,1.12,1.34,W,size=.11)
+    def e(p,m,x,z,G):
+        k=(x<.30)&(p.nx<-.5); u=-p.y; star(p,k,u,z,-.30,.92,.24); [p.word(k,u,-.02,.72-.1*i,.98-.13*i,1.06-.13*i,W,size=.07) for i in range(2)]; [p.word(k,u,-.72+.1*i,.72-.1*i,1.50-.16*i,1.60-.16*i,W,size=.08) for i in range(2)]
+    return P((70,178,46),roof=(98,190,68),extra=f,ends=e)
 def idol(G):                                                                  # the red ring with "idol", the name of the kraj with its stripes
     def f(p,s,u,z,a,G): c=(206,34,42); r=np.hypot(u-a-.36,z-.76); p.put(s&(r<.33)&(r>.20),c); p.put(s&(np.hypot(u-a-.36,z-.76)<.07),c); p.word(s,u,a+.85,a+2.6,.80,1.02,c,size=.10); [p.put(s&(u>a+.85)&(u<a+2.6-.3*i)&(np.abs(z-.66+.10*i)<.032),c) for i in range(3)]
     return P(extra=mark(f)(G,mid(G),mid(G)+2.6))
@@ -157,10 +178,10 @@ def odiszelkruh(G): return P(late=ring(G,"green"))
 def odiscervkruh(G): return P(late=ring(G,"red"))
 def odiscerveno(G):                                                           # signal red, a line of folk ornament under the windows, the big white ODIS
     R_=(224,26,34); return P(R_,extra=and_(lambda p,m,x,z,R,Lf:p.put(p.flank&(z<G.BZ-.06)&(z>G.BZ-.20)&(np.mod(m,.24)<.13),W_),mark(lambda p,s,u,z,a,G:letters(p,s,u,z,a,.44,G.BZ-.72,"ODIS",W_,.86))(G,mid(G),mid(G)+2.3)))
-def csad3(G):                                                                 # 3ČSAD ("SOR CNG12 č. 628 in Zlatník", 43-1106, the Crossway 51-1006): green up to the moulding, a white bonnet between green lamps, ČSAD and its round sign behind the front door
-    g,d=(87,166,57),(28,128,58); z1={"cn":.937,"cw":1.05,"uw":.75,"nb":.765}.get(getattr(G,"kind",""),.80)
-    def f(p,s,u,z,a,G): h=G.BZ-z1; letters(p,s,u,z,a,z1+h*.30,h*.42,"CSAD",d,.80); p.put(s&(np.abs(np.hypot(u-a-h*2.15,z-z1-h*.48)-h*.24)<h*.055),d); p.put(s&(np.abs(u-a-h*2.15)<h*.04)&(np.abs(z-z1-h*.48)<h*.2),d)
-    return P(low=[(z1,g)],chin=g,rbump=g,extra=mark(f)(G,1.75,1.75+2.45*(G.BZ-z1)))
+def csad3(G):                                                                 # 3ČSAD ("SOR CNG12 č. 628 in Zlatník", 43-1106, the Crossway 51-1006): green up to the moulding, a white bonnet, green under the crease of the nose, ČSAD and its round sign above the front wheel (left) and behind the front door (right)
+    g,d=(87,166,57),(28,128,58); z1={"cn":.937,"cw":1.05,"irb":.98,"uw":.75,"nb":.765}.get(getattr(G,"kind",""),.80)
+    def f(p,s,u,z,a,G): h=max(G.BZ-z1,.38); b=z1; letters(p,s,u,z,a,b+h*.22,h*.60,"CSAD",d,.72); p.put(s&(np.abs(np.hypot(u-a-h*2.25,z-b-h*.50)-h*.27)<h*.07),d); p.put(s&(np.abs(u-a-h*2.25)<h*.05)&(np.abs(z-b-h*.5)<h*.24),d)
+    return P(low=[(z1,g)],chin=g,rbump=g,undercrease=True,extra=mark(f)(G,max(1.95,G.A0-.45),max(1.95,G.A0-.45)+2.7*max(G.BZ-z1,.36)))
 def csad3zel(G): v=csad3(G); return dict(v,late=ring(G,"green"))
 def csadzelena(G): g=(38,114,46); return P(g,roof=(48,128,56),extra=lambda p,m,x,z,R,Lf:(p.put(p.flank&(z<G.BZ)&(x<2.4)&(noise(m,z,.35,5)>.58),t((70,168,68))),p.put(Lf&(np.abs(m-G.A0-1.3)<.10)&(z>.52)&(z<.98),W_)))
 def transdevruh(G): v=transdev(G); return dict(v,late=ring(G,"red"))
@@ -309,10 +330,19 @@ REG=dict(sebusfialovobila=sebus,olympia=olympia,zelenoseda=cartourgreen,decinbil
     kyjovbilomodra=kyjov,psotabilozluta=psota,zelena=zelena,tisnovbilomodra=tisnov,adosabilohneda=adosa,vydosbilomodra=vydos,cdbusbilomodra=cdbus,idzk=idzk,tqmzluta=tqm,rvskremovomodra=rvs,krodosmodrobila=krodos,bilazelenomodra=zgroup,retrobuszluta=retrobus,vvautobusymodra=vvautobusy,dukzelena=duk,idol=idol,
     zluta=lambda G:P((246,200,20)),cervena=cervena,busem=busem,gwbus=gwbus,ideska=ideska,vdv=vdv,karlovarskykraj=karlovarskykraj,plzenskykraj=plzenskykraj,bilazelenykruh=odiszelkruh,bilacervenykruh=odiscervkruh,odiscervenocerna=odiscerveno,**{"3csadbilozelena":csad3,"3csadzelena":csadzelena},
     pribramcervena=cervena,pribramcervenocerna=pribramcc,ceskytesinbilozluta=tesin,arrivamodra=prerov,smsmbila=smsm,smsmcervena=lambda G:smsm(G,(214,30,38)),litomericebila=litomerice,comettbila=comett,mestskacervenobila=lambda G:dict(dppx(G),sill=None),dpmcbcervena=cervena)
-def dpkv(G):                                                                  # blue below, patches of green and turquoise triangles behind the front wheel and at the rear
+def tris(p,q,u,z,u0,z0,w,flip=False):
+    """Karlovy Vary's cluster of triangles, w wide, its left lower corner at u0, z0: one large and smaller ones, green to one side, blue to the other"""
+    v=((u0+w-u) if flip else (u-u0))/w; h=(z-z0)/w; a,b=((38,150,92),(40,140,214)) if not flip else ((40,140,214),(38,150,92))
+    for P_,c in (([(.02,.10),(.02,.92),(.50,.52)],a),([(.54,.50),(.54,.98),(.84,.74)],b),([(.10,.02),(.52,.44),(.52,.02)],b),([(.58,.20),(.58,.44),(.78,.32)],a),([(.82,.50),(.82,.72),(.98,.61)],a),([(.62,.00),(.62,.14),(.80,.07)],b)): p.put(q&inside(v,h,P_),c)
+def dpkv(G):                                                                  # off 160 in "Jáchymov, náměstí Republiky, zastávka u radnice" and "Karlovy Vary, terminál (01)": blue up to the height of the wheel arches and under the crease of the nose, clusters of green and blue triangles on the corners of the front, behind the front wheel, at the rear of the side and on the tail
+    B_=(44,136,222); z1=.95 if getattr(G,"kind","") in("cw","irb") else .74; a=mid(G); b=G.AX[-1][0]+.80
     def f(p,m,x,z,R,Lf):
-        for a,b in ((mid(G),mid(G)+2.2),(G.B-2.2,G.B-.4)): q=p.flank&(z<.74)&(z>.40)&(m>a)&(m<b); i=np.floor((m+z*.6)/.34).astype(int)%3; p.put(q&(i==0),t((58,162,104))); p.put(q&(i==1),t((6,176,204)))
-    return P(low=[(.74,(20,144,234))],extra=f)
+        for s,u,c in both(R,Lf,m,a,a+1.5,G): tris(p,s&(z<level(G,m)),u,z,c+.2,.55,1.15)
+        for s,u,c in both(R,Lf,m,b,G.B-.3,G): tris(p,s,u,z,c,.60,1.25,True)
+    def e(p,m,x,z,G):
+        n=(m<.55)&(p.nx>.45)&(z>.66)&(z<1.20); y=p.y; tris(p,n&(y<-.48),y,z,-1.10,.70,.62); tris(p,n&(y>.48),y,z,.48,.70,.62,True)
+        k=(x<.30)&(p.nx<-.5)&(z>.85)&(z<1.72); tris(p,k,-y,z,-.42,.84,.84)
+    return P(low=[(z1,B_)],chin=B_,rbump=B_,undercrease=True,extra=f,ends=e)
 def dpmb(G): return P(low=[(.74,(216,36,28))],chin=(216,36,28),rbump=(216,36,28),led=GREEN_LED,extra=lambda p,m,x,z,R,Lf:G.HF is False and G.kind=="cw" and p.put(p.flank&(np.abs(z-G.BZ-.06)<.05)&(m>max(b for a,b in G.DR if b<G.AX[1][0])),RD))
 def dpmp(G): R_=(210,30,43); return P(chin=(216,216,216),fstripe=R_,extra=lambda p,m,x,z,R,Lf:(p.put(p.flank&(z>.66)&(z<.90),t(R_)),p.put(p.flank&(z>G.GT)&(z<G.EDGE),t(R_))),cant=R_)
 FAMLIV={"mhd-pribram/crossway_le_city_12m/pribramcervenocerna":pribramcw,**{f"idsjmk/{k}/borszlutomodra":borstown for k in ("citywide_lf_12m_cng","citywide_ii_lf_11_5m_cng")},**{f"idsjmk/{k}/borszlutomodra":borsjmk for k in ("crossway_le_line_12m","crossway_line_12m","interlink_ld_14_7m")},"idol/zelena":lambda G:P((60,176,60)),"idsok/irizar_i6s_15_4m/arrivamodra":arrivacoach,"idzk/crossway_le_line_13m/zelena":zelzgroup,"mhd-cesky-tesin/scania_citywide_lf_10_9m/ceskytesinbilozluta":tesinsc,"dpp/36tr/fialova":fialova,"idsok/beulas_aura/retrobuszluta":retroblue,"idsok/magelys_pro_12_8m/retrobuszluta":retroblack,"idsok/irisbus_crossway_le_12m/retrobuszluta":retrole,

@@ -89,7 +89,7 @@ def step(G,m):
     h=getattr(G,"hump",None); return h[2]*(np.clip((m-h[0])/(h[1]-h[0]),0,1) if getattr(G,"WR",None) else sm((m-h[0])/(h[1]-h[0]))) if h else 0.0
 def paint(o,G):
     def f(p,m,k):
-        x=G.B-m; Z=p.z-step(G,m)*np.clip((p.z-1.20)/.35,0,1); sides(p,m,x,Z,o,G); G.face(p,m,p.z,p.y,p.ay,(p.nx>.28)&(m<1.3),o,G); G.back(p,x,Z,-p.y,p.ay,(p.nx<-.45)&(x<.9),o,G)
+        x=G.B-m; Z=p.z-step(G,m)*np.clip((p.z-1.20)/.35,0,1); sides(p,m,x,Z,o,G); G.face(p,m,p.z,p.y,p.ay,(p.nx>.28)&(m<1.3),o,G); G.back(p,x,Z,-p.y,p.ay,(p.nx<-.45)&(x<.9),o,G); o.get("ends") and o["ends"](p,m,x,p.z,G)      # marks on front and tail, after them
         p.weather(G.EDGE,dirt=.55,light=.10 if sum(o["roof"])>560 else 0,soot=G.soot)
     return f
 def roof(o,G):
