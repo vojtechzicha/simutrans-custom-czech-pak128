@@ -23,7 +23,9 @@ HERE=Path(__file__).resolve().parent; ROOT=HERE.parent.parent
 # lamps (head, tail or None) and per livery the colour of the thin line that is kept in full colour (None = no line)
 YELLOW=(236,186,36); RED=(206,34,32)
 FAMILIES={"847":dict(script="cd_847.py",metres=(22.2,22.2),lamps=("head","tail"),out="vehicle-rail/ceske-drahy/847/sprites",
-                     liveries=dict(najbrt2=YELLOW,pidsedocervena=YELLOW,plzenskykraj=None,pardubickykraj=RED))}
+                     liveries=dict(najbrt2=YELLOW,pidsedocervena=YELLOW,plzenskykraj=None,pardubickykraj=RED)),
+          "844":dict(script="cd_844.py",metres=(21.865,21.865),lamps=("head","tail"),out="vehicle-rail/ceske-drahy/844/sprites",
+                     liveries=dict(najbrt2=YELLOW,pardubickykraj=RED,plzenskykraj=None))}
 SS=8*PPM; r2=2**.5
 STEP=[(-4,-2),(0,-2*r2),(4,-2),(4*r2,0),(4,2),(0,2*r2),(-4,2),(-4*r2,0)]      # px per carunit, columns w nw n ne e se s sw
 GROUND=[(59,89.5),(64,81.7),(69,89.5),(60.5,92),(59,89.5),(64,88.7),(69,89.5),(60.5,92)]   # middle of an 8-unit vehicle on the rails

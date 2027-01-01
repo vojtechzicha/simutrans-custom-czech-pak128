@@ -69,7 +69,7 @@ locomotive types a savegame still runs.
 | ČD řada 841.3 (Stadler RegioSpider) | PID šedo-červená |
 | ČD řada 842 ("Kvatro") + 054 / 954 trailers | Najbrt 1, Najbrt 2; trailers Najbrt 2, červeno-krémová |
 | ČD řada 843 ("Rakev") + 043 / 943 trailers | Najbrt 1, Najbrt 2, červeno-krémová (943 Najbrt only) |
-| ČD řada 844 (PESA RegioShark) | Najbrt 2, Pardubický kraj, Plzeňský kraj |
+| ČD řada 844 (PESA RegioShark), **new style** | Najbrt 2, Pardubický kraj, Plzeňský kraj |
 | ČD řada 847 (PESA RegioFox), **new style** | Najbrt 2, PID šedo-červená, Plzeňský kraj, Pardubický kraj |
 | ČD řada 848 (Stadler GTW 2/6) | Najbrt 2 with Olomoucký kraj decals |
 | ČD řada 854 ("Hydra") | Najbrt 2, červeno-krémová |
@@ -84,8 +84,8 @@ locomotive types a savegame still runs.
 | ČD ComfortJet, 9-car set incl. Afmpz 880 driving trailer and BRmpz 882 (CZR art) | ComfortJet |
 | ČD railjet (7-car) and InterJet (5-car), each also turned round (CZR art, ported 1:1) | railjet, InterJet |
 
-The 847 is a 3D model in the new style, and so will be every ČD train made or changed from
-now on. Most older ČD sheets are drawn in this repo, either rendered from box models or
+The 844 and 847 are 3D models in the new style, and so will be every ČD train made or changed
+from now on. Most older ČD sheets are drawn in this repo, either rendered from box models or
 repainted from pak128.CS bodies (the units, and the Eso / Peršing / Bastard and
 Brejlovec locomotives on TommPa9's drawings). The 151, 242 and 380 keep
 TommPa9's hand-drawn pak128.cs sheets as they are. The railjet, InterJet and

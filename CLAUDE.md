@@ -191,7 +191,7 @@ Convention: a vehicle's windows light up at night **only while passengers are ab
 
 ### Trains: the new style (`tools/blendrender/`)
 
-**The owner, 1 January 2027: "we'll never do the old style train ever again. We'll make sure all match the 847 scale but take inspiration from CZTR."** Everything in `vehicle-rail/` that is made or changed from now on is a 3D model rendered in Blender, like the RegioFox `vehicle-rail/ceske-drahy/847`, the first one and the pattern. CZTR ("Czech realistic replacement") is the OpenTTD set whose look the owner wants: soft light, muted and slightly dirty paint, real roof equipment and running gear, a light ground shadow.
+**The owner, 1 January 2027: "we'll never do the old style train ever again. We'll make sure all match the 847 scale but take inspiration from CZTR."** Everything in `vehicle-rail/` that is made or changed from now on is a 3D model rendered in Blender, like the RegioFox `vehicle-rail/ceske-drahy/847`, the first one and the pattern, and the RegioShark `844`. CZTR ("Czech realistic replacement") is the OpenTTD set whose look the owner wants: soft light, muted and slightly dirty paint, real roof equipment and running gear, a light ground shadow.
 
 - **Never use the old methods for a train again**: no box renders (`tools/railrender/`), no zone repaints of pak128.CS drawings (`tools/railpaint/`), no ported drawings. Their sections below only explain the sheets that are still there.
 - **A request for a train means the new style, without asking.** Also a new livery, an art fix or another operator's copy of a train that is still in the old style: model the train and do all liveries of that family, so that no family mixes the two. One body is one script, with the liveries of every operator that runs it.
@@ -208,9 +208,9 @@ Convention: a vehicle's windows light up at night **only while passengers are ab
 
 #### Making one
 
-1. **References.** The side drawing on vagonweb.cz for measures (known length over its pixels gives the scale), photographs from Wikimedia Commons: the side, the front, and one from above for the roof. Nothing of them goes into the art. List them in the script.
+1. **References.** The side drawing on vagonweb.cz for measures (known length over its pixels gives the scale), photographs from Wikimedia Commons: the side, the front, and one from above for the roof. Nothing of them goes into the art. List them in the script. No drawing (844): read windows, doors and seams off several photographs and solve them together, `tools/blendrender/measure/` shows how; the lens is in the photograph's EXIF. Look for photographs of every livery, the old sheets and yaml notes had the Plzeň front wrong.
 2. **The model**, one script in `tools/blendrender/` on `stage.py` (light, camera, materials, `skin` for a body, `prim` for boxes and cylinders, `bogie`, the render loop) and `kit.py` (scale, the paint of each livery, `noise`, `pchip`, `light_roof`; a new livery's colours go there, so that all its trains match). Copy the structure of `cd_847.py`: outline from measured points, paint as a function of x, y, z, livery from `LIVERY`. Don't touch light, camera or scale: they make the trains match. Give it real bogies, underframe and roof equipment; the old coaches have no visible bogies in the diagonal views.
-3. **Check the shape by measuring, not by eye**: `sheet.py FAMILY --check DIR` renders it straight from the side and from the places of the photographs. Lay the outline over the drawing. The first 847 nose was up to 0.9 m too low and only that showed it.
+3. **Check the shape by measuring, not by eye**: `sheet.py FAMILY --check DIR` renders it straight from the side and from the places of the photographs. Lay the outline over the drawing, or the model over the photograph from the same camera (the `s14` view of `cd_844.py`). The first 847 nose was up to 0.9 m too low and only that showed it.
 4. **Sheets**: an entry in `FAMILIES` of `sheet.py`, then `python tools/blendrender/sheet.py [family or family/livery] [--preview DIR]`. It renders the eight directions in colour and as masks and writes `<livery>.png` and `<livery>@2x.png`, about 15 s a livery (several in parallel are fine). Needs Blender 5 and a Metal GPU.
 5. **Set as full pixels, never blended**: passengers' glass in the lit special `4D4D4D` (cab glass stays plain), one lamp pixel a lamp (`FFFF53` in front, `FF211D` at the rear), and any thin line that matters, such as the yellow 1st class stripe, drawn about twice its height (owner: blended in it was "less visible than in photos").
 6. **A white or light grey roof needs `kit.light_roof`**, or domes and steps in it can't be seen (owner, comparing PID and Plzeň with Najbrt). Strengthening light and shadow in the finished picture was tried instead and only bleached the white.
@@ -282,7 +282,6 @@ One module paints each group of families:
 | `cd_sukafon.py` (on the older `zonemap.py` framework) | 809, 810 + 010, 811 + 012 |
 | `cd_rs1.py` | 840, 841, 841.2, 841.3 |
 | `cd_84x_85x.py` | 842 + 054 / 954, 843 + 043 / 943, 854 |
-| `cd_pesa.py` | 844 (the 847 is a 3D model, `tools/blendrender`) |
 | `cd_642.py` | 642 Desiro |
 | `cd_814.py` | 814.0 + 914, 814.2 trio |
 | `cd_471.py` | 471 CityElefant |

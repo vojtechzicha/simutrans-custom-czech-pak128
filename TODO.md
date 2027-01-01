@@ -18,9 +18,9 @@ Every train will become a 3D model in the style of the ČD 847 (`CLAUDE.md`, "Tr
 the owner's. Later the other vehicles, stations and buildings follow.
 
 - [x] ČD **847** RegioFox, all four liveries (1 January 2027).
+- [x] ČD **844** RegioShark, all three liveries (1 January 2027).
 - [ ] All other families in `vehicle-rail/`. Nothing is chosen yet; proposed first: the locomotives 714, 750.7 and 754 with the
   Bdmteeo 294 / 296 and Bdpee 231 coaches. Those coaches now sit about 3 px too high in the diagonal views and show no bogies there.
-- [ ] 844 RegioShark: the same PESA LINK body as the 847, so most of its model exists.
 
 ## Missing types and liveries
 
