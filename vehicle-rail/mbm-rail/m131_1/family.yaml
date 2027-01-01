@@ -1,6 +1,6 @@
 agency: MBMRail
 type: "M131.1"
-copyright: vojtechzicha      # original art, rendered from a box model
+copyright: vojtechzicha      # original art: a 3D model rendered by tools/blendrender
 
 # Windows light up at night only while passengers are aboard.
 windows_lit_when_loaded: true
@@ -30,13 +30,10 @@ display:
 # (photos zub_M1311280_2022, zub_Zubrnice_2025_01, zub_Hurvinek; KŽC drawing
 # M131.1302 for the layout).
 #
-# Sheet: rendered by tools/railrender/mbm_hurvinek.py (shared with the blm
-# family) on the tools/railrender box raycaster; regenerate with
-# `python tools/railrender/ops.py mbm-rail/m131_1`. Window, door and wheel
-# positions in metres from the M131.1302 side drawing, both sides the
-# 180-degree turn of each other, the white line one full pixel. No pak128.CS or
-# installed art of the M 131.1 exists. Length 6 (12.1 m at 2.02 m/cu), drawn
-# from the front anchor.
+# Sprites: a 3D model in the new style (January 2027). Doors, windows and wheels from the side
+# drawing of M 131.1302, the plan with its tapered ends, face and roof after photographs.
+# `<livery>@2x.png` is the same sheet at double size, shown when zoomed in. Regenerate: `python
+# tools/blendrender/sheet.py mbm-rail/m131_1`.
 
 vehicles:
   - id: "M131.1"

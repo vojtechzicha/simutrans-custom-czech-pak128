@@ -70,3 +70,5 @@ for path,liv in (("zssk/813","cervenobilasiva"),("kzc/813_2","pidmodrobilacerven
 # KŽC: M 262 "kredenc" (830, 831), 21.24 m, and M 286.1 (851), 24.79 m
 FAMILIES["kzc/830"]=dict(script="m262.py",metres=(21.24,21.24),lamps=("both","both"),liveries=dict(polomaceny=None,cervenozluta=dict(rows=(0,))))
 FAMILIES["kzc/851"]=dict(script="m84x.py",metres=(24.79,),lamps=("both",),liveries=none("polomaceny"))
+# Tatra M 131.1 "Hurvínek", 12.10 m
+FAMILIES["mbm-rail/m131_1"]=dict(script="m131.py",metres=(12.10,),lamps=("both",),liveries=none("vinova"))
