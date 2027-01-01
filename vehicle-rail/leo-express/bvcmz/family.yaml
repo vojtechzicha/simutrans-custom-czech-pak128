@@ -1,6 +1,6 @@
 agency: LeoExpress
 type: "Bvcmz"
-copyright: vojtechzicha      # original art, drawn from scratch
+copyright: vojtechzicha      # original art: a 3D model rendered by tools/blendrender
 # Windows light up at night only while passengers are aboard.
 windows_lit_when_loaded: true
 
@@ -21,8 +21,13 @@ display:
 # no LE branding. 11 equal windows plus a frosted WC window at each end
 # (vagonWEB drawing, photos Commons 50-91 011 and LE 232 at Naumburg).
 #
-# Sprites are rendered from a box model (tools/railrender/ric.py; regenerate
-# with `python tools/railrender/leo.py bvcmz`), original art. Couples with any locomotive or coach.
+# Couples with any locomotive or coach.
+#
+# Sprites: a 3D model in the new style (January 2027). All plain coaches are one model
+# (`coach.py`): the body of the type with its doors, steps, skirts, bogies, ventilators or air
+# conditioning and rubber gangways; windows and doors in metres off the side drawings are in
+# `coach_data.py`. `<livery>@2x.png` is the same sheet at double size, shown when zoomed in.
+# Regenerate: `python tools/blendrender/sheet.py leo-express/bvcmz`.
 
 vehicles:
   - id: "Bvcmz248.5"

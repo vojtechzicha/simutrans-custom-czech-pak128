@@ -1,6 +1,6 @@
 agency: KZC
 type: "Y"
-copyright: vojtechzicha      # original art, rendered from a box model
+copyright: vojtechzicha      # original art: a 3D model rendered by tools/blendrender
 # Windows light up at night only while passengers are aboard.
 windows_lit_when_loaded: true
 
@@ -26,12 +26,11 @@ display:
 # yellow line under the roof edge, the RychBar a red one over the bar half and
 # yellow "RychBar" script.
 #
-# Sprites are rendered from a box model with window / door positions from the
-# KŽC side drawings (kzc.cz/image/B_272-6.png, BDs_328-2, RBDs_422-2,
-# A_092-0), drawn on the footprint of the pak128.CS coaches (length 12 like
-# CD_B249, the ČD Y coach). Rendered by tools/railrender/kzc_yvoz.py;
-# regenerate with `python tools/railrender/ops.py kzc/y_vozy`.
-# Rows: 0 B, 1 BDs, 2 RBDs, 3 A.
+# Sprites: a 3D model in the new style (January 2027). All plain coaches are one model
+# (`coach.py`): the body of the type with its doors, steps, skirts, bogies, ventilators or air
+# conditioning and rubber gangways; windows and doors in metres off the side drawings are in
+# `coach_data.py`. `<livery>@2x.png` is the same sheet at double size, shown when zoomed in.
+# Regenerate: `python tools/blendrender/sheet.py kzc/y_vozy`.
 
 vehicles:
   - id: "B"

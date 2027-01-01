@@ -1,22 +1,18 @@
-# RegioJet ex-DB UIC-X coaches. Original art drawn from scratch: box models from the
-# vagonWEB scale side drawings (10 px = 1 m), rendered by tools/railrender/rjcoach.py
-# (regenerate with `python tools/railrender/regiojet.py uicx`), 26.4 m = length 13.
-# Livery: Patrik Kotas 2011, RAL 1028 melon yellow + anthracite window band + silver
-# doors, red/navy "|| REGIOJET" logo. Sources: vagonWEB RJ fleet description (Sep 2026),
-# cs.wikipedia (Vůz Ampz/ABmz/Amz/Bmz RJ), rj.macoslav.cz.
-# Ex-DB UIC-X couchette bodies (Bcm 243 family, 1960s-70s): round light-grey roof with
-# sloping ends, drop-light windows, folding doors. Bc100 = Bcmz 50-91 (modernised
-# "Lůžko" couchette, 3-4 per compartment), Bc300 = Bcmz 50-71 (unmodernised, 160 km/h),
-# Bc200 = Bcmz 59-90 (ex-Bvcmbz 249 wheelchair couchette, one door inboard), B200 = Bmz
-# 29-90 (the same body with seats and the RJ Bistro counter, R8 car 3). Night trains
-# Praha-Košice(-Čop) and Praha-Kraków-Przemyśl.
-# RJ car codes are used as vehicle ids (they are painted on every car and used in RJ
-# consist lists); display_id is the RJ car code
-# (as vagonWEB shows it, so a depot search for it finds the car) and the UIC type.
+# RegioJet ex-DB UIC-X coaches. Livery: Patrik Kotas 2011, RAL 1028 melon yellow + anthracite
+# window band + silver doors, red/navy "|| REGIOJET" logo. Sources: vagonWEB RJ fleet
+# description (Sep 2026), cs.wikipedia (Vůz Ampz/ABmz/Amz/Bmz RJ), rj.macoslav.cz. Ex-DB UIC-X
+# couchette bodies (Bcm 243 family, 1960s-70s): round light-grey roof with sloping ends,
+# drop-light windows, folding doors. Bc100 = Bcmz 50-91 (modernised "Lůžko" couchette, 3-4 per
+# compartment), Bc300 = Bcmz 50-71 (unmodernised, 160 km/h), Bc200 = Bcmz 59-90 (ex-Bvcmbz 249
+# wheelchair couchette, one door inboard), B200 = Bmz 29-90 (the same body with seats and the RJ
+# Bistro counter, R8 car 3). Night trains Praha-Košice(-Čop) and Praha-Kraków-Przemyśl. RJ car
+# codes are used as vehicle ids (they are painted on every car and used in RJ consist lists);
+# display_id is the RJ car code (as vagonWEB shows it, so a depot search for it finds the car)
+# and the UIC type.
 
 agency: RegioJet
 type: "UICX"
-copyright: vojtechzicha      # original art, drawn from scratch
+copyright: vojtechzicha      # original art: a 3D model rendered by tools/blendrender
 windows_lit_when_loaded: true
 
 display:
@@ -24,6 +20,12 @@ display:
   agency_cs: "RegioJet"
   family_en: "ex-DB UIC-X"
   family_cs: "ex-DB UIC-X"
+
+# Sprites: a 3D model in the new style (January 2027). All plain coaches are one model
+# (`coach.py`): the body of the type with its doors, steps, skirts, bogies, ventilators or air
+# conditioning and rubber gangways; windows and doors in metres off the side drawings are in
+# `coach_data.py`. `<livery>@2x.png` is the same sheet at double size, shown when zoomed in.
+# Regenerate: `python tools/blendrender/sheet.py regiojet/uicx`.
 
 vehicles:
   - id: "Bc100"

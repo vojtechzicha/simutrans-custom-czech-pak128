@@ -165,7 +165,7 @@ vehicles:
     role_en: "1st/2nd class control car ABfbrdtn 795"
     role_cs: "řídicí vůz 1./2. třídy ABfbrdtn 795"
     row: 4
-    liveries: [najbrt2, cervenokremova]
+    liveries: [najbrt1, najbrt2, cervenokremova]
     head: false
     tail: true
     prev: ["842", "054"]
@@ -194,7 +194,7 @@ vehicles:
     role_en: "front 1st/2nd class control car ABfbrdtn 795"
     role_cs: "přední řídicí vůz 1./2. třídy ABfbrdtn 795"
     row: 5
-    liveries: [najbrt2, cervenokremova]
+    liveries: [najbrt1, najbrt2, cervenokremova]
     head: true
     tail: false
     prev: ["842", "954", "954.2", "843/843", "843/943"]

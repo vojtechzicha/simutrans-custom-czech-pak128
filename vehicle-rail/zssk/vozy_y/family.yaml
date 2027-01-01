@@ -1,6 +1,6 @@
 agency: ZSSK
 type: "UIC-Y"
-copyright: vojtechzicha      # original art, rendered from a box model
+copyright: vojtechzicha      # original art: a 3D model rendered by tools/blendrender
 # Windows light up at night only while passengers are aboard.
 windows_lit_when_loaded: true
 
@@ -38,10 +38,13 @@ display:
 # vagonWEB); side b as drawn. Only the Aeer 033/042-044 carry the big "1 plus"
 # lettering; the cars seen in CZ are plain, so it is left out.
 #
-# Sprites are rendered from a box model: tools/railrender/zssk_coaches.py on
-# tools/railrender/coachkit.py; regenerate with
-# `python tools/railrender/zssk_coaches.py vozy_y`. Length 12 = 24.5 m.
-# Coaches couple with any locomotive or coach (prev/next: any).
+# Coaches couple with any locomotive or coach (prev/next: any)
+#
+# Sprites: a 3D model in the new style (January 2027). All plain coaches are one model
+# (`coach.py`): the body of the type with its doors, steps, skirts, bogies, ventilators or air
+# conditioning and rubber gangways; windows and doors in metres off the side drawings are in
+# `coach_data.py`. `<livery>@2x.png` is the same sheet at double size, shown when zoomed in.
+# Regenerate: `python tools/blendrender/sheet.py zssk/vozy_y`.
 
 vehicles:
   - id: "Apeer19-70"

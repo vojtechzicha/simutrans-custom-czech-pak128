@@ -1,16 +1,12 @@
-# Ex-ÖBB Eurofima / Z1 UIC-Z 26.4 m coaches bought by ČD 2014-2019, many rebuilt
-# by Pars nova / DPOV. The bodies are the same; the window frames tell them apart
-# (vagonWEB variants: white -br, black -cr, blue -mr), plus roof equipment and
-# pictograms. Four Bmz 232 still wear the ÖBB grey-red (livery obb).
-# Original art drawn from scratch: box models from the vagonWEB scale side drawings,
-# rendered by tools/railrender/cdcoach.py (regenerate with
-# `python tools/railrender/cd_coaches.py coach_obb`). Najbrt 2: RAL 7035 lower body,
-# RAL 5003 line and doors, RAL 5015 window band, light line, RAL 5003 roof; the yellow
-# RAL 1003 line marks the 1st-class part only.
+# Ex-ÖBB Eurofima / Z1 UIC-Z 26.4 m coaches bought by ČD 2014-2019, many rebuilt by Pars nova /
+# DPOV. The bodies are the same; the window frames tell them apart (vagonWEB variants: white
+# -br, black -cr, blue -mr), plus roof equipment and pictograms. Four Bmz 232 still wear the ÖBB
+# grey-red (livery obb). Najbrt 2: RAL 7035 lower body, RAL 5003 line and doors, RAL 5015 window
+# band, light line, RAL 5003 roof; the yellow RAL 1003 line marks the 1st-class part only.
 
 agency: CeskeDrahy
 type: "exOBB"
-copyright: vojtechzicha      # original art, drawn from scratch
+copyright: vojtechzicha      # original art: a 3D model rendered by tools/blendrender
 windows_lit_when_loaded: true
 
 display:
@@ -18,6 +14,12 @@ display:
   agency_cs: "ČD"
   family_en: "ex-ÖBB"
   family_cs: "ex-ÖBB"
+
+# Sprites: a 3D model in the new style (January 2027). All plain coaches are one model
+# (`coach.py`): the body of the type with its doors, steps, skirts, bogies, ventilators or air
+# conditioning and rubber gangways; windows and doors in metres off the side drawings are in
+# `coach_data.py`. `<livery>@2x.png` is the same sheet at double size, shown when zoomed in.
+# Regenerate: `python tools/blendrender/sheet.py ceske-drahy/coach_obb`.
 
 vehicles:
   - id: "Bmz226"

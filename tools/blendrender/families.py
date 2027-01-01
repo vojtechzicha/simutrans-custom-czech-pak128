@@ -42,7 +42,7 @@ FAMILIES["ceske-drahy/814_2"]=dict(script="m814.py",metres=(14.22,13.97,14.22),l
 FAMILIES["gw-train-regio/814_5"]=dict(script="m814.py",metres=(14.22,)*4,lamps=("head","tail","head","tail"),liveries=none("oranzovozelena"))
 # ČD 842, 843, 854 with their trailers and control cars
 FAMILIES["ceske-drahy/842"]=dict(script="m84x.py",metres=(25.2,24.5,24.5,24.5,24.5,24.5),lamps=("both","both","tail","head","tail","head"),
-                                 liveries=dict(najbrt1=dict(rows=(0,)),najbrt2=YELLOW,cervenokremova=YELLOW))
+                                 liveries=dict(najbrt1=dict(thin=YELLOW,rows=(0,4,5)),najbrt2=YELLOW,cervenokremova=YELLOW))
 FAMILIES["ceske-drahy/843"]=dict(script="m84x.py",metres=(25.2,19.7,19.7,19.7),lamps=("both","both","tail","head"),liveries=none("najbrt1","najbrt2","cervenokremova"))
 FAMILIES["ceske-drahy/854"]=dict(script="m84x.py",metres=(24.79,),lamps=("both",),liveries=none("cervenokremova","najbrt2","polomaceny"))
 # Alstom Coradia LINT: 41.81 m in two halves, 27.26 m in one car
@@ -129,3 +129,31 @@ FAMILIES["kzc/749"]=dict(script="bardotka.py",metres=(16.5,),lamps=V,liveries=no
 FAMILIES["kzc/751"]=dict(script="bardotka.py",metres=(16.5,),lamps=V,liveries=none("cervenozluta"))
 for path,metres,liv in (("ceske-drahy/714",14.24,none("cervenomodra","najbrt2","najbrt1_2","cyklohracek")),("ceske-drahy/743_2",14.22,none("najbrt2")),("ceske-drahy/704",7.5,none("cervenokremova","najbrt2","najbrt1_2")),("ceske-drahy/794",7.94,none("najbrt2")),("ceske-drahy/799",7.24,none("oranzovomodra","najbrt2")),
                         ("regiojet/703",7.22,none("cervenobila")),("regiojet/730",13.98,none("fialovozluta")),("regiojet/740",13.6,none("bilozelena")),("mbm-rail/708",9.45,none("oranzovomodra"))): FAMILIES[path]=dict(script="hoods.py",metres=(metres,),lamps=V,liveries=liv)
+# ---- coaches: the types and their lengths are in coach_data.py
+import coach_data as _C
+def _coach(path,thin=None,**liv):
+    """liv: name = None (every row) or the rows that wear it"""
+    L=[_C.CD[i.partition("-")[0]]["L"] if path.startswith("ceske") else 26.4 for i in _C.ROWS[path]] if path in _C.ROWS else [T["L"] for _,T in sorted(_C.COACH[path].items())]
+    FAMILIES[path]=dict(script="coach.py",metres=tuple(L),lamps=(None,)*len(L),liveries={k:dict(**({"rows":v} if v else {}),**({"thin":thin} if thin else {})) for k,v in liv.items()})
+_coach("ceske-drahy/coach_uicz",YELLOW,najbrt2=None,najbrt1=(3,)); _coach("ceske-drahy/coach_uicy",YELLOW,najbrt2=None); _coach("ceske-drahy/coach_bautzen",YELLOW,najbrt2=None,najbrtwrbila=(3,))
+_coach("ceske-drahy/coach_honecker",najbrt2=None,najbrt1=(0,1,3),zelenobila=(0,1)); _coach("ceske-drahy/coach_obb",YELLOW,najbrt2=None,obb=(1,)); _coach("ceske-drahy/coach_y70",YELLOW,najbrt2=None,najbrtbd2=(5,),najbrtbd1=(5,))
+for _p in ("astra","sbb","uicx"): _coach("regiojet/"+_p,zluta=None)
+_coach("regiojet/db",zluta=None,dbic=(5,7))
+_coach("regiojet/obb",zluta=None,zlutacervenastrecha=(0,3))
+_coach("obb/ic",obbsedocervena=None); _coach("obb/nightjet",nightjet=None,nightjet2=(0,)); _coach("die-landerbahn/alexvozy",alex=None); _coach("european-sleeper/vozy",vinovokremova=(0,2,3),euroexpressmesic=(0,1),rdcmodra=(0,4),nerezova=(5,))
+_coach("mav/ic",mavic=None); _coach("mav/nocni",mavic=None); _coach("pkp-intercity/vozy",intercity=None); _coach("pkp-intercity/nocni",modrobila=None)
+_coach("zssk/vozy_z",YELLOW,cervenobilasiva=None); _coach("zssk/vozy_y",YELLOW,cervenobilasiva=None); _coach("zssk/wlabmee",cervenobilasiva=None)
+_coach("leo-express/ic",sedooranzova=None); _coach("leo-express/bvcmz",rdcmodra=None); _coach("kzc/y_vozy",YELLOW,csdzelena=None)
+# ---- Siemens Viaggio Comfort sets, 26.4 m: cab cars at the tail of one half of the sheet, leading in the other
+_V=lambda rows,cabs:dict(script="viaggio.py",metres=(26.4,)*rows,lamps=tuple(cabs.get(i) for i in range(rows)))
+FAMILIES["ceske-drahy/railjet"]=dict(_V(14,{6:"tail",7:"head"}),liveries=dict(railjet=YELLOW)); FAMILIES["ceske-drahy/interjet"]=dict(_V(10,{}),liveries=dict(interjet=YELLOW))
+FAMILIES["ceske-drahy/comfortjet"]=dict(_V(7,{5:"tail",6:"head"}),liveries=dict(comfortjet=YELLOW)); FAMILIES["obb/railjet"]=dict(_V(10,{4:"tail",9:"head"}),liveries=none("railjet"))
+FAMILIES["obb/cityshuttle"]=dict(script="cityshuttle.py",metres=(26.4,26.4),lamps=("head",None),liveries=none("cityshuttle"))
+# ---- double-deckers
+FAMILIES["ceske-drahy/coach_patrove"]=dict(script="patrove.py",metres=(26.8,26.8),lamps=(None,None),liveries=none("najbrt2"))
+FAMILIES["ceske-drahy/13ev"]=dict(script="patrove.py",metres=(26.8,)*4,lamps=("head","tail",None,None),liveries=dict(najbrt2=YELLOW))
+FAMILIES["obb/dosto"]=dict(script="patrove.py",metres=(27.1,26.8),lamps=("head",None),liveries=none("cityshuttle","cityjet"))
+_coach("ceske-drahy/coach_studenka",YELLOW,najbrt2=None,najbrt1=(3,4,5,6,7,8)); FAMILIES["ceske-drahy/coach_studenka"]["lamps"]=(None,)*5+("head","tail","head","tail")
+FAMILIES["leo-express/talgo6"]=dict(script="talgo.py",metres=(12.2,13.1,13.1,13.1,13.1,12.4),lamps=("head",None,None,None,None,"tail"),liveries=none("bilooranzova"))
+# ---- trailers of the old railcars
+FAMILIES["kzc/bix"]=dict(script="privesy.py",metres=(18.5,18.5),lamps=(None,None),liveries=none("polomaceny")); FAMILIES["kzc/bmx"]=dict(script="privesy.py",metres=(24.72,),lamps=(None,),liveries=none("polomaceny")); FAMILIES["mbm-rail/blm"]=dict(script="privesy.py",metres=(12.2,),lamps=(None,),liveries=none("tmavocervena"))

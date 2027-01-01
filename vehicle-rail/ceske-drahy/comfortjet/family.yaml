@@ -1,20 +1,15 @@
-# ČD ComfortJet (Siemens Viaggio Comfort, 2022-26), 20 nine-car sets:
-# loco + Bdmpz 883 + 4x Bmpz 885 + Bbmpz 884 + BRmpz 882 + Ampz 881 + Afmpz 880 driving
-# trailer (push-pull since 6/2026). The 883 / 885 / 884 / 881 are the CZR ComfortJet
-# ported 1:1 (the set couples either way round, as in CZR); the Afmpz 880 reuses the
-# CZR railjet Afmpz 890 cab car and the BRmpz 882 the CZR ARbmpz 892 without the
-# 1st-class line (same Siemens family, same painted style). The middle cars look
-# alike on purpose: the fixed order of the set tells them apart. The set also runs
-# the other way round, loco + Afmpz 880-front (cab leading) + 881 + 882 + 884 +
-# 4x 885 + 883, as before push-pull approval.
-# Art: CZR (Lubak91, CZR-vehicles-rail-pass-CD.pak), frozen in
-# tools/railrender/src/czr_cd_jets.png; regenerate with
-# `python tools/railrender/cd_coaches.py comfortjet`. Cost, capacity, speed, weight and
-# coupling lists as in the CZR pak (intro 2008/12, retire 2048 kept from CZR).
+# ČD ComfortJet (Siemens Viaggio Comfort, 2022-26), 20 nine-car sets: loco + Bdmpz 883 + 4x Bmpz
+# 885 + Bbmpz 884 + BRmpz 882 + Ampz 881 + Afmpz 880 driving trailer (push-pull since 6/2026).
+# The 883 / 885 / 884 / 881 are the CZR ComfortJet ported 1:1 (the set couples either way round,
+# as in CZR); the Afmpz 880 reuses the CZR railjet Afmpz 890 cab car and the BRmpz 882 the CZR
+# ARbmpz 892 without the 1st-class line (same Siemens family, same painted style). The middle
+# cars look alike on purpose: the fixed order of the set tells them apart. The set also runs the
+# other way round, loco + Afmpz 880-front (cab leading) + 881 + 882 + 884 + 4x 885 + 883, as
+# before push-pull approval.
 
 agency: CeskeDrahy
 type: "ComfortJet"
-copyright: Lubak91
+copyright: vojtechzicha      # original art: a 3D model rendered by tools/blendrender
 windows_lit_when_loaded: true
 
 display:
@@ -22,6 +17,12 @@ display:
   agency_cs: "ČD"
   family_en: "ComfortJet"
   family_cs: "ComfortJet"
+
+# Sprites: a 3D model in the new style (January 2027). One model for all Siemens Viaggio Comfort
+# sets (`viaggio.py`): doors, display, window bands and lettering solved by perspective from
+# photographs; the cab car has the face of the Vectron (InnoTrans 2024). `<livery>@2x.png` is the
+# same sheet at double size, shown when zoomed in. Regenerate: `python tools/blendrender/sheet.py
+# ceske-drahy/comfortjet`.
 
 vehicles:
   - id: "Bdmpz883"

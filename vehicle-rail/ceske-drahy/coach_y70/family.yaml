@@ -1,15 +1,12 @@
-# Bautzen Y/B 70 UIC-Y 24.5 m coaches (1970s-80s): R9 Vysočina, R12, R20 and
-# regional trains. BDs 449 runs in plain Najbrt 2 and in the BD scheme (blue lower
-# body as well), with a blue (BD 2) or grey (BD 1) roof.
-# Original art drawn from scratch: box models from the vagonWEB scale side drawings,
-# rendered by tools/railrender/cdcoach.py (regenerate with
-# `python tools/railrender/cd_coaches.py coach_y70`). Najbrt 2: RAL 7035 lower body,
-# RAL 5003 line and doors, RAL 5015 window band, light line, RAL 5003 roof; the yellow
-# RAL 1003 line marks the 1st-class part only.
+# Bautzen Y/B 70 UIC-Y 24.5 m coaches (1970s-80s): R9 Vysočina, R12, R20 and regional trains.
+# BDs 449 runs in plain Najbrt 2 and in the BD scheme (blue lower body as well), with a blue (BD
+# 2) or grey (BD 1) roof. Najbrt 2: RAL 7035 lower body, RAL 5003 line and doors, RAL 5015
+# window band, light line, RAL 5003 roof; the yellow RAL 1003 line marks the 1st-class part
+# only.
 
 agency: CeskeDrahy
 type: "Y70"
-copyright: vojtechzicha      # original art, drawn from scratch
+copyright: vojtechzicha      # original art: a 3D model rendered by tools/blendrender
 windows_lit_when_loaded: true
 
 display:
@@ -17,6 +14,12 @@ display:
   agency_cs: "ČD"
   family_en: "Y/B 70"
   family_cs: "Y/B 70"
+
+# Sprites: a 3D model in the new style (January 2027). All plain coaches are one model
+# (`coach.py`): the body of the type with its doors, steps, skirts, bogies, ventilators or air
+# conditioning and rubber gangways; windows and doors in metres off the side drawings are in
+# `coach_data.py`. `<livery>@2x.png` is the same sheet at double size, shown when zoomed in.
+# Regenerate: `python tools/blendrender/sheet.py ceske-drahy/coach_y70`.
 
 vehicles:
   - id: "Aee145"

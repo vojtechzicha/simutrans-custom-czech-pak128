@@ -1,6 +1,6 @@
 agency: MBMRail
 type: "Blm"
-copyright: vojtechzicha      # original art, rendered from a box model
+copyright: vojtechzicha      # original art: a 3D model rendered by tools/blendrender
 
 # Windows light up at night only while passengers are aboard.
 windows_lit_when_loaded: true
@@ -23,17 +23,14 @@ display:
 # "Blm 5-2243" is legible on the Aug 2026 photo and on the vlaky.net article
 # "Přípojné vozy řada Clm 1948-1950" (side + plan drawing, dimensions).
 #
-# NOTE: pak128.CS "CSD_Blm" is a different, 1973 car (the Btax 780 trailer of
-# the 810), so no upstream art matches; this one is drawn new.
-#
 # Livery: dark red body (#9A2029) incl. doors and ends, grey arched roof with
 # the stove chimney, black underframe, yellow ČSD lettering (too small for
 # 128 px). Photos: zdopravy 2026 (55377072758, 1473608_Moravek), vlaky.net.
 #
-# Sheet: rendered by tools/railrender/mbm_hurvinek.py (shared with the m131_1
-# family; regenerate with `python tools/railrender/ops.py mbm-rail/blm`): six
-# windows, doors at both ends on both sides (point-symmetric car), panel
-# joints on the lower body, chimney. Length 6 (12.2 m).
+# Sprites: a 3D model in the new style (January 2027). The old railcar trailers are one script
+# (`privesy.py`), openings off the side drawings, shape after photographs. `<livery>@2x.png` is
+# the same sheet at double size, shown when zoomed in. Regenerate: `python
+# tools/blendrender/sheet.py mbm-rail/blm`.
 
 vehicles:
   - id: "Blm"

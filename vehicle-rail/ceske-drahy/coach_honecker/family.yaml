@@ -1,19 +1,15 @@
-# "Honecker" UIC-X 26.4 m open coaches (Bautzen 1989-90), doors at 1/4 and 3/4 of
-# the length: Bdmtee 281 (two bike areas), 275 (one rebuilt into a service
-# compartment), the Bdmtee 263 (281 / 275 with a new interior, 74 seats and bike
-# hooks; outside still a 281: tilting windows, no AC) and the DPOV-refurbished
-# Bdmtee 267 (2019, fixed windows, still no AC). The Bdmtee 265 and 266 (74 + 8 seats,
-# 6 bikes; Sp Česká Třebová - Letovice) have tilting and fixed windows by turns and look
-# the same outside; the year they came is assumed (photographed in 2013).
-# Original art drawn from scratch: box models from the vagonWEB scale side drawings,
-# rendered by tools/railrender/cdcoach.py (regenerate with
-# `python tools/railrender/cd_coaches.py coach_honecker`). Najbrt 2: RAL 7035 lower body,
-# RAL 5003 line and doors, RAL 5015 window band, light line, RAL 5003 roof; the yellow
-# RAL 1003 line marks the 1st-class part only.
+# "Honecker" UIC-X 26.4 m open coaches (Bautzen 1989-90), doors at 1/4 and 3/4 of the length:
+# Bdmtee 281 (two bike areas), 275 (one rebuilt into a service compartment), the Bdmtee 263 (281
+# / 275 with a new interior, 74 seats and bike hooks; outside still a 281: tilting windows, no
+# AC) and the DPOV-refurbished Bdmtee 267 (2019, fixed windows, still no AC). The Bdmtee 265 and
+# 266 (74 + 8 seats, 6 bikes; Sp Česká Třebová - Letovice) have tilting and fixed windows by
+# turns and look the same outside; the year they came is assumed (photographed in 2013). Najbrt
+# 2: RAL 7035 lower body, RAL 5003 line and doors, RAL 5015 window band, light line, RAL 5003
+# roof; the yellow RAL 1003 line marks the 1st-class part only.
 
 agency: CeskeDrahy
 type: "Honecker"
-copyright: vojtechzicha      # original art, drawn from scratch
+copyright: vojtechzicha      # original art: a 3D model rendered by tools/blendrender
 windows_lit_when_loaded: true
 
 display:
@@ -21,6 +17,12 @@ display:
   agency_cs: "ČD"
   family_en: "honecker"
   family_cs: "honecker"
+
+# Sprites: a 3D model in the new style (January 2027). All plain coaches are one model
+# (`coach.py`): the body of the type with its doors, steps, skirts, bogies, ventilators or air
+# conditioning and rubber gangways; windows and doors in metres off the side drawings are in
+# `coach_data.py`. `<livery>@2x.png` is the same sheet at double size, shown when zoomed in.
+# Regenerate: `python tools/blendrender/sheet.py ceske-drahy/coach_honecker`.
 
 vehicles:
   - id: "Bdmtee281"
@@ -76,6 +78,7 @@ vehicles:
     role_en: "2nd class open coach"
     role_cs: "velkoprostorový vůz 2. třídy"
     row: 2
+    liveries: [najbrt2]
     prev: any
     next: any
     fields:
@@ -100,6 +103,7 @@ vehicles:
     role_en: "2nd class coach with bicycle space"
     role_cs: "vůz 2. třídy s prostorem pro kola"
     row: 3
+    liveries: [najbrt2, najbrt1]
     prev: any
     next: any
     fields:
@@ -124,6 +128,7 @@ vehicles:
     role_en: "2nd class coach with bicycle space"
     role_cs: "vůz 2. třídy s prostorem pro kola"
     row: 4
+    liveries: [najbrt2]
     prev: any
     next: any
     fields:
@@ -148,6 +153,7 @@ vehicles:
     role_en: "2nd class coach with bicycle space"
     role_cs: "vůz 2. třídy s prostorem pro kola"
     row: 5
+    liveries: [najbrt2]
     prev: any
     next: any
     fields:
@@ -171,3 +177,13 @@ liveries:
   - color: najbrt2
     name_en: "Najbrt 2"
     name_cs: "Najbrt 2"
+  - color: najbrt1
+    name_en: "Najbrt 1"
+    name_cs: "Najbrt 1"
+    # The first ČD scheme since 2008 (grey roof, no light line under it), still in service on 281,
+    # 275 and 263 (register atlasvozu.cz, January 2027).
+  - color: zelenobila
+    name_en: "green-white"
+    name_cs: "zeleno-bílá"
+    # The ČD scheme of the 1990s, green round the windows and pale below; still in service on a
+    # few 281 and 275 (register atlasvozu.cz, January 2027).

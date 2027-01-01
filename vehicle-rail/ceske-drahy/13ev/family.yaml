@@ -1,16 +1,13 @@
-# Škoda Vagonka 13Ev double-deck push-pull sets (2020-21), ABfbdmteeo 396 driving
-# trailer + Bdmteeo 297 + Bdmteeo 298 (multi-purpose space), with class 750.7 on
-# Ostrava - Frýdlant n. O. - Frenštát p. R. The driving trailer comes as -front
-# (cab leading) and -rear (cab at the tail); both ends couple to anything.
-# Original art drawn from scratch: box models from the vagonWEB scale side drawings,
-# rendered by tools/railrender/cdcoach.py (regenerate with
-# `python tools/railrender/cd_coaches.py 13ev`). Najbrt 2: RAL 7035 lower body,
-# RAL 5003 line and doors, RAL 5015 window band, light line, RAL 5003 roof; the yellow
-# RAL 1003 line marks the 1st-class part only.
+# Škoda Vagonka 13Ev double-deck push-pull sets (2020-21), ABfbdmteeo 396 driving trailer +
+# Bdmteeo 297 + Bdmteeo 298 (multi-purpose space), with class 750.7 on Ostrava - Frýdlant n. O.
+# - Frenštát p. R. The driving trailer comes as -front (cab leading) and -rear (cab at the
+# tail); both ends couple to anything. Najbrt 2: RAL 7035 lower body, RAL 5003 line and doors,
+# RAL 5015 window band, light line, RAL 5003 roof; the yellow RAL 1003 line marks the 1st-class
+# part only.
 
 agency: CeskeDrahy
 type: "13Ev"
-copyright: vojtechzicha      # original art, drawn from scratch
+copyright: vojtechzicha      # original art: a 3D model rendered by tools/blendrender
 windows_lit_when_loaded: true
 
 display:
@@ -18,6 +15,11 @@ display:
   agency_cs: "ČD"
   family_en: "Škoda 13Ev"
   family_cs: "Škoda 13Ev"
+
+# Sprites: a 3D model in the new style (January 2027). The double-deckers are one script
+# (`patrove.py`) with three bodies; openings off the vagonWEB side drawings, shape and paint after
+# photographs. `<livery>@2x.png` is the same sheet at double size, shown when zoomed in.
+# Regenerate: `python tools/blendrender/sheet.py ceske-drahy/13ev`.
 
 vehicles:
   - id: "ABfbdmteeo396-front"

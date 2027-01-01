@@ -1,0 +1,241 @@
+# Coaches hauled by locomotives, drawn from the tables in coach_data.py (openings in metres off side drawings in scale). One model for all: the body of
+# the type (UIC-Z, UIC-Y, UIC-X), its windows, doors, ventilators or air conditioning, bogies, gangways; the liveries as rules (ČD, RegioJet, MÁV,
+# PKP, ZSSK) or as bands from the table. The end walls stand 0.25 m behind the buffer faces and the rubber gangways reach them (see m84x.py).
+# u = metres from the left end as the side is seen, m = metres from the front buffers, s = from the nearer ones.
+import sys,os,numpy as np
+sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
+from loco import *
+import coach_data as CD_
+W_=.25                                                                     # end wall behind the buffer faces
+SECS=dict(z=section([(.92,1.395),(1.25,1.412),(3.10,1.412),(3.40,1.385)],4.05,2.7),y=section([(.92,1.40),(1.25,1.412),(3.05,1.412),(3.32,1.385)],4.05,2.3),x=section([(.92,1.395),(1.25,1.412),(3.05,1.412),(3.35,1.385)],4.05,2.2),db=section([(.92,1.395),(1.25,1.412),(3.05,1.412),(3.40,1.38)],4.05,2.5))
+ENDS=dict(z=([.92,3.45,3.8,4.0,4.05],[0,0,.04,.16,.5],.26,3.2,0),y=([.92,3.28,3.5,3.7,3.9,4.0,4.05],[0,0,.12,.34,.72,1.1,1.6],.46,2.6,0),x=([.92,3.30,3.55,3.75,3.92,4.01,4.05],[0,0,.12,.36,.78,1.2,1.7],.42,2.7,0),db=([.92,3.42,3.75,3.98,4.05],[0,0,.06,.24,.7],.30,3.0,0))
+t_=lambda c,k=.90: tuple(int(v*k) for v in (((c>>16)&255,(c>>8)&255,c&255) if isinstance(c,int) else c))          # a colour off a table: the light brightens it
+RUB=(30,32,35); ALU=(158,163,166); FROST=(150,160,166); YELL=(232,186,34)
+def door(p,q,a,a0,a1,style,col,joint=(44,47,52),z0=.92,z1=3.16,win=(2.0,2.94),lit=True):
+    """a door from a0 to a1 along a: plug and swing one leaf, fold two halves, dbl two leaves"""
+    d=q&(a>a0)&(a<a1)&(p.z>z0-.02)&(p.z<z1); p.put(d,col,.4); e=np.minimum(a-a0,a1-a); p.put(d&((e<.045)|(p.z>z1-.045)),joint); c=(a0+a1)/2; h=(a1-a0)/2
+    if style=="dbl": p.put(d&(np.abs(a-c)<.03),joint); [p.win(q,a,x-h*.26,x+h*.26,*win,.12,frame=.035,fcol=RUB,lit=lit) for x in (c-h/2,c+h/2)]
+    elif style=="fold": p.put(d&(np.abs(a-c)<.022),joint); [p.win(q,a,x-h*.25,x+h*.25,*win,.08,frame=.03,fcol=RUB,lit=lit) for x in (c-h/2,c+h/2)]
+    else: p.win(q,a,c-h*.52,c+h*.52,win[0]-.1,win[1],.14,frame=.035,fcol=RUB,lit=lit)
+def window(p,q,a,w,z,frame=.05,fcol=RUB,frost=FROST,bar=None):
+    """one window of a table"""
+    a0,a1,k=w[:3]; z0,z1=(w[3],w[4]) if len(w)>4 and w[3] is not None else z
+    if k=="h": z0=max(z0,z1-.55)
+    if k in("f","v") and len(w)<5: z0=z0+(.12 if k=="f" else 0)
+    p.win(q,a,a0+.03,a1-.03,z0,z1,.09,frame=frame,fcol=fcol,lit=k not in "fx"); i=q&rr(a,p.z,a0+.03,a1-.03,z0,z1,.09)
+    if k=="f": p.put(i,frost,.3)
+    if k=="v": p.put(i&(p.z>z0+.5),frost,.3)
+    if k=="x": p.put(i,(58,64,70),.2)
+    b=bar or fcol
+    if k=="m": p.put(i&(np.abs(a-(a0+a1)/2)<.05),b)
+    if k=="t": p.put(i&(np.abs(p.z-(z1-.30))<.032),ALU,.4)
+    if k=="p": p.put(i&(np.abs(a-(a1-.44))<.035),b)
+def digit(p,q,u,z,c,d,col,z0=2.14,z1=2.80):
+    """the class: 1 or 2, drawn in strokes"""
+    h=z1-z0; w=h*.30; t=.055
+    if d==1: p.put(q&(np.abs(u-c-.03)<t)&(z>z0)&(z<z1),col); p.put(q&(np.abs((z1-z)-(c-u)*1.1-.02)<t*1.2)&(u<c+.02)&(u>c-w),col)
+    else: k=z1-w; p.put(q&(np.abs(np.hypot(u-c,z-k)-w+.03)<t)&((z>k)|(u>c)&(z>k-w*.7)),col); p.put(q&(np.abs((u-c+w*.9)-(z-z0)*(w*1.55/(h-w)))<t*1.25)&(z>z0)&(z<k-w*.4),col); p.put(q&(np.abs(u-c)<w)&(z>z0)&(z<z0+2*t),col)
+CD_MAX=[26.4]
+def text(p,q,u,z,m,col):
+    """a mark of a table: solid, strokes of lettering or a small picture"""
+    a,b,z0,z1=m[:4]; o=m[5] if len(m)>5 else {}; w=q&(u>a)&(u<b)&(z>z0)&(z<z1)
+    if "bitmap" in o and FAM.startswith("mav"):
+        k=max(0,.85-a)-max(0,b-CD_MAX[0]+.85); a,b=a+k,b+k; c,d=(a+b)/2,(z0+z1)/2; h=(z1-z0)/2
+        if (b-a)/(z1-z0)>3.2: [p.put(q&(np.abs(np.hypot(u-c-e*h*1.5,z-d+h*.2)-h*.78)<.055),col) for e in (-1,1)]; p.put(q&(np.abs(z-d-h*.5)<.05)&(np.abs(u-c)<h*1.1),col); p.put(q&(np.abs(np.abs(u-c)-h*.6-(d+h*.5-z)*.7)<.05)&(np.abs(z-d)<h*.5),col)
+        elif (b-a)/(z1-z0)<1.4: [p.put(q&(np.abs(u-c-e*.3)<.07)&(np.abs(z-d)<h),col) for e in (-1,1)]; p.put(q&(np.abs(u-c+.3)<.20)&(z>d+h*.2)&(z<d+h),col); p.put(q&(np.abs(u-c-.3)<.14)&(z>d),col)
+        else: p.put(q&rr(u,z,a,b,z0+h*.5,z0+h,.06),col); p.put(q&(np.hypot(u-a-.35,z-z0-h*1.35)<.2),col); [p.put(q&(np.abs(u-k)<.06)&(z>z0)&(z<z0+h*.6),col) for k in (a+.1,b-.1)]
+        return
+    if "bitmap" in o:
+        R_=o["bitmap"]; n=max(map(len,R_)); fi=np.clip((z1-z)/(z1-z0)*len(R_)-.5,0,len(R_)-1); fj=np.clip((u-a)/(b-a)*n-.5,0,n-1); i=np.minimum(fi.astype(int),len(R_)-2) if len(R_)>1 else 0*fi.astype(int); j=np.minimum(fj.astype(int),n-2)
+        for c,v in o["legend"].items():                                     # smooth outlines out of the coarse table
+            M=np.array([[float(x==c) for x in r.ljust(n,".")] for r in R_]); M=np.vstack([M,M[-1:]]) if len(R_)==1 else M; k=np.ones((3,3)); g=np.pad(M,1,mode="edge"); M=sum(g[1+e:g.shape[0]-1+e,1+d:g.shape[1]-1+d]*(1.0 if e==d==0 else .34 if e*d==0 else .12) for e in (-1,0,1) for d in (-1,0,1))/2.84
+            y,x=fi-i,fj-j; p.put(w&((M[i,j]*(1-y)*(1-x)+M[i+1,j]*y*(1-x)+M[i,j+1]*(1-y)*x+M[i+1,j+1]*y*x)>.44),t_(v))
+    elif "text" in o: p.word(w,u,a,b,z0+.04,z1-.04,col,size=max(.06,(z1-z0)*.28),much=.44)
+    else: p.put(w&(rr(u,z,a,b,z0,z1,.07)),col)
+# ---------------------------------------------------------------- the types
+def spec():
+    """(name or data) of every row -> dict: L, prof, openings of both sides, equipment"""
+    o=[]
+    if FAM in CD_.ROWS and FAM.startswith("ceske"):
+        for id in CD_.ROWS[FAM]:
+            base,_,turn=id.partition("-"); T=CD_.CD[base]; o.append(dict(T,kind="cd",name=base,turn=turn,prof=T["roofp"],wz=(2.10,3.02),bog=3.7))
+    elif FAM in CD_.ROWS:
+        for id in CD_.ROWS[FAM]:
+            t,ex=CD_.RJ_CARS[id]; T=dict(CD_.RJ[t],**ex); T.setdefault("doors",[(.6,1.4),(25.0,25.8)]); b=T.get("band",(1.95,3.10)); o.append(dict(T,L=26.4,kind="rj",name=id,prof={"euro":"z","db":"db","astra":"z","ux":"x"}[T["roof"]],wz=(b[0]+.12,b[1]-.12),bog=3.7,vents=T["roof"]=="ux",ac=[] if T["roof"]=="ux" else [(9.4,11.4),(15.0,17.0)] if T["roof"]!="astra" else [(3.0,5.6),(20.8,23.4)]))
+    else:
+        for i,T in sorted(CD_.COACH[FAM].items()): o.append(dict(T,cls=1 if any(b[2] in(0xebc40f,0xf2cf0a) for P in (v[i] for k,v in CD_.PAINT.items() if k==(FAM,LIV) and i in v) for b in P.get("bands",())) else 2,kind="tab",row=i,name=f"{FAM}{i}",prof="y" if T["L"]<25 else ("x" if T.get("roof_end_m",0)>.5 else "z"),wz=T.get("win_z",(1.95,3.05)),bog=T.get("bogies",(3.55,))[0]))
+    return o
+def sides(S):
+    """windows and doors of side a (y > 0) and b, both from the left as seen"""
+    L=S["L"]; f=lambda l:[(round(L-w[1],2),round(L-w[0],2))+tuple(w[2:]) for w in l]; win=[tuple(w) for w in S["win"]]; dr=[tuple(d) for d in S["doors"]]
+    if S["kind"]=="cd" and S.get("turn")=="rear": win,dr=f(win),f(dr)
+    return (win,dr),(list(S.get("winb") or f(win)),list(S.get("doorsb") or f(dr)))
+# ---------------------------------------------------------------- the liveries: a function paints the walls and returns what the rest needs
+def najbrt(p,S,f,u,m):
+    z=p.z; n1=LIV in("najbrt1","najbrtbd1"); inv=S.get("inv"); bd=LIV.startswith("najbrtbd"); p.put(z>0,SKY)
+    if LIV=="najbrtwrbila": p.put(z>0,(226,229,231)); p.put((z>1.80)&(z<1.93),NAVY); return dict(roof=(128,130,128),edge=3.34,door=TBLUE,skirt=(56,58,62),ends=(226,229,231),logo=NAVY,num=NAVY,wf=RUB,first=3.19)
+    if inv: p.put((z>1.96)&(z<3.22),NAVY)
+    else: p.put(z<1.96,NAVY)
+    p.put(z<1.79,(206,210,213) if not bd else SKY); inv and p.put((z<1.96)&(z>1.79),SKY)
+    n1 or p.put((z>3.20)&(z<3.34),(206,210,213))
+    return dict(roof=(104,104,98) if n1 else NAVY,edge=3.34 if not n1 else 3.26,door=TBLUE if not bd else TBLUE,skirt=(56,58,62) if S.get("skirt")!="grey" else (122,126,128),ends=SKY,apron=NAVY if FAM.endswith("uicz") and not n1 and S.get("skirt")!="grey" else None,logo=NAVY if not bd else (224,228,230),num=(224,228,230),wf={"w":(206,210,212),"k":(20,21,23),"b":(28,72,140)}.get(S.get("frame"),RUB),first=3.20)
+def zelenobila(p,S,f,u,m):                                                 # ČD of the 1990s: green round the windows, pale below
+    z=p.z; G=(34,92,66); p.put(z>0,G); p.put((z<1.90)&f,(206,208,196)); p.put((z<1.06)&f,G); return dict(roof=(122,124,118),edge=3.30,door=G,skirt=(50,52,52),ends=G,logo=(44,60,52),num=(222,224,214),wf=(156,162,160),first=3.14)
+def obb(p,S,f,u,m):
+    z=p.z; p.put(z>0,(196,198,200)); p.put((z>1.92)&(z<3.36),(142,146,150)); p.put(z<1.06,(196,34,40)); return dict(roof=(150,32,38),edge=3.38,door=(150,154,158),skirt=(50,53,57),ends=(84,88,92),logo=None,num=(226,228,230),wf=(20,21,23),first=3.24,obb=(206,38,44))
+def regiojet(p,S,f,u,m):
+    z=p.z; Y=(238,170,24); B=(40,44,48); b0,b1=S.get("band",(1.95,3.10)); as_=S["roof"]=="astra"; e=3.62 if as_ else {"z":3.50,"db":3.40,"x":3.34}[S["prof"]]; p.put(z>0,Y); p.put((z>b0)&(z<b1),B); p.put(~f&(z>b0)&(not as_),B); p.put((z>e)&as_,(92,97,101)); p.seam((z>3.1)&(z<e)&as_&(np.mod(z,.13)<.02),.8)
+    rf=dict(dark=(86,91,95),light=(160,166,169),red=(146,32,38))["red" if LIV=="zlutacervenastrecha" else S["rc"]]; rf=(96,101,105) if as_ else rf; return dict(roof=rf,edge=e,door=(160,166,170),skirt=(62,66,70) if S["skirt"]=="dark" else (134,140,143),ends=Y,keep=True,logo=None,num=(224,226,226),wf=(26,28,31),first=None,rj=True,frost=(132,142,148))
+def leo(p,S,f,u,m):                                                        # the DB grey kept, its red stripe taken off, orange doors
+    z=p.z; p.put(z>0,(198,201,201)); p.put(f&(z>1.72)&(z<1.90),(184,187,188)); q=f&(z>1.14)&(z<1.48); a=3.0; p.word(q,u,a,a+2.2,1.18,1.42,(58,61,64),size=.10,much=.56); p.put(q&(np.hypot(u-a-2.45,z-1.24)<.07),(222,98,22)); p.word(f,u,15.0,16.6,1.22,1.34,(110,114,118),size=.05)
+    return dict(roof=(122,127,130),edge=3.42,door=(222,96,20),skirt=(140,144,146),ends=(198,201,201),logo=None,num=(58,61,64),wf=RUB,first=None)
+def dbic(p,S,f,u,m):                                                       # DB InterCity, as the open coaches still run for RegioJet
+    z=p.z; p.put(z>0,(200,203,203)); p.put(f&(z>1.66)&(z<1.86),(186,28,34)); return dict(roof=(92,97,100),edge=3.42,door=(200,203,203),skirt=(126,130,133),ends=(200,203,203),logo=None,num=(58,61,64),wf=RUB,first=None)
+def nightjet2(p,S,f,u,m):                                                  # Nightjet since 2024: black band, the red stripe wider at the ends, blue doors with white bars
+    z=p.z; B=(34,38,92); L=S["L"]; e=np.minimum(u,L-u); p.put(z>0,B); p.put(f&(z>1.90)&(z<3.14)&(u>1.7)&(u<L-1.7),(24,25,29)); p.put(f&(z>1.70-.34*np.clip((3.4-e)/2.0,0,1))&(z<1.84),(196,48,48))
+    p.word(f,u,7.0,9.4,1.24,1.44,(206,208,216),size=.08,much=.54); p.word(f,u,18.0,20.6,1.22,1.46,(206,208,216),size=.09,much=.54); return dict(roof=(150,153,156),edge=3.42,door=B,joint=(206,208,212),skirt=(66,69,73),ends=(40,42,52),logo=None,num=(206,208,216),wf=(24,25,29),first=None,bars=True)
+def rdc(p,S,f,u,m):
+    z=p.z; B=(36,82,172); p.put(z>0,B); [p.word(f,u,a,a+2.2,1.18,1.44,(214,218,222),size=.09,much=.52) for a in (7.4,16.8)]
+    return dict(roof=(150,152,151),edge=3.42,door=B,joint=(210,212,212),skirt=(32,70,146),ends=B,logo=None,num=None,wf=RUB,first=None)
+def csd(p,S,f,u,m):                                                        # ČSD green, black sole bar with yellow lettering, aluminium window frames
+    z=p.z; G=(64,92,60); p.put(z>0,G); p.put(z<1.12,(36,38,36)); p.word(f,u,10.6,13.6,.96,1.08,(206,178,40),size=.05,much=.6); k=S.get("stripe"); L=S["L"]
+    if k=="red": p.put(f&(m>1.55)&(m<12.1)&(z>3.14)&(z<3.28),(178,36,40)); p.word(f&(m>5.1)&(m<6.3),u,0,L,2.42,2.72,(216,186,40),size=.10)
+    return dict(roof=(146,148,143),edge=3.30,door=G,joint=(34,48,31),skirt=(46,48,46),ends=G,logo=None,num=(206,208,196),wf=(154,158,152),frost=(140,148,140),first=None,line=k=="yellow")
+def table(p,S,f,u,m):
+    T=CD_.PAINT[FAM,LIV][S["row"]]; z=p.z; a=p.y>0; p.put(z>0,t_(T["body"])); L=S["L"]
+    for b in T.get("bands",()):
+        z0,z1,c=b[:3]; o=b[3] if len(b)>3 else {}
+        if "px" in o: h=.15*o["px"]; k=.15*o.get("below",0); z0,z1=(z1-k-h,z1-k) if z1 is not None else (z0+k,z0+k+h)
+        q=f&(z>z0)&(z<z1); s=o.get("side"); q=q&a if s=="a" else q&~a if s=="b" else q
+        if "x" in o: x0,x1=o["x"]; x0=-9 if x0 is None else x0; x1=99 if x1 is None else x1; w=u if s else np.where(a,u,L-u); q=q&(w>x0)&(w<x1)
+        p.put(q,t_(c))
+        if o.get("over",True): S.setdefault("over",[])
+    g=lambda k,d: t_(T[k]) if T.get(k) is not None else d
+    return dict(roof=g("roof",(120,124,126)),edge=min(S.get("eaves_m",3.40),3.42),door=g("door",t_(T["body"])),skirt=g("under",(50,52,55)),apron=(146,149,152) if FAM=="obb/nightjet" else None,ends=g("ends",t_(T["body"])),logo=None,num=None,wf=g("window_frame",RUB),frost=g("frost",FROST),first=None,marks=T.get("marks",()),joint=g("door_frame",(44,47,52)),overdoor=[b for b in T.get("bands",()) if not(len(b)>3 and b[3].get("over") is False)])
+def _side(T,key,a):                                                        # the bands of one side out of the old pixel rows
+    return [(b[3].get("x"),b[2]) for b in T["bands"] if len(b)>3 and b[3].get("below")==key and "px" in b[3] and b[3].get("side","a")==a]
+def mav(p,S,f,u,m):
+    """MÁV IC: blue ends, a turquoise and blue swoosh round the white side, every diagonal leaning the same way as seen"""
+    T=CD_.PAINT[FAM,LIV][S["row"]]; z=p.z; B,Q,W,K=(28,74,142),(44,158,188),(206,209,206),(28,34,48); p.put(z>0,B); a=u-.40*(z-1.1)
+    for s,q in (("a",f&(p.y>0)),("b",f&(p.y<0))):
+        l=sorted(x for x,c in _side(T,7,s) if c==0x1c4b91); e0=l[0][1]; r0=l[1][1]-.45; w0,w1=next(x for k in (3,2) for x,c in _side(T,k,s) if c==0x1e2433)
+        p.put(q&(a>e0)&(a<r0+2.1),W); p.put(q&(a>e0+2.1)&(a<r0+.55),B); n=q&(a>e0+2.9)&(a<r0-.35)&(z<3.20)&(z>1.16); p.put(n,Q); p.put(n&rr(a,z,e0+4.2,r0-1.6,1.50,2.98,.55),W)
+        p.put(q&rr(u,z,w0,w1,S["wz"][0]-.10,S["wz"][1]+.10,.16),K)
+    return dict(roof=(150,153,155),edge=3.40,door=Q,skirt=(66,72,80),ends=B,logo=None,num=None,wf=(28,34,48),frost=(112,122,134),first=None,marks=T["marks"],ends_over=B)
+def pkp(p,S,f,u,m):
+    T=CD_.PAINT[FAM,LIV][S["row"]]; z=p.z; L=S["L"]
+    if FAM.endswith("nocni"):                                              # night cars: ultramarine, a white belt with the orange line in its lower part
+        U=(44,54,146); p.put(z>0,U); p.put(f&(z>1.36)&(z<1.82),(214,216,220)); p.put(f&(z>1.36)&(z<1.50),(222,84,38)); return dict(roof=t_(T["roof"]),edge=3.40,door=U,skirt=(60,64,68),ends=U,logo=None,num=None,wf=RUB,first=None,marks=[(a,b,1.52,1.80)+tuple(r) for a,b,_,_,*r in T["marks"]])
+    G=t_(T["body"],.92); p.put(z>0,G); top=next(b[2] for b in T["bands"] if len(b)>3 and b[3].get("px")==1 and not b[3].get("below"))
+    band=next((b[3]["x"] for b in T["bands"] if len(b)>3 and b[3].get("px")==3),None); p.put(f&(z>3.17)&(z<3.41)&(u>1.5)&(u<L-1.5),t_(top,1.05))
+    if band: p.put(f&rr(u,z,band[0],band[1],1.84,3.12,.22),(40,40,45))
+    p.put(f&(z>1.62)&(z<1.80),(214,216,219)); p.put(f&(z>1.28)&(z<1.46)&((u<2.9)|(u>5.6))&(u>1.5)&(u<L-1.5),(46,54,146))
+    return dict(roof=t_(T["roof"]),edge=3.42,door=(44,62,150),skirt=(96,101,106),ends=(160,164,170),logo=None,num=None,wf=(40,40,45) if band else RUB,frost=(118,124,132),first=None,marks=T["marks"])
+def zssk(p,S,f,u,m):
+    T=CD_.PAINT[FAM,LIV][S["row"]]; z=p.z; R=(178,32,36); W=(216,217,213); p.put(z>0,W); p.put(z>1.74,R); p.put(z<1.10,(150,150,146)); first=next((b[3]["x"] for b in T["bands"] if b[2]==0xf2cf0a),None)
+    if first: a,b=first; w=np.where(p.y>0,u,S["L"]-u); S["first"]="all"; S["fx"]=(a,b); p.thin(f&(z>3.20)&(z<3.35)&(w>a)&(w<b),YELL)
+    return dict(roof=t_(T["roof"],.86),edge=3.42,door=R,skirt=(44,45,47),ends=W,logo=None,num=None,wf=(28,30,33),frost=(164,170,174),first=None,marks=T["marks"],foot=(150,150,146),keep=True)
+LIVS=dict(sedooranzova=leo,dbic=dbic,nightjet2=nightjet2,csdzelena=csd,mavic=mav,intercity=pkp,modrobila=pkp,cervenobilasiva=zssk,najbrt1=najbrt,najbrt2=najbrt,najbrtbd1=najbrt,najbrtbd2=najbrt,najbrtwrbila=najbrt,zelenobila=zelenobila,obb=obb,zluta=regiojet,zlutacervenastrecha=regiojet)
+# ---------------------------------------------------------------- the cab of the "sysel" (295, 395): upright face, big windscreen raked a little, rounded hood
+SYN=([.92,2.20,3.19,3.45,3.70,3.90,4.0,4.05],[.50,.53,1.03,1.16,1.36,1.62,1.84,2.10],.34,3.2,.10)
+def sysel(p,S,m,u,f,n1):
+    e=-1 if S["turn"]=="rear" else 1; z,ay,yy=p.z,p.ay,p.y*e; s=(p.nx*e>.05)&(m<2.6); n=np.interp(z,SYN[0],SYN[1]); HD=(34,56,118)
+    p.put((m<2.30)&(z>1.0),SKY); n1 or p.put(f&(m>2.30)&(m<2.42)&(z<1.96),NAVY); p.put((m<2.34)&(z>3.24+np.clip(m-.6,0,2)*.18)&((ay<.92)|(m>1.05)),HD); p.put((m<2.3)&(z>3.24)&(ay>=.92)&(m<1.9),SKY)
+    for a,b in ((.82,1.25),(1.78,2.20)): c=f&rr(m,z,a,b,2.20,2.88,.06); p.put(c,(26,28,32),.25); p.glass(f&rr(m,z,a+.05,b-.05,2.26,2.82,.05),False,(64,76,86))
+    p.put(s&(z<2.18)&(p.nx*e>.35),(206,210,213)); p.put(s&(z<1.24),(226,178,34)); p.put(s&(z<1.15),(40,43,48)); hw=np.interp(z,[2.24,3.17],[1.24,1.12]); w=s&(z>2.24)&(z<3.17)&(ay<hw)&(m<1.5); p.put(w,(24,26,29),.2); i=w&(ay<hw-.07)&(z>2.30)&(z<3.11); p.glass(i,False,(66,78,88)); p.put(i&(z>2.90),(148,158,162),.3); [p.put(w&(np.abs(yy-k*.42-(z-2.3)*k*.25)<.022)&(z<2.95),(12,12,14)) for k in (-1,1)]
+    cdlogo(p,s&(p.nx*e>.5)&(z<2.18),yy,z,-.30,1.66,.34,NAVY); light(p,e,s&(z<2.2),np.hypot(ay-1.02,z-1.64),.14); p.put(s&(z<2.2)&(np.hypot(ay-.78,z-1.60)<.08),(150,30,34)); light(p,e,(m<2.2)&(z>3.3)&s,np.hypot(ay,z-3.62),.15,red=(176,182,186),key=False); corner(p,e,1.64,.95,1.43,.14,1.4,S["L"])
+# ---------------------------------------------------------------- the body
+def infirst(S,m):
+    f=S.get("first")
+    if not f: return np.zeros_like(m,bool)
+    if f=="all": return m>-9
+    o=np.zeros_like(m,bool)
+    for a,b in f: o|=(m>a)&(m<b)
+    return o
+def paint(p,S,O):
+    x,z,f=p.x,p.z,p.flank; L=S["L"]; u=np.where(p.y>0,L-x,x); m=(L-x) if S.get("turn")!="rear" else x; lv=rdc if FAM=="leo-express/bvcmz" else LIVS.get(LIV,table); O.clear(); O.update(lv(p,S,f,u,m)); ed=O["edge"]
+    O.get("keep") or p.put(~f&(z<ed+.1),O["ends"]); p.put(z>ed,O["roof"]); p.seam(np.abs(z-ed)<.016,.62); S.get("cab") and sysel(p,S,m,u,f,LIV=="najbrt1"); wf=O["wf"]; fr=O.get("frost",FROST); fw=.05 if wf==RUB or S["kind"]=="tab" else .075
+    if O["first"]: q=f&infirst(S,m)&(z>O["first"])&(z<O["first"]+.15)&(x>W_+.3)&(x<L-W_-.3); p.thin(q,YELL)
+    O.get("line") and p.thin(f&(z>3.13)&(z<3.28)&(x>1.55)&(x<L-1.55),YELL)
+    for q,(win,dr) in zip((f&(p.y>0),f&(p.y<0)),sides(S)):
+        win=sorted(win)
+        for d in dr:
+            st=d[3] if len(d)>3 else S.get("door","plug"); k=d[2] if len(d)>2 else None; lift=S.get("lift") is not None and S["doors"].index(S["doors"][S["lift"]])==dr.index(d) if S["kind"]=="cd" else False
+            door(p,q,u,d[0],d[1],"dbl" if k=="double" or st=="dbl" else st,O["door"],O.get("joint",(44,47,52)),z1=min(3.16,ed-.06)); O.get("bars") and [p.put(q&(np.abs(u-c)<.05)&(z>.95)&(z<3.1),(212,214,218)) for c in (d[0]+.10,d[1]-.10)]; lift and p.put(q&rr(u,z,(d[0]+d[1])/2-.2,(d[0]+d[1])/2+.2,1.35,1.75,.04),(28,84,168))
+        # numerals of the class beside the outer windows, signs on the window band
+        if O["num"] and len(win)>3 and not O.get("rj"):
+            for e,(a,b) in enumerate(((win[0][1],win[1][0]),(win[-2][1],win[-1][0]))):
+                c=(a+b)/2; near=lambda c: S.get("cab") and bool(((q&(np.abs(u-c)<.2))&(m<3.2)).any()) or any(min(abs(c-(x0+x1)/2),abs(L-c-(x0+x1)/2))<.75 for x0,x1,_ in S.get("picto",()))
+                if b-a>=.34 and not near(c): digit(p,q,u,z,c,1 if S.get("cls")==1 or bool((infirst(S,np.array([m[q&(np.abs(u-c)<.2)].mean() if (q&(np.abs(u-c)<.2)).any() else -99.])))[0]) else 2,O["num"],*((2.14,2.80) if b-a>.46 else (2.26,2.68)))
+        for w in win: window(p,q,u,w,S["wz"],fw,wf,fr)
+        for a,b,k in S.get("picto",()):
+            a,b=(a,b) if (S.get("turn")=="rear")==(q is not None and bool((q&(p.y>0)).any())) else (L-b,L-a); c=(a+b)/2
+            if k=="bike": [p.put(q&(np.abs(np.hypot(u-c-e*.24,z-2.42)-.17)<.035),(222,226,230)) for e in (-1,1)]; p.put(q&(np.abs(z-2.52-.25*np.abs(u-c))<.03)&(np.abs(u-c)<.28),(222,226,230))
+            elif k=="kids": p.put(q&rr(u,z,a+.1,b-.1,2.05,3.0,.08)&(noise(u,z,.22,6)>.55),(236,170,60))
+            else: p.put(q&rr(u,z,c-.2,c+.2,2.2,2.6,.04),(28,84,168))
+        for M in O.get("marks",()):
+            s=M[5].get("side") if len(M)>5 else None; yy=bool((q&(p.y>0)).any())
+            if s=="a" and not yy or s=="b" and yy: continue
+            M=M if s or yy else (L-M[1],L-M[0])+tuple(M[2:])
+            if M[2] in(2.2,2.25,2.5) and M[3]-M[2]>.55 and M[1]-M[0]<.45 and M[4] is not None: digit(p,q,u,z,(M[0]+M[1])/2,S.get("cls",2),t_(M[4]),2.10,2.84); continue
+            if M[4]==0xf26522: a,zb=M[0],M[2]+.06; h=min(.5,M[3]-zb); o=t_(M[4]); p.put(q&(np.abs(u-a-.08-(z-zb)*.12)<.075)&(z>zb)&(z<zb+h*1.05),o); R=np.hypot(u-a-.52-(z-zb)*.12,z-zb-h/2); p.put(q&(R<h/2+.02)&(R>h/2-.13)&(u-a-.52<h*.28),o); continue
+            text(p,q&~_doors(u,dr),u,z,M,t_(M[4]) if M[4] is not None else WHITE)
+        if O["logo"]: cdlogo(p,q,u,z,3.3,1.30,.30,O["logo"]); p.word(q,u,4.0,5.5,1.36,1.56,O["logo"],size=.07); p.word(q,u,13.0,16.4,1.04,1.13,(112,118,126) if O["logo"]==NAVY else (196,200,204),size=.05,much=.55)
+        if S.get("word") and O["logo"]: p.word(q,u,9.6,12.0,1.34,1.58,O["logo"],size=.085)
+        if O.get("obb"): p.put(q&rr(u,z,11.7,12.7,1.42,1.78,.06),O["obb"])
+        if O.get("rj"):
+            regiojet_word(p,q,u,z,17.3,1.20,.40); w={"business":(3.4,6.0),"relax":(3.4,5.0),"lowcost":(3.4,5.6),"kids":(3.4,4.8),"night":(3.4,5.4),"bistro":(3.4,5.2)}.get(S.get("word")); w and p.word(q,u,*w,1.26,1.52,(92,78,40) if S["word"]!="night" else (44,60,120),size=.085)
+            for a,b in S.get("num",()): digit(p,q,u,z,(a+b)/2,1 if S.get("numcol")=="1" or S["name"][0]=="A" else 2,O["num"])
+            for M in S.get("marks",()): p.put(q&rr(u,z,M[0],M[1],M[2],M[3],.03),t_(M[4]))
+            S.get("bike") and [p.put(q&(np.abs(np.hypot(u-5.45-e*.24,z-2.42)-.17)<.035),(222,226,230)) for e in (-1,1)]
+    if S.get("roof")=="astra": p.put((z>ed+.02)&(np.abs(np.minimum(x,L-x)-1.9)<.75),(168,172,174))
+    for e in (1,-1):                                                       # end walls
+        if S.get("cab") and e==(-1 if S["turn"]=="rear" else 1): continue
+        g=(p.nx*e>.5); ay=p.ay; p.put(g&(ay<.74)&(z>1.0)&(z<3.32),(34,35,37),.8); p.put(g&(ay<.42)&(z>1.02)&(z<3.1),(96,98,100),.6); p.put(g&(np.abs(ay-1.14)<.07)&(z>1.42)&(z<1.60),(176,32,36),.1)
+    rb=(z>ed+.06); p.c[rb&(np.abs(np.mod(x,1.9)-.95)<.022)]*=.80; S["prof"] in "xy" and p.c.__setitem__(rb&(p.ay>.25)&(np.sin(np.arctan2(z-3.0,p.ay)*46)>.55),p.c[rb&(p.ay>.25)&(np.sin(np.arctan2(z-3.0,p.ay)*46)>.55)]*.86)
+    lr=sum(O["roof"])>400; p.weather(ed,light=.14 if lr else 0,dirt=.9,soot=[(L*.3,0,4,.9,.16),(L*.72,0,4,.9,.16)],ends=(.8,L-.8))
+def _doors(u,dr):
+    o=np.zeros_like(u,bool)
+    for d in dr: o|=(u>d[0])&(u<d[1])
+    return o
+def running(L,X0,skirt,boxes=True,seed=1,wb=2.5,frame=(62,60,57)):
+    """bogies and what hangs under the floor"""
+    for X in (X0,L-X0): lbogie(X,wb,d=.92,frame=frame,beam=(.44,.70),y=1.03,sand=False)
+    box(X0+1.9,L-X0-1.9,-1.08,1.08,.66,.93,(24,24,25),.9); r=np.random.default_rng(seed); u=X0+2.2
+    while boxes and u<L-X0-3.6:
+        w=r.uniform(.9,2.3); h=r.uniform(.34,.52); g=int(r.uniform(-8,10)); c=tuple(max(20,v+g) for v in skirt); [box(u,u+w,q*1.02-.30,q*1.02+.30,h,.93,c,.8,.03) for q in (-1,1)]; u+=w+r.uniform(.2,.8)
+def skirts(L,X0,col):
+    """smooth panels between the bogies, slanted at their ends, with their hatches"""
+    a,b=X0+2.0,L-X0-2.0; dk=tuple(int(v*.66) for v in col)
+    for q in (-1,1):
+        [box(a+k*.16,b-k*.16,q*1.34-.03,q*1.34+.03,.80-k*.10,.91-k*.10,col,.6) for k in range(5)]
+        for c in np.arange(a+1.4,b-1.2,2.3): box(c-.02,c+.02,q*1.375-.006,q*1.375+.006,.42,.90,dk,.8); [box(c+.55,c+1.45,q*1.375-.006,q*1.375+.006,z,z+.035,dk,.8) for z in (.56,.64,.72)]
+    box(a+.3,b-.3,-1.2,1.2,.42,.9,(30,31,32),.9)
+def coach(S,extra=None):
+    def make():
+        O={}; L=S["L"]; E=ENDS[S["prof"]]; d=lambda z: float(np.interp(z,E[0],E[1])); cab=S.get("cab"); ce=0 if not cab else -1 if S["turn"]=="rear" else 1; ny=lambda z: (float(np.interp(z,SYN[0],SYN[1])),*SYN[2:]); hull(SECS[S["prof"]],lambda z:(L-ny(z)[0],*ny(z)[1:]) if ce==1 else (L-W_-d(z),*E[2:]),lambda z:ny(z) if ce==-1 else (W_+d(z),*E[2:]),lambda p:paint(p,S,O),None)
+        rf=O["roof"]; dk=tuple(int(c*.72) for c in rf); gr=tuple(int(c*.45) for c in rf)
+        box(W_+.1,L-W_-.1,-1.33,1.33,.84,.925,O["skirt"],.8)
+        for q,(win,dr) in zip((1,-1),sides(S)):                             # the doors reach below the floor, with their steps
+            for D in dr:
+                a,b=(L-D[1],L-D[0]) if q>0 else D[:2]; box(a+.03,b-.03,q*1.385-.02,q*1.385+.02,.74,.93,O["door"],.5); [box(a+.05,b-.05,q*1.30-.10,q*1.30+.10,z,z+.05,(78,78,76),.7) for z in (.34,.58)]
+        for e in (1,-1):
+            at=lambda a:(L-a if e>0 else a); bx=lambda a,b,*r,**k: box(min(at(a),at(b)),max(at(a),at(b)),*r,**k)
+            if e==ce:
+                bx(.44,.90,-1.28,1.28,.62,1.14,(40,43,48),.7,.05); buffers(at(0),e,z=1.05,y=.875,rect=True,col=(54,56,58),reach=.46); hook(at(.08),e,1.02); hoses(at(.28),e,ys=(.24,.36,.48),z0=.44,z1=1.0); plough(at(.56),e,(226,178,34),(44,46,50),wt=1.2,wb=1.02,top=.58,bottom=.18,lean=.05,depth=.7,slope=.5); horn(at(2.3),.5,4.06,e); continue
+            RB=(30,31,33); box(min(at(.10),at(W_+.1)),max(at(.10),at(W_+.1)),-.66,.66,1.0,3.24,(58,59,62),.9); box(min(at(.085),at(.10)),max(at(.085),at(.10)),-.40,.40,1.08,3.05,(108,110,111),.6)
+            for q in (-1,1): rod((at(.125),q*.74,1.02),(at(.125),q*.74,3.26),.25,RB,.95,12)
+            rod((at(.125),-.80,3.28),(at(.125),.80,3.28),.25,RB,.95,12); box(min(at(.02),at(.3)),max(at(.02),at(.3)),-.72,.72,.94,1.05,(70,70,68),.8); buffers(at(0),e,z=1.05,y=.875,rect=S["prof"]!="x",col=(48,49,51),reach=W_+.25); hook(at(.06),e,1.02); hoses(at(.2),e)
+            for q in (-1,1): rod((at(.20),q*1.18,1.15),(at(.20),q*1.18,2.9),.04,(150,154,156))
+        for a,b in S.get("ac") or (): xa,xb=L-b,L-a; trap(xa-.25,xb+.25,.78,3.98,4.16,dk,.3,.30,gr); [fan(xa+(xb-xa)*k,0,4.17,.62,gr) for k in (.28,.72)]
+        for it in S.get("items",()): box(L-it[1],L-it[0],-it[2],it[2],4.0,4.02+it[3],dk,.6,.05)
+        if S.get("roof")=="sleeper": box(4.0,L-4.0,-.42,.42,4.0,4.16,dk,.6,.05)
+        if S.get("roof")=="ac": [(trap(c-1.25,c+1.25,.78,3.98,4.16,dk,.3,.30,gr),fan(c-.55,0,4.17,.62,gr),fan(c+.55,0,4.17,.62,gr)) for c in (L*.42,L*.62)]
+        if S.get("vents") or S["kind"]=="tab" and S.get("roof") is None:
+            for c in np.arange(3.1,L-2.9,1.9): [prim("cyl",(c,q*.42,4.06),(.22,.22,.13),tuple(int(v*.82) for v in rf),.5) for q in (-1,1)]
+        sk=S["L"]>25 and S["prof"] in("z","db") and FAM!="ceske-drahy/coach_bautzen" and not(FAM=="mav/ic" and S["row"]>2) and not(FAM=="zssk/vozy_z" and S["row"]>1) and FAM!="zssk/wlabmee"
+        sk and skirts(L,S["bog"],O.get("apron") or O["skirt"]); running(L,S["bog"],O["skirt"],boxes=not sk,seed=len(S["name"])+int(L*10)+S.get("row",0)*7); extra and extra(S,O)
+    return make
+if __name__=="__main__":
+    R_=spec(); i=int(os.environ.get("ROWS","0").split(",")[0] or 0) if "CHECK" in os.environ else 0; L=R_[i]["L"]
+    run([(coach(S),S["L"],False) for S in (R_[i:] if i else R_)],check=dict(side=(L/2,2.3,L+2.4),photos=[("front",(L+9,-7.5,2.2),(L-5.5,-.1,2.1),32),("left",(L+9,7.5,2.2),(L-5.5,.1,2.1),32),("face",(L+13,0,2.0),(L-1,0,2.2),100),("roof",(L+14,12,16),(L/2+.8,0,2),45)]))

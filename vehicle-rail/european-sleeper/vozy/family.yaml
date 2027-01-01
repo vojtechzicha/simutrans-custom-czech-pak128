@@ -1,6 +1,6 @@
 agency: EuropeanSleeper
 type: "vozy"
-copyright: vojtechzicha      # original art, rendered from a box model
+copyright: vojtechzicha      # original art: a 3D model rendered by tools/blendrender
 # Windows light up at night only while passengers are aboard.
 windows_lit_when_loaded: true
 
@@ -46,12 +46,14 @@ display:
 #   (vagonWEB WLABee-7070-AB30; Commons photo of WLABee 004 at Rotterdam
 #   22 Jul 2024).
 #
-# Sprites are rendered from box models: tools/railrender/es_coaches.py on
-# tools/railrender/coachkit.py; regenerate with
-# `python tools/railrender/es_coaches.py`. Every livery sheet has the same six
-# rows; a vehicle's row is empty in the sheets of liveries it does not wear.
-# Lengths: 13 (26.4 m), the WLABee 12 (24.0 m). Coaches couple with any
-# locomotive or coach (prev/next: any).
+# Lengths: 13 (26.4 m), the WLABee 12 (24.0 m). Coaches couple with any locomotive or coach
+# (prev/next: any)
+#
+# Sprites: a 3D model in the new style (January 2027). All plain coaches are one model
+# (`coach.py`): the body of the type with its doors, steps, skirts, bogies, ventilators or air
+# conditioning and rubber gangways; windows and doors in metres off the side drawings are in
+# `coach_data.py`. `<livery>@2x.png` is the same sheet at double size, shown when zoomed in.
+# Regenerate: `python tools/blendrender/sheet.py european-sleeper/vozy`.
 
 vehicles:
   - id: "Bvcmz248"

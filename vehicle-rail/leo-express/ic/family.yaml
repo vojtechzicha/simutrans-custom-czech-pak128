@@ -1,6 +1,6 @@
 agency: LeoExpress
 type: "IC"
-copyright: vojtechzicha      # original art, drawn from scratch
+copyright: vojtechzicha      # original art: a 3D model rendered by tools/blendrender
 # Windows light up at night only while passengers are aboard.
 windows_lit_when_loaded: true
 
@@ -27,10 +27,11 @@ display:
 # - Bpmmbz 285.3: 2nd class accessible, 69 + 2 wheelchair places, the
 #   wheelchair end has two large windows.
 #
-# Sprites are rendered from a box model (tools/railrender/ric.py on top of the
-# pak128.cs-calibrated railkit renderer; regenerate with
-# `python tools/railrender/leo.py ic`), original art. Coaches couple with any
-# locomotive or coach (prev/next: any), like native pak128.cs coaches.
+# Sprites: a 3D model in the new style (January 2027). All plain coaches are one model
+# (`coach.py`): the body of the type with its doors, steps, skirts, bogies, ventilators or air
+# conditioning and rubber gangways; windows and doors in metres off the side drawings are in
+# `coach_data.py`. `<livery>@2x.png` is the same sheet at double size, shown when zoomed in.
+# Regenerate: `python tools/blendrender/sheet.py leo-express/ic`.
 
 vehicles:
   - id: "Avmmz106.5"

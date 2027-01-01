@@ -1,6 +1,6 @@
 agency: KZC
 type: "Bmx"
-copyright: Sim               # pak128.CS Balm-d art (850_851/Balm-d.png)
+copyright: vojtechzicha      # original art: a 3D model rendered by tools/blendrender
 # Windows light up at night only while passengers are aboard.
 windows_lit_when_loaded: true
 
@@ -24,10 +24,12 @@ display:
 # band with a thin red line under the grey roof, red lower body with a thin
 # cream line near the bottom, black bogies.
 #
-# Sprites: port of the pak128.CS Balm-d sheet (Sim), the same class in the same
-# livery; the lit-window glass is kept, the always-lit tail lamps on the end
-# faces become plain dark red (one-off port script, not in the repo).
-# Both cars share row 0 (they differ only in the class digit).
+# Both cars share row 0 (they differ only in the class digit)
+#
+# Sprites: a 3D model in the new style (January 2027). The old railcar trailers are one script
+# (`privesy.py`), openings off the side drawings, shape after photographs. The ten windows between
+# the doors are spread evenly. `<livery>@2x.png` is the same sheet at double size, shown when
+# zoomed in. Regenerate: `python tools/blendrender/sheet.py kzc/bmx`.
 
 vehicles:
   - id: "Bmx"

@@ -1,6 +1,6 @@
 agency: MAV
 type: "IC"
-copyright: vojtechzicha      # original art, rendered from a box model
+copyright: vojtechzicha      # original art: a 3D model rendered by tools/blendrender
 # Windows light up at night only while passengers are aboard.
 windows_lit_when_loaded: true
 
@@ -50,10 +50,13 @@ display:
 # way on both sides as seen (drawings Bmz-2191-3-m-a/b, photos). Gold/navy
 # MÁV-START logo on the white lower wedge, white class plates by the doors.
 #
-# Sprites are rendered from a box model: tools/railrender/mav_pkp_coaches.py
-# on tools/railrender/coachkit.py; regenerate with
-# `python tools/railrender/mav_pkp_coaches.py mavic`. Length 13 = 26.4 m.
-# Coaches couple with any locomotive or coach (prev/next: any).
+# Coaches couple with any locomotive or coach (prev/next: any)
+#
+# Sprites: a 3D model in the new style (January 2027). All plain coaches are one model
+# (`coach.py`): the body of the type with its doors, steps, skirts, bogies, ventilators or air
+# conditioning and rubber gangways; windows and doors in metres off the side drawings are in
+# `coach_data.py`. `<livery>@2x.png` is the same sheet at double size, shown when zoomed in.
+# Regenerate: `python tools/blendrender/sheet.py mav/ic`.
 
 vehicles:
   - id: "Amz19-91"

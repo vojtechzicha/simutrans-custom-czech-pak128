@@ -1,15 +1,11 @@
-# ČD InterJet (Siemens Viaggio, 2020-21), 10 five-car sets based in Cheb (R15, IC
-# Západní expres): Bdmpz 896 + 2x Bmpz 895 + Bbmpz 897 + Ampz 894. The CZR InterJet
-# ported 1:1: ids -1..-5 are the set with the Bdmpz 896 next to the locomotive,
-# -R1..-R5 the same set turned round (Ampz 894 next to the locomotive).
-# Art: CZR (Lubak91, CZR-vehicles-rail-pass-CD.pak), frozen in
-# tools/railrender/src/czr_cd_jets.png; regenerate with
-# `python tools/railrender/cd_coaches.py interjet`. Cost, capacity, speed, weight and
-# coupling lists as in the CZR pak (intro 2008/12, retire 2048 kept from CZR).
+# ČD InterJet (Siemens Viaggio, 2020-21), 10 five-car sets based in Cheb (R15, IC Západní
+# expres): Bdmpz 896 + 2x Bmpz 895 + Bbmpz 897 + Ampz 894. The CZR InterJet ported 1:1: ids
+# -1..-5 are the set with the Bdmpz 896 next to the locomotive, -R1..-R5 the same set turned
+# round (Ampz 894 next to the locomotive)
 
 agency: CeskeDrahy
 type: "InterJet"
-copyright: Lubak91
+copyright: vojtechzicha      # original art: a 3D model rendered by tools/blendrender
 windows_lit_when_loaded: true
 
 display:
@@ -17,6 +13,12 @@ display:
   agency_cs: "ČD"
   family_en: "InterJet"
   family_cs: "InterJet"
+
+# Sprites: a 3D model in the new style (January 2027). One model for all Siemens Viaggio Comfort
+# sets (`viaggio.py`): doors, display, window bands and lettering solved by perspective from
+# photographs; no free photograph of the InterJet was found, so its doors follow the earlier
+# drawing and its paint the ComfortJet. `<livery>@2x.png` is the same sheet at double size, shown
+# when zoomed in. Regenerate: `python tools/blendrender/sheet.py ceske-drahy/interjet`.
 
 vehicles:
   - id: "Bdmpz896-1"

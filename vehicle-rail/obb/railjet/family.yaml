@@ -8,16 +8,12 @@
 # cars (ARbmpz, Ampz, Bmpvz) keep their ends on the right side. Use the 1216's
 # "1216-rear" object as the pushing loco: its railjet livery is turned too.
 #
-# Art: CZR (Lubak91, CZR-vehicles-rail-pass-OeBB.pak), frozen in
-# tools/railrender/src/czr_obb_railjet.png. CZR's own set drew the Afmpz cab leading
-# in both directions and never turned its reverse cars; the sheet is regenerated with
-# `python tools/railrender/obb_railjet.py`, which turns the cars round. Cost,
-# capacity, speed, weight and running costs as in the CZR pak (intro 2008/12,
-# retire 2048 kept from CZR).
+# Cost, capacity, speed, weight and running costs as in the CZR pak (intro 2008/12, retire 2048
+# kept from CZR)
 
 agency: OBB
 type: "Railjet"
-copyright: Lubak91
+copyright: vojtechzicha      # original art: a 3D model rendered by tools/blendrender
 windows_lit_when_loaded: true
 
 display:
@@ -25,6 +21,12 @@ display:
   agency_cs: "ÖBB"
   family_en: "railjet"
   family_cs: "railjet"
+
+# Sprites: a 3D model in the new style (January 2027). One model for all Siemens Viaggio Comfort
+# sets (`viaggio.py`): doors, display, window bands and lettering solved by perspective from
+# photographs; the red set has two doors a side in most cars. `<livery>@2x.png` is the same sheet
+# at double size, shown when zoomed in. Regenerate: `python tools/blendrender/sheet.py
+# obb/railjet`.
 
 vehicles:
   - id: "Bmpvz-1"

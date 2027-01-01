@@ -1,6 +1,6 @@
 agency: KZC
 type: "Bix"
-copyright: vojtechzicha      # original art, rendered from a box model
+copyright: vojtechzicha      # original art: a 3D model rendered by tools/blendrender
 # Windows light up at night only while passengers are aboard.
 windows_lit_when_loaded: true
 
@@ -24,13 +24,12 @@ display:
 # "BAROVÝ VŮZ" lettering. The KŽC side drawing of the plain Bix has no red line,
 # matching the photos.
 #
-# No pak128.CS / installed art of a Bix exists: the sprites are rendered from a
-# box model in the railrender conventions of ric.py (railkit anchors), window
-# and door positions from the KŽC side drawings (kzc.cz/image/Bix_020.208-2.png,
-# RBix_020.687-7.png), colours matched to the pak128.CS Balm-d (Bmx family) it
-# runs with. Rendered by tools/railrender/kzc_bix.py; regenerate with
-# `python tools/railrender/ops.py kzc/bix`.
-# Length 9 (18.5 m at 2.06 m per carunit). Rows: 0 Bix, 1 RBix.
+# Rows: 0 Bix, 1 RBix.
+#
+# Sprites: a 3D model in the new style (January 2027). The old railcar trailers are one script
+# (`privesy.py`), openings off the side drawings, shape after photographs. `<livery>@2x.png` is
+# the same sheet at double size, shown when zoomed in. Regenerate: `python
+# tools/blendrender/sheet.py kzc/bix`.
 
 vehicles:
   - id: "Bix"

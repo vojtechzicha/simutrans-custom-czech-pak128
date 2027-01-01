@@ -1,26 +1,21 @@
-# RegioJet ex-DB coaches. Original art drawn from scratch: box models from the
-# vagonWEB scale side drawings (10 px = 1 m), rendered by tools/railrender/rjcoach.py
-# (regenerate with `python tools/railrender/regiojet.py db`), 26.4 m = length 13.
-# Livery: Patrik Kotas 2011, RAL 1028 melon yellow + anthracite window band + silver
-# doors, red/navy "|| REGIOJET" logo. Sources: vagonWEB RJ fleet description (Sep 2026),
-# cs.wikipedia (Vůz Ampz/ABmz/Amz/Bmz RJ), rj.macoslav.cz.
-# Ex-DB IC day coaches (dark roof down to the thin yellow cantrail line). Am500 = Avmz
-# 19-91 (DB Avümz 111 TEE compartment car, R8 car 2 and the Košice-Čop night portion),
-# Ak100 = Avmmz 19-91 (DB 106.1, Eurofima body, windows with mullions, kitchenette),
-# Bm100 / Ap100 = Bmpz 28-90 (DB Apmz 121/125: 16 narrow windows, folding doors; Low
-# cost, or rebuilt 2024-26 as Relax), Ap200 = Apmmz 18-90 (DB 126.1, wide end windows),
-# Bp200 = Bpmz 20-91 (DB 294.3 open 2nd class, 9 wide + 2x2 small windows), Bp200.9 =
-# the R8 reinforcement car with 18 bike places, Bp100 = Bpmbz 29-91 (wheelchair version,
-# pictogram on the door), Bp100.9 = the same with bike places (63 seats, one in every R9
-# train of 2027), Bp500 = Bpmmz 20-91 (DB 284.5, fresh 2026 repaints with a
-# light roof and skirt).
-# RJ car codes are used as vehicle ids (they are painted on every car and used in RJ
-# consist lists); display_id is the RJ car code
-# (as vagonWEB shows it, so a depot search for it finds the car) and the UIC type.
+# RegioJet ex-DB coaches. Livery: Patrik Kotas 2011, RAL 1028 melon yellow + anthracite window
+# band + silver doors, red/navy "|| REGIOJET" logo. Sources: vagonWEB RJ fleet description (Sep
+# 2026), cs.wikipedia (Vůz Ampz/ABmz/Amz/Bmz RJ), rj.macoslav.cz. Ex-DB IC day coaches (dark
+# roof down to the thin yellow cantrail line). Am500 = Avmz 19-91 (DB Avümz 111 TEE compartment
+# car, R8 car 2 and the Košice-Čop night portion), Ak100 = Avmmz 19-91 (DB 106.1, Eurofima body,
+# windows with mullions, kitchenette), Bm100 / Ap100 = Bmpz 28-90 (DB Apmz 121/125: 16 narrow
+# windows, folding doors; Low cost, or rebuilt 2024-26 as Relax), Ap200 = Apmmz 18-90 (DB 126.1,
+# wide end windows), Bp200 = Bpmz 20-91 (DB 294.3 open 2nd class, 9 wide + 2x2 small windows),
+# Bp200.9 = the R8 reinforcement car with 18 bike places, Bp100 = Bpmbz 29-91 (wheelchair
+# version, pictogram on the door), Bp100.9 = the same with bike places (63 seats, one in every
+# R9 train of 2027), Bp500 = Bpmmz 20-91 (DB 284.5, fresh 2026 repaints with a light roof and
+# skirt). RJ car codes are used as vehicle ids (they are painted on every car and used in RJ
+# consist lists); display_id is the RJ car code (as vagonWEB shows it, so a depot search for it
+# finds the car) and the UIC type.
 
 agency: RegioJet
 type: "DB"
-copyright: vojtechzicha      # original art, drawn from scratch
+copyright: vojtechzicha      # original art: a 3D model rendered by tools/blendrender
 windows_lit_when_loaded: true
 
 display:
@@ -29,12 +24,19 @@ display:
   family_en: "ex-DB"
   family_cs: "ex-DB"
 
+# Sprites: a 3D model in the new style (January 2027). All plain coaches are one model
+# (`coach.py`): the body of the type with its doors, steps, skirts, bogies, ventilators or air
+# conditioning and rubber gangways; windows and doors in metres off the side drawings are in
+# `coach_data.py`. `<livery>@2x.png` is the same sheet at double size, shown when zoomed in.
+# Regenerate: `python tools/blendrender/sheet.py regiojet/db`.
+
 vehicles:
   - id: "Am500"
     display_id: "Am500 · Avmz 19-91"
     role_en: "Standard compartment coach"
     role_cs: "oddílový vůz Standard"
     row: 0
+    liveries: [zluta]
     prev: any
     next: any
     fields:
@@ -57,6 +59,7 @@ vehicles:
     role_en: "Standard compartment coach"
     role_cs: "oddílový vůz Standard"
     row: 1
+    liveries: [zluta]
     prev: any
     next: any
     fields:
@@ -79,6 +82,7 @@ vehicles:
     role_en: "Low cost open coach"
     role_cs: "velkoprostorový vůz Low cost"
     row: 2
+    liveries: [zluta]
     prev: any
     next: any
     fields:
@@ -101,6 +105,7 @@ vehicles:
     role_en: "Relax open coach"
     role_cs: "velkoprostorový vůz Relax"
     row: 3
+    liveries: [zluta]
     prev: any
     next: any
     fields:
@@ -123,6 +128,7 @@ vehicles:
     role_en: "Relax open coach"
     role_cs: "velkoprostorový vůz Relax"
     row: 4
+    liveries: [zluta]
     prev: any
     next: any
     fields:
@@ -167,6 +173,7 @@ vehicles:
     role_en: "Low cost coach with bike space"
     role_cs: "vůz Low cost s oddílem pro kola"
     row: 6
+    liveries: [zluta]
     prev: any
     next: any
     fields:
@@ -211,6 +218,7 @@ vehicles:
     role_en: "Low cost open coach"
     role_cs: "velkoprostorový vůz Low cost"
     row: 8
+    liveries: [zluta]
     prev: any
     next: any
     fields:
@@ -233,6 +241,7 @@ vehicles:
     role_en: "Low cost accessible coach with bike space"
     role_cs: "vůz Low cost pro vozíčkáře a s místy pro kola"
     row: 9
+    liveries: [zluta]
     prev: any
     next: any
     fields:
@@ -254,3 +263,9 @@ liveries:
   - color: zluta
     name_en: "RegioJet yellow"
     name_cs: "RegioJet žlutá"
+  - color: dbic
+    name_en: "Deutsche Bahn InterCity white-red"
+    name_cs: "Deutsche Bahn InterCity bílo-červená"
+    # Light grey with the red stripe, as the open coaches came from DB and run in the low cost
+    # class (zdopravy.cz, 26 May 2024). RegioJet means to repaint them; when it finishes isn't
+    # known.

@@ -1,15 +1,11 @@
 # ČD railjet (Siemens Viaggio, 2014), 7 seven-car sets, now on the Praha - Budapest
-# "Metropolitan": Bmpz 893 + 4x Bmpz 891 + ARbmpz 892 + Afmpz 890 driving trailer. The
-# CZR railjet ported 1:1: ids -1..-7 are the set with the Bmpz 893 next to the
-# locomotive and the cab car at the tail, -R1..-R7 the set with the cab car leading.
-# Art: CZR (Lubak91, CZR-vehicles-rail-pass-CD.pak), frozen in
-# tools/railrender/src/czr_cd_jets.png; regenerate with
-# `python tools/railrender/cd_coaches.py railjet`. Cost, capacity, speed, weight and
-# coupling lists as in the CZR pak (intro 2008/12, retire 2048 kept from CZR).
+# "Metropolitan": Bmpz 893 + 4x Bmpz 891 + ARbmpz 892 + Afmpz 890 driving trailer. The CZR
+# railjet ported 1:1: ids -1..-7 are the set with the Bmpz 893 next to the locomotive and the
+# cab car at the tail, -R1..-R7 the set with the cab car leading.
 
 agency: CeskeDrahy
 type: "Railjet"
-copyright: Lubak91
+copyright: vojtechzicha      # original art: a 3D model rendered by tools/blendrender
 windows_lit_when_loaded: true
 
 display:
@@ -17,6 +13,12 @@ display:
   agency_cs: "ČD"
   family_en: "railjet"
   family_cs: "railjet"
+
+# Sprites: a 3D model in the new style (January 2027). One model for all Siemens Viaggio Comfort
+# sets (`viaggio.py`): doors, display, window bands and lettering solved by perspective from
+# photographs; on the real cars the second class has one door a side, at the end towards the cab
+# car. `<livery>@2x.png` is the same sheet at double size, shown when zoomed in. Regenerate:
+# `python tools/blendrender/sheet.py ceske-drahy/railjet`.
 
 vehicles:
   - id: "Bmpz893-1"

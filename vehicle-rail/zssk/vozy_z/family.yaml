@@ -1,6 +1,6 @@
 agency: ZSSK
 type: "UIC-Z2"
-copyright: vojtechzicha      # original art, rendered from a box model
+copyright: vojtechzicha      # original art: a 3D model rendered by tools/blendrender
 # Windows light up at night only while passengers are aboard.
 windows_lit_when_loaded: true
 
@@ -40,12 +40,13 @@ display:
 # dark passenger display near the right end, white class numerals by the
 # doors, and on the Ampz the yellow 1st class line along the top of the red.
 #
-# Sprites are rendered from a box model: tools/railrender/zssk_coaches.py
-# (window / door tables from the vagonWEB side drawings, both sides) on
-# tools/railrender/coachkit.py; regenerate with
-# `python tools/railrender/zssk_coaches.py vozy_z`. Length 13 = 26.4 m, like
-# the native pak128.cs coaches. Coaches couple with any locomotive or coach
-# (prev/next: any).
+# Coaches couple with any locomotive or coach (prev/next: any)
+#
+# Sprites: a 3D model in the new style (January 2027). All plain coaches are one model
+# (`coach.py`): the body of the type with its doors, steps, skirts, bogies, ventilators or air
+# conditioning and rubber gangways; windows and doors in metres off the side drawings are in
+# `coach_data.py`. `<livery>@2x.png` is the same sheet at double size, shown when zoomed in.
+# Regenerate: `python tools/blendrender/sheet.py zssk/vozy_z`.
 
 vehicles:
   - id: "Ampz10-70"

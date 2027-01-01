@@ -1,6 +1,6 @@
 agency: OBB
 type: "Nightjet"
-copyright: vojtechzicha      # original art, rendered from a box model
+copyright: vojtechzicha      # original art: a 3D model rendered by tools/blendrender
 # Windows light up at night only while passengers are aboard.
 windows_lit_when_loaded: true
 
@@ -27,21 +27,21 @@ display:
 #   NJ 425, bahnbilder 1385293, 26 Jun 2024). Rounded roof ends.
 # - Bmz 73 81 21-91: seated compartment car, 66 seats.
 #
-# Livery "Nightjet" (photos: sunlit Bmz 21-91 152 and Bvcmbz 010, bahnbilder
-# 1385290/1385293; Bmz 21-91 177 Bruxelles 2025, Commons; Bcmz at Graz and
-# Linz, Commons Nightjet_Graz_Hbf.jpg / Nightjet_Liegewagen.jpg): midnight
-# blue body (sunlit #242E75), the red line directly under the windows with a
-# thin grey line below it (across the light grey doors too), light grey roof,
-# dark grey ends, red ÖBB logo, the big grey outline "nightjet" wordmark and
-# the white car-type lettering on the lower body; silver window rims on the
-# couchette, sleeper and BTEX cars, dark rubber frames on the Bmz.
-# Not shipped: the 2024+ repaint with a black window band (a few Bmz/WLABmz,
-# one Bcmz in 2026) - see the painter's report.
+# Livery "Nightjet" (photos: sunlit Bmz 21-91 152 and Bvcmbz 010, bahnbilder 1385290/1385293;
+# Bmz 21-91 177 Bruxelles 2025, Commons; Bcmz at Graz and Linz, Commons Nightjet_Graz_Hbf.jpg /
+# Nightjet_Liegewagen.jpg): midnight blue body (sunlit #242E75), the red line directly under the
+# windows with a thin grey line below it (across the light grey doors too), light grey roof,
+# dark grey ends, red ÖBB logo, the big grey outline "nightjet" wordmark and the white car-type
+# lettering on the lower body; silver window rims on the couchette, sleeper and BTEX cars, dark
+# rubber frames on the Bmz.
 #
-# Sprites are rendered from a box model: tools/railrender/ops_coaches.py on
-# tools/railrender/coachkit.py; regenerate with
-# `python tools/railrender/ops_coaches.py nightjet`. Length 13 = 26.4 m.
-# Coaches couple with any locomotive or coach (prev/next: any).
+# Coaches couple with any locomotive or coach (prev/next: any)
+#
+# Sprites: a 3D model in the new style (January 2027). All plain coaches are one model
+# (`coach.py`): the body of the type with its doors, steps, skirts, bogies, ventilators or air
+# conditioning and rubber gangways; windows and doors in metres off the side drawings are in
+# `coach_data.py`. `<livery>@2x.png` is the same sheet at double size, shown when zoomed in.
+# Regenerate: `python tools/blendrender/sheet.py obb/nightjet`.
 
 vehicles:
   - id: "Bcmz59-91"
@@ -73,6 +73,7 @@ vehicles:
     role_en: "sleeping car"
     role_cs: "lůžkový vůz"
     row: 1
+    liveries: [nightjet]
     prev: any
     next: any
     fields:
@@ -97,6 +98,7 @@ vehicles:
     role_en: "couchette car with wheelchair compartment (BTEX)"
     role_cs: "lehátkový vůz s oddílem pro vozíčkáře (BTEX)"
     row: 2
+    liveries: [nightjet]
     prev: any
     next: any
     fields:
@@ -121,6 +123,7 @@ vehicles:
     role_en: "2nd class seated car"
     role_cs: "oddílový vůz 2. třídy"
     row: 3
+    liveries: [nightjet]
     prev: any
     next: any
     fields:
@@ -144,3 +147,9 @@ liveries:
   - color: nightjet
     name_en: "Nightjet"
     name_cs: "Nightjet"
+  - color: nightjet2
+    name_en: "Nightjet since 2024"
+    name_cs: "Nightjet od 2024"
+    # Repaints since summer 2024 (59-91 107, 214, 217; drehscheibe-online.de): black window band,
+    # red stripe wider at the ends, blue doors with white contrast bars. Painted after these
+    # descriptions.

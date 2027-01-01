@@ -1,8 +1,8 @@
 agency: OBB
 type: "Wiesel"
-copyright: vojtechzicha      # original art, drawn from scratch
+copyright: vojtechzicha      # original art: a 3D model rendered by tools/blendrender
 # no image_offset: the rail default [0, 4] matches the renderer's anchors
-
+#
 # Windows light up at night only while passengers are aboard.
 windows_lit_when_loaded: true
 
@@ -46,14 +46,15 @@ display:
 #                112-2 in Wien Hauptbahnhof, 2019"; vagonWEB Bmpz-dl-cj-a/b,
 #                Bbfmpz-cj-a/b.
 #
-# Sprites: rendered from a box model, original art:
-#   tools/railrender/obb_dosto.py  (regenerate: python tools/railrender/obb_dosto.py)
-# Positions from the vagonWEB side drawings (10 px = 1 m). Both cars length 13
-# (pak128.cs coach convention). The body is 12.35 model px high (4.63 m), 1.5 px
-# above the single-deck coaches, like the ČD 471 double-deck art. Row 0 = 86-33
-# cab car (headlights at its front), row 1 = 26-33 coach. Both couple with
-# anything (prev/next: any): the cab car leads, a locomotive (native OBB_1016
+# The body is 12.35 model px high (4.63 m), 1.5 px above the single-deck coaches, like the ČD
+# 471 double-deck art. Row 0 = 86-33 cab car (headlights at its front), row 1 = 26-33 coach.
+# Both couple with anything (prev/next: any): the cab car leads, a locomotive (native OBB_1016
 # stands in for the 1116) pushes at the other end.
+#
+# Sprites: a 3D model in the new style (January 2027). The double-deckers are one script
+# (`patrove.py`) with three bodies; openings off the vagonWEB side drawings, shape and paint after
+# photographs. `<livery>@2x.png` is the same sheet at double size, shown when zoomed in.
+# Regenerate: `python tools/blendrender/sheet.py obb/dosto`.
 
 vehicles:
   - id: "86-33"

@@ -1,14 +1,11 @@
-# UIC-Y 24.5 m coaches with Hungarian (RÁBA Győr) bodies, rebuilt with AC by DVJ
-# Dunakeszi / MOVO / ŽOS Trnava: R10, R11, R16, R17.
-# Original art drawn from scratch: box models from the vagonWEB scale side drawings,
-# rendered by tools/railrender/cdcoach.py (regenerate with
-# `python tools/railrender/cd_coaches.py coach_uicy`). Najbrt 2: RAL 7035 lower body,
-# RAL 5003 line and doors, RAL 5015 window band, light line, RAL 5003 roof; the yellow
-# RAL 1003 line marks the 1st-class part only.
+# UIC-Y 24.5 m coaches with Hungarian (RÁBA Győr) bodies, rebuilt with AC by DVJ Dunakeszi /
+# MOVO / ŽOS Trnava: R10, R11, R16, R17. Najbrt 2: RAL 7035 lower body, RAL 5003 line and doors,
+# RAL 5015 window band, light line, RAL 5003 roof; the yellow RAL 1003 line marks the 1st-class
+# part only.
 
 agency: CeskeDrahy
 type: "UICY"
-copyright: vojtechzicha      # original art, drawn from scratch
+copyright: vojtechzicha      # original art: a 3D model rendered by tools/blendrender
 windows_lit_when_loaded: true
 
 display:
@@ -16,6 +13,12 @@ display:
   agency_cs: "ČD"
   family_en: "UIC-Y"
   family_cs: "UIC-Y"
+
+# Sprites: a 3D model in the new style (January 2027). All plain coaches are one model
+# (`coach.py`): the body of the type with its doors, steps, skirts, bogies, ventilators or air
+# conditioning and rubber gangways; windows and doors in metres off the side drawings are in
+# `coach_data.py`. `<livery>@2x.png` is the same sheet at double size, shown when zoomed in.
+# Regenerate: `python tools/blendrender/sheet.py ceske-drahy/coach_uicy`.
 
 vehicles:
   - id: "Aee140"

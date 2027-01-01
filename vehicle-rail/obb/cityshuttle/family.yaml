@@ -1,8 +1,8 @@
 agency: OBB
 type: "Schlieren"
-copyright: vojtechzicha      # original art, drawn from scratch
+copyright: vojtechzicha      # original art: a 3D model rendered by tools/blendrender
 # no image_offset: the rail default [0, 4] matches the renderer's anchors
-
+#
 # Windows light up at night only while passengers are aboard.
 windows_lit_when_loaded: true
 
@@ -35,13 +35,14 @@ display:
 # text described the red as "rising along a long diagonal"; the photos and the
 # drawings show the steep diagonal drawn here.
 #
-# Sprites: rendered from a box model, original art:
-#   tools/railrender/obb_cityshuttle.py  (regenerate: python tools/railrender/obb_cityshuttle.py)
-# Window/door positions from the vagonWEB drawings (10 px = 1 m). Length 13 for
-# both cars (26.4 m, the pak128.cs coach convention). Row 0 = 80-73 cab car
-# (headlights at its front), row 1 = 21-73 coach. Both couple with anything
-# (prev/next: any), so the cab car leads a train pushed by a locomotive (native
+# Row 0 = 80-73 cab car (headlights at its front), row 1 = 21-73 coach. Both couple with
+# anything (prev/next: any), so the cab car leads a train pushed by a locomotive (native
 # OBB_1016 stands in for the 1116) and the coaches run with any stock.
+#
+# Sprites: a 3D model in the new style (January 2027). Openings off the vagonWEB side drawings,
+# face and lettering after photographs from St. Pölten. `<livery>@2x.png` is the same sheet at
+# double size, shown when zoomed in. Regenerate: `python tools/blendrender/sheet.py
+# obb/cityshuttle`.
 
 vehicles:
   - id: "80-73"
