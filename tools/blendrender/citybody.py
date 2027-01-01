@@ -21,7 +21,9 @@ def level(G,m):
     return np.interp(m,G.bz[0],G.bz[1]) if getattr(G,"bz",None) else G.BZ
 def sides(p,m,x,z,o,G):
     """everything but the face and the tail"""
-    ay,y=p.ay,p.y; R,Lf=p.side(-1),p.side(1); fl=p.flank; BZ,GT=level(G,m),o["top"] or G.GT; top=o["roof"]
+    ay,y=p.ay,p.y; R,Lf=p.side(-1),p.side(1); fl=p.flank; BZ,GT=level(G,m),o["top"] or G.GT
+    top=o["roof"]
+    if getattr(G,"bzR",None): BZ=np.where(y<0,np.interp(m,*G.bzR),BZ)            # the door side has a belt of its own
     p.put(z>-9,top,.35); bands(p,z<BZ+.01,z,o["low"]); p.put((z>=BZ)&(z<G.EDGE)&(ay>1.0),o["cant"] or top); side=fl|(m<1.0)|(x<.6)
     if G.style=="band": a0,b0=(G.band or (-1,99)); p.put(fl&(z>BZ)&(z<GT)&(m>a0)&(m<G.B-b0 if b0<90 else True),BLK,.42)
     o["cantline"] and p.put((ay>1.0)&(z>GT)&(z<GT+.12),o["cantline"]); o["sill"] and p.put(fl&(z>BZ-.11)&(z<BZ+.05),o["sill"])
@@ -38,15 +40,15 @@ def sides(p,m,x,z,o,G):
     up=(lambda a,b:float(max(level(G,a),level(G,b),level(G,(a+b)/2)))+z0-G.BZ) if getattr(G,"bz",None) else (lambda a,b:z0)
     for s,Q in ((R,W),(Lf,V)):
         for a,b in Q:
-            z0_=up(a,b)
+            z0_=up(a,b) if s is Lf or not getattr(G,"bzR",None) else max(float(np.interp(t_,*G.bzR)) for t_ in (a,b))+z0-G.BZ
             G.style=="bays" and p.put(s&rr(m,z,a-.05,b+.05,z0_-.05,z1+.05,.10),BLK,.42); p.glass(s&rr(m,z,a,b,z0_,z1,.06),True); G.hop and p.put(s&(m>a)&(m<b)&(np.abs(z-G.hop)<.014),(50,53,56))
     for s,Q in ((R,getattr(G,"SR",())),(Lf,getattr(G,"SL",()))):                 # the sliding windows along the top of a pane
         for a,b in Q: q=s&(m>a+.03)&(m<b-.03)&(z>G.slide[0])&(z<G.slide[1]); p.put(q&((z<G.slide[0]+.03)|(z>G.slide[1]-.03)|(np.abs(m-(a+b)/2)<.02)),(34,36,39))
     if getattr(G,"sash",None): a,b,c,d=G.sash; p.put(Lf&rr(m,z,a-.04,b+.04,c-.04,d+.04,.06)&~rr(m,z,a,b,c,d,.05),(30,32,35)); p.put(Lf&(m<G.sash_end)&(np.abs(z-G.sash_sill)<.03),(24,25,28))
     kind,d0,d1=G.door; n_=1
     for s,D in ((R,G.DR),(Lf,G.DL)):
-        for a,b,*n in D:
-            n_=n[0] if n else 2 if b-a>.90 else 1
+        for a,b in D:
+            n_=getattr(G,"leaves",{}).get(a) or (2 if b-a>.90 else 1)
             if kind=="plug": plugdoor(p,s,m,a,b,d0,d1,o["door"],rim=.075,bot=.16,n=n_)
             else: leafdoor(p,s,m,a,b,d0,d1,o["door"],n=n_*(2 if kind=="fold" else 1),glass=(.20,None),joint=(24,26,29))
             o["foot"] and p.put(s&(m>a+.02)&(m<b-.02)&(z<d0+.17),o["foot"]); n_==2 and [p.put(s&(np.abs(z-(1.34-.95*(e*(m-c)-.16)))<.030)&(e*(m-c)>.16)&(e*(m-c)<(b-a)/2-.10),o["bar"]) for c,e in ((a,1),(b,-1))]

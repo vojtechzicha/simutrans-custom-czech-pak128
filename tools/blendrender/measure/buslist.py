@@ -10,7 +10,9 @@ BODIES=[("SOR NB 12 / 18, NBG, 30Tr, 31Tr, TNB","nb"),("SOR NS 12 / 18, NSG, ENS
  ("Scania Citywide LF / LE / Suburban","sc"),("Scania Interlink","il"),("Iveco / Irisbus Evadys, Magelys","ev"),("Irisbus Arway","arw"),("Karosa Axer, Recreo","axer"),("Irizar i4, i6S","iz"),("Irizar i8, PB","iz8"),("Neoplan Tourliner, Jetliner","tl"),("VDL Futura","fut"),("Beulas Aura","bl"),("Otokar Vectio U LE","vec"),
  ("Isuzu NovoCiti Life, Citibus","novo"),("BMC Neocity","neoc"),("BMC Procity, VDL MidCity","bmc"),("Temsa MD9 LE","md9"),("Rošero First, Cytios","ros"),("Dekstra LE 37 / LF 38, Stratos","dek"),("Mercedes-Benz Sprinter, Iveco Daily, Renault Master","spr"),("Peugeot Expert","vw"),("Volvo 7900","v79"),("Ekova Electron 12","eko"),("Unvi Urbis 2.5 DD","urb"),("Bozankaya SNG 12T","boz"),("Škoda 21Tr","tr21")]
 STATE={
- "cw":dict(right="LE LINE 12M: Všechovice 6; 10,8M: Chlumec n. C. Sokolovna 2 (04)",left="LE LINE 12M: Všechovice 3; 10,8M: Dolný Kubín 03",front="Všechovice 4, 5",rear="Všechovice 1, 2",measured="LE LINE 12M, 10,8M (±2-8 cm); open: LE CITY 10,8 / 12 / 13 / 14,5, LE LINE 13 / 14,5, NP, hybrid, elec, LINE and PRO 10,8 / 12 / 13",over="LE LINE 12M, 10,8M",paints="",rendered=""),
+ "cw":dict(right="LE LINE 12M Všechovice 6; 10,8M Chlumec Sokolovna 2 (04); LE CITY 12M \"Iveco Crossway LE City\" (Příbram), Přerov Meopta",left="LE LINE 12M Všechovice 3; 10,8M Dolný Kubín 03; LE CITY 12M NP Orlová Samoobsluha (1)",front="Všechovice 4, 5",rear="Všechovice 1, 2, Přerov Meopta",
+   measured="LE LINE 12M, LE LINE 10,8M, LE CITY 12M with three doors, gas roof (±2-8 cm). Open: LE LINE 12M NP, LE CITY 12M with two doors, 10,8M with three, LE LINE 13 and 14,5M, LE CITY 13 and 14,5M, hybrid, elec, LINE and PRO 10,8 / 12 / 13M",
+   over="the three measured ones",paints="open. Prague: first column 1.1-3.5 m from the front, over the wheel, second 7.3-9.8 m (left side of 9491, Horoušany); rear and front column from the middle to 0.96 m",rendered="white ones"),
 }
 def table():
     from families import FAMILIES as F; import reg_data,reg_hand,bus_data as D

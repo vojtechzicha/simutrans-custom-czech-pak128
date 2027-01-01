@@ -11,7 +11,7 @@ Written by `tools/blendrender/measure/buslist.py`. A body is done when it was me
 | SOR CN, CNG, BN, BNG, C, CG | 17 | 92 |  |  |  |  |  |  |  |  |
 | SOR ICN, ICNG | 5 | 14 |  |  |  |  |  |  |  |  |
 | SOR ICNG of 2025 | 2 | 2 |  |  |  |  |  |  |  |  |
-| Iveco Crossway LE LINE / LE CITY, LINE, PRO (2013) | 13 | 125 | LE LINE 12M: Všechovice 6; 10,8M: Chlumec n. C. Sokolovna 2 (04) | LE LINE 12M: Všechovice 3; 10,8M: Dolný Kubín 03 | Všechovice 4, 5 | Všechovice 1, 2 | LE LINE 12M, 10,8M (±2-8 cm); open: LE CITY 10,8 / 12 / 13 / 14,5, LE LINE 13 / 14,5, NP, hybrid, elec, LINE and PRO 10,8 / 12 / 13 | LE LINE 12M, 10,8M |  |  |
+| Iveco Crossway LE LINE / LE CITY, LINE, PRO (2013) | 13 | 125 | LE LINE 12M Všechovice 6; 10,8M Chlumec Sokolovna 2 (04); LE CITY 12M "Iveco Crossway LE City" (Příbram), Přerov Meopta | LE LINE 12M Všechovice 3; 10,8M Dolný Kubín 03; LE CITY 12M NP Orlová Samoobsluha (1) | Všechovice 4, 5 | Všechovice 1, 2, Přerov Meopta | LE LINE 12M, LE LINE 10,8M, LE CITY 12M with three doors, gas roof (±2-8 cm). Open: LE LINE 12M NP, LE CITY 12M with two doors, 10,8M with three, LE LINE 13 and 14,5M, LE CITY 13 and 14,5M, hybrid, elec, LINE and PRO 10,8 / 12 / 13M | the three measured ones | open. Prague: first column 1.1-3.5 m from the front, over the wheel, second 7.3-9.8 m (left side of 9491, Horoušany); rear and front column from the middle to 0.96 m | white ones |
 | Iveco Crossway with the face of 2024 | 5 | 9 |  |  |  |  |  |  |  |  |
 | Irisbus Crossway, Crossway LE | 7 | 26 |  |  |  |  |  |  |  |  |
 | Iveco Urbanway, E-Way, 35Tr | 13 | 54 |  |  |  |  |  |  |  |  |
