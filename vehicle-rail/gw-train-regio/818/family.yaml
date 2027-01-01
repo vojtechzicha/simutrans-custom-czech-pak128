@@ -1,6 +1,6 @@
 agency: GWTrainRegio
 type: "818"
-copyright: vojtechzicha
+copyright: vojtechzicha      # original art: a 3D model rendered by tools/blendrender
 
 # Windows light up at night only while passengers are aboard.
 windows_lit_when_loaded: true
@@ -24,19 +24,15 @@ display:
 #          buffers, turquoise bumper skirt. The two kinds can't couple.
 # Cars of one kind often run in pairs.
 #
-# Sprites: drawn from scratch with the pak128 box raycaster in
-# tools/railrender/regiosprinter.py (regenerate with
-# `python tools/railrender/gwtr.py 818`). Each car is three Simutrans
-# vehicles, one per module, so it bends at both joints in curves: cab module
-# A (length 5), middle module M (length 2) and cab module B (length 5), 12 in
-# all. Rows 0-2 = 818.0 A / M / B, rows 3-5 = 818.2 A / M / B. Power, payload,
-# weight and cost are split 2 : 1 : 2 (the engines sit in the cab modules).
-# Cars of one kind run in multiple: A takes the B of a car ahead, B the A of
-# a car behind.
-#
 # Livery: oranzovozelena, GWTR orange with dark-green cab ends and a lime
 # crescent, on all eleven cars. GWTR keeps it on the RegioSprinters; the South
 # Bohemian IDESKA scheme is not applied to them.
+#
+# Sprites: a 3D model in the new style (January 2027). One body for the RegioSprinter of every
+# operator; windows, doors and axles measured on photographs, face and paint after photographs.
+# The modules are 10.20 + 4.40 + 10.20 m, 24.8 m = 5 + 2 + 5, each drawn at its true place.
+# `<livery>@2x.png` is the same sheet at double size, shown when zoomed in. Regenerate: `python
+# tools/blendrender/sheet.py gw-train-regio/818`.
 
 vehicles:
   - id: "818.0-A"

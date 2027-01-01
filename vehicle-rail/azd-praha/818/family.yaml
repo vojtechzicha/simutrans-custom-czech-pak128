@@ -1,6 +1,6 @@
 agency: AZDPraha
 type: "818"
-copyright: vojtechzicha      # original art, rendered from a box model
+copyright: vojtechzicha      # original art: a 3D model rendered by tools/blendrender
 
 # Windows light up at night only while passengers are aboard.
 windows_lit_when_loaded: true
@@ -38,17 +38,11 @@ display:
 # azd_rs_6 (654 008 other side), azd_rs_1 (654 007 front), azd_rs_2 (roof),
 # azd_rs_5 (two units at Lovosice).
 #
-# Sprites are rendered from the shared RegioSprinter box model
-# (tools/railrender/regiosprinter.py, the GWTR 818 geometry, ex-Rurtalbahn
-# buffer front) with this livery added by tools/railrender/ops_regiosprinter.py;
-# regenerate with `python tools/railrender/ops_regiosprinter.py 818`.
-# Roof housings in green where the model has its AC boxes, plus a light-grey
-# box on each cab roof. Three Simutrans vehicles, one per module, so the unit
-# bends at both joints in curves: cab module A (length 5), middle module M
-# (length 2) and cab module B (length 5), 12 in all (24.8 m over buffers);
-# sheet rows 0 / 1 / 2 = A / M / B. Power, payload, weight and cost are split
-# 2 : 1 : 2 (the engines sit in the cab modules). Units couple in multiple:
-# A takes the B of a unit ahead, B the A of a unit behind.
+# Sprites: a 3D model in the new style (January 2027). One body for the RegioSprinter of every
+# operator; windows, doors and axles measured on photographs, face and paint after photographs.
+# The modules are 10.20 + 4.40 + 10.20 m, 24.8 m = 5 + 2 + 5, each drawn at its true place.
+# `<livery>@2x.png` is the same sheet at double size, shown when zoomed in. Regenerate: `python
+# tools/blendrender/sheet.py azd-praha/818`.
 
 vehicles:
   - id: "818-A"
@@ -141,4 +135,3 @@ liveries:
   - color: svestkovadraha
     name_en: "Švestková dráha"
     name_cs: "Švestková dráha"
-    source: rendered by tools/railrender/ops_regiosprinter.py on the shared regiosprinter.py model (DÚK Švestková dráha green / lemon yellow with navy discs, buffer front)

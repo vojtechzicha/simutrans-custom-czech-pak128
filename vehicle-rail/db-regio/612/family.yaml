@@ -1,6 +1,6 @@
 agency: DBRegio
 type: "612"
-copyright: vojtechzicha      # original art, rendered from a box model
+copyright: vojtechzicha      # original art: a 3D model rendered by tools/blendrender
 
 # Windows light up at night only while passengers are aboard.
 windows_lit_when_loaded: true
@@ -34,11 +34,9 @@ display:
 # the near-broadside 612 at Cheb Aug 2022 (side layout), 612 980 at Burgkunstadt
 # 15 Aug 2024 (side + aerial roof views), 612 553, 078, 144, 602 (Commons).
 #
-# Sprites are rendered from a 3D box model with the pak128 raycaster:
-# tools/railrender/db612.py (render.py + railkit.py); regenerate with
-# `python tools/railrender/db612.py`. Car lengths 13 + 13 (25.9 m each, 1.99 m
-# per carunit); row 0 = car 612 (leading cab, headlights), row 1 = car 612.5
-# (trailing cab, tail lights). Units couple in multiple (A-B-A-B...).
+# Sprites: a 3D model in the new style (January 2027). Side layout measured on a broadside
+# photograph, face, roof and paint after photographs. `<livery>@2x.png` is the same sheet at
+# double size, shown when zoomed in. Regenerate: `python tools/blendrender/sheet.py db-regio/612`.
 
 vehicles:
   - id: "612"

@@ -59,3 +59,8 @@ for path,liv in (("ceske-drahy/848",none("najbrt2","jeseniky","konicko")),("arri
 # Siemens Desiro Classic, 41.7 m
 for path,liv in (("arriva/642",none("arrivamodra","crystalvalley","dbcervena")),("ceske-drahy/642",none("dukzelenobila")),("db-regio/642",dict(dbcervena=YELLOW,vvo=YELLOW)),("die-landerbahn/642",none("trilex","trilexzelena"))):
     FAMILIES[path]=dict(script="desiro.py",metres=(20.85,20.85),lamps=("head","tail"),liveries=liv)
+# Siemens-Duewag RegioSprinter, 24.8 m in three modules
+for path,rows,liv in (("azd-praha/818",3,none("svestkovadraha")),("die-landerbahn-cz/654",3,none("vogtlandbahn")),("gw-train-regio/818",6,none("oranzovozelena"))):
+    FAMILIES[path]=dict(script="regiosprinter.py",metres=(10.20,4.40,10.20)*(rows//3),lengths=(5,2,5)*(rows//3),unit=3,lamps=("head",None,"tail")*(rows//3),liveries=liv)
+# DB 612, 51.75 m
+FAMILIES["db-regio/612"]=dict(script="db612.py",metres=(25.875,25.875),lamps=("head","tail"),liveries=dict(dbcervena=YELLOW))

@@ -1,6 +1,6 @@
 agency: DieLanderbahnCZ
 type: "654"
-copyright: vojtechzicha      # original art, rendered from a box model
+copyright: vojtechzicha      # original art: a 3D model rendered by tools/blendrender
 
 # Windows light up at night only while passengers are aboard.
 windows_lit_when_loaded: true
@@ -46,21 +46,11 @@ display:
 # Photos: dlbcz_rs_4 (VT 44 broadside), dlbcz_rs_3 (VT 34 cab close-up),
 # dlbcz_rs_9 (VT 39 logos), dlbcz_rs_1 (VT 42 roof), dlbcz_rs_8 (VT 43).
 #
-# Sprites are rendered from the shared RegioSprinter box model
-# (tools/railrender/regiosprinter.py, the GWTR 818 geometry, ex-Vogtlandbahn
-# front) with this livery added by tools/railrender/ops_regiosprinter.py;
-# regenerate with `python tools/railrender/ops_regiosprinter.py 654`.
-# Roof: no AC housings (the DLB roofs are smooth, photos dlbcz_rs_1 / _4 / _8),
-# exhaust and horn fin behind the cab. Lamps (head / tail) behind the
-# windscreen's bottom corners, red-amber lamp units in the yellow band.
-# Three Simutrans vehicles, one per module, so the unit bends at both joints
-# in curves: cab module A (length 5, 9.64 m + buffer), middle module M
-# (length 2, 4.10 m) and cab module B (length 5), 12 in all (24.8 m, like one
-# RS1). Sheet rows 0 / 1 / 2 = A / M / B; check joints with
-# `python tools/consist_preview.py <sheet> 5,2,5 out.png`. Power, payload,
-# weight and cost of the old single vehicle are split 2 : 1 : 2 (the engines
-# sit in the cab modules). Units couple in multiple (up to three in reality):
-# A takes the B of a unit ahead, B the A of a unit behind.
+# Sprites: a 3D model in the new style (January 2027). One body for the RegioSprinter of every
+# operator; windows, doors and axles measured on photographs, face and paint after photographs.
+# The modules are 10.20 + 4.40 + 10.20 m, 24.8 m = 5 + 2 + 5, each drawn at its true place.
+# `<livery>@2x.png` is the same sheet at double size, shown when zoomed in. Regenerate: `python
+# tools/blendrender/sheet.py die-landerbahn-cz/654`.
 
 vehicles:
   - id: "654-A"
@@ -153,4 +143,3 @@ liveries:
   - color: vogtlandbahn
     name_en: "vogtlandbahn"
     name_cs: "vogtlandbahn"
-    source: rendered by tools/railrender/ops_regiosprinter.py on the shared regiosprinter.py model (Vogtlandbahn green / ultramarine / yellow with DÚK logos, Scharfenberg front)
