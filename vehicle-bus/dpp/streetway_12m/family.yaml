@@ -1,11 +1,11 @@
 agency: DPPraha
 type: "Streetway_12M"
-# Sprites carry their own lane placement (body footprint matched to the DPMP
-# Streetway / native pak128.cs 12 m buses), so no extra shift.
+# Sprite: 3D model tools/blendrender/buses.py, rendered by tools/blendrender/sheet.py in the scale of the trains.
 image_offset: [0, 0]
+centred: true
 # Windows light up at night only while passengers are aboard.
 windows_lit_when_loaded: true
-copyright: vojtechzicha
+copyright: vojtechzicha      # original art: a 3D model rendered by tools/blendrender
 
 display:
   agency_en: "DPP"
@@ -13,21 +13,14 @@ display:
   family_en: "Iveco Streetway 12M"
   family_cs: "Iveco Streetway 12M"
 
-# Iveco Streetway 12M (Otokar Kent C body, built in Turkey), DPP Prague
-# 4101-4200: 100 buses delivered Dec 2023 - 2025, the order is complete.
-# 12.0 x 2.54 x 3.245 m, 12.27 t, 3 double doors (2-2-2), 25 seats / 86
-# total (DPP), FPT Cursor 9 228 kW + Voith Diwa 6, 90 km/h.
-# Livery: PID scheme A (superlative.works, 2021): light silver-grey body and
-# roof, continuous black window band, black windscreen / display surround,
-# red vertical columns over both axles (skirt to window line, resuming above
-# the windows and crossing the roof), red block on the vehicle's left of the
-# lower front and lower rear, small red "pid" lettering on the grey panels.
-# Drawn with the original front (4101-~4183); the 2025 cars 4184-4200 have
-# the black-band ADAS front (not modelled).
-# Sprite: original box-model render (vojtechzicha): the dpmhk.py Iveco
-# Streetway 12M body in PID šedo-červená painted by tools/busrender/praha.py
-# (until 2026-10-28 the hand-drawn upstream sheet). Regenerate with
-# tools/busrender/praha.py.
+# Iveco Streetway 12M (Otokar Kent C body, built in Turkey), DPP Prague 4101-4200: 100 buses
+# delivered Dec 2023 - 2025, the order is complete. 12.0 x 2.54 x 3.245 m, 12.27 t, 3 double doors
+# (2-2-2), 25 seats / 86 total (DPP), FPT Cursor 9 228 kW + Voith Diwa 6, 90 km/h. Livery: PID
+# scheme A (superlative.works, 2021): light silver-grey body and roof, continuous black window band,
+# black windscreen / display surround, red vertical columns over both axles (skirt to window line,
+# resuming above the windows and crossing the roof), red block on the vehicle's left of the lower
+# front and lower rear, small red "pid" lettering on the grey panels. Drawn with the original front
+# (4101-~4183); the 2025 cars 4184-4200 have the black-band ADAS front (not modelled).
 
 vehicles:
   - id: "Streetway_12M"

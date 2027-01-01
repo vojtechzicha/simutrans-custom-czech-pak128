@@ -1,9 +1,9 @@
 agency: MHDBenesov
 type: "NovoCiti_Life"
-copyright: VTPsim
+# Sprite: 3D model tools/blendrender/regio.py, rendered by tools/blendrender/sheet.py in the scale of the trains.
+copyright: vojtechzicha      # original art: a 3D model rendered by tools/blendrender
+centred: true
 
-# Sprites carry their own tile placement (body footprint matched to the native
-# pak128.cs 12 m bus median), so no extra shift.
 image_offset: [0, 0]
 # Windows light up at night only while passengers are aboard.
 windows_lit_when_loaded: true
@@ -14,11 +14,9 @@ display:
   family_en: "Isuzu NovoCiti Life"
   family_cs: "Isuzu NovoCiti Life"
 
-# Isuzu NovoCiti Life, 7.9 m Class I midibus, 5 units (81-85) on Benešov MHD
-# (ČSAD Benešov), in service from 2/2023. City scheme: yellow body, black
-# glasshouse, big navy vertical side panel, rear split blue/yellow, white roof.
-# 21 seats + 39 standing = 60, FPT NEF 4 137 kW.
-# Sprite: the DPMP NovoCiti Life body (VTPsim Urbino 8 derived), repainted.
+# Isuzu NovoCiti Life, 7.9 m Class I midibus, 5 units (81-85) on Benešov MHD (ČSAD Benešov), in
+# service from 2/2023. City scheme: yellow body, black glasshouse, big navy vertical side panel,
+# rear split blue/yellow, white roof. 21 seats + 39 standing = 60, FPT NEF 4 137 kW.
 
 vehicles:
   - id: "NovoCiti_Life"

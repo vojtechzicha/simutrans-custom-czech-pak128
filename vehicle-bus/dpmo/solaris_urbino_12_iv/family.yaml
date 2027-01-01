@@ -1,6 +1,8 @@
 agency: DPOlomouc
 type: "Urbino_12_IV"
-copyright: vojtechzicha
+# Sprite: 3D model tools/blendrender/buses.py, rendered by tools/blendrender/sheet.py in the scale of the trains.
+copyright: vojtechzicha      # original art: a 3D model rendered by tools/blendrender
+centred: true
 
 image_offset: [0, 0]            # sprites carry their own tile placement
 windows_lit_when_loaded: true   # empty image = unlit glass, loaded image = lit glass
@@ -11,11 +13,7 @@ display:
   family_en: "Solaris Urbino 12 IV"
   family_cs: "Solaris Urbino 12 IV"
 
-# Solaris Urbino 12 IV, DPMO 645-666 (2016-2022, 662-666 facelift). Sprite:
-# original box-model render (vojtechzicha): the dpo_solaris.py Urbino 12 IV
-# body in the DPMO palette painted by tools/busrender/solaris_town.py (until
-# 2026-10-28 the hand-drawn upstream sheet). Regenerate with
-# tools/busrender/solaris_town.py.
+# Solaris Urbino 12 IV, DPMO 645-666 (2016-2022, 662-666 facelift).
 
 vehicles:
   - id: "Urbino_12_IV"

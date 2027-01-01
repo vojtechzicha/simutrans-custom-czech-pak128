@@ -1,11 +1,11 @@
 agency: ODIS
 type: "Citywide_Suburban_LE_15M_CNG"
-# Sprites carry their own lane placement (body footprint on the median of
-# native pak128.cs 12 m buses), so no extra shift.
+# Sprite: 3D model tools/blendrender/regio.py, rendered by tools/blendrender/sheet.py in the scale of the trains.
 image_offset: [0, 0]
+centred: true
 # Windows light up at night only while passengers are aboard.
 windows_lit_when_loaded: true
-copyright: VTPsim
+copyright: vojtechzicha      # original art: a 3D model rendered by tools/blendrender
 
 display:
   agency_en: "ODIS"
@@ -13,19 +13,12 @@ display:
   family_en: "Scania Citywide Suburban LE 15M CNG"
   family_cs: "Scania Citywide Suburban LE 15M CNG"
 
-# Scania Citywide Suburban LE 15M CNG (CNG; engine_type diesel, no smoke), three
-# axles. Transdev Slezsko 10: 42-0007, 0008 (2017), 51-0001 to 0004, 52-0001 to
-# 0004 (2018). 3ČSAD white-green (Transdev Slezsko, the colours of ex ČSAD
-# Havířov / Karviná / Frýdek-Místek; seznam-autobusu "3ČSAD, bílo-zelená & logo
-# dopravy Moravskoslezského kraje"): white, black window band, green skirt with
-# a dark pinstripe, green lower front and rear, the kraj ring in greens. The
-# ring sits on the rear panel behind the tandem.
-# Sprite: VTPsim's pak128.cs Citywide LE 15M suburban (CZ-ODIS-
-# ScaniaCitywideLE15M_Suburban-Green, frozen in
-# tools/busrender/src/odis/) ported by odis_town.port_native, its ring
-# stand-in painted out, the CNG pods, the kraj ring and the white LED
-# displays added by odis.py.
-# Regenerate with tools/busrender/odis.py (family.yaml: --yaml).
+# Scania Citywide Suburban LE 15M CNG (CNG; engine_type diesel, no smoke), three axles. Transdev
+# Slezsko 10: 42-0007, 0008 (2017), 51-0001 to 0004, 52-0001 to 0004 (2018). 3ČSAD white-green
+# (Transdev Slezsko, the colours of ex ČSAD Havířov / Karviná / Frýdek-Místek; seznam-autobusu
+# "3ČSAD, bílo-zelená & logo dopravy Moravskoslezského kraje"): white, black window band, green
+# skirt with a dark pinstripe, green lower front and rear, the kraj ring in greens. The ring sits on
+# the rear panel behind the tandem.
 
 vehicles:
   - id: "Citywide_Suburban_LE_15M_CNG"

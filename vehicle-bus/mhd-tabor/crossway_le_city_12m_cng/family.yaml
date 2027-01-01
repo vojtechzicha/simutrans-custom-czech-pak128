@@ -1,9 +1,9 @@
 agency: MHDTabor
 type: "Crossway_LE_City_12M_CNG"
-copyright: vojtechzicha
+# Sprite: 3D model tools/blendrender/regio.py, rendered by tools/blendrender/sheet.py in the scale of the trains.
+copyright: vojtechzicha      # original art: a 3D model rendered by tools/blendrender
+centred: true
 
-# Sprites carry their own lane placement (body footprint on the median of
-# native pak128.cs 12 m buses), so no extra shift.
 image_offset: [0, 0]
 # Windows light up at night only while passengers are aboard.
 windows_lit_when_loaded: true
@@ -15,10 +15,6 @@ display:
   family_cs: "Iveco Crossway LE City 12M CNG"
 
 # Iveco Crossway LE City 12M CNG, 1 unit on Tábor MHD.
-# Sprite: original box-model render (vojtechzicha): the odis.py Crossway LE
-# CITY CNG body painted by tools/busrender/crossway_town.py (until 2026-10-28
-# the hand-drawn upstream sheet). Regenerate with
-# tools/busrender/crossway_town.py.
 
 vehicles:
   - id: "Crossway_LE_City_12M_CNG"

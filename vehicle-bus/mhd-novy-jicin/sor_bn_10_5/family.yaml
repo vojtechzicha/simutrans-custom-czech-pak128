@@ -1,11 +1,11 @@
 agency: MHDNovyJicin
 type: "SOR_BN_10_5"
-# Sprites carry their own lane placement (body footprint on the median of
-# native pak128.cs 12 m buses), so no extra shift.
+# Sprite: 3D model tools/blendrender/regio.py, rendered by tools/blendrender/sheet.py in the scale of the trains.
 image_offset: [0, 0]
+centred: true
 # Windows light up at night only while passengers are aboard.
 windows_lit_when_loaded: true
-copyright: vojtechzicha
+copyright: vojtechzicha      # original art: a 3D model rendered by tools/blendrender
 
 display:
   agency_en: "MHD Nový Jičín"
@@ -13,18 +13,8 @@ display:
   family_en: "SOR BN 10.5"
   family_cs: "SOR BN 10,5"
 
-# SOR BN 10,5, doors 1-2-1. ARRIVA autobusy 7577 (2TT 8558, built 2015; ex 5E6 6355
-# at Čáslav for MHD Kutná Hora), reserve bus for MHD Nový Jičín (lines 601-604)
-# since 7/2025, repainted red-black in 2025 (seznam-autobusu vuz/61645,
-# "2025-dosud červeno-černá"). UNVERIFIED LAYOUT: no photo after the repaint
-# exists, so the scheme is drawn as the town's EBN 9,5 red with a black window
-# band and a black front mask; correct it once a photo turns up. Its Thermo King
-# roof A/C (2025) is not drawn: no photo shows its shape.
-# Sprite: original box-model render (vojtechzicha): SorBN105 of
-# tools/busrender/iredo_models.py with the livery of odis_town.py.
-# The common SOR base of 2026-10-24; length 7 like every
-# SOR of about 10.5 m.
-# Regenerate with tools/busrender/odis_town.py (family.yaml: --yaml).
+# SOR BN 10,5, doors 1-2-1. Its Thermo King roof A/C (2025) is not drawn: no photo shows its shape.
+# The common SOR base of 2026-10-24; length 7 like every SOR of about 10.5 m.
 
 vehicles:
   - id: "SOR_BN_10_5"

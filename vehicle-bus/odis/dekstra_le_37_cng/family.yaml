@@ -1,11 +1,11 @@
 agency: ODIS
 type: "Dekstra_LE_37_CNG"
-# Sprites carry their own lane placement (body footprint on the median of
-# native pak128.cs 12 m buses), so no extra shift.
+# Sprite: 3D model tools/blendrender/regio.py, rendered by tools/blendrender/sheet.py in the scale of the trains.
 image_offset: [0, 0]
+centred: true
 # Windows light up at night only while passengers are aboard.
 windows_lit_when_loaded: true
-copyright: VTPsim
+copyright: vojtechzicha      # original art: a 3D model rendered by tools/blendrender
 
 display:
   agency_en: "ODIS"
@@ -13,18 +13,12 @@ display:
   family_en: "Dekstra LE 37 L CNG"
   family_cs: "Dekstra LE 37 L CNG"
 
-# Dekstra LE 37 L CNG (CNG; engine_type diesel, no smoke), the Iveco Daily based
-# low-entry midibus with a low CNG box on the roof. Transdev Slezsko 7
-# (2018-2020): 33-4001 to 4003 (Frýdek-Místek), 52-3001 to 3004 (Karvinsko).
-# 3ČSAD white-green (Transdev Slezsko, the colours of ex ČSAD Havířov / Karviná
-# / Frýdek-Místek; seznam-autobusu "3ČSAD, bílo-zelená & logo dopravy
-# Moravskoslezského kraje"): white, black window band, green skirt with a dark
-# pinstripe, green lower front and rear, the kraj ring in greens. Here the lower
-# third is green.
-# Sprite: VTPsim's Dekstra LE 37 (the IREDO white sheet, vehicle-
-# bus/iredo/dekstra_le_37) repainted by odis_town.repaint, the green
-# skirt, the CNG box and the kraj ring added by odis.py.
-# Regenerate with tools/busrender/odis.py (family.yaml: --yaml).
+# Dekstra LE 37 L CNG (CNG; engine_type diesel, no smoke), the Iveco Daily based low-entry midibus
+# with a low CNG box on the roof. Transdev Slezsko 7 (2018-2020): 33-4001 to 4003 (Frýdek-Místek),
+# 52-3001 to 3004 (Karvinsko). 3ČSAD white-green (Transdev Slezsko, the colours of ex ČSAD Havířov /
+# Karviná / Frýdek-Místek; seznam-autobusu "3ČSAD, bílo-zelená & logo dopravy Moravskoslezského
+# kraje"): white, black window band, green skirt with a dark pinstripe, green lower front and rear,
+# the kraj ring in greens. Here the lower third is green.
 
 vehicles:
   - id: "Dekstra_LE_37_CNG"

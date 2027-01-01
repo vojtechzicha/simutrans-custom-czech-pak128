@@ -1,11 +1,11 @@
 agency: ODIS
 type: "Citywide_LE_13_7M_CNG"
-# Sprites carry their own lane placement (body footprint on the median of
-# native pak128.cs 12 m buses), so no extra shift.
+# Sprite: 3D model tools/blendrender/regio.py, rendered by tools/blendrender/sheet.py in the scale of the trains.
 image_offset: [0, 0]
+centred: true
 # Windows light up at night only while passengers are aboard.
 windows_lit_when_loaded: true
-copyright: VTPsim
+copyright: vojtechzicha      # original art: a 3D model rendered by tools/blendrender
 
 display:
   agency_en: "ODIS"
@@ -13,17 +13,11 @@ display:
   family_en: "Scania Citywide LE 13,7M CNG"
   family_cs: "Scania Citywide LE 13,7M CNG"
 
-# Scania Citywide LE 13,7M CNG (CNG; engine_type diesel, no smoke), tag axle,
-# doors 1-2-1. Transdev Slezsko 6: 24-0001 to 0006 (2020, Hlučínsko). seznam-
-# autobusu "bílá & logo dopravy Moravskoslezského kraje": white, black window
-# band, the kraj ring over the rear axle; Transdev Slezsko prints it green in
-# Havířovsko and salmon-red in Hlučínsko. The ring is printed mostly on the rear
-# side windows.
-# Sprite: VTPsim's pak128.cs Citywide LE 13,7M (CZ-ODIS-
-# ScaniaCitywideLE137M_White, frozen in tools/busrender/src/odis/)
-# ported by odis_town.port_native, its ring stand-in painted out, the
-# CNG pods, the kraj ring and the white LED displays added by odis.py.
-# Regenerate with tools/busrender/odis.py (family.yaml: --yaml).
+# Scania Citywide LE 13,7M CNG (CNG; engine_type diesel, no smoke), tag axle, doors 1-2-1. Transdev
+# Slezsko 6: 24-0001 to 0006 (2020, Hlučínsko). seznam- autobusu "bílá & logo dopravy
+# Moravskoslezského kraje": white, black window band, the kraj ring over the rear axle; Transdev
+# Slezsko prints it green in Havířovsko and salmon-red in Hlučínsko. The ring is printed mostly on
+# the rear side windows.
 
 vehicles:
   - id: "Citywide_LE_13_7M_CNG"
@@ -46,7 +40,7 @@ vehicles:
       retire_month: 12
       waytype: road
       freight: Passagiere
-      length: 8
+      length: 9
       engine_type: diesel
       power: 250
       gear: 55

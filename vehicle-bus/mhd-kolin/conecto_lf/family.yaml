@@ -1,9 +1,9 @@
 agency: MHDKolin
 type: "Conecto_LF"
-copyright: VTPsim
+# Sprite: 3D model tools/blendrender/regio.py, rendered by tools/blendrender/sheet.py in the scale of the trains.
+copyright: vojtechzicha      # original art: a 3D model rendered by tools/blendrender
+centred: true
 
-# The source sprites carry the upstream lane placement (their dats use no
-# offset), so no extra shift; the default [0, 4] would sink them 4 px.
 image_offset: [0, 0]
 # Windows light up at night only while passengers are aboard.
 windows_lit_when_loaded: true

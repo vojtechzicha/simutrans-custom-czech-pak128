@@ -1,11 +1,11 @@
 agency: MHDSpindleruvMlyn
 type: "Irisbus_Crossway_LE_12M"
-# Sprites carry their own lane placement (body footprint on the median of
-# native pak128.cs 12 m buses), so no extra shift.
+# Sprite: 3D model tools/blendrender/regio.py, rendered by tools/blendrender/sheet.py in the scale of the trains.
 image_offset: [0, 0]
+centred: true
 # Windows light up at night only while passengers are aboard.
 windows_lit_when_loaded: true
-copyright: vojtechzicha
+copyright: vojtechzicha      # original art: a 3D model rendered by tools/blendrender
 
 display:
   agency_en: "MHD Špindlerův Mlýn"
@@ -13,13 +13,9 @@ display:
   family_en: "Irisbus Crossway LE 12M"
   family_cs: "Irisbus Crossway LE 12M"
 
-# Irisbus Crossway LE 12M. Služby města Špindlerův Mlýn: 8H1 9232 (2013, ex Slovak
-# Lines, since 1/2023) all-over red with the SMŠM logo (photo 440624); 6B9 6628
-# (2010, since 2/2026, skibus 696003) plain white (photo 422585). 6H7 9955 wears
-# a Raiffeisenbank advert wrap: not drawn.
-# Sprite: original box-model render (vojtechzicha): IrisbusCrosswayLE of
-# tools/busrender/iredo_models.py with the livery of khk_town.py.
-# Regenerate with tools/busrender/khk_town.py (family.yaml: --yaml).
+# Irisbus Crossway LE 12M. Služby města Špindlerův Mlýn: 8H1 9232 (2013, ex Slovak Lines, since
+# 1/2023) all-over red with the SMŠM logo (photo 440624); 6B9 6628 (2010, since 2/2026, skibus
+# 696003) plain white (photo 422585). 6H7 9955 wears a Raiffeisenbank advert wrap: not drawn.
 
 vehicles:
   - id: "Irisbus_Crossway_LE_12M"

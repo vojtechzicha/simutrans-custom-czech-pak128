@@ -1,11 +1,11 @@
 agency: DPBrno
 type: "Urbanway_12M_CNG"
-# Sprites carry their own lane placement (body footprint on the median of
-# native pak128.cs 12 m buses), so no extra shift.
+# Sprite: 3D model tools/blendrender/buses.py, rendered by tools/blendrender/sheet.py in the scale of the trains.
 image_offset: [0, 0]
+centred: true
 # Windows light up at night only while passengers are aboard.
 windows_lit_when_loaded: true
-copyright: vojtechzicha
+copyright: vojtechzicha      # original art: a 3D model rendered by tools/blendrender
 
 display:
   agency_en: "DPMB"
@@ -13,18 +13,12 @@ display:
   family_en: "Iveco Urbanway 12M CNG"
   family_cs: "Iveco Urbanway 12M CNG"
 
-# Iveco Urbanway 12M CNG — DPMB's most numerous 12 m bus: 56 delivered in
-# 2015 (7045II-7100II; first cars reached the Slatina depot on 22 Jan 2015),
-# 54 active in 2026. Iveco Cursor 8 CNG, 213 kW; 12 000 x 2 500 mm, 12.35 t,
-# capacity 81 (dpmb.cz), 80 km/h. DPMB white-red city scheme: white body and
-# roof, black window band, red skirt; green LED destination displays.
-# Unlike the 13 diesel cars (7672-7686) they carry a long white CNG tank
-# fairing over the rear half of the roof (DPMB drawing: ~0.48-0.86 of the
-# length from the front) plus the front roof A/C unit.
-# Sprite: original box-model render (vojtechzicha): the dpmhk.py Iveco
-# Urbanway 12M body in the town palette dpmb_uw of tools/busrender/sor_town.py
-# (until 2026-10-28 Lubak91's sheet). Regenerate with
-# tools/busrender/sor_town.py.
+# Iveco Urbanway 12M CNG — DPMB's most numerous 12 m bus: 56 delivered in 2015 (7045II-7100II; first
+# cars reached the Slatina depot on 22 Jan 2015), 54 active in 2026. Iveco Cursor 8 CNG, 213 kW; 12
+# 000 x 2 500 mm, 12.35 t, capacity 81 (dpmb.cz), 80 km/h. DPMB white-red city scheme: white body
+# and roof, black window band, red skirt; green LED destination displays. Unlike the 13 diesel cars
+# (7672-7686) they carry a long white CNG tank fairing over the rear half of the roof (DPMB drawing:
+# ~0.48-0.86 of the length from the front) plus the front roof A/C unit.
 
 vehicles:
   - id: "Urbanway_12M_CNG"

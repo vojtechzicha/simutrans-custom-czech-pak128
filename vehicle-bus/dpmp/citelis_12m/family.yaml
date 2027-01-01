@@ -1,11 +1,11 @@
 agency: DPPardubice
 type: "Citelis_12M"
-# Sprites carry their own lane placement (body footprint on the median of
-# native pak128.cs 12 m buses), so no extra shift.
+# Sprite: 3D model tools/blendrender/buses.py, rendered by tools/blendrender/sheet.py in the scale of the trains.
 image_offset: [0, 0]
+centred: true
 # Windows light up at night only while passengers are aboard.
 windows_lit_when_loaded: true
-copyright: vojtechzicha
+copyright: vojtechzicha      # original art: a 3D model rendered by tools/blendrender
 
 display:
   agency_en: "DPMP"
@@ -13,13 +13,9 @@ display:
   family_en: "Irisbus Citelis 12M"
   family_cs: "Irisbus Citelis 12M"
 
-# Irisbus Citelis 12M. DPMP runs 3 diesel cars (183, 186, 194) and 16 CNG cars
-# (207–229) as of 2026 (dpmp.cz / trolejbus.cz). The CNG version is visually
-# distinct by its roof tank fairing, so it is its own vehicle and sprite row.
-# Capacity 28–32 seated / 65 standing; diesel Iveco Cursor 8 180 kW, CNG
-# Cursor 8 CNG 200 kW. Sprite: original box-model render (vojtechzicha): the
-# dpmhk.py Irisbus Citelis 12M body (diesel, and CNG with the long fairing) in
-# the dpmp_uw palette. Regenerate with tools/busrender/sor_town.py.
+# Irisbus Citelis 12M. DPMP runs 3 diesel cars (183, 186, 194) and 16 CNG cars (207–229) as of 2026
+# (dpmp.cz / trolejbus.cz). Capacity 28–32 seated / 65 standing; diesel Iveco Cursor 8 180 kW, CNG
+# Cursor 8 CNG 200 kW.
 
 vehicles:
   - id: "Citelis_12M"

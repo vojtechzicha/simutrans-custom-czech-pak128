@@ -1,23 +1,21 @@
 agency: DPPraha
 type: "Crossway_LE_City_12M"
+# Sprite: 3D model tools/blendrender/regio.py, rendered by tools/blendrender/sheet.py in the scale of the trains.
 image_offset: [0, 0]         # buses: sprites carry their own lane placement
+centred: true
 # Windows light up at night only while passengers are aboard.
 windows_lit_when_loaded: true
-copyright: vojtechzicha
+copyright: vojtechzicha      # original art: a 3D model rendered by tools/blendrender
 display:
   agency_en: "DPP"
   agency_cs: "DPP"
   family_en: "Iveco Crossway LE City 12M"
   family_cs: "Iveco Crossway LE City 12M"
 
-# Iveco Crossway LE CITY 12M: 12 x 2.55 m, 3 doors, about 96 places, Cursor 9
-# 265 kW, 85 km/h. DPP 4510 (2017), on regional PID lines (373, 351) in 2026.
-# Livery: the DPP city red-white of the Crossways (crossway_le_12_8m) with the
-# blue roof (register "městské schéma, červeno-bílá & modrá střecha", photo
-# seznam-autobusu 207861).
-# Sprite: original box-model render (vojtechzicha): the iredo_models.py
-# Crossway LE CITY 12M body painted by tools/busrender/crossway_town.py
-# (t-dpp-blue). Regenerate with tools/busrender/crossway_town.py.
+# Iveco Crossway LE CITY 12M: 12 x 2.55 m, 3 doors, about 96 places, Cursor 9 265 kW, 85 km/h. DPP
+# 4510 (2017), on regional PID lines (373, 351) in 2026. Livery: the DPP city red-white of the
+# Crossways (crossway_le_12_8m) with the blue roof (register "městské schéma, červeno-bílá & modrá
+# střecha", photo seznam-autobusu 207861).
 
 vehicles:
   - id: "Crossway_LE_City_12M"

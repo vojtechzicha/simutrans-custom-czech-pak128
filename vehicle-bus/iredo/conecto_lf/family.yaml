@@ -1,11 +1,11 @@
 agency: IREDO
 type: "Conecto_LF"
-# Sprites carry their own lane placement (body footprint on the median of
-# native pak128.cs 12 m buses), so no extra shift.
+# Sprite: 3D model tools/blendrender/regio.py, rendered by tools/blendrender/sheet.py in the scale of the trains.
 image_offset: [0, 0]
+centred: true
 # Windows light up at night only while passengers are aboard.
 windows_lit_when_loaded: true
-copyright: VTPsim
+copyright: vojtechzicha      # original art: a 3D model rendered by tools/blendrender
 
 display:
   agency_en: "IREDO"
@@ -13,11 +13,8 @@ display:
   family_en: "Mercedes-Benz Conecto LF"
   family_cs: "Mercedes-Benz Conecto LF"
 
-# Mercedes-Benz Conecto LF, doors 2-2-2. MHD Chrudim, ARRIVA autobusy: 62168 (2016,
-# since 4/2026), white with a red stripe under the windows.
-# Sprite: VTPsim's Conecto LF (the white Kolín sheet, vehicle-bus/mhd-kolin/conecto_lf)
-# repainted by odis_town.repaint, the red stripe by pk_town.py.
-# Regenerate with tools/busrender/pk_town.py (family.yaml: --yaml).
+# Mercedes-Benz Conecto LF, doors 2-2-2. MHD Chrudim, ARRIVA autobusy: 62168 (2016, since 4/2026),
+# white with a red stripe under the windows.
 
 vehicles:
   - id: "Conecto_LF"

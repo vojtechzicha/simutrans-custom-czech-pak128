@@ -1,11 +1,11 @@
 agency: ODIS
 type: "Crossway_LE_Line_12M"
-# Sprites carry their own lane placement (body footprint on the median of
-# native pak128.cs 12 m buses), so no extra shift.
+# Sprite: 3D model tools/blendrender/regio.py, rendered by tools/blendrender/sheet.py in the scale of the trains.
 image_offset: [0, 0]
+centred: true
 # Windows light up at night only while passengers are aboard.
 windows_lit_when_loaded: true
-copyright: vojtechzicha
+copyright: vojtechzicha      # original art: a 3D model rendered by tools/blendrender
 
 display:
   agency_en: "ODIS"
@@ -13,25 +13,18 @@ display:
   family_en: "Iveco Crossway LE LINE 12M"
   family_cs: "Iveco Crossway LE LINE 12M"
 
-# Iveco Crossway LE LINE 12M (2013+ front), doors 2-2. Transdev Morava 23
-# (2019): 64-0001 to 0004, 64-1001 to 1019 (Bílovecko). Transdev Morava livery
-# (seznam-autobusu: "bílá & červené logo Transdev & logo dopravy
-# Moravskoslezského kraje"): white, black window band, the big red Transdev
-# figure, the kraj ring in salmon and reds over the rear axle. Z-Group bus 6Z9
-# 6492 (2020, depot Kroměříž, seen on ODIS line 670 in 9/2026; seznam-autobusu
-# "Z-Group bus, bílá se zeleno-modrou grafikou" since 2/2021), doors 1-2-0,
-# amber displays: Z-Group's own Zlínský kraj scheme, no kraj ring. White, black
-# window band, a navy and a green hill just behind the front axle, the big
-# Z-Group emblem over the rear overhang (green circle from the roof edge to the
-# skirt, the navy tree on the glass, green and navy halves below), a green
-# swoosh and a navy panel low on the rear (photos of 6Z9 6480 / 6491 / 6492 and
-# 7Z6 4793, 2021-2024). Transdev Slezsko 624 (9T8 1243, 2015, Frýdek-Místek,
-# line 980 in 2026): 3ČSAD white-green without the kraj ring, amber displays,
-# again since February 2021 (photos 131404, 315240, 317019).
-# Sprite: original box-model render (vojtechzicha): OCrosswayLELine of
-# tools/busrender/odis.py (on the CrosswayLELine body of
-# iredo_models.py) with the livery of odis.py.
-# Regenerate with tools/busrender/odis.py (family.yaml: --yaml).
+# Iveco Crossway LE LINE 12M (2013+ front), doors 2-2. Transdev Morava 23 (2019): 64-0001 to 0004,
+# 64-1001 to 1019 (Bílovecko). Transdev Morava livery (seznam-autobusu: "bílá & červené logo
+# Transdev & logo dopravy Moravskoslezského kraje"): white, black window band, the big red Transdev
+# figure, the kraj ring in salmon and reds over the rear axle. Z-Group bus 6Z9 6492 (2020, depot
+# Kroměříž, seen on ODIS line 670 in 9/2026; seznam-autobusu "Z-Group bus, bílá se zeleno-modrou
+# grafikou" since 2/2021), doors 1-2-0, amber displays: Z-Group's own Zlínský kraj scheme, no kraj
+# ring. White, black window band, a navy and a green hill just behind the front axle, the big
+# Z-Group emblem over the rear overhang (green circle from the roof edge to the skirt, the navy tree
+# on the glass, green and navy halves below), a green swoosh and a navy panel low on the rear
+# (photos of 6Z9 6480 / 6491 / 6492 and 7Z6 4793, 2021-2024). Transdev Slezsko 624 (9T8 1243, 2015,
+# Frýdek-Místek, line 980 in 2026): 3ČSAD white-green without the kraj ring, amber displays, again
+# since February 2021 (photos 131404, 315240, 317019).
 
 vehicles:
   - id: "Crossway_LE_Line_12M"

@@ -1,29 +1,24 @@
 agency: Brno
 type: "Crossway_LE_City_12M"
+# Sprite: 3D model tools/blendrender/regio.py, rendered by tools/blendrender/sheet.py in the scale of the trains.
 image_offset: [0, 0]         # buses: sprites carry their own lane placement
+centred: true
 # Windows light up at night only while passengers are aboard.
 windows_lit_when_loaded: true
-copyright: vojtechzicha
+copyright: vojtechzicha      # original art: a 3D model rendered by tools/blendrender
 display:
   agency_en: "Brno"
   agency_cs: "Brno"
   family_en: "Iveco Crossway LE CITY 12M"
   family_cs: "Iveco Crossway LE CITY 12M"
 
-# Iveco Crossway LE CITY 12M (diesel), 12.0 x 2.55 x 3.1 m, doors 2-2-2,
-# about 96 places, Iveco Cursor 9 265 kW, 85 km/h.
-# On Brno city lines (25 Sep 2026): BDS-BUS 6J9 5195-5197 (built 2021, in
-# service 2/2022) on line 74.
-# Livery: IDS JMK white-grey with a red roof (photos of 6J9 5195 / 5196,
-# seznam-autobusu 451515 / 392887): red roof and roof rim straight over the
-# black glazing, white band under the windows down to the wheel-arch tops,
-# silver-grey lower body; white front panel under the windscreen with a grey
-# lower front from the headlamps down; white rear with a grey bumper; white
-# A/C unit on the front half of the roof; green LED displays.
-# Sprite: original box-model render (vojtechzicha): the iredo_models.py
-# Crossway LE CITY 12M body painted by tools/busrender/crossway_town.py (until
-# 2026-10-28 the hand-drawn upstream sheet). Regenerate with
-# tools/busrender/crossway_town.py.
+# Iveco Crossway LE CITY 12M (diesel), 12.0 x 2.55 x 3.1 m, doors 2-2-2, about 96 places, Iveco
+# Cursor 9 265 kW, 85 km/h. On Brno city lines (25 Sep 2026): BDS-BUS 6J9 5195-5197 (built 2021, in
+# service 2/2022) on line 74. Livery: IDS JMK white-grey with a red roof (photos of 6J9 5195 / 5196,
+# seznam-autobusu 451515 / 392887): red roof and roof rim straight over the black glazing, white
+# band under the windows down to the wheel-arch tops, silver-grey lower body; white front panel
+# under the windscreen with a grey lower front from the headlamps down; white rear with a grey
+# bumper; white A/C unit on the front half of the roof; green LED displays.
 
 vehicles:
   - id: "Crossway_LE_City_12M"

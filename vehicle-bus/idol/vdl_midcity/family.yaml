@@ -1,18 +1,19 @@
 agency: IDOL
 type: "VDL_MidCity"
+# Sprite: 3D model tools/blendrender/regio.py, rendered by tools/blendrender/sheet.py in the scale of the trains.
 image_offset: [0, 0]         # buses: sprites carry their own lane placement
+centred: true
 # Windows light up at night only while passengers are aboard.
 windows_lit_when_loaded: true
-copyright: vojtechzicha
+copyright: vojtechzicha      # original art: a 3D model rendered by tools/blendrender
 display:
   agency_en: "IDOL"
   agency_cs: "IDOL"
   family_en: "VDL MidCity"
   family_cs: "VDL MidCity"
 
-# VDL MidCity on the Mercedes-Benz Sprinter: ČSAD Liberec 6L1 0875 and 6L1 0876 of 2020, white by the register's word; no photograph seen.
-# Figures and sprite as the white Erduman Sprinter (SPRINTER_W);
-# regenerate with python tools/busrender/praha_small.py vdl_midcity.
+# VDL MidCity on the Mercedes-Benz Sprinter: ČSAD Liberec 6L1 0875 and 6L1 0876 of 2020, white by
+# the register's word; no photograph seen.
 
 vehicles:
   - id: "VDL_MidCity"
@@ -35,7 +36,7 @@ vehicles:
       retire_month: 12
       waytype: road
       freight: Passagiere
-      length: 5
+      length: 6
       engine_type: diesel
       power: 140
       gear: 64

@@ -1,11 +1,11 @@
 agency: MHDOrlova
 type: "NovoCiti_Life"
-# Sprites carry their own lane placement (body footprint on the median of
-# native pak128.cs 12 m buses), so no extra shift.
+# Sprite: 3D model tools/blendrender/regio.py, rendered by tools/blendrender/sheet.py in the scale of the trains.
 image_offset: [0, 0]
+centred: true
 # Windows light up at night only while passengers are aboard.
 windows_lit_when_loaded: true
-copyright: VTPsim
+copyright: vojtechzicha      # original art: a 3D model rendered by tools/blendrender
 
 display:
   agency_en: "MHD Orlová"
@@ -13,12 +13,8 @@ display:
   family_en: "Isuzu NovoCiti Life"
   family_cs: "Isuzu NovoCiti Life"
 
-# Isuzu NovoCiti Life (Class I), ex demonstrator. Orlová MHD: 996 (2020), line
-# 505: white with the black glasshouse, a dark-blue unit on the rear roof, a
-# paper board instead of an LED display.
-# Sprite: the Kolín NovoCiti Life sheet (VTPsim's Urbino 8 body shortened), the
-# roof unit added and the display a paper board (odis_town.isuzu_rows).
-# Regenerate with tools/busrender/odis_town.py (family.yaml: --yaml).
+# Isuzu NovoCiti Life (Class I), ex demonstrator. Orlová MHD: 996 (2020), line 505: white with the
+# black glasshouse, a dark-blue unit on the rear roof, a paper board instead of an LED display.
 
 vehicles:
   - id: "NovoCiti_Life"

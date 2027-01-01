@@ -1,11 +1,11 @@
 agency: MHDTrutnov
 type: "SOR_BN_8_5"
-# Sprites carry their own lane placement (body footprint on the median of
-# native pak128.cs 12 m buses), so no extra shift.
+# Sprite: 3D model tools/blendrender/regio.py, rendered by tools/blendrender/sheet.py in the scale of the trains.
 image_offset: [0, 0]
+centred: true
 # Windows light up at night only while passengers are aboard.
 windows_lit_when_loaded: true
-copyright: vojtechzicha
+copyright: vojtechzicha      # original art: a 3D model rendered by tools/blendrender
 
 display:
   agency_en: "MHD Trutnov"
@@ -13,12 +13,8 @@ display:
   family_en: "SOR BN 8.5"
   family_cs: "SOR BN 8,5"
 
-# SOR BN 8,5 midibus. Trutnov MHD: 5E9 3012 (2017), line 7 since 2/2025, plain
-# white with a small Arriva logo (photo 442526).
-# Sprite: original box-model render (vojtechzicha): SorBN85 of
-# tools/busrender/iredo_models.py (the common SOR base of 2026-10-24), length 6
-# like every SOR of about 8.5 m.
-# Regenerate with tools/busrender/khk_town.py (family.yaml: --yaml).
+# SOR BN 8,5 midibus. Trutnov MHD: 5E9 3012 (2017), line 7 since 2/2025, plain white with a small
+# Arriva logo (photo 442526).
 
 vehicles:
   - id: "SOR_BN_8_5"

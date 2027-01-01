@@ -1,11 +1,11 @@
 agency: DPHradecKralove
 type: "Urbanway_18M_Hybrid"
-# Sprites carry their own lane placement (bodies drawn on the median footprint
-# of native pak128.cs buses, same as the ENS 12 / TNS 12 renders), so no shift.
+# Sprite: 3D model tools/blendrender/buses.py, rendered by tools/blendrender/sheet.py in the scale of the trains.
 image_offset: [0, 0]
+centred: true
 # Windows light up at night only while passengers are aboard.
 windows_lit_when_loaded: true
-copyright: vojtechzicha
+copyright: vojtechzicha      # original art: a 3D model rendered by tools/blendrender
 
 display:
   agency_en: "DPMHK"
@@ -13,17 +13,13 @@ display:
   family_en: "Iveco Urbanway 18M Hybrid"
   family_cs: "Iveco Urbanway 18M Hybrid"
 
-# Iveco Urbanway 18M Hybrid (2024 facelift face), DPMHK 241-252 (2024, in
-# service 2-5/2025) and 253-256 (2025, in service 4-8/2026): 16 articulated
-# mild hybrids replacing the Citelis 18M. Cursor 9 265 kW driving the rear
-# axle (pusher), Voith DIWA NXT, 4 double doors, 36 seated + 89 standing.
-# Delivered in the classic livery (with a small crowned-G sticker on the nose).
-# Livery: DPMHK classic red-yellow-white (see the Urbanway 12M): black
-# windscreen surround, white band with the IVECO letters, red bumper; broad
-# yellow band over red, white panel and yellow/red diagonals on the left front
-# corner.
-# Sprite: new 8-direction box render (8 + 6 carunit sections, joint at the
-# real ~10.4 m), hybrid box at the front of the roof, AC units on both sections.
+# Iveco Urbanway 18M Hybrid (2024 facelift face), DPMHK 241-252 (2024, in service 2-5/2025) and
+# 253-256 (2025, in service 4-8/2026): 16 articulated mild hybrids replacing the Citelis 18M. Cursor
+# 9 265 kW driving the rear axle (pusher), Voith DIWA NXT, 4 double doors, 36 seated + 89 standing.
+# Delivered in the classic livery (with a small crowned-G sticker on the nose). Livery: DPMHK
+# classic red-yellow-white (see the Urbanway 12M): black windscreen surround, white band with the
+# IVECO letters, red bumper; broad yellow band over red, white panel and yellow/red diagonals on the
+# left front corner.
 
 vehicles:
   - id: "Urbanway_18M_Hybrid-A"
@@ -48,7 +44,7 @@ vehicles:
       retire_month: 12
       waytype: road
       freight: Passagiere
-      length: 8
+      length: 7
       engine_type: diesel
 
   - id: "Urbanway_18M_Hybrid-B"
@@ -73,7 +69,7 @@ vehicles:
       retire_month: 12
       waytype: road
       freight: Passagiere
-      length: 6
+      length: 5
       engine_type: diesel
       power: 265
       gear: 67

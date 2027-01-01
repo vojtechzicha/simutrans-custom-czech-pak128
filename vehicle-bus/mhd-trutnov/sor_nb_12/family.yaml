@@ -1,11 +1,11 @@
 agency: MHDTrutnov
 type: "SOR_NB_12"
-# Sprites carry their own lane placement (body footprint on the median of
-# native pak128.cs 12 m buses), so no extra shift.
+# Sprite: 3D model tools/blendrender/buses.py, rendered by tools/blendrender/sheet.py in the scale of the trains.
 image_offset: [0, 0]
+centred: true
 # Windows light up at night only while passengers are aboard.
 windows_lit_when_loaded: true
-copyright: vojtechzicha
+copyright: vojtechzicha      # original art: a 3D model rendered by tools/blendrender
 
 display:
   agency_en: "MHD Trutnov"
@@ -13,14 +13,9 @@ display:
   family_en: "SOR NB 12 City"
   family_cs: "SOR NB 12 City"
 
-# SOR NB 12 City, 12.18 m, 4 doors. Trutnov MHD: 8T9 2189 (2013, ex MHD Třinec,
-# in Trutnov since 11/2022, repainted in the Trutnov scheme; photo 415210).
-# Trutnov MHD light blue with a scattered mosaic of small orange, magenta,
-# yellow and blue blocks along the lower edge of the window band, denser towards
-# the rear, and the white TRUTNOV MHD logo behind the front axle.
-# Sprite: original box-model render (vojtechzicha): the dpmhk.py SOR NB 12 body
-# on the common SOR base, painted by tools/busrender/sor_town.py. Regenerate
-# with tools/busrender/sor_town.py.
+# SOR NB 12 City, 12.18 m, 4 doors. Trutnov MHD: Trutnov MHD light blue with a scattered mosaic of
+# small orange, magenta, yellow and blue blocks along the lower edge of the window band, denser
+# towards the rear, and the white TRUTNOV MHD logo behind the front axle.
 
 vehicles:
   - id: "SOR_NB_12"

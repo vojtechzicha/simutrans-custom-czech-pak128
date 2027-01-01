@@ -1,9 +1,9 @@
 agency: DPMostLitvinov
 type: "NB_12"
-copyright: vojtechzicha
+# Sprite: 3D model tools/blendrender/buses.py, rendered by tools/blendrender/sheet.py in the scale of the trains.
+copyright: vojtechzicha      # original art: a 3D model rendered by tools/blendrender
+centred: true
 
-# Sprites carry their own lane placement (body footprint on the median of
-# native pak128.cs 12 m buses), so no extra shift.
 image_offset: [0, 0]
 # Windows light up at night only while passengers are aboard.
 windows_lit_when_loaded: true
@@ -14,20 +14,14 @@ display:
   family_en: "SOR NB 12"
   family_cs: "SOR NB 12"
 
-# SOR NB 12 City — 12-metre rigid diesel city bus from SOR Libchavy, 51 units
-# (45 new-built 2012–2017 + 6 ex-DP Praha); replaces the former `nbg_12`
-# family (Most never ran the CNG NBG 12).
-# Livery: DPmML white with the yellow skirt line, a small white A/C unit
-# behind the front, green LED displays; the ex-Prague front (red lower front,
-# the black band under the windscreen with yellow corners), the yellow frame
-# round the rear window over the red bumper.
-# Second livery: car 83 (ex-DPP 3574, built 2009, in Most since 10/2024) in the
-# DPP city red-white (Most colours 2024-26, back in the city scheme since
-# 2026), with its white roof A/C unit behind the front and the displays green
-# LED as on 83 in Most (photos 2025).
-# Sprite: original box-model render (vojtechzicha): the dpmhk.py SOR NB 12 body
-# on the common SOR base, painted by tools/busrender/sor_town.py. Regenerate
-# with tools/busrender/sor_town.py.
+# SOR NB 12 City — 12-metre rigid diesel city bus from SOR Libchavy, 51 units (45 new-built
+# 2012–2017 + 6 ex-DP Praha); replaces the former `nbg_12` family (Most never ran the CNG NBG 12).
+# Livery: DPmML white with the yellow skirt line, a small white A/C unit behind the front, green LED
+# displays; the ex-Prague front (red lower front, the black band under the windscreen with yellow
+# corners), the yellow frame round the rear window over the red bumper. Second livery: car 83 (ex-
+# DPP 3574, built 2009, in Most since 10/2024) in the DPP city red-white (Most colours 2024-26, back
+# in the city scheme since 2026), with its white roof A/C unit behind the front and the displays
+# green LED as on 83 in Most (photos 2025).
 
 vehicles:
   - id: "NB_12"

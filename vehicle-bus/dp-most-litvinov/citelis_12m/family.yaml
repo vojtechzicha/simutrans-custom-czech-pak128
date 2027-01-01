@@ -1,9 +1,9 @@
 agency: DPMostLitvinov
 type: "Citelis_12M"
-copyright: vojtechzicha
+# Sprite: 3D model tools/blendrender/buses.py, rendered by tools/blendrender/sheet.py in the scale of the trains.
+copyright: vojtechzicha      # original art: a 3D model rendered by tools/blendrender
+centred: true
 
-# Sprites carry their own lane placement (body footprint on the median of
-# native pak128.cs 12 m buses), so no extra shift.
 image_offset: [0, 0]
 # Windows light up at night only while passengers are aboard.
 windows_lit_when_loaded: true
@@ -14,13 +14,7 @@ display:
   family_en: "Irisbus Citelis 12M"
   family_cs: "Irisbus Citelis 12M"
 
-# Irisbus Citelis 12M — 12-metre rigid city bus. Source PNG packs sprites in
-# cols 1–8 (col 0 was a stacked-extras column); the source .dat had its last
-# emptyimage entry truncated to `.0.obj` due to a copy/paste bug — the build
-# input PNG here drops col 0 so we can use the canonical row.col 0–7 indexing.
-# Sprite: original box-model render (vojtechzicha): the dpmhk.py Irisbus
-# Citelis 12M body (its own since 2026-10-28) in the most_cit palette.
-# Regenerate with tools/busrender/sor_town.py.
+# Irisbus Citelis 12M — 12-metre rigid city bus.
 
 vehicles:
   - id: "Citelis_12M"

@@ -106,8 +106,7 @@ All of them, units, locomotives and coaches, are 3D models in the new style, and
   (Plzeňský kraj). Units of any livery couple in
   multiple (`couple_liveries: prev|next`).
 - **RegioJet** (`VZ-RegioJet-rail.pak`, `VZ-RegioJet-bus.pak`) — the September
-  2026 fleet plus confirmed arrivals, drawn from scratch (trains: 3D models, `tools/blendrender/`;
-  buses: `tools/busrender/rj_buses.py`):
+  2026 fleet plus confirmed arrivals, drawn from scratch (3D models, `tools/blendrender/`):
   - Locomotives: TRAXX 386.2 and 388.2 / 1388 (RegioJet yellow and RegioJet
     Pool), 162 (the two different sides), the 362.2 rebuilds in their ČSD
     blue-yellow, FNM green-grey, RegioJet 2011 and yellow-grey retro schemes,
@@ -176,7 +175,7 @@ All of them, units, locomotives and coaches, are 3D models in the new style, and
   12M, Isuzu NovoCiti Life, SOR BN 9,5, and Škoda 26Tr, 28Tr, 30Tr and 32Tr
   trolleybuses, in the DPMP white-red scheme (32Tr in its black-front variant).
 - **DP města Hradce Králové (DPMHK)** — the active September 2026 bus and
-  trolleybus fleet, drawn from scratch with a box renderer (`tools/busrender/`),
+  trolleybus fleet,
   with night-lit windows only when loaded: Škoda 30Tr (plus the battery and
   diesel-generator cars), 31Tr, and the new 32Tr and 33Tr; SOR NS 12 (diesel and
   electric), NS 18, Iveco Urbanway 12M (diesel and Hybrid), Urbanway 18M Hybrid,
@@ -325,7 +324,7 @@ All of them, units, locomotives and coaches, are 3D models in the new style, and
   - Frýdek-Místek, Třinec, Český Těšín, Nový Jičín, Studénka, Krnov, Hranice
     and Přerov (contracted MHD, town or operator schemes).
   - The rest of the ODIS region, so every Moravskoslezský kraj town with MHD
-    has its own pak (October 2026 rosters, `tools/busrender/odis_town.py`):
+    has its own pak (October 2026 rosters):
     - Havířov, in the blue city scheme: Iveco Streetway 12M / 18M CNG,
       Urbanway 12M CNG, Citelis 12M CNG, SOR NSG 12 / NSG 18 / NBG 18 /
       BNG 10,5 / CNG 10,5, Scania Citywide LF 12M and LE 15M CNG, Dekstra
@@ -378,16 +377,14 @@ All of them, units, locomotives and coaches, are 3D models in the new style, and
 
 ## How the art is made
 
-**Trains and trams, the new style (since January 2027):** every new or changed one is a 3D model of our own,
+**Trains, trams, buses and trolleybuses (since January 2027):** every one is a 3D model of our own,
 rendered in Blender by `tools/blendrender/`. Look inspired by CZTR ("Czech realistic replacement", OpenTTD),
 shape measured on scale drawings and checked against photographs, all in one scale (4.9 px a
 metre, a 12 m bus is 8 units long), soft edges, ground shadow, lit windows, and a second sheet at double size for zooming in. How to
-make one is in [`CLAUDE.md`](CLAUDE.md), "Trains and trams: the new style". Buses, trolleybuses, ships, stations
+make one is in [`CLAUDE.md`](CLAUDE.md), "Trains and trams: the new style". Ships, stations
 and buildings will move to this style later; until then they are made as follows.
 
-- **Rendered** from box models in the pak128 projection: `tools/busrender/` (road),
-  and `tools/shiprender/` (the PID ferries).
-- **Repainted** from upstream art zone by zone, which keeps the original shading (several buses).
+- **Rendered** from box models in the pak128 projection: `tools/shiprender/` (the PID ferries).
 - **Generated** by `tools/gen_platforms.py`, `tools/gen_shops.py` and
   `tools/gen_signals.py` (stations, supermarkets, signals).
 - **Ported 1:1** from upstream objects that a savegame uses, with the upstream
@@ -406,7 +403,7 @@ a redrawn set ships, it is compared before/after with the art it replaces.
   `MAKEOBJ_PATH` (see [Configuration](#configuration)). Only the makeobj of the
   simutrans-122.0 fork from January 2027 or later adds the sheets at double size
   (`<livery>@2x.png`); others build the same paks without them
-- Only to make train sheets: [Blender](https://www.blender.org/) 5 on `PATH`, numpy, and a Mac
+- Only to make vehicle sheets: [Blender](https://www.blender.org/) 5 on `PATH`, numpy, and a Mac
   with a Metal GPU (`tools/blendrender/`). The finished sheets are in the repo, a build doesn't need it
 
 ## Configuration

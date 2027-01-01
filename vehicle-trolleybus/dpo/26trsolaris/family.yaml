@@ -1,14 +1,13 @@
 agency: DPOstrava
 type: "26TrSolaris"
-# Sprites are rendered on the native lane footprint (tools/busrender/
-# dpo_solaris.py), so no extra shift.
+# Sprite: 3D model tools/blendrender/buses.py, rendered by tools/blendrender/sheet.py in the scale of the trains.
 image_offset: [0, 0]
+centred: true
 # Windows light up at night only while passengers are aboard.
 windows_lit_when_loaded: true
-copyright: vojtechzicha
-# Art: rendered by tools/busrender/dpo_solaris.py (2026-10-20), replacing
-# TommPa9's sheets: Urbino III 12 m body: driver AC, long traction fairing,
-# silver-grey poles with yellow tips behind it, saloon AC at the rear.
+copyright: vojtechzicha      # original art: a 3D model rendered by tools/blendrender
+# Urbino III 12 m body: driver AC, long traction fairing, silver-grey poles with yellow tips behind
+# it, saloon AC at the rear.
 
 display:
   agency_en: "DPO"
@@ -16,9 +15,8 @@ display:
   family_en: "Škoda 26Tr Solaris"
   family_cs: "Škoda 26Tr Solaris"
 
-# Auto-extracted from CZ-vehicle-trolleybus.pak via tools/pak_extract.py families.
-# Numeric fields come from the upstream VHCL payload; service dates were
-# checked against the 2025–2026 DPO roster.
+# Auto-extracted from CZ-vehicle-trolleybus.pak via tools/pak_extract.py families. Numeric fields
+# come from the upstream VHCL payload; service dates were checked against the 2025–2026 DPO roster.
 
 vehicles:
   - id: "26TrSolaris"

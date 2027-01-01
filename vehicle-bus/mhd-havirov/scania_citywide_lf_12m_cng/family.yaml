@@ -1,11 +1,11 @@
 agency: MHDHavirov
 type: "Citywide_LF_12M_CNG"
-# Sprites carry their own lane placement (body footprint on the median of
-# native pak128.cs 12 m buses), so no extra shift.
+# Sprite: 3D model tools/blendrender/regio.py, rendered by tools/blendrender/sheet.py in the scale of the trains.
 image_offset: [0, 0]
+centred: true
 # Windows light up at night only while passengers are aboard.
 windows_lit_when_loaded: true
-copyright: Lubak91
+copyright: vojtechzicha      # original art: a 3D model rendered by tools/blendrender
 
 display:
   agency_en: "MHD Havířov"
@@ -13,11 +13,8 @@ display:
   family_en: "Scania Citywide LF 12M CNG"
   family_cs: "Scania Citywide LF 12M CNG"
 
-# Scania Citywide LF 12M CNG. Havířov MHD: 40-1120 and 40-1121 (2017), blue
-# since 12/2023 and 11/2024.
-# Sprite: the Frýdek-Místek Citywide LF 12M CNG sheet, repainted blue by
-# odis_town.repaint.
-# Regenerate with tools/busrender/odis_town.py (family.yaml: --yaml).
+# Scania Citywide LF 12M CNG. Havířov MHD: 40-1120 and 40-1121 (2017), blue since 12/2023 and
+# 11/2024.
 
 vehicles:
   - id: "Citywide_LF_12M_CNG"

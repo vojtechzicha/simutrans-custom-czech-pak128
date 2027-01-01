@@ -1,11 +1,11 @@
 agency: DPPraha
 type: "Tourismo_15_RHD"
-# Sprites carry their own lane placement (body footprint on the median lane
-# of native pak128.cs 12 m buses), so no extra shift.
+# Sprite: 3D model tools/blendrender/regio.py, rendered by tools/blendrender/sheet.py in the scale of the trains.
 image_offset: [0, 0]
+centred: true
 # Windows light up at night only while passengers are aboard.
 windows_lit_when_loaded: true
-copyright: vojtechzicha
+copyright: vojtechzicha      # original art: a 3D model rendered by tools/blendrender
 
 display:
   agency_en: "DPP"
@@ -13,28 +13,19 @@ display:
   family_en: "Mercedes-Benz Tourismo 15 RHD"
   family_cs: "Mercedes-Benz Tourismo 15 RHD"
 
-# Mercedes-Benz Tourismo 15 RHD, DPP Prague charter coach 4AJ 7335 (built
-# 2014, delivered 13 Nov 2014, in service 18 Nov 2014, garáž Klíčov;
-# seznam-autobusu.cz vuz/45548). Second-generation Tourismo (the type since
-# 2006), 13.99 x 2.55 x 3.68 m, 3 axles (tag axle behind the drive axle),
-# front door ahead of the front axle and a middle door on the right side,
-# Mercedes OM 470 (~315 kW), ~59 + 2 seats, 100 km/h.
-# Livery 'bila' (seznam: "bílá s logem dopravce"; photos of 4AJ 7335 on
-# seznam-autobusu.cz 116949-116952, 449650): white body and roof, black
-# glazing band with a black top frame, black windscreen with the black cap,
-# and the large red DPP emblem over the rear quarter of both sides (a swash
-# falling from under the glazing at the rear corner, then an oval ring with a
-# narrow white hole ending just behind the tag axle); small red DPP logo mid-
-# side and on the rear under the rear window.
-# Sprite: original box-model render (vojtechzicha), not upstream art; model
-# Tourismo15 in tools/busrender/dpp_coaches.py (RegioJet coach pipeline:
-# rj_vrender raycaster, lengths x 1.08, width 3.1 m, true heights, rj_lane
-# placement), variant 'a' picked by the user (rounded roof edge, locker seams,
-# amber side marker lamps). Heights from the photos: glazing band 2.20-3.63 m
-# with the black top row, front-door glazing down to ~1.0 m.
-# Stats: seats as the type; cost and running costs scaled from the RegioJet
-# Irizar PB. Length 10 (15 m) like the RegioJet 15 m coaches: the body is
-# drawn 15.1 m long, so queued coaches don't overlap.
+# Mercedes-Benz Tourismo 15 RHD, DPP Prague charter coach 4AJ 7335 (built 2014, delivered 13 Nov
+# 2014, in service 18 Nov 2014, garáž Klíčov; seznam-autobusu.cz vuz/45548). Second-generation
+# Tourismo (the type since 2006), 13.99 x 2.55 x 3.68 m, 3 axles (tag axle behind the drive axle),
+# front door ahead of the front axle and a middle door on the right side, Mercedes OM 470 (~315 kW),
+# ~59 + 2 seats, 100 km/h. Livery 'bila' (seznam: "bílá s logem dopravce"; photos of 4AJ 7335 on
+# seznam-autobusu.cz 116949-116952, 449650): white body and roof, black glazing band with a black
+# top frame, black windscreen with the black cap, and the large red DPP emblem over the rear quarter
+# of both sides (a swash falling from under the glazing at the rear corner, then an oval ring with a
+# narrow white hole ending just behind the tag axle); small red DPP logo mid- side and on the rear
+# under the rear window. Heights from the photos: glazing band 2.20-3.63 m with the black top row,
+# front-door glazing down to ~1.0 m. Stats: seats as the type; cost and running costs scaled from
+# the RegioJet Irizar PB. Length 10 (15 m) like the RegioJet 15 m coaches: the body is drawn 15.1 m
+# long, so queued coaches don't overlap.
 
 vehicles:
   - id: "Tourismo_15_RHD"
@@ -57,7 +48,7 @@ vehicles:
       retire_month: 12
       waytype: road
       freight: Passagiere
-      length: 10
+      length: 9
       engine_type: diesel
       power: 315
       gear: 58

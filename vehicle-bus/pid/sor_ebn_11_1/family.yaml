@@ -1,11 +1,11 @@
 agency: PID
 type: "SOR_EBN_11_1"
-# Sprites carry their own lane placement (body footprint on the median of
-# native pak128.cs 12 m buses), so no extra shift.
+# Sprite: 3D model tools/blendrender/buses.py, rendered by tools/blendrender/sheet.py in the scale of the trains.
 image_offset: [0, 0]
+centred: true
 # Windows light up at night only while passengers are aboard.
 windows_lit_when_loaded: true
-copyright: vojtechzicha
+copyright: vojtechzicha      # original art: a 3D model rendered by tools/blendrender
 
 display:
   agency_en: "PID"
@@ -13,12 +13,8 @@ display:
   family_en: "SOR EBN 11,1"
   family_cs: "SOR EBN 11,1"
 
-# SOR EBN 11,1 battery bus, 11.1 m, doors 2-2-2, the older SOR face: ARRIVA
-# autobusy 7631 / 7633 (2019, ex MHD Kutná Hora, PID lines of Kutnohorsko) in
-# PID 2021 grey-red (pidsedocervena).
-# Sprite: original box-model render (vojtechzicha): the dpmhk.py body painted by
-# praha.py PVeh in the PID liveries, spec in tools/busrender/pid.py.
-# Regenerate with tools/busrender/pid.py (family.yaml: --yaml).
+# SOR EBN 11,1 battery bus, 11.1 m, doors 2-2-2, the older SOR face: ARRIVA autobusy 7631 / 7633
+# (2019, ex MHD Kutná Hora, PID lines of Kutnohorsko) in PID 2021 grey-red (pidsedocervena).
 
 vehicles:
   - id: "SOR_EBN_11_1"
@@ -41,7 +37,7 @@ vehicles:
       retire_month: 12
       waytype: road
       freight: Passagiere
-      length: 8
+      length: 7
       engine_type: battery
       power: 120
       gear: 57

@@ -1,11 +1,11 @@
 agency: DSZO
 type: "24Tr"
-# Sprites carry their own lane placement (body footprint on the median of
-# native pak128.cs 12 m buses), so no extra shift.
+# Sprite: 3D model tools/blendrender/buses.py, rendered by tools/blendrender/sheet.py in the scale of the trains.
 image_offset: [0, 0]
+centred: true
 # Windows light up at night only while passengers are aboard.
 windows_lit_when_loaded: true
-copyright: vojtechzicha
+copyright: vojtechzicha      # original art: a 3D model rendered by tools/blendrender
 
 display:
   agency_en: "DSZO"
@@ -13,14 +13,11 @@ display:
   family_en: "Škoda 24Tr Citelis"
   family_cs: "Škoda 24Tr Citelis"
 
-# Škoda 24Tr Citelis 1B (Irisbus Citelis 12M) of Dopravní společnost
-# Zlín-Otrokovice: 6 cars, doors 2-2-2, 217 (2014) with the Kirsch diesel
-# generator (register, photo 406675); engine_type diesel, so it can leave the
-# wire like the other VZ generator trolleybuses. 216, 219 and 220 carry adverts.
-# The register gives no capacity: 66 as the other generator trolleybuses (DPMHK
-# 30TrDG, MDPO 26TrDG). Sprite: original box-model render (vojtechzicha): the
-# dpmhk.py Citelis body with the traction fairing and poles in the DSZO palette
-# painted by tools/busrender/sor_town.py; regenerate with it.
+# Škoda 24Tr Citelis 1B (Irisbus Citelis 12M) of Dopravní společnost Zlín-Otrokovice: 6 cars, doors
+# 2-2-2, 217 (2014) with the Kirsch diesel generator (register, photo 406675); engine_type diesel,
+# so it can leave the wire like the other VZ generator trolleybuses. 216, 219 and 220 carry adverts.
+# The register gives no capacity: 66 as the other generator trolleybuses (DPMHK 30TrDG, MDPO
+# 26TrDG).
 
 vehicles:
   - id: "24Tr"

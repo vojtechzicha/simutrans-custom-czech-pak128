@@ -1,31 +1,25 @@
 agency: Brno
 type: "SOR_CN_12"
+# Sprite: 3D model tools/blendrender/regio.py, rendered by tools/blendrender/sheet.py in the scale of the trains.
 image_offset: [0, 0]         # buses: sprites carry their own lane placement
+centred: true
 # Windows light up at night only while passengers are aboard.
 windows_lit_when_loaded: true
-copyright: vojtechzicha
+copyright: vojtechzicha      # original art: a 3D model rendered by tools/blendrender
 display:
   agency_en: "Brno"
   agency_cs: "Brno"
   family_en: "SOR CN 12"
   family_cs: "SOR CN 12"
 
-# SOR CN 12, suburban bus with a raised floor: about 12.0 x 2.525 x 3.1 m,
-# doors 1-2-0, about 45 seats / 95 total, Iveco Tector / Cursor about 194 kW;
-# built from 2004.
-# On Brno city line 74: BDS-BUS 7J1 5363 (IDS JMK scheme).
-# Livery: IDS JMK regional scheme: red roof (the raised rear part too), its red
-# edge down to the window tops and the red cap over the windscreen, a white A/C
-# unit on the front roof section, black glazing band, white band under the
-# windows, dark belt line at the wheel-arch tops, metallic grey lower body;
-# front: white mask under the windscreen, grey bumper with the lamps; green LED
-# displays (seznam-autobusu photos of 7J1 5363, 2BN 8515, 2BN 8527). Until
-# 2026-12-22 the roof was drawn light grey after the BDS-BUS MANs, whose roof
-# has only a red edge strip; on the SORs and Crossways the whole roof is red.
-# The object serves the regional lines too (ČSAD Hodonín, ČSAD Tišnov, Tourbus).
-# Sprite: original box-model render (vojtechzicha): body and paint of
-# tools/busrender/idsjmk.py (JSorCN12, IdsJmk), the SorCN of iredo_models.py;
-# regenerate with tools/busrender/sor_city.py.
+# SOR CN 12, suburban bus with a raised floor: about 12.0 x 2.525 x 3.1 m, doors 1-2-0, about 45
+# seats / 95 total, Iveco Tector / Cursor about 194 kW; built from 2004. On Brno city line 74: BDS-
+# BUS 7J1 5363 (IDS JMK scheme). Livery: IDS JMK regional scheme: red roof (the raised rear part
+# too), its red edge down to the window tops and the red cap over the windscreen, a white A/C unit
+# on the front roof section, black glazing band, white band under the windows, dark belt line at the
+# wheel-arch tops, metallic grey lower body; front: white mask under the windscreen, grey bumper
+# with the lamps; green LED displays (seznam-autobusu photos of 7J1 5363, 2BN 8515, 2BN 8527). The
+# object serves the regional lines too (ČSAD Hodonín, ČSAD Tišnov, Tourbus).
 
 vehicles:
   - id: "SOR_CN_12"

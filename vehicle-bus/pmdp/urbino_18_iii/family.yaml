@@ -1,11 +1,11 @@
 agency: PMDP
 type: "Urbino_18_III"
-# Sprites carry their own lane placement (body footprint on the median of
-# native pak128.cs 12 m buses), so no extra shift.
+# Sprite: 3D model tools/blendrender/buses.py, rendered by tools/blendrender/sheet.py in the scale of the trains.
 image_offset: [0, 0]
+centred: true
 # Windows light up at night only while passengers are aboard.
 windows_lit_when_loaded: true
-copyright: vojtechzicha
+copyright: vojtechzicha      # original art: a 3D model rendered by tools/blendrender
 
 display:
   agency_en: "PMDP"
@@ -13,11 +13,9 @@ display:
   family_en: "Solaris Urbino 18 III"
   family_cs: "Solaris Urbino 18 III"
 
-# Solaris Urbino 18 III: 8 in the September 2026 peak (541 - 593). No photo of a red-white one seen: the paint follows
-# the SOR NB 12 of the same fleet.
-# Photos: the Commons files named at the palettes. Sprite: original box-model render (vojtechzicha):
-# the bodies of tools/busrender/dpo_solaris.py in the PMDP palette of tools/busrender/solaris_town.py; regenerate with it.
-# Figures as vehicle-bus/dpmb/solaris_urbino_18.
+# Solaris Urbino 18 III: 8 in the September 2026 peak (541 - 593). No photo of a red-white one seen:
+# the paint follows the SOR NB 12 of the same fleet. Photos: the Commons files named at the
+# palettes. Figures as vehicle-bus/dpmb/solaris_urbino_18.
 
 vehicles:
   - id: "Urbino_18_III-A"
@@ -41,7 +39,7 @@ vehicles:
       retire_month: 12
       waytype: road
       freight: Passagiere
-      length: 8
+      length: 7
 
   - id: "Urbino_18_III-B"
     display_id: "Solaris Urbino 18 III"
@@ -64,7 +62,7 @@ vehicles:
       retire_month: 12
       waytype: road
       freight: Passagiere
-      length: 6
+      length: 5
       engine_type: diesel
       power: 231
       gear: 62

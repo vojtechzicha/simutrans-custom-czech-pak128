@@ -1,9 +1,9 @@
 agency: MHDKladno
 type: "Citywide_LF_12M_CNG"
-copyright: Lubak91
+# Sprite: 3D model tools/blendrender/regio.py, rendered by tools/blendrender/sheet.py in the scale of the trains.
+copyright: vojtechzicha      # original art: a 3D model rendered by tools/blendrender
+centred: true
 
-# Sprites carry their own tile placement (body footprint matched to the native
-# pak128.cs 12 m bus median), so no extra shift.
 image_offset: [0, 0]
 # Windows light up at night only while passengers are aboard.
 windows_lit_when_loaded: true
@@ -14,11 +14,9 @@ display:
   family_en: "Scania Citywide LF 12M CNG"
   family_cs: "Scania Citywide LF 12M CNG"
 
-# Scania Citywide LF 12M CNG, 12 units (03-14, in service 9/2020) on Kladno MHD
-# (ARRIVA CITY, ex-ČSAD MHD Kladno). "Městská doprava Kladno" scheme: white roof,
-# black window band, thin white belt, bold red lower band, white skirt.
-# 28 (+2 folding) seats, 80 passengers, Scania OC09 CNG 206 kW.
-# Sprite: the F-M Citywide LF 12M CNG body (Lubak91), repainted.
+# Scania Citywide LF 12M CNG, 12 units (03-14, in service 9/2020) on Kladno MHD (ARRIVA CITY, ex-
+# ČSAD MHD Kladno). "Městská doprava Kladno" scheme: white roof, black window band, thin white belt,
+# bold red lower band, white skirt. 28 (+2 folding) seats, 80 passengers, Scania OC09 CNG 206 kW.
 
 vehicles:
   - id: "Citywide_LF_12M_CNG"

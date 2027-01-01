@@ -1,21 +1,20 @@
 agency: PID
 type: "Sprinter_519_CMS"
+# Sprite: 3D model tools/blendrender/regio.py, rendered by tools/blendrender/sheet.py in the scale of the trains.
 image_offset: [0, 0]         # buses: sprites carry their own lane placement
+centred: true
 # Windows light up at night only while passengers are aboard.
 windows_lit_when_loaded: true
-copyright: vojtechzicha
+copyright: vojtechzicha      # original art: a 3D model rendered by tools/blendrender
 display:
   agency_en: "PID"
   agency_cs: "PID"
   family_en: "CMS Auto Mercedes-Benz Sprinter 519 CDI"
   family_cs: "CMS Auto Mercedes-Benz Sprinter 519 CDI"
 
-# CMS Auto low-floor minibus on the Mercedes-Benz Sprinter 519 CDI (W907), about
-# 7.4 m, doors 1-2. On PID lines (Praha-západ) 2026: Martin Uher 1110 (2024) in
-# PID grey-red (photo seznam-autobusu 453041).
-# Sprite: original box render, tools/busrender/praha_small.py (SPR_CMS), the
-# Erduman Sprinter model at real length on the native 12 m lane footprint;
-# regenerate with python tools/busrender/praha_small.py sprinter_519_cms.
+# CMS Auto low-floor minibus on the Mercedes-Benz Sprinter 519 CDI (W907), about 7.4 m, doors 1-2.
+# On PID lines (Praha-západ) 2026: Martin Uher 1110 (2024) in PID grey-red (photo seznam-autobusu
+# 453041).
 
 vehicles:
   - id: "Sprinter_519_CMS"

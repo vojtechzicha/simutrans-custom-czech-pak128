@@ -1,11 +1,11 @@
 agency: MHDTrutnov
 type: "Crossway_Pro_13M"
-# Sprites carry their own lane placement (body footprint on the median of
-# native pak128.cs 12 m buses), so no extra shift.
+# Sprite: 3D model tools/blendrender/regio.py, rendered by tools/blendrender/sheet.py in the scale of the trains.
 image_offset: [0, 0]
+centred: true
 # Windows light up at night only while passengers are aboard.
 windows_lit_when_loaded: true
-copyright: vojtechzicha
+copyright: vojtechzicha      # original art: a 3D model rendered by tools/blendrender
 
 display:
   agency_en: "MHD Trutnov"
@@ -13,11 +13,8 @@ display:
   family_en: "Iveco Crossway PRO 13M"
   family_cs: "Iveco Crossway PRO 13M"
 
-# Iveco Crossway PRO 13M, two axles. Trutnov MHD reserve since 2024: 6E7 6343
-# (2015, ex Germany), white with the small light-blue Arriva logo (photo 418274).
-# Sprite: original box-model render (vojtechzicha): CrosswayPro13 of
-# tools/busrender/iredo_models.py with the livery of khk_town.py.
-# Regenerate with tools/busrender/khk_town.py (family.yaml: --yaml).
+# Iveco Crossway PRO 13M, two axles. Trutnov MHD reserve since 2024: 6E7 6343 (2015, ex Germany),
+# white with the small light-blue Arriva logo (photo 418274).
 
 vehicles:
   - id: "Crossway_Pro_13M"

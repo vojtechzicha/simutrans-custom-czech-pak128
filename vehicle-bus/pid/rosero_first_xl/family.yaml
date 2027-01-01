@@ -1,11 +1,11 @@
 agency: PID
 type: "Rosero_First_XL"
-# Sprites carry their own lane placement (body footprint on the median of
-# native pak128.cs 12 m buses), so no extra shift.
+# Sprite: 3D model tools/blendrender/regio.py, rendered by tools/blendrender/sheet.py in the scale of the trains.
 image_offset: [0, 0]
+centred: true
 # Windows light up at night only while passengers are aboard.
 windows_lit_when_loaded: true
-copyright: VTPsim
+copyright: vojtechzicha      # original art: a 3D model rendered by tools/blendrender
 
 display:
   agency_en: "PID"
@@ -13,13 +13,8 @@ display:
   family_en: "Rošero First FCLLI XL"
   family_cs: "Rošero First FCLLI XL"
 
-# ROŠERO-P First FCLLI XL low-entry midibus on the Iveco Daily (and one XL CNG):
-# 31 buses (2021-2026) in PID 2021 grey-red (pidsedocervena). Drawn on the FCLLI
-# sheet.
-# Sprite: VTPsim's Rošero First (the white Prague sheet, vehicle-
-# bus/praha/rosero_first) repainted by odis_town.repaint, the PID
-# columns by pid.pid_decal.
-# Regenerate with tools/busrender/pid.py (family.yaml: --yaml).
+# ROŠERO-P First FCLLI XL low-entry midibus on the Iveco Daily (and one XL CNG): 31 buses
+# (2021-2026) in PID 2021 grey-red (pidsedocervena).
 
 vehicles:
   - id: "Rosero_First_XL"

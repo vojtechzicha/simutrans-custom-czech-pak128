@@ -1,9 +1,9 @@
 agency: MHDTabor
 type: "Urbanway_18M_CNG"
-copyright: vojtechzicha
+# Sprite: 3D model tools/blendrender/buses.py, rendered by tools/blendrender/sheet.py in the scale of the trains.
+copyright: vojtechzicha      # original art: a 3D model rendered by tools/blendrender
+centred: true
 
-# Sprites carry their own lane placement (body footprint on the median of
-# native pak128.cs 12 m buses), so no extra shift.
 image_offset: [0, 0]
 # Windows light up at night only while passengers are aboard.
 windows_lit_when_loaded: true
@@ -14,12 +14,8 @@ display:
   family_en: "Iveco Urbanway 18M CNG"
   family_cs: "Iveco Urbanway 18M CNG"
 
-# Iveco Urbanway 18M CNG articulated, 6 units on Tábor MHD. Front section
-# unpowered, engine in the rear section.
-# Sprite: original box-model render (vojtechzicha): the dpmhk.py Iveco
-# Urbanway 18M CNG body (sections 8 + 6) in the town palette tabor_uwc painted
-# by tools/busrender/sor_town.py (until 2026-10-28 the hand-drawn upstream
-# sheet). Regenerate with tools/busrender/sor_town.py.
+# Iveco Urbanway 18M CNG articulated, 6 units on Tábor MHD. Front section unpowered, engine in the
+# rear section.
 
 vehicles:
   - id: "Urbanway_18M_CNG-A"
@@ -39,7 +35,7 @@ vehicles:
       speed: 80
       cost: 500000
       weight: 10
-      length: 8
+      length: 7
       runningcost: 20
       fixed_cost: 102
       intro_year: 2015
@@ -64,7 +60,7 @@ vehicles:
       speed: 80
       cost: 477785
       weight: 8
-      length: 6
+      length: 5
       runningcost: 14
       fixed_cost: 72
       intro_year: 2015

@@ -1,8 +1,8 @@
 agency: MHDKrnov
 type: "SOR_BN_9.5"
-copyright: vojtechzicha
-# Sprites are placed in the tile to the native pak128.cs lane position (body
-# footprint matched to the median of native 12 m buses), so no extra shift.
+# Sprite: 3D model tools/blendrender/regio.py, rendered by tools/blendrender/sheet.py in the scale of the trains.
+copyright: vojtechzicha      # original art: a 3D model rendered by tools/blendrender
+centred: true
 image_offset: [0, 0]
 # Windows light up at night only while passengers are aboard.
 windows_lit_when_loaded: true
@@ -13,13 +13,9 @@ display:
   family_en: "SOR BN 9.5"
   family_cs: "SOR BN 9,5"
 
-# SOR BN 9,5 low-entry midibus, 9.6 m, 3 doors (1-2-1). Two 2013-built cars
-# (81-1005, 81-1006, ex-MHD Nitra) run Krnov MHD for Transdev Morava since
-# 1/2023. Iveco Tector 185 kW, 23-28 seated + 48 standing, 7.6 t.
-# Sprite: original box-model render (vojtechzicha) on the common SOR base (the
-# owner's pick of 2026-10-24): SorBN95R (doors 1-2-1) in the Krnov white with
-# the belt line and chevron pairs of tools/busrender/iredo_models.py; length
-# 7; regenerate with tools/busrender/sor_city.py.
+# SOR BN 9,5 low-entry midibus, 9.6 m, 3 doors (1-2-1). Two 2013-built cars (81-1005, 81-1006, ex-
+# MHD Nitra) run Krnov MHD for Transdev Morava since 1/2023. Iveco Tector 185 kW, 23-28 seated + 48
+# standing, 7.6 t.
 
 vehicles:
   - id: "SOR_BN_9.5"
@@ -42,7 +38,7 @@ vehicles:
       retire_month: 12
       waytype: road
       freight: Passagiere
-      length: 7
+      length: 6
       engine_type: diesel
       power: 185
       gear: 53

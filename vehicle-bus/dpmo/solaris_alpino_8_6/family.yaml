@@ -1,6 +1,8 @@
 agency: DPOlomouc
 type: "Alpino_8_6"
-copyright: TommPa9
+# Sprite: 3D model tools/blendrender/regio.py, rendered by tools/blendrender/sheet.py in the scale of the trains.
+copyright: vojtechzicha      # original art: a 3D model rendered by tools/blendrender
+centred: true
 
 image_offset: [0, 0]            # sprites carry their own tile placement
 windows_lit_when_loaded: true   # empty image = unlit glass, loaded image = lit glass
@@ -11,11 +13,7 @@ display:
   family_en: "Solaris Alpino 8.6"
   family_cs: "Solaris Alpino 8.6"
 
-# Solaris Alpino 8.6, DPMO 551-552 (2013, 2017). Replaces the upstream
-# CZR-Olomouc-Solaris_Urbino-8 placeholder (a pixel copy of Prague's Urbino 8).
-# Sprite: TommPa9's Solaris Urbino 10 III body (DPO sheet) shortened to 8.6 m
-# (rear door and a wheelbase slice cut, doors 1-2), front roof AC unit added,
-# painted in the DPMO Gen II/III white-blue-red scheme.
+# Solaris Alpino 8.6, DPMO 551-552 (2013, 2017).
 
 vehicles:
   - id: "Alpino_8_6"

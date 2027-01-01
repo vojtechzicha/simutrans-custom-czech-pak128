@@ -1,9 +1,9 @@
 agency: DPOlomouc
 type: "Urbino_12"
-copyright: vojtechzicha
+# Sprite: 3D model tools/blendrender/buses.py, rendered by tools/blendrender/sheet.py in the scale of the trains.
+copyright: vojtechzicha      # original art: a 3D model rendered by tools/blendrender
+centred: true
 
-# Sprites carry their own lane placement (body footprint on the median of
-# native pak128.cs 12 m buses), so no extra shift.
 image_offset: [0, 0]
 # Windows light up at night only while passengers are aboard.
 windows_lit_when_loaded: true
@@ -14,11 +14,8 @@ display:
   family_en: "Solaris Urbino 12"
   family_cs: "Solaris Urbino 12"
 
-# Solaris Urbino 12 II/III (same body at this scale), DPMO 615-618 (II, 2005) and
-# 619-644 (III, 2006-2014). Sprite: original box-model render (vojtechzicha):
-# the dpo_solaris.py Urbino 12 III body in the DPMO palettes painted by
-# tools/busrender/solaris_town.py (until 2026-10-28 the hand-drawn upstream
-# sheet). Regenerate with tools/busrender/solaris_town.py.
+# Solaris Urbino 12 II/III (same body at this scale), DPMO 615-618 (II, 2005) and 619-644 (III,
+# 2006-2014).
 
 vehicles:
   - id: "Urbino_12"

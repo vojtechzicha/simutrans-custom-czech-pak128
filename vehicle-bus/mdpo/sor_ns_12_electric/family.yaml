@@ -1,8 +1,7 @@
 agency: DPOpava
 type: "SOR_NS_12_electric"
-copyright: vojtechzicha
+copyright: vojtechzicha      # original art: a 3D model rendered by tools/blendrender
 
-# Sprites carry their own lane placement.
 image_offset: [0, 0]
 centred: true                # every vehicle is drawn in the middle of its cell, build.py puts it in its place
 # Windows light up at night only while passengers are aboard.

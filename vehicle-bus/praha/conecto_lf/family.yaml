@@ -1,28 +1,26 @@
 agency: Praha
 type: "Conecto_LF"
+# Sprite: 3D model tools/blendrender/regio.py, rendered by tools/blendrender/sheet.py in the scale of the trains.
 image_offset: [0, 0]         # buses: sprites carry their own lane placement
+centred: true
 # Windows light up at night only while passengers are aboard.
 windows_lit_when_loaded: true
-copyright: VTPsim
+copyright: vojtechzicha      # original art: a 3D model rendered by tools/blendrender
 display:
   agency_en: "Praha"
   agency_cs: "Praha"
   family_en: "Mercedes-Benz Conecto LF"
   family_cs: "Mercedes-Benz Conecto LF"
 
-# Mercedes-Benz Conecto LF II, 12 m, doors 2-2-2.
-# The IKEA line: IKEA 2 (103116), Černý Most - IKEA Černý Most, IKEA's free
-# shuttle. One bus works it every day in autumn 2026 (seznam-autobusu duty log
-# 15 Sep - 5 Nov 2026; 3AZ 3724 stood in on 23-24 Sep): ARRIVA STŘEDNÍ ČECHY
-# 9501, 4SF 7497 (2017, ex-demonstrator, MHD Hořovice until 11/2024).
-# Livery since 12/2024, "CVR IKEA, bílá s grafikou švédské tajgy" (photos
-# seznam-autobusu 413770, 415105, 417104): white front and roof; both sides
-# wrapped up to the roof edge with a dark Swedish forest over green moss, the
-# blue-yellow IKEA box in the window band (door side between the front axle
-# and the middle door, off side just behind the driver), a small IKEA logo on
-# the front panel. The rear is on no photo and is kept white (unverified).
-# Sprite: VTPsim's white Conecto LF (vehicle-bus/mhd-kolin/conecto_lf) with
-# the wrap painted on its side faces by tools/busrender/praha_ikea.py.
+# Mercedes-Benz Conecto LF II, 12 m, doors 2-2-2. The IKEA line: IKEA 2 (103116), Černý Most - IKEA
+# Černý Most, IKEA's free shuttle. One bus works it every day in autumn 2026 (seznam-autobusu duty
+# log 15 Sep - 5 Nov 2026; 3AZ 3724 stood in on 23-24 Sep): ARRIVA STŘEDNÍ ČECHY 9501, 4SF 7497
+# (2017, ex-demonstrator, MHD Hořovice until 11/2024). Livery since 12/2024, "CVR IKEA, bílá s
+# grafikou švédské tajgy" (photos seznam-autobusu 413770, 415105, 417104): white front and roof;
+# both sides wrapped up to the roof edge with a dark Swedish forest over green moss, the blue-yellow
+# IKEA box in the window band (door side between the front axle and the middle door, off side just
+# behind the driver), a small IKEA logo on the front panel. The rear is on no photo and is kept
+# white (unverified).
 
 vehicles:
   - id: "Conecto_LF"

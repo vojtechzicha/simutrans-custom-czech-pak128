@@ -1,11 +1,11 @@
 agency: PMDP
 type: "27Tr"
-# Sprites carry their own lane placement (body footprint on the median of
-# native pak128.cs 12 m buses), so no extra shift.
+# Sprite: 3D model tools/blendrender/buses.py, rendered by tools/blendrender/sheet.py in the scale of the trains.
 image_offset: [0, 0]
+centred: true
 # Windows light up at night only while passengers are aboard.
 windows_lit_when_loaded: true
-copyright: vojtechzicha
+copyright: vojtechzicha      # original art: a 3D model rendered by tools/blendrender
 
 display:
   agency_en: "PMDP"
@@ -13,10 +13,8 @@ display:
   family_en: "Škoda 27Tr Solaris"
   family_cs: "Škoda 27Tr Solaris"
 
-# Škoda 27Tr on the Urbino III body: 7 in the September 2026 peak (529 - 542).
-# Photos: the Commons files named at the palettes. Sprite: original box-model render (vojtechzicha):
-# the bodies of tools/busrender/dpo_solaris.py in the PMDP palette of tools/busrender/solaris_town.py; regenerate with it.
-# Figures as vehicle-trolleybus/dszo/27tr.
+# Škoda 27Tr on the Urbino III body: 7 in the September 2026 peak (529 - 542). Photos: the Commons
+# files named at the palettes. Figures as vehicle-trolleybus/dszo/27tr.
 
 vehicles:
   - id: "27Tr"
@@ -40,7 +38,7 @@ vehicles:
       retire_month: 12
       waytype: road
       freight: Passagiere
-      length: 8
+      length: 7
       engine_type: electric
 
   - id: "27Tr-B"
@@ -64,7 +62,7 @@ vehicles:
       retire_month: 12
       waytype: road
       freight: Passagiere
-      length: 6
+      length: 5
       engine_type: electric
       power: 260
       gear: 62

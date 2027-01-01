@@ -1,11 +1,11 @@
 agency: DSZO
 type: "Citelis_18M"
-# Sprites carry their own lane placement (body footprint on the median of
-# native pak128.cs 12 m buses), so no extra shift.
+# Sprite: 3D model tools/blendrender/buses.py, rendered by tools/blendrender/sheet.py in the scale of the trains.
 image_offset: [0, 0]
+centred: true
 # Windows light up at night only while passengers are aboard.
 windows_lit_when_loaded: true
-copyright: vojtechzicha
+copyright: vojtechzicha      # original art: a 3D model rendered by tools/blendrender
 
 display:
   agency_en: "DSZO"
@@ -13,11 +13,8 @@ display:
   family_en: "Irisbus Citelis 18M"
   family_cs: "Irisbus Citelis 18M"
 
-# Irisbus Citelis 18M of Dopravní společnost Zlín-Otrokovice: 827 (2010, Cursor
-# 8 213 kW), doors 2-2-2-2 (register, photo 437360). Figures as the DPMHK
-# Citelis 18M. Sprite: original box-model render (vojtechzicha): the dpmhk.py
-# Citelis 18M body (sections 8 + 6) in the DSZO palette painted by
-# tools/busrender/sor_town.py; regenerate with it.
+# Irisbus Citelis 18M of Dopravní společnost Zlín-Otrokovice: 827 (2010, Cursor 8 213 kW), doors
+# 2-2-2-2 (register, photo 437360). Figures as the DPMHK Citelis 18M.
 
 vehicles:
   - id: "Citelis_18M-A"
@@ -42,7 +39,7 @@ vehicles:
       retire_month: 12
       waytype: road
       freight: Passagiere
-      length: 8
+      length: 7
       engine_type: diesel
 
   - id: "Citelis_18M-B"
@@ -67,7 +64,7 @@ vehicles:
       retire_month: 12
       waytype: road
       freight: Passagiere
-      length: 6
+      length: 5
       engine_type: diesel
       power: 213
       gear: 67

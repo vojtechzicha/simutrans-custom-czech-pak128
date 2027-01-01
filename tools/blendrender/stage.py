@@ -79,6 +79,14 @@ def clear():
 
 def run(cars,check=None):
     """check = dict(side=(x, z, width) of a straight side view in metres, photos=[(name, camera, target, lens)])"""
+    if "CAMS" in os.environ:                                                # the cameras solved by measure/solve.py: {name: [row, metres from the front to this row's end, [m, side, z, yaw, pitch, roll], f, width, height]}
+        import json; from mathutils import Matrix; last=None; cam.type="PERSP"; cam.sensor_fit="HORIZONTAL"; cam.sensor_width=36
+        for name,(r,b_,c,f,W,H) in json.load(open(os.environ["CAMS"])).items():
+            if r!=last: clear(); cars[r][0](); root.scale=(1,1,1); root.rotation_euler=(0,0,0); root.location=(0,0,0); last=r
+            cy,cp,cr=(math.cos(q) for q in c[3:6]); sy,sp,sr=(math.sin(q) for q in c[3:6])
+            R=np.array([[cr,0,sr],[0,1,0],[-sr,0,cr]])@np.array([[1,0,0],[0,cp,sp],[0,-sp,cp]])@np.array([[cy,sy,0],[-sy,cy,0],[0,0,1]])*np.array([-1,-1,1]); k=min(1,1600/W)      # m runs backwards in the scene, and left is +y
+            co.matrix_world=Matrix([[R[0][i],R[2][i],-R[1][i],(b_-c[0],-c[1],c[2])[i]] for i in range(3)]+[[0,0,0,1]]); cam.lens=f/W*36; sc.render.resolution_x,sc.render.resolution_y=int(W*k),int(H*k); sc.render.filepath=f"{OUT}/{name}.png"; bpy.ops.render.render(write_still=True)
+        return
     if "CHECK" in os.environ:
         cars[0][0](); root.scale=(1,1,1); sc.render.resolution_x,sc.render.resolution_y=1400,700
         def shot(name): sc.render.filepath=f"{OUT}/{name}.png"; bpy.ops.render.render(write_still=True)

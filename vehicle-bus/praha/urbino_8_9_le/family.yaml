@@ -1,27 +1,24 @@
 agency: Praha
 type: "Urbino_8_9_LE"
+# Sprite: 3D model tools/blendrender/buses.py, rendered by tools/blendrender/sheet.py in the scale of the trains.
 image_offset: [0, 0]         # buses: sprites carry their own lane placement
+centred: true
 # Windows light up at night only while passengers are aboard.
 windows_lit_when_loaded: true
-copyright: VTPsim
+copyright: vojtechzicha      # original art: a 3D model rendered by tools/blendrender
 display:
   agency_en: "Praha"
   agency_cs: "Praha"
   family_en: "Solaris Urbino 8.9 LE"
   family_cs: "Solaris Urbino 8,9 LE"
 
-# Solaris Urbino 8,9 LE midibus, 8.95 x 2.40 x 3.05 m, 2 doors (single front,
-# double centre), about 67 places, Cummins ISB6.7 180 kW; built from 2010.
-# On Prague city lines (21-29 Sep 2026): Vega Tour 8420 on line 238 (Fashion
-# Arena shuttle).
-# Livery: Fashion Arena (photo fa_solaris): orange front and front part of the
-# side (slanted rear edge from the roof edge to behind the front wheel), dark
-# navy-grey sides behind with the white "YOUR OUTLET SHOPPING DESTINATION"
-# lettering shown as a broken light band, cream centre panel of the Solaris
-# front mask, black windscreen band, orange front roof.
-# Sprite: the DPP Urbino 8,9 LE sheet (VTPsim's Urbino 8, 35 px in the side
-# views), repainted by zone on a box model of the body (agents/misc/p_urbino.py
-# in the session scratchpad).
+# Solaris Urbino 8,9 LE midibus, 8.95 x 2.40 x 3.05 m, 2 doors (single front, double centre), about
+# 67 places, Cummins ISB6.7 180 kW; built from 2010. On Prague city lines (21-29 Sep 2026): Vega
+# Tour 8420 on line 238 (Fashion Arena shuttle). Livery: Fashion Arena (photo fa_solaris): orange
+# front and front part of the side (slanted rear edge from the roof edge to behind the front wheel),
+# dark navy-grey sides behind with the white "YOUR OUTLET SHOPPING DESTINATION" lettering shown as a
+# broken light band, cream centre panel of the Solaris front mask, black windscreen band, orange
+# front roof.
 
 vehicles:
   - id: "Urbino_8_9_LE"

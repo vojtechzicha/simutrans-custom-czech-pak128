@@ -1,11 +1,11 @@
 agency: DPPraha
 type: "TNS_12"
-# Sprites carry their own lane placement (body footprint on the median of
-# native pak128.cs 12 m buses), so no extra shift.
+# Sprite: 3D model tools/blendrender/sor_ns.py, rendered by tools/blendrender/sheet.py in the scale of the trains.
 image_offset: [0, 0]
+centred: true
 # Windows light up at night only while passengers are aboard.
 windows_lit_when_loaded: true
-copyright: vojtechzicha
+copyright: vojtechzicha      # original art: a 3D model rendered by tools/blendrender
 
 display:
   agency_en: "DPP"
@@ -13,17 +13,12 @@ display:
   family_en: "SOR TNS 12"
   family_cs: "SOR TNS 12"
 
-# SOR TNS 12, 12 m battery trolleybus on the SOR NS 12 body: 4 cars (511-514)
-# built 2022-23 for DSZO Zlín, supplied to DPP as compensation and re-equipped
-# with Škoda traction gear; in DPP service from 17 Apr 2026 (lines 51, 52,
-# depot Řepy). 3 doors, 80 passengers (DPP), 175 kW, 65 km/h, about 12 t empty
-# (not published; DPP's 19 t is the gross weight). PID 2021 scheme like the
-# ENS 12: grey, black window band and front cap, red columns over the wheel
-# arches carried across the grey roof equipment fairing, black trolley poles.
-# Sprite: original box-model render (vojtechzicha): the dpmhk.py SOR NS 12 body
-# on the common SOR base with trolley poles aimed at the pak128.cs wire of the
-# own lane, painted by tools/busrender/praha.py PVeh. Regenerate with
-# tools/busrender/praha.py.
+# SOR TNS 12, 12 m battery trolleybus on the SOR NS 12 body: 4 cars (511-514) built 2022-23 for DSZO
+# Zlín, supplied to DPP as compensation and re-equipped with Škoda traction gear; in DPP service
+# from 17 Apr 2026 (lines 51, 52, depot Řepy). 3 doors, 80 passengers (DPP), 175 kW, 65 km/h, about
+# 12 t empty (not published; DPP's 19 t is the gross weight). PID 2021 scheme like the ENS 12: grey,
+# black window band and front cap, red columns over the wheel arches carried across the grey roof
+# equipment fairing, black trolley poles.
 
 vehicles:
   - id: "TNS_12"

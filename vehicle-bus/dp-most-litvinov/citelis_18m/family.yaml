@@ -1,9 +1,9 @@
 agency: DPMostLitvinov
 type: "Citelis_18M"
-copyright: vojtechzicha
+# Sprite: 3D model tools/blendrender/buses.py, rendered by tools/blendrender/sheet.py in the scale of the trains.
+copyright: vojtechzicha      # original art: a 3D model rendered by tools/blendrender
+centred: true
 
-# Sprites carry their own lane placement (body footprint on the median of
-# native pak128.cs 12 m buses), so no extra shift.
 image_offset: [0, 0]
 # Windows light up at night only while passengers are aboard.
 windows_lit_when_loaded: true
@@ -14,13 +14,9 @@ display:
   family_en: "Irisbus Citelis 18M"
   family_cs: "Irisbus Citelis 18M"
 
-# Irisbus Citelis 18M, 1 unit (#98, 6U1 7219; built 2010, ex-DP Chomutov–
-# Jirkov, in Most since 8/2022). Cursor 8 213 kW in the rear (pusher) section,
-# ~150 passengers, 17.3 t, 4 doors. Two-section fixed consist: front section A
-# + powered rear section B, both required. Sprite: original box-model render
-# (vojtechzicha): the dpmhk.py Irisbus Citelis 18M body (its own since
-# 2026-10-28, sections 8 + 6) in the most_cit palette. Regenerate with
-# tools/busrender/sor_town.py.
+# Irisbus Citelis 18M, 1 unit (#98, 6U1 7219; built 2010, ex-DP Chomutov– Jirkov, in Most since
+# 8/2022). Cursor 8 213 kW in the rear (pusher) section, ~150 passengers, 17.3 t, 4 doors. Two-
+# section fixed consist: front section A + powered rear section B, both required.
 
 vehicles:
   - id: "Citelis_18M-A"
@@ -45,7 +41,7 @@ vehicles:
       retire_month: 1
       waytype: road
       freight: Passagiere
-      length: 8
+      length: 7
       engine_type: diesel
 
   - id: "Citelis_18M-B"
@@ -70,7 +66,7 @@ vehicles:
       retire_month: 1
       waytype: road
       freight: Passagiere
-      length: 6
+      length: 5
       engine_type: diesel
       power: 213
       gear: 67

@@ -1,9 +1,9 @@
 agency: MHDKolin
 type: "NovoCiti_Life"
-copyright: VTPsim
+# Sprite: 3D model tools/blendrender/regio.py, rendered by tools/blendrender/sheet.py in the scale of the trains.
+copyright: vojtechzicha      # original art: a 3D model rendered by tools/blendrender
+centred: true
 
-# Sprites carry their own tile placement (body footprint matched to the native
-# pak128.cs 12 m bus median), so no extra shift.
 image_offset: [0, 0]
 # Windows light up at night only while passengers are aboard.
 windows_lit_when_loaded: true
@@ -14,10 +14,9 @@ display:
   family_en: "Isuzu NovoCiti Life"
   family_cs: "Isuzu NovoCiti Life"
 
-# Isuzu NovoCiti Life, 7.9 m Class I midibus, 2 units (5SC 0874, 5SC 0918;
-# 2019 production, in service 2/2020) on Kolín MHD (OAD Kolín). Plain white
-# with a black glazing band. 21 seats + 39 standing = 60, FPT NEF 4 137 kW.
-# Sprite: the DPMP NovoCiti Life body (VTPsim Urbino 8 derived), same white/black look.
+# Isuzu NovoCiti Life, 7.9 m Class I midibus, 2 units (5SC 0874, 5SC 0918; 2019 production, in
+# service 2/2020) on Kolín MHD (OAD Kolín). Plain white with a black glazing band. 21 seats + 39
+# standing = 60, FPT NEF 4 137 kW.
 
 vehicles:
   - id: "NovoCiti_Life"

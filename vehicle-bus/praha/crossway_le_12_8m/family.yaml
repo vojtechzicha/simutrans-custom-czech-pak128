@@ -1,29 +1,24 @@
 agency: Praha
 type: "Crossway_LE_12_8M"
+# Sprite: 3D model tools/blendrender/regio.py, rendered by tools/blendrender/sheet.py in the scale of the trains.
 image_offset: [0, 0]         # buses: sprites carry their own lane placement
+centred: true
 # Windows light up at night only while passengers are aboard.
 windows_lit_when_loaded: true
-copyright: vojtechzicha
+copyright: vojtechzicha      # original art: a 3D model rendered by tools/blendrender
 display:
   agency_en: "Praha"
   agency_cs: "Praha"
   family_en: "Irisbus Crossway LE 12.8M"
   family_cs: "Irisbus Crossway LE 12,8M"
 
-# Irisbus Crossway LE 12,8M: 12.76 x 2.55 x 3.215 m, 3 doors, about 105
-# places, Cursor 8 243 kW, 85 km/h; built from 2007.
-# On Prague city lines (21-29 Sep 2026): ARANEA 1477 (2011) and 1488 in the
-# old PID trikolóra, Arriva City 9411 (2013, with Arriva City since 1/2014) in
-# plain white.
-# Liveries: trikolóra = ultramarine roof, black glazing band, white band,
-# red lower body from the wheel-arch tops; front: blue roof cap, black
-# windscreen, white middle, red lower front wrapping round the corners; rear:
-# blue above the rear window, white, red lower third (photos of 1477 and 1488,
-# 2020-2026). White: plain white, black glazing (photo of 9411).
-# Sprite: original box-model render (vojtechzicha): the iredo_models.py
-# Irisbus Crossway LE 12,8M body painted by tools/busrender/crossway_town.py
-# (until 2026-10-28 the hand-drawn upstream sheet). Regenerate with
-# tools/busrender/crossway_town.py.
+# Irisbus Crossway LE 12,8M: 12.76 x 2.55 x 3.215 m, 3 doors, about 105 places, Cursor 8 243 kW, 85
+# km/h; built from 2007. On Prague city lines (21-29 Sep 2026): ARANEA 1477 (2011) and 1488 in the
+# old PID trikolóra, Arriva City 9411 (2013, with Arriva City since 1/2014) in plain white.
+# Liveries: trikolóra = ultramarine roof, black glazing band, white band, red lower body from the
+# wheel-arch tops; front: blue roof cap, black windscreen, white middle, red lower front wrapping
+# round the corners; rear: blue above the rear window, white, red lower third (photos of 1477 and
+# 1488, 2020-2026). White: plain white, black glazing (photo of 9411).
 
 vehicles:
   - id: "Crossway_LE_12_8M"
@@ -46,7 +41,7 @@ vehicles:
       retire_month: 12
       waytype: road
       freight: Passagiere
-      length: 9
+      length: 8
       engine_type: diesel
       power: 243
       gear: 56

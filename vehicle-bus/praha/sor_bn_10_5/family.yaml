@@ -1,27 +1,23 @@
 agency: Praha
 type: "SOR_BN_10_5"
+# Sprite: 3D model tools/blendrender/regio.py, rendered by tools/blendrender/sheet.py in the scale of the trains.
 image_offset: [0, 0]         # buses: sprites carry their own lane placement
+centred: true
 # Windows light up at night only while passengers are aboard.
 windows_lit_when_loaded: true
-copyright: vojtechzicha
+copyright: vojtechzicha      # original art: a 3D model rendered by tools/blendrender
 display:
   agency_en: "Praha"
   agency_cs: "Praha"
   family_en: "SOR BN 10.5"
   family_cs: "SOR BN 10,5"
 
-# SOR BN 10,5, low-entry bus: about 10.4 x 2.525 x 2.9 m, doors 1-2-1 (single
-# front, double centre just ahead of the rear axle, single rear behind it),
-# about 85 total, Iveco Tector 185 kW; built from 2005.
-# On Prague city lines (21-29 Sep 2026): ABOUT ME 1958 (2016, ex-Arriva 9455,
-# with ABOUT ME since 02/2025) on line 164.
-# Livery: plain white roof and body, black glazing, thin dark line at the
-# wheel-arch tops, white front mask and bumper (photos of 9455 / 1958, side
-# with the three doors and front, 2016-2025).
-# Sprite: original box-model render (vojtechzicha) on the common SOR base (the
-# owner's pick of 2026-10-24): SorBN105 (doors 1-2-1) in plain white with the
-# dark belt line of tools/busrender/iredo_models.py; length 7; regenerate with
-# tools/busrender/sor_city.py.
+# SOR BN 10,5, low-entry bus: about 10.4 x 2.525 x 2.9 m, doors 1-2-1 (single front, double centre
+# just ahead of the rear axle, single rear behind it), about 85 total, Iveco Tector 185 kW; built
+# from 2005. On Prague city lines (21-29 Sep 2026): ABOUT ME 1958 (2016, ex-Arriva 9455, with ABOUT
+# ME since 02/2025) on line 164. Livery: plain white roof and body, black glazing, thin dark line at
+# the wheel-arch tops, white front mask and bumper (photos of 9455 / 1958, side with the three doors
+# and front, 2016-2025).
 
 vehicles:
   - id: "SOR_BN_10_5"

@@ -1,8 +1,8 @@
 agency: MHDKrnov
 type: "Streetway_12M"
-copyright: vojtechzicha
-# Sprites carry their own lane placement (body footprint on the median of
-# native pak128.cs 12 m buses), so no extra shift.
+# Sprite: 3D model tools/blendrender/buses.py, rendered by tools/blendrender/sheet.py in the scale of the trains.
+copyright: vojtechzicha      # original art: a 3D model rendered by tools/blendrender
+centred: true
 image_offset: [0, 0]
 # Windows light up at night only while passengers are aboard.
 windows_lit_when_loaded: true
@@ -13,12 +13,8 @@ display:
   family_en: "Iveco Streetway 12M"
   family_cs: "Iveco Streetway 12M"
 
-# Iveco Streetway 12M, 3 cars (81-1002 - 81-1004, delivered 12/2022) on Krnov
-# MHD for Transdev Morava since 1/2023. Cursor 9 Euro VI 228 kW, 29 seated +
-# ~50 standing, ~11.5 t. Sprite: original box-model render (vojtechzicha): the
-# dpmhk.py Iveco Streetway 12M body in the Krnov town palette painted by
-# tools/busrender/sor_town.py (until 2026-10-28 the hand-drawn upstream
-# sheet). Regenerate with tools/busrender/sor_town.py.
+# Iveco Streetway 12M, 3 cars (81-1002 - 81-1004, delivered 12/2022) on Krnov MHD for Transdev
+# Morava since 1/2023. Cursor 9 Euro VI 228 kW, 29 seated + ~50 standing, ~11.5 t.
 
 vehicles:
   - id: "Streetway_12M"

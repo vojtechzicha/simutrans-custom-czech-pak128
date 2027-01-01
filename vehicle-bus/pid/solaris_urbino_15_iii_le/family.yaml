@@ -1,11 +1,11 @@
 agency: PID
 type: "Urbino_15_III_LE"
-# Sprites carry their own lane placement (body footprint on the median of
-# native pak128.cs 12 m buses), so no extra shift.
+# Sprite: 3D model tools/blendrender/buses.py, rendered by tools/blendrender/sheet.py in the scale of the trains.
 image_offset: [0, 0]
+centred: true
 # Windows light up at night only while passengers are aboard.
 windows_lit_when_loaded: true
-copyright: vojtechzicha
+copyright: vojtechzicha      # original art: a 3D model rendered by tools/blendrender
 
 display:
   agency_en: "PID"
@@ -13,13 +13,7 @@ display:
   family_en: "Solaris Urbino 15 III LE"
   family_cs: "Solaris Urbino 15 III LE"
 
-# Solaris Urbino 15 III LE (three axles, doors 1-2-0), drawn on the DPO Urbino
-# 15 III body: 1 bus (Lutan 1845, 2014; green until 11/2024) in PID 2021 grey-
-# red (pidsedocervena).
-# Sprite: original box-model render (vojtechzicha): the Urbino 15 III model of
-# tools/busrender/dpo_solaris.py painted by pid.PSolaris in the PID
-# grey-red.
-# Regenerate with tools/busrender/pid.py (family.yaml: --yaml).
+# 1 bus (Lutan 1845, 2014; green until 11/2024) in PID 2021 grey- red (pidsedocervena).
 
 vehicles:
   - id: "Urbino_15_III_LE"

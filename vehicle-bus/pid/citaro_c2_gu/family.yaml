@@ -1,11 +1,11 @@
 agency: PID
 type: "Citaro_C2_GU"
-# Sprites carry their own lane placement (body footprint on the median of
-# native pak128.cs 12 m buses), so no extra shift.
+# Sprite: 3D model tools/blendrender/buses.py, rendered by tools/blendrender/sheet.py in the scale of the trains.
 image_offset: [0, 0]
+centred: true
 # Windows light up at night only while passengers are aboard.
 windows_lit_when_loaded: true
-copyright: vojtechzicha
+copyright: vojtechzicha      # original art: a 3D model rendered by tools/blendrender
 
 display:
   agency_en: "PID"
@@ -13,13 +13,8 @@ display:
   family_en: "Mercedes-Benz Citaro C2 GÜ"
   family_cs: "Mercedes-Benz Citaro C2 GÜ"
 
-# Mercedes-Benz Citaro C2 GÜ suburban articulated (18.125 m, doors 1-2-2-0): 17
-# buses (ČSAD Benešov 12, UMBRELLA 5, 2024) in PID 2021 grey-red
-# (pidsedocervena). Front section 7 + rear 6.
-# Sprite: original box-model render (vojtechzicha): praha_man.CitaroC2GU, a
-# Citaro C2 face on the articulated NewGen box of
-# tools/busrender/praha_man.py, PID grey-red.
-# Regenerate with tools/busrender/pid.py (family.yaml: --yaml).
+# Mercedes-Benz Citaro C2 GÜ suburban articulated (18.125 m, doors 1-2-2-0): 17 buses (ČSAD Benešov
+# 12, UMBRELLA 5, 2024) in PID 2021 grey-red (pidsedocervena). Front section 7 + rear 6.
 
 vehicles:
   - id: "Citaro_C2_GU-A"
@@ -71,7 +66,7 @@ vehicles:
       retire_month: 12
       waytype: road
       freight: Passagiere
-      length: 6
+      length: 5
       engine_type: diesel
       power: 260
       gear: 61

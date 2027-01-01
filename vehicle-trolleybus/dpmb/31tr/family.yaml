@@ -1,11 +1,11 @@
 agency: DPBrno
 type: "31Tr"
-# Sprites carry their own lane placement (body footprint on the median of
-# native pak128.cs 12 m buses), so no extra shift.
+# Sprite: 3D model tools/blendrender/buses.py, rendered by tools/blendrender/sheet.py in the scale of the trains.
 image_offset: [0, 0]
+centred: true
 # Windows light up at night only while passengers are aboard.
 windows_lit_when_loaded: true
-copyright: vojtechzicha
+copyright: vojtechzicha      # original art: a 3D model rendered by tools/blendrender
 
 display:
   agency_en: "DPMB"
@@ -13,15 +13,11 @@ display:
   family_en: "Škoda 31Tr SOR"
   family_cs: "Škoda 31Tr SOR"
 
-# Škoda 31Tr SOR, 18.75 m three-axle articulated trolleybus on the SOR NB 18
-# body. DPMB runs 30 (3618-3647, 2015; 3618 first in service 22 May 2015).
-# 18.75 m, 17.7 t, 148 total (DPMB), 250 kW, 65 km/h. DPMB white-red (DPMB
-# drawing tr31.png): white body and roof, tall black window band, thin white
-# belt, red skirt, black front mask, grey bellows, light-grey poles on the
-# front of the rear section. Sprite: original box-model render (vojtechzicha):
-# the dpmhk.py Skoda 31Tr body (SOR NB 18, sections 8 + 6) on the common SOR
-# base, painted by tools/busrender/sor_town.py (until 2026-10-28 VTPsim's hand
-# art). Regenerate with tools/busrender/sor_town.py.
+# Škoda 31Tr SOR, 18.75 m three-axle articulated trolleybus on the SOR NB 18 body. DPMB runs 30
+# (3618-3647, 2015; 3618 first in service 22 May 2015). 18.75 m, 17.7 t, 148 total (DPMB), 250 kW,
+# 65 km/h. DPMB white-red (DPMB drawing tr31.png): white body and roof, tall black window band, thin
+# white belt, red skirt, black front mask, grey bellows, light-grey poles on the front of the rear
+# section.
 
 vehicles:
   - id: "31Tr"
@@ -70,7 +66,7 @@ vehicles:
       retire_month: 12
       waytype: road
       freight: Passagiere
-      length: 6
+      length: 4
       engine_type: electric
       power: 250
       gear: 62

@@ -1,11 +1,11 @@
 agency: DPPraha
 type: "Crossway_LE_12_8M"
-# Sprites carry their own lane placement (body footprint matched to the
-# median of native pak128.cs 12 m buses), so no extra shift.
+# Sprite: 3D model tools/blendrender/regio.py, rendered by tools/blendrender/sheet.py in the scale of the trains.
 image_offset: [0, 0]
+centred: true
 # Windows light up at night only while passengers are aboard.
 windows_lit_when_loaded: true
-copyright: vojtechzicha
+copyright: vojtechzicha      # original art: a 3D model rendered by tools/blendrender
 
 display:
   agency_en: "DPP"
@@ -13,19 +13,13 @@ display:
   family_en: "Irisbus Crossway LE 12.8M / Iveco Crossway LE City 12M / 13M"
   family_cs: "Irisbus Crossway LE 12,8M / Iveco Crossway LE City 12M / 13M"
 
-# Irisbus Crossway LE 12,8M, DPP Prague 4505-4506 (ex 3515/3520, built 2011;
-# the 2007-08 cars are gone); first DPP Crossway LE in service 15 Jan 2008.
-# 12.76 x 2.55 x 3.215 m, 10.9 t, 3 doors, capacity 105 (dpp.cz), Cursor 8
-# 243 kW, 85 km/h. Also stands in for the two Crossway LE CITY 13M (4508-4509,
-# airport line AE) in the same scheme; the Crossway LE CITY 12M 4510 (blue roof)
-# has its own family, vehicle-bus/dpp/crossway_le_city_12m.
-# Livery: DPP classic city scheme as painted on the Crossways: white body and
-# roof, black window band, a red stripe directly under the windows and the
-# windscreen, white band, red lower body from the wheel-arch tops, red bumper.
-# Sprite: original box-model render (vojtechzicha): the iredo_models.py
-# Irisbus Crossway LE 12,8M body painted by tools/busrender/crossway_town.py
-# (until 2026-10-28 the hand-drawn upstream sheet). Regenerate with
-# tools/busrender/crossway_town.py.
+# Irisbus Crossway LE 12,8M, DPP Prague 4505-4506 (ex 3515/3520, built 2011; the 2007-08 cars are
+# gone); first DPP Crossway LE in service 15 Jan 2008. 12.76 x 2.55 x 3.215 m, 10.9 t, 3 doors,
+# capacity 105 (dpp.cz), Cursor 8 243 kW, 85 km/h. Also stands in for the two Crossway LE CITY 13M
+# (4508-4509, airport line AE) in the same scheme; the Crossway LE CITY 12M 4510 (blue roof) has its
+# own family, vehicle-bus/dpp/crossway_le_city_12m. Livery: DPP classic city scheme as painted on
+# the Crossways: white body and roof, black window band, a red stripe directly under the windows and
+# the windscreen, white band, red lower body from the wheel-arch tops, red bumper.
 
 vehicles:
   - id: "Crossway_LE_12_8M"
@@ -48,7 +42,7 @@ vehicles:
       retire_month: 12
       waytype: road
       freight: Passagiere
-      length: 9
+      length: 8
       engine_type: diesel
       power: 243
       gear: 56

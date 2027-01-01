@@ -1,11 +1,11 @@
 agency: DPHradecKralove
 type: "SOR_EBN_9.5"
-# Sprites carry their own lane placement (bodies drawn on the median footprint
-# of native pak128.cs buses, same as the ENS 12 / TNS 12 renders), so no shift.
+# Sprite: 3D model tools/blendrender/buses.py, rendered by tools/blendrender/sheet.py in the scale of the trains.
 image_offset: [0, 0]
+centred: true
 # Windows light up at night only while passengers are aboard.
 windows_lit_when_loaded: true
-copyright: vojtechzicha
+copyright: vojtechzicha      # original art: a 3D model rendered by tools/blendrender
 
 display:
   agency_en: "DPMHK"
@@ -13,17 +13,13 @@ display:
   family_en: "SOR EBN 9.5"
   family_cs: "SOR EBN 9,5"
 
-# SOR EBN 9.5, DPMHK 401 (2013): the city's first battery bus, still in
-# service in 2026 (battery replaced 2023; photographed in service 6/2026).
-# 9.5 m midibus, 2 doors, ~55 passengers.
-# Livery: "Zelená linka" since 9/2017, the DPMHK classic scheme with green
-# additions: white roof, black window band with a green strip over the windows
-# and a green band with tree silhouettes over the lower glass, thin yellow line
-# over the red lower body, white panel and yellow/red diagonals on the left
-# front corner, red A-pillar strips; black face with a green "smile" under the
-# windscreen, red bumper.
-# Sprite: new 8-direction box render (older SOR e-bus face), battery boxes on
-# the roof.
+# SOR EBN 9.5, DPMHK 401 (2013): the city's first battery bus, still in service in 2026 (battery
+# replaced 2023; photographed in service 6/2026). 9.5 m midibus, 2 doors, ~55 passengers. Livery:
+# "Zelená linka" since 9/2017, the DPMHK classic scheme with green additions: white roof, black
+# window band with a green strip over the windows and a green band with tree silhouettes over the
+# lower glass, thin yellow line over the red lower body, white panel and yellow/red diagonals on the
+# left front corner, red A-pillar strips; black face with a green "smile" under the windscreen, red
+# bumper.
 
 vehicles:
   - id: "SOR_EBN_9.5"
@@ -46,7 +42,7 @@ vehicles:
       retire_month: 12
       waytype: road
       freight: Passagiere
-      length: 7
+      length: 6
       engine_type: battery
       power: 120
       gear: 57

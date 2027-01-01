@@ -1,11 +1,11 @@
 agency: PID
 type: "Citywide_II_LE_12_1M"
-# Sprites carry their own lane placement (body footprint on the median of
-# native pak128.cs 12 m buses), so no extra shift.
+# Sprite: 3D model tools/blendrender/regio.py, rendered by tools/blendrender/sheet.py in the scale of the trains.
 image_offset: [0, 0]
+centred: true
 # Windows light up at night only while passengers are aboard.
 windows_lit_when_loaded: true
-copyright: vojtechzicha
+copyright: vojtechzicha      # original art: a 3D model rendered by tools/blendrender
 
 display:
   agency_en: "PID"
@@ -13,13 +13,8 @@ display:
   family_en: "Scania Citywide II LE 12,1M"
   family_cs: "Scania Citywide II LE 12,1M"
 
-# Scania Citywide LE 12,1M of the 2019+ generation (doors 1-2-0, 39 + 3 seats):
-# 1 bus (Lutan 1843, 2022) in PID 2021 grey-red (pidsedocervena). The older
-# VTPsim-based Citywide LE 12M is its own object.
-# Sprite: original box-model render (vojtechzicha): ScaniaCitywide2LE of
-# iredo_coachmodels.py painted in the PID liveries of
-# tools/busrender/pid.py.
-# Regenerate with tools/busrender/pid.py (family.yaml: --yaml).
+# Scania Citywide LE 12,1M of the 2019+ generation (doors 1-2-0, 39 + 3 seats): 1 bus (Lutan 1843,
+# 2022) in PID 2021 grey-red (pidsedocervena).
 
 vehicles:
   - id: "Citywide_II_LE_12_1M"

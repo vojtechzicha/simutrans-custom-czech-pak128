@@ -1,11 +1,11 @@
 agency: MHDTrutnov
 type: "Perun_26BB_HE"
-# Sprites carry their own lane placement (body footprint on the median of
-# native pak128.cs 12 m buses), so no extra shift.
+# Sprite: 3D model tools/blendrender/buses.py, rendered by tools/blendrender/sheet.py in the scale of the trains.
 image_offset: [0, 0]
+centred: true
 # Windows light up at night only while passengers are aboard.
 windows_lit_when_loaded: true
-copyright: vojtechzicha
+copyright: vojtechzicha      # original art: a 3D model rendered by tools/blendrender
 
 display:
   agency_en: "MHD Trutnov"
@@ -13,12 +13,8 @@ display:
   family_en: "Škoda Perun 26BB HE"
   family_cs: "Škoda Perun 26BB HE"
 
-# Škoda Perun 26BB HE battery bus (Solaris Urbino 12 IV body), 12 m, 3 doors.
-# Trutnov MHD (ARRIVA autobusy): 6E1 8260-8263, 4 cars, in service since 2/2019.
-# Sprite: original box-model render (vojtechzicha): the dpo_solaris.py Urbino 12 IV
-# electric body in sor_town.py's trutnov palette (solaris_town.py; until
-# 2026-10-28 a repaint of TommPa9's Tábor sheet).
-# Regenerate with tools/busrender/khk_town.py (family.yaml: --yaml).
+# Škoda Perun 26BB HE battery bus (Solaris Urbino 12 IV body), 12 m, 3 doors. Trutnov MHD (ARRIVA
+# autobusy): 6E1 8260-8263, 4 cars, in service since 2/2019.
 
 vehicles:
   - id: "Perun_26BB_HE"

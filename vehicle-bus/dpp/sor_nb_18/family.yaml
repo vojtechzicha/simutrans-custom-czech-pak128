@@ -1,12 +1,11 @@
 agency: DPPraha
 type: "SOR_NB_18"
-# Sprites carry their own lane placement (body footprint on the median of
-# native pak128.cs 12 m buses, each section placed by the section rule), so
-# no extra shift.
+# Sprite: 3D model tools/blendrender/buses.py, rendered by tools/blendrender/sheet.py in the scale of the trains.
 image_offset: [0, 0]
+centred: true
 # Windows light up at night only while passengers are aboard.
 windows_lit_when_loaded: true
-copyright: vojtechzicha
+copyright: vojtechzicha      # original art: a 3D model rendered by tools/blendrender
 
 display:
   agency_en: "DPP"
@@ -14,23 +13,16 @@ display:
   family_en: "SOR NB 18 City"
   family_cs: "SOR NB 18 City"
 
-# SOR NB 18 City, DPP Prague's standard articulated bus: 357 in service
-# (Sep 2026) from 2011-2020 (6711-6769 remnants, 6771-6999, 5001-5100; the
-# 2009-11 cars are being withdrawn). First in service 1 Oct 2009. 18.75 x
-# 2.55 m, 15.7 t, 5 double doors, capacity 143 (dpp.cz), Iveco Cursor 8
-# 243 kW pusher, 80 km/h.
-# Livery: DPP classic city scheme (B) as on the NB 12: white body and roof,
-# black window band, narrow white band, red lower body, black upper front,
-# grey bellows; amber displays (front, door-1 side, rear).
-# Sections 8 + 6 carunits as the DPMHK NB 18 (joint at the real 12.3 m). Two
-# white roof A/C units, one on the rear half of the front section and one on
-# the front half of the rear section, flanking the bellows (photos of 5017,
-# 5073, 5093).
-# Livery bilofialova: DPP's "90 let trolejbusů" anniversary scheme of 2026 (5025,
-# 5050): the red-white with purple for red (photo seznam-autobusu 444625).
-# Sprite: original box-model render (vojtechzicha): the dpmhk.py SOR NB 18 body
-# on the common SOR base, painted by tools/busrender/praha.py PVeh. Regenerate
-# with tools/busrender/praha.py.
+# SOR NB 18 City, DPP Prague's standard articulated bus: 357 in service (Sep 2026) from 2011-2020
+# (6711-6769 remnants, 6771-6999, 5001-5100; the 2009-11 cars are being withdrawn). First in service
+# 1 Oct 2009. 18.75 x 2.55 m, 15.7 t, 5 double doors, capacity 143 (dpp.cz), Iveco Cursor 8 243 kW
+# pusher, 80 km/h. Livery: DPP classic city scheme (B) as on the NB 12: white body and roof, black
+# window band, narrow white band, red lower body, black upper front, grey bellows; amber displays
+# (front, door-1 side, rear). Sections 8 + 6 carunits as the DPMHK NB 18 (joint at the real 12.3 m).
+# Two white roof A/C units, one on the rear half of the front section and one on the front half of
+# the rear section, flanking the bellows (photos of 5017, 5073, 5093). Livery bilofialova: DPP's "90
+# let trolejbusů" anniversary scheme of 2026 (5025, 5050): the red-white with purple for red (photo
+# seznam-autobusu 444625).
 
 vehicles:
   - id: "NB_18-A"
@@ -80,7 +72,7 @@ vehicles:
       retire_month: 12
       waytype: road
       freight: Passagiere
-      length: 6
+      length: 4
       engine_type: diesel
       power: 243
       gear: 62

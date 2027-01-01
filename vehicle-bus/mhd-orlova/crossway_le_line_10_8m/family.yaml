@@ -1,11 +1,11 @@
 agency: MHDOrlova
 type: "Crossway_LE_Line_10_8M"
-# Sprites carry their own lane placement (body footprint on the median of
-# native pak128.cs 12 m buses), so no extra shift.
+# Sprite: 3D model tools/blendrender/regio.py, rendered by tools/blendrender/sheet.py in the scale of the trains.
 image_offset: [0, 0]
+centred: true
 # Windows light up at night only while passengers are aboard.
 windows_lit_when_loaded: true
-copyright: vojtechzicha
+copyright: vojtechzicha      # original art: a 3D model rendered by tools/blendrender
 
 display:
   agency_en: "MHD Orlová"
@@ -13,12 +13,8 @@ display:
   family_en: "Iveco Crossway LE LINE 10,8M"
   family_cs: "Iveco Crossway LE LINE 10,8M"
 
-# Iveco Crossway LE LINE 10,8M (2014). 600 and 411, Orlová depot buses on lines
-# 501 and 505 in 2026: 3ČSAD white-green, the green sweeping up to the
-# windows behind the front door, green LED displays.
-# Sprite: original box-model render (vojtechzicha): CrosswayLELine108 of
-# tools/busrender/iredo_models.py with the livery of odis_town.py.
-# Regenerate with tools/busrender/odis_town.py (family.yaml: --yaml).
+# Iveco Crossway LE LINE 10,8M (2014). 600 and 411, Orlová depot buses on lines 501 and 505 in 2026:
+# 3ČSAD white-green, the green sweeping up to the windows behind the front door, green LED displays.
 
 vehicles:
   - id: "Crossway_LE_Line_10_8M"

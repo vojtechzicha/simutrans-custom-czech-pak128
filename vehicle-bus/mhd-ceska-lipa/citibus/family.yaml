@@ -1,19 +1,20 @@
 agency: MHDCeskaLipa
 type: "Citibus"
+# Sprite: 3D model tools/blendrender/regio.py, rendered by tools/blendrender/sheet.py in the scale of the trains.
 image_offset: [0, 0]         # buses: sprites carry their own lane placement
+centred: true
 # Windows light up at night only while passengers are aboard.
 windows_lit_when_loaded: true
-copyright: vojtechzicha
+copyright: vojtechzicha      # original art: a 3D model rendered by tools/blendrender
 display:
   agency_en: "MHD Česká Lípa"
   agency_cs: "MHD Česká Lípa"
   family_en: "Isuzu Citibus"
   family_cs: "Isuzu Citibus"
 
-# Isuzu Citibus Class I. of BusLine MAD on the town lines of Česká Lípa: four buses of 2022 (5SV 7187, 5SV 7189, 6SB 4950 white, 5SV 7190
-# under an advert), white by the register's word; no photograph seen. Places, power and price are assumed.
-# Sprite: original box render on the body of the BMC Neocity, a metre longer (CITIBUS_W);
-# regenerate with python tools/busrender/praha_small.py citibus.
+# Isuzu Citibus Class I. of BusLine MAD on the town lines of Česká Lípa: four buses of 2022 (5SV
+# 7187, 5SV 7189, 6SB 4950 white, 5SV 7190 under an advert), white by the register's word; no
+# photograph seen. Places, power and price are assumed.
 
 vehicles:
   - id: "Citibus"

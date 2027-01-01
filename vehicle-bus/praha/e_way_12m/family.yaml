@@ -1,29 +1,24 @@
 agency: Praha
 type: "E_Way_12M"
+# Sprite: 3D model tools/blendrender/buses.py, rendered by tools/blendrender/sheet.py in the scale of the trains.
 image_offset: [0, 0]         # buses: sprites carry their own lane placement
+centred: true
 # Windows light up at night only while passengers are aboard.
 windows_lit_when_loaded: true
-copyright: Lubak91
+copyright: vojtechzicha      # original art: a 3D model rendered by tools/blendrender
 display:
   agency_en: "Praha"
   agency_cs: "Praha"
   family_en: "Iveco E-Way 12M"
   family_cs: "Iveco E-Way 12M"
 
-# Iveco E-Way 12M (Heuliez GX 337 elec body): 12.05 m, 3 doors, Siemens
-# 160 kW, roof battery packs, about 90 places, 80 km/h.
-# On Prague city lines (21-29 Sep 2026): ČSAD Střední Čechy 8151 (built 2024,
-# on line 103 since August 2026).
-# Livery: PID scheme A (photo of 8151): grey body and roof with the long
-# battery fairing, black glazing band dipping between the axles, black
-# windscreen and mask, red blocks over the front axle (reaching back to the
-# glazing dip) and over the rear axle, continued above the windows and across
-# the roof fairing, red lower front on the vehicle's left, central red stripe
-# on the rear.
-# Sprite: the DP Most E-Way sheet (Lubak91's Urbanway body reworked as an
-# E-Way, lane already normalised), repainted: the demonstrator white and blue
-# swooshes grey (RAL 7038, as the DPP Streetway), the scheme A blocks placed
-# from the wheel positions of each view.
+# Iveco E-Way 12M (Heuliez GX 337 elec body): 12.05 m, 3 doors, Siemens 160 kW, roof battery packs,
+# about 90 places, 80 km/h. On Prague city lines (21-29 Sep 2026): ČSAD Střední Čechy 8151 (built
+# 2024, on line 103 since August 2026). Livery: PID scheme A (photo of 8151): grey body and roof
+# with the long battery fairing, black glazing band dipping between the axles, black windscreen and
+# mask, red blocks over the front axle (reaching back to the glazing dip) and over the rear axle,
+# continued above the windows and across the roof fairing, red lower front on the vehicle's left,
+# central red stripe on the rear.
 
 vehicles:
   - id: "E_Way_12M"

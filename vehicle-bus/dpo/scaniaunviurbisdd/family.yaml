@@ -1,11 +1,11 @@
 agency: DPOstrava
 type: "ScaniaUNVIUrbisDD"
-# Sprite carries its own tile placement (native 12 m bus footprint), so no
-# extra shift (the default [0, 4] would sink it 4 px).
+# Sprite: 3D model tools/blendrender/regio.py, rendered by tools/blendrender/sheet.py in the scale of the trains.
 image_offset: [0, 0]
+centred: true
 # Windows light up at night only while passengers are aboard.
 windows_lit_when_loaded: true
-copyright: TommPa9
+copyright: vojtechzicha      # original art: a 3D model rendered by tools/blendrender
 
 display:
   agency_en: "DPO"
@@ -13,22 +13,12 @@ display:
   family_en: "Scania UNVI Urbis DD"
   family_cs: "Scania UNVI Urbis DD"
 
-# Scania N280UD / Unvi Urbis 2.5 DD CNG, 2 buses (7991, 7992) delivered
-# October 2020, in service from 2 Nov 2020 (express line 78, later sightseeing
-# line 88). Real bus: 12.3 m x 2.55 m x 4.0 m, two axles, two double doors
-# (ramp at the second), 68 seats, CNG 235 kW, ZF Ecolife, plexiglass roof.
-# Sprite drawn from scratch from photos of 7991/7992 (box model rendered in
-# the pak128 projection, native 12 m bus proportions): DPO turquoise, dark
-# upper and lower window decks, white Ostrava skyline graphic between the
-# decks, silver line along the lower body, tinted glass roof with turquoise
-# ribs, black destination display between the two front windscreens.
-# Patched by tools/busrender/dpo_other.py (dpo_other_patch.py) on the frozen
-# sheet in tools/busrender/src/dpo/, from photos of 7991 / 7992: door 2 one
-# metre further back (one window between it and the rear wheel), the rear of
-# the lower deck windowless with the white grille graphic on both sides, the
-# light line under the lower glazing re-drawn there, the mirrors at
-# lower-deck level only, the painted parts of the glass roof in the light DPO
-# roof colour.
+# Scania N280UD / Unvi Urbis 2.5 DD CNG, 2 buses (7991, 7992) delivered October 2020, in service
+# from 2 Nov 2020 (express line 78, later sightseeing line 88). Real bus: 12.3 m x 2.55 m x 4.0 m,
+# two axles, two double doors (ramp at the second), 68 seats, CNG 235 kW, ZF Ecolife, plexiglass
+# roof. DPO turquoise, dark upper and lower window decks, white Ostrava skyline graphic between the
+# decks, silver line along the lower body, tinted glass roof with turquoise ribs, black destination
+# display between the two front windscreens.
 
 vehicles:
   - id: "ScaniaUNVIUrbisDD"

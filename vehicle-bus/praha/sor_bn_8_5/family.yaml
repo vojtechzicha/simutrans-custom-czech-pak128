@@ -1,31 +1,25 @@
 agency: Praha
 type: "SOR_BN_8_5"
+# Sprite: 3D model tools/blendrender/regio.py, rendered by tools/blendrender/sheet.py in the scale of the trains.
 image_offset: [0, 0]         # buses: sprites carry their own lane placement
+centred: true
 # Windows light up at night only while passengers are aboard.
 windows_lit_when_loaded: true
-copyright: vojtechzicha
+copyright: vojtechzicha      # original art: a 3D model rendered by tools/blendrender
 display:
   agency_en: "Praha"
   agency_cs: "Praha"
   family_en: "SOR BN 8.5"
   family_cs: "SOR BN 8,5"
 
-# SOR BN 8,5, low-entry midibus: 8.5 x 2.525 x 2.9 m, doors 1-2-0, about 21
-# seats / 60 total, Iveco Tector 5 137 kW; built from 2010. It is the BN 9,5
-# with about 1.2 m less wheelbase: one window bay between the front axle and the
-# centre door instead of two (photos), the rear with the raised floor, engine
-# grille and overhang unchanged.
-# On Prague city lines (21-29 Sep 2026): Stenbus 1711 (2015) on line 212; its
-# sister 1712 (2019) is in the same scheme.
-# Livery: old PID trikolóra, as the BN 9,5: blue roof and cant rail, black
-# glazing band, white band, thin black belt line, red lower body, white upper
-# front mask over a red lower front; rear: blue top round the rear window,
-# white centre, red bumper (photos of 1711 from the front, side and rear,
-# 2015-2026).
-# Sprite: original box-model render (vojtechzicha) on the common SOR base (the
-# owner's pick of 2026-10-24): SorBN85 (doors 1-2-0) in the PID trikolóra of
-# pid.py of tools/busrender/iredo_models.py; length 6; regenerate with
-# tools/busrender/sor_city.py.
+# SOR BN 8,5, low-entry midibus: 8.5 x 2.525 x 2.9 m, doors 1-2-0, about 21 seats / 60 total, Iveco
+# Tector 5 137 kW; built from 2010. It is the BN 9,5 with about 1.2 m less wheelbase: one window bay
+# between the front axle and the centre door instead of two (photos), the rear with the raised
+# floor, engine grille and overhang unchanged. On Prague city lines (21-29 Sep 2026): Stenbus 1711
+# (2015) on line 212; its sister 1712 (2019) is in the same scheme. Livery: old PID trikolóra, as
+# the BN 9,5: blue roof and cant rail, black glazing band, white band, thin black belt line, red
+# lower body, white upper front mask over a red lower front; rear: blue top round the rear window,
+# white centre, red bumper (photos of 1711 from the front, side and rear, 2015-2026).
 
 vehicles:
   - id: "SOR_BN_8_5"

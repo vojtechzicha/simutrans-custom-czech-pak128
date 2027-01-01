@@ -1,14 +1,11 @@
 agency: DPOstrava
 type: "26TrSolaris_partial"
-# Sprites are rendered on the native lane footprint (tools/busrender/
-# dpo_solaris.py), so no extra shift.
+# Sprite: 3D model tools/blendrender/buses.py, rendered by tools/blendrender/sheet.py in the scale of the trains.
 image_offset: [0, 0]
+centred: true
 # Windows light up at night only while passengers are aboard.
 windows_lit_when_loaded: true
-copyright: vojtechzicha
-# Art: rendered by tools/busrender/dpo_solaris.py (2026-10-20), replacing
-# TommPa9's sheets: the 26Tr body with traction batteries (3731-3740):
-# a battery box on the shorter fairing, poles further forward, a second box at the rear.
+copyright: vojtechzicha      # original art: a 3D model rendered by tools/blendrender
 
 display:
   agency_en: "DPO"
@@ -16,9 +13,8 @@ display:
   family_en: "Škoda 26Tr Solaris (partial)"
   family_cs: "Škoda 26Tr Solaris (parciální)"
 
-# Partial-trolleybus variant of the standard 26Tr — same Solaris Trollino 12
-# body, fitted with a traction battery so the vehicle can leave the catenary
-# and run off-wire for a limited range.
+# Partial-trolleybus variant of the standard 26Tr — same Solaris Trollino 12 body, fitted with a
+# traction battery so the vehicle can leave the catenary and run off-wire for a limited range.
 
 vehicles:
   - id: "26TrSolaris_partial"

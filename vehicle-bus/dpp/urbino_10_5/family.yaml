@@ -1,11 +1,11 @@
 agency: DPPraha
 type: "Urbino_10_5"
-# Sprites carry their own lane placement (body footprint matched to the
-# median of native pak128.cs 12 m buses), so no extra shift.
+# Sprite: 3D model tools/blendrender/buses.py, rendered by tools/blendrender/sheet.py in the scale of the trains.
 image_offset: [0, 0]
+centred: true
 # Windows light up at night only while passengers are aboard.
 windows_lit_when_loaded: true
-copyright: vojtechzicha
+copyright: vojtechzicha      # original art: a 3D model rendered by tools/blendrender
 
 display:
   agency_en: "DPP"
@@ -13,23 +13,16 @@ display:
   family_en: "Solaris Urbino 10.5"
   family_cs: "Solaris Urbino 10,5"
 
-# Solaris Urbino 10,5 (4th generation), DPP Prague: 2301-2320 (20 buses, in
-# service from Dec 2020) in the classic DPP city scheme and 2321-2340 (20
-# buses, from Sep-Oct 2021) in the PID scheme. 10.55 x 2.55 x 3.05 m,
-# 10.63 t, capacity 86, Cummins 204 kW, 85 km/h (dpp.cz); 3 double doors
-# (front overhang, ahead of and behind the rear axle).
-# Liveries (photos 2308/2313/2302 and 2330/2321):
-# - dppcervenobila, DPP classic red-white (scheme B): white body and roof,
-#   red lower band to about the upper half of the wheels with a white belt
-#   above it, black window band (the Urbino IV black upper edge runs from the
-#   windscreen back to door 2), black upper front, white mask, red bumper.
-# - pidsedocervena, PID scheme A: grey body and roof, red columns over both
-#   wheel arches (skirt to window line, crossing the roof), black glazing
-#   band, red block on the vehicle's left of the lower front and rear.
-# Sprite: original box-model render (vojtechzicha): the dpo_solaris.py Urbino
-# 10 body in the DPP city red-white and PID grey-red painted by
-# tools/busrender/solaris_town.py (until 2026-10-28 the hand-drawn upstream
-# sheet). Regenerate with tools/busrender/solaris_town.py.
+# Solaris Urbino 10,5 (4th generation), DPP Prague: 2301-2320 (20 buses, in service from Dec 2020)
+# in the classic DPP city scheme and 2321-2340 (20 buses, from Sep-Oct 2021) in the PID scheme.
+# 10.55 x 2.55 x 3.05 m, 10.63 t, capacity 86, Cummins 204 kW, 85 km/h (dpp.cz); 3 double doors
+# (front overhang, ahead of and behind the rear axle). Liveries (photos 2308/2313/2302 and
+# 2330/2321): - dppcervenobila, DPP classic red-white (scheme B): white body and roof, red lower
+# band to about the upper half of the wheels with a white belt above it, black window band (the
+# Urbino IV black upper edge runs from the windscreen back to door 2), black upper front, white
+# mask, red bumper. - pidsedocervena, PID scheme A: grey body and roof, red columns over both wheel
+# arches (skirt to window line, crossing the roof), black glazing band, red block on the vehicle's
+# left of the lower front and rear.
 
 vehicles:
   - id: "Urbino_10_5"

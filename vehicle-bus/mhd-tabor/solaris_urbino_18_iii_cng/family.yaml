@@ -1,6 +1,8 @@
 agency: MHDTabor
 type: "Urbino_18_III_CNG"
-copyright: vojtechzicha
+# Sprite: 3D model tools/blendrender/buses.py, rendered by tools/blendrender/sheet.py in the scale of the trains.
+copyright: vojtechzicha      # original art: a 3D model rendered by tools/blendrender
+centred: true
 
 image_offset: [0, 0]            # sprites carry their own tile placement
 windows_lit_when_loaded: true   # empty image = unlit glass, loaded image = lit glass
@@ -11,12 +13,8 @@ display:
   family_en: "Solaris Urbino 18 III CNG"
   family_cs: "Solaris Urbino 18 III CNG"
 
-# Solaris Urbino 18 III CNG (doors 2-2-2-2), Tábor #63 (2016) - the last one in
-# MHD service (#84 and #22 stood down 5/2025 and 1/2026), being phased out.
-# Sprite: original box-model render (vojtechzicha): the dpo_solaris.py Urbino
-# 18 III CNG body (sections 8 + 6) painted by tools/busrender/solaris_town.py
-# (until 2026-10-28 the hand-drawn upstream sheet). Regenerate with
-# tools/busrender/solaris_town.py.
+# Solaris Urbino 18 III CNG (doors 2-2-2-2), Tábor #63 (2016) - the last one in MHD service (#84 and
+# #22 stood down 5/2025 and 1/2026), being phased out.
 
 vehicles:
   - id: "Urbino_18_III_CNG-A"
@@ -29,7 +27,7 @@ vehicles:
     prev: []
     next: ["Urbino_18_III_CNG-B"]
     fields:
-      length: 8
+      length: 7
       cost: 500000
       payload: 91
       speed: 80
@@ -53,7 +51,7 @@ vehicles:
     prev: ["Urbino_18_III_CNG-A"]
     next: []
     fields:
-      length: 6
+      length: 5
       cost: 432603
       payload: 59
       speed: 80

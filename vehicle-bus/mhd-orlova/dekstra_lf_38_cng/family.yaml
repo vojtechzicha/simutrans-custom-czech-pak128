@@ -1,11 +1,11 @@
 agency: MHDOrlova
 type: "Dekstra_LF_38_CNG"
-# Sprites carry their own lane placement (body footprint on the median of
-# native pak128.cs 12 m buses), so no extra shift.
+# Sprite: 3D model tools/blendrender/regio.py, rendered by tools/blendrender/sheet.py in the scale of the trains.
 image_offset: [0, 0]
+centred: true
 # Windows light up at night only while passengers are aboard.
 windows_lit_when_loaded: true
-copyright: VTPsim
+copyright: vojtechzicha      # original art: a 3D model rendered by tools/blendrender
 
 display:
   agency_en: "MHD Orlová"
@@ -13,12 +13,9 @@ display:
   family_en: "Dekstra LF 38 CNG"
   family_cs: "Dekstra LF 38 CNG"
 
-# Dekstra LF 38 CNG (Iveco Daily 70C14 CNG), 7.7 m midibus. 448 (2020, ex ČSAD
-# Karviná), stored from mid-2025, back on lines 501 / 503 in October 2026: 3ČSAD
-# white-green (the lower third green, green bumper), white LED displays.
-# Sprite: the Tábor Dekstra LF 38 CNG sheet (VTPsim's art shortened), repainted by
-# odis_town.repaint with the green skirt of skirt_decal.
-# Regenerate with tools/busrender/odis_town.py (family.yaml: --yaml).
+# Dekstra LF 38 CNG (Iveco Daily 70C14 CNG), 7.7 m midibus. 448 (2020, ex ČSAD Karviná), stored from
+# mid-2025, back on lines 501 / 503 in October 2026: 3ČSAD white-green (the lower third green, green
+# bumper), white LED displays.
 
 vehicles:
   - id: "Dekstra_LF_38_CNG"

@@ -1,9 +1,9 @@
 agency: DPMostLitvinov
 type: "E_Way_12M"
-copyright: Lubak91
+# Sprite: 3D model tools/blendrender/buses.py, rendered by tools/blendrender/sheet.py in the scale of the trains.
+copyright: vojtechzicha      # original art: a 3D model rendered by tools/blendrender
+centred: true
 
-# Sprites carry their own tile placement (normalised to the native pak128.cs
-# 12 m bus lane position), so no extra makeobj offset.
 image_offset: [0, 0]
 # Windows light up at night only while passengers are aboard.
 windows_lit_when_loaded: true
@@ -14,14 +14,10 @@ display:
   family_en: "Iveco E-Way 12M"
   family_cs: "Iveco E-Way 12M"
 
-# Iveco E-Way 12M (Heuliez GX 337 body), 2 units: 101 (since 1/2024) and 102
-# (since 12/2024), both ex-Iveco demonstrators, still in the demonstrator
-# scheme: white body, black window band, blue swooshes, "100% ELECTRIC".
-# Sprite: Lubak91's Urbanway 12M body (same 12 m length, 2-2-2 doors) reworked
-# as an E-Way: black front visor over the roof edge, black mask down to a blue
-# arc, dark headlamp clusters, long roof battery fairing, lower glazing dip
-# between the axles with the blue swoosh under it.
-# Data: 12.05 m, Siemens 160 kW, 376 kWh, ~30 + 60 passengers, ~13 t, 80 km/h.
+# Iveco E-Way 12M (Heuliez GX 337 body), 2 units: 101 (since 1/2024) and 102 (since 12/2024), both
+# ex-Iveco demonstrators, still in the demonstrator scheme: white body, black window band, blue
+# swooshes, "100% ELECTRIC". Data: 12.05 m, Siemens 160 kW, 376 kWh, ~30 + 60 passengers, ~13 t, 80
+# km/h.
 
 vehicles:
   - id: "E_Way_12M"

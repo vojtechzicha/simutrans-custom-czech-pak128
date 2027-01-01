@@ -1,11 +1,11 @@
 agency: PMDP
 type: "Urbino_18_IV"
-# Sprites carry their own lane placement (body footprint on the median of
-# native pak128.cs 12 m buses), so no extra shift.
+# Sprite: 3D model tools/blendrender/buses.py, rendered by tools/blendrender/sheet.py in the scale of the trains.
 image_offset: [0, 0]
+centred: true
 # Windows light up at night only while passengers are aboard.
 windows_lit_when_loaded: true
-copyright: vojtechzicha
+copyright: vojtechzicha      # original art: a 3D model rendered by tools/blendrender
 
 display:
   agency_en: "PMDP"
@@ -13,11 +13,9 @@ display:
   family_en: "Solaris Urbino 18 IV"
   family_cs: "Solaris Urbino 18 IV"
 
-# Solaris Urbino 18 IV: 22 in the September 2026 peak (606 - 665), the most common bus of the city. No photo of a
-# red-white one seen: the paint follows the SOR NB 12 of the same fleet.
-# Photos: the Commons files named at the palettes. Sprite: original box-model render (vojtechzicha):
-# the bodies of tools/busrender/dpo_solaris.py in the PMDP palette of tools/busrender/solaris_town.py; regenerate with it.
-# Figures as vehicle-bus/dpmo/solaris_urbino_18_iv.
+# Solaris Urbino 18 IV: 22 in the September 2026 peak (606 - 665), the most common bus of the city.
+# No photo of a red-white one seen: the paint follows the SOR NB 12 of the same fleet. Photos: the
+# Commons files named at the palettes. Figures as vehicle-bus/dpmo/solaris_urbino_18_iv.
 
 vehicles:
   - id: "Urbino_18_IV-A"
@@ -41,7 +39,7 @@ vehicles:
       retire_month: 1
       waytype: road
       freight: Passagiere
-      length: 8
+      length: 7
 
   - id: "Urbino_18_IV-B"
     display_id: "Solaris Urbino 18 IV"
@@ -64,7 +62,7 @@ vehicles:
       retire_month: 1
       waytype: road
       freight: Passagiere
-      length: 6
+      length: 5
       engine_type: diesel
       power: 240
       gear: 61

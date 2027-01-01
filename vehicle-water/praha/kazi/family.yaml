@@ -24,7 +24,7 @@ display:
 # raised bow, benches and tables aft, Czech flag at the stern (photos img/c33c,
 # c35, c30).
 # Sprite: original box render, tools/shiprender/praha_ferries.py (boatkit.py
-# on tools/busrender/render.py) at its true size on the render.py road scale
+# on tools/shiprender/render.py) at its true size on the render.py road scale
 # (11.2 m = 47 px in the side views, next to 51 px for a 12 m bus), scalloped
 # canopy valance and two railings. Hull centre on the water lane of the
 # native Ferry_yeu_128set / Veveri_ship_128set.

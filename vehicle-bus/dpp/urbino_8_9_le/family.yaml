@@ -1,11 +1,11 @@
 agency: DPPraha
 type: "Urbino_8_9_LE"
-# Sprites carry their own lane placement (body centred like the native
-# pak128.cs 12 m buses), so no extra shift.
+# Sprite: 3D model tools/blendrender/buses.py, rendered by tools/blendrender/sheet.py in the scale of the trains.
 image_offset: [0, 0]
+centred: true
 # Windows light up at night only while passengers are aboard.
 windows_lit_when_loaded: true
-copyright: VTPsim
+copyright: vojtechzicha      # original art: a 3D model rendered by tools/blendrender
 
 display:
   agency_en: "DPP"
@@ -13,18 +13,12 @@ display:
   family_en: "Solaris Urbino 8.9 LE"
   family_cs: "Solaris Urbino 8,9 LE"
 
-# Solaris Urbino 8,9 LE midibus, DPP Prague 2031-2070: 39 in service (2051
-# scrapped 2025), built 2012-2015, first in service 7 Jan 2013. 8.95 x 2.40 x
-# 3.05 m, 8.78 t, 2 doors (single front, double centre), capacity 67
-# (dpp.cz), Cummins ISB6.7 180 kW, 100 km/h.
-# Livery: DPP classic city scheme (B): white body and roof, black window band,
-# red lower band and bumper, black upper front with the display, white mask.
-# Sprite: VTPsim's CZR-Praha-Solaris_Urbino_8 (drawn about 35 px long, in
-# scale with the 51 px NB 12), glass converted to the lit-window specials,
-# displays amber, front indicators (drawn with the red-light special) orange,
-# a stray white bar under the skirt removed, lane placement normalised.
-# Upstream weight (16 t) and price (twice an NB 12) were wrong; price and
-# running costs are now scaled below the NB 12.
+# Solaris Urbino 8,9 LE midibus, DPP Prague 2031-2070: 39 in service (2051 scrapped 2025), built
+# 2012-2015, first in service 7 Jan 2013. 8.95 x 2.40 x 3.05 m, 8.78 t, 2 doors (single front,
+# double centre), capacity 67 (dpp.cz), Cummins ISB6.7 180 kW, 100 km/h. Livery: DPP classic city
+# scheme (B): white body and roof, black window band, red lower band and bumper, black upper front
+# with the display, white mask. Upstream weight (16 t) and price (twice an NB 12) were wrong; price
+# and running costs are now scaled below the NB 12.
 
 vehicles:
   - id: "Urbino_8_9_LE"

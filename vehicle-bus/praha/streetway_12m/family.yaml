@@ -1,26 +1,22 @@
 agency: Praha
 type: "Streetway_12M"
+# Sprite: 3D model tools/blendrender/buses.py, rendered by tools/blendrender/sheet.py in the scale of the trains.
 image_offset: [0, 0]         # buses: sprites carry their own lane placement
+centred: true
 # Windows light up at night only while passengers are aboard.
 windows_lit_when_loaded: true
-copyright: vojtechzicha
+copyright: vojtechzicha      # original art: a 3D model rendered by tools/blendrender
 display:
   agency_en: "Praha"
   agency_cs: "Praha"
   family_en: "Iveco Streetway 12M"
   family_cs: "Iveco Streetway 12M"
 
-# Iveco Streetway 12M (Otokar Kent C body): 12.0 x 2.54 x 3.245 m, 3 double
-# doors (2-2-2), about 86 places, FPT Cursor 9 228 kW, 90 km/h.
-# On Prague city lines (21-29 Sep 2026): ČSAD Střední Čechy 8103 (built 2022)
-# and 8105-8107 (2023), in service with ČSAD SČ from 28 Feb 2023; 5 cars in
-# the fleet.
-# Livery: PID scheme A with the original front, exactly as on DPP 4101-4183
-# (photos of 8103 and 8107).
-# Sprite: original box-model render (vojtechzicha): the dpmhk.py Iveco
-# Streetway 12M body in PID šedo-červená painted by tools/busrender/praha.py
-# (until 2026-10-28 the hand-drawn upstream sheet). Regenerate with
-# tools/busrender/praha.py.
+# Iveco Streetway 12M (Otokar Kent C body): 12.0 x 2.54 x 3.245 m, 3 double doors (2-2-2), about 86
+# places, FPT Cursor 9 228 kW, 90 km/h. On Prague city lines (21-29 Sep 2026): ČSAD Střední Čechy
+# 8103 (built 2022) and 8105-8107 (2023), in service with ČSAD SČ from 28 Feb 2023; 5 cars in the
+# fleet. Livery: PID scheme A with the original front, exactly as on DPP 4101-4183 (photos of 8103
+# and 8107).
 
 vehicles:
   - id: "Streetway_12M"

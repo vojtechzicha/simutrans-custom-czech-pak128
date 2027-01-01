@@ -1,11 +1,11 @@
 agency: DSZO
 type: "33Tr"
-# Sprites carry their own lane placement (body footprint on the median of
-# native pak128.cs 12 m buses), so no extra shift.
+# Sprite: 3D model tools/blendrender/sor_ns.py, rendered by tools/blendrender/sheet.py in the scale of the trains.
 image_offset: [0, 0]
+centred: true
 # Windows light up at night only while passengers are aboard.
 windows_lit_when_loaded: true
-copyright: vojtechzicha
+copyright: vojtechzicha      # original art: a 3D model rendered by tools/blendrender
 
 display:
   agency_en: "DSZO"
@@ -13,11 +13,8 @@ display:
   family_en: "Škoda 33Tr SOR"
   family_cs: "Škoda 33Tr SOR"
 
-# Škoda 33Tr SOR (SOR TNS 18) of Dopravní společnost Zlín-Otrokovice: 8 cars
-# from May 2026 (415 and up), doors 2-2-2-2, traction battery 55 kWh (register,
-# photo 446886). Figures as the DPMHK 33Tr. Sprite: original box-model render
-# (vojtechzicha): the dpmhk.py Škoda 33Tr body (sections 8 + 6) in the DSZO
-# palette painted by tools/busrender/sor_town.py; regenerate with it.
+# Škoda 33Tr SOR (SOR TNS 18) of Dopravní společnost Zlín-Otrokovice: 8 cars from May 2026 (415 and
+# up), doors 2-2-2-2, traction battery 55 kWh (register, photo 446886). Figures as the DPMHK 33Tr.
 
 vehicles:
   - id: "33Tr-A"
@@ -42,7 +39,7 @@ vehicles:
       retire_month: 12
       waytype: road
       freight: Passagiere
-      length: 8
+      length: 7
       engine_type: battery
 
   - id: "33Tr-B"
@@ -67,7 +64,7 @@ vehicles:
       retire_month: 12
       waytype: road
       freight: Passagiere
-      length: 6
+      length: 5
       engine_type: battery
       power: 240
       gear: 62

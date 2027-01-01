@@ -1,28 +1,24 @@
 agency: Praha
 type: "ICN_9_5"
+# Sprite: 3D model tools/blendrender/regio.py, rendered by tools/blendrender/sheet.py in the scale of the trains.
 image_offset: [0, 0]         # buses: sprites carry their own lane placement
+centred: true
 # Windows light up at night only while passengers are aboard.
 windows_lit_when_loaded: true
-copyright: vojtechzicha
+copyright: vojtechzicha      # original art: a 3D model rendered by tools/blendrender
 display:
   agency_en: "Praha"
   agency_cs: "Praha"
   family_en: "SOR ICN 9.5"
   family_cs: "SOR ICN 9,5"
 
-# SOR ICN 9,5 low-entry midibus: 9.55 x 2.525 x 3.12 m, 2 doors (single front,
-# double centre), 27 seats / 73 total, FPT NEF 6.7 184 kW, 80 km/h; first in
-# Prague service at DPP in November 2023.
-# On Prague city lines (21-29 Sep 2026): Arriva City 9011-9015 (2024) of its
-# 11 cars; 9011 and 9015 carry advertising wraps and are not drawn.
-# Livery: PID scheme A, exactly as on the DPP cars (photos of Arriva 9013 and
-# 9014: grey body and roof, black glazing band, red columns over both axles
-# continued across the roof, red lower front block on the vehicle's left,
-# amber LED displays, grey roof A/C pod between the bands).
-# Sprite: original box-model render (vojtechzicha) on the common SOR base
-# (iredo_models.SHAPE low, the owner's pick of 2026-10-24): SorICN95 in the
-# PID grey-red of pid.py (pid-a), the same sheet as the DPP family; regenerate
-# with tools/busrender/sor_city.py.
+# SOR ICN 9,5 low-entry midibus: 9.55 x 2.525 x 3.12 m, 2 doors (single front, double centre), 27
+# seats / 73 total, FPT NEF 6.7 184 kW, 80 km/h; first in Prague service at DPP in November 2023. On
+# Prague city lines (21-29 Sep 2026): Arriva City 9011-9015 (2024) of its 11 cars; 9011 and 9015
+# carry advertising wraps and are not drawn. Livery: PID scheme A, exactly as on the DPP cars
+# (photos of Arriva 9013 and 9014: grey body and roof, black glazing band, red columns over both
+# axles continued across the roof, red lower front block on the vehicle's left, amber LED displays,
+# grey roof A/C pod between the bands).
 
 vehicles:
   - id: "ICN_9_5"
@@ -45,7 +41,7 @@ vehicles:
       retire_month: 12
       waytype: road
       freight: Passagiere
-      length: 7
+      length: 6
       engine_type: diesel
       power: 184
       gear: 53

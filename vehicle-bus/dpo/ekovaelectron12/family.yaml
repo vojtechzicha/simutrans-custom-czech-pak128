@@ -1,11 +1,11 @@
 agency: DPOstrava
 type: "EkovaElectron12"
-# The sprite carries its own lane placement, so no extra shift (the default
-# [0, 4] would sink it 4 px).
+# Sprite: 3D model tools/blendrender/regio.py, rendered by tools/blendrender/sheet.py in the scale of the trains.
 image_offset: [0, 0]
+centred: true
 # Windows light up at night only while passengers are aboard.
 windows_lit_when_loaded: true
-copyright: vojtechzicha
+copyright: vojtechzicha      # original art: a 3D model rendered by tools/blendrender
 
 display:
   agency_en: "DPO"
@@ -13,16 +13,11 @@ display:
   family_en: "Ekova Electron 12"
   family_cs: "Ekova Electron 12"
 
-# Auto-extracted from CZ-vehicle-bus.pak via tools/pak_extract.py families.
-# Numeric fields come from the upstream VHCL payload; service dates were
-# checked against the 2025–2026 DPO roster.
-# Sprite: rendered by tools/busrender/dpo_other.py on the dpmhk.py body
-# (dpo_other_bodies.py), from photos of 5005 / 5006: 11.98 m, doors 2-2-2,
-# tall glazing with a white line under it, a tall turquoise band over the
-# windows, a full-length roof fairing that steps down at the rear, black front
-# mask over a turquoise front with a white band between the lamps. No
-# pantograph (plug and OppCharge charging). The upstream sheet was the Urbino
-# 12 IV with a pantograph.
+# Auto-extracted from CZ-vehicle-bus.pak via tools/pak_extract.py families. Numeric fields come from
+# the upstream VHCL payload; service dates were checked against the 2025–2026 DPO roster. 11.98 m,
+# doors 2-2-2, tall glazing with a white line under it, a tall turquoise band over the windows, a
+# full-length roof fairing that steps down at the rear, black front mask over a turquoise front with
+# a white band between the lamps. No pantograph (plug and OppCharge charging).
 
 vehicles:
   - id: "EkovaElectron12"

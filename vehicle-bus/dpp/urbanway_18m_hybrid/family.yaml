@@ -1,11 +1,11 @@
 agency: DPPraha
 type: "Urbanway_18M_Hybrid"
-# Sprites carry their own lane placement (body footprint on the median of
-# native pak128.cs 12 m buses), so no extra shift.
+# Sprite: 3D model tools/blendrender/buses.py, rendered by tools/blendrender/sheet.py in the scale of the trains.
 image_offset: [0, 0]
+centred: true
 # Windows light up at night only while passengers are aboard.
 windows_lit_when_loaded: true
-copyright: vojtechzicha
+copyright: vojtechzicha      # original art: a 3D model rendered by tools/blendrender
 
 display:
   agency_en: "DPP"
@@ -13,25 +13,17 @@ display:
   family_en: "Iveco Urbanway 18M Hybrid"
   family_cs: "Iveco Urbanway 18M Hybrid"
 
-# Iveco Urbanway 18M Hybrid (mild hybrid, built in Annonay FR) — DPP's
-# articulated diesel-hybrid: 71 in service 2026 (5501-5571; 5521 is the 2023
-# pre-series car, first cars in DPP service from 18 Jun 2024), 30 more ordered
-# Jan 2026. Cursor 9, 265 kW + electric motor/generator, Voith Diwa NXT;
-# 18 003 x 2 500 x 3 165 mm, 18.13 t (split 10 + 8 t), 35 seats / 130 total
-# (press release; the fleet page says 136), 99 km/h (DPP figure). 3 axles,
-# 4 double doors.
-# Livery: PID grey-red 2021 scheme on the 5522+ "new face" (majority of the
-# fleet): light silver-grey body and roof, black glazing band, black upper
-# front and roof cap, grey lower front mask with the red block on the
-# vehicle's left; red side panels behind door 1 over the front axle, from
-# door 2 to the joint and over the rear axle, continued as red roof-edge /
-# transverse roof bands; rear black upper, grey lower with a red block on the
-# vehicle's left; amber LED displays. Roof: battery / A-C pod on the front
-# section, low box plus A-C unit on the rear section.
-# Sprite: original box-model render (vojtechzicha): the dpmhk.py Iveco
-# Urbanway 18M Hybrid body (sections 8 + 6) in PID šedo-červená painted by
-# tools/busrender/praha.py (until 2026-10-28 the hand-drawn upstream sheet).
-# Regenerate with tools/busrender/praha.py.
+# Iveco Urbanway 18M Hybrid (mild hybrid, built in Annonay FR) — DPP's articulated diesel-hybrid: 71
+# in service 2026 (5501-5571; 5521 is the 2023 pre-series car, first cars in DPP service from 18 Jun
+# 2024), 30 more ordered Jan 2026. Cursor 9, 265 kW + electric motor/generator, Voith Diwa NXT; 18
+# 003 x 2 500 x 3 165 mm, 18.13 t (split 10 + 8 t), 35 seats / 130 total (press release; the fleet
+# page says 136), 99 km/h (DPP figure). 3 axles, 4 double doors. Livery: PID grey-red 2021 scheme on
+# the 5522+ "new face" (majority of the fleet): light silver-grey body and roof, black glazing band,
+# black upper front and roof cap, grey lower front mask with the red block on the vehicle's left;
+# red side panels behind door 1 over the front axle, from door 2 to the joint and over the rear
+# axle, continued as red roof-edge / transverse roof bands; rear black upper, grey lower with a red
+# block on the vehicle's left; amber LED displays. Roof: battery / A-C pod on the front section, low
+# box plus A-C unit on the rear section.
 
 vehicles:
   - id: "Urbanway_18M_Hybrid-A"
@@ -56,7 +48,7 @@ vehicles:
       retire_month: 12
       waytype: road
       freight: Passagiere
-      length: 8
+      length: 7
       engine_type: diesel
 
   - id: "Urbanway_18M_Hybrid-B"
@@ -81,7 +73,7 @@ vehicles:
       retire_month: 12
       waytype: road
       freight: Passagiere
-      length: 6
+      length: 5
       engine_type: diesel
       power: 265
       gear: 67

@@ -1,12 +1,11 @@
 agency: MHDTrutnov
 type: "SOR_NBG_18"
-# Sprites carry their own lane placement (body footprint on the median of
-# native pak128.cs 12 m buses, each section placed by the section rule), so
-# no extra shift.
+# Sprite: 3D model tools/blendrender/buses.py, rendered by tools/blendrender/sheet.py in the scale of the trains.
 image_offset: [0, 0]
+centred: true
 # Windows light up at night only while passengers are aboard.
 windows_lit_when_loaded: true
-copyright: vojtechzicha
+copyright: vojtechzicha      # original art: a 3D model rendered by tools/blendrender
 
 display:
   agency_en: "MHD Trutnov"
@@ -14,16 +13,11 @@ display:
   family_en: "SOR NBG 18"
   family_cs: "SOR NBG 18"
 
-# SOR NBG 18 (CNG), 18.75 m, 4 doors, pusher (Iveco Cursor 8 CNG 213 kW).
-# Trutnov MHD: 6E1 3718-3720, 3 cars (2018). Fixed consist: front section A +
-# powered rear section B. CNG: engine_type diesel (upstream convention), no smoke.
-# Trutnov MHD light blue with the mosaic along the lower edge of the window
-# band and the white TRUTNOV MHD logo on both sections (photos 398768, 442882),
-# CNG fairings on both sections. Sections 8 + 6 carunits as
-# the DPMHK NB 18.
-# Sprite: original box-model render (vojtechzicha): the dpmhk.py SOR NB 18 body
-# on the common SOR base, painted by tools/busrender/sor_town.py. Regenerate
-# with tools/busrender/sor_town.py.
+# SOR NBG 18 (CNG), 18.75 m, 4 doors, pusher (Iveco Cursor 8 CNG 213 kW). Trutnov MHD: 6E1
+# 3718-3720, 3 cars (2018). Fixed consist: front section A + powered rear section B. CNG:
+# engine_type diesel (upstream convention), no smoke. Trutnov MHD light blue with the mosaic along
+# the lower edge of the window band and the white TRUTNOV MHD logo on both sections (photos 398768,
+# 442882), CNG fairings on both sections. Sections 8 + 6 carunits as the DPMHK NB 18.
 
 vehicles:
   - id: "SOR_NBG_18-A"
@@ -73,7 +67,7 @@ vehicles:
       retire_month: 12
       waytype: road
       freight: Passagiere
-      length: 6
+      length: 4
       engine_type: diesel
       power: 213
       gear: 62

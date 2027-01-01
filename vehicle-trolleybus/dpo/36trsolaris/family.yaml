@@ -1,12 +1,11 @@
 agency: DPOstrava
 type: "36TrSolaris"
-# The sprite sits on the footprint of the other DPO trolleybus sheets (it
-# carries its own placement), so no extra shift (the default [0, 4] would sink
-# it 4 px).
+# Sprite: 3D model tools/blendrender/buses.py, rendered by tools/blendrender/sheet.py in the scale of the trains.
 image_offset: [0, 0]
+centred: true
 # Windows light up at night only while passengers are aboard.
 windows_lit_when_loaded: true
-copyright: TommPa9
+copyright: vojtechzicha      # original art: a 3D model rendered by tools/blendrender
 
 display:
   agency_en: "DPO"
@@ -14,20 +13,9 @@ display:
   family_en: "Škoda 36Tr"
   family_cs: "Škoda 36Tr"
 
-# Škoda 36Tr with the Temsa body (not Solaris): 18 cars 3741-3758 delivered
-# 2023, all with traction batteries for off-wire running. The object ids keep
-# the historical "36TrSolaris" token so existing saves still load.
-# Sprite: original box-model render (vojtechzicha): the dpmhk.py Temsa Avenue
-# Electron body (TM12, since 2026-10-28; until then a patched sheet of its
-# own) in sor_town.py's dpo_tm palette: the DPO turquoise with the turquoise
-# cap over the cab, the tall black glazing band with the light grey line under
-# it, the full-length roof band with the white "ooo" mark, the light grey band
-# between the headlamps, turquoise rear corners over the black bumper, black
-# poles (transphoto.org 1724715, 1724941, 1770934 and the earlier photos of
-# 3742 / 3746 / 3748 / 3758). Regenerate with tools/busrender/sor_town.py.
-#
-# engine_type=battery models the off-wire capability; in pak128.cs this means
-# the vehicle can operate on roads without overhead lines.
+# Škoda 36Tr with the Temsa body (not Solaris): 18 cars 3741-3758 delivered 2023, all with traction
+# batteries for off-wire running. The object ids keep the historical "36TrSolaris" token so existing
+# saves still load.
 
 vehicles:
   - id: "36TrSolaris"

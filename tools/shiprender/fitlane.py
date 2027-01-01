@@ -15,7 +15,7 @@ import numpy as np
 from PIL import Image
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-sys.path.insert(0, os.path.join(os.path.dirname(HERE), "busrender"))
+sys.path.insert(0, HERE)
 import render as R  # noqa: E402
 
 KEY = [231, 255, 255]

@@ -4,7 +4,7 @@ image_offset: [0, 0]         # buses: sprites carry their own lane placement
 centred: true                # every vehicle is drawn in the middle of its cell, build.py puts it in its place
 # Windows light up at night only while passengers are aboard.
 windows_lit_when_loaded: true
-copyright: vojtechzicha      # original art (build.py requires the key)
+copyright: vojtechzicha      # original art: a 3D model rendered by tools/blendrender
 display:
   agency_en: "DPP"
   agency_cs: "DPP"

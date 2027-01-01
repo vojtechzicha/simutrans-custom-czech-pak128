@@ -1,15 +1,13 @@
 agency: DPOstrava
 type: "SolarisUrbino12_s3_CNG"
-# Sprites are rendered on the native lane footprint (tools/busrender/
-# dpo_solaris.py), so no extra shift.
+# Sprite: 3D model tools/blendrender/buses.py, rendered by tools/blendrender/sheet.py in the scale of the trains.
 image_offset: [0, 0]
+centred: true
 # Windows light up at night only while passengers are aboard.
 windows_lit_when_loaded: true
-copyright: vojtechzicha
-# Art: rendered by tools/busrender/dpo_solaris.py (model u12_3cng, 2026-10-20):
-# Urbino III 12 m, doors 2-2-2, the AC pod over the cab, the gas fairing from
-# 1.4 to 6.8 m and the low rear hump (8.9-11.6 m) in the roof colour, engine
-# tower at the rear left (measured on 7173).
+copyright: vojtechzicha      # original art: a 3D model rendered by tools/blendrender
+# Urbino III 12 m, doors 2-2-2, the AC pod over the cab, the gas fairing from 1.4 to 6.8 m and the
+# low rear hump (8.9-11.6 m) in the roof colour, engine tower at the rear left (measured on 7173).
 
 display:
   agency_en: "DPO"
@@ -17,10 +15,9 @@ display:
   family_en: "Solaris Urbino 12 III CNG"
   family_cs: "Solaris Urbino 12 III CNG"
 
-# Solaris Urbino 12 III CNG, DPO 7121-7210 (90 built 2015, in service from
-# 10/2015; Cummins ISL G 239 kW). 88 in service in October 2026: 78
-# blue-yellow, 6 turquoise (7121, 7129, 7169, 7206, 7207, 7208), 4 in advert
-# wraps (not drawn). CNG: engine_type diesel, no smoke.
+# Solaris Urbino 12 III CNG, DPO 7121-7210 (90 built 2015, in service from 10/2015; Cummins ISL G
+# 239 kW). 88 in service in October 2026: 78 blue-yellow, 6 turquoise (7121, 7129, 7169, 7206, 7207,
+# 7208), 4 in advert wraps (not drawn). CNG: engine_type diesel, no smoke.
 
 vehicles:
   - id: "SolarisUrbino12_s3_CNG"

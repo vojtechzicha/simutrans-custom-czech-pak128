@@ -1,9 +1,9 @@
 agency: MHDTabor
 type: "Rosero_First_CNG"
-copyright: VTPsim
+# Sprite: 3D model tools/blendrender/regio.py, rendered by tools/blendrender/sheet.py in the scale of the trains.
+copyright: vojtechzicha      # original art: a 3D model rendered by tools/blendrender
+centred: true
 
-# Sprites carry their own tile placement (body footprint matched to the native
-# pak128.cs 12 m bus median), so no extra shift.
 image_offset: [0, 0]
 # Windows light up at night only while passengers are aboard.
 windows_lit_when_loaded: true
@@ -14,12 +14,9 @@ display:
   family_en: "Rošero First CNG"
   family_cs: "Rošero First CNG"
 
-# Rošero-P First FCLEI / FCLLI CNG (Iveco Daily 70C chassis), 8.0 m midibus,
-# 3 units on Tábor MHD (COMETT PLUS): FCLLI #38 (in service 1/2015), FCLEI #80
-# (2017) and #62 (2024). About 30 passengers, Iveco F1C CNG ~100 kW.
-# COMETT white. Sprite: the VTPsim Dekstra LE 37 art (DPO Rošero placeholder),
-# shortened to the real length, drawn with the FCLEI door layout (2-1) and a
-# roof A/C unit, repainted.
+# Rošero-P First FCLEI / FCLLI CNG (Iveco Daily 70C chassis), 8.0 m midibus, 3 units on Tábor MHD
+# (COMETT PLUS): FCLLI #38 (in service 1/2015), FCLEI #80 (2017) and #62 (2024). About 30
+# passengers, Iveco F1C CNG ~100 kW. COMETT white.
 
 vehicles:
   - id: "Rosero_First_CNG"

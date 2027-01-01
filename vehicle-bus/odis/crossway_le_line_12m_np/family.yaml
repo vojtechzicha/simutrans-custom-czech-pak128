@@ -1,11 +1,11 @@
 agency: ODIS
 type: "Crossway_LE_Line_12M_NP"
-# Sprites carry their own lane placement (body footprint on the median of
-# native pak128.cs 12 m buses), so no extra shift.
+# Sprite: 3D model tools/blendrender/regio.py, rendered by tools/blendrender/sheet.py in the scale of the trains.
 image_offset: [0, 0]
+centred: true
 # Windows light up at night only while passengers are aboard.
 windows_lit_when_loaded: true
-copyright: vojtechzicha
+copyright: vojtechzicha      # original art: a 3D model rendered by tools/blendrender
 
 display:
   agency_en: "ODIS"
@@ -13,16 +13,11 @@ display:
   family_en: "Iveco Crossway LE LINE 12M NP"
   family_cs: "Iveco Crossway LE LINE 12M NP"
 
-# Iveco Crossway LE LINE 12M NP (CNG, Natural Power; engine_type diesel, no
-# smoke), single front door, the long flat CNG fairing. Transdev Slezsko 34
-# (2020): 42-1001 to 1023 (Havířovsko, green ring) and 24-1001 to 1011
-# (Hlučínsko, red ring); seznam-autobusu "bílá & logo dopravy Moravskoslezského
-# kraje": white, black window band, the kraj ring over the rear axle; Transdev
+# Iveco Crossway LE LINE 12M NP (CNG, Natural Power; engine_type diesel, no smoke), single front
+# door, the long flat CNG fairing. Transdev Slezsko 34 (2020): 42-1001 to 1023 (Havířovsko, green
+# ring) and 24-1001 to 1011 (Hlučínsko, red ring); seznam-autobusu "bílá & logo dopravy
+# Moravskoslezského kraje": white, black window band, the kraj ring over the rear axle; Transdev
 # Slezsko prints it green in Havířovsko and salmon-red in Hlučínsko.
-# Sprite: original box-model render (vojtechzicha): OCrosswayLELineNP of
-# tools/busrender/odis.py (on the CrosswayLELine body of
-# iredo_models.py) with the livery of odis.py.
-# Regenerate with tools/busrender/odis.py (family.yaml: --yaml).
 
 vehicles:
   - id: "Crossway_LE_Line_12M_NP"

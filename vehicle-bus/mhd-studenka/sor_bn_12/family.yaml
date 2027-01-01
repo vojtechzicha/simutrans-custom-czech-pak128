@@ -1,8 +1,8 @@
 agency: MHDStudenka
 type: "SOR_BN_12"
-copyright: vojtechzicha
-# Sprites are placed in the tile to the native pak128.cs lane position (body
-# footprint matched to the median of native 12 m buses), so no extra shift.
+# Sprite: 3D model tools/blendrender/regio.py, rendered by tools/blendrender/sheet.py in the scale of the trains.
+copyright: vojtechzicha      # original art: a 3D model rendered by tools/blendrender
+centred: true
 image_offset: [0, 0]
 # Windows light up at night only while passengers are aboard.
 windows_lit_when_loaded: true
@@ -13,14 +13,9 @@ display:
   family_en: "SOR BN 12"
   family_cs: "SOR BN 12"
 
-# SOR BN 12 low-entry bus with the raised rear floor ("hump"), 11.79 m, 3 doors
-# (1-0-2-2). One 2013-built ex-demonstrator, 62-9904, on Studénka MHD
-# (Transdev Morava) since 12/2021. Iveco Tector 194 kW, ~30 seated + ~65
-# standing, ~8.8 t.
-# Sprite: original box-model render (vojtechzicha) on the common SOR base (the
-# owner's pick of 2026-10-24): SorBN12R (doors 1-2-2) in Transdev white with
-# the black belt line and the red figure of tools/busrender/iredo_models.py;
-# length 8; regenerate with tools/busrender/sor_city.py.
+# SOR BN 12 low-entry bus with the raised rear floor ("hump"), 11.79 m, 3 doors (1-0-2-2). One
+# 2013-built ex-demonstrator, 62-9904, on Studénka MHD (Transdev Morava) since 12/2021. Iveco Tector
+# 194 kW, ~30 seated + ~65 standing, ~8.8 t.
 
 vehicles:
   - id: "SOR_BN_12"

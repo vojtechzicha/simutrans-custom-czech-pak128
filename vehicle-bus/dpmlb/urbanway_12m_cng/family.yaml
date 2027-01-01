@@ -1,9 +1,9 @@
 agency: DPMladaBoleslav
 type: "Urbanway_12M_CNG"
-copyright: vojtechzicha
+# Sprite: 3D model tools/blendrender/buses.py, rendered by tools/blendrender/sheet.py in the scale of the trains.
+copyright: vojtechzicha      # original art: a 3D model rendered by tools/blendrender
+centred: true
 
-# Sprites carry their own lane placement (body footprint on the median of
-# native pak128.cs 12 m buses), so no extra shift.
 image_offset: [0, 0]
 # Windows light up at night only while passengers are aboard.
 windows_lit_when_loaded: true
@@ -15,10 +15,6 @@ display:
   family_cs: "Iveco Urbanway 12M CNG"
 
 # Iveco Urbanway 12M CNG, 32 units: the whole DPMLB city fleet.
-# Sprite: original box-model render (vojtechzicha): the dpmhk.py Iveco
-# Urbanway 12M body in the town palette dpmlb_uw of
-# tools/busrender/sor_town.py (until 2026-10-28 Lubak91's sheet). Regenerate
-# with tools/busrender/sor_town.py.
 
 vehicles:
   - id: "Urbanway_12M_CNG"

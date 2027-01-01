@@ -25,7 +25,7 @@ display:
 # Czech flag at the stern (photos img/c34c Břehule side, c01 three boats bow-on,
 # c20 Lahovičky).
 # Sprite: original box render, tools/shiprender/praha_ferries.py (boatkit.py
-# on tools/busrender/render.py) at its true size on the render.py road scale
+# on tools/shiprender/render.py) at its true size on the render.py road scale
 # (8.5 m = 36 px in the side views, next to 51 px for a 12 m bus and 47 px for
 # the Kazi), in the bold detail the user picked: a plain deep canopy valance,
 # a light canopy outline and the top railing only. Hull centre on the water lane of

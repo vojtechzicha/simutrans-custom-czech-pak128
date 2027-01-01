@@ -1,9 +1,9 @@
 agency: DPMostLitvinov
 type: "Urbanway_18M"
-copyright: vojtechzicha
+# Sprite: 3D model tools/blendrender/buses.py, rendered by tools/blendrender/sheet.py in the scale of the trains.
+copyright: vojtechzicha      # original art: a 3D model rendered by tools/blendrender
+centred: true
 
-# Sprites carry their own lane placement (body footprint on the median of
-# native pak128.cs 12 m buses), so no extra shift.
 image_offset: [0, 0]
 # Windows light up at night only while passengers are aboard.
 windows_lit_when_loaded: true
@@ -14,18 +14,11 @@ display:
   family_en: "Iveco Urbanway 18M"
   family_cs: "Iveco Urbanway 18M"
 
-# Iveco Urbanway 18M — 18-metre articulated city bus. Two-section fixed
-# consist: front section A (unpowered driver's cab end) + powered rear
-# section B (carries the engine on this prototype). Both halves required.
-#
-# Source PNGs are two separate files (Iveco-Urbnaway-18M-A.png / -B.png with
-# the original `Urbnaway` typo) at 1152×128 each, using cols 1–8 with col 0
-# as the stacked-extras column. The build input PNG here merges them into a
-# single 1024×256 sheet: row 0 = A (front), row 1 = B (rear).
-# Sprite: original box-model render (vojtechzicha): the dpmhk.py Iveco
-# Urbanway 18M body (sections 8 + 6) in the town palette most_uw painted by
-# tools/busrender/sor_town.py (until 2026-10-28 the hand-drawn upstream
-# sheet). Regenerate with tools/busrender/sor_town.py.
+# Iveco Urbanway 18M — 18-metre articulated city bus. Two-section fixed consist: front section A
+# (unpowered driver's cab end) + powered rear section B (carries the engine on this prototype). Both
+# halves required. Source PNGs are two separate files (Iveco-Urbnaway-18M-A.png / -B.png with the
+# original `Urbnaway` typo) at 1152×128 each, using cols 1–8 with col 0 as the stacked-extras
+# column.
 
 vehicles:
   - id: "Urbanway_18M-A"
@@ -50,7 +43,7 @@ vehicles:
       retire_month: 1
       waytype: road
       freight: Passagiere
-      length: 8
+      length: 7
       engine_type: diesel
 
   - id: "Urbanway_18M-B"
@@ -75,7 +68,7 @@ vehicles:
       retire_month: 1
       waytype: road
       freight: Passagiere
-      length: 6
+      length: 5
       engine_type: diesel
       power: 213
       gear: 67

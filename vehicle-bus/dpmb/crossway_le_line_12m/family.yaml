@@ -1,11 +1,11 @@
 agency: DPBrno
 type: "Crossway_LE_Line_12M"
-# Sprites carry their own lane placement (body footprint on the median of
-# native pak128.cs 12 m buses), so no extra shift.
+# Sprite: 3D model tools/blendrender/regio.py, rendered by tools/blendrender/sheet.py in the scale of the trains.
 image_offset: [0, 0]
+centred: true
 # Windows light up at night only while passengers are aboard.
 windows_lit_when_loaded: true
-copyright: vojtechzicha
+copyright: vojtechzicha      # original art: a 3D model rendered by tools/blendrender
 
 display:
   agency_en: "DPMB"
@@ -13,19 +13,13 @@ display:
   family_en: "Iveco Crossway LE Line 12M"
   family_cs: "Iveco Crossway LE Line 12M"
 
-# Iveco Crossway LE LINE 12M — suburban low-entry bus, 5 delivered in June
-# 2019 (2911II-2915II, in service 24 Jun 2019); 2911-2914 are active in 2026,
-# 2915 is the driving-school bus. 2 double doors (front, middle), Cursor 9
-# 265 kW, 12 050 x 2 550 mm, 11.63 t, capacity 81, 100 km/h (dpmb.cz).
-# DPMB white-red after the DPMB drawing crossway-le-line-12m.png and photos of
-# 2911: white roof, black window band, a red line under the windows along the
-# whole side, white belt, red skirt; black windscreen above a red band, white
-# front panel, red bumper; a low A/C unit over the front-middle roof; green
-# LED displays.
-# Sprite: original box-model render (vojtechzicha): the iredo_models.py
-# Crossway LE LINE 12M body painted by tools/busrender/crossway_town.py (until
-# 2026-10-28 the hand-drawn upstream sheet). Regenerate with
-# tools/busrender/crossway_town.py.
+# Iveco Crossway LE LINE 12M — suburban low-entry bus, 5 delivered in June 2019 (2911II-2915II, in
+# service 24 Jun 2019); 2911-2914 are active in 2026, 2915 is the driving-school bus. 2 double doors
+# (front, middle), Cursor 9 265 kW, 12 050 x 2 550 mm, 11.63 t, capacity 81, 100 km/h (dpmb.cz).
+# DPMB white-red after the DPMB drawing crossway-le-line-12m.png and photos of 2911: white roof,
+# black window band, a red line under the windows along the whole side, white belt, red skirt; black
+# windscreen above a red band, white front panel, red bumper; a low A/C unit over the front-middle
+# roof; green LED displays.
 
 vehicles:
   - id: "Crossway_LE_Line_12M"

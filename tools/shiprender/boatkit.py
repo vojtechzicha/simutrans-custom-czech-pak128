@@ -1,4 +1,4 @@
-"""Open river ferry boats for the pak128 box renderer (tools/busrender/render.py,
+"""Open river ferry boats for the pak128 box renderer (tools/shiprender/render.py,
 imported read-only): a parametric Boat (hull built from rake steps, deck on the
 hull top, canopy with a valance on posts, railings, wheelhouse or helm console,
 benches) textured per face, plus a few projected pixels (flag, mast, lamps).
@@ -20,7 +20,7 @@ import numpy as np
 from PIL import Image
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-sys.path.insert(0, os.path.join(os.path.dirname(HERE), "busrender"))
+sys.path.insert(0, HERE)
 from render import Box, render, project, DIRS, HEAD, P  # noqa: E402
 
 T = (231, 255, 255)

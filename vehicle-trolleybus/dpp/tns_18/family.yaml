@@ -1,12 +1,11 @@
 agency: DPPraha
 type: "TNS_18"
-# Sprites carry their own lane placement (body footprint on the median of
-# native pak128.cs 12 m buses, each section placed by the section rule), so
-# no extra shift.
+# Sprite: 3D model tools/blendrender/sor_ns.py, rendered by tools/blendrender/sheet.py in the scale of the trains.
 image_offset: [0, 0]
+centred: true
 # Windows light up at night only while passengers are aboard.
 windows_lit_when_loaded: true
-copyright: vojtechzicha
+copyright: vojtechzicha      # original art: a 3D model rendered by tools/blendrender
 
 display:
   agency_en: "DPP"
@@ -14,25 +13,18 @@ display:
   family_en: "SOR TNS 18"
   family_cs: "SOR TNS 18"
 
-# SOR TNS 18, 18.75 x 2.55 x 3.40 m articulated battery trolleybus on the SOR
-# NS 18 body (Cegelec Alva Integra 240 kW, EVC Hulin 106 kWh battery, ~12 km
-# off wire), DPP 101-115: 15 cars on line 58 (depot Klicov), in service from
-# 12/2023 (regular runs 3/2024). 3 axles (2.70 m overhang, 5.90 + 6.75 m
-# wheelbases), 4 double doors (front, mid front section, behind the joint,
-# behind the rear axle), 146 total (DPP), 65 km/h. Empty weight is not
-# published (DPP's 29 t is the gross weight); ~20 t estimated, split 11 + 9 t.
-# Livery: PID grey-red: light-grey body, black window band, black upper front
-# and roof cap with the silver SOR "wing" trim, grey lower front mask with the
-# red block on the vehicle's left, black bumper; red side panels behind door 1
-# over the front axle and behind door 2, both continued as red bands over the
-# front section's roof fairing; red panel round the rear-axle arch (no roof
-# band on the rear section, photos); grey lower rear with the red block,
-# black rear window area; grey bellows; poles on the front of the rear section.
-# Sections 8 + 6 carunits as the DPMHK NS 18 (joint at the real 11.1 m).
-# Sprite: original box-model render (vojtechzicha): the dpmhk.py SOR NS 18 body
-# on the common SOR base with trolley poles aimed at the pak128.cs wire of the
-# own lane, painted by tools/busrender/praha.py PVeh. Regenerate with
-# tools/busrender/praha.py.
+# SOR TNS 18, 18.75 x 2.55 x 3.40 m articulated battery trolleybus on the SOR NS 18 body (Cegelec
+# Alva Integra 240 kW, EVC Hulin 106 kWh battery, ~12 km off wire), DPP 101-115: 15 cars on line 58
+# (depot Klicov), in service from 12/2023 (regular runs 3/2024). 3 axles (2.70 m overhang, 5.90 +
+# 6.75 m wheelbases), 4 double doors (front, mid front section, behind the joint, behind the rear
+# axle), 146 total (DPP), 65 km/h. Empty weight is not published (DPP's 29 t is the gross weight);
+# ~20 t estimated, split 11 + 9 t. Livery: PID grey-red: light-grey body, black window band, black
+# upper front and roof cap with the silver SOR "wing" trim, grey lower front mask with the red block
+# on the vehicle's left, black bumper; red side panels behind door 1 over the front axle and behind
+# door 2, both continued as red bands over the front section's roof fairing; red panel round the
+# rear-axle arch (no roof band on the rear section, photos); grey lower rear with the red block,
+# black rear window area; grey bellows; poles on the front of the rear section. Sections 8 + 6
+# carunits as the DPMHK NS 18 (joint at the real 11.1 m).
 
 vehicles:
   - id: "TNS_18-A"
@@ -57,7 +49,7 @@ vehicles:
       retire_month: 12
       waytype: road
       freight: Passagiere
-      length: 8
+      length: 7
       engine_type: battery
 
   - id: "TNS_18-B"
@@ -82,7 +74,7 @@ vehicles:
       retire_month: 12
       waytype: road
       freight: Passagiere
-      length: 6
+      length: 5
       engine_type: battery
       power: 240
       gear: 62

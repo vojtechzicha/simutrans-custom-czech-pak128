@@ -14,13 +14,14 @@ Scale, the same for everything (owner, January 2027): 1 px = 1/4.889 m across an
 kit.length() works it out and the family.yaml must say the same.
 """
 import argparse,os,subprocess,sys,tempfile
+import contextlib,fcntl,time
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 import numpy as np
 import yaml
 from families import FAMILIES
 from kit import PPM,length,share
-from PIL import Image
+from PIL import Image,ImageDraw
 
 HERE=Path(__file__).resolve().parent; ROOT=HERE.parent.parent
 SS=8*PPM; r2=2**.5
@@ -41,6 +42,25 @@ def average(a,c,length,k,ground=GROUND,mid=(0,0)):
     xi,xf=s(W/2+(np.arange(n+1)-gx)*q,W); yi,yf=s(H/2+(np.arange(n+1)-gy)*q,H); xf=xf[None,:,None]; yf=yf[:,None,None]
     J=I[yi][:,xi]*(1-yf)*(1-xf)+I[yi+1][:,xi]*yf*(1-xf)+I[yi][:,xi+1]*(1-yf)*xf+I[yi+1][:,xi+1]*yf*xf
     return (J[1:,1:]-J[:-1,1:]-J[1:,:-1]+J[:-1,:-1])/(q*q)
+
+# the trolley wires of pak128.cs in the same cells, measured on the drawings of its own trolleybuses: kind of line, the two wires (c: y -/+ x/2, y, x)
+WIRES=[("c",.5,(28.5,32)),("x",0,(73,76)),("c",-.5,(114,117.5)),("y",0,(77,79)),("c",.5,(50.5,54)),("x",0,(51,54)),("c",-.5,(92,95.5)),("y",0,(66,68))]
+def poles(cell_,c,length,k,P,ground,mid):
+    """the two trolley poles, drawn on the finished picture: the wires of the pakset lie up to 4 pixels apart in the eight directions, and a pole must touch its wire in each.
+    P = dict(at=metres of the foot from the front, L=metres of the vehicle, z=height of the foot, y=half the distance, n=length, col, sleeve=(from, colour) of the upper part)"""
+    st=STEP[c]; an=np.arctan2(-2*st[1],st[0]); u=length/P["L"]; ca,sa=-np.sin(an),np.cos(an); up=PPM*.75**.5; gx=ground[c][0]+(4-length/2)*st[0]-mid[0]; gy=ground[c][1]+(4-length/2)*st[1]-mid[1]
+    def px(m,y,z): a=(P["L"]/2-m)*u; return np.array((gx+a*st[0]+PPM*ca*y,gy+a*st[1]-PPM*.5*sa*y-up*z))                     # m from the front, y to the left, z up
+    wz=5.67; run=(P["n"]**2-(wz-P["z"])**2)**.5; kind,sl,W=WIRES[c]; T=[]
+    for s in (-1,1):
+        t=px(P["at"]+run,s*.30,wz); w=min(W,key=lambda w:abs((t[1]-sl*t[0] if kind=="c" else t[1] if kind=="y" else t[0])+(mid[1]-sl*mid[0] if kind=="c" else mid[1] if kind=="y" else mid[0])-w-.5)); T.append([s,t,w])
+    if T[0][2]==T[1][2]: T[0][2]=W[1-W.index(T[1][2])] if abs(T[0][2]-W[0])<9 else T[0][2]                                     # one wire for each pole
+    a0=Image.new("RGBA",(128*k*4,128*k*4),(0,0,0,0)); d=ImageDraw.Draw(a0); S=4*k
+    for s,t,w in T:
+        o=mid[1]-sl*mid[0] if kind=="c" else mid[1] if kind=="y" else mid[0]; e=(w+.5-o)-((t[1]-sl*t[0]) if kind=="c" else t[1] if kind=="y" else t[0])
+        t=t+(np.array((0,e)) if kind!="x" else np.array((e,0))); b=px(P["at"],s*P["y"],P["z"]); n=b+(t-b)*.16; q=b+(t-b)*P.get("sleeve",(2,))[0]
+        wd=(3.4,4.2)[k-1]; d.line([*(b*S),*(t*S)],fill=(*P["col"],255),width=int(wd)); d.line([*(b*S),*(n*S)],fill=(44,46,50,255),width=int(wd*1.5)); "sleeve" in P and d.line([*(q*S),*(t*S)],fill=(*P["sleeve"][1],255),width=int(wd*1.1)); d.ellipse([*(t*S-wd*.8),*(t*S+wd*.8)],fill=(30,31,33,255))
+    a=np.asarray(a0).astype(float).reshape(128*k,4,128*k,4,4); al=a[...,3].mean((1,3))/255; rgb=(a[...,:3]*a[...,3:]/255).mean((1,3))/np.maximum(al,1e-6)[...,None]; al=np.clip(al*1.25,0,1)
+    o=cell_.astype(float); ba=o[...,3]/255; oa=al+ba*(1-al); out=(rgb*al[...,None]+o[...,:3]*(ba*(1-al))[...,None])/np.maximum(oa,1e-6)[...,None]; w=al>.03; o[w]=np.dstack([out,oa*255])[w]; return o.clip(0,255).round().astype(np.uint8)
 
 def png16(f):
     """a 16 bit RGBA png as floats; Pillow reads only 8 bits of it, which is enough here"""
@@ -117,10 +137,23 @@ def build(name,liv,tmp):
     for r in has:
         for c in range(8):
             a=colour(d/"c"/f"c{r+1}_{c}.png"); m=png16(d/"m"/f"c{r+1}_{c}.png"); m[...,:3]*=m[...,3:4]
-            for k,s in zip((1,2),sheets): n=128*k; s[r*n:r*n+n,c*n:c*n+n]=cell(a,m,c,at[r],f["lamps"][r],thin,k,LANE if f.get("mode") in ("bus","trolleybus") else GROUND,middle(want[r],c))
+            road=f.get("mode") in ("bus","trolleybus"); P=f.get("poles"); P=next((q for q in P if q["row"]==r),None) if isinstance(P,list) else P
+            for k,s in zip((1,2),sheets):
+                n=128*k; o=cell(a,m,c,at[r],f["lamps"][r],thin,k,LANE if road else GROUND,middle(want[r],c)); s[r*n:r*n+n,c*n:c*n+n]=poles(o,c,at[r],k,{"col":(196,200,203),**P,"L":f["metres"][r]},LANE,middle(want[r],c)) if P and P["row"]==r else o
     for s in sheets: s[s[...,3]==0]=(*KEY,0)
     return [Image.fromarray(s,"RGBA") for s in sheets]
 
+@contextlib.contextmanager
+def slot(n=int(os.environ.get("SHEET_SLOTS","3"))):
+    """one of n places at the graphics card, shared by every run on this machine: more sheets at once come out damaged and take longer"""
+    d=Path(tempfile.gettempdir())/"sheet-slots"; d.mkdir(exist_ok=True); F=[open(d/str(i),"w") for i in range(n)]
+    try:
+        while True:
+            for f in F:
+                try: fcntl.flock(f,fcntl.LOCK_EX|fcntl.LOCK_NB); yield; return
+                except BlockingIOError: pass
+            time.sleep(.5)
+    finally: [f.close() for f in F]
 def main():
     ap=argparse.ArgumentParser(description=__doc__,formatter_class=argparse.RawDescriptionHelpFormatter); ap.add_argument("family",nargs="*",help="family or family/livery"); ap.add_argument("--preview"); ap.add_argument("--check"); ap.add_argument("--keep",help="folder for the big renders"); ap.add_argument("--jobs",type=int,default=2,help="liveries at a time; with more the graphics card returns damaged pictures more often (they are found and repeated)"); A=ap.parse_args()
     todo=[(n,l) for n,f in FAMILIES.items() for l in f["liveries"] if not A.family or {n,n.split("/")[1],f"{n}/{l}",f"{n.split('/')[1]}/{l}"}&set(A.family)]
@@ -134,7 +167,13 @@ def main():
             return print(d)
         with tempfile.TemporaryDirectory() as tmp:
             out=Path(A.preview)/n if A.preview else ROOT/f"vehicle-{FAMILIES[n].get('mode','rail')}"/n/"sprites"; out.mkdir(parents=True,exist_ok=True)
-            for im,x in zip(build(n,l,Path(A.keep)/n/l if A.keep else tmp),("","@2x")): im.save(out/f"{l}{x}.png")
+            with slot(): P=build(n,l,Path(A.keep)/n/l if A.keep else tmp)
+            for im,x in zip(P,("","@2x")): im.save(out/f"{l}{x}.png")
             print(out/f"{l}.png",flush=True)
-    with ThreadPoolExecutor(A.jobs) as ex: list(ex.map(one,todo))
+    bad=[]
+    def safe(t):                                                            # one broken family must not stop the others
+        try: one(t)
+        except (Exception,SystemExit) as e: bad.append("/".join(t)); print("FAILED","/".join(t),str(e)[-1500:],flush=True)
+    with ThreadPoolExecutor(A.jobs) as ex: list(ex.map(safe,todo))
+    if bad: sys.exit("failed: "+" ".join(bad))
 if __name__=="__main__": main()

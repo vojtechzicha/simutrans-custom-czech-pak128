@@ -1,11 +1,11 @@
 agency: MHDTrutnov
 type: "Crossway_LE_City_12M"
-# Sprites carry their own lane placement (body footprint on the median of
-# native pak128.cs 12 m buses), so no extra shift.
+# Sprite: 3D model tools/blendrender/regio.py, rendered by tools/blendrender/sheet.py in the scale of the trains.
 image_offset: [0, 0]
+centred: true
 # Windows light up at night only while passengers are aboard.
 windows_lit_when_loaded: true
-copyright: vojtechzicha
+copyright: vojtechzicha      # original art: a 3D model rendered by tools/blendrender
 
 display:
   agency_en: "MHD Trutnov"
@@ -13,13 +13,8 @@ display:
   family_en: "Iveco Crossway LE City 12M"
   family_cs: "Iveco Crossway LE City 12M"
 
-# Iveco Crossway LE City 12M, 3 doors. Trutnov MHD reserve: 1TI 2918 (2017, ex
-# MHD Přerov, in Trutnov since 3/2025), plain Arriva light blue without the
-# Trutnov graphics (photo 449877).
-# Sprite: original box-model render (vojtechzicha): CrosswayLECity12 of
-# tools/busrender/iredo_models.py in crossway_town.py's Arriva blue (Lubak91's
-# Přerov sheet until 2026-10-28).
-# Regenerate with tools/busrender/khk_town.py (family.yaml: --yaml).
+# Iveco Crossway LE City 12M, 3 doors. Trutnov MHD reserve: 1TI 2918 (2017, ex MHD Přerov, in
+# Trutnov since 3/2025), plain Arriva light blue without the Trutnov graphics (photo 449877).
 
 vehicles:
   - id: "Crossway_LE_City_12M"

@@ -1,11 +1,11 @@
 agency: MHDHavirov
 type: "Urbanway_12M_CNG"
-# Sprites carry their own lane placement (body footprint on the median of
-# native pak128.cs 12 m buses), so no extra shift.
+# Sprite: 3D model tools/blendrender/buses.py, rendered by tools/blendrender/sheet.py in the scale of the trains.
 image_offset: [0, 0]
+centred: true
 # Windows light up at night only while passengers are aboard.
 windows_lit_when_loaded: true
-copyright: vojtechzicha
+copyright: vojtechzicha      # original art: a 3D model rendered by tools/blendrender
 
 display:
   agency_en: "MHD Havířov"
@@ -13,16 +13,9 @@ display:
   family_en: "Iveco Urbanway 12M CNG"
   family_cs: "Iveco Urbanway 12M CNG"
 
-# Iveco Urbanway 12M CNG, doors 2-2-2. Havířov MHD: 18 cars, 40-1001 (2015, ex
-# Iveco demonstrator) to 40-1019 (2021), incl. four ex Karviná (40-1004 - 1007,
-# since 11/2023); repainted from 3ČSAD white-green into the blue city scheme
-# 12/2023 - 12/2025. The white city logo (three linked arches) and the yellow "město pro
-# život" script on the lower side, the logo first reading left to right on
+# Iveco Urbanway 12M CNG, doors 2-2-2. Havířov MHD: The white city logo (three linked arches) and
+# the yellow "město pro život" script on the lower side, the logo first reading left to right on
 # both sides.
-# Sprite: original box-model render (vojtechzicha): the dpmhk.py Urbanway body in
-# sor_town.py's havirov palette, with the CNG fairing (until 2026-10-28 the
-# Frýdek-Místek sheet repainted blue).
-# Regenerate with tools/busrender/odis_town.py (family.yaml: --yaml).
 
 vehicles:
   - id: "Urbanway_12M_CNG"

@@ -190,7 +190,43 @@ _N12={"praha/sor_ns_12":("pidsedocervena","pidcervenomodrobila"),"dpp/ens_12":("
       "mhd-frydek-mistek/sor_nsg_12":("frydekmistekpolep",),"mhd-havirov/sor_ns_12_electric":("zelenametaliza",),"mhd-havirov/sor_nsg_12":("havirovmodra",),"mhd-karvina/sor_ns_12":("karvinabilocerna",),"mhd-karvina/sor_ns_12_electric":("karvinabilocerna",),
       "mhd-kladno/sor_ns_12_electric":("kladnobilocervena",),"mhd-krnov/sor_ns_12":("krnovbila",),"mhd-trebic/sor_ns_12":("trebicbilocervena",),"mhd-trebic/sor_ns_12_electric":("trebicbilocervena",),"pmdp/sor_ns_12":("pmdpcervenocernobila",),
       "dpchj/sor_nsg_12":("dpchjbilomodra",),"dpkv/sor_nsg_12":("dpkvbilomodra",),"dpmj/sor_nsg_12":("jihlavakremovocervena",),"idsjmk/sor_nsg_12":("borszlutomodra",)}
-_N18={"praha/sor_ns_18":("pidsedocervena",),"dpp/sor_ns_18":("dppcervenobila",),"dp-most-litvinov/sor_ns_18":("mostzlutocervena",),"dpmhk/sor_ns_18":("dpmhkcervenozlutobila",),"dpmul/sor_ns_18":("dpmulbilocervena",),"pmdp/sor_ns_18":("pmdpcervenocernobila",),
+_N18={"duk/sor_ns_18":("dukzelena",),"praha/sor_ns_18":("pidsedocervena",),"dpp/sor_ns_18":("dppcervenobila",),"dp-most-litvinov/sor_ns_18":("mostzlutocervena",),"dpmhk/sor_ns_18":("dpmhkcervenozlutobila",),"dpmul/sor_ns_18":("dpmulbilocervena",),"pmdp/sor_ns_18":("pmdpcervenocernobila",),
       "mhd-kladno/sor_ns_18_electric":("kladnobilocervena",),"dpchj/sor_nsg_18":("dpchjbilomodra",),"dplj/sor_nsg_18":("dpmljzelenobila",),"mhd-havirov/sor_nsg_18":("havirovmodra",)}
 for _p,_l in _N12.items(): _bus(_p,"sor_ns.py",(12.0,),("both",),none(*_l))
 for _p,_l in _N18.items(): _bus(_p,"sor_ns.py",(11.10,7.65),("head","tail"),none(*_l),True)
+# the trolleybuses on the same body; poles = where they stand (row, metres from the front), the height of their foot, half their distance, their length
+def _tb(path,script,metres,lamps,liveries,at,z=3.42,row=0,y=.28,n=6.2): _bus(path,script,metres,lamps,liveries,len(metres)>1,"trolleybus"); FAMILIES[path]["poles"]=dict(row=row,at=at,z=z,y=y,n=n)
+_V="dpmhkcervenozlutobilasvisla"
+for _p,_l in {"dpmb/32tr":"dpmbbilocervena","dpmhk/32tr":_V,"dpmj/32tr":"jihlavakremovocervena","dpmj/32tr_battery":"jihlavakremovocervena","dpmp/32tr":"dpmpbilocervena","dszo/32tr":"dszozlutomodra","mdpo/32tr":"mdpobilocervena","mdt/32tr":"mdtzlutomodra"}.items(): _tb(_p,"sor_ns.py",(12.0,),("both",),none(_l),5.3)
+for _p,_l in {"dpmb/tns_12":"dpmbbilocervena","dpp/tns_12":"pidsedocervena","dpmj/tns_12_battery":"jihlavakremovocervena"}.items(): _tb(_p,"sor_ns.py",(12.0,),("both",),none(_l),6.2)
+for _p,_l in {"dpmcb/33tr":"dpmcbcervena","dpmhk/33tr":_V,"dszo/33tr":"dszozlutomodra","mdt/33tr":"mdtzlutomodra","dpp/tns_18":"pidsedocervena"}.items(): _tb(_p,"sor_ns.py",(11.10,7.65),("head","tail"),none(_l),9.7)
+# every other city body: buses.py with bus_data.py
+from bus_data import USE as _USE,EXTRA as _EX,VAR as _VAR, PAL as _PAL
+_POLECOL={"ochre":dict(col=(206,160,40)),"26tr":dict(col=(160,165,169),sleeve=(.86,(226,186,24))),"27tr":dict(col=(214,216,216),sleeve=(.45,(138,142,146))),"trollino":dict(col=(226,186,24)),"yellow":dict(col=(226,186,24)),"dpmb27":dict(col=(160,165,169)),"dpmp28":dict(col=(226,186,24))}      # POLECOL: the trolley poles of the Solaris, off photographs
+def _city():
+    from pathlib import Path
+    R=Path(__file__).resolve().parents[2]; F={}
+    for k,(t,v,_) in _USE.items(): F.setdefault(k.rsplit("/",1)[0],[v,[]])[1].append(k.rsplit("/",1)[1])
+    for k,(t,v,_) in _EX.items():
+        if k.count("/")==2: F.setdefault(k.rsplit("/",1)[0],[v,[]])[1].append(k.rsplit("/",1)[1])
+        else: F[k]=[v,[x.stem for x in sorted((R/f"vehicle-{'trolleybus' if (R/'vehicle-trolleybus'/k).is_dir() else 'bus'}"/k/"sprites").glob("*.png")) if "@" not in x.name]]
+    for k,(v,l) in F.items():
+        mode="trolleybus" if (R/"vehicle-trolleybus"/k).is_dir() else "bus"; vs=v if len(set(v))>1 else v[:1]; M=[]; lm=[]; po=[]
+        for n in vs:
+            V=_VAR[n]; c=(0,*V["J"],V["B"]); a=len(M); M+=[round(q-p,3) for p,q in zip(c,c[1:])]; lm+=["both"] if len(c)==2 else ["head"]+["both"]*(len(c)-3)+["tail"]
+            if "poles" in V: r=max(i for i,q in enumerate(c[:-1]) if q<=V["poles"]); po.append(dict(row=a+r,at=V["poles"]-c[r],z=V.get("pz",3.35),y=.28,n=6.2))
+        _bus(k,"buses.py",M,lm,none(*l),any(_VAR[n]["J"] for n in vs),mode)
+        pc=_PAL.get((_USE.get(f"{k}/{l[0]}") or (0,0,None))[2],{}).get("polecol") or next((c for n,c in (("dpo/26tr","26tr"),("dpo/27tr","27tr"),("dpo/solaristrollino","trollino"),("dpo/21tr","ochre")) if k.startswith(n)),None); [q.update(_POLECOL[pc]) for q in po if pc]
+        if po: FAMILIES[k]["poles"]=po if len(po)>1 else po[0]
+        if len(vs)>1 and _VAR[vs[0]]["J"]: FAMILIES[k]["unit"]=len(_VAR[vs[0]]["J"])+1
+_city()
+from reg_data import REG_USE as _RA
+from reg_hand import REG_HAND as _RB
+_RU={**_RA,**_RB}
+def _regional():
+    """the regional buses of reg_data.py: one vehicle a family"""
+    from pathlib import Path
+    R=Path(__file__).resolve().parents[2]; F={}
+    for k,v in _RU.items(): F.setdefault(k.rsplit("/",1)[0],[v,[]])[1].append(k.rsplit("/",1)[1])
+    for k,(v,l) in F.items(): _bus(k,"regio.py",[q[1] for q in v],["both"]*len(v),none(*l),False,"trolleybus" if (R/"vehicle-trolleybus"/k).is_dir() else "bus")
+_regional()

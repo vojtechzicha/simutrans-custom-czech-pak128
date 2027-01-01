@@ -1,11 +1,11 @@
 agency: DPKarlovyVary
 type: "Crossway_LE_City_12M_NP"
-# Sprites carry their own lane placement (body footprint on the median of
-# native pak128.cs 12 m buses), so no extra shift.
+# Sprite: 3D model tools/blendrender/regio.py, rendered by tools/blendrender/sheet.py in the scale of the trains.
 image_offset: [0, 0]
+centred: true
 # Windows light up at night only while passengers are aboard.
 windows_lit_when_loaded: true
-copyright: vojtechzicha
+copyright: vojtechzicha      # original art: a 3D model rendered by tools/blendrender
 
 display:
   agency_en: "DPKV"
@@ -14,9 +14,8 @@ display:
   family_cs: "Iveco Crossway LE CITY 12M NP"
 
 # Iveco Crossway LE CITY 12M NP (CNG; engine_type diesel, no smoke), doors 2-2-0: nine buses of
-# Dopravní podnik Karlovy Vary (450-454, 456-459, built 2019 and 2020), lines 1, 6 and 19.
-# Sprite: original box-model render (vojtechzicha), body OCrosswayLECity of tools/busrender/odis.py
-# painted by tools/busrender/crossway_town.py. Figures as vehicle-bus/pid/crossway_le_city_12m_np.
+# Dopravní podnik Karlovy Vary (450-454, 456-459, built 2019 and 2020), lines 1, 6 and 19. Figures
+# as vehicle-bus/pid/crossway_le_city_12m_np.
 
 vehicles:
   - id: "Crossway_LE_City_12M_NP"

@@ -1,6 +1,8 @@
 agency: MHDTabor
 type: "Urbino_12_electric"
-copyright: vojtechzicha
+# Sprite: 3D model tools/blendrender/buses.py, rendered by tools/blendrender/sheet.py in the scale of the trains.
+copyright: vojtechzicha      # original art: a 3D model rendered by tools/blendrender
+centred: true
 
 image_offset: [0, 0]            # sprites carry their own tile placement
 windows_lit_when_loaded: true   # empty image = unlit glass, loaded image = lit glass
@@ -11,12 +13,8 @@ display:
   family_en: "Solaris Urbino 12 electric"
   family_cs: "Solaris Urbino 12 electric"
 
-# Solaris Urbino 12 electric (4th generation, doors 2-2-2), 10 units on Tábor
-# MHD (E30-E37 2024-25, E50-E51 2025), depot charging (no pantograph).
-# Sprite: original box-model render (vojtechzicha): the dpo_solaris.py Urbino
-# 12 IV electric body in the tabor_sol_e palette painted by
-# tools/busrender/solaris_town.py (until 2026-10-28 the hand-drawn upstream
-# sheet). Regenerate with tools/busrender/solaris_town.py.
+# Solaris Urbino 12 electric (4th generation, doors 2-2-2), 10 units on Tábor MHD (E30-E37 2024-25,
+# E50-E51 2025), depot charging (no pantograph).
 
 vehicles:
   - id: "Urbino_12_electric"

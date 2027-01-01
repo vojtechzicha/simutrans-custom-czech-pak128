@@ -1,6 +1,8 @@
 agency: DPOlomouc
 type: "Urbino_18_IV"
-copyright: vojtechzicha
+# Sprite: 3D model tools/blendrender/buses.py, rendered by tools/blendrender/sheet.py in the scale of the trains.
+copyright: vojtechzicha      # original art: a 3D model rendered by tools/blendrender
+centred: true
 
 image_offset: [0, 0]            # sprites carry their own tile placement
 windows_lit_when_loaded: true   # empty image = unlit glass, loaded image = lit glass
@@ -11,11 +13,7 @@ display:
   family_en: "Solaris Urbino 18 IV"
   family_cs: "Solaris Urbino 18 IV"
 
-# Solaris Urbino 18 IV, DPMO 416-428 (2016-2022, 424-428 facelift). Sprite:
-# original box-model render (vojtechzicha): the dpo_solaris.py Urbino 18 IV
-# body (sections 8 + 6) in the DPMO palette painted by
-# tools/busrender/solaris_town.py (until 2026-10-28 the hand-drawn upstream
-# sheet). Regenerate with tools/busrender/solaris_town.py.
+# Solaris Urbino 18 IV, DPMO 416-428 (2016-2022, 424-428 facelift).
 
 vehicles:
   - id: "Urbino_18_IV-A"
@@ -40,7 +38,7 @@ vehicles:
       retire_month: 1
       waytype: road
       freight: Passagiere
-      length: 8
+      length: 7
 
   - id: "Urbino_18_IV-B"
     display_id: "Urbino 18 IV"
@@ -64,7 +62,7 @@ vehicles:
       retire_month: 1
       waytype: road
       freight: Passagiere
-      length: 6
+      length: 5
       engine_type: diesel
       power: 240
       gear: 61

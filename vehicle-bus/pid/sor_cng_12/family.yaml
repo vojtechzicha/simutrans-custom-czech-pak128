@@ -1,11 +1,11 @@
 agency: PID
 type: "SOR_CNG_12"
-# Sprites carry their own lane placement (body footprint on the median of
-# native pak128.cs 12 m buses), so no extra shift.
+# Sprite: 3D model tools/blendrender/regio.py, rendered by tools/blendrender/sheet.py in the scale of the trains.
 image_offset: [0, 0]
+centred: true
 # Windows light up at night only while passengers are aboard.
 windows_lit_when_loaded: true
-copyright: vojtechzicha
+copyright: vojtechzicha      # original art: a 3D model rendered by tools/blendrender
 
 display:
   agency_en: "PID"
@@ -13,12 +13,8 @@ display:
   family_en: "SOR CNG 12"
   family_cs: "SOR CNG 12"
 
-# SOR CNG 12 (CNG; engine_type diesel, no smoke), the tank fairing over the
-# front half: 20 buses (OAD Kolín, 2020) in PID 2021 grey-red (pidsedocervena).
-# Sprite: original box-model render (vojtechzicha): SorCNG of iredo_models.py
-# (with the roof of odis.OSorCNG12) painted in the PID liveries of
-# tools/busrender/pid.py.
-# Regenerate with tools/busrender/pid.py (family.yaml: --yaml).
+# SOR CNG 12 (CNG; engine_type diesel, no smoke), the tank fairing over the front half: 20 buses
+# (OAD Kolín, 2020) in PID 2021 grey-red (pidsedocervena).
 
 vehicles:
   - id: "SOR_CNG_12"

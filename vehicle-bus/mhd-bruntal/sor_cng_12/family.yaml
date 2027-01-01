@@ -1,11 +1,11 @@
 agency: MHDBruntal
 type: "SOR_CNG_12"
-# Sprites carry their own lane placement (body footprint on the median of
-# native pak128.cs 12 m buses), so no extra shift.
+# Sprite: 3D model tools/blendrender/regio.py, rendered by tools/blendrender/sheet.py in the scale of the trains.
 image_offset: [0, 0]
+centred: true
 # Windows light up at night only while passengers are aboard.
 windows_lit_when_loaded: true
-copyright: vojtechzicha
+copyright: vojtechzicha      # original art: a 3D model rendered by tools/blendrender
 
 display:
   agency_en: "MHD Bruntál"
@@ -13,14 +13,10 @@ display:
   family_en: "SOR CNG 12"
   family_cs: "SOR CNG 12"
 
-# SOR CNG 12 (2015, ex ČSAD Karviná). Bruntál MHD (Transdev Morava, lines 851,
-# 852): 83-1052 (9T6 8123), since 2/2021: white, the BRUNTÁL logo behind the
-# front axle, the kraj ring over the rear axle in greens, white LED displays
-# (photos vhdfoto, seznam-autobusu). Weekend and stand-in buses are Transdev
-# Morava regional SOR CN in the regional scheme: not drawn here.
-# Sprite: original box-model render (vojtechzicha): SorCNG of
-# tools/busrender/iredo_models.py with the livery of odis_town.py.
-# Regenerate with tools/busrender/odis_town.py (family.yaml: --yaml).
+# SOR CNG 12 (2015, ex ČSAD Karviná). Bruntál MHD (Transdev Morava, lines 851, 852): 83-1052 (9T6
+# 8123), since 2/2021: white, the BRUNTÁL logo behind the front axle, the kraj ring over the rear
+# axle in greens, white LED displays (photos vhdfoto, seznam-autobusu). Weekend and stand-in buses
+# are Transdev Morava regional SOR CN in the regional scheme: not drawn here.
 
 vehicles:
   - id: "SOR_CNG_12"

@@ -1,30 +1,25 @@
 agency: DPPraha
 type: "SOR_BN_8_5"
+# Sprite: 3D model tools/blendrender/regio.py, rendered by tools/blendrender/sheet.py in the scale of the trains.
 image_offset: [0, 0]         # buses: sprites carry their own lane placement
+centred: true
 # Windows light up at night only while passengers are aboard.
 windows_lit_when_loaded: true
-copyright: vojtechzicha
+copyright: vojtechzicha      # original art: a 3D model rendered by tools/blendrender
 display:
   agency_en: "DPP"
   agency_cs: "DPP"
   family_en: "SOR BN 8.5"
   family_cs: "SOR BN 8,5"
 
-# SOR BN 8,5, low-entry midibus: 8.5 x 2.525 x 2.9 m, doors 1-2-0, about 21
-# seats / 60 total, Iveco Tector 5 137 kW; built from 2010. It is the BN 9,5
-# with about 1.2 m less wheelbase: one window bay between the front axle and the
-# centre door instead of two (photos), the rear with the raised floor, engine
-# grille and overhang unchanged.
-# DPP 2071 (ex-2022), a 2013 SOR demonstrator, with DPP since 2016 (garage
-# Řepy); a one-off, not seen on city lines in the Sep 2026 survey.
-# Livery: DPP classic city scheme: white roof and cant rail, black glazing
-# band, white band, red lower body from the wheel-arch tops, black upper front
-# mask with the DPP logo over a red bumper (Wikimedia Commons photos "Zličín,
-# SOR BN 8,5 DPP" and "V Šáreckém údolí, autobus SOR BN 8,5").
-# Sprite: original box-model render (vojtechzicha) on the common SOR base (the
-# owner's pick of 2026-10-24): SorBN85 (doors 1-2-0) in the DPP city scheme of
-# tools/busrender/iredo_models.py; length 6; regenerate with
-# tools/busrender/sor_city.py.
+# SOR BN 8,5, low-entry midibus: 8.5 x 2.525 x 2.9 m, doors 1-2-0, about 21 seats / 60 total, Iveco
+# Tector 5 137 kW; built from 2010. It is the BN 9,5 with about 1.2 m less wheelbase: one window bay
+# between the front axle and the centre door instead of two (photos), the rear with the raised
+# floor, engine grille and overhang unchanged. DPP 2071 (ex-2022), a 2013 SOR demonstrator, with DPP
+# since 2016 (garage Řepy); a one-off, not seen on city lines in the Sep 2026 survey. Livery: DPP
+# classic city scheme: white roof and cant rail, black glazing band, white band, red lower body from
+# the wheel-arch tops, black upper front mask with the DPP logo over a red bumper (Wikimedia Commons
+# photos "Zličín, SOR BN 8,5 DPP" and "V Šáreckém údolí, autobus SOR BN 8,5").
 
 vehicles:
   - id: "SOR_BN_8_5"

@@ -1,24 +1,20 @@
 agency: DPPardubice
 type: "BN_9.5"
-# Sprites are placed in the tile to the native pak128.cs lane position (body
-# footprint matched to the median of native 12 m buses), so no extra shift.
+# Sprite: 3D model tools/blendrender/regio.py, rendered by tools/blendrender/sheet.py in the scale of the trains.
 image_offset: [0, 0]
+centred: true
 # Windows light up at night only while passengers are aboard.
 windows_lit_when_loaded: true
-copyright: vojtechzicha
+copyright: vojtechzicha      # original art: a 3D model rendered by tools/blendrender
 display:
   agency_en: "DPMP"
   agency_cs: "DPMP"
   family_en: "SOR BN 9.5"
   family_cs: "SOR BN 9,5"
 
-# SOR BN 9,5, 9.6 m midibus. DPMP bought two 2013-built cars (21, 22) from
-# SOR in 2023 for the bridge-replacement routes. White body with red roof
-# air-conditioning units. 23-28 seated / 48 standing, Iveco Tector 185 kW.
-# Sprite: original box-model render (vojtechzicha) on the common SOR base (the
-# owner's pick of 2026-10-24): SorBN95 (doors 1-2-0) in white with the two red
-# roof A/C units of tools/busrender/iredo_models.py; length 7; regenerate with
-# tools/busrender/sor_city.py.
+# SOR BN 9,5, 9.6 m midibus. DPMP bought two 2013-built cars (21, 22) from SOR in 2023 for the
+# bridge-replacement routes. White body with red roof air-conditioning units. 23-28 seated / 48
+# standing, Iveco Tector 185 kW.
 
 vehicles:
   - id: "BN_9.5"
@@ -41,7 +37,7 @@ vehicles:
       retire_month: 12
       waytype: road
       freight: Passagiere
-      length: 7
+      length: 6
       engine_type: diesel
       power: 185
       gear: 53

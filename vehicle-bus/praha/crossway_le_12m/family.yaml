@@ -1,27 +1,24 @@
 agency: Praha
 type: "Crossway_LE_12M"
+# Sprite: 3D model tools/blendrender/regio.py, rendered by tools/blendrender/sheet.py in the scale of the trains.
 image_offset: [0, 0]         # buses: sprites carry their own lane placement
+centred: true
 # Windows light up at night only while passengers are aboard.
 windows_lit_when_loaded: true
-copyright: vojtechzicha
+copyright: vojtechzicha      # original art: a 3D model rendered by tools/blendrender
 display:
   agency_en: "Praha"
   agency_cs: "Praha"
   family_en: "Irisbus Crossway LE 12M"
   family_cs: "Irisbus Crossway LE 12M"
 
-# Irisbus Crossway LE 12M, 12.0 x 2.55 x 3.1 m, 2 double doors (front, centre),
-# about 95 places, Iveco Cursor 8 243 kW; Crossway LE built from 2007.
-# On Prague city lines (21-29 Sep 2026): Stenbus 1748 (2012) on lines 221 / 240.
-# Livery: the city red-white look of the DPP Crossways (photo of 1748,
-# seznam-autobusu 440456): white roof and body, black window band, white band
-# under the windows down to the wheel-arch tops, red lower body; white front
-# panel under the windscreen, red lower front and bumper. Unlike the DPP
-# Crossways, 1748 has no red sill stripe under the windows / windscreen.
-# Sprite: original box-model render (vojtechzicha): the iredo_models.py
-# Irisbus Crossway LE 12M body painted by tools/busrender/crossway_town.py
-# (until 2026-10-28 the hand-drawn upstream sheet). Regenerate with
-# tools/busrender/crossway_town.py.
+# Irisbus Crossway LE 12M, 12.0 x 2.55 x 3.1 m, 2 double doors (front, centre), about 95 places,
+# Iveco Cursor 8 243 kW; Crossway LE built from 2007. On Prague city lines (21-29 Sep 2026): Stenbus
+# 1748 (2012) on lines 221 / 240. Livery: the city red-white look of the DPP Crossways (photo of
+# 1748, seznam-autobusu 440456): white roof and body, black window band, white band under the
+# windows down to the wheel-arch tops, red lower body; white front panel under the windscreen, red
+# lower front and bumper. Unlike the DPP Crossways, 1748 has no red sill stripe under the windows /
+# windscreen.
 
 vehicles:
   - id: "Crossway_LE_12M"

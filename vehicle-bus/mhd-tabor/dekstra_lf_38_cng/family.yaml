@@ -1,9 +1,9 @@
 agency: MHDTabor
 type: "Dekstra_LF_38_CNG"
-copyright: VTPsim
+# Sprite: 3D model tools/blendrender/regio.py, rendered by tools/blendrender/sheet.py in the scale of the trains.
+copyright: vojtechzicha      # original art: a 3D model rendered by tools/blendrender
+centred: true
 
-# Sprites carry their own tile placement (body footprint matched to the native
-# pak128.cs 12 m bus median), so no extra shift.
 image_offset: [0, 0]
 # Windows light up at night only while passengers are aboard.
 windows_lit_when_loaded: true
@@ -14,11 +14,9 @@ display:
   family_en: "Dekstra LF 38 CNG"
   family_cs: "Dekstra LF 38 CNG"
 
-# Dekstra LF 38 CNG (Iveco Daily 70C chassis), 7.7-7.9 m low-floor midibus,
-# 2 units on Tábor MHD (COMETT PLUS): #32 (in service 1/2019) and #85 (12/2019).
-# Doors 2-2, 12-14 seats + 24-26 standing (40), Iveco F1C CNG 100 kW.
-# COMETT white. Sprite: the VTPsim Dekstra LE 37 art (DPO), shortened to the
-# real length, front door moved behind the front axle, repainted.
+# Dekstra LF 38 CNG (Iveco Daily 70C chassis), 7.7-7.9 m low-floor midibus, 2 units on Tábor MHD
+# (COMETT PLUS): #32 (in service 1/2019) and #85 (12/2019). Doors 2-2, 12-14 seats + 24-26 standing
+# (40), Iveco F1C CNG 100 kW. COMETT white.
 
 vehicles:
   - id: "Dekstra_LF_38_CNG"

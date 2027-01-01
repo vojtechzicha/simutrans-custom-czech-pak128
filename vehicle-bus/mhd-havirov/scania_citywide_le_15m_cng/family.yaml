@@ -1,11 +1,11 @@
 agency: MHDHavirov
 type: "Citywide_LE_15M_CNG"
-# Sprites carry their own lane placement (body footprint on the median of
-# native pak128.cs 12 m buses), so no extra shift.
+# Sprite: 3D model tools/blendrender/regio.py, rendered by tools/blendrender/sheet.py in the scale of the trains.
 image_offset: [0, 0]
+centred: true
 # Windows light up at night only while passengers are aboard.
 windows_lit_when_loaded: true
-copyright: VTPsim
+copyright: vojtechzicha      # original art: a 3D model rendered by tools/blendrender
 
 display:
   agency_en: "MHD Havířov"
@@ -13,13 +13,8 @@ display:
   family_en: "Scania Citywide LE 15M CNG"
   family_cs: "Scania Citywide LE 15M CNG"
 
-# Scania Citywide LE 15M CNG, three axles, doors 1-2-1. Havířov MHD: 40-0001
-# (2017) and 40-0002 (2019), blue since 11/2023. Length 10: the body is
-# drawn 15 m long like the native Citywide 15.
-# Sprite: VTPsim's ODIS Citywide LE 15M (CZ-vehicle-bus.pak, frozen in
-# tools/busrender/src/odis/) ported by odis_town.port_native (lit glass,
-# lane) and repainted blue, CNG fairing added.
-# Regenerate with tools/busrender/odis_town.py (family.yaml: --yaml).
+# Scania Citywide LE 15M CNG, three axles, doors 1-2-1. Havířov MHD: 40-0001 (2017) and 40-0002
+# (2019), blue since 11/2023. Length 10: the body is drawn 15 m long like the native Citywide 15.
 
 vehicles:
   - id: "Citywide_LE_15M_CNG"

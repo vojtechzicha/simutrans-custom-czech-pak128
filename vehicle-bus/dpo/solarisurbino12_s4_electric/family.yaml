@@ -1,14 +1,13 @@
 agency: DPOstrava
 type: "SolarisUrbino12_s4_electric"
-# Sprites are rendered on the native lane footprint (tools/busrender/
-# dpo_solaris.py), so no extra shift.
+# Sprite: 3D model tools/blendrender/buses.py, rendered by tools/blendrender/sheet.py in the scale of the trains.
 image_offset: [0, 0]
+centred: true
 # Windows light up at night only while passengers are aboard.
 windows_lit_when_loaded: true
-copyright: vojtechzicha
-# Art: rendered by tools/busrender/dpo_solaris.py (2026-10-20), replacing
-# TommPa9's sheets: Urbino IV 12 m electric: the battery fairing with the
-# OppCharge contact rails over the front axle, no engine tower.
+copyright: vojtechzicha      # original art: a 3D model rendered by tools/blendrender
+# Urbino IV 12 m electric: the battery fairing with the OppCharge contact rails over the front axle,
+# no engine tower.
 
 display:
   agency_en: "DPO"
@@ -16,19 +15,16 @@ display:
   family_en: "Solaris Urbino 12 IV"
   family_cs: "Solaris Urbino 12 IV"
 
-# Solaris Urbino 12 IV electric, DPO 5008-5031: 24
-# cars, built 2022, in service 3/2022-12/2022, all running in 2026 (20 at
-# Hranečník, 4 at Poruba). 12 m, doors 2-2-2, 28 seats + 57 standing = 85,
-# ZF CeTrax traction motor 300 kW (seznam-autobusu.cz: Medcom electrics),
-# Solaris High Power batteries over 90 kWh, charged by plug in the depot or by
-# an OppCharge inverted pantograph (Hranečník, Valchařská, Svinov). DPO blue
-# with the white stripe, like the diesel Urbino 12 IV. Up to 70 more are on
-# order for 2027-2028 (same type, larger batteries); not separate here.
-# Until now the e-buses were only covered by the diesel Urbino 12 IV object;
-# this is a new object, the diesel family is unchanged.
-# Economy relative to the diesel Urbino 12 IV (cost 912 498, runningcost 31):
-# dearer to buy, cheaper to run, like the other VZ e-buses (Tábor Urbino 12
-# electric 1 000 000 / 20, DPO 36Tr partial trolleybus 1 075 000 / 19).
+# Solaris Urbino 12 IV electric, DPO 5008-5031: 24 cars, built 2022, in service 3/2022-12/2022, all
+# running in 2026 (20 at Hranečník, 4 at Poruba). 12 m, doors 2-2-2, 28 seats + 57 standing = 85, ZF
+# CeTrax traction motor 300 kW (seznam-autobusu.cz: Medcom electrics), Solaris High Power batteries
+# over 90 kWh, charged by plug in the depot or by an OppCharge inverted pantograph (Hranečník,
+# Valchařská, Svinov). DPO blue with the white stripe, like the diesel Urbino 12 IV. Up to 70 more
+# are on order for 2027-2028 (same type, larger batteries); not separate here. Until now the e-buses
+# were only covered by the diesel Urbino 12 IV object; this is a new object, the diesel family is
+# unchanged. Economy relative to the diesel Urbino 12 IV (cost 912 498, runningcost 31): dearer to
+# buy, cheaper to run, like the other VZ e-buses (Tábor Urbino 12 electric 1 000 000 / 20, DPO 36Tr
+# partial trolleybus 1 075 000 / 19).
 
 vehicles:
   - id: "SolarisUrbino12_s4_electric"

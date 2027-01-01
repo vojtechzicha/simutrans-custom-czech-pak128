@@ -1,11 +1,11 @@
 agency: DPPraha
 type: "SOR_NB_12"
-# Sprites carry their own lane placement (body footprint on the median of
-# native pak128.cs 12 m buses), so no extra shift.
+# Sprite: 3D model tools/blendrender/buses.py, rendered by tools/blendrender/sheet.py in the scale of the trains.
 image_offset: [0, 0]
+centred: true
 # Windows light up at night only while passengers are aboard.
 windows_lit_when_loaded: true
-copyright: vojtechzicha
+copyright: vojtechzicha      # original art: a 3D model rendered by tools/blendrender
 
 display:
   agency_en: "DPP"
@@ -13,29 +13,22 @@ display:
   family_en: "SOR NB 12 City"
   family_cs: "SOR NB 12 City"
 
-# SOR NB 12 City, DPP Prague's standard 12 m bus: 393 in service (Sep 2026)
-# out of about 540 delivered 2009-2021 (3641-3686 of 2011, 3687-3688, 3689-3758
-# of 2015-16, 3801-4100 of 2018-21; the 2009-10 cars are gone). First in
-# service 12 Aug 2009. 12.18 x 2.55 x 3.11 m, 10.6 t, 4 double doors, capacity
-# 88 (dpp.cz), Iveco Tector 210 kW (194 kW on the 2011 batch), 80 km/h.
-# Livery: DPP classic city scheme (B): white body and roof, continuous black
-# window band, narrow white band under the windows, red lower body from the
-# wheel-arch tops down, black upper front mask with white headlight corners and
-# a red bumper; amber LED front / side / rear displays.
-# Second livery: old PID regional scheme (C), still worn by 3687-3688 (2013):
-# ultramarine roof and roof edge, black window band, white band, red lower
-# half (as the SOR BN 12); successor of the upstream CZR-Praha-SOR_NB_12_PR.
-# Third livery: PID scheme A (grey), so far only on 3694 (2015; photo on
-# line 149, Sep 2026): grey body and roof, black window band, black
-# windscreen and mask, red blocks between doors 1 and 2 (over the front axle)
-# and between doors 3 and 4 (over the rear axle), continued above the windows
-# and across the roof, red lower front on the vehicle's left, central red
-# stripe on the rear; light-grey roof A/C unit behind the front roof edge.
-# Every livery has the roof A/C unit just behind the front roof edge (white on
-# the city cars as on 4072, roof blue on 3687 / 3688, light grey on 3694).
-# Sprite: original box-model render (vojtechzicha): the dpmhk.py SOR NB 12 body
-# on the common SOR base, painted by tools/busrender/praha.py PVeh. Regenerate
-# with tools/busrender/praha.py.
+# SOR NB 12 City, DPP Prague's standard 12 m bus: 393 in service (Sep 2026) out of about 540
+# delivered 2009-2021 (3641-3686 of 2011, 3687-3688, 3689-3758 of 2015-16, 3801-4100 of 2018-21; the
+# 2009-10 cars are gone). First in service 12 Aug 2009. 12.18 x 2.55 x 3.11 m, 10.6 t, 4 double
+# doors, capacity 88 (dpp.cz), Iveco Tector 210 kW (194 kW on the 2011 batch), 80 km/h. Livery: DPP
+# classic city scheme (B): white body and roof, continuous black window band, narrow white band
+# under the windows, red lower body from the wheel-arch tops down, black upper front mask with white
+# headlight corners and a red bumper; amber LED front / side / rear displays. Second livery: old PID
+# regional scheme (C), still worn by 3687-3688 (2013): ultramarine roof and roof edge, black window
+# band, white band, red lower half (as the SOR BN 12); successor of the upstream CZR-Praha-
+# SOR_NB_12_PR. Third livery: PID scheme A (grey), so far only on 3694 (2015; photo on line 149, Sep
+# 2026): grey body and roof, black window band, black windscreen and mask, red blocks between doors
+# 1 and 2 (over the front axle) and between doors 3 and 4 (over the rear axle), continued above the
+# windows and across the roof, red lower front on the vehicle's left, central red stripe on the
+# rear; light-grey roof A/C unit behind the front roof edge. Every livery has the roof A/C unit just
+# behind the front roof edge (white on the city cars as on 4072, roof blue on 3687 / 3688, light
+# grey on 3694).
 
 vehicles:
   - id: "NB_12"

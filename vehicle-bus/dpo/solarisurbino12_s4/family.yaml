@@ -1,15 +1,13 @@
 agency: DPOstrava
 type: "SolarisUrbino12_s4"
-# Sprites are rendered on the native lane footprint (tools/busrender/
-# dpo_solaris.py), so no extra shift.
+# Sprite: 3D model tools/blendrender/buses.py, rendered by tools/blendrender/sheet.py in the scale of the trains.
 image_offset: [0, 0]
+centred: true
 # Windows light up at night only while passengers are aboard.
 windows_lit_when_loaded: true
-copyright: vojtechzicha
-# Art: rendered by tools/busrender/dpo_solaris.py (2026-10-20), replacing
-# TommPa9's sheets: Urbino IV 12 m CNG (7211-7275): raked black front cap,
-# black frieze with the turquoise coming down under the long gas fairing,
-# saloon AC behind it, engine tower at the rear left.
+copyright: vojtechzicha      # original art: a 3D model rendered by tools/blendrender
+# Urbino IV 12 m CNG (7211-7275): raked black front cap, black frieze with the turquoise coming down
+# under the long gas fairing, saloon AC behind it, engine tower at the rear left.
 
 display:
   agency_en: "DPO"
@@ -17,9 +15,8 @@ display:
   family_en: "Solaris Urbino 12 IV"
   family_cs: "Solaris Urbino 12 IV"
 
-# Auto-extracted from CZ-vehicle-bus.pak via tools/pak_extract.py families.
-# Numeric fields come from the upstream VHCL payload; service dates were
-# checked against the 2025–2026 DPO roster.
+# Auto-extracted from CZ-vehicle-bus.pak via tools/pak_extract.py families. Numeric fields come from
+# the upstream VHCL payload; service dates were checked against the 2025–2026 DPO roster.
 
 vehicles:
   - id: "SolarisUrbino12_s4"

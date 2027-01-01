@@ -1,11 +1,11 @@
 agency: DPHradecKralove
 type: "33Tr"
-# Sprites carry their own lane placement (bodies drawn on the median footprint
-# of native pak128.cs buses, same as the ENS 12 / TNS 12 renders), so no shift.
+# Sprite: 3D model tools/blendrender/sor_ns.py, rendered by tools/blendrender/sheet.py in the scale of the trains.
 image_offset: [0, 0]
+centred: true
 # Windows light up at night only while passengers are aboard.
 windows_lit_when_loaded: true
-copyright: vojtechzicha
+copyright: vojtechzicha      # original art: a 3D model rendered by tools/blendrender
 
 display:
   agency_en: "DPMHK"
@@ -13,20 +13,15 @@ display:
   family_en: "Škoda 33Tr SOR"
   family_cs: "Škoda 33Tr SOR"
 
-# Škoda 33Tr SOR, 18.75 m articulated partial trolleybus on the SOR NS 18
-# body: DPMHK 51-54, delivered 9/2026, in passenger service from October 2026.
-# Traction battery for ~10 km off the wire, 65 km/h, drive on the rear axle
-# (pusher; 240 kW), 4 double doors (front, middle of the front section, behind
-# the joint, behind the rear axle), ~44 seated + ~86 standing (type data).
-# Livery: the new 2026 DPMHK design: black front mask and roof cap, red chin
-# with the crowned G, red outline strips up the A-pillars; front section red
-# (roof fairing and lower body) under the black window band, a vertical yellow
-# stripe just ahead of the middle-axle arch (press photos of 51 and 54), white
-# behind it and on the whole rear section; a big white G under a yellow crown
-# on the window band ahead of the stripe.
-# Sprite: new 8-direction box render (8 + 6 carunit sections at the TNS 18
-# scale, joint at the real 11.1 m), poles on the front section above the
-# middle door (press photos), aimed at the pak128.cs wire of the own lane.
+# Škoda 33Tr SOR, 18.75 m articulated partial trolleybus on the SOR NS 18 body: DPMHK 51-54,
+# delivered 9/2026, in passenger service from October 2026. Traction battery for ~10 km off the
+# wire, 65 km/h, drive on the rear axle (pusher; 240 kW), 4 double doors (front, middle of the front
+# section, behind the joint, behind the rear axle), ~44 seated + ~86 standing (type data). Livery:
+# the new 2026 DPMHK design: black front mask and roof cap, red chin with the crowned G, red outline
+# strips up the A-pillars; front section red (roof fairing and lower body) under the black window
+# band, a vertical yellow stripe just ahead of the middle-axle arch (press photos of 51 and 54),
+# white behind it and on the whole rear section; a big white G under a yellow crown on the window
+# band ahead of the stripe.
 
 vehicles:
   - id: "33Tr-A"
@@ -51,7 +46,7 @@ vehicles:
       retire_month: 12
       waytype: road
       freight: Passagiere
-      length: 8
+      length: 7
       engine_type: battery
 
   - id: "33Tr-B"
@@ -76,7 +71,7 @@ vehicles:
       retire_month: 12
       waytype: road
       freight: Passagiere
-      length: 6
+      length: 5
       engine_type: battery
       power: 240
       gear: 62

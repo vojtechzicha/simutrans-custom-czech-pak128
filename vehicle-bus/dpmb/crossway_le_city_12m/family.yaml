@@ -1,11 +1,11 @@
 agency: DPBrno
 type: "Crossway_LE_City_12M"
-# Sprites carry their own lane placement (body footprint on the median of
-# native pak128.cs 12 m buses), so no extra shift.
+# Sprite: 3D model tools/blendrender/regio.py, rendered by tools/blendrender/sheet.py in the scale of the trains.
 image_offset: [0, 0]
+centred: true
 # Windows light up at night only while passengers are aboard.
 windows_lit_when_loaded: true
-copyright: vojtechzicha
+copyright: vojtechzicha      # original art: a 3D model rendered by tools/blendrender
 
 display:
   agency_en: "DPMB"
@@ -13,21 +13,15 @@ display:
   family_en: "Iveco Crossway LE City 12M NP"
   family_cs: "Iveco Crossway LE City 12M NP"
 
-# Iveco Crossway LE CITY 12M NP (CNG, Cursor 9 NP) — 2 cars, 7829 (built 2021,
-# run by DPMB on lease from Iveco as 2744II from 4 Jun 2021, bought 5/2024)
-# and 7830 (ex-demonstrator built 2019, bought 6/2024). Doors 2-2-1, raised
-# floor behind the middle door. 265 kW; 12 x 2.55 m; ~12 t and ~95 places
-# are type figures (DPMB publishes none for this type); 85 km/h.
-# DPMB white-red after the DPMB drawing crossway-le-2021.png and bmhd.cz
-# photos of 2744II: white body, black window band; a red line under the
-# windows only along the raised rear part (behind the middle door), where the
-# window band ends higher; white belt, red skirt; black windscreen over a red
-# band, white front panel, red bumper; two white CNG tank fairings on the
-# roof (front one longer and taller); green LED displays.
-# Sprite: original box-model render (vojtechzicha): the iredo_models.py
-# Crossway LE CITY 12M body painted by tools/busrender/crossway_town.py (until
-# 2026-10-28 the hand-drawn upstream sheet). Regenerate with
-# tools/busrender/crossway_town.py.
+# Iveco Crossway LE CITY 12M NP (CNG, Cursor 9 NP) — 2 cars, 7829 (built 2021, run by DPMB on lease
+# from Iveco as 2744II from 4 Jun 2021, bought 5/2024) and 7830 (ex-demonstrator built 2019, bought
+# 6/2024). Doors 2-2-1, raised floor behind the middle door. 265 kW; 12 x 2.55 m; ~12 t and ~95
+# places are type figures (DPMB publishes none for this type); 85 km/h. DPMB white-red after the
+# DPMB drawing crossway-le-2021.png and bmhd.cz photos of 2744II: white body, black window band; a
+# red line under the windows only along the raised rear part (behind the middle door), where the
+# window band ends higher; white belt, red skirt; black windscreen over a red band, white front
+# panel, red bumper; two white CNG tank fairings on the roof (front one longer and taller); green
+# LED displays.
 
 vehicles:
   - id: "Crossway_LE_City_12M"

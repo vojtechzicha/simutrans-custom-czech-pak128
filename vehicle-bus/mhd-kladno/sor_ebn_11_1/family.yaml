@@ -1,9 +1,9 @@
 agency: MHDKladno
 type: "SOR_EBN_11_1"
-copyright: vojtechzicha
+# Sprite: 3D model tools/blendrender/buses.py, rendered by tools/blendrender/sheet.py in the scale of the trains.
+copyright: vojtechzicha      # original art: a 3D model rendered by tools/blendrender
+centred: true
 
-# Sprites carry their own lane placement (body footprint on the median of
-# native pak128.cs 12 m buses), so no extra shift.
 image_offset: [0, 0]
 # Windows light up at night only while passengers are aboard.
 windows_lit_when_loaded: true
@@ -14,11 +14,8 @@ display:
   family_en: "SOR EBN 11,1"
   family_cs: "SOR EBN 11,1"
 
-# SOR EBN 11,1 battery bus, 2 units on Kladno MHD. "Městská doprava Kladno"
-# scheme: white, black window band, bold red lower band, white skirt strip.
-# Sprite: original box-model render (vojtechzicha): the dpmhk.py SOR EBN 11
-# body on the common SOR base at 11.1 m, painted by
-# tools/busrender/sor_town.py. Regenerate with tools/busrender/sor_town.py.
+# SOR EBN 11,1 battery bus, 2 units on Kladno MHD. "Městská doprava Kladno" scheme: white, black
+# window band, bold red lower band, white skirt strip.
 
 vehicles:
   - id: "SOR_EBN_11_1"
@@ -39,7 +36,7 @@ vehicles:
       speed: 80
       cost: 900000
       weight: 12
-      length: 8
+      length: 7
       runningcost: 20
       fixed_cost: 150
       intro_year: 2016

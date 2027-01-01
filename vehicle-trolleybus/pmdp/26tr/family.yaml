@@ -1,11 +1,11 @@
 agency: PMDP
 type: "26Tr"
-# Sprites carry their own lane placement (body footprint on the median of
-# native pak128.cs 12 m buses), so no extra shift.
+# Sprite: 3D model tools/blendrender/buses.py, rendered by tools/blendrender/sheet.py in the scale of the trains.
 image_offset: [0, 0]
+centred: true
 # Windows light up at night only while passengers are aboard.
 windows_lit_when_loaded: true
-copyright: vojtechzicha
+copyright: vojtechzicha      # original art: a 3D model rendered by tools/blendrender
 
 display:
   agency_en: "PMDP"
@@ -13,12 +13,11 @@ display:
   family_en: "Škoda 26Tr Solaris"
   family_cs: "Škoda 26Tr Solaris"
 
-# Škoda 26Tr on the Urbino III body: 23 in the September 2026 peak (531 - 582). 565 - 582 carry traction batteries and
-# run the battery lines 11, 13, 22 and 49: they are the second object, engine_type battery, with the battery boxes on the
-# roof (their place as on the DPO cars, not checked on a PMDP photo).
-# Photos: the Commons files named at the palettes. Sprite: original box-model render (vojtechzicha):
-# the bodies of tools/busrender/dpo_solaris.py in the PMDP palette of tools/busrender/solaris_town.py; regenerate with it.
-# Figures as vehicle-trolleybus/dpmb/26tr.
+# Škoda 26Tr on the Urbino III body: 23 in the September 2026 peak (531 - 582). 565 - 582 carry
+# traction batteries and run the battery lines 11, 13, 22 and 49: they are the second object,
+# engine_type battery, with the battery boxes on the roof (their place as on the DPO cars, not
+# checked on a PMDP photo). Photos: the Commons files named at the palettes. Figures as vehicle-
+# trolleybus/dpmb/26tr.
 
 vehicles:
   - id: "26Tr"

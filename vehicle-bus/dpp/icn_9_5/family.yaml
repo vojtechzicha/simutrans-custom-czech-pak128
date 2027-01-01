@@ -1,11 +1,11 @@
 agency: DPPraha
 type: "ICN_9.5"
-# Sprites carry their own lane placement (body footprint matched to the median
-# of native pak128.cs 12 m buses), so no extra shift.
+# Sprite: 3D model tools/blendrender/regio.py, rendered by tools/blendrender/sheet.py in the scale of the trains.
 image_offset: [0, 0]
+centred: true
 # Windows light up at night only while passengers are aboard.
 windows_lit_when_loaded: true
-copyright: vojtechzicha
+copyright: vojtechzicha      # original art: a 3D model rendered by tools/blendrender
 
 display:
   agency_en: "DPP"
@@ -13,24 +13,17 @@ display:
   family_en: "SOR ICN 9.5"
   family_cs: "SOR ICN 9,5"
 
-# SOR ICN 9,5 low-entry midibus, DPP Prague 2072-2091: 20 buses, the first
-# entered service in November 2023. 9.55 x 2.525 x 3.12 m, wheelbase 4.30 m,
-# 9.2 t empty, 2 doors (single front + double centre, "1-2-0"), 27 seats /
-# 73 total, FPT NEF 6.7 184 kW + ZF Ecolife, 80 km/h.
-# Livery: PID scheme A (2021): light silver-grey body and roof, continuous
-# black window band, black windscreen / display mask with a grey roof cap,
-# grey lower front with a large red block on the vehicle's left (bumper up to
-# the headlamp line), solid red columns from the skirt to the window line over
-# the front axle (door 1 .. first pillar) and over / ahead of the rear axle
-# (door 2 .. just behind the rear wheel centre), continued above the windows
-# and as solid bands across the roof; red block on the vehicle's left of the
-# lower rear, dark rubbing strip on the grey panels, amber front / side / rear
-# displays. The light-grey A/C pod is drawn between the two roof bands so the
-# bands read solid at 1x (the real unit overlaps them slightly).
-# Sprite: original box-model render (vojtechzicha) on the common SOR base
-# (iredo_models.SHAPE low, the owner's pick of 2026-10-24): SorICN95 in the
-# PID grey-red of pid.py (pid-a), amber LED displays; regenerate with
-# tools/busrender/sor_city.py.
+# SOR ICN 9,5 low-entry midibus, DPP Prague 2072-2091: 20 buses, the first entered service in
+# November 2023. 9.55 x 2.525 x 3.12 m, wheelbase 4.30 m, 9.2 t empty, 2 doors (single front +
+# double centre, "1-2-0"), 27 seats / 73 total, FPT NEF 6.7 184 kW + ZF Ecolife, 80 km/h. Livery:
+# PID scheme A (2021): light silver-grey body and roof, continuous black window band, black
+# windscreen / display mask with a grey roof cap, grey lower front with a large red block on the
+# vehicle's left (bumper up to the headlamp line), solid red columns from the skirt to the window
+# line over the front axle (door 1 .. first pillar) and over / ahead of the rear axle (door 2 ..
+# just behind the rear wheel centre), continued above the windows and as solid bands across the
+# roof; red block on the vehicle's left of the lower rear, dark rubbing strip on the grey panels,
+# amber front / side / rear displays. The light-grey A/C pod is drawn between the two roof bands so
+# the bands read solid at 1x (the real unit overlaps them slightly).
 
 vehicles:
   - id: "ICN_9.5"
@@ -53,7 +46,7 @@ vehicles:
       retire_month: 12
       waytype: road
       freight: Passagiere
-      length: 7
+      length: 6
       engine_type: diesel
       power: 184
       gear: 53

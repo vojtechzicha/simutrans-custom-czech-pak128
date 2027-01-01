@@ -1,9 +1,9 @@
 agency: DPOpava
 type: "36Tr"
-copyright: TommPa9
+# Sprite: 3D model tools/blendrender/buses.py, rendered by tools/blendrender/sheet.py in the scale of the trains.
+copyright: vojtechzicha      # original art: a 3D model rendered by tools/blendrender
+centred: true
 
-# Sprites are placed in the tile to the native pak128.cs lane position (body
-# footprint matched to the median of native 12 m buses), so no extra shift.
 image_offset: [0, 0]
 # Windows light up at night only while passengers are aboard.
 windows_lit_when_loaded: true
@@ -14,16 +14,12 @@ display:
   family_en: "Škoda 36Tr T'CITY"
   family_cs: "Škoda 36Tr T'CITY"
 
-# Škoda 36Tr T'CITY on the Temsa Avenue Electron body, MDPO 329-331 (2023),
-# pure trolleybus without traction battery. 12.02 m, 3 doors (2-2-2), 32+2
-# seats + 51 standing = 85, ~160 kW, 65 km/h. MDPO scheme: white roof with a
-# black cap over the cab, red cant-rail band, black glazing, white waist, red
-# skirt rising in a wave over each wheel arch, the white panel round the
-# headlamps over the red apron, white rear corners; light grey poles with dark
-# heads (transphoto.org 1829256, 1832169, 1832173, 1855652, 2123863).
-# Sprite: original box-model render (vojtechzicha): the dpmhk.py Temsa Avenue
-# Electron body (TM12, since 2026-10-28) in sor_town.py's mdpo_tm palette.
-# Regenerate with tools/busrender/sor_town.py.
+# Škoda 36Tr T'CITY on the Temsa Avenue Electron body, MDPO 329-331 (2023), pure trolleybus without
+# traction battery. 12.02 m, 3 doors (2-2-2), 32+2 seats + 51 standing = 85, ~160 kW, 65 km/h. MDPO
+# scheme: white roof with a black cap over the cab, red cant-rail band, black glazing, white waist,
+# red skirt rising in a wave over each wheel arch, the white panel round the headlamps over the red
+# apron, white rear corners; light grey poles with dark heads (transphoto.org 1829256, 1832169,
+# 1832173, 1855652, 2123863).
 
 vehicles:
   - id: "36Tr"

@@ -1,11 +1,11 @@
 agency: DPHradecKralove
 type: "SOR_EBN_11"
-# Sprites carry their own lane placement (bodies drawn on the median footprint
-# of native pak128.cs buses, same as the ENS 12 / TNS 12 renders), so no shift.
+# Sprite: 3D model tools/blendrender/buses.py, rendered by tools/blendrender/sheet.py in the scale of the trains.
 image_offset: [0, 0]
+centred: true
 # Windows light up at night only while passengers are aboard.
 windows_lit_when_loaded: true
-copyright: vojtechzicha
+copyright: vojtechzicha      # original art: a 3D model rendered by tools/blendrender
 
 display:
   agency_en: "DPMHK"
@@ -13,15 +13,11 @@ display:
   family_en: "SOR EBN 11"
   family_cs: "SOR EBN 11"
 
-# SOR EBN 11, DPMHK 403: the 2014 IAA premiere car, an ex-SOR demonstrator
-# owned by DPMHK since 12/2016. In 2026 it runs only short peak workings (its
-# charger is broken; photographed in service 2 Jul 2026). 11.1 m, 3 doors,
-# ~85 passengers.
-# Livery: its SOR demonstrator paint, metallic green lower body with a light
-# green belt, white roof and roof boxes, black window band; black face with a
-# white "smile", green bumper.
-# Sprite: new 8-direction box render (older SOR e-bus face), three battery
-# boxes on the roof.
+# SOR EBN 11, DPMHK 403: the 2014 IAA premiere car, an ex-SOR demonstrator owned by DPMHK since
+# 12/2016. In 2026 it runs only short peak workings (its charger is broken; photographed in service
+# 2 Jul 2026). 11.1 m, 3 doors, ~85 passengers. Livery: its SOR demonstrator paint, metallic green
+# lower body with a light green belt, white roof and roof boxes, black window band; black face with
+# a white "smile", green bumper.
 
 vehicles:
   - id: "SOR_EBN_11"
@@ -44,7 +40,7 @@ vehicles:
       retire_month: 12
       waytype: road
       freight: Passagiere
-      length: 8
+      length: 7
       engine_type: battery
       power: 120
       gear: 57
