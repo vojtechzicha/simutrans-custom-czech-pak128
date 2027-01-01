@@ -48,11 +48,12 @@ def pida(G):                                                                # PI
 def pidb(G):                                                                # the tricolour: blue roof, white band, red below
     BL,W=(28,70,140),(216,218,220); uw=getattr(G,"kind","")=="uw"; U=dict(pillar=BL) if uw else {}      # "4SJ 9579 (1)": the whole bumper of the Urbanway is red, its pillars are blue
     return dict(U,body=W,nose=W,corner=W,cant=BL,low=[(lowz(G),RD),(9,W)],roof=BL,cap=BL,strip=(204,207,209),arch=W,chin=RD if getattr(G,"WR",None) else W,smile=SI,rtop=BL,rframe=BL,rpanel=W,rbump=RD,foot=RD)
-def lowz(G): return {"nb":.765,"uw":.765,"cn":.99 if getattr(G,"HF",0) else .937}.get(getattr(G,"kind",""),.86)                # where the lower colour ends: at the dark moulding of the Urbanway, at the top of the lamps of the SOR NB
+def lowz(G): return {"nb":.765,"uw":.765,"cit":.77,"cn":.99 if getattr(G,"HF",0) else .937}.get(getattr(G,"kind",""),.86)                # where the lower colour ends: at the dark moulding of the Urbanway, at the top of the lamps of the SOR NB
 def dpp(G,c=RD): return dict(body=WT,nose=WT,corner=WT,low=[(lowz(G),c),(9,WT)],strip=c,arch=WT,chin=c,smile=SI,foot=c,rpanel=WT,rbump=c)
 def brno(G): return dict(low=[(.84,RD),(9,WT)],strip=RD,arch=None,chin=RD,smile=WT,rpanel=(22,23,25),rbump=RD,led=GREEN_LED,foot=RD)
 def hradec(G):                                                              # a yellow line over the red, which follows the wheel arch
     R_,Y=(206,34,26),(236,180,14)
+    if getattr(G,"kind","")=="cit": return dict(body=WT,nose=WT,corner=WT,low=[(.77,R_),(9,Y)],strip=WT,chin=R_,rframe=WT,rtop=WT,rpanel=Y,rbump=R_,tailtop=WT,cap=WT,arch=None,led=AMBER,foot=None,rails=False,extra=lambda p,m,x,z,R,Lf:p.put(p.flank&(z<1.28)&(z>.30)&(m<2.74-.95*(1.26-z)),R_))      # "Hradec Králové, městský autobus Citelis", "… DPMHK (01)": a red wedge before the front wheel, white over the slanting edge at the tail
     if hasattr(G,"kind"): return dict(body=WT,nose=WT,corner=WT,low=[(.74,R_),(9,Y)],strip=WT,chin=R_,rframe=WT,rtop=WT,rpanel=Y,rbump=R_,arch=None,led=AMBER,foot=None,rails=False)           # a broad yellow band on the other bodies
     return dict(low=[(1.07,R_),(9,Y)],strip=R_,arch=R_,arch_line=Y,chin=Y,smile=SI,foot=R_,rpanel=Y,rbump=R_,rtop=BK,led=AMBER)
 def trinec(G): L=(140,198,30); return dict(low=[(.70,L),(9,WT)],strip=L,chin=WT,smile=L,rtop=L,rframe=L,rpanel=WT,rbump=L,pod=L,led=WHITE_LED,rails=False)

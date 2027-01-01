@@ -179,7 +179,7 @@ def odiscervkruh(G): return P(late=ring(G,"red"))
 def odiscerveno(G):                                                           # signal red, a line of folk ornament under the windows, the big white ODIS
     R_=(224,26,34); return P(R_,extra=and_(lambda p,m,x,z,R,Lf:p.put(p.flank&(z<G.BZ-.06)&(z>G.BZ-.20)&(np.mod(m,.24)<.13),W_),mark(lambda p,s,u,z,a,G:letters(p,s,u,z,a,.44,G.BZ-.72,"ODIS",W_,.86))(G,mid(G),mid(G)+2.3)))
 def csad3(G):                                                                 # 3ČSAD ("SOR CNG12 č. 628 in Zlatník", 43-1106, the Crossway 51-1006): green up to the moulding, a white bonnet, green under the crease of the nose, ČSAD and its round sign above the front wheel (left) and behind the front door (right)
-    g,d=(87,166,57),(28,128,58); z1={"cn":.937,"cw":1.05,"irb":.98,"uw":.75,"nb":.765}.get(getattr(G,"kind",""),.80)
+    g,d=(87,166,57),(28,128,58); z1={"cn":.937,"cw":1.05,"irb":.98,"uw":.75,"nb":.765,"cit":.77}.get(getattr(G,"kind",""),.80)
     def f(p,s,u,z,a,G): h=max(G.BZ-z1,.38); b=z1; letters(p,s,u,z,a,b+h*.22,h*.60,"CSAD",d,.72); p.put(s&(np.abs(np.hypot(u-a-h*2.25,z-b-h*.50)-h*.27)<h*.07),d); p.put(s&(np.abs(u-a-h*2.25)<h*.05)&(np.abs(z-b-h*.5)<h*.24),d)
     return P(low=[(z1,g)],chin=g,rbump=g,undercrease=True,extra=mark(f)(G,max(1.95,G.A0-.45),max(1.95,G.A0-.45)+2.7*max(G.BZ-z1,.36)))
 def csad3zel(G): v=csad3(G); return dict(v,late=ring(G,"green"))

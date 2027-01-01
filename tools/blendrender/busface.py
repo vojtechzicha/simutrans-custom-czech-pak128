@@ -36,15 +36,24 @@ def uw_back(p,x,z,u,ay,g,o,G):                                                # 
     louvre(p,g&rr(u,z,.56,.97,1.00,1.74,.12),z,.075,tuple(int(c*.52) for c in o["rpanel"]),tuple(int(c*.80) for c in o["rpanel"])); p.put((g|f)&(z<.50),o["rbump"]); p.seam(g&(np.abs(z-.68)<.012)&(ay<.84),.70); p.seam((g|f)&(np.abs(z-.52)<.010)&(ay>.84),.72)
     c=np.interp(z,[.66,.78,.92,1.07,2.35],[.80,.92,1.01,1.05,1.05]); d=np.interp(z,[.66,.78,.92,1.07,1.25,1.32,2.35],[.92,1.06,1.15,1.20,1.22,1.16,1.14]); lt=(x<.22)&(ay>c)&(ay<d)&(z>.66)&(z<2.35); p.put(lt,(120,20,26),.3); p.put(lt&(z<1.25)&(ay>c+.05),(168,30,34),.25); light(p,-1,lt,np.hypot((ay-1.12)*.8,(z-1.05)*.6),.12,red=(214,40,34)); tcorner(p,-1,-1,x,1.05,.92,1.26,.15,near=.45); plate(p,g,ay,z,.60,.265,.06)
 # ---------------------------------------------------------------- Irisbus Citelis: after "Brno, Autotec, Škoda 25Tr", "Skoda 25TrBT 026", "Plzeň Škoda 25Tr trolleybus 523", "Trollpol08"
-def cit(p,m,z,y,ay,g,o,G):
-    f=(m<.66); p.put(f&(z<2.74),o["nose"]); p.put(f&(z>=2.70),o["cap"]); zt=2.66-.22*(ay/1.2)**4; ws=(m<.60)&(ay<1.19)&(z>1.12-.05*(1-(ay/1.2)**2))&(z<zt); p.put(ws,BLK,.3); p.glass(ws&(z>1.20)&(z<zt-.05)&(ay<1.15),False,(30,36,42)); p.put(ws&(z<1.38)&(ay<.9),(16,17,19),.4)
-    dots(p,g,y,z,-.82,.82,2.28,2.54,o["led"],seed=3); p.put(f&(z<.60),o["chin"]); p.put(g&(np.abs(z-.60)<.014),(60,62,66)); stripe(p,f&(np.abs(z-.72)<.07),y,o); o["corner"] and p.put(f&(ay>.70)&(z>.58)&(z<1.10),o["corner"]); o["half"] and p.put(f&(y>.02)&(z<1.06),o["half"])
-    e=np.hypot((ay-1.0+.25*(z-.84))/.21,(z-.84)/.24); p.put(g&(e<1),(178,183,187),.25); p.put(g&(e<1)&(e>.84),(110,114,118)); light(p,1,g,np.hypot((ay-1.0)*.9,z-.80),.11); tcorner(p,1,1,m,.82,.82,1.22,.11,near=.45); p.put(g&(ay<.10)&(np.abs(z-.92)<.05),(150,154,158)); p.put(g&(z<.40)&(ay<.7),(26,27,29),.6); plate(p,g,ay,z,.48)
-    p.put(g&(np.hypot(ay-.95,z-.48)<.05),(160,164,167)); p.put(g&(np.abs(y+.1-(z-1.2)*1.2)<.016)&(z<1.75)&(z>1.16),(12,12,13))
-def cit_back(p,x,z,u,ay,g,o,G):
-    p.put(g|(x<.08),o["rpanel"]); p.put((x<.5)&(z>2.66),o["rtop"]); p.put(g&(z>1.56),o["rframe"]); p.put(g&rr(u,z,-1.16,1.16,1.62,2.56,.14),BLK,.35); p.glass(g&rr(u,z,-1.10,1.10,1.70,2.30,.08),True); dots(p,g,u,z,.40,.96,2.32,2.52,o["led"],seed=8)
-    o["half"] and p.put(g&(u<0)&(z<1.56),o["half"]); louvre(p,g&(u<-.20)&(u>-1.0)&(z>.95)&(z<1.48),z,.09,tuple(int(c*.45) for c in o["rpanel"]),tuple(int(c*.8) for c in o["rpanel"])); p.put(g&(z<.62),o["rbump"]); p.put(g&(np.abs(z-.62)<.014),(40,42,45)); p.put(g&(ay>.74)&(z>.68)&(z<.88),(140,30,30),.3)
-    [p.put(g&(np.hypot(ay-q,z-.78)<.085),c,.25) for q,c in ((.84,(196,200,203)),(1.02,(214,40,34)))]; light(p,-1,g,np.hypot(ay-1.12,z-.78),.11,red=(214,40,34)); tcorner(p,-1,-1,x,.80,.90,1.28,.12,near=.45); plate(p,g,ay,z,.50); p.put(g&(np.hypot(ay-1.06,z-2.64)<.055),(190,36,34))
+def poly(u,z,P):
+    """the points within a polygon"""
+    o=np.zeros(u.shape,bool)
+    for (x0,y0),(x1,y1) in zip(P,P[1:]+P[:1]): o^=((y0>z)!=(y1>z))&(u<(x1-x0)*(z-y0)/((y1-y0) or 1e-9)+x0)
+    return o
+def cit(p,m,z,y,ay,g,o,G):                                                    # off "Předváděcí Citelis 12M", "Hradec Králové, městský autobus Citelis" (measure/citelis.py)
+    f=m<.62; p.put(f&(z<2.74),o["nose"]); ws=(m<.58)&(z>1.135)&(z<2.715)&(ay<1.215-.08*np.clip((z-1.9)/.8,0,1)**2); p.put(ws,BLK,.3); p.glass(ws&(z>1.20)&(z<2.40)&(ay<1.16)&(p.nx>.15),False,(30,36,42)); dots(p,g,y,z,-.84,.84,2.44,2.64,o["led"],seed=3); p.put((m<1.2)&(z>2.72),o["cap"])
+    p.put(f&(z<.757),o["chin"]); o.get("chinfoot") and p.put(f&(z<.56),o["chinfoot"]); stripe(p,f&(np.abs(z-.80)<.06),y,o); o["corner"] and p.put(f&(ay>.70)&(z>.58)&(z<1.10),o["corner"]); o["half"] and p.put(f&(y>.03)&(y<.92)&(z<1.135),o["half"]); p.put(f&(np.abs(z-.757)<.013)&(ay<.80),(48,51,55))
+    pod=(m<.52)&poly(ay,z,[(1.27,1.09),(1.0,1.078),(.69,.675),(.72,.655),(.98,.655),(1.27,.74)]); p.put(pod,(104,109,113),.25); p.put((m<.52)&poly(ay,z,[(1.24,1.065),(1.01,1.055),(.735,.69),(.97,.678),(1.24,.76)]),(192,197,201),.2); [p.put(pod&(np.hypot(ay-a,z-b)<r),(126,132,138)) for a,b,r in ((1.04,.81,.062),(.86,.755,.055))]; p.put(pod&(np.hypot(ay-1.08,z-.96)<.05),(206,140,60))
+    light(p,1,pod,np.hypot(ay-.95,z-.78),.10); tcorner(p,1,1,m,.82,.82,1.24,.12,near=.52); p.put(g&(np.hypot(y,z-.69)<.062),(186,190,194),.2); p.put(g&(np.hypot(ay-.955,z-.43)<.05),(164,168,172)); plate(p,g,ay,z,.435,.27,.058); p.put(g&(np.abs(y-.06+(z-1.20)*1.6)<.016)&(z<1.55)&(z>1.15),(12,12,13))
+def cit_back(p,x,z,u,ay,g,o,G):                                                # off the two tails of 2006 and of the Plzeň bus
+    f=x<.34; p.put((x<.62)&(ay>.55)|(x<.985)&p.flank&(z>.79)|g|f,o["rpanel"]); p.put((x<.9)&(z>1.95+.52*np.clip(.98-x,0,.5))&(p.flank|f|g),o["rframe"]); p.put((x<.9)&(z>2.79),o["rtop"]); p.put(p.flank&(x<.985)&(x>.48)&(np.abs(z-np.interp(x,[.52,.985],[2.19,1.95]))<.016),(38,40,43))
+    o.get("tailtop") and p.put((x<.98)&(z>1.30+.34*np.clip(.80-x,0,.7)),o["tailtop"]); o.get("tailside") and p.put((x<.98)&(z>.955)&((ay>.915)|p.flank)&(p.flank|f|g|(x<.62)),o["tailside"])
+    win=(x<.36)&(ay<.975)&(z>2.076)&(z<2.785); p.put(win,BLK,.35); p.glass(win&(ay<.89)&(z>2.19)&(z<2.765),True); dots(p,g,u,z,.30,.84,2.36,2.60,o["led"],seed=8); p.put((x<.3)&(ay<.93)&(z>1.985)&(z<2.076),(26,27,29),.4); o["half"] and p.put((g|f)&(u<.10)&(u>-.84)&(z<1.98),o["half"])
+    p.seam(g&(ay<.92)&(np.abs(z-1.146)<.011),.60); p.seam(g&(np.abs(ay-.915)<.011)&(z>1.146)&(z<1.98),.60); [p.put(g&(u>.20)&(u<.866)&(z>a)&(z<b),(40,42,45)) for a,b in ((1.908,1.968),(1.809,1.868))]; [p.put(g&(np.abs(ay-.34)<.085)&(np.abs(z-1.06)<.018),(34,36,39))]
+    p.put((x<.62)&(z<.747),o["rbump"]); o.get("chinfoot") and p.put((x<.62)&(z<.56),o["chinfoot"]); p.seam((x<.9)&(np.abs(z-.955)<.011),.58); p.seam((g|f)&(np.abs(z-.747)<.010),.6)
+    for a,c,d in ((.915,(214,110,44),(196,36,38)),(.714,(196,36,38),(196,36,38)),(.513,(196,36,38),(206,208,210))): p.put(g&(np.hypot(ay-a,z-.85)<.064)&(u<0),c,.2); p.put(g&(np.hypot(ay-a,z-.85)<.064)&(u>0),d,.2)
+    light(p,-1,g|f,np.hypot(ay-.80,z-.85),.10,red=(214,40,34)); tcorner(p,-1,-1,x,.85,.80,1.24,.15,near=.50); plate(p,g,ay,z,.835,.27,.057); p.put(g&(np.abs(ay-.935)<.055)&(np.abs(z-.60)<.030),(170,36,36))
 # ---------------------------------------------------------------- Iveco Streetway: after "Iveco Streetway 12M", "Předváděcí vůz Iveco Streetway 12M v Pardubicích", "Iveco Streetway 12M v Obstavná plocha Letňany", "5127 linka 167" (the rear)
 def sw(p,m,z,y,ay,g,o,G):
     f=m<.66; p.put(f&(z<1.34),o["nose"]); p.put(f&(z>=1.06+.10*np.clip((ay-.7)/.5,0,1))&(z<2.84),BLK,.3); zt=2.80-.10*(ay/1.2)**4; p.glass(f&(ay<1.20)&(z>1.32)&(z<zt)&(p.nx>.2),False,(30,36,42)); p.put(g&(z<1.48)&(z>1.30)&(ay<.9),(16,17,19),.4); dots(p,g,y,z,-.86,.86,2.40,2.66,o["led"],seed=3)
@@ -173,7 +182,6 @@ TYPES={"nb":dict(ROOF=2.81,SEC=[(1.20,.30),(1.255,.45),(1.275,.75),(1.275,2.42),
                  mir=lambda c:nb_ears(c)),
  "uw":dict(ROOF=2.93,SEC=[(1.19,.30),(1.25,.45),(1.275,.75),(1.275,2.46),(1.25,2.64),(1.15,2.78),(.95,2.87)],nose=[(.30,.12),(.50,.03),(.80,0),(1.15,.05),(2.0,.16),(2.60,.26),(2.78,.36),(2.90,.56),(2.94,.80)],bow=(.34,3.2,.09),tail=[(.30,.08),(.60,0),(1.6,.02),(2.5,.12),(2.80,.22),(2.94,.42)],round=(.24,4.0,.05),
            BZ=1.16,GT=2.66,W=(1.27,2.46),drv=(.66,2.0,1.10),first=1.98,end=(.60,1.20),EDGE=2.68,hop=2.10,door=("plug",.34,2.46),face=uw,back=uw_back,hatch=(7.6,),mir=lambda c:ears(c,out=1.40,fwd=.10,z=(1.78,2.44),arm=(.40,1.16,2.70),size=(.18,.26)))}
-TYPES["cit"]=dict(TYPES["uw"],nose=[(.30,.10),(.50,.02),(.80,0),(1.10,.04),(2.0,.15),(2.55,.28),(2.75,.44),(2.88,.72),(2.94,1.05)],bow=(.36,3.0,.10),tail=[(.30,.06),(.60,0),(2.5,.08),(2.80,.18),(2.94,.34)],round=(.18,4.5,.03),BZ=1.22,GT=2.56,W=(1.32,2.42),drv=(.72,2.0,1.10),face=cit,back=cit_back,style="band",end=(.55,.62))
 TYPES["sw"]=dict(TYPES["uw"],ROOF=2.95,SEC=[(1.19,.30),(1.25,.45),(1.275,.75),(1.275,2.60),(1.25,2.76),(1.16,2.87),(.98,2.92)],nose=[(.30,.14),(.50,.05),(.80,0),(1.10,.03),(2.0,.14),(2.70,.24),(2.86,.36),(2.96,.66)],bow=(.32,3.2,.09),tail=[(.30,.08),(.60,0),(2.6,.06),(2.84,.14),(2.96,.32)],round=(.16,4.6,.03),
                  BZ=1.33,GT=2.84,W=(1.44,2.52),drv=(.62,2.0,1.16),EDGE=2.84,hop=2.14,face=sw,back=sw_back,end=(.62,1.5),hatch=(6.4,))
 TYPES["ebn"]=dict(TYPES["nb"],ROOF=2.86,SEC=[(1.20,.30),(1.255,.45),(1.275,.75),(1.275,2.46),(1.25,2.62),(1.12,2.76),(.90,2.82)],nose=[(.30,.06),(.50,.0),(.90,.02),(1.20,.10),(2.0,.42),(2.60,.70),(2.75,.84),(2.87,1.10)],bow=(.40,3.0,.12),tail=[(.30,.05),(.60,0),(2.5,.06),(2.76,.16),(2.87,.34)],round=(.18,4.6,.03),
@@ -233,3 +241,10 @@ def irb_ears(col,u=0):
     def f(at):
         box(at(.52),at(.16),1.34,1.53,2.06+u,2.50+u,col,.5,.05); rod((at(.50),1.18,2.60+u),(at(.34),1.43,2.48+u),.06,(26,27,29)); box(at(-.10),at(-.28),-1.50,-1.28,2.00+u,2.56+u,col,.5,.05); rod((at(.40),-1.18,2.66+u),(at(-.16),-1.38,2.66+u),.06,(26,27,29)); rod((at(-.16),-1.38,2.66+u),(at(-.18),-1.39,2.54+u),.06,(26,27,29))
     return f
+def cit_ears(col):
+    """the right mirror hangs from an arm before the corner of the screen, the left one beside the pillar"""
+    def f(at):
+        box(at(-.18),at(-.34),-1.42,-1.21,1.98,2.50,col,.5,.05); rod((at(.34),-1.14,2.52),(at(-.24),-1.32,2.55),.05,(26,27,29)); rod((at(.34),-1.14,2.46),(at(-.24),-1.32,2.50),.05,(26,27,29)); box(at(.46),at(.28),1.26,1.42,1.98,2.40,col,.5,.05); rod((at(.52),1.15,2.48),(at(.36),1.34,2.40),.05,(26,27,29))
+    return f
+TYPES["cit"]=dict(TYPES["uw"],ROOF=2.95,SEC=[(1.17,.28),(1.225,.42),(1.25,.74),(1.25,2.62),(1.235,2.72),(1.15,2.84),(.94,2.91)],nose=[(.30,.08),(.48,.0),(.80,.0),(1.12,.03),(2.0,.14),(2.70,.27),(2.84,.38),(2.92,.62),(2.95,.95)],bow=(.42,3.,.03),tail=[(.42,.04),(.52,.0),(.95,.01),(1.15,.02),(2.08,.04),(2.62,.14),(2.80,.23),(2.90,.42),(2.95,.75)],round=(.42,3.2,.03),
+    BZ=1.27,GT=2.635,W=(1.31,2.40),EDGE=2.64,drv=None,door=("plug",.27,2.40),rub=.77,hatch=(4.2,8.4),face=cit,back=cit_back,mir=cit_ears,lift=None)

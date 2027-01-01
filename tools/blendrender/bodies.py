@@ -84,7 +84,7 @@ def city(v,V):
     """a variant of bus_data with its measured places"""
     q=CITY.get(v)
     if not q: return V
-    V=dict(V,**{k:q[k] for k in("B","J","AX","DR","parts","gap","slide","bar","panel","bz","VL","band") if k in q},WR=q["R"],WL=q["L"],SR=q["SR"],SL=q["SL"],hop=0,drv=None,**({"reds":list(q["pid"])} if "pid" in q else {})); V["leaves"]={d[0]:q.get("leaf",2) for d in q["DR"]}; return V
+    V=dict(V,**{k:q[k] for k in("B","J","AX","DR","parts","gap","slide","bar","panel","bz","VL","GR","band") if k in q},WR=q["R"],WL=q["L"],SR=q["SR"],SL=q["SL"],hop=0,drv=None,**({"reds":list(q["pid"])} if "pid" in q else {})); V["leaves"]={d[0]:q.get("leaf",2) for d in q["DR"]}; return V
 # ---------------------------------------------------------------- SOR CN, CNG, BN, BNG: SOR's sheets and measure/sor_cn.py. Over the second door the belt slopes from 1.47 to 1.67 m and the roof edge from 2.36 to 2.55 m (hump); panes off the pictures of every length
 def _P(*q): return tuple((a+.04,b-.04) for a,b in zip(q,q[1:]))
 _CN={                                                                       # length, rear axle, the second door, posts on the right before and behind it, on the left before, behind; panes with sliding tops right, left
@@ -137,3 +137,11 @@ def crossway(fam,L,n,gas):
     if "elec" in fam: return {**q,"AC":(.90,11.75,1.04,.33),"gas":"fair"}                                                       # "Qbuzz streekBuzz Iveco Crossway LE ELEC (12mtr) 8301": one cover over the whole roof
     if "hybrid" in fam: return {**q,"AC":(1.90,6.70,.98,.22),"EXTRA":((9.90,11.65,.82,.34),)}                                  # the show bus of 2023: the long box in front, the units over the engine
     return {**q,**NP}
+# ---------------------------------------------------------------- Irisbus Citelis and the Škoda 24Tr / 25Tr on its body: Irisbus's sheets IRUS11011008, 111010808, 110706108 (doors and panes off their drawings) and measure/citelis.py; the posts of the off side and its low grille behind the rear wheel off 217 in "Pardubice, náměstí Jana Pernera, hlavní nádraží, autobus (01)"; those of the other lengths are the Urbanway's
+_CT=dict(slide=(2.20,2.38),leaf=2,VL=(11.24,11.85,1.06,2.00))
+def _ct(B_,AX,DR,R,L,SR,parts,**k): return {**_CT,**dict(B=B_,J=(),AX=AX,DR=DR,R=R,L=L,SR=SR,SL=L[1:-1],parts=parts,band=(-1,.90),VL=((B_-.75,B_-.14,1.06,2.00),(B_-2.44,B_-1.05,.36,.70)),GR=(B_-.79,B_-.19,2.10,2.62)),**k}
+_CAC=(.70,1.55,.62,.24,"ac"); _C12=(12.0,(2.71,8.83),((.53,1.93),(4.99,6.53),(9.62,11.12)),((2.10,3.39),(3.47,4.80),(6.71,8.05),(8.12,9.44)),((.47,1.74),(1.87,3.47),(3.61,4.98),(5.12,6.54),(6.68,7.96),(8.10,9.49),(9.63,10.95)),((2.10,3.39),(6.71,8.05),(8.12,9.44)))
+_C18=(17.90,(2.71,8.065,14.74),((.53,1.93),(5.05,6.55),(11.70,13.20),(15.55,17.05)),((2.10,3.39),(3.50,4.87),(6.72,7.25),(7.42,8.75),(11.03,11.60),(13.35,13.92),(14.05,15.33)),CITY["uw7"]["L"],((2.10,3.39),(7.42,8.75),(14.05,15.33)))
+CITY.update(cit0=_ct(*_C12,(_CAC,)),cit1=_ct(*_C12,(_CAC,(5.6,10.6,1.10,.42,"gas"))),cit3=_ct(*_C12,((.9,7.0,1.05,.32,"fair"),(9.4,11.2,.9,.22,"fair"))),
+    cit2=_ct(*_C18,(_CAC,),J=(10.05,),gap=.87),cit4=_ct(*_C18,((1.2,8.6,1.05,.32,"fair"),(10.95,12.4,1.05,.32,"fair"),(15.4,17.2,1.0,.26,"fair")),J=(10.05,),gap=.87),
+    cit5=_ct(10.46,(2.71,7.30),((.53,1.93),(4.23,5.755),(8.04,9.60)),((2.10,3.37),(3.45,4.05),(5.94,6.52),(6.60,7.85)),CITY["uw2"]["L"],((2.10,3.37),(6.60,7.85)),(_CAC,)))

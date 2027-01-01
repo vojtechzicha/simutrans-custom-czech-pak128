@@ -42,7 +42,12 @@ def _pmdp(G):                                                                 # 
     return dict(mask=None,corner=_W,chin=_R,rframe=_W,late=e)
 _DR2=tone((196,30,40))
 def _most(G): return dict(corner=_W,mask=None,low=[(.755,tone((246,206,20))),(9,_W)])                                # "SOR NB 18 in Litvínov" (198): white corners over the lamps
-PHOTO={("dpmp_uw","uw"):_dpmp,("pmdp_nb","nb"):_pmdp,("most_nb","nb"):_most,("kladno_uw","uw"):_kladno,("lb_uw","uw"):_lb,("dpmlb_uw","uw"):_mlb,("tabor_uwc","uw"):_tabor,**{(k,"uw"):(lambda G:dict(pods=True)) for k in ("dpmb_uw","mdpo_uw","hb_uw","most_uw")}}
+_MY=tone((246,206,20))
+def _mostcit(G): return dict(low=[(.77,_MY),(9,_W)],tailside=_MY,rframe=_MY,rpanel=_W)                              # "Litvínov - Smetanova ul - autobus MHD" (118): the sides of the tail yellow, its lid and the strip of the lamps white
+def _rw(G): return dict(low=[(.77,_R),(9,_W)],chin=_R,rbump=_R)                                                     # "Opava, Irisbus Citelis 12M č. 150": red up to the moulding and the crease of the nose
+def _jicit(G): f=tone((67,74,82)); c=tone((239,229,204)); return dict(low=[(.55,f),(.77,_R),(9,c)],chin=_R,chinfoot=f,rbump=_R,cantline=_R,cant=c)      # "CitelisJihlava" (208)
+def _lbcit(G): return dict(low=[(.50,_G),(.77,_Y),(9,_W)],chin=_Y,chinfoot=_G,rbump=_Y,cantline=_G,cant=_W)          # "Liberec, Fügnerova, autobus 704 na lince 12"
+PHOTO={("most_cit","cit"):_mostcit,("mdpo_cit","cit"):_rw,("hb_uw","cit"):_rw,("ji_cit","cit"):_jicit,("lb_cit","cit"):_lbcit,("dpmp_uw","cit"):lambda G:_dpmp(G),("dpmp_uw","uw"):_dpmp,("pmdp_nb","nb"):_pmdp,("most_nb","nb"):_most,("kladno_uw","uw"):_kladno,("lb_uw","uw"):_lb,("dpmlb_uw","uw"):_mlb,("tabor_uwc","uw"):_tabor,**{(k,"uw"):(lambda G:dict(pods=True)) for k in ("dpmb_uw","mdpo_uw","hb_uw","most_uw")}}
 ONE={"pid/sor_nb_18/pidcervenomodrobila":dict(mask=(216,218,220))}                  # "Sor city NB 18 PID" (Arriva 9939): the nose is white under the screen
 _TOP=(.55,2.25,.62,.26,"ac"); _H12=(5.65,10.46,1.05,.42,"gas"); _D12=(11.14,11.90,.98,.20,"dark")
 PARTS={"mdpo/urbanway_12m":dict(parts=(_TOP,_H12,_D12)),"mdpo/urbanway_10_5m":dict(parts=((.45,1.55,.62,.26,"ac"),(1.65,5.9,1.05,.42,"gas"),(9.60,10.36,.98,.20,"dark"))),"dplj/urbanway_12m_cng":dict(parts=(_TOP,_H12,_D12)),

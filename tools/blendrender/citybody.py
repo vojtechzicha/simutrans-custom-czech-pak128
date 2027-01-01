@@ -55,7 +55,7 @@ def sides(p,m,x,z,o,G):
         G.style=="bays" and p.put(s&rr(m,z,a-.05,b+.05,c-.05,z1+.05,.10),BLK,.42); p.glass(s&rr(m,z,a,b,c,z1,.07),False)
     if getattr(G,"panel",None): p.put(fl&(m>G.panel)&(x>.12)&(z>.70)&(z<G.EDGE),o.get("corner_rear") or BLK,.42)      # the black corner in front of the tail
     for s,q in ((R,getattr(G,"GR",None)),(Lf,getattr(G,"VL",None))):                # measured grilles
-        if q: p.seam(s&(m>q[0])&(m<q[1])&(z>q[2])&(z<q[3])&(np.mod(z,.10)<.045),.50)
+        for q in (() if not q else q if isinstance(q[0],tuple) else (q,)): p.seam(s&(m>q[0])&(m<q[1])&(z>q[2])&(z<q[3])&(np.mod(z,.10)<.045),.50)
     gl=getattr(G,"grilleL",None) if not getattr(G,"WR",None) else None; gl and p.seam(Lf&(x<gl[0])&(x>gl[1])&(z>gl[2])&(z<gl[3])&(np.mod(z,.10)<.045),.48)
     gr=getattr(G,"grille",None) if not getattr(G,"WR",None) else None; gr and p.seam(R&(x<gr[0])&(x>gr[1])&(z>gr[2])&(z<gr[3])&(np.mod(z,.115)<.05),.50)      # the engine's grille in the wall
     up=(lambda a,b:float(max(level(G,a),level(G,b),level(G,(a+b)/2)))+z0-G.BZ) if getattr(G,"bz",None) else (lambda a,b:z0)
@@ -142,7 +142,7 @@ def tone(c):
 def convert(P,G,decals):
     """a palette of the old tables -> what the paint needs"""
     t=lambda c:None if c is None else tone(c); b=P["body"]; lo=P.get("lower",b); BZ=G.BZ; L=[]
-    uw=G.kind in("uw","nb") and getattr(G,"WR",None) is not None                                                            # the Urbanway's bands end at its dark moulding, 0.75 m up
+    uw=G.kind in("uw","nb","cit") and getattr(G,"WR",None) is not None                                                            # the Urbanway's bands end at its dark moulding, 0.75 m up
     if P.get("skirt"): L.append((.25+P["skirt"][0] if uw else .30+P["skirt"][0]+.10,t(P["skirt"][1])))
     if P.get("stripe"): a,c,col=P["stripe"]; a+=.25 if uw else .30; c+=.25 if uw else .34; c=max(c,(L[-1][0] if L else a)+.19); L+=[(a,t(lo)),(c,t(col))] if not L or a>L[-1][0]+.05 else [(c,t(col))]
     for zt,col in P.get("bands") or []: L.append((zt,t(col)))

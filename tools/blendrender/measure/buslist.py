@@ -16,6 +16,9 @@ STATE={
  "uw1":dict(right="sheets DTUR092020, Zlín 680, Prague 5515",left="Zlín 677",front="sheet, Zlín 680, Prague 5515",rear="sheet, Prague 5518",measured="10,5 / 12 / 18 m, diesel, CNG, hybrid",over="Zlín 677, 680",paints="Brno, Opava, Pardubice, Zlín, Kladno, PID, Mladá Boleslav, Liberec, Valašské Meziříčí, Tábor after photographs; the others by the old palettes at the right height"),
  "nb":dict(right="1326 (Veolia), Prague 6704",left="Brno 7013, Litvínov 198, Plzeň 577",front="Prague 3685",rear="Kielce, Brno 7113",measured="NB 12 and NB 18 in every door layout",over="1326, 7013, 3685",paints="Brno, Prague, PID, Plzeň, Most after photographs"),
  "cn":dict(right="Paczków (pure side view), 1TU 7044, Transdev 82-1001, Veolia 1076",left="Paczków, Vyškov, Transdev 84-1012, Hranice 4981",front="Paczków, 1TU 7044",rear="BN 9.5 Kielce, Dolní Lomná, Vyškov",measured="8,5 / 9,5 / 10,5 / 12 / 12,3 m, CNG, doors of the BN",over="Paczków twice, Vyškov, 1TU 7044",paints="Transdev, 3ČSAD, ODIS ring, Prague after photographs"),
+ "c_":dict(right="Srní",left="Lukovany 2606 twice",front="Lukovany, Srní",rear="Lukovany",measured="SOR C 9,5 / 10,5 / 12 off SOR's sheet",over="all three",paints="Tišnov, Transdev after photographs"),
+ "irb":dict(right="Miroslav 6B9 6624, Exprescar",left="Jíloviště 1151, Kuřim",front="1151",rear="1151",measured="LE 10,8 / 12 / 12,8, high floor 12 / 12,8",over="five",paints="DPP, Tišnov after photographs"),
+ "cit":dict(right="Hradec 152 (pure side view)",left="Prague 2006, Pardubice 217",front="demonstrator",rear="Prague 2006, Plzeň",measured="10,5 / 12 / 18 m off Irisbus's sheets",over="all four",paints="Hradec, Opava, Most, Jihlava, Liberec, Zlín, Pardubice after photographs"),
 }
 def table():
     from families import FAMILIES as F; import reg_data,reg_hand,bus_data as D
