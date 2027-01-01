@@ -44,7 +44,7 @@ def inside(u,z,P):
     for (x0,y0),(x1,y1) in zip(P,P[1:]+P[:1]): c=((y0>z)!=(y1>z)); o^=c&(u<(x1-x0)*(z-y0)/((y1-y0) or 1e-9)+x0)
     return o
 def transdev(G):                                                              # "TransdevSorMoravskyBeroun2" (84-1012), 82-1001: the red man with his arc between the wheels, the small word behind the front door
-    c=(204,40,52); a0=max(G.A0+.78,1.5); D=[d[0] for d in G.DR if d[0]>a0+.3]; r=min([G.AX[1][0]-.75]+D); w=1.87; k=min(1.,max(.55,(r-a0-.1)/w))
+    c=(204,40,52); a0=max(G.A0+.78,1.5); a0=next((d[1]+.12 for d in G.DR if 0<d[0]-a0<.9),a0); D=[d[0] for d in G.DR if d[0]>a0+.3]; r=min([G.AX[1][0]-.75]+D); w=1.87; k=min(1.,max(.55,(r-a0-.1)/w),max(.55,(G.BZ-.28)/1.15))
     def f(p,s,u,z,a,G):
         v=(z-.26)/k+.26; x=(u-a)/k; an=np.degrees(np.arctan2(v-.76,x-.69))%360; s=s&(z<level(G,np.abs(u))); p.put(s&(np.abs(np.hypot(x-.69,v-.76)-.625)<.072)&(an>68)&(an<236),c); p.put(s&(np.hypot(x-1.37,v-1.33)<.10),c); p.put(s&inside(x,v,FIG),c)
     def g(p,s,u,z,a,G): p.word(s,u,a,a+.85,1.13,1.28,c,size=.09)
@@ -213,7 +213,7 @@ def icomzelena(G): return P((176,214,160),roof=(84,84,170),pod=(84,84,170))
 # ---- the towns and coaches of the last round
 def word(text,c,h=.5,wide=.84,lo=.46): return mark(lambda p,s,u,z,a,G:letters(p,s,u,z,a,lo,h,text,c,wide))
 def decin(G): return P(extra=mark(lambda p,s,u,z,a,G:p.put(s&rr(u,z,a,a+.34,.58,1.00,.08),(200,34,40)))(G,G.DR[0][1]+.3,G.DR[0][1]+.7))
-def sorzelena(G): g=(36,110,66); return P(low=[(.60,g)],rear=g,rbump=g,sill=(120,190,90),extra=lambda p,m,x,z,R,Lf:p.put(p.flank&(np.abs(z-.66)<.045),t((120,190,90))))
+def sorzelena(G): g=(36,110,66); return P(nose=g,low=[(.60,g)],rear=g,rbump=g,sill=(120,190,90),extra=lambda p,m,x,z,R,Lf:p.put(p.flank&(np.abs(z-.66)<.045),t((120,190,90))))
 def hklinka(G): R_,Y_,g=(206,34,38),(246,196,20),(46,176,58); return P(Y_,roof=WH,low=[(.74,R_)],cant=g,sill=g,nose=K,cap=K,chin=R_,rear=Y_,rbump=R_,rframe=K,pod=WH)       # green over the windows, yellow over red below
 def dppcervena(G): return P((200,24,32),extra=mark(lambda p,s,u,z,a,G:(p.put(s&(np.abs(z-.98)<.03)&(u>a)&(u<a+3.6),(226,186,90)),letters(p,s,u,z,a,1.06,.34,"DPP",(226,186,90),.84)))(G,mid(G),mid(G)+3.6))
 def flixbus(G): g=(112,206,24); return P(g,roof=(34,36,38),cap=(34,36,38),pod=(34,36,38),extra=mark(lambda p,s,u,z,a,G:letters(p,s,u,z,a,.80,.66,"FLIXBUS",W_,.80))(G,mid(G)+.3,mid(G)+4.3))
@@ -297,7 +297,13 @@ def zlutostribrna(G): return P((246,190,30),extra=lambda p,m,x,z,R,Lf:(p.put(p.f
 def rjzluta(G): return P((246,190,30),extra=lambda p,m,x,z,R,Lf:(p.word(Lf,m,G.A0+.9,G.A0+3.2,1.06,1.36,(196,34,40),size=.12),p.word(R,-m,-G.A0-3.2,-G.A0-.9,1.06,1.36,(196,34,40),size=.12)))
 def expressvys(G): return P(extra=mark(lambda p,s,u,z,a,G:(p.put(s&(np.hypot(u-a-.3,z-1.06)<.20),(96,170,70)),p.word(s,u,a+.7,a+2.4,.92,1.20,(70,76,82),size=.10)))(G,mid(G),mid(G)+2.4))
 def modrametal(G): return P((44,84,156))
-def dpoold(G): B_=(36,104,192); return P((238,238,236),roof=(238,238,236),low=[(.80,B_),(.92,(245,162,30))],cant=B_,chin=B_,fstripe=(245,162,30),rbump=B_,pod=(85,150,220))
+def dpoold(G):                                                                # "Czech Raildays 2012, SOR EBN 10,5 (02)": the orange line under the moulding falls before the front wheel to the nose; the red motto on the white edge of the roof
+    B_,O_=(44,120,206),(245,162,30)
+    if getattr(G,"kind","")!="cn": return P((238,238,236),roof=(238,238,236),low=[(.80,B_),(.92,O_)],cant=B_,chin=B_,fstripe=O_,rbump=B_,pod=(85,150,220))
+    def f(p,m,x,z,R,Lf):
+        q=p.flank|(p.nx>.2)&(m<.9); h=np.interp(m,[.5,1.0,1.75,2.1],[.665,.72,.915,.925]); p.put(q&(z<h)&(m>.45),t(B_)); p.put(q&(z>=h-.085)&(z<h)&(m>.45),t(O_)); [p.word(s&(z>2.40)&(z<2.52),u,a,a+2.3,2.41,2.51,(178,44,56),size=.07) for s,u,a in ((R,-m,-8.0),(Lf,m,5.7))]
+    def e(p,m,x,z,G): q=(m<.55)&(p.nx>.25); p.put(q&(z>=.585)&(z<.665),t(O_))
+    return P((238,238,236),roof=(238,238,236),low=[(.925,B_)],chin=B_,chinz=.60,fstripe=None,rbump=B_,pod=(85,150,220),extra=f,ends=e)
 def dpotq(G): return P((0,173,214),roof=(68,193,228),sill=(236,238,238),pod=(0,173,214))
 def bilocerna(G): return P(mask=(20,21,23),rear=(24,25,27))
 def dpo21(G): B_=(44,118,210); return P((238,238,236),low=[(.72,B_),(.86,(245,162,30))],cant=B_,sill=B_,fstripe=(245,162,30),chin=B_,rbump=B_,pod=(172,176,180),door=(232,156,36))

@@ -84,7 +84,7 @@ def city(v,V):
     """a variant of bus_data with its measured places"""
     q=CITY.get(v)
     if not q: return V
-    V=dict(V,**{k:q[k] for k in("B","J","AX","DR","parts","gap","slide","bar","panel","bz","bzR","VL","GR","band","tower","narrow") if k in q},WR=q["R"],WL=q["L"],SR=q["SR"],SL=q["SL"],hop=0,drv=None,**({"reds":list(q["pid"])} if "pid" in q else {})); V["leaves"]={d[0]:q.get("leaf",2) if d[1]-d[0]>1.0 else 1 for d in q["DR"]}; return V
+    V=dict(V,**{k:q[k] for k in("B","J","AX","DR","parts","gap","slide","bar","panel","bz","bzR","VL","GR","band","tower","narrow") if k in q},WR=q["R"],WL=q["L"],SR=q["SR"],SL=q["SL"],hop=0,drv=None,**({"reds":list(q["pid"])} if "pid" in q else {}),**q.get("extra",{})); V["leaves"]={d[0]:q.get("leaf",2) if d[1]-d[0]>1.0 else 1 for d in q["DR"]}; return V
 # ---------------------------------------------------------------- SOR CN, CNG, BN, BNG: SOR's sheets and measure/sor_cn.py. Over the second door the belt slopes from 1.47 to 1.67 m and the roof edge from 2.36 to 2.55 m (hump); panes off the pictures of every length
 def _P(*q): return tuple((a+.04,b-.04) for a,b in zip(q,q[1:]))
 _CN={                                                                       # length, rear axle, the second door, posts on the right before and behind it, on the left before, behind; panes with sliding tops right, left
@@ -181,3 +181,11 @@ CITY.update({"u10":_so(*_S10,hop=(1,3),tower=True,parts=((.55,1.75,.62,.19,"ac")
 _L24=_P(.35,1.48,3.22,4.50,6.01,7.55,9.48)+_P(11.28,12.20,13.60,15.50,16.33)+_P(18.10,19.50,20.95,22.85,24.20)
 CITY["s24"]={**_so(24.70,(2.70,8.60,14.60,21.95),((.41,1.82),(6.18,7.61),(12.21,13.62),(19.55,20.93),(22.90,24.29)),((1.90,3.20),(3.33,4.73),(4.80,6.10),(7.73,9.50),(11.30,12.15),(13.69,15.47),(15.60,16.31),(18.12,19.46),(20.98,22.82)),(.35,1.48),J=(10.39,17.21),
     slide=(1.93,2.28),parts=((4.73,9.50,1.08,.31,"fair"),(11.28,16.30,1.08,.31,"fair"),(18.1,19.3,1.0,.30,"fair"),(20.9,23.05,.9,.12,"flat")),gap=.80,bz=([0,24],[1.20,1.20]),bzR=([0,24],[1.17,1.17])),"L":_L24,"SL":tuple(_L24[i] for i in (2,4,7,9,11,13)),"SR":((3.33,4.73),(7.73,9.50),(13.69,15.47),(20.98,22.82))}
+# ---------------------------------------------------------------- SOR EBN 8 / 9,5 / 11: SOR's sheet EBN_8-95-11 (doors off its plans) and measure/sor_ebn.py; the posts of the right side of the 8 and of both sides of the 11 are assumed in the same rhythm
+def _eb(B_,a1,DR,R,L,SR,parts): L=_P(*L); return dict(B=B_,J=(),AX=(2.35,a1),DR=DR,R=_P(*R[0])+sum((_P(*q) for q in R[1:]),()),L=L,SR=SR,SL=L[2:],slide=(1.97,2.25),bar=True,leaf=2,band=(.50,.505),parts=parts)
+CITY.update(ebn2=_eb(8.0,6.30,((.63,1.43),(3.68,5.05)),((1.47,2.55,3.66),(5.07,6.65)),(.56,1.37,3.28,5.02,6.65),((2.6,3.6),(5.1,6.6)),((4.05,5.40,.85,.27,"fair"),(6.35,7.35,.80,.27,"fair"))),
+    ebn1=_eb(9.79,8.09,((.63,1.43),(5.48,6.85)),((1.47,2.85,4.15,5.46),(6.87,8.37)),(.56,1.37,2.84,4.02,5.32,6.69,8.37),((2.9,4.1),(4.2,5.4),(6.9,8.3)),((3.2,4.6,.80,.22,"fair"),(6.6,8.6,.85,.24,"fair"))),
+    ebn0=_eb(11.10,8.67,((.63,1.43),(3.35,4.65),(6.13,7.46)),((1.47,3.33),(4.67,6.11),(7.48,9.64)),(.56,1.37,2.84,4.15,5.45,6.75,8.10,9.64),((4.7,6.1),(7.5,9.6)),((2.9,4.6,.85,.27,"fair"),(4.9,7.4,.95,.27,"fair"),(8.0,10.2,.85,.22,"fair"))))
+# EBN 10,5: the older one, the CN's nose and belt on a body without a hump (10.37 m, wheelbase 6.32); doors and posts off "Czech Raildays 2012, SOR EBN 10,5 (01)", "(02)"
+CITY["ebn105"]=dict(B=10.37,J=(),AX=(2.34,8.66),DR=((.64,1.44),(3.35,4.65),(6.13,7.46)),R=_P(1.48,3.33)+_P(4.67,6.11)+_P(7.48,9.0),L=_P(1.48,2.84,4.15,5.45,6.75,8.10,9.0),SR=((4.71,6.07),(7.52,8.96)),SL=_P(2.84,4.15,5.45,6.75,8.10),slide=(2.05,2.32),leaf=2,bz=([.30,.53,1.52],[1.05,1.14,1.47]),band=(-1,.62),
+    parts=((2.6,4.4,.80,.14,"fair"),(7.6,9.6,.85,.16,"fair")),extra=dict(cnd="panel",hump=None,rear=8.95,HF=False))

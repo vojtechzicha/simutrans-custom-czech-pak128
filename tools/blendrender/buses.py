@@ -74,7 +74,16 @@ def _pid4(G):                                                                 # 
         wedges(p,m,z,x,R,Lf,G,g,rear=min(8.2,(G.J[0]-1.0) if G.J else 8.2)); q=(p.ay>1.02)&(z>2.36)&(z<2.80)
         for a,b in sp: w=q&(m>a)&(m<b)&(m<9.3); p.put(w&(((p.y>0)&(m>2.58)&(m<7.9))|((p.y<0)&(m>4.95)&(m<8.0))),tone((222,46,44)))
     return dict(cant=(9,10,11),cantline=None,late=l)
-PHOTO={("dpmo_sol3","sol"):_dpmo3,("dpmo_sol4","sol"):_dpmo4,("pid:pa","sol"):_pid4,("most_dpp18","sol"):lambda G:_w4()(G) if G.EDGE>2.7 else {},("dpo_tq","sol"):_tq,("dpo_old","sol"):_old,("mdpo_26tr","sol"):lambda G:dict(podcol=_K,low=[(.84,tone((200,16,28))),(9,_W)],arch_line=tone((200,16,28))),**{(k,"sol"):(lambda G,c=c:dict(arch_line=tone(c))) for k,c in (("pmdp_26tr",(28,70,60)),("pmdp_27tr",(28,70,60)),("pmdp_u3",(220,48,44)))},
+def _pisek(G):                                                                # "SOR EBN 8 na AN v Písku": the three arches of the stone bridge over the windows, PÍSEK between the wheels, the town's arms in a ring at the rear
+    Y_,B_=tone((244,196,26)),(20,110,190); from_=2.85; gap=1.05
+    def l(p,m,x,z,R,Lf):
+        for s,u,a in ((Lf,m,from_),(R,-m,-(G.DR[1][0]-.15) if G.B<9 else -6.0)):
+            n=3 if s is Lf or G.B>9 else 1
+            for i in range(n): d=np.hypot(u-a-.5-i*gap,(z-.97)*1.0); q=s&(z>.965)&(d<.53); p.put(q,Y_,.35); p.put(q&(d<.40)&(d>.19),B_,.35)
+            buslogo.letters(p,s,u,z,a+.05 if s is Lf else a+.10,.46,.36,"PISEK",B_,.62)
+        d=np.hypot((m-G.B+.66),(z-1.25)*.95); q=p.flank&(d<.62); p.put(q&(z>.965),Y_,.35); p.put(q&(d>.555),B_,.35)
+    return dict(low=[(9,Y_)],chin=Y_,rbump=Y_,cant=Y_,roof=Y_,nose=Y_,line=Y_,smile=SILVER,late=l,extra=None,pod=Y_)
+PHOTO={("pi_ebn","ebn"):_pisek,("dpmo_sol3","sol"):_dpmo3,("dpmo_sol4","sol"):_dpmo4,("pid:pa","sol"):_pid4,("most_dpp18","sol"):lambda G:_w4()(G) if G.EDGE>2.7 else {},("dpo_tq","sol"):_tq,("dpo_old","sol"):_old,("mdpo_26tr","sol"):lambda G:dict(podcol=_K,low=[(.84,tone((200,16,28))),(9,_W)],arch_line=tone((200,16,28))),**{(k,"sol"):(lambda G,c=c:dict(arch_line=tone(c))) for k,c in (("pmdp_26tr",(28,70,60)),("pmdp_27tr",(28,70,60)),("pmdp_u3",(220,48,44)))},
        ("dpo_tq4","sol"):_w4(left=False,rear=11.8),("pmdp_nu","sol"):_w4(line=tone((28,70,60))),("ji_sol4","sol"):_w4(line=_R),("cb_sol4","sol"):_w4(cant=(9,10,11),arch_line=None,chin=tone((220,32,38)),chin2=None),**{(k,"sol"):_w4() for k in ("pmdp_u4","lb_sol4","ul_sol4","ch_sol")},
        ("most_cit","cit"):_mostcit,("mdpo_cit","cit"):_rw,("hb_uw","cit"):_rw,("ji_cit","cit"):_jicit,("lb_cit","cit"):_lbcit,("dpmp_uw","cit"):lambda G:_dpmp(G),("dpmp_uw","uw"):_dpmp,("pmdp_nb","nb"):_pmdp,("most_nb","nb"):_most,("kladno_uw","uw"):_kladno,("lb_uw","uw"):_lb,("dpmlb_uw","uw"):_mlb,("tabor_uwc","uw"):_tabor,**{(k,"uw"):(lambda G:dict(pods=True)) for k in ("dpmb_uw","mdpo_uw","hb_uw","most_uw")}}
 ONE={"pid/sor_nb_18/pidcervenomodrobila":dict(mask=(216,218,220))}                  # "Sor city NB 18 PID" (Arriva 9939): the nose is white under the screen
