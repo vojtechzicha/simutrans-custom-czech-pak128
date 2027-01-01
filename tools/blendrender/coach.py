@@ -58,7 +58,7 @@ def spec():
     o=[]
     if FAM in CD_.ROWS and FAM.startswith("ceske"):
         for id in CD_.ROWS[FAM]:
-            base,_,turn=id.partition("-"); T=CD_.CD[base]; o.append(dict(T,kind="cd",name=base,turn=turn,prof=T["roofp"],wz=(2.10,3.02),bog=3.7))
+            base,_,turn=id.partition("-"); T=CD_.CD[base]; o.append(dict(T,kind="cd",name=base,turn=turn,prof=T["roofp"],wz=T.get("wz",(2.10,3.02)),bog=3.7))
     elif FAM in CD_.ROWS:
         for id in CD_.ROWS[FAM]:
             t,ex=CD_.RJ_CARS[id]; T=dict(CD_.RJ[t],**ex); T.setdefault("doors",[(.6,1.4),(25.0,25.8)]); b=T.get("band",(1.95,3.10)); o.append(dict(T,L=26.4,kind="rj",name=id,prof={"euro":"z","db":"db","astra":"z","ux":"x"}[T["roof"]],wz=(b[0]+.12,b[1]-.12),bog=3.7,vents=T["roof"]=="ux",ac=[] if T["roof"]=="ux" else [(9.4,11.4),(15.0,17.0)] if T["roof"]!="astra" else [(3.0,5.6),(20.8,23.4)]))
@@ -70,15 +70,25 @@ def sides(S):
     L=S["L"]; f=lambda l:[(round(L-w[1],2),round(L-w[0],2))+tuple(w[2:]) for w in l]; win=[tuple(w) for w in S["win"]]; dr=[tuple(d) for d in S["doors"]]
     if S["kind"]=="cd" and S.get("turn")=="rear": win,dr=f(win),f(dr)
     return (win,dr),(list(S.get("winb") or f(win)),list(S.get("doorsb") or f(dr)))
+def extras(S,a):
+    """the numbers of the class, the framed signs and the lift door of one side, from its left as seen; None = the coach has not been measured for them"""
+    L=S["L"]; k="" if a else "b"; num=S.get("num") if S["kind"]=="cd" else None; n=None if num is None else list(num) if a else list(S.get("numb") or [round(L-c,2) for c in num])
+    g=list(S.get("signs",())); g=g if a else list(S.get("signsb") or [(L-b,L-c,t) for c,b,t in g]); l=S.get("liftdoor"); l=l and (l if a else (L-l[1],L-l[0])); return n,g,l
+def sign(p,q,u,z,a,b,k,col=(214,218,221)):
+    """a pictogram in a white frame: wheel(chair), bike, cup"""
+    c=(a+b)/2; w=(b-a)/2; zc=2.78; x=(u-c)/w; y=(z-zc)/w; fr=q&(np.maximum(np.abs(x),np.abs(y))<1)&(np.maximum(np.abs(x),np.abs(y))>.84); p.put(fr,col)
+    if k=="wheel": p.put(q&(np.abs(np.hypot(x-.02,y+.24)-.36)<.10)&((y<-.1)|(x<-.1)),col); p.put(q&(np.abs(x+.10)<.10)&(y>-.25)&(y<.40),col); p.put(q&(np.hypot(x+.10,y-.56)<.14),col); p.put(q&(np.abs(y+.22)<.09)&(x>-.1)&(x<.36),col)
+    elif k=="bike": [p.put(q&(np.abs(np.hypot(x-e*.42,y+.2)-.28)<.08),col) for e in (-1,1)]; p.put(q&(np.abs(y-.10)<.07)&(np.abs(x)<.34),col)
+    elif k=="cup": p.put(q&(np.abs(x+.05)<.34)&(y>-.50)&(y<.04),col); p.put(q&(np.abs(np.hypot(x-.34,y+.20)-.15)<.06),col); p.put(q&(np.abs(y+.62)<.06)&(np.abs(x)<.56),col); p.put(q&(np.abs(x+.05-.09*np.sin(y*9))<.07)&(y>.16)&(y<.66),col)
 # ---------------------------------------------------------------- the liveries: a function paints the walls and returns what the rest needs
 def najbrt(p,S,f,u,m):
     z=p.z; n1=LIV in("najbrt1","najbrtbd1"); inv=S.get("inv"); bd=LIV.startswith("najbrtbd"); p.put(z>0,SKY)
     if LIV=="najbrtwrbila": p.put(z>0,(226,229,231)); p.put((z>1.80)&(z<1.93),NAVY); return dict(roof=(128,130,128),edge=3.34,door=TBLUE,skirt=(56,58,62),ends=(226,229,231),logo=NAVY,num=NAVY,wf=RUB,first=3.19)
-    if inv: p.put((z>1.96)&(z<3.22),NAVY)
+    if inv: p.put((z>1.96)&(z<3.34),(15,35,82))                            # sleepers, couchettes, bistros: the wall in the dark blue of the roof
     else: p.put(z<1.96,NAVY)
     p.put(z<1.79,(206,210,213) if not bd else SKY); inv and p.put((z<1.96)&(z>1.79),SKY)
     n1 or p.put((z>3.20)&(z<3.34),(206,210,213))
-    return dict(roof=(104,104,98) if n1 else NAVY,edge=3.34 if not n1 else 3.26,door=TBLUE if not bd else TBLUE,skirt=(56,58,62) if S.get("skirt")!="grey" else (122,126,128),ends=SKY,apron=NAVY if FAM.endswith("uicz") and not n1 and S.get("skirt")!="grey" else None,logo=NAVY if not bd else (224,228,230),num=(224,228,230),wf={"w":(206,210,212),"k":(20,21,23),"b":(28,72,140)}.get(S.get("frame"),RUB),first=3.20)
+    return dict(roof=(104,104,98) if n1 else NAVY,edge=3.34 if not n1 else 3.26,door=TBLUE if not bd else TBLUE,skirt=(56,58,62) if S.get("skirt")!="grey" else (122,126,128),ends=(15,35,82) if inv else SKY,apron=NAVY if FAM.endswith("uicz") and not n1 and S.get("skirt")!="grey" else None,logo=NAVY if not bd else (224,228,230),num=(224,228,230),wf={"w":(206,210,212),"k":(20,21,23),"b":(28,72,140)}.get(S.get("frame"),RUB),first=3.20)
 def zelenobila(p,S,f,u,m):                                                 # ČD of the 1990s: green round the windows, pale below
     z=p.z; G=(34,92,66); p.put(z>0,G); p.put((z<1.90)&f,(206,208,196)); p.put((z<1.06)&f,G); return dict(roof=(122,124,118),edge=3.30,door=G,skirt=(50,52,52),ends=G,logo=(44,60,52),num=(222,224,214),wf=(156,162,160),first=3.14)
 def obb(p,S,f,u,m):
@@ -163,7 +173,13 @@ def paint(p,S,O):
             st=d[3] if len(d)>3 else S.get("door","plug"); k=d[2] if len(d)>2 else None; lift=S.get("lift") is not None and S["doors"].index(S["doors"][S["lift"]])==dr.index(d) if S["kind"]=="cd" else False
             door(p,q,u,d[0],d[1],"dbl" if k=="double" or st=="dbl" else st,O["door"],O.get("joint",(44,47,52)),z1=min(3.16,ed-.06)); O.get("bars") and [p.put(q&(np.abs(u-c)<.05)&(z>.95)&(z<3.1),(212,214,218)) for c in (d[0]+.10,d[1]-.10)]; lift and p.put(q&rr(u,z,(d[0]+d[1])/2-.2,(d[0]+d[1])/2+.2,1.35,1.75,.04),(28,84,168))
         # numerals of the class beside the outer windows, signs on the window band
-        if O["num"] and len(win)>3 and not O.get("rj"):
+        side_a=bool((q&(p.y>0)).any()); ns,sg,ld=extras(S,side_a if S.get("turn")!="rear" else not side_a)
+        if ld: a,b=ld; p.put(q&(u>a)&(u<b)&(z>1.45)&(z<3.10),O["door"],.35); p.seam(q&(u>a-.03)&(u<b+.03)&(z>1.42)&(z<3.13)&~((u>a)&(u<b)&(z>1.45)&(z<3.10)),.55); p.win(q,u,(a+b)/2-.27,(a+b)/2+.27,2.18,2.90,.07,frame=.035,fcol=(26,28,32),lit=True)
+        for a,b,k in sg: sign(p,q,u,z,a,b,k)
+        if ns is not None and O["num"]:
+            one=S.get("cls")==1
+            for c in ns: d=1 if one or S["name"][0]=="A" and infirst(S,np.array([c if (side_a!=(S.get("turn")=="rear")) else L-c]))[0] else 2; digit(p,q,u,z,c,d,O["num"],2.46,3.10)
+        elif O["num"] and len(win)>3 and not O.get("rj"):
             for e,(a,b) in enumerate(((win[0][1],win[1][0]),(win[-2][1],win[-1][0]))):
                 c=(a+b)/2; near=lambda c: S.get("cab") and bool(((q&(np.abs(u-c)<.2))&(m<3.2)).any()) or any(min(abs(c-(x0+x1)/2),abs(L-c-(x0+x1)/2))<.75 for x0,x1,_ in S.get("picto",()))
                 if b-a>=.34 and not near(c): digit(p,q,u,z,c,1 if S.get("cls")==1 or bool((infirst(S,np.array([m[q&(np.abs(u-c)<.2)].mean() if (q&(np.abs(u-c)<.2)).any() else -99.])))[0]) else 2,O["num"],*((2.14,2.80) if b-a>.46 else (2.26,2.68)))

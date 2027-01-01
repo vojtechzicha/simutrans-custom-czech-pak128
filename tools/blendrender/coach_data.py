@@ -5,6 +5,8 @@ CD (ČD) and RJ (RegioJet): one entry a type, `win` = (from, to, kind) from the 
   door: plug | fold | dbl (two leaves); first = spans with the yellow line; inv = dark window band (restaurant, sleeper, couchette);
   frame: w white, k black, b blue; roofp / roof: shape of the roof; ac = air conditioning on the roof; vents = ventilators;
   picto = signs on the window band; lift = number of the wide door
+  measured on photographs (demo: solve the perspective from equal windows and the ends): num / numb = where the class numbers stand on side a / b, signs / signsb = framed
+  pictograms (from, to, wheel | bike | cup), liftdoor = the low door of the wheelchair lift, winb / doorsb = the other side from its left, wz = glass from .. to above the rail
 COACH[family][row] and PAINT[family, livery][row]: the other operators. `win` and `doors` from the left as side a is seen (side a = the left side of
   the car, its front at the left), winb / doorsb = the other side from its left, if it differs. kinds as above and h high, x dark (staff).
   bands: (from, to, colour, options) up the wall, px = a thin line hanging from `to` (or standing on `from`), marks: (from, to, low, high, colour,
@@ -100,23 +102,20 @@ CD = {
         doors=E26, door="fold", inv=True, roofp="z", frame="w", ac=[(12.2, 14.2)],
         word="sleeper"),
     # --- ex-DR Bautzen UIC-Z/X 26.4 m, rebuilt
-    "Bbdgmee236": dict(  # Bbdgmsee236: 7 compartments, lift door, bike saloon
-        L=26.4, win=row(1.8, 7, 1.87, 1.1) + [(19.7, 20.3, "f"), (21.3, 22.4, "w"), (23.0, 24.1, "w")],
-        doors=[(0.5, 1.5), (18.1, 19.4), (24.9, 25.9)], door="plug", lift=1, roofp="z",
-        ac=[(9.5, 11.5)], picto=[(15.0, 17.2, "bike")]),
-    "Bdmpee233": dict(   # Bdmpee233-n2: open saloon, 10 windows with drop-light tops
-        L=26.4, win=[(3.8, 4.3, "f")] + row(5.1, 9, 1.9, 1.1) + [(22.2, 22.7, "f")],
-        doors=E26, door="plug", roofp="z", ac=[(9.5, 11.5), (15.0, 17.0)],
-        picto=[(2.4, 3.2, "bike")]),
-    "ARmpee829": dict(   # 1st class (22 seats) + bistro, inverted colours
-        L=26.4, win=[(1.9, 2.5, "f")] + row(3.2, 4, 1.9, 1.2) + row(11.8, 5, 2.2, 1.5) + [(23.9, 24.5, "f")],
-        doors=E26, door="plug", inv=True, first=[(0.5, 10.8)], roofp="z",
-        ac=[(4.0, 6.0), (15.0, 17.0)], word="bistro"),
-    "ARmpee832": dict(   # ex-BRcm: 1st class + bistro, wide windows in the bistro
-        L=26.4, win=[(1.9, 2.5, "f")] + row(3.2, 5, 1.9, 1.2) + [(13.3, 15.8, "w"), (16.6, 19.1, "w"),
-                                                               (19.9, 22.4, "w")],
-        doors=E26, door="plug", inv=True, first=[(0.5, 12.6)], roofp="z",
-        ac=[(4.0, 6.0), (15.0, 17.0)], word="bistro"),
+    "Bbdgmee236": dict(  # 7 compartments, wheelchair lift, bicycles: both sides measured on "Kolín, vlak Jan Jesenius, vůz Bbdgmee" and the picture on cd.cz
+        L=26.4, win=row(2.15, 7, 2.045, 1.23, "t") + [(20.05, 20.78, "w"), (21.58, 22.77, "w"), (23.32, 24.50, "w")],
+        winb=[(2.14, 3.25, "w"), (3.86, 5.02, "w")] + row(10.75, 7, 2.045, 1.23, "t"),
+        doors=[(0.6, 1.6), (24.8, 25.8)], door="plug", frame="w", roofp="z", ac=[(1.2, 3.0), (23.4, 25.2)], num=[3.81, 23.05], numb=[3.55, 22.60],
+        liftdoor=(18.28, 19.60), signs=[(17.14, 17.96, "wheel")], wz=(2.16, 3.11)),
+    "Bdmpee233": dict(   # open saloon, a narrow and ten wide windows, measured on "Czech Raildays 2013, Bdmpee233 ČD (02)"
+        L=26.4, win=[(3.66, 4.32, "w")] + row(5.08, 10, 1.965, 1.13),
+        doors=[(0.55, 1.5), (24.9, 25.85)], door="plug", frame="w", roofp="z", ac=[(1.0, 2.8), (5.2, 7.0)], num=[2.60, 24.35], wz=(2.16, 3.11)),
+    "ARmpee829": dict(   # 1st class and bistro, measured on "ARmpee829 ČeBu 01-05": a cup on the blank wall, the yellow line over both halves
+        L=26.4, win=[(1.95, 3.00, "t"), (3.64, 4.70, "w"), (5.34, 6.40, "w"), (7.03, 8.10, "t"), (8.76, 9.84, "w"), (13.95, 15.03, "t"), (20.90, 21.95, "w"), (22.78, 23.85, "t")],
+        doors=[(24.9, 25.9)], door="plug", inv=True, first=[(1.67, 24.8)], roofp="z", frame="w", ac=[(3.0, 4.2), (17.5, 18.6)], num=[24.35], signs=[(11.41, 12.24, "cup")], wz=(2.16, 3.11)),
+    "ARmpee832": dict(   # 1st class and bistro, measured on the operator's picture of the white one
+        L=26.4, win=[(2.50, 2.98, "t")] + row(3.87, 4, 2.13, 1.28) + row(12.84, 6, 1.87, 1.08) + [(24.24, 24.74, "w")],
+        doors=[(0.8, 1.9), (25.2, 26.1)], door="plug", inv=True, first=[(1.9, 12.15)], roofp="z", frame="w", ac=[(4.0, 6.0), (15.0, 17.0)], word="bistro", num=[3.43], wz=(2.16, 3.11)),
     "WLABmee823": dict(  # WLABmee-n2: sleeper, 10 compartments
         L=26.4, win=[(2.8, 3.5, "f")] + row(4.9, 10, 1.9, 1.0) + [(24.1, 24.6, "f")],
         doors=[(0.5, 1.5), (24.9, 25.9)], door="plug", inv=True, roofp="z",
