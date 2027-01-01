@@ -1,9 +1,8 @@
 agency: DPLiberec
 type: "T3R.SLF"
-image_offset: [0, 0]       # sprites carry their own placement (upstream convention)
 # Windows light up at night only while passengers are aboard.
 windows_lit_when_loaded: true
-copyright: TommPa9, Lubak91
+copyright: vojtechzicha      # original art: a 3D model rendered by tools/blendrender
 
 display:
   agency_en: "DPMLJ"
@@ -11,10 +10,15 @@ display:
   family_en: "Tatra T3R.SLF"
   family_cs: "Tatra T3R.SLF"
 
-# T3R.SLF of Dopravní podnik měst Liberce a Jablonce nad Nisou, 14 cars rebuilt 2012-2025 (31, 62): a low middle part like the
-# PLF, the single-arm pantograph. Figures as the PLF. Sprite: the VZ Prague T3R.PLF sheet painted zone by zone, the pantograph of
-# the VZ Plzeň sheet.
-# Regenerate: python tools/tramrender/liberec.py
+# T3R.SLF of Dopravní podnik měst Liberce a Jablonce nad Nisou, 14 cars rebuilt 2012-2025 (31,
+# 62): a low middle part like the PLF, the single-arm pantograph. Figures as the PLF.
+#
+# Sprites: a 3D model in the new style (January 2027). All Tatra T3 and its rebuilds are one
+# model (`t3.py`), in the scale of the trains: 1 m is as long on a tram as on the ČD 847. The
+# low-floor T3R.PLF and SLF are 1.1 m longer, with the windows and the middle door reaching down
+# between the bogies (photographs of Liberec, Plzeň and Prague cars). `<livery>@2x.png` is the
+# same sheet at double size, shown when zoomed in. Regenerate: `python
+# tools/blendrender/sheet.py dplj/t3r_slf`.
 
 vehicles:
   - id: "T3R.SLF"
@@ -38,7 +42,7 @@ vehicles:
       retire_month: 1
       waytype: schiene_tram
       freight: Passagiere
-      length: 12
+      length: 8
       engine_type: electric
       power: 160
       gear: 130

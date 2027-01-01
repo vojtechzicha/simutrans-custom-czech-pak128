@@ -1,11 +1,8 @@
 agency: DPPraha
 type: "T3R.PLF"
-# The sprites keep the upstream pak128_czr T3 placement (their dats use no
-# offset), so no extra shift.
-image_offset: [0, 0]
 # Windows light up at night only while passengers are aboard.
 windows_lit_when_loaded: true
-copyright: TommPa9, Lubak91
+copyright: vojtechzicha      # original art: a 3D model rendered by tools/blendrender
 
 display:
   agency_en: "DPP"
@@ -31,18 +28,15 @@ display:
 # around the middle, silver roof, window band and skirt, silver front with a
 # burgundy lobe round each headlamp meeting in a V).
 #
-# Sprite: the car has the VarCB3LF body of the Vario LF (tall windows, the red
-# belt dipping at the low-floor middle) with the classic T3 (Kardaus) ends and
-# a diamond pantograph (photos of 8284, 8277). So the body is TommPa9's Vario
-# drawing (the VZ Brno VarioLFR.E sheet) painted like the classic T3R.P in each
-# DPP scheme (grey roof with a light rim, light band and pillars round the
-# windows, red / wine lower body, light skirt; every colour one of the T3R.P
-# sheet's own shades), with both
-# end caps and the diamond pantograph from Lubak91's T3 drawing (the previous
-# sheet of this family, same livery), fitted per view; each view then placed
-# where the previous drawing sat, so pairs with a T3R.P still meet.
-# Economy scaled from CZR-Praha-Tatra_T3RP (840 000 / 24 / 100, gear 130):
-# a newer, longer low-floor car at the same 4 x 40 kW.
+# Economy scaled from CZR-Praha-Tatra_T3RP (840 000 / 24 / 100, gear 130): a newer, longer
+# low-floor car at the same 4 x 40 kW.
+#
+# Sprites: a 3D model in the new style (January 2027). All Tatra T3 and its rebuilds are one
+# model (`t3.py`), in the scale of the trains: 1 m is as long on a tram as on the ČD 847. The
+# low-floor T3R.PLF and SLF are 1.1 m longer, with the windows and the middle door reaching down
+# between the bogies (photographs of Liberec, Plzeň and Prague cars). `<livery>@2x.png` is the
+# same sheet at double size, shown when zoomed in. Regenerate: `python
+# tools/blendrender/sheet.py dpp/t3r_plf`.
 
 vehicles:
   - id: "T3R.PLF"
@@ -69,7 +63,7 @@ vehicles:
       retire_month: 1
       waytype: schiene_tram
       freight: Passagiere
-      length: 12
+      length: 8
       engine_type: electric
       power: 160
       gear: 130

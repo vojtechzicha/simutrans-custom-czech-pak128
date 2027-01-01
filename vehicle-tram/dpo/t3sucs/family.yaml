@@ -1,11 +1,8 @@
 agency: DPOstrava
 type: "T3SUCS"
-# Sprites were extracted from the compiled upstream pak with their tile
-# placement baked in, so no extra shift (the default [0, 4] sank them 4 px).
-image_offset: [0, 0]
 # Windows light up at night only while passengers are aboard.
 windows_lit_when_loaded: true
-copyright: Lubak91
+copyright: vojtechzicha      # original art: a 3D model rendered by tools/blendrender
 
 display:
   agency_en: "DPO"
@@ -13,17 +10,14 @@ display:
   family_en: "Tatra T3SUCS"
   family_cs: "Tatra T3SUCS"
 
-# Fields copied from the t3 family (Lubak91's CZ-Ostrava-T3 object).
-# The unmodernised T3SUCS as delivered, with the diamond pantograph: the classic
-# look the t3 sheet had until 2026-10, kept as its own object (new name
-# VZ-DPOstrava-T3SUCS-dpomodrozluta-T3SUCS) after t3 became the T3R.P. The
-# last unmodernised T3s (original resistance control with accelerator) left
-# service at the end of 2022 (cs.wikipedia, Tramvajová doprava v Ostravě),
-# hence retire 2023-01.
-# Sprite: the same patched base as t3 (tools/tramrender/dpo_tatra.py): Lubak91's
-# diamond recoloured yellow, black route-number box with an LED, FFFF53
-# headlights, FF211D tail lights, plain cab glass, no brown strip across the
-# window tops, ne / sw on the DPO front anchor.
+# The last unmodernised T3s (original resistance control with accelerator) left service at the
+# end of 2022 (cs.wikipedia, Tramvajová doprava v Ostravě), hence retire 2023-01.
+#
+# Sprites: a 3D model in the new style (January 2027). All Tatra T3 and its rebuilds are one
+# model (`t3.py`), in the scale of the trains: 1 m is as long on a tram as on the ČD 847. Doors,
+# windows and the gap between two coupled cars are measured on a photograph from straight above.
+# `<livery>@2x.png` is the same sheet at double size, shown when zoomed in. Regenerate: `python
+# tools/blendrender/sheet.py dpo/t3sucs`.
 
 vehicles:
   - id: "T3SUCS"
@@ -46,7 +40,7 @@ vehicles:
       retire_month: 1
       waytype: schiene_tram
       freight: Passagiere
-      length: 11
+      length: 7
       engine_type: electric
       power: 160
       gear: 130

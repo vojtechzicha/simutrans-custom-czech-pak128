@@ -1,11 +1,8 @@
 agency: DPPraha
 type: "T3M.2-DVC"
-# The sprites keep the upstream pak128_czr T3 placement (their dats use no
-# offset), so no extra shift.
-image_offset: [0, 0]
 # Windows light up at night only while passengers are aboard.
 windows_lit_when_loaded: true
-copyright: Lubak91
+copyright: vojtechzicha      # original art: a 3D model rendered by tools/blendrender
 
 display:
   agency_en: "DPP"
@@ -27,9 +24,11 @@ display:
 # side LED display, no cab air-conditioner, and the grey brake-resistor box of
 # the T3M on the rear part of the roof.
 #
-# Sprite: the VZ T3R.P sheet (Lubak91's shaded T3 drawing, as the native
-# CZR-Praha-Tatra_T3M.2 reused it) with those details redrawn. Economy as
-# upstream CZR-Praha-Tatra_T3M.2.
+# Sprites: a 3D model in the new style (January 2027). All Tatra T3 and its rebuilds are one
+# model (`t3.py`), in the scale of the trains: 1 m is as long on a tram as on the ČD 847. Doors,
+# windows and the gap between two coupled cars are measured on a photograph from straight above.
+# `<livery>@2x.png` is the same sheet at double size, shown when zoomed in. Regenerate: `python
+# tools/blendrender/sheet.py dpp/t3m2_dvc`.
 
 vehicles:
   - id: "T3M.2-DVC"
@@ -56,7 +55,7 @@ vehicles:
       retire_month: 1
       waytype: schiene_tram
       freight: Passagiere
-      length: 11
+      length: 7
       engine_type: electric
       power: 160
       gear: 130

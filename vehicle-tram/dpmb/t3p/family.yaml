@@ -1,9 +1,8 @@
 agency: DPBrno
 type: "T3P"
-image_offset: [0, 0]       # sprites carry their own placement (upstream convention)
 # Windows light up at night only while passengers are aboard.
 windows_lit_when_loaded: true
-copyright: Lubak91
+copyright: vojtechzicha      # original art: a 3D model rendered by tools/blendrender
 
 display:
   agency_en: "DPMB"
@@ -17,9 +16,13 @@ display:
 # T3P pairs (e.g. 1620 + 1589, 1628 + 1629 on line 6) and couple with every
 # Brno T3 variant.
 #
-# Livery: DPMB "unifik", the same as the T3G.
-# Sprite: the T3G sheet (vehicle-tram/dpmb/t3g, Lubak91's CZR-Brno-Tatra_T3G
-# repainted), since the two look the same at this scale. Economy as the T3G.
+# Livery: DPMB "unifik", the same as the T3G. Economy as the T3G.
+#
+# Sprites: a 3D model in the new style (January 2027). All Tatra T3 and its rebuilds are one
+# model (`t3.py`), in the scale of the trains: 1 m is as long on a tram as on the ČD 847. Doors,
+# windows and the gap between two coupled cars are measured on a photograph from straight above.
+# `<livery>@2x.png` is the same sheet at double size, shown when zoomed in. Regenerate: `python
+# tools/blendrender/sheet.py dpmb/t3p`.
 
 vehicles:
   - id: "T3P"
@@ -44,7 +47,7 @@ vehicles:
       retire_month: 1
       waytype: schiene_tram
       freight: Passagiere
-      length: 11
+      length: 7
       engine_type: electric
       power: 160
       gear: 130

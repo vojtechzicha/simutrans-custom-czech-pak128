@@ -74,7 +74,7 @@ def build(name,liv,tmp):
     """-> the sheet, the sheet at double size"""
     f=FAMILIES[name]; rows=len(f["metres"]); d=Path(tmp); thin=f["liveries"][liv]; has=range(rows)
     if isinstance(thin,dict): has=thin.get("rows",has); thin=thin.get("thin")
-    said=[int(v["fields"]["length"]) for v in sorted(yaml.safe_load((ROOT/"vehicle-rail"/name/"family.yaml").read_text(encoding="utf-8"))["vehicles"],key=lambda v:v["row"])]
+    said=[int(v["fields"]["length"]) for v in sorted(yaml.safe_load((ROOT/f"vehicle-{f.get('mode','rail')}"/name/"family.yaml").read_text(encoding="utf-8"))["vehicles"],key=lambda v:v["row"])]
     want=[length(m) for m in f["metres"]]; at=want; scale={}
     if "lengths" in f:                                                          # a unit whose joints fall between whole lengths: one scale for all of it, each section at its true place
         want=list(f["lengths"]); M=f["metres"]; u=f.get("unit",rows); at=[]
@@ -127,7 +127,7 @@ def main():
             if r.returncode or "Traceback" in r.stdout: sys.exit(r.stdout[-3000:])
             return print(d)
         with tempfile.TemporaryDirectory() as tmp:
-            out=Path(A.preview)/n if A.preview else ROOT/"vehicle-rail"/n/"sprites"; out.mkdir(parents=True,exist_ok=True)
+            out=Path(A.preview)/n if A.preview else ROOT/f"vehicle-{FAMILIES[n].get('mode','rail')}"/n/"sprites"; out.mkdir(parents=True,exist_ok=True)
             for im,x in zip(build(n,l,Path(A.keep)/n/l if A.keep else tmp),("","@2x")): im.save(out/f"{l}{x}.png")
             print(out/f"{l}.png",flush=True)
     with ThreadPoolExecutor(A.jobs) as ex: list(ex.map(one,todo))

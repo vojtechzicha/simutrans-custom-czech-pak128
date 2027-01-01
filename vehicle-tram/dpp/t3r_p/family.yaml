@@ -1,11 +1,8 @@
 agency: DPPraha
 type: "T3R.P"
-# The sprites keep the upstream pak128_czr T3 placement (their dats use no
-# offset), so no extra shift.
-image_offset: [0, 0]
 # Windows light up at night only while passengers are aboard.
 windows_lit_when_loaded: true
-copyright: Lubak91
+copyright: vojtechzicha      # original art: a 3D model rendered by tools/blendrender
 
 display:
   agency_en: "DPP"
@@ -30,11 +27,11 @@ display:
 # sides and no silver "V" on the front: a plain burgundy nose with the round
 # headlamps, dark bumper and silver skirt below (photos of 8571, 8573-8575).
 #
-# Sprite: Lubak91's shaded T3R.P drawing (pak128_czr Praha Tatra_T3.png, the
-# art of the native CZR-Praha-Tatra_T3RP), shapes and placement unchanged,
-# painted exactly like the VZ T3R.PLF (same generator, same colours): diamond
-# pantograph ochre-yellow, glass on the lit-window specials, amber LED
-# displays, cab A/C box. Economy as upstream CZR-Praha-Tatra_T3RP.
+# Sprites: a 3D model in the new style (January 2027). All Tatra T3 and its rebuilds are one
+# model (`t3.py`), in the scale of the trains: 1 m is as long on a tram as on the ČD 847. Doors,
+# windows and the gap between two coupled cars are measured on a photograph from straight above.
+# `<livery>@2x.png` is the same sheet at double size, shown when zoomed in. Regenerate: `python
+# tools/blendrender/sheet.py dpp/t3r_p`.
 
 vehicles:
   - id: "T3R.P"
@@ -61,7 +58,7 @@ vehicles:
       retire_month: 1
       waytype: schiene_tram
       freight: Passagiere
-      length: 11
+      length: 7
       engine_type: electric
       power: 160
       gear: 130

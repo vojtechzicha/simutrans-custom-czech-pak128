@@ -1,9 +1,8 @@
 agency: DPBrno
 type: "T3R"
-image_offset: [0, 0]       # sprites carry their own placement (upstream convention)
 # Windows light up at night only while passengers are aboard.
 windows_lit_when_loaded: true
-copyright: Lubak91
+copyright: vojtechzicha      # original art: a 3D model rendered by tools/blendrender
 
 display:
   agency_en: "DPMB"
@@ -23,13 +22,14 @@ display:
 # windscreen / rear window up to the roof edge (bmhd drawing t3r.svg, photos
 # of 1663 + 1664).
 #
-# Sprite: the upstream CZR-Brno-Tatra_T3R is only a classic-front T3 body with a
-# single-arm pantograph, so the art starts from the finished T3R.PV sprite of
-# this repo (vehicle-tram/dpmb/t3r_pv: Lubak91's T3R.P drawing with the Kardaus
-# masks, single-arm pantograph and cab air-conditioner, same palette), with
-# the T3R's red end masks and dark two-leaf doors. Length 11 like the T3R.PV.
-# Economy scaled from CZR-Brno-Tatra_T3R (840 000 / 24 / 100, gear 130) with the
-# stronger 4 x 47 kW traction; retirement brought forward (being replaced).
+# Economy scaled from CZR-Brno-Tatra_T3R (840 000 / 24 / 100, gear 130) with the stronger 4 x 47
+# kW traction; retirement brought forward (being replaced)
+#
+# Sprites: a 3D model in the new style (January 2027). All Tatra T3 and its rebuilds are one
+# model (`t3.py`), in the scale of the trains: 1 m is as long on a tram as on the ČD 847. Doors,
+# windows and the gap between two coupled cars are measured on a photograph from straight above.
+# `<livery>@2x.png` is the same sheet at double size, shown when zoomed in. Regenerate: `python
+# tools/blendrender/sheet.py dpmb/t3r`.
 
 vehicles:
   - id: "T3R"
@@ -54,7 +54,7 @@ vehicles:
       retire_month: 1
       waytype: schiene_tram
       freight: Passagiere
-      length: 11
+      length: 7
       engine_type: electric
       power: 188
       gear: 130

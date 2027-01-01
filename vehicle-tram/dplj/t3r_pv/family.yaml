@@ -1,9 +1,8 @@
 agency: DPLiberec
 type: "T3R.PV"
-image_offset: [0, 0]       # sprites carry their own placement (upstream convention)
 # Windows light up at night only while passengers are aboard.
 windows_lit_when_loaded: true
-copyright: TommPa9, Lubak91
+copyright: vojtechzicha      # original art: a 3D model rendered by tools/blendrender
 
 display:
   agency_en: "DPMLJ"
@@ -11,9 +10,14 @@ display:
   family_en: "Tatra T3R.PV"
   family_cs: "Tatra T3R.PV"
 
-# T3R.PV of Dopravní podnik měst Liberce a Jablonce nad Nisou (standard gauge), twelve cars of 2003-2008. Figures as the DPP one.
-# Sprite: Lubak91's T3 drawing (the VZ Olomouc T3R.P sheet) painted zone by zone.
-# Regenerate: python tools/tramrender/liberec.py
+# T3R.PV of Dopravní podnik měst Liberce a Jablonce nad Nisou (standard gauge), twelve cars of
+# 2003-2008. Figures as the DPP one.
+#
+# Sprites: a 3D model in the new style (January 2027). All Tatra T3 and its rebuilds are one
+# model (`t3.py`), in the scale of the trains: 1 m is as long on a tram as on the ČD 847. Doors,
+# windows and the gap between two coupled cars are measured on a photograph from straight above.
+# `<livery>@2x.png` is the same sheet at double size, shown when zoomed in. Regenerate: `python
+# tools/blendrender/sheet.py dplj/t3r_pv`.
 
 vehicles:
   - id: "T3R.PV"
@@ -37,7 +41,7 @@ vehicles:
       retire_month: 1
       waytype: schiene_tram
       freight: Passagiere
-      length: 11
+      length: 7
       engine_type: electric
       power: 188
       gear: 130
