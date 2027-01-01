@@ -15,7 +15,9 @@ C=dict(najbrt2=dict(roof=NAVY,hood=NAVY,body=SKY,low=WHITE,skirt=NAVY,door=TBLUE
 # outline measured on the scale side drawing: the cab dome rises above the roof
 PX=[0,16.6,17.0,17.4,17.85,18.35,18.86,19.39,19.71,20.03,20.44,20.86,21.08,21.29,21.45,21.58,21.66]; PZ=[3.74,3.74,3.80,3.97,4.14,4.20,4.17,3.98,3.78,3.55,3.16,2.70,2.30,1.86,1.50,1.25,.95]
 ztop=lambda x: pchip(PX,PZ,x)
-def zbot(x): return np.interp(x,[0,1.95,2.15,12.9,13.1,17.5,17.8,21.3,21.64],[.86,.86,.33,.33,.92,.92,.40,.38,.55])
+# bogie and the gap in the skirt for it: solved from two photographs against the windows (RegioFox at PESA factory,
+# Bydgoszcz / Rakovník, RegioFox PID (02)); axles at 15.3 and 17.7, the first model had them 1.15 m too far back
+def zbot(x): return np.interp(x,[0,1.95,2.15,14.5,14.7,18.7,18.95,21.3,21.64],[.86,.86,.33,.33,.92,.92,.40,.38,.55])
 def halfw(x):
     t=np.clip((x-17.9)/3.74,0,1); w=1.41*(1-.11*t**2.0); s=np.clip((x-20.95)/.712,0,1); return w*(1-s**3.2)**(1/3.2)
 ARCZ=[1.45,1.94,2.3,2.65,2.9,3.08,3.21,3.31,4.3]; ARCX=[20.85,20.60,20.35,20.04,19.78,19.55,19.25,18.5,18.4]   # edge of the navy hood on the side
@@ -37,7 +39,7 @@ def paint(x,y,z,ny,car):
         if LIV=="najbrt2": put((z>3.23)&(z<3.31)&(x<arc+.03),WHITE)
         else: q=(z>3.20)&(z<3.46)&(x<18.45)&side; put(q,RED); k3[q]=(0,1,0)
         put((np.abs(x-arc)<.05)&(z>1.45)&(z<3.31)&side,WHITE); put(cabin,NAVY)
-        put((z<=.84)&(x>2.0)&(x<13.1),NAVY)
+        put((z<=.84)&(x>2.0)&(x<14.7),NAVY)
     elif LIV=="plzenskykraj":
         put(body|(z<=1.47)|((x>=arc)&(z<1.80)&(ay<.70)),C["body"]); put((z<=1.0)&(x<17.75),C["skirt"])
         for s in (1,-1):
@@ -137,8 +139,8 @@ def details(car):
     prim("box",(4.3,.3,3.82),(.5,.5,.16),RB,.5,bev=.03); prim("box",(7.3,-.3,3.80),(.7,.6,.12),RB,.5,bev=.03)
     for X in np.arange(1.2,11,1.4): prim("box",(X,0,3.745),(.03,1.9,.006),(24,38,92),.6)
     # running gear
-    bogie(0,2.9,True); bogie(15.3,2.4)
-    prim("box",(11.0,0,.9),(21,2.3,.5),(20,20,21),.9); prim("box",(7.5,0,.42),(10.4,2.4,.26),(28,28,30),.9)
+    bogie(0,2.9,True); bogie(16.45,2.4)
+    prim("box",(11.0,0,.9),(21,2.3,.5),(20,20,21),.9); prim("box",(8.35,0,.42),(12.1,2.4,.26),(28,28,30),.9)
     prim("box",(18.6,0,.42),(.9,1.5,.25),(36,34,32),.8)
     # coupler
     prim("box",(21.75,0,.95),(.5,.22,.2),(70,70,70),.5); prim("box",(22.02,0,.95),(.26,.40,.38),(120,120,118),.4,bev=.05); prim("cyl",(22.17,.08,.95),(.2,.2,.06),(40,40,40),.5,axis="x"); prim("box",(21.95,0,1.17),(.3,.34,.07),(214,178,60),.5)
