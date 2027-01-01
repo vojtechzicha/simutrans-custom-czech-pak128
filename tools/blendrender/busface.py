@@ -75,13 +75,15 @@ def ebn_back(p,x,z,u,ay,g,o,G):                                                #
     light(p,-1,g|(x<.24),np.hypot(ay-1.13,z-1.11),.10,red=(214,40,34)); tcorner(p,-1,-1,x,1.11,.95,1.28,.13,near=.45); p.put((x<.3)&(np.hypot(ay-1.08,z-2.50)<.055),(186,34,34)); plate(p,g,ay,z,.52,.27,.06)
     v=p.flank&(x>.75)&(x<1.21)&(z>1.95)&(z<2.25); p.put(v,(18,19,21),.5); p.put(v&(np.mod(z,.075)<.03),(62,66,70),.5)
 # ---------------------------------------------------------------- Temsa Avenue Electron: Škoda E'City 36BB and 36Tr
-def tm(p,m,z,y,ay,g,o,G):
-    f=m<1.2; p.put(f&(z<1.14),o["nose"]); p.put((m<1.45)&(z>2.90),BLK,.25); p.put((m<.80)&(z>=1.10)&(z<2.95),BLK,.3); p.glass((m<.80)&rr(y,z,-1.20,1.20,1.20,2.62,.14)&(p.nx>.2),False,(30,36,42)); p.put(g&(z<1.36)&(z>1.18)&(ay<.9),(16,17,19),.4); dots(p,g,y,z,-.90,.90,2.66,2.92,o["led"],seed=3)
-    p.put(f&(z<.58)&(m<.8),o["chin"]); o["corner"] and 0; o["half"] and p.put((m<.8)&(y>.02)&(z<1.06),o["half"]); p.put(g&(np.abs(z-1.10)<.05)&(ay<.95),(14,15,17)); pod=g&(ay>.66)&(np.abs(z-.80-.30*(ay-.9))<.13); p.put(pod,(16,17,19),.3)
-    light(p,1,g,np.hypot((ay-.98)*.9,z-.83),.10); tcorner(p,1,1,m,.84,.80,1.20,.10,near=.5); p.put(g&(np.hypot(ay-.78,z-.78)<.05),(196,200,203)); p.put(g&(z<.40)&(ay<.9),(26,27,29),.6); plate(p,g,ay,z,.50); p.put(g&(np.abs(z-.94)<.03)&(ay<.30)&(noise(y,z*0,.09,7)>.40),(120,124,128))
-def tm_back(p,x,z,u,ay,g,o,G):
-    p.put(g|(x<.10),o["rpanel"]); p.put((g|(x<.35))&(z>1.42)&(z<2.96),BLK,.35); p.glass(g&rr(u,z,-1.0,1.0,1.60,2.44,.08),True); dots(p,g,u,z,.26,.86,2.52,2.76,o["led"],seed=8); o["half"] and p.put(g&(u<0)&(z<1.42),o["half"]); p.put(g&(z<.58),o["rbump"]); p.put(g&(np.abs(z-.58)<.014),(40,42,45))
-    lt=g&(ay>.62)&(ay<1.22)&(np.abs(z-.80)<.07); p.put(lt,(150,28,28),.3); light(p,-1,g,np.hypot((ay-1.10)*.8,z-.80),.11,red=(214,40,34)); tcorner(p,-1,-1,x,.82,.90,1.28,.12,near=.45); plate(p,g,ay,z,.48); p.put(g&(np.hypot(ay-1.06,z-2.90)<.045),(190,36,34))
+def tm(p,m,z,y,ay,g,o,G):                                                     # off Prague 509 (1) and Ostrava 3758 (measure/skoda_36tr.py): the black of the screen ends in a V over the emblem, slanting black lamps, the front of the roof cover
+    f=(m<.42)|(m<.62)&~p.flank; p.put(f&(z<2.84),o["nose"]); v=np.interp(ay,[0,.16,1.02,1.16],[.70,.735,.935,1.0]); scr=f&(z>v)&(z<2.83); p.put(scr,BLK,.3); p.glass(scr&(z>1.07)&(z<2.28)&(ay<1.19)&(p.nx>.15),False,(30,36,42)); dots(p,g,y,z,-.84,.84,2.38,2.62,o["led"],seed=3); p.put((m<.95)&(z>2.86),o["cap"])
+    o["half"] and p.put(f&(y>.03)&(y<1.0)&(z<v),o["half"]); p.put(f&(z<.33),o["chin"]); o.get("chinz") and p.put(f&(z<o["chinz"]),o["chin"]); lens=f&(ay<.62)&(z>.475+.13*(ay/.62)**2)&(z<.64+.03*(ay/.62)**2); o["fstripe"] and p.put(lens,o["fstripe"] if not isinstance(o["fstripe"],list) else SILVER)
+    pod=(m<.55)&poly(ay,z,[(.585,.625),(.80,.55),(1.06,.64),(1.26,.84),(1.02,.79)]); p.put(pod,(20,22,25),.3); [p.put(pod&(np.hypot(ay-a,z-b)<.050),(200,206,210),.2) for a,b in ((.965,.70),(.82,.64),(1.09,.765))]; light(p,1,pod,np.hypot((ay-.92)*.8,z-.685),.085); tcorner(p,1,1,m,.72,.80,1.24,.11,near=.48)
+    p.put((m<.5)&(np.hypot(ay-1.08,z-.42)<.045),(200,205,208)); plate(p,g,ay,z,.355,.28,.06); p.put(g&(np.hypot(y,z-.755)<.075),(150,155,159),.2); p.put(g&(np.abs(y+.10-(z-.98)*2.0)<.016)&(z<1.28)&(z>.98),(12,12,13))
+def tm_back(p,x,z,u,ay,g,o,G):                                                 # off 509 (7): the window black up to the roof, a hexagon in the colour of the body, black below it with the lamps, the bumper
+    f=x<.24; p.put((x<.45)&(z<2.88),BLK,.35); p.put((x<.20)&(z>2.66),o["rtop"]); hx=f&poly(ay,z,[(1.30,1.95),(.79,1.61),(-.1,1.61),(-.1,.705),(.578,.705),(1.30,1.37)]); p.put(hx,o["rpanel"]); o["half"] and p.put(hx&(u<.10)&(u>-.84),o["half"]); p.glass(g&(ay<1.02)&(z>1.86)&(z<2.52),True); dots(p,g,u,z,.26,.62,2.18,2.46,o["led"],seed=8)
+    [p.put(g&(np.hypot(ay-.96,z-2.50)<.045),(186,36,34),.2)]; bm=f&(z<np.interp(ay,[0,.45,1.05,1.3],[.655,.62,.53,.53])); p.put(bm,o["rbump"]); lt=(x<.22)&(ay>.46)&(ay<1.06)&(np.abs(z-.665+.14*(ay-.46))<.050); p.put(lt,(190,195,199),.25); p.put(lt&(ay<.80),(196,36,38),.2); light(p,-1,g,np.hypot((ay-.72)*.8,z-.63),.085,red=(214,40,34)); tcorner(p,-1,-1,x,.62,.80,1.28,.12,near=.45)
+    p.put((x<.2)&(np.hypot(ay-1.03,z-.47)<.045),(150,30,34)); plate(p,g,ay,z,.97,.27,.06)
 # ---------------------------------------------------------------- Solaris Urbino III, Trollino, Škoda 26Tr - 28Tr: after "85th anniversary of trolleybuses in Sofia - Škoda 27Tr Solaris III", "Bus SolarisUrbino15 Plzen.501", "Škoda 26Tr Solaris III - Stara Zagora 1047" (the rear)
 SILVER=(168,173,177)
 def sol3(p,m,z,y,ay,g,o,G):                                                   # off the front view of the catalogue "Trollino" and 3721 (measure/solaris3.py): the foot of the screen slants, 1.01 m on the door side, 1.22 on the driver's
@@ -193,8 +195,6 @@ TYPES={"nb":dict(ROOF=2.81,SEC=[(1.20,.30),(1.255,.45),(1.275,.75),(1.275,2.42),
 TYPES["sw"]=dict(TYPES["uw"],ROOF=2.95,SEC=[(1.19,.30),(1.25,.45),(1.275,.75),(1.275,2.60),(1.25,2.76),(1.16,2.87),(.98,2.92)],nose=[(.30,.14),(.50,.05),(.80,0),(1.10,.03),(2.0,.14),(2.70,.24),(2.86,.36),(2.96,.66)],bow=(.32,3.2,.09),tail=[(.30,.08),(.60,0),(2.6,.06),(2.84,.14),(2.96,.32)],round=(.16,4.6,.03),
                  BZ=1.33,GT=2.84,W=(1.44,2.52),drv=(.62,2.0,1.16),EDGE=2.84,hop=2.14,face=sw,back=sw_back,end=(.62,1.5),hatch=(6.4,))
 TYPES["nc"]=dict(TYPES["nb"],hatch=(4.9,14.4))
-TYPES["tm"]=dict(TYPES["uw"],ROOF=3.28,SEC=[(1.19,.30),(1.25,.45),(1.275,.75),(1.275,2.70),(1.26,2.94),(1.22,3.14),(1.08,3.25)],nose=[(.30,.12),(.50,.04),(.80,0),(1.10,.03),(2.0,.16),(2.70,.32),(2.95,.50),(3.15,.86),(3.29,1.35)],bow=(.36,3.0,.10),tail=[(.30,.08),(.60,0),(2.6,.08),(3.0,.20),(3.29,.52)],round=(.20,4.2,.04),
-                 BZ=1.18,GT=2.95,W=(1.30,2.56),drv=(.72,1.95,1.08),EDGE=2.95,hop=2.14,face=tm,back=tm_back,end=(.62,.62),hatch=())
 TYPES["cw"]=dict(TYPES["uw"],ROOF=3.06,SEC=[(1.20,.30),(1.255,.45),(1.275,.75),(1.275,2.74),(1.26,2.88),(1.16,2.99),(.94,3.03)],nose=[(.30,.16),(.40,.03),(.55,0),(.80,.01),(1.22,.035),(1.72,.065),(2.3,.125),(2.75,.18),(2.94,.25),(3.02,.50),(3.07,.95)],bow=(.24,7.,.10),tail=[(.30,.06),(.45,.02),(.70,.0),(2.1,.0),(2.79,.05),(2.95,.11),(3.02,.30),(3.07,.62)],round=(.12,8.,.03),
                  BZ=1.16,GT=2.87,W=(1.27,2.72),drv=(.70,2.0,1.10),EDGE=2.88,hop=2.26,face=cw,back=cw_back,end=(.62,.62),hatch=(7.6,),grille=(2.10,.62,.58,1.20),mir=cw_ears)
 LEZ,HIZ=[.30,.353,.48,.525,.685,.725,1.25,3.10],[.29,.34,.46,.614,.782,.893,1.43,3.28]      # the same places of the face on the LE and on the high-floor LINE (measure/crossway_line_13.py)
@@ -265,3 +265,10 @@ TYPES["sol3"]=dict(TYPES["uw"],ROOF=2.85,SEC=[(1.20,.33),(1.255,.45),(1.275,.75)
 TYPES["sol4"]=dict(TYPES["uw"],ROOF=2.97,SEC=[(1.20,.31),(1.255,.42),(1.275,.72),(1.275,2.36),(1.235,2.55),(1.195,2.73),(1.15,2.88),(1.0,2.95)],nose=[(.30,.04),(.42,.0),(.70,.01),(.95,.03),(2.38,.05),(2.75,.11),(2.85,.16),(2.93,.50),(2.97,1.1)],bow=(.34,3.2,.06),tail=[(.38,.03),(.55,.0),(1.3,.0),(1.62,.05),(2.70,.03),(2.85,.12),(2.97,.35)],round=(.20,4.5,.03),
     BZ=1.18,GT=2.36,W=(1.34,2.30),EDGE=2.73,drv=None,door=("plug",.32,2.35),rub=None,crease=None,trap=True,hatch=(),bellowcol=(140,144,148),hop=0,face=sol4,back=sol4_back,mir=sol4_ears)
 TYPES["ebn"]=dict(TYPES["cn"],ROOF=2.62,BZ=.965,GT=2.36,W=(1.34,2.25),EDGE=2.37,rub=.945,door=("plug",.28,2.33),hatch=(),face=ebn,back=ebn_back)
+def tm_ears(col):
+    """horns from the corners of the roof, the door side's far in front"""
+    def f(at):
+        rod((at(.40),-1.22,2.62),(at(-.10),-1.38,2.62),.10,(26,27,29)); box(at(-.06),at(-.24),-1.52,-1.28,1.98,2.56,col,.5,.05); rod((at(.50),1.24,2.50),(at(.34),1.40,2.50),.09,(26,27,29)); box(at(.44),at(.26),1.29,1.52,1.92,2.48,col,.5,.05)
+    return f
+TYPES["tm"]=dict(TYPES["uw"],ROOF=3.19,SEC=[(1.20,.28),(1.255,.42),(1.275,.72),(1.275,2.84),(1.265,2.90),(1.24,3.00),(1.17,3.10),(1.0,3.17)],nose=[(.28,.07),(.42,.0),(.72,.0),(1.0,.02),(2.0,.08),(2.80,.15),(2.90,.14),(3.02,.22),(3.12,.42),(3.19,.95)],bow=(.34,3.2,.05),tail=[(.36,.06),(.50,.0),(.72,.03),(1.6,.0),(2.0,.03),(2.66,.06),(2.88,.10),(3.05,.16),(3.19,.45)],round=(.22,4.,.03),
+    BZ=1.16,GT=2.86,W=(1.25,2.24),EDGE=2.87,drv=None,door=("plug",.29,2.28),rub=None,crease=None,hatch=(),hop=0,exz=(2.55,2.82),face=tm,back=tm_back,mir=tm_ears)

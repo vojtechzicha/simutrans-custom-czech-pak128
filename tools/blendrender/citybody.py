@@ -88,9 +88,9 @@ def sides(p,m,x,z,o,G):
         a,b=(W[1] if len(W[0])>2 else W[0])[:2] if G.sdisp is True else G.sdisp; dots(p,R,-m,z,-b+.06,-max(a,b-1.35)-.06,z1-.25,z1-.03,o["led"],seed=6)
     o["late"] and o["late"](p,m,x,z,R,Lf)
     if o.get("excl"):                                                       # the three exclamation marks of Ostrava over the second door: dots on the roof edge, strokes up the roof (outlined on the buses, full here)
-        c=sum(sorted(G.DR)[1])/2; E=G.EDGE; r=(y<-.9)&(z>GT-.02)&(z<E+.03)
+        c=sum(sorted(G.DR)[1])/2; E=G.EDGE; x0,x1=getattr(G,"exz",None) or (E-.27,E-.02); r=(y<-.9)&(z>min(G.GT-.02,x0))&(z<E+.03)
         if o.get("field"): p.put(r&(np.abs(m-c)<.95+.8*(z-GT)),o["field"]); p.put(r&(np.abs(m-G.DR[0][1]-.62-1.3*(z-GT))<.25),o["field"])
-        for i in (-1,0,1): q=np.abs(m-c-i*.58)<.13; p.put(r&q&(z>E-.27)&(z<E-.02),o["excl"]); any(k_[0]+.3<c<k_[1]-.3 and k_[3]>.1 for k_ in G.parts) or p.put((y<-.40)&(y>-1.13)&q&(z>E+.05),o["excl"])
+        for i in (-1,0,1): q=np.abs(m-c-i*.58)<.13; p.put(r&q&(z>x0)&(z<x1),o["excl"]); any(k_[0]+.3<c<k_[1]-.3 and k_[3]>.1 for k_ in G.parts) or p.put((y<-.40)&(y>(-1.13 if E<2.8 or G.kind=="sol" else -1.27))&q&(z>E+.05),o["excl"])
 def step(G,m):
     """the hump of the low-entry SOR: how much higher the upper body is at m metres from the front (G.hump = from, to, height)"""
     h=getattr(G,"hump",None); return h[2]*(np.clip((m-h[0])/(h[1]-h[0]),0,1) if getattr(G,"WR",None) else sm((m-h[0])/(h[1]-h[0]))) if h else 0.0
