@@ -382,8 +382,7 @@ rendered in Blender by `tools/blendrender/`. Look inspired by CZTR ("Czech reali
 shape measured on scale drawings and checked against photographs, all in one scale (that of the
 ČD 847), soft edges, ground shadow, lit windows, and a second sheet at double size for zooming in. How to
 make one is in [`CLAUDE.md`](CLAUDE.md), "Trains and trams: the new style". Buses, trolleybuses, ships, stations
-and buildings will move to this style later; until then they are made as follows. Only the cars of the Petřín
-funicular are left of the older trains.
+and buildings will move to this style later; until then they are made as follows.
 
 - **Rendered** from box models in the pak128 projection: `tools/busrender/` (road),
   and `tools/shiprender/` (the PID ferries).

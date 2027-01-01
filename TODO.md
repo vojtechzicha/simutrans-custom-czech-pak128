@@ -23,7 +23,7 @@ the owner's. Later the other vehicles, stations and buildings follow.
 - [x] Every electric and battery unit, 29 families, and the Prague metro (1 January 2027).
 - [x] Every locomotive, 44 families, and every coach and control car, 38 families (1 January 2027).
 - [x] Every tram, 68 families (1 January 2027).
-- [ ] The cars of the Petřín **funicular**, the last old rail vehicles.
+- [x] The two cars of the Petřín funicular (1 January 2027): no rail vehicle is left in the old style.
 - [ ] Trams, better sources wanted: photographs of Křižík's cars and the Trabuko, lengths of the historic cars, a side view of
   the 15T, 45T and 52T, the door side of a turquoise Vario LF and LF3 (do they carry the "!!!" too?).
 - [ ] The cars of the Petřín funicular (`vehicle-rail/dpp/lanovka_1985`, `lanovka_2026`), the last old ones in `vehicle-rail/`.

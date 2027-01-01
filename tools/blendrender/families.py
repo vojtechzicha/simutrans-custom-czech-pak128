@@ -180,3 +180,5 @@ for _p,_m,_w,_l in (("dpmb/13t",(6.5,6.8,4.25,6.8,6.5),(3,)*5,("dpmbbilocervena"
                     ("dpp/52t",(10.45,3.9,3.89,3.9,10.45),(5,2,2,2,5),("pidsedocervena",)),("dpmb/45t",(11.05,9.5,11.05),(6,4,6),("dpmbbilocervena",)),("pmdp/40t",(9.6,10.54,9.6),(5,5,5),(_P,)),("dpo/39t_forcitysmart",(12.7,14.5),(6,7),("dpotyrkysova",)),("dpo/tangonf2",(14.1,11.4),(7,6),("dpotyrkysova",))):
     _tram(_p,"lowfloor.py",_m,("both",)*len(_m),none(*_l),_w)
 for _p,_m in (("dpp/ringhoffer",(9.6,)),("dpp/trabuko",(12.1,12.1)),("dpp/krizik_1891",(7.4,5.8,7.4,5.8)),("dpp/konka",(2.6,2.6,4.9,6.3,6.3,6.6,6.6,6.3,6.3)),("dpmb/konka",(2.6,2.6,4.9,6.5))): _tram(_p,"historic.py",_m,("both",)*len(_m),none("historicka"))
+# ---------------------------------------------------------------- the Petřín funicular
+for _p,_m,_l in (("dpp/lanovka_1985",12.1,"kremovozelena"),("dpp/lanovka_2026",12.3,"bilocerna")): FAMILIES[_p]=dict(script="funicular.py",metres=(_m,),lamps=("both",),liveries=none(_l))

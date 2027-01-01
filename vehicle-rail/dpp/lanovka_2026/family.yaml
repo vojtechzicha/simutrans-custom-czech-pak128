@@ -1,7 +1,6 @@
 agency: DPPraha
 type: "Petrin2026"
-copyright: vojtechzicha      # original art, drawn from scratch
-# no image_offset: the rail default [0, 4] matches the renderer's anchors
+copyright: vojtechzicha      # original art: a 3D model rendered by tools/blendrender
 
 # Windows light up at night only while passengers are aboard.
 windows_lit_when_loaded: true
@@ -26,9 +25,13 @@ display:
 # each end (photos: Commons "Petrin Funicular 2026", "Lanová dráha na Petřín
 # (2026-09-22)").
 #
-# Sprite: drawn from scratch, tools/railrender/dpp_funicular.py (regenerate with
-# `python tools/railrender/dpp_funicular.py lanovka_2026`), length 6, body drawn
-# level. Battery vehicle in game (user's choice 2026-09-26): no catenary needed.
+# Sprites: a 3D model in the new style (January 2027, `funicular.py`), in the scale of the
+# trains. The height of the body is measured against its width on photographs of the front;
+# drawn level, because the game draws every vehicle level on a slope. Passengers stand right
+# behind the front windows, so these light up at night with them. `<livery>@2x.png` is the
+# same sheet at double size, shown when zoomed in. Regenerate: `python
+# tools/blendrender/sheet.py dpp/lanovka_2026`.
+# Battery vehicle in game (user's choice 2026-09-26): no catenary needed.
 
 vehicles:
   - id: "2026"

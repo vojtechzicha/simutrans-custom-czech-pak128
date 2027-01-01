@@ -1,7 +1,6 @@
 agency: DPPraha
 type: "Petrin1985"
-copyright: vojtechzicha      # original art, drawn from scratch
-# no image_offset: the rail default [0, 4] matches the renderer's anchors
+copyright: vojtechzicha      # original art: a 3D model rendered by tools/blendrender
 
 # Windows light up at night only while passengers are aboard.
 windows_lit_when_loaded: true
@@ -24,9 +23,12 @@ display:
 # skirt and front apron, three-pane windscreen, DPP logo on the apron (photos:
 # Commons "Prague 07-2016 Petrin Funicular", "J21 958 Laurenziberg-Standseilbahn").
 #
-# Sprite: drawn from scratch, tools/railrender/dpp_funicular.py (regenerate with
-# `python tools/railrender/dpp_funicular.py lanovka_1985`), length 6. The body is
-# drawn level: the engine draws every vehicle level on slopes as well.
+# Sprites: a 3D model in the new style (January 2027, `funicular.py`), in the scale of the
+# trains. The height of the body is measured against its width on photographs of the front;
+# drawn level, because the game draws every vehicle level on a slope. `<livery>@2x.png` is the
+# same sheet at double size, shown when zoomed in. Regenerate: `python
+# tools/blendrender/sheet.py dpp/lanovka_1985`.
+#
 # Power: the cars are hauled by the winch rope; in game the car is a battery
 # vehicle (user's choice 2026-09-26) so the funicular track needs no catenary.
 # Real service dates (user's choice): buyable 1985 to 2024 only.

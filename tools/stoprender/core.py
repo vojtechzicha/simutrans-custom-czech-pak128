@@ -590,7 +590,7 @@ def downsample(out, litpx):
 def edge_darken(img, step=26.0, factor=0.86):
     """pak128 pixel-art edges: an opaque pixel next to a clearly brighter one
     (a material or face boundary inside the image) is darkened a step, as in
-    tools/railrender/style.polish's `edges`. Outer silhouettes are left alone,
+    the `edges` of the old train renderer's polish. Outer silhouettes are left alone,
     so tiles still join without seams."""
     out = img.copy()
     opaque = img[..., 3] >= 0.97

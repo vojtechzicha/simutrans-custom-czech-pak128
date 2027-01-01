@@ -193,9 +193,9 @@ Convention: a vehicle's windows light up at night **only while passengers are ab
 
 **The owner, 1 January 2027: "we'll never do the old style train ever again. We'll make sure all match the 847 scale but take inspiration from CZTR."** Everything in `vehicle-rail/` and `vehicle-tram/` that is made or changed from now on is a 3D model rendered in Blender, like the RegioFox `vehicle-rail/ceske-drahy/847`, the first one and the pattern, and the RegioShark `844`. CZTR ("Czech realistic replacement") is the OpenTTD set whose look the owner wants: soft light, muted and slightly dirty paint, real roof equipment and running gear, a light ground shadow.
 
-- **Never use the old methods for a train or a tram again**: no box renders, no zone repaints of pak128.CS drawings, no ported drawings. Their scripts are gone (git history before 1 January 2027); what is left of them serves the funicular.
+- **Never use the old methods for a train or a tram again**: no box renders, no zone repaints of pak128.CS drawings, no ported drawings. Their scripts are gone (git history before 1 January 2027).
 - **A request for a train or a tram means the new style, without asking.** Also a new livery, an art fix or another operator's copy of a train that is still in the old style: model the train and do all liveries of that family, so that no family mixes the two. One body is one script, with the liveries of every operator that runs it.
-- **Every train is done** since 1 January 2027 (table below): all units and railcars, the metro, all 44 locomotive families, all 38 coach families and, since the same day, all 68 tram families. Only the cars of the Petřín funicular are still in the old style.
+- **Every train is done** since 1 January 2027 (table below): all units and railcars, the metro, all 44 locomotive families, all 38 coach families and, since the same day, all 68 tram families. The two cars of the Petřín funicular came last, so no rail vehicle is in the old style any more.
 - **Only trains and trams so far** (owner on 1 January 2027: "continue with trams. Remember one scale rule"). Later every asset will be redone in this style; until the owner says so, buses, trolleybuses, ships, stations, buildings and signs keep the methods described in their sections.
 - CZTR is inspiration, our trains are our own models. Its sets are under CC BY-SA 3.0; converting its sprites (tried on 2027-01-01, it works) would put that licence on our sheets, so only if the owner asks for it.
 
@@ -258,6 +258,7 @@ A livery is only new paint on the same model. Lettering is a hint, not text. A l
 | `vario.py` | Vario LF, LFR, LF plus, LF plus/o, LF2, LF2 plus, LF3, LF3/2, LF2/2 IN, EVO1, EVO1/o, EVO2 |
 | `astra.py` | LTM 10.08, 03T Astra and Anitra, T2001 and 01 Trio, 05T Vektra |
 | `lowfloor.py` | 13T, 14T, 15T, 39T, 40T, 45T, 52T, Tango NF2 |
+| `funicular.py` | the cars of the Petřín funicular, 1985 and 2026 (`vehicle-rail/dpp/`): level on slopes, as the game draws every vehicle, and `battery` vehicles, so their track needs no catenary |
 | `historic.py` | the horse trams of Prague and Brno with their horses, Křižík's cars of 1891, the Ringhoffer car, the Trabuko |
 
 **Locomotives** share `loco.py` on top of `railcar.py`: the lamps of a vehicle with two cabs (`ends`, `light`, `corner`), bogies, roof gear, big letters (`letters`), the ČD logo.
@@ -287,9 +288,9 @@ A livery is only new paint on the same model. Lettering is a hint, not text. A l
 
 A sheet exactly twice as wide and high beside a vehicle's normal one: the fork shows it when zoomed in, at normal zoom nothing changes (fork `documentation/fork-features/double-size-pictures.md`). `sheet.py` writes it, `build.py` copies it (and its unlit twin) next to the normal sheet and the fork's makeobj adds it to the images by itself; the yaml needs nothing. An older game or the stock one skips it and shows the normal picture, an older makeobj leaves it out without a word, so build with one from 2027.
 
-### What is left of the old rail renderer (`tools/railrender/`)
+### The old rail renderer
 
-The scripts and source drawings of the old trains and trams were deleted on 1 January 2027; they are in the git history. Left are `render.py` (orthographic box raycaster in the pak128 projection), `railkit.py` (its calibration to native pak128.cs rail art) and `style.py` (rules of the old look, `polish`), and the only script that reads them: `dpp_funicular.py`, which draws the cars of the Petřín funicular (`vehicle-rail/dpp/`: lanovka_1985, lanovka_2026 → `VZ-DPPraha-rail.pak`). They have length 6, are drawn level, since the engine draws every vehicle level on slopes, and are `battery` vehicles, so the funicular track needs no catenary. They are the only rail vehicles that are not 3D models yet.
+Its scripts and source drawings (`tools/railrender/`, `tools/railpaint/`, `tools/tramrender/`) were deleted on 1 January 2027; they are in the git history.
 
 Sprites extracted from compiled paks with `tools/pak_extract.py` usually sit **4 px lower** than source coordinates, because makeobj already applied the rail `image_offset` [0, 4].
 
