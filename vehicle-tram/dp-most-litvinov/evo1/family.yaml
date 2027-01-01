@@ -1,12 +1,8 @@
 agency: DPMostLitvinov
 type: "EVO1"
-copyright: TommPa9
-
-# The source sprites carry the upstream lane placement (their dats use no
-# offset), so no extra shift; the default [0, 4] sank them 4 px.
-image_offset: [0, 0]
 # Windows light up at night only while passengers are aboard.
 windows_lit_when_loaded: true
+copyright: vojtechzicha      # original art: a 3D model rendered by tools/blendrender
 
 display:
   agency_en: "DPmML"
@@ -15,10 +11,13 @@ display:
   family_cs: "Pragoimex EVO1"
 
 # Pragoimex EVO1 #316: the 2015 prototype (tested in Prague), in Most since 2016;
-# unidirectional, runs solo. Sprite: the redrawn EVO1 body (TommPa9's Olomouc EVO1
-# template) in the standard DPmML yellow-red as worn on the EVO1: red roof and upper
-# body down to the window line (no yellow frieze), black window band, yellow belt,
-# red skirt, yellow doors, black front mask with yellow corners and a red apron.
+# unidirectional, runs solo.
+#
+# Sprites: a 3D model in the new style (January 2027). All trams of Pragoimex are one model
+# (`vario.py`), in the scale of the trains: 1 m is as long on a tram as on the ČD 847. The body is
+# 15.1 m long on bogies 7.5 m apart; doors and windows are solved by perspective on photographs.
+# `<livery>@2x.png` is the same sheet at double size, shown when zoomed in. Regenerate: `python
+# tools/blendrender/sheet.py dp-most-litvinov/evo1`.
 
 vehicles:
   - id: "EVO1"
@@ -42,7 +41,7 @@ vehicles:
       retire_month: 1
       waytype: schiene_tram
       freight: Passagiere
-      length: 12
+      length: 8
       engine_type: electric
       power: 260
 

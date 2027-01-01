@@ -1,9 +1,8 @@
 agency: DPBrno
 type: "03T"
-image_offset: [0, 0]       # sprites carry their own placement (upstream convention)
 # Windows light up at night only while passengers are aboard.
 windows_lit_when_loaded: true
-copyright: TommPa9
+copyright: vojtechzicha      # original art: a 3D model rendered by tools/blendrender
 
 display:
   agency_en: "DPMB"
@@ -11,33 +10,27 @@ display:
   family_en: "Škoda 03T6 Anitra"
   family_cs: "Škoda 03T6 Anitra"
 
-# Škoda 03T "Anitra" (Brno name of the Astra / Inekon LTM 10.08): three-section,
-# 50 % low-floor unidirectional tram. The two end sections ride on one motored
-# bogie each; the low-floor middle section is suspended between them
-# (4 axles). DPMB 1805-1821 delivered 2003-2006; the stock is being run down:
-# 6 active in 2026 (1807, 1809, 1812, 1813, 1815, 1817), 1811 / 1818 / 1820
-# stored. 20.09 m, 2.46 m wide, 24.2 t, 4 x 90 kW, 70 km/h, 42 seated + 113
-# standing (DPMB total 155). Doors on the right only: one single door in each
-# end section, two double doors in the middle section. The DPMB drawing
-# (anitra.png) shows the middle as the LONGEST section (6.8 m body vs 5.8 m
-# end bodies) and only two bogies.
-# Livery (DPMB white-red): red roof-edge band over a thin white line, black
-# window band, white line under the windows, red lower body whose top edge
-# sweeps down to the bumper at both ends, white skirt; the low-floor middle
-# section has its windows and bands set lower. Front: upright Astra cab with a
-# large, slightly raked windscreen, white face, black lamp housings, red
-# valance, white bumper; grey roof covers, joint covers over the bellows,
-# single-arm pantograph and a cab air-conditioning box on the front roof.
-# Sprites: redrawn from scratch as a 3D model rendered to the pak128.cs
-# projection (replaces the upstream CZR-Brno-Skoda_03T placeholder, which is
-# the Prague 14T drawing with its raked Porsche nose; the pak128.cs Astra
-# objects share that same silhouette). Sections 4 + 5 + 4 like upstream; the
-# joints are cut at the bellows centres so all three sections keep the
-# drawing's scale. The section placement in the tile follows the native
-# pak128.cs trams.
-# Economy: the upstream CZR-Brno-Skoda_03T fields (cost, running and fixed
-# cost); power split over the two motored end sections. Available until 2028
-# (the type is being withdrawn).
+# Škoda 03T "Anitra" (Brno name of the Astra / Inekon LTM 10.08): three-section, 50 % low-floor
+# unidirectional tram. The two end sections ride on one motored bogie each; the low-floor middle
+# section is suspended between them (4 axles). DPMB 1805-1821 delivered 2003-2006; the stock is
+# being run down: 6 active in 2026 (1807, 1809, 1812, 1813, 1815, 1817), 1811 / 1818 / 1820
+# stored. 20.09 m, 2.46 m wide, 24.2 t, 4 x 90 kW, 70 km/h, 42 seated + 113 standing (DPMB total
+# 155). Doors on the right only: one single door in each end section, two double doors in the
+# middle section. The DPMB drawing (anitra.png) shows the middle as the LONGEST section (6.8 m
+# body vs 5.8 m end bodies) and only two bogies. Livery (DPMB white-red): red roof-edge band
+# over a thin white line, black window band, white line under the windows, red lower body whose
+# top edge sweeps down to the bumper at both ends, white skirt; the low-floor middle section has
+# its windows and bands set lower. Front: upright Astra cab with a large, slightly raked
+# windscreen, white face, black lamp housings, red valance, white bumper; grey roof covers,
+# joint covers over the bellows, single-arm pantograph and a cab air-conditioning box on the
+# front roof. Available until 2028 (the type is being withdrawn)
+#
+# Sprites: a 3D model in the new style (January 2027). Astra, Anitra, Trio and Vektra are one
+# model (`astra.py`), in the scale of the trains: 1 m is as long on a tram as on the ČD 847. The
+# ends of 6.22 m stand on a fixed bogie each, the low section of 7.65 m hangs between them; doors
+# and windows are solved by perspective on photographs. `<livery>@2x.png` is the same sheet at
+# double size, shown when zoomed in. Regenerate: `python tools/blendrender/sheet.py
+# dpmb/03t_anitra`.
 
 vehicles:
   - id: "03T"
@@ -61,7 +54,7 @@ vehicles:
       retire_month: 12
       waytype: schiene_tram
       freight: Passagiere
-      length: 4
+      length: 3
       engine_type: electric
       power: 180
 
@@ -87,7 +80,7 @@ vehicles:
       retire_month: 12
       waytype: schiene_tram
       freight: Passagiere
-      length: 5
+      length: 4
 
   - id: "03T_3"
     display_id: "03T"
@@ -111,7 +104,7 @@ vehicles:
       retire_month: 12
       waytype: schiene_tram
       freight: Passagiere
-      length: 4
+      length: 3
       engine_type: electric
       power: 180
 

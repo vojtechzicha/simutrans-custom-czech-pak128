@@ -1,12 +1,8 @@
 agency: DPOlomouc
 type: "VarioLF_plus_o"
-copyright: TommPa9
-
-# The source sprites carry the upstream lane placement (their dats use no
-# offset), so no extra shift; the default [0, 4] would sink them 4 px.
-image_offset: [0, 0]
 # Windows light up at night only while passengers are aboard.
 windows_lit_when_loaded: true
+copyright: vojtechzicha      # original art: a 3D model rendered by tools/blendrender
 
 display:
   agency_en: "DPMO"
@@ -16,6 +12,12 @@ display:
 
 # Pragoimex VarioLF plus/o, DPMO 101-114 (2013-14): single-ended with doors on
 # both sides, run back-to-back in pairs (second car turned round).
+#
+# Sprites: a 3D model in the new style (January 2027). All trams of Pragoimex are one model
+# (`vario.py`), in the scale of the trains: 1 m is as long on a tram as on the ČD 847. The body is
+# 15.1 m long on bogies 7.5 m apart; doors and windows are solved by perspective on photographs.
+# `<livery>@2x.png` is the same sheet at double size, shown when zoomed in. Regenerate: `python
+# tools/blendrender/sheet.py dpmo/variolf_plus_o`.
 
 vehicles:
   - id: "VarioLF_plus_o"
@@ -42,7 +44,7 @@ vehicles:
       freight: Passagiere
       power: 320
       engine_type: electric
-      length: 12
+      length: 8
 
   - id: "VarioLF_plus_o-reverse"
     display_id: "VarioLF plus/o"
@@ -68,7 +70,7 @@ vehicles:
       freight: Passagiere
       power: 320
       engine_type: electric
-      length: 12
+      length: 8
 
 liveries:
   - color: dpmobilomodrocervena

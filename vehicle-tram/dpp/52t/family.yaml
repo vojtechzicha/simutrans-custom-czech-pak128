@@ -1,11 +1,8 @@
 agency: DPPraha
 type: "52T"
-# The sprites carry the upstream pak128.cs tram placement (front anchored where
-# the native Škoda 14T/15T sections sit on the track), so no extra shift.
-image_offset: [0, 0]
 # Windows light up at night only while passengers are aboard.
 windows_lit_when_loaded: true
-copyright: TommPa9
+copyright: vojtechzicha      # original art: a 3D model rendered by tools/blendrender
 
 display:
   agency_en: "DPP"
@@ -31,13 +28,14 @@ display:
 # red rectangle right of centre; the rear end repeats the scheme with tail
 # lights; dark single-arm pantograph behind the cab.
 #
-# Sprite: drawn new (no 52T exists upstream) with a box model rendered in the
-# pak128 projection. Section lengths follow the Škoda side drawing (9.4 + 4.4 +
-# 4.5 + 4.4 + 9.4 m -> 7 + 3 + 3 + 3 + 7 carunits = 23, like the 31.4 m 15T's
-# 8 + 7 + 8); every section is drawn exactly its own length from the front
-# anchor of TommPa9's native Škoda 14T/15T sections (hence the credit), body
-# height/width matched to the 15T. Economy scaled from CZR-Praha-Skoda_15T by
-# capacity (243 / 210) and split over the sections by length.
+# Economy scaled from CZR-Praha-Skoda_15T by capacity (243 / 210) and split over the sections by
+# length.
+#
+# Sprites: a 3D model in the new style (January 2027). The low-floor trams of Škoda and Stadler
+# are one model (`lowfloor.py`), in the scale of the trains: 1 m is as long on a tram as on the ČD
+# 847. The lengths of the five sections and the places of the doors are estimated from
+# photographs. `<livery>@2x.png` is the same sheet at double size, shown when zoomed in.
+# Regenerate: `python tools/blendrender/sheet.py dpp/52t`.
 
 vehicles:
   - id: "52T"
@@ -62,7 +60,7 @@ vehicles:
       retire_month: 1
       waytype: schiene_tram
       freight: Passagiere
-      length: 7
+      length: 5
       engine_type: electric
       power: 480
 
@@ -88,7 +86,7 @@ vehicles:
       retire_month: 1
       waytype: schiene_tram
       freight: Passagiere
-      length: 3
+      length: 2
       engine_type: electric
       power: 0
 
@@ -114,7 +112,7 @@ vehicles:
       retire_month: 1
       waytype: schiene_tram
       freight: Passagiere
-      length: 3
+      length: 2
       engine_type: electric
       power: 0
 
@@ -140,7 +138,7 @@ vehicles:
       retire_month: 1
       waytype: schiene_tram
       freight: Passagiere
-      length: 3
+      length: 2
       engine_type: electric
       power: 0
 
@@ -166,7 +164,7 @@ vehicles:
       retire_month: 1
       waytype: schiene_tram
       freight: Passagiere
-      length: 7
+      length: 5
       engine_type: electric
       power: 0
 

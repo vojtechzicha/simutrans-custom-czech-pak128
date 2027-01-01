@@ -1,9 +1,8 @@
 agency: DPBrno
 type: "KT8D5R.N2"
-image_offset: [0, 0]       # sprites carry their own placement (upstream convention)
 # Windows light up at night only while passengers are aboard.
 windows_lit_when_loaded: true
-copyright: TommPa9
+copyright: vojtechzicha      # original art: a 3D model rendered by tools/blendrender
 
 display:
   agency_en: "DPMB"
@@ -24,14 +23,14 @@ display:
 # fronts black round the windscreen, white line, red nose with the headlights,
 # white lower front.
 #
-# Sprite: TommPa9's CZR-Brno-Tatra_KT8D5.N2 drawing (identical to the Prague
-# KT8D5 sheet), shapes and tile placement unchanged, sections 8 + 5 + 8 as
-# upstream (they join). Upstream painted only the leading end grey-red; its
-# rear section (CZR-Brno-Tatra_KT8D5.N2c) was the old white-red KT8D5 end, so
-# both cab sections are now painted in the same scheme. Glass on the lit-window
-# specials, amber LED displays; the rear section keeps its lowered pantograph
-# and tail lights. Economy as upstream CZR-Brno-Tatra_KT8D5.N2; capacity and
-# weight split 8 : 5 : 8, power on both cab sections as upstream.
+# Glass on the lit-window specials, amber LED displays; the rear section keeps its lowered
+# pantograph and tail lights.
+#
+# Sprites: a 3D model in the new style (January 2027). All KT8D5 and T6A5 are one model
+# (`kt8.py`), in the scale of the trains: 1 m is as long on a tram as on the ČD 847. The joints
+# hang over the two middle bogies, which stand 7.5 m apart; doors and windows are solved by
+# perspective on photographs of both sides. `<livery>@2x.png` is the same sheet at double size,
+# shown when zoomed in. Regenerate: `python tools/blendrender/sheet.py dpmb/kt8d5r_n2`.
 
 vehicles:
   - id: "KT8D5R.N2"
@@ -56,7 +55,7 @@ vehicles:
       retire_month: 1
       waytype: schiene_tram
       freight: Passagiere
-      length: 8
+      length: 6
       engine_type: electric
       power: 180
 
@@ -82,7 +81,7 @@ vehicles:
       retire_month: 1
       waytype: schiene_tram
       freight: Passagiere
-      length: 5
+      length: 3
       engine_type: electric
       power: 0
 
@@ -108,7 +107,7 @@ vehicles:
       retire_month: 1
       waytype: schiene_tram
       freight: Passagiere
-      length: 8
+      length: 6
       engine_type: electric
       power: 180
 

@@ -1,10 +1,8 @@
 agency: DPOstrava
 type: "39T"
-# The sprites carry the native DPO tram placement, so no extra shift.
-image_offset: [0, 0]
 # Windows light up at night only while passengers are aboard.
 windows_lit_when_loaded: true
-copyright: vojtechzicha
+copyright: vojtechzicha      # original art: a 3D model rendered by tools/blendrender
 
 display:
   agency_en: "DPO"
@@ -12,20 +10,17 @@ display:
   family_en: "Škoda 39T ForCity Smart"
   family_cs: "Škoda 39T ForCity Smart"
 
-# Škoda 39T ForCity Smart Ostrava (Artic-based), 38 cars 1751-1788 delivered
-# 2021-2024, all in service. Real car: 26.6 m, 2 sections on 2'Bo'Bo' (front
-# section on one bogie, rear on two), 100 % low floor, unidirectional, 5 double
-# doors on the right side only (3 + 2), 60 seated + 140 standing, 4 x 100 kW,
-# 80 km/h, 36.8 t.
-# Sections 8 + 10 carunits: on a near-orthographic side photo of 1760 the joint
-# sits 12.4 m behind the nose (front section, 3 doors, one bogie) and the rear
-# section is 14.25 m (2 doors, two bogies). Payload, weight and costs are the
-# car's totals split by length.
-# Sprites: original model rendered by tools/tramrender/dpo_39t.py on the field
-# raymarcher (fieldrender.py): rounded nose with raked windscreen, black mask
-# and cap, LED headlights, rounded roof shoulders, DPO palette from
-# tools/tramrender/dpo_palette.py (turquoise body, sunlit turquoise roof).
-# Each section is drawn complete from the front anchor of the native DPO trams.
+# Škoda 39T ForCity Smart Ostrava (Artic-based), 38 cars 1751-1788 delivered 2021-2024, all in
+# service. Real car: 26.6 m, 2 sections on 2'Bo'Bo' (front section on one bogie, rear on two),
+# 100 % low floor, unidirectional, 5 double doors on the right side only (3 + 2), 60 seated +
+# 140 standing, 4 x 100 kW, 80 km/h, 36.8 t. Payload, weight and costs are the car's totals
+# split by length. Each section is drawn complete from the front anchor of the native DPO trams.
+#
+# Sprites: a 3D model in the new style (January 2027). The low-floor trams of Škoda and Stadler
+# are one model (`lowfloor.py`), in the scale of the trains: 1 m is as long on a tram as on the ČD
+# 847. Joint, doors and bogies are measured on a photograph straight from the side.
+# `<livery>@2x.png` is the same sheet at double size, shown when zoomed in. Regenerate: `python
+# tools/blendrender/sheet.py dpo/39t_forcitysmart`.
 
 vehicles:
   - id: "39T"
@@ -48,7 +43,7 @@ vehicles:
       retire_month: 1
       waytype: schiene_tram
       freight: Passagiere
-      length: 8
+      length: 6
       engine_type: electric
       power: 200
 
@@ -72,7 +67,7 @@ vehicles:
       retire_month: 1
       waytype: schiene_tram
       freight: Passagiere
-      length: 10
+      length: 7
       engine_type: electric
       power: 200
 

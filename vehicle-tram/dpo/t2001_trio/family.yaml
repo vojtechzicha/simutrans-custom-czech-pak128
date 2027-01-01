@@ -1,11 +1,8 @@
 agency: DPOstrava
 type: "T2001_Trio"
-# Sprites were extracted from the compiled upstream pak with their tile
-# placement baked in, so no extra shift (the default [0, 4] sank them 4 px).
-image_offset: [0, 0]
 # Windows light up at night only while passengers are aboard.
 windows_lit_when_loaded: true
-copyright: TommPa9
+copyright: vojtechzicha      # original art: a 3D model rendered by tools/blendrender
 
 display:
   agency_en: "DPO"
@@ -13,15 +10,12 @@ display:
   family_en: "Inekon 01 Trio"
   family_cs: "Inekon 01 Trio"
 
-# Auto-extracted from CZ-vehicle-tram.pak via tools/pak_extract.py families.
-# Numeric fields come from the upstream VHCL payload; service dates were
-# checked against the 2025–2026 DPO roster.
-# Sprite: the Astra (ltm1008_astra) sheet with the Trio's front end, generated
-# by tools/tramrender/dpo_trio.py (variant A, picked 2026-10-10: blue crescent under the
-# windscreen with the headlights in the white corners, a lower light-grey roof
-# unit set back from the cab edge; --variant B also rakes the windscreen and
-# frames the cab side window in blue). Middle section and rear end unchanged.
-# tools/tramrender/dpo_astra.py writes the patched Astra sheet and then runs it.
+# Sprites: a 3D model in the new style (January 2027). Astra, Anitra, Trio and Vektra are one
+# model (`astra.py`), in the scale of the trains: 1 m is as long on a tram as on the ČD 847. The
+# ends of 6.22 m stand on a fixed bogie each, the low section of 7.65 m hangs between them; doors
+# and windows are solved by perspective on photographs. `<livery>@2x.png` is the same sheet at
+# double size, shown when zoomed in. Regenerate: `python tools/blendrender/sheet.py
+# dpo/t2001_trio`.
 
 vehicles:
   - id: "T2001_Trio"
@@ -45,7 +39,7 @@ vehicles:
       retire_month: 1
       waytype: schiene_tram
       freight: Passagiere
-      length: 4
+      length: 3
       engine_type: electric
       power: 360
 
@@ -71,7 +65,7 @@ vehicles:
       retire_month: 1
       waytype: schiene_tram
       freight: Passagiere
-      length: 5
+      length: 4
       engine_type: electric
       power: 0
 
@@ -96,7 +90,7 @@ vehicles:
       retire_month: 1
       waytype: schiene_tram
       freight: Passagiere
-      length: 4
+      length: 3
       engine_type: electric
       power: 0
 

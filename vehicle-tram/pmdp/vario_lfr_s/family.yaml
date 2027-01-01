@@ -1,9 +1,8 @@
 agency: PMDP
 type: "VarioLFR.S"
-image_offset: [0, 0]       # sprites carry their own placement (upstream convention)
 # Windows light up at night only while passengers are aboard.
 windows_lit_when_loaded: true
-copyright: TommPa9
+copyright: vojtechzicha      # original art: a 3D model rendered by tools/blendrender
 
 display:
   agency_en: "PMDP"
@@ -11,17 +10,17 @@ display:
   family_en: "Pragoimex VarioLFR.S / VarioLF plus"
   family_cs: "Pragoimex VarioLFR.S / VarioLF plus"
 
-# Pragoimex VarioLFR.S, PMDP 333-335, 338-353, 356-360, 364, 365 (2010-14), and
-# the VarioLF plus 336, 337, 354, 355, 367, 368 (2011-17): the same Vario body
-# and Pelikán front at this scale (one object, both names in the display
-# string). 15.1 m, about 32 seated + 84 standing, 65 km/h; pairs within the
-# type, solo at weekends.
-# Sprite: TommPa9's Vario (the VZ Brno VarioLFR.E sheet: cab A/C and roof boxes).
-# Livery: PMDP "žluto-šedo-bílá" (yellow-grey-white), recoloured zone by zone
-# from the base sheet with its shading kept (colour class + position against
-# the window band in each column), no shapes changed.
-# Yellow roof and body, black glazing, a dark-grey line under the windows, the
-# white stripe dipping at the low-floor middle.
+# Pragoimex VarioLFR.S, PMDP 333-335, 338-353, 356-360, 364, 365 (2010-14), and the VarioLF plus
+# 336, 337, 354, 355, 367, 368 (2011-17): the same Vario body and Pelikán front at this scale
+# (one object, both names in the display string). 15.1 m, about 32 seated + 84 standing, 65
+# km/h; pairs within the type, solo at weekends. Yellow roof and body, black glazing, a
+# dark-grey line under the windows, the white stripe dipping at the low-floor middle.
+#
+# Sprites: a 3D model in the new style (January 2027). All trams of Pragoimex are one model
+# (`vario.py`), in the scale of the trains: 1 m is as long on a tram as on the ČD 847. The body is
+# 15.1 m long on bogies 7.5 m apart; doors and windows are solved by perspective on photographs.
+# `<livery>@2x.png` is the same sheet at double size, shown when zoomed in. Regenerate: `python
+# tools/blendrender/sheet.py pmdp/vario_lfr_s`.
 
 vehicles:
   - id: "VarioLFR.S"
@@ -47,7 +46,7 @@ vehicles:
       freight: Passagiere
       power: 360
       engine_type: electric
-      length: 12
+      length: 8
 
 liveries:
   - color: pmdpzlutosedobila

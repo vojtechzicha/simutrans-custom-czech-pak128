@@ -1,11 +1,8 @@
 agency: DPOstrava
 type: "VarioLF"
-# Sprites were extracted from the compiled upstream pak with their tile
-# placement baked in, so no extra shift (the default [0, 4] sank them 4 px).
-image_offset: [0, 0]
 # Windows light up at night only while passengers are aboard.
 windows_lit_when_loaded: true
-copyright: TommPa9
+copyright: vojtechzicha      # original art: a 3D model rendered by tools/blendrender
 
 display:
   agency_en: "DPO"
@@ -13,16 +10,17 @@ display:
   family_en: "Pragoimex Vario LF / VarioLFR.E / VarioLFR.S / T3R.EVN"
   family_cs: "Pragoimex Vario LF / VarioLFR.E / VarioLFR.S / T3R.EVN"
 
-# Single-car partially low-floor T3 modernization. Two DPO Ostrava liveries:
-# the original blue-yellow scheme and a later turquoise rebrand. Auto-extracted
-# fields verified against real-world DPO data.
-# The same object stands for the Ostrava VarioLFR.E (1313-1357), VarioLFR.S
-# (1358-1373) and the two T3R.EVN prototypes (1311, 1312): one VarCB3LF body
-# and Pelikán front, differing only in electrics, doors and vents, which do
+# Single-car partially low-floor T3 modernization. Two DPO Ostrava liveries: the original
+# blue-yellow scheme and a later turquoise rebrand. The same object stands for the Ostrava
+# VarioLFR.E (1313-1357), VarioLFR.S (1358-1373) and the two T3R.EVN prototypes (1311, 1312):
+# one VarCB3LF body and Pelikán front, differing only in electrics, doors and vents, which do
 # not show at this scale; hence all four names in the display string.
-# Sheets come from tools/tramrender/dpo_vario.py: TommPa9's blue-yellow drawing
-# (frozen in tools/tramrender/src/dpo_vario/) patched and painted from one zone
-# map in both liveries; regenerate them, never edit the PNGs.
+#
+# Sprites: a 3D model in the new style (January 2027). All trams of Pragoimex are one model
+# (`vario.py`), in the scale of the trains: 1 m is as long on a tram as on the ČD 847. The body is
+# 15.1 m long on bogies 7.5 m apart; doors and windows are solved by perspective on photographs.
+# `<livery>@2x.png` is the same sheet at double size, shown when zoomed in. Regenerate: `python
+# tools/blendrender/sheet.py dpo/variolf`.
 
 vehicles:
   - id: "VarioLF"
@@ -47,7 +45,7 @@ vehicles:
       retire_month: 1
       waytype: schiene_tram
       freight: Passagiere
-      length: 11               # drawn body 10.8 carunits: two coupled cars meet
+      length: 8
       engine_type: electric
       power: 360
 

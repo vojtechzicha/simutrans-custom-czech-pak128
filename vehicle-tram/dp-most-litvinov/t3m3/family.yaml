@@ -1,5 +1,7 @@
 agency: DPMostLitvinov
 type: "T3M_3"
+# Windows light up at night only while passengers are aboard.
+windows_lit_when_loaded: true
 copyright: vojtechzicha      # original art: a 3D model rendered by tools/blendrender
 
 display:

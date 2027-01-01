@@ -1,9 +1,8 @@
 agency: DPBrno
 type: "13T"
-image_offset: [0, 0]       # sprites carry their own placement (upstream convention)
 # Windows light up at night only while passengers are aboard.
 windows_lit_when_loaded: true
-copyright: TommPa9
+copyright: vojtechzicha      # original art: a 3D model rendered by tools/blendrender
 
 display:
   agency_en: "DPMB"
@@ -24,14 +23,11 @@ display:
 # red band along the roof edge that sweeps down at each section end, red
 # skirt; white front and rear with a black windscreen and a red lower apron.
 #
-# Sprite: TommPa9's CZR-Brno-Skoda_13T (the Praha 14T drawing recoloured; 4
-# drawn rows, sections 2 and 4 share one), shapes and placement unchanged,
-# repainted: grey cantrail -> red roof-edge band, lower red stripe -> white
-# body with a 2 px red skirt, red section-end sweeps next to the bellows, white
-# cab ends with a red apron, glass on the lit-window specials, green LED
-# displays amber. Lengths 4 + 5 + 3 + 5 + 4 as upstream (they join).
-# Economy as upstream CZR-Brno-Skoda_13T; capacity and weight from DPMB, split
-# over the sections by length.
+# Sprites: a 3D model in the new style (January 2027). The low-floor trams of Škoda and Stadler
+# are one model (`lowfloor.py`), in the scale of the trains: 1 m is as long on a tram as on the ČD
+# 847. The sections are 6.2 + 6.8 + 4.25 + 6.8 + 6.2 m, solved by perspective on a photograph of a
+# whole tram; each has a row of its own. `<livery>@2x.png` is the same sheet at double size, shown
+# when zoomed in. Regenerate: `python tools/blendrender/sheet.py dpmb/13t`.
 
 vehicles:
   - id: "13T"
@@ -56,7 +52,7 @@ vehicles:
       retire_month: 1
       waytype: schiene_tram
       freight: Passagiere
-      length: 4
+      length: 3
       engine_type: electric
       power: 540
 
@@ -82,7 +78,7 @@ vehicles:
       retire_month: 1
       waytype: schiene_tram
       freight: Passagiere
-      length: 5
+      length: 3
       engine_type: electric
       power: 0
 
@@ -116,7 +112,7 @@ vehicles:
     display_id: "13T"
     role_en: "fourth section"
     role_cs: "čtvrtý článek"
-    row: 1
+    row: 3
     head: false
     tail: false
     prev: ["13T_3"]
@@ -134,7 +130,7 @@ vehicles:
       retire_month: 1
       waytype: schiene_tram
       freight: Passagiere
-      length: 5
+      length: 3
       engine_type: electric
       power: 0
 
@@ -142,7 +138,7 @@ vehicles:
     display_id: "13T"
     role_en: "rear section"
     role_cs: "zadní článek"
-    row: 3
+    row: 4
     head: false
     tail: true
     prev: ["13T_4"]
@@ -160,7 +156,7 @@ vehicles:
       retire_month: 1
       waytype: schiene_tram
       freight: Passagiere
-      length: 4
+      length: 3
       engine_type: electric
       power: 0
 

@@ -1,11 +1,8 @@
 agency: DPOstrava
 type: "T6A5"
-# Sprites were extracted from the compiled upstream pak with their tile
-# placement baked in, so no extra shift (the default [0, 4] sank them 4 px).
-image_offset: [0, 0]
 # Windows light up at night only while passengers are aboard.
 windows_lit_when_loaded: true
-copyright: TommPa9
+copyright: vojtechzicha      # original art: a 3D model rendered by tools/blendrender
 
 display:
   agency_en: "DPO"
@@ -13,16 +10,10 @@ display:
   family_en: "Tatra T6A5"
   family_cs: "Tatra T6A5"
 
-# Auto-extracted from CZ-vehicle-tram.pak via tools/pak_extract.py families.
-# Numeric fields come from the upstream VHCL payload; service dates were
-# checked against the 2025–2026 DPO roster.
-# Sprite: TommPa9's sheet (frozen in tools/tramrender/src/dpo/) patched by
-# tools/tramrender/dpo_tatra.py: six window bays on the left side in the sw
-# view (he drew seven there; his w / s views and the real car have six,
-# photos 1106 and 1125), cab glass in plain colours, a light-grey A/C pod (AC_PODS switch, pending
-# the owner's review) at the
-# front of the roof. Length 11 (was 12): the drawing is ~11 carunits over the
-# couplers, so a coupled pair meets in every view.
+# Sprites: a 3D model in the new style (January 2027). All KT8D5 and T6A5 are one model
+# (`kt8.py`), in the scale of the trains: 1 m is as long on a tram as on the ČD 847. The second
+# car of a pair runs with its pantograph down. `<livery>@2x.png` is the same sheet at double size,
+# shown when zoomed in. Regenerate: `python tools/blendrender/sheet.py dpo/t6a5`.
 
 vehicles:
   - id: "T6A5"
@@ -46,7 +37,7 @@ vehicles:
       retire_month: 7
       waytype: schiene_tram
       freight: Passagiere
-      length: 11
+      length: 8
       engine_type: electric
       power: 180
 
@@ -71,7 +62,7 @@ vehicles:
       retire_month: 7
       waytype: schiene_tram
       freight: Passagiere
-      length: 11
+      length: 8
       engine_type: electric
       power: 180
 

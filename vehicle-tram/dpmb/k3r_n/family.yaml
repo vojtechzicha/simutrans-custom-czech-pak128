@@ -1,9 +1,8 @@
 agency: DPBrno
 type: "K3R-N"
-image_offset: [0, 0]       # sprites carry their own placement (upstream convention)
 # Windows light up at night only while passengers are aboard.
 windows_lit_when_loaded: true
-copyright: TommPa9
+copyright: vojtechzicha      # original art: a 3D model rendered by tools/blendrender
 
 display:
   agency_en: "DPMB"
@@ -11,31 +10,24 @@ display:
   family_en: "Pars nova K3R-N"
   family_cs: "Pars nova K3R-N"
 
-# Pars nova / ČKD Tatra K3R-N: DPMB's three-section, partly low-floor tram.
-# 1751 and 1752 are Tatra K2s rebuilt by Pars nova in Šumperk (2003-2004) with
-# a new low-floor middle section inserted; 1753 and 1754 are complete new
-# builds (2006) on the K2 documents. 4 active (1751-1754). 28.25 m body
-# (29.35 m over couplers, DPMB), 2.5 m wide, 36.2 t, 4 bogies each with two
-# 40 kW motors (TV Progress) = 320 kW, 65 km/h, 54 seated + 142 standing
-# (DPMB total 208). Unidirectional, doors on the right only (two 4-leaf doors
-# in each end section, one in the middle). First passenger service 11 Feb 2004
-# (1751 in regular DPMB service from 1 Jul 2004).
-# Livery (DPMB tram "unifik"): light grey roof and cantrail, black window
-# band, a white line under the windows that sweeps down at both ends, red
-# lower body, white skirt; the middle section's white line dips in a V under
-# its low-floor windows. Front and rear: the flat Pars nova (Patrik Kotas)
-# fibreglass masks: red U-frame round the windscreen, light grey strip, black
-# band, white lamp strip, red apron, white bumper. Single-arm pantograph and a
-# white air-conditioning unit over the cab.
-# Sprites: redrawn from scratch as a 3D model rendered to the pak128.cs
-# projection (replaces the upstream CZR-Brno-Tatra_KT3RN placeholder, whose end
-# sections are TommPa9's K2 ends with the round K2 fronts). Section lengths
-# 8 + 5 + 8 like the upstream KT3RN / KT8D5 (the K3R-N is close to a KT8D5 in
-# length); each end section carries the whole bellows at its inner end, the
-# feature layout follows the DPMB side drawing (k3rn.png). The section
-# placement in the tile follows the native pak128.cs trams.
-# Economy: the upstream CZR-Brno-Tatra_KT3RN fields (cost, running and fixed
-# cost); power split over the two motored end sections like upstream.
+# Pars nova / ČKD Tatra K3R-N: DPMB's three-section, partly low-floor tram. 1751 and 1752 are
+# Tatra K2s rebuilt by Pars nova in Šumperk (2003-2004) with a new low-floor middle section
+# inserted; 1753 and 1754 are complete new builds (2006) on the K2 documents. 4 active
+# (1751-1754). 28.25 m body (29.35 m over couplers, DPMB), 2.5 m wide, 36.2 t, 4 bogies each
+# with two 40 kW motors (TV Progress) = 320 kW, 65 km/h, 54 seated + 142 standing (DPMB total
+# 208). Unidirectional, doors on the right only (two 4-leaf doors in each end section, one in
+# the middle). First passenger service 11 Feb 2004 (1751 in regular DPMB service from 1 Jul
+# 2004). Livery (DPMB tram "unifik"): light grey roof and cantrail, black window band, a white
+# line under the windows that sweeps down at both ends, red lower body, white skirt; the middle
+# section's white line dips in a V under its low-floor windows. Front and rear: the flat Pars
+# nova (Patrik Kotas) fibreglass masks: red U-frame round the windscreen, light grey strip,
+# black band, white lamp strip, red apron, white bumper. Single-arm pantograph and a white
+# air-conditioning unit over the cab.
+#
+# Sprites: a 3D model in the new style (January 2027). Part of the T3 model (`t3.py`): two halves
+# of a T3 of 10.2 m with a low section of 8.25 m between them, in the scale of the trains: 1 m is
+# as long on a tram as on the ČD 847. `<livery>@2x.png` is the same sheet at double size, shown
+# when zoomed in. Regenerate: `python tools/blendrender/sheet.py dpmb/k3r_n`.
 
 vehicles:
   - id: "K3R-N"
@@ -59,7 +51,7 @@ vehicles:
       retire_month: 12
       waytype: schiene_tram
       freight: Passagiere
-      length: 8
+      length: 5
       engine_type: electric
       power: 160
 
@@ -109,7 +101,7 @@ vehicles:
       retire_month: 12
       waytype: schiene_tram
       freight: Passagiere
-      length: 8
+      length: 5
       engine_type: electric
       power: 160
 

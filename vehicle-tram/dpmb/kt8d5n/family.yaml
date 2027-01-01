@@ -1,9 +1,8 @@
 agency: DPBrno
 type: "KT8D5N"
-image_offset: [0, 0]       # sprites carry their own placement (upstream convention)
 # Windows light up at night only while passengers are aboard.
 windows_lit_when_loaded: true
-copyright: TommPa9
+copyright: vojtechzicha      # original art: a 3D model rendered by tools/blendrender
 
 display:
   agency_en: "DPMB"
@@ -21,11 +20,14 @@ display:
 # light grey roof, dark grey window band, white belt, red lower body, white
 # bottom band; fronts black round the windscreen, white line, red nose.
 #
-# Sprite: the same repainted TommPa9 KT8D5 drawing as vehicle-tram/dpmb/
-# kt8d5r_n2 (identical body; sections 8 + 5 + 8, they join). Compromise: the
-# real KT8D5N carries two single-arm pantographs, the shared drawing shows the
-# R.N2's diamond pantographs. Economy as upstream CZR-Brno-Tatra_KT8D5.N2;
-# capacity and weight split 8 : 5 : 8, power on both cab sections.
+# Compromise: the real KT8D5N carries two single-arm pantographs, the shared drawing shows the
+# R.N2's diamond pantographs.
+#
+# Sprites: a 3D model in the new style (January 2027). All KT8D5 and T6A5 are one model
+# (`kt8.py`), in the scale of the trains: 1 m is as long on a tram as on the ČD 847. The joints
+# hang over the two middle bogies, which stand 7.5 m apart; doors and windows are solved by
+# perspective on photographs of both sides. `<livery>@2x.png` is the same sheet at double size,
+# shown when zoomed in. Regenerate: `python tools/blendrender/sheet.py dpmb/kt8d5n`.
 
 vehicles:
   - id: "KT8D5N"
@@ -50,7 +52,7 @@ vehicles:
       retire_month: 1
       waytype: schiene_tram
       freight: Passagiere
-      length: 8
+      length: 6
       engine_type: electric
       power: 197
 
@@ -76,7 +78,7 @@ vehicles:
       retire_month: 1
       waytype: schiene_tram
       freight: Passagiere
-      length: 5
+      length: 3
       engine_type: electric
       power: 0
 
@@ -102,7 +104,7 @@ vehicles:
       retire_month: 1
       waytype: schiene_tram
       freight: Passagiere
-      length: 8
+      length: 6
       engine_type: electric
       power: 197
 

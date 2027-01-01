@@ -1,12 +1,8 @@
 agency: DPOlomouc
 type: "EVO1"
-copyright: TommPa9
-
-# The source sprites carry the upstream lane placement (their dats use no
-# offset), so no extra shift; the default [0, 4] would sink them 4 px.
-image_offset: [0, 0]
 # Windows light up at night only while passengers are aboard.
 windows_lit_when_loaded: true
+copyright: vojtechzicha      # original art: a 3D model rendered by tools/blendrender
 
 display:
   agency_en: "DPMO"
@@ -15,9 +11,12 @@ display:
   family_cs: "Pragoimex EVO1"
 
 # Pragoimex EVO1, DPMO 211-215 (2018): single-ended, fully low-floor; solo or pairs.
-# Sprite: TommPa9's Olomouc EVO1 (a Vario LF body) redrawn into the EVO1
-# scheme: red cant band sweeping down at the cab, white strip, white body with
-# the red stripe and navy skirt, grey front mask with red lamp pillars.
+#
+# Sprites: a 3D model in the new style (January 2027). All trams of Pragoimex are one model
+# (`vario.py`), in the scale of the trains: 1 m is as long on a tram as on the ČD 847. The body is
+# 15.1 m long on bogies 7.5 m apart; doors and windows are solved by perspective on photographs.
+# `<livery>@2x.png` is the same sheet at double size, shown when zoomed in. Regenerate: `python
+# tools/blendrender/sheet.py dpmo/evo1`.
 
 vehicles:
   - id: "EVO1"
@@ -43,7 +42,7 @@ vehicles:
       freight: Passagiere
       power: 260
       engine_type: electric
-      length: 12
+      length: 8
 
 liveries:
   - color: dpmobilomodrocervena

@@ -1,10 +1,8 @@
 agency: DPOstrava
 type: "TangoNF2"
-# The sprites carry the native DPO tram placement, so no extra shift.
-image_offset: [0, 0]
 # Windows light up at night only while passengers are aboard.
 windows_lit_when_loaded: true
-copyright: vojtechzicha
+copyright: vojtechzicha      # original art: a 3D model rendered by tools/blendrender
 
 display:
   agency_en: "DPO"
@@ -12,12 +10,14 @@ display:
   family_en: "Stadler Tango NF2"
   family_cs: "Stadler Tango NF2"
 
-# Stadler Tango NF2 "nOVA", DPO 1701-1740: 24.9 m, two sections, one-way,
-# 4 double doors on the right side only, 3 bogies. Sections 9 + 8 carunits
-# (front 13.8 m, rear 11.1 m, from the Stadler type sketch). Economy and
-# capacity are the upstream CZ-Ostrava-TangoNF2 totals split by length.
-# Sprites: original model rendered by tools/tramrender/dpo_tango.py on
-# fieldtram.py (the 39T's two-section model), DPO palette from dpo_palette.py.
+# Stadler Tango NF2 "nOVA", DPO 1701-1740: 24.9 m, two sections, one-way, 4 double doors on the
+# right side only, 3 bogies.
+#
+# Sprites: a 3D model in the new style (January 2027). The low-floor trams of Škoda and Stadler
+# are one model (`lowfloor.py`), in the scale of the trains: 1 m is as long on a tram as on the ČD
+# 847. Joint, doors and bogies are measured on the type sketch of Stadler. `<livery>@2x.png` is
+# the same sheet at double size, shown when zoomed in. Regenerate: `python
+# tools/blendrender/sheet.py dpo/tangonf2`.
 
 vehicles:
   - id: "TangoNF2"
@@ -41,7 +41,7 @@ vehicles:
       retire_month: 1
       waytype: schiene_tram
       freight: Passagiere
-      length: 9
+      length: 7
       engine_type: electric
       power: 315
 
@@ -66,7 +66,7 @@ vehicles:
       retire_month: 1
       waytype: schiene_tram
       freight: Passagiere
-      length: 8
+      length: 6
       engine_type: electric
       power: 315
 

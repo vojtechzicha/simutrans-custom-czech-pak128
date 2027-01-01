@@ -1,9 +1,8 @@
 agency: DPPraha
 type: "KT8D5.RN2P"
-image_offset: [0, 0]       # sprites carry their own placement (upstream convention)
 # Windows light up at night only while passengers are aboard.
 windows_lit_when_loaded: true
-copyright: TommPa9
+copyright: vojtechzicha      # original art: a 3D model rendered by tools/blendrender
 
 display:
   agency_en: "DPP"
@@ -20,34 +19,22 @@ display:
 # the last ex-Miskolc car (9113) is in rebuild.
 #
 # Liveries:
-# - PID grey-red (18 cars: ex-Miskolc 9106-9112 and repaints 9053, 9054, 9059,
-#   9074, 9077, 9079, 9087, 9088, 9090, 9093, 9097). From the photos of 9053
-#   (Jindřišská 2023; Pankrác 2025): light grey body and roof, black glazing
-#   band from the roof edge to below the windows, light grey lower panels with
-#   full-height red panels (lower panel + red patch on the roof edge) under the
-#   window next to the cab door and under the window at the joint end of each
-#   cab section; the middle section is all grey (the research note that it
-#   carries red is contradicted by both photos). Fronts: black mask around the
-#   windscreen, light grey nose with a red block on the observer's right
+# From the photos of 9053 (Jindřišská 2023; Pankrác 2025): light grey body and roof, black
+#   glazing band from the roof edge to below the windows, light grey lower panels with
+#   full-height red panels (lower panel + red patch on the roof edge) under the window next to
+#   the cab door and under the window at the joint end of each cab section; the middle section
+#   is all grey (the research note that it carries red is contradicted by both photos). Fronts:
+#   black mask around the windscreen, light grey nose with a red block on the observer's right
 #   carrying the right headlight, red continuing below the bumper.
-# - DPP red-white-grey (the classic KT8D5 scheme, 44 cars; photo of 9054, Jul
-#   2024): light grey roof, black window band, thin white line, red belt, light
-#   grey skirt; fronts black round the windscreen, white stripe, red middle
-#   with the headlights, white lower front. The upstream CZR art had a grey
-#   window band and white-capped fronts; both corrected here.
+# - DPP red-white-grey (the classic KT8D5 scheme, 44 cars; photo of 9054, Jul 2024): light grey
+#   roof, black window band, thin white line, red belt, light grey skirt; fronts black round the
+#   windscreen, white stripe, red middle with the headlights, white lower front.
 #
-# Sprite: TommPa9's CZR-Praha-Tatra_KT8D5.RN2P sheet, shapes and tile
-# placement unchanged (sections 8 + 5 + 8 as upstream; they join); repainted
-# from a per-pixel label map of the upstream colour coding. Rear section keeps
-# its own row (lowered pantograph, tail lights, unlit headlights); its rear
-# windscreen, drawn in plain grey upstream, is now lit-window glass like the
-# rest. The middle section's w view is taken from the identical Brno sheet,
-# because the Prague one frames those windows in white. The upstream yellow
-# diamond pantographs are replaced by the dark single-arm pantographs Prague's
-# RN2P cars carry (photos of 9053 and 9054): raised on the leading section,
-# folded on the trailing one.
-# Economy as upstream CZR-Praha-Tatra_KT8D5.RN2P; capacity and weight split
-# 8 : 5 : 8 over the sections, power on both cab sections as upstream.
+# Sprites: a 3D model in the new style (January 2027). All KT8D5 and T6A5 are one model
+# (`kt8.py`), in the scale of the trains: 1 m is as long on a tram as on the ČD 847. The joints
+# hang over the two middle bogies, which stand 7.5 m apart; doors and windows are solved by
+# perspective on photographs of both sides. `<livery>@2x.png` is the same sheet at double size,
+# shown when zoomed in. Regenerate: `python tools/blendrender/sheet.py dpp/kt8d5_rn2p`.
 
 vehicles:
   - id: "KT8D5.RN2P"
@@ -72,7 +59,7 @@ vehicles:
       retire_month: 1
       waytype: schiene_tram
       freight: Passagiere
-      length: 8
+      length: 6
       engine_type: electric
       power: 180
 
@@ -98,7 +85,7 @@ vehicles:
       retire_month: 1
       waytype: schiene_tram
       freight: Passagiere
-      length: 5
+      length: 3
       engine_type: electric
       power: 0
 
@@ -124,7 +111,7 @@ vehicles:
       retire_month: 1
       waytype: schiene_tram
       freight: Passagiere
-      length: 8
+      length: 6
       engine_type: electric
       power: 180
 

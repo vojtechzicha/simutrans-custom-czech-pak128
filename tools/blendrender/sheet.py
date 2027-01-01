@@ -93,14 +93,14 @@ def build(name,liv,tmp):
             log=j.communicate()[0]
             if j.returncode or "Traceback" in log: sys.exit(log[-3000:])
     def bad(r,c):
-        """a busy graphics card has returned noise, black squares and flat silhouettes without an error: the two passes must show the same outline (sound ones differ by 0.2-0.6 %)"""
+        """a busy graphics card has returned noise, black squares and flat silhouettes without an error: the two passes must show the same outline (sound ones differ by 0.2-0.6 %, a little more on small pictures, which are mostly edge)"""
         try: a,m=[png16(d/k/f"c{r+1}_{c}.png") for k in "cm"]
         except OSError: return True
         o=m[...,3]>.99; n=o.sum(); solid=a[...,3]>.97
-        if a.shape!=m.shape or n<2000 or n>.6*o.size or (solid&(m[...,3]<.01)).sum()>.015*n or (a[...,:3].max(-1)[o]<.004).mean()>.5: return True      # a black square, a black vehicle
+        if a.shape!=m.shape or n<400 or n>.6*o.size or (solid&(m[...,3]<.01)).sum()>.015*n or (a[...,:3].max(-1)[o]<.004).mean()>.5: return True      # a black square, a black vehicle
         y=a[...,:3].mean(-1)[o]; h=np.bincount((y*255).astype(int),minlength=256)                                            # a flat silhouette: one colour all over, or no shadow
         if y.std()<.03 or h.max()>.6*n or ((a[...,3]>.02)&(m[...,3]<.01)).sum()<.01*n: return True
-        return (o&(a[...,3]<.97)).sum()>.025*n or ((a[...,:3].max(-1)>.12)&(m[...,3]<.01)&(a[...,3]>.3)).sum()>.015*n
+        return (o&(a[...,3]<.97)).sum()>max(.025*n,3.4*n**.5,min(300,5.5*n**.5)) or ((a[...,:3].max(-1)>.12)&(m[...,3]<.01)&(a[...,3]>.3)).sum()>.015*n
     todo=[(r,c) for r in has for c in range(8)]
     for turn in range(4):
         render(todo); todo=[v for v in todo if bad(*v)]

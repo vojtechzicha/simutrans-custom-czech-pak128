@@ -1,11 +1,8 @@
 agency: DPPraha
 type: "15T"
-# The sprites keep the upstream pak128_czr placement (the source dat uses no
-# offset), so no extra shift.
-image_offset: [0, 0]
 # Windows light up at night only while passengers are aboard.
 windows_lit_when_loaded: true
-copyright: TommPa9
+copyright: vojtechzicha      # original art: a 3D model rendered by tools/blendrender
 
 display:
   agency_en: "DPP"
@@ -27,13 +24,11 @@ display:
 # a red line where the leaves meet; black windscreen in a red outline, silver
 # headlight band and red lower front; grey bellows at the joints.
 #
-# Sprite: TommPa9's pak128_czr Skoda_15T sheet (the art of the native
-# CZR-Praha-Skoda_15T), shapes and placement unchanged: the medium-grey band
-# repainted true silver, source glass moved to the lit-window specials, the red
-# lit front/rear destination displays turned into amber LED displays.
-# Lengths 8 + 7 + 8 as upstream (the joints close in all 8 directions).
-# Economy as upstream CZR-Praha-Skoda_15T; capacity and weight are the DPP
-# figures split over the sections by length.
+# Sprites: a 3D model in the new style (January 2027). The low-floor trams of Škoda and Stadler
+# are one model (`lowfloor.py`), in the scale of the trains: 1 m is as long on a tram as on the ČD
+# 847. The joints hang over the two middle bogies; their places (10.95 and 20.45 m) are estimated
+# from photographs. `<livery>@2x.png` is the same sheet at double size, shown when zoomed in.
+# Regenerate: `python tools/blendrender/sheet.py dpp/15t`.
 
 vehicles:
   - id: "15T"
@@ -58,7 +53,7 @@ vehicles:
       retire_month: 1
       waytype: schiene_tram
       freight: Passagiere
-      length: 8
+      length: 6
       engine_type: electric
       power: 746
 
@@ -84,7 +79,7 @@ vehicles:
       retire_month: 1
       waytype: schiene_tram
       freight: Passagiere
-      length: 7
+      length: 4
       engine_type: electric
       power: 0
 
@@ -110,7 +105,7 @@ vehicles:
       retire_month: 1
       waytype: schiene_tram
       freight: Passagiere
-      length: 8
+      length: 6
       engine_type: electric
       power: 0
 

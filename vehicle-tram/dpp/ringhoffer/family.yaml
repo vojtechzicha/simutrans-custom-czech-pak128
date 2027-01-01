@@ -1,7 +1,8 @@
 agency: DPPraha
 type: "Ringhoffer"
-image_offset: [0, 0]       # extracted with their tile placement baked in
-copyright: MHD
+# Windows light up at night only while passengers are aboard.
+windows_lit_when_loaded: true
+copyright: vojtechzicha      # original art: a 3D model rendered by tools/blendrender
 
 display:
   agency_en: "DPP"
@@ -9,17 +10,18 @@ display:
   family_en: "Ringhoffer (1908)"
   family_cs: "Ringhoffer (1908)"
 
-# Ringhoffer two-axle motor car of 1908-1925, solo or as a pair.
-# 1:1 port of the pak128.CS vehicles.trams.pak object(s) tram.ringhoffer:
-# art extracted with tools/pak_extract.py, data and coupling as in that pak,
-# which is no longer installed (the VZ paks hold every Praha, Brno and Ostrava tram).
+# The Ringhoffer two-axle motor car of 1908-1925, solo or as a pair. Sprites: a 3D model in the
+# new style (January 2027). The historic cars are one model (`historic.py`), in the scale of the
+# trains: 1 m is as long on a tram as on the ČD 847. Drawn after the museum cars 240, 275 and
+# 2222; the length (9.6 m with the couplers) is estimated on photographs. `<livery>@2x.png` is
+# the same sheet at double size, shown when zoomed in. Regenerate: `python
+# tools/blendrender/sheet.py dpp/ringhoffer`.
 
 vehicles:
   - id: "Ringhoffer"
     role_en: "motor car"
     role_cs: "motorový vůz"
     row: 0
-    loaded_row: 1     # the upstream loaded image (passengers at the windows)
     head: true
     tail: true
     prev: ["Ringhoffer"]
@@ -37,7 +39,7 @@ vehicles:
       retire_month: 1
       waytype: schiene_tram
       freight: Passagiere
-      length: 8
+      length: 5
       engine_type: electric
       power: 52
       gear: 100

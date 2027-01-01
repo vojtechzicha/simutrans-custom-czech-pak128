@@ -1,11 +1,8 @@
 agency: DPOstrava
 type: "LTM1008_Astra"
-# Sprites were extracted from the compiled upstream pak with their tile
-# placement baked in, so no extra shift (the default [0, 4] sank them 4 px).
-image_offset: [0, 0]
 # Windows light up at night only while passengers are aboard.
 windows_lit_when_loaded: true
-copyright: TommPa9
+copyright: vojtechzicha      # original art: a 3D model rendered by tools/blendrender
 
 display:
   agency_en: "DPO"
@@ -13,11 +10,12 @@ display:
   family_en: "Inekon LTM 10.08 Astra"
   family_cs: "Inekon LTM 10.08 Astra"
 
-# Auto-extracted from CZ-vehicle-tram.pak via tools/pak_extract.py families.
-# Numeric fields come from the upstream VHCL payload; service dates were
-# checked against the 2025–2026 DPO roster.
-# Sprite: TommPa9's sheet (frozen in tools/tramrender/src/dpo/) patched by
-# tools/tramrender/dpo_astra.py: dark grey roof boxes, cab glass in plain colours.
+# Sprites: a 3D model in the new style (January 2027). Astra, Anitra, Trio and Vektra are one
+# model (`astra.py`), in the scale of the trains: 1 m is as long on a tram as on the ČD 847. The
+# ends of 6.22 m stand on a fixed bogie each, the low section of 7.65 m hangs between them; doors
+# and windows are solved by perspective on photographs. `<livery>@2x.png` is the same sheet at
+# double size, shown when zoomed in. Regenerate: `python tools/blendrender/sheet.py
+# dpo/ltm1008_astra`.
 
 vehicles:
   - id: "LTM1008_Astra"
@@ -41,7 +39,7 @@ vehicles:
       retire_month: 1
       waytype: schiene_tram
       freight: Passagiere
-      length: 4
+      length: 3
       engine_type: electric
       power: 360
 
@@ -67,7 +65,7 @@ vehicles:
       retire_month: 1
       waytype: schiene_tram
       freight: Passagiere
-      length: 5
+      length: 4
       engine_type: electric
       power: 0
 
@@ -92,7 +90,7 @@ vehicles:
       retire_month: 1
       waytype: schiene_tram
       freight: Passagiere
-      length: 4
+      length: 3
       engine_type: electric
       power: 0
 

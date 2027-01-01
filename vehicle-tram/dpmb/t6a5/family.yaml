@@ -1,9 +1,8 @@
 agency: DPBrno
 type: "T6A5"
-image_offset: [0, 0]       # sprites carry their own placement (upstream convention)
 # Windows light up at night only while passengers are aboard.
 windows_lit_when_loaded: true
-copyright: TommPa9
+copyright: vojtechzicha      # original art: a 3D model rendered by tools/blendrender
 
 display:
   agency_en: "DPMB"
@@ -25,12 +24,10 @@ display:
 # band and windscreen mask, white line under the windows, red lower body,
 # white skirt.
 #
-# Sprite: TommPa9's CZR-Brno-Tatra_T6A5 / _T6A5b (pantograph up / down), shapes
-# and placement unchanged, repainted: fixed paint instead of the grey roof and
-# the dark sill line (now the white line), glass on the lit-window specials,
-# the missing white skirt of the east view added. Lengths 12 + 12 as upstream
-# (the drawn bodies meet with a coupler gap). Economy as upstream; capacity,
-# power and weight from DPMB; retirement brought forward (type being run down).
+# Sprites: a 3D model in the new style (January 2027). All KT8D5 and T6A5 are one model
+# (`kt8.py`), in the scale of the trains: 1 m is as long on a tram as on the ČD 847. The second
+# car of a pair runs with its pantograph down. `<livery>@2x.png` is the same sheet at double size,
+# shown when zoomed in. Regenerate: `python tools/blendrender/sheet.py dpmb/t6a5`.
 
 vehicles:
   - id: "T6A5"
@@ -56,7 +53,7 @@ vehicles:
       freight: Passagiere
       power: 188
       engine_type: electric
-      length: 12
+      length: 8
 
   - id: "T6A5b"
     display_id: "T6A5"
@@ -82,7 +79,7 @@ vehicles:
       freight: Passagiere
       power: 188
       engine_type: electric
-      length: 12
+      length: 8
 
 liveries:
   - color: dpmbsedobilocervena
