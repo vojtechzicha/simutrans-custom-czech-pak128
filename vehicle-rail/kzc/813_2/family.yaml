@@ -1,6 +1,6 @@
 agency: KZC
 type: "813.2"
-copyright: Sim
+copyright: vojtechzicha      # original art: a 3D model rendered by tools/blendrender
 
 # Windows light up at night only while passengers are aboard.
 windows_lit_when_loaded: true
@@ -34,19 +34,13 @@ display:
 # kzc.cz/image/813.201-1+913.201-0.png (layout). The installed natives
 # KZC_813 / KZC_913 are half-recoloured GWTR sprites and were not used.
 #
-# Sprites: the Sim pak128.CS 810 body (the same art as ceske-drahy/810),
-# repainted by a one-off painter script (not in the repo; the same script
-# paints the zssk/813 sheet): silhouette, roof shading and underframe of the
-# Sim 810 are kept, the side band is repainted from the KŽC drawing
-# (813.2: cab door, 6 windows, inner-end door; 913.2: two windows, the lowered
-# low-floor section with the double door between lowered windows, two windows
-# and the cab side window) and both end faces are redrawn (new laminated cab
-# fronts from the photos, black bellows on the inner ends). Row 0 = 813.2 (cab
-# ahead, headlights), row 1 = 913.2 (cab at the rear, tail lights).
-# Lengths 7 + 7 like the ČD 810 / 010.
-#
 # Coupling: the 813.2 leads its unit and the 913.2 trails; a unit's 913.2 may
 # be followed by the next unit's 813.2 (both sets together in the peak).
+#
+# Sprites: a 3D model in the new style (January 2027). The body of the M 152.0 (m152.py) with the
+# faces, doors and roof of the rebuilding by ŽOS Zvolen, after photographs. `<livery>@2x.png` is
+# the same sheet at double size, shown when zoomed in. Regenerate: `python
+# tools/blendrender/sheet.py kzc/813_2`.
 
 vehicles:
   - id: "813.2"

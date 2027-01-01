@@ -64,3 +64,6 @@ for path,rows,liv in (("azd-praha/818",3,none("svestkovadraha")),("die-landerbah
     FAMILIES[path]=dict(script="regiosprinter.py",metres=(10.20,4.40,10.20)*(rows//3),lengths=(5,2,5)*(rows//3),unit=3,lamps=("head",None,"tail")*(rows//3),liveries=liv)
 # DB 612, 51.75 m
 FAMILIES["db-regio/612"]=dict(script="db612.py",metres=(25.875,25.875),lamps=("head","tail"),liveries=dict(dbcervena=YELLOW))
+# M 152.0 rebuilt by ŽOS Zvolen into two-car units with new faces, 28.82 m
+for path,liv in (("zssk/813","cervenobilasiva"),("kzc/813_2","pidmodrobilacervena")):
+    FAMILIES[path]=dict(script="m813.py",metres=(14.41,14.41),lamps=("head","tail"),liveries=none(liv))
