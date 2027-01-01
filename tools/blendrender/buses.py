@@ -11,7 +11,7 @@ def main():
     for v in (vs if len(set(vs))>1 else vs[:1]):
         V=city(v,dict(VAR[v])); V.update(PARTS.get(FAM,{})); T=dict(TYPES[face if face in TYPES else kind]); poles=V.pop("poles",None); rack=V.pop("rack",None); V["AX"]=[(m,"s" if i==0 or (i==2 and False) else "t") for i,m in enumerate(V["AX"])]; V["parts"]=list(V["parts"])+([(rack[0],rack[1],.82,rack[2],"rack")] if rack else [])
         G=body({**T,**V,"kind":kind,"EL":poles is not None or T.get("EL",False),**TUNE.get(v,{})}); o=convert(PAL[pal],G,buslogo.D) if pal in PAL else {**S,**dict(body=None,nose=None,mask=None,corner=None,band=None,fstripe=None,chin2=None,pod_ac=None),**(regliv.paint_of(FAM,LIV,G) if pal=="reg" else busliv.TOWN[LIV](G))}
-        o["nose"]=o["nose"] or o["low"][-1][1]; o.update(FIX.get((pal,kind),{})); f_=PHOTO.get((pal,kind)); f_ and o.update(f_(G)); pal=="dpmb_27tr" and o.update(extra=lambda p,m,x,z,R,Lf,G=G:buslogo.black27(p,m,x,z,R,Lf,G)); R_+=rows(spec(G,o))
+        o["nose"]=o["nose"] or o["low"][-1][1]; o.update(FIX.get((pal,kind),{})); f_=PHOTO.get((pal,kind)); f_ and o.update(f_(G)); o.update(ONE.get(f"{FAM}/{LIV}",{})); pal=="dpmb_27tr" and o.update(extra=lambda p,m,x,z,R,Lf,G=G:buslogo.black27(p,m,x,z,R,Lf,G)); R_+=rows(spec(G,o))
     go(R_)
 # corrections of single bodies and palettes after photographs
 TUNE={}
@@ -35,7 +35,15 @@ def _mlb(G):                                                                  # 
 def _tabor(G): return dict(low=[(9,_W)],chin=_W,rbump=_W,fz=.66,fstripe=[(-.05,.30,(26,27,29)),(.30,.72,tone((226,70,30)))])      # "Tábor, Sídl. Nad Lužnicí, linka 10": white all over, Comett's sign on the nose
 def _kladno(G):                                                               # "Kněževes (PZ), Na Staré silnici, autobus 319" (8857): the red band right under the windows runs on over the nose along its crease, the rest is white
     c=tone((222,32,40)); return dict(low=[(1.04,_W),(9,c)],chin=_W,rbump=_W,crescent=c,extra=lambda p,m,x,z,R,Lf:[p.put(p.flank&(np.hypot(m-a,z-.98)<.16),(150,34,40)) for a in (4.35,)])
-PHOTO={("dpmp_uw","uw"):_dpmp,("kladno_uw","uw"):_kladno,("lb_uw","uw"):_lb,("dpmlb_uw","uw"):_mlb,("tabor_uwc","uw"):_tabor,**{(k,"uw"):(lambda G:dict(pods=True)) for k in ("dpmb_uw","mdpo_uw","hb_uw","most_uw")}}
+def _pmdp(G):                                                                 # "20190201 Pilsen 2279" (577), 583, 535: a red band along the roof edge, black mask between white corners, the yellow number and the city's arms on the black panel
+    Y=(232,190,30)
+    def e(p,m,x,z,R,Lf):
+        p.put((p.ay>1.05)&(z>G.GT)&(z<G.GT+.17),_DR2); [p.put(s&(m>2.52)&(m<2.90)&(z>1.17)&(z<1.33),Y) for s in (R,Lf)]; [p.put(s&(m>2.94)&(m<3.20)&(z>1.06)&(z<1.34),(206,160,140)) for s in (R,Lf)]
+    return dict(mask=None,corner=_W,chin=_R,rframe=_W,late=e)
+_DR2=tone((196,30,40))
+def _most(G): return dict(corner=_W,mask=None,low=[(.755,tone((246,206,20))),(9,_W)])                                # "SOR NB 18 in Litvínov" (198): white corners over the lamps
+PHOTO={("dpmp_uw","uw"):_dpmp,("pmdp_nb","nb"):_pmdp,("most_nb","nb"):_most,("kladno_uw","uw"):_kladno,("lb_uw","uw"):_lb,("dpmlb_uw","uw"):_mlb,("tabor_uwc","uw"):_tabor,**{(k,"uw"):(lambda G:dict(pods=True)) for k in ("dpmb_uw","mdpo_uw","hb_uw","most_uw")}}
+ONE={"pid/sor_nb_18/pidcervenomodrobila":dict(mask=(216,218,220))}                  # "Sor city NB 18 PID" (Arriva 9939): the nose is white under the screen
 _TOP=(.55,2.25,.62,.26,"ac"); _H12=(5.65,10.46,1.05,.42,"gas"); _D12=(11.14,11.90,.98,.20,"dark")
 PARTS={"mdpo/urbanway_12m":dict(parts=(_TOP,_H12,_D12)),"mdpo/urbanway_10_5m":dict(parts=((.45,1.55,.62,.26,"ac"),(1.65,5.9,1.05,.42,"gas"),(9.60,10.36,.98,.20,"dark"))),"dplj/urbanway_12m_cng":dict(parts=(_TOP,_H12,_D12)),
        "mhd-tabor/urbanway_12m_cng":dict(parts=((.95,6.3,1.05,.42,"gas"),(6.45,8.9,.95,.18,"ac"),_D12))}

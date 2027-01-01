@@ -7,23 +7,22 @@ def stripe(p,q,y,o):
     """the stripe across the nose: one colour, or parts (from, to, colour) with y to the left of the bus"""
     f=o["fstripe"]
     if f: [p.put(q&(y>a)&(y<b),c) for a,b,c in ([(-2,2,f)] if isinstance(f[0],(int,float)) else f)]
-def nb(p,m,z,y,ay,g,o,G):
-    nose=o["nose"] if o.get("mask") in (None,) or sum(o.get("mask") or (999,0,0))<120 else o["nose"]; body=o.get("body") or WT; cap=m<1.25
-    black=o.get("mask") is None or sum(o["mask"])<150                                                                       # the panel under the windscreen: black, or in the colour of the nose
-    f=(m<.62)&(z<2.75); p.put(f,body); ws=(m<.66)&rr(y,z,-1.23,1.23,1.04,2.70,.14)&(z>1.10-.06*(1-(ay/1.25)**2)); p.put(ws,BLK,.3); p.glass(ws&(z>1.20)&(z<2.66),False,(30,36,42)); p.put(ws&(z<1.36)&(ay<.9),(16,17,19),.4)
-    dots(p,g,y,z,-.95,.95,2.34,2.62,o["led"],seed=3)
-    low=(m<.62)&(z<1.10-.02*(ay>.8)); p.put(low,(o["corner"] or o["nose"] if not black else o["corner"] or (o["band"] or body)) if True else 0)
-    t=.74+.16*np.clip((z-.66)/.44,0,1); mk=g&(ay<t)&(z>.68)&(z<1.14); p.put(mk,BLK if black else o["nose"],.35); black and louvre(p,mk&(ay<.46)&(z<.98),z,.085,(12,13,15),(44,47,51)); p.put(g&(ay<.07)&(np.abs(z-.95)<.05),(176,180,183))
-    o["band"] and p.put(g&(z>1.00)&(z<1.10)&(ay<1.25),o["band"]); stripe(p,g&(np.abs(z-.90)<.06),y,o)
-    p.put((m<.62)&(z<.60),o["chin"]); p.put(g&(np.abs(z-.60)<.014),(30,32,35)); p.put(g&(z<.40)&(ay<.62),(24,25,27),.6); o["half"] and p.put((m<.62)&(y>.10)&(z<1.10)&~mk,o["half"])
-    w=g&(ay>.74)&(ay<1.14)&(z>.64)&(z<.88); p.put(w,(188,192,195),.25); light(p,1,g,np.hypot((ay-.96)*.9,z-.76),.11); tcorner(p,1,1,m,.76,.80,1.20,.09,near=.45); plate(p,g,ay,z); p.put(g&(np.hypot(ay-.95,z-.49)<.05),(150,154,157))
-    p.put((m<1.0)&(z>2.72),o["cap"]); p.put(g&(np.abs(y+.1-(z-1.2)*1.2)<.016)&(z<1.75)&(z>1.16),(12,12,13))
-def nb_back(p,x,z,u,ay,g,o,G):
-    p.put(g|(x<.08),o["rpanel"]); p.put((x<.5)&(z>2.62),o["rframe"]); p.put(g&(z>1.52),o["rframe"]); win=g&rr(u,z,-1.12,1.12,1.60,2.56,.10); p.put(win,BLK,.35); p.glass(g&rr(u,z,-.40 if not G.EL else -1.02,1.04,1.68,2.48,.06),True)
-    G.EL or louvre(p,g&(u>-1.04)&(u<-.46)&(z>1.68)&(z<2.48),z,.09,(14,15,17),(58,62,66)); louvre(p,g&(ay<1.0)&(z>1.26)&(z<1.52),z,.085,tuple(int(c*.80) for c in o["rpanel"]),tuple(int(c*.45) for c in o["rpanel"]))
-    p.put(g&(z<.62),o["rbump"]); p.put(g&(np.abs(z-.62)<.014),(40,42,45)); o["half"] and p.put(g&(u<-.10)&(z<1.5),o["half"]); dots(p,g,u,z,.50,1.00,2.18,2.44,o["led"],seed=8)
-    lt=g&(ay>1.02)&(ay<1.24)&(z>.74)&(z<1.42); p.put(lt,(150,28,28),.3); p.put(lt&(z>.90)&(z<1.02),(204,206,208)); light(p,-1,g,np.hypot(ay-1.13,z-1.20),.12,red=(214,40,34)); tcorner(p,-1,-1,x,1.16,.95,1.28,.14,near=.45)
-    plate(p,g,ay,z,.84); p.put(g&(np.hypot(ay-1.10,z-2.70)<.055),(190,36,34))
+def nb(p,m,z,y,ay,g,o,G):                                                     # off 3685 of Prague, 1326 and Brno 7013 (measure/sor_nb.py)
+    body=o.get("body") or WT; black=o.get("mask") is None or sum(o["mask"])<150              # the panel under the windscreen: black, or in the colour of the nose
+    f=(m<.66)&(z<2.68); p.put(f,body); zs=.947+.040*np.clip((1.27-ay)/.45,0,1); edge=(ay<1.268-.16*np.clip((z-2.32)/.25,0,1)**2)&(z<2.575+.03*(1-(ay/1.12)**2)); ws=f&edge&(z>(zs if black else 1.13)); p.put(ws,BLK,.3)
+    p.glass(f&(ay<1.20-.14*np.clip((z-2.28)/.28,0,1)**2)&(z>1.23)&(z<2.52),False,(30,36,42)); dots(p,g,y,z,-.95,.95,2.24,2.50,o["led"],seed=3); p.put((m<1.25)&(z>2.575+.03*(1-(ay/1.12)**2)),o["roof"])
+    low=f&(z<(zs if black else 1.13)); wedge=o["corner"] or (o["band"] or body) if black else o["corner"] or o["nose"]; p.put(low,wedge); p.put(low&(z<.765),o["chin"]); o["half"] and p.put(low&(y>.10),o["half"])
+    t=np.interp(z,[.675,.701,.99],[.45,.60,.815]); mk=g&(ay<t)&(z>.675+.02*(ay/.60)**2)&(z<(1.0 if black else 1.02)); p.put(mk,BLK if black else o["nose"],.35); black or p.seam(mk&((ay>t-.03)|(z<.725)),.72); o["band"] and not black and p.put(g&(z>1.02)&(z<1.13)&(ay<1.25),o["band"])
+    r_=mk&(ay<t-.06)&(z<.93)&(z>.74); black and p.put(r_&(np.abs(z-.86-.02)<.05),(44,47,51)); p.put(g&(ay<.085)&(np.abs(z-.80)<.035),(182,186,189)); stripe(p,g&(np.abs(z-.90)<.06),y,o)
+    w=(m<.50)&(ay>.775)&(ay<1.21)&(z>.588)&(z<.768); p.put(w,(70,74,78),.25); p.put(w&(ay>.79)&(ay<1.195)&(z>.603)&(z<.753),(196,201,204),.2); light(p,1,w,np.hypot((ay-.98)*.9,z-.68),.078); tcorner(p,1,1,m,.68,.80,1.24,.11,near=.55)
+    p.put(g&(np.hypot(ay-1.03,z-.468)<.037),(60,64,68)); p.put(g&(ay>.68)&(ay<.95)&(np.abs(z-.46)<.037),(176,181,185),.2); plate(p,g,ay,z,.455,.262,.06); p.put(g&(np.abs(y+.1-(z-1.2)*1.2)<.016)&(z<1.60)&(z>1.16),(12,12,13))
+def nb_back(p,x,z,u,ay,g,o,G):                                                # off "SOR NB 12 in Kielce - rear" and Brno 7113
+    f=x<.14; p.put(g|f,o["rpanel"]); fr=o["rframe"] if sum(o["rframe"])>150 else o["rpanel"]; p.put((x<.14)&(z>1.45),fr); p.put((x<.5)&(z>2.47),o["rtop"] if sum(o["rtop"])>150 else fr); win=g&rr(u,z,-1.10,1.10,1.675,2.43,.04); p.put(win,BLK,.35); p.glass(win&(u>-.45 if not G.EL else u>-9)&(ay<1.06)&(z>1.72)&(z<2.39),True); dots(p,g,u,z,.42,.86,1.99,2.30,o["led"],seed=8)
+    G.EL or p.seam(win&(u>-.86)&(u<-.62)&(z>1.82)&(z<2.38)&(np.mod(z,.06)<.03),.3); [p.put((g|f)&(np.abs(z-v)<.016)&(np.mod(u+9.55,.62)>.07)&(ay<1.06),tuple(int(c*.42) for c in fr)) for v in (1.60,1.53,1.455)]
+    p.seam(g&(np.abs(ay-1.118)<.010)&(z>.66)&(z<1.37),.55); p.seam(g&(np.abs(z-1.366)<.010)&(ay<1.12),.55); p.seam(g&(ay<.42)&(z>.95)&(z<1.17)&((z>1.155)|(ay>.40-.25*np.clip((1.0-z)/.05,0,1))),.72); o["half"] and p.put((g|f)&(u<.10)&(u>-.84)&(z<1.665),o["half"])
+    p.put((g|f)&(z<.655),o["rbump"]); o["half"] and p.put((g|f)&(u<.10)&(u>-.84)&(z<.655),o["half"]); p.seam((g|f)&(np.abs(z-.655)<.010),.6); lt=(g|f)&(ay>1.135)&(ay<1.268)&(z>.67)&(z<1.325); p.put(lt,(206,208,210),.3); p.put(lt&(((z>1.0)&(z<1.165))|(z<.835)),(190,32,36),.3); p.seam(lt&(np.abs(np.mod(z-.67,.164)-.0)<.012),.5); light(p,-1,lt,np.hypot((ay-1.19)*.7,(z-1.08)*.8),.10,red=(214,40,34)); tcorner(p,-1,-1,x,1.08,.95,1.30,.14,near=.45)
+    plate(p,g,ay,z,1.05,.265,.055); p.put((g|f)&(np.hypot(ay-1.09,z-2.53)<.062),(186,34,34))
+
 # ---------------------------------------------------------------- Iveco Urbanway: after "Iveco Urbanway 18M Hybrid bus, Praha", "... back side, Praha", "Autobus IVECO", "IvecoUrbanwayJihlava"
 def uw(p,m,z,y,ay,g,o,G):                                                     # off the front view of Iveco's sheet DTUR092020 and Zlín 680, Prague 5515 (measure/urbanway.py)
     f=m<.42; p.put(f&(z<2.74),o["nose"]); ws=(m<.36)&(z>1.126)&(z<2.713)&(ay<1.235-.05*np.clip((z-2.3)/.4,0,1)); o.get("pillar") and p.put(f&(z>1.126)&(z<2.80),o["pillar"]); p.put(ws,BLK,.3); p.glass(ws&(z>1.20)&(z<2.30)&(ay<1.205)&(p.nx>.15),False,(30,36,42)); dots(p,g,y,z,-.98,.98,2.37,2.64,o["led"],seed=3); p.put(f&(z>2.713),o["cap"])
@@ -150,9 +149,9 @@ def se4_back(p,x,z,u,ay,g,o,G):
     p.seam(g&(np.abs(z-top+1.16)<.012),.62); louvre(p,g&(u>.40)&(u<.86)&(z>.98)&(z<1.50),z,.08,tuple(int(c*.50) for c in o["rpanel"]),tuple(int(c*.84) for c in o["rpanel"])); p.put(g&(z<o.get("rbumpz",.62)),o["rbump"]); p.seam(g&(np.abs(z-.64)<.014),.6); lt=(g|(x<.22))&(ay>1.05-.30*np.clip((.90-z)/.16,0,1))&(ay<1.26)&(z>.74)&(z<1.36); p.put(lt,(120,24,26),.25); p.put(lt&(np.abs(z-1.18)<.06),(70,26,28),.2)
     light(p,-1,g,np.hypot(ay-1.14,z-1.04),.12,red=(224,42,36)); tcorner(p,-1,-1,x,1.04,.95,1.28,.16,near=.5); plate(p,g,ay,z,.92)
 # ---------------------------------------------------------------- the types
-TYPES={"nb":dict(ROOF=2.90,SEC=[(1.20,.30),(1.255,.45),(1.275,.75),(1.275,2.52),(1.25,2.68),(1.14,2.81),(.94,2.87)],nose=[(.30,.08),(.50,0),(1.05,.02),(1.20,.06),(2.0,.13),(2.60,.20),(2.75,.26),(2.87,.42),(2.91,.62)],bow=(.24,3.8,.06),
-                 tail=[(.30,.05),(.60,0),(2.6,.05),(2.80,.12),(2.91,.26)],round=(.14,5.0,.02),BZ=1.14,GT=2.60,W=(1.24,2.44),drv=(.62,1.95,1.06),first=1.66,end=(.55,.72),EDGE=2.66,hop=2.06,door=("plug",.34,2.44),face=nb,back=nb_back,hatch=(4.2,7.4),soot=(),
-                 mir=lambda c:ears(c,out=1.38,fwd=.14,z=(1.92,2.48),arm=(.40,1.16,2.76),size=(.16,.26))),
+TYPES={"nb":dict(ROOF=2.81,SEC=[(1.20,.30),(1.255,.45),(1.275,.75),(1.275,2.42),(1.265,2.53),(1.21,2.64),(1.08,2.73),(.86,2.78)],nose=[(.30,.06),(.45,0),(.95,0),(1.20,.03),(1.8,.12),(2.45,.25),(2.58,.29),(2.70,.44),(2.79,.80)],bow=(.40,3.0,.10),
+                 tail=[(.30,.04),(.60,0),(2.40,.02),(2.58,.06),(2.70,.14),(2.79,.40)],round=(.10,8.0,.02),BZ=.985,GT=2.405,W=(1.355,2.375),drv=(.68,1.66,1.30),first=1.66,end=(.55,.72),EDGE=2.405,hop=2.06,door=("plug",.30,2.27),face=nb,back=nb_back,hatch=(3.4,),soot=(),
+                 mir=lambda c:nb_ears(c)),
  "uw":dict(ROOF=2.93,SEC=[(1.19,.30),(1.25,.45),(1.275,.75),(1.275,2.46),(1.25,2.64),(1.15,2.78),(.95,2.87)],nose=[(.30,.12),(.50,.03),(.80,0),(1.15,.05),(2.0,.16),(2.60,.26),(2.78,.36),(2.90,.56),(2.94,.80)],bow=(.34,3.2,.09),tail=[(.30,.08),(.60,0),(1.6,.02),(2.5,.12),(2.80,.22),(2.94,.42)],round=(.24,4.0,.05),
            BZ=1.16,GT=2.66,W=(1.27,2.46),drv=(.66,2.0,1.10),first=1.98,end=(.60,1.20),EDGE=2.68,hop=2.10,door=("plug",.34,2.46),face=uw,back=uw_back,hatch=(7.6,),mir=lambda c:ears(c,out=1.40,fwd=.10,z=(1.78,2.44),arm=(.40,1.16,2.70),size=(.18,.26)))}
 TYPES["cit"]=dict(TYPES["uw"],nose=[(.30,.10),(.50,.02),(.80,0),(1.10,.04),(2.0,.15),(2.55,.28),(2.75,.44),(2.88,.72),(2.94,1.05)],bow=(.36,3.0,.10),tail=[(.30,.06),(.60,0),(2.5,.08),(2.80,.18),(2.94,.34)],round=(.18,4.5,.03),BZ=1.22,GT=2.56,W=(1.32,2.42),drv=(.72,2.0,1.10),face=cit,back=cit_back,style="band",end=(.55,.62))
@@ -195,3 +194,9 @@ def uw_ears(col):
     return f
 TYPES["uw"]=dict(TYPES["uw"],ROOF=2.83,SEC=[(1.17,.27),(1.225,.42),(1.25,.72),(1.25,2.42),(1.235,2.60),(1.16,2.73),(.98,2.80)],nose=[(.28,.10),(.40,.02),(.90,0),(1.15,.05),(1.7,.12),(2.3,.21),(2.6,.28),(2.72,.36),(2.80,.56),(2.85,.90)],bow=(.24,5.,.10),
     tail=[(.28,.05),(.45,.02),(1.0,0),(2.3,0),(2.6,.05),(2.78,.10),(2.85,.30)],round=(.14,6.,.03),BZ=1.24,GT=2.60,W=(1.31,2.35),EDGE=2.61,drv=None,door=("plug",.28,2.30),rub=.735,hatch=(),mir=uw_ears)
+def nb_ears(col):
+    """SOR's mirrors: the right one hangs from a frame at the corner of the roof, the left one sits low beside the pillar"""
+    def f(at):
+        box(at(.10),at(-.08),-1.52,-1.28,1.86,2.44,col,.5,.05); rod((at(.62),-1.16,2.56),(at(.02),-1.40,2.58),.05,(26,27,29)); rod((at(.02),-1.40,2.58),(at(.01),-1.40,2.42),.05,(26,27,29))
+        box(at(.86),at(.66),1.34,1.54,1.88,2.44,col,.5,.05); rod((at(.72),1.18,2.54),(at(.76),1.42,2.54),.05,(26,27,29)); rod((at(.76),1.42,2.54),(at(.76),1.42,2.42),.05,(26,27,29))
+    return f

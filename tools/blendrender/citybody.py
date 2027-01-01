@@ -47,8 +47,8 @@ def sides(p,m,x,z,o,G):
     gr=getattr(G,"grille",None) if not getattr(G,"WR",None) else None; gr and p.seam(R&(x<gr[0])&(x>gr[1])&(z>gr[2])&(z<gr[3])&(np.mod(z,.115)<.05),.50)      # the engine's grille in the wall
     up=(lambda a,b:float(max(level(G,a),level(G,b),level(G,(a+b)/2)))+z0-G.BZ) if getattr(G,"bz",None) else (lambda a,b:z0)
     for s,Q in ((R,W),(Lf,V)):
-        for a,b in Q:
-            z0_=up(a,b) if s is Lf or not getattr(G,"bzR",None) else max(float(np.interp(t_,*G.bzR)) for t_ in (a,b))+z0-G.BZ
+        for a,b,*k0 in Q:
+            z0_=k0[0] if k0 else up(a,b) if s is Lf or not getattr(G,"bzR",None) else max(float(np.interp(t_,*G.bzR)) for t_ in (a,b))+z0-G.BZ
             G.style=="bays" and p.put(s&rr(m,z,a-.05,b+.05,z0_-.05,z1+.05,.10),BLK,.42); p.glass(s&rr(m,z,a,b,z0_,z1,.06),True); G.hop and p.put(s&(m>a)&(m<b)&(np.abs(z-G.hop)<.014),(50,53,56))
     for s,Q in ((R,getattr(G,"SR",())),(Lf,getattr(G,"SL",()))):                 # the sliding windows along the top of a pane
         for a,b in Q:
@@ -64,7 +64,7 @@ def sides(p,m,x,z,o,G):
             else: leafdoor(p,s,m,a,b,d0,d1,o["door"],n=n_*(2 if kind=="fold" else 1),glass=(.20,None),joint=(24,26,29))
             o["foot"] and p.put(s&(m>a+.02)&(m<b-.02)&(z<d0+.17),o["foot"]); n_==2 and [p.put(s&(np.abs(z-(1.34-.95*(e*(m-c)-.16)))<.030)&(e*(m-c)>.16)&(e*(m-c)<(b-a)/2-.10),o["bar"]) for c,e in ((a,1),(b,-1))]
     if W and G.sdisp:
-        a,b=W[0] if G.sdisp is True else G.sdisp; dots(p,R,-m,z,-b+.06,-max(a,b-1.35)-.06,z1-.25,z1-.03,o["led"],seed=6)
+        a,b=(W[1] if len(W[0])>2 else W[0])[:2] if G.sdisp is True else G.sdisp; dots(p,R,-m,z,-b+.06,-max(a,b-1.35)-.06,z1-.25,z1-.03,o["led"],seed=6)
     if o.get("excl"):                                                       # the three exclamation marks of Ostrava over the second door: dots on the roof edge, strokes up the roof (outlined on the buses, full here)
         c=sum(sorted(G.DR)[1])/2; E=G.EDGE; r=(y<-.9)&(z>GT-.02)&(z<E+.03)
         if o.get("field"): p.put(r&(np.abs(m-c)<.95+.8*(z-GT)),o["field"]); p.put(r&(np.abs(m-G.DR[0][1]-.62-1.3*(z-GT))<.25),o["field"])
@@ -103,6 +103,7 @@ def roof(o,G):
             if kind=="ac": trap(x0,x1,w,z0,zt,col,.22,.20,low=z0+.07); [box(x0+(x1-x0)*q-.28,x0+(x1-x0)*q+.28,-w+.28,w-.28,zt-.01,zt+.015,dk(.52),.7) for q in (.28,.72)]
             elif kind=="fair": trap(x0,x1,w,z0,zt,col,.45,.15,low=z0+.14)
             elif kind=="gas": trap(x0,x1,w,z0,zt,col,.60,.18,low=z0+.20)
+            elif kind=="cool": trap(x0,x1,w,z0,zt,(214,214,208),.16,.06); box((x0+x1)/2-.30,(x0+x1)/2+.25,-w*.55,w*.55,zt,zt+.012,(120,124,128),.7)      # the small unit over the cab
             elif kind=="flat": box(x0,x1,-w,w,zt-.10,zt+.012,dk(.93),.6,.02); [box(x0+(x1-x0)*q/3-.014,x0+(x1-x0)*q/3+.014,-w+.04,w-.04,zt,zt+.018,dk(.66),.7) for q in (1,2)]
             elif kind=="rack": [rod((x0,s*w,zt),(x1,s*w,zt),.05,(168,172,175)) for s in (-1,1)]; [rod((x0+(x1-x0)*q,s*w,z0),(x0+(x1-x0)*q,s*w,zt),.045,(150,154,157)) for s in (-1,1) for q in (0,.33,.66,1)]
             else: box(x0,x1,-w,w,z0,zt,c[0] if c else (66,69,72),.7,.03)
@@ -127,7 +128,7 @@ def tone(c):
 def convert(P,G,decals):
     """a palette of the old tables -> what the paint needs"""
     t=lambda c:None if c is None else tone(c); b=P["body"]; lo=P.get("lower",b); BZ=G.BZ; L=[]
-    uw=G.kind=="uw"                                                            # the Urbanway's bands end at its dark moulding, 0.75 m up
+    uw=G.kind in("uw","nb") and getattr(G,"WR",None) is not None                                                            # the Urbanway's bands end at its dark moulding, 0.75 m up
     if P.get("skirt"): L.append((.25+P["skirt"][0] if uw else .30+P["skirt"][0]+.10,t(P["skirt"][1])))
     if P.get("stripe"): a,c,col=P["stripe"]; a+=.25 if uw else .30; c+=.25 if uw else .34; c=max(c,(L[-1][0] if L else a)+.19); L+=[(a,t(lo)),(c,t(col))] if not L or a>L[-1][0]+.05 else [(c,t(col))]
     for zt,col in P.get("bands") or []: L.append((zt,t(col)))

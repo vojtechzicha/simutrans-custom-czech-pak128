@@ -201,7 +201,9 @@ for _p,_l in {"dpmb/32tr":"dpmbbilocervena","dpmhk/32tr":_V,"dpmj/32tr":"jihlava
 for _p,_l in {"dpmb/tns_12":"dpmbbilocervena","dpp/tns_12":"pidsedocervena","dpmj/tns_12_battery":"jihlavakremovocervena"}.items(): _tb(_p,"sor_ns.py",(12.0,),("both",),none(_l),6.2)
 for _p,_l in {"dpmcb/33tr":"dpmcbcervena","dpmhk/33tr":_V,"dszo/33tr":"dszozlutomodra","mdt/33tr":"mdtzlutomodra","dpp/tns_18":"pidsedocervena"}.items(): _tb(_p,"sor_ns.py",(11.10,7.65),("head","tail"),none(_l),9.7)
 # every other city body: buses.py with bus_data.py
-from bus_data import USE as _USE,EXTRA as _EX,VAR as _VAR, PAL as _PAL
+from bus_data import USE as _USE,EXTRA as _EX,VAR as _VR, PAL as _PAL
+from bodies import city as _ct
+_VAR={k:_ct(k,v) for k,v in _VR.items()}                                   # with the measured lengths and joints
 _POLECOL={"ochre":dict(col=(206,160,40)),"26tr":dict(col=(160,165,169),sleeve=(.86,(226,186,24))),"27tr":dict(col=(214,216,216),sleeve=(.45,(138,142,146))),"trollino":dict(col=(226,186,24)),"yellow":dict(col=(226,186,24)),"dpmb27":dict(col=(160,165,169)),"dpmp28":dict(col=(226,186,24))}      # POLECOL: the trolley poles of the Solaris, off photographs
 def _city():
     from pathlib import Path

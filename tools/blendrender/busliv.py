@@ -29,7 +29,7 @@ def columns(G,spans,col):
         for a,b in spans:
             p.put((m>a)&(m<b)&(z<belt(G,m,p.y)+.01)&p.flank,col); p.put((m>a)&(m<b)&(z>=G.EDGE),col)
             for s_,u in ((R,-m),(Lf,m)):
-                pidsign(p,s_,u,z,-b-.56 if s_ is R else b+.09,1.16,col)
+                pidsign(p,s_,u,z,-b-.56 if s_ is R else b+.09,float(np.min(belt(G,np.array([b+.3]),np.array([-1. if s_ is R else 1.]))))-.31,col)
         for a,b in ((spans[0][1]+.1,spans[0][1]+2.6),(spans[1][1],spans[1][1]+1.5)):
             for s_,u in ((R,-m),(Lf,m)): p.word(s_&(m>a)&(m<b),u,-99,99,G.EDGE-.16,G.EDGE-.08,(176,178,180),size=.07)
     return e if getattr(G,"WR",None) else old
@@ -43,12 +43,13 @@ def reds(G):
     return out
 def pida(G):                                                                # PID since 2021: grey, the red columns, one half of the nose and of the rear red, black up to the roof
     g_=(200,203,205); sp=reds(G)
-    return dict(body=g_,nose=g_,mask=None,corner=g_,low=[(9,g_)],roof=(206,209,210),arch=RD,cant=(26,27,29),top=2.68,strip=(204,207,209),chin=g_,smile=(176,180,183),extra=columns(G,sp,RD),rpanel=g_,rbump=g_,half=RD,foot=None,rails=not G.EL,
+    return dict(body=g_,nose=g_,mask=None,corner=g_,low=[(9,g_)],roof=(206,209,210),arch=RD,**({} if getattr(G,"WR",None) else dict(cant=(26,27,29),top=2.68)),strip=(204,207,209),chin=g_,smile=(176,180,183),extra=columns(G,sp,RD),rpanel=g_,rbump=g_,half=RD,foot=None,rails=not G.EL,
                 pod=lambda m:RD if any(a<m<b for a,b in sp) else (206,209,210))
 def pidb(G):                                                                # the tricolour: blue roof, white band, red below
     BL,W=(28,70,140),(216,218,220); uw=getattr(G,"kind","")=="uw"; U=dict(pillar=BL) if uw else {}      # "4SJ 9579 (1)": the whole bumper of the Urbanway is red, its pillars are blue
-    return dict(U,body=W,nose=W,corner=W,cant=BL,low=[(.75 if uw else .86,RD),(9,W)],roof=BL,cap=BL,strip=(204,207,209),arch=W,chin=RD if uw else W,smile=SI,rtop=BL,rframe=BL,rpanel=W,rbump=RD,foot=RD)
-def dpp(G,c=RD): return dict(body=WT,nose=WT,corner=WT,low=[(.86,c),(9,WT)],strip=c,arch=WT,chin=c,smile=SI,foot=c,rpanel=WT,rbump=c)
+    return dict(U,body=W,nose=W,corner=W,cant=BL,low=[(lowz(G),RD),(9,W)],roof=BL,cap=BL,strip=(204,207,209),arch=W,chin=RD if getattr(G,"WR",None) else W,smile=SI,rtop=BL,rframe=BL,rpanel=W,rbump=RD,foot=RD)
+def lowz(G): return .765 if getattr(G,"kind","")in("nb","uw") else .86                # where the lower colour ends: at the dark moulding of the Urbanway, at the top of the lamps of the SOR NB
+def dpp(G,c=RD): return dict(body=WT,nose=WT,corner=WT,low=[(lowz(G),c),(9,WT)],strip=c,arch=WT,chin=c,smile=SI,foot=c,rpanel=WT,rbump=c)
 def brno(G): return dict(low=[(.84,RD),(9,WT)],strip=RD,arch=None,chin=RD,smile=WT,rpanel=(22,23,25),rbump=RD,led=GREEN_LED,foot=RD)
 def hradec(G):                                                              # a yellow line over the red, which follows the wheel arch
     R_,Y=(206,34,26),(236,180,14)
