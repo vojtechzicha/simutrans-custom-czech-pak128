@@ -1,7 +1,6 @@
 agency: DPPraha
 type: "ENS_12"
-# Sprites carry their own lane placement (body footprint on the median of
-# native pak128.cs 12 m buses), so no extra shift.
+# Sprites carry their own lane placement.
 image_offset: [0, 0]
 # Windows light up at night only while passengers are aboard.
 windows_lit_when_loaded: true
@@ -23,13 +22,7 @@ display:
 # across the grey battery fairings, red block on the lower front, yellow door
 # steps. Replaces the upstream CZR-Praha-SorNS12 placeholder (old PID livery,
 # no roof batteries).
-# Sprite: original box-model render (vojtechzicha): the dpmhk.py SOR NS 12 body
-# on the common SOR base, painted by tools/busrender/praha.py PVeh. Regenerate
-# with tools/busrender/praha.py.
-# Roof: Škoda single-arm 2-pole charging pantograph (charges under a short
-# trolley-wire section fed from the tram network) centred on the rear edge of
-# the black front cap, drawn folded as in service: base frame, lower arm
-# forward to the knee, upper arm back to the 2-shoe collector head.
+# Sprite: 3D model tools/blendrender/sor_ns.py, rendered by tools/blendrender/sheet.py in the scale of the trains (12 m = 6, 18.75 m = 5 + 4).
 
 vehicles:
   - id: "ENS_12"
@@ -51,7 +44,7 @@ vehicles:
       retire_month: 12
       waytype: road
       freight: Passagiere
-      length: 8
+      length: 6
       engine_type: battery
       power: 160
       gear: 53

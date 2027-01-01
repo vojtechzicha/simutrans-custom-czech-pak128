@@ -6,7 +6,8 @@ liveries, plus rail stations, rail signals and city industries.
 
 A new generation of the art began in January 2027: 3D models rendered in Blender, in a
 soft, photo-like style inspired by OpenTTD's CZTR set, and sharp when zoomed in. Trains
-and trams are done, the ČD 847 RegioFox was the first of them; the rest of the set will follow.
+and trams are done, the ČD 847 RegioFox was the first of them; the city buses have begun with
+the SOR NS, and the rest of the set will follow.
 The older sheets match the pak128.CS art conventions (see
 [How the art is made](#how-the-art-is-made)).
 

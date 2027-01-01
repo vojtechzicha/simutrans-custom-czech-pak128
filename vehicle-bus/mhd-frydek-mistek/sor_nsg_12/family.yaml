@@ -2,8 +2,7 @@ agency: MHDFrydekMistek
 type: "SOR_NSG_12"
 copyright: vojtechzicha
 
-# Sprites carry their own lane placement (body footprint on the median of
-# native pak128.cs 12 m buses), so no extra shift.
+# Sprites carry their own lane placement.
 image_offset: [0, 0]
 # Windows light up at night only while passengers are aboard.
 windows_lit_when_loaded: true
@@ -17,9 +16,7 @@ display:
 # SOR NSG 12 (CNG), 700-714 (2020) and 721-722 (2023), Frýdek-Místek city wrap:
 # grey with the light-blue lower body and rear, a dark line along it over the
 # front half, CNG fairing and A/C unit.
-# Sprite: original box-model render (vojtechzicha): the dpmhk.py SOR NS 12 body
-# on the common SOR base, painted by tools/busrender/sor_town.py. Regenerate
-# with tools/busrender/sor_town.py.
+# Sprite: 3D model tools/blendrender/sor_ns.py, rendered by tools/blendrender/sheet.py in the scale of the trains (12 m = 6, 18.75 m = 5 + 4).
 
 vehicles:
   - id: "SOR_NSG_12"
@@ -44,7 +41,7 @@ vehicles:
       engine_type: diesel
       power: 213
       gear: 53
-      length: 8
+      length: 6
       retire_year: 2050
       retire_month: 1
 

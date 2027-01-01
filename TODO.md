@@ -23,10 +23,12 @@ the owner's. Later the other vehicles, stations and buildings follow.
 - [x] Every electric and battery unit, 29 families, and the Prague metro (1 January 2027).
 - [x] Every locomotive, 44 families, and every coach and control car, 38 families (1 January 2027).
 - [x] Every tram, 68 families (1 January 2027).
+- [ ] City buses, body by body (not the regional ones yet): the SOR NS is done, 39 families (1 January 2027), and waits for the
+  owner's look. Then the trolleybuses on the same body (32Tr, 33Tr, TNS 12, TNS 18), SOR NB, Urbanway, Citelis, Streetway, Solaris, MAN,
+  Crossway LE and the small ones. Photographs wanted: NSG of Chomutov, NS of Karviná and Krnov.
 - [x] The two cars of the Petřín funicular (1 January 2027): no rail vehicle is left in the old style.
 - [ ] Trams, better sources wanted: photographs of Křižík's cars and the Trabuko, lengths of the historic cars, a side view of
   the 15T, 45T and 52T, the door side of a turquoise Vario LF and LF3 (do they carry the "!!!" too?).
-- [ ] The cars of the Petřín funicular (`vehicle-rail/dpp/lanovka_1985`, `lanovka_2026`), the last old ones in `vehicle-rail/`.
 - [ ] Historic liveries of locomotives and coaches that the set doesn't have yet: left out on purpose in January 2027 (the owner: only
   liveries in use today, for now). Also left out: the wraps of PKP EU44 that could not be shown to be in use.
 

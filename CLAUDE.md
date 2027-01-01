@@ -196,7 +196,7 @@ Convention: a vehicle's windows light up at night **only while passengers are ab
 - **Never use the old methods for a train or a tram again**: no box renders, no zone repaints of pak128.CS drawings, no ported drawings. Their scripts are gone (git history before 1 January 2027).
 - **A request for a train or a tram means the new style, without asking.** Also a new livery, an art fix or another operator's copy of a train that is still in the old style: model the train and do all liveries of that family, so that no family mixes the two. One body is one script, with the liveries of every operator that runs it.
 - **Every train is done** since 1 January 2027 (table below): all units and railcars, the metro, all 44 locomotive families, all 38 coach families and, since the same day, all 68 tram families. The two cars of the Petřín funicular came last, so no rail vehicle is in the old style any more.
-- **Only trains and trams so far** (owner on 1 January 2027: "continue with trams. Remember one scale rule"). Later every asset will be redone in this style; until the owner says so, buses, trolleybuses, ships, stations, buildings and signs keep the methods described in their sections.
+- **City buses are next** (owner, 1 January 2027: "infrastructure is last, continue with city buses (not regional buses)"). The SOR NS is the first body, done in all 39 families; the owner looks at it before the other bodies follow. Until a body is redone, and for regional buses, ships, stations, buildings and signs, the methods described in their sections hold.
 - CZTR is inspiration, our trains are our own models. Its sets are under CC BY-SA 3.0; converting its sprites (tried on 2027-01-01, it works) would put that licence on our sheets, so only if the owner asks for it.
 
 #### Scale: all match the 847
@@ -206,6 +206,22 @@ Convention: a vehicle's windows light up at night **only while passengers are ab
 - Trams too: a T3 (14.65 m from car to car) = 7, a KT8D5 (31.2 m) = 6 + 3 + 6. Metres over the couplers as the cars stand coupled. When lengths change, trams in a save close up by themselves: the game puts vehicles right that stand more than one unit off, on loading (tested on 1 January 2027, 635 trams, 19 small gaps gone within 8 game minutes).
 - Keep the model's real size; never fit it to the old sheet, its outline or its `length`. Every vehicle of a train shares one scale and one rail line. (Fitting each car to our old outline made a double-decker and a single-decker uneven.)
 - A train that gets longer may no longer fit a platform: see "Before it ships".
+
+#### How big everything else is (owner, 1 January 2027)
+
+The scale of the 847 holds for the whole world: 1 m = 3.667 px up and across, one tile = 32.3 m along the track. Measured that day, the old surroundings are too big next to it: buses 1.5 times in length, cars 2.3, people 1.9, stops 2.0, the gauge of the track 1.6; the pakset's blocks of flats are right (1.08). Making the trains 20 % bigger instead was looked at and dropped: parallel tracks would look no fuller (14 % of a tile instead of 11 %), and the metro's 3-tile platforms would be too short. The space between tracks is filled by redrawing the track.
+
+| | Size |
+| --- | --- |
+| Vehicles, cars too | 100 % |
+| What vehicles touch: gauge, platform edges and heights, lanes, bridges, tunnel mouths | exactly 100 % |
+| Buildings | 100-110 % |
+| Shelters and stops | 105-115 % |
+| People | 110-125 % |
+| Rail signals | 115-130 % |
+| Stop signs and road signs | as small as they can still be read: a plate about 6 px wide, a letter at least 3 x 5 px |
+
+One value per kind, set in one place. Order: city buses and trolleybuses, then regional buses, cars and people; **infrastructure last**.
 
 #### Making one
 
@@ -275,6 +291,15 @@ A livery is only new paint on the same model. Lettering is a hint, not text. A l
 - **Not seen on a photograph**: Křižík's cars and the Trabuko (they follow the earlier drawings), the lengths of the historic cars, the joints of the 15T and 45T and the doors of the 52T (estimated), the exclamation marks on the single Vario and the LF3.
 
 **An open hull shows its inside**: a cross section must end at the middle of the roof (`(0, z)`), or the lamps of the far end shine through.
+
+**Buses** (since 1 January 2027) share `bus.py` on top of `tram.py`: wheels in arches cut out of the skin, mirrors, route displays. A bus is described in metres from its front like a tram; the doors are on the right, z is measured from the road.
+
+- One script per body, with every town that runs it: `sor_ns.py` is the SOR NS with NS 12, NS 18, NSG 12, NSG 18 and the electric ones (ENS 12). `TOWN` maps a livery to its function, which returns only what differs from `S` (bands of the lower body, the strip up the pillar, nose, rear, displays). `families.py` has `_bus` (mode `bus`), `sheet.py` puts it in its lane (`LANE`).
+- 12 m = 6, 18.75 m = 5 + 4 (`lengths`). The lane is where the vehicles of pak128.cs drive.
+- The electric NS has two roofs: flat (Hradec Králové, Olomouc and the green cars of 2018) and tall (since 2024). It has no engine tower, so its rear window goes across.
+- `lift` in `railcar.hull` raises the roof towards an end.
+- A body that is done is taken out of the tables of `tools/busrender/`, so the old tools can't write over it. The trolleybuses on the NS body (32Tr, 33Tr, TNS 12, TNS 18) are still the old drawings.
+- **Not seen on a photograph**: see the head of `sor_ns.py`.
 
 #### Before it ships
 

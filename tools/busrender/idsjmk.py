@@ -1063,13 +1063,6 @@ JMK_TOWNS = {
                    front=dict(bumper=WHITE, mask=WHITE), rear=dict(bumper=WHITE, panel=WHITE, upper=WHITE)),
     "bila": dict(body=WHITE, roof=(0xEE, 0xEE, 0xEC), lower=WHITE, disp=LEDG,
                  front=dict(bumper=WHITE, mask=WHITE), rear=dict(bumper=WHITE, panel=WHITE, upper=WHITE)),
-    # BORS on the SOR NSG 12: the amber body and roof over the blue lower body
-    # and bumpers, as on the operator's other buses (no photo of 2BU 5300)
-    "bors": dict(body=BorsJmk.AMBER, roof=BorsJmk.AMBER, pod=BorsJmk.AMBER, lower=BorsJmk.AMBER,
-                 skirt=(0.50, BorsJmk.BLUE), disp=LEDG,
-                 front=dict(bumper=BorsJmk.BLUE, chin=BorsJmk.AMBER, mask=BLACK, corner=BorsJmk.AMBER,
-                            trim=BorsJmk.AMBER),
-                 rear=dict(bumper=BorsJmk.BLUE, panel=BorsJmk.AMBER, upper=BLACK)),
 }
 
 
@@ -1327,13 +1320,6 @@ FAMILIES = {
         [("tisnovbilomodra", "ČSAD Tišnov")],
         "SOR CNG 12 low-entry interurban on CNG (engine_type diesel, no smoke): ČSAD Tišnov\n"
         "1BA 9460 in white-blue.", JSorCNG12),
-    "idsjmk/sor_nsg_12": fam(JMK, "SOR_NSG_12", "SOR NSG 12", "mdpo/sor_nsg_12",
-        [("borszlutomodra", "BORS Břeclav")],
-        "SOR NSG 12 low-floor city bus on CNG: BORS Břeclav 2BU 5300 on the Břeclav town lines\n"
-        "(register 2026-12-22, no photo seen; the paint as on the operator's other buses).",
-        rows={"borszlutomodra": town_rows("FM_NSG12", "bors")},
-        sprite="original box-model render (vojtechzicha): the SOR NS 12 body of dpmhk.py\n"
-               "painted by sor_town.py in a palette of tools/busrender/idsjmk.py."),
     # ------------------------------------------------------------ MAN
     "idsjmk/lions_intercity_le_12": fam(JMK, "Lions_Intercity_LE_12", "MAN Lion's Intercity LE 12",
         "praha/lions_intercity_le_12", [("idsjmk", "BDS-BUS")],

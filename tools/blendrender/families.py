@@ -182,3 +182,15 @@ for _p,_m,_w,_l in (("dpmb/13t",(6.5,6.8,4.25,6.8,6.5),(3,)*5,("dpmbbilocervena"
 for _p,_m in (("dpp/ringhoffer",(9.6,)),("dpp/trabuko",(12.1,12.1)),("dpp/krizik_1891",(7.4,5.8,7.4,5.8)),("dpp/konka",(2.6,2.6,4.9,6.3,6.3,6.6,6.6,6.3,6.3)),("dpmb/konka",(2.6,2.6,4.9,6.5))): _tram(_p,"historic.py",_m,("both",)*len(_m),none("historicka"))
 # ---------------------------------------------------------------- the Petřín funicular
 for _p,_m,_l in (("dpp/lanovka_1985",12.1,"kremovozelena"),("dpp/lanovka_2026",12.3,"bilocerna")): FAMILIES[_p]=dict(script="funicular.py",metres=(_m,),lamps=("both",),liveries=none(_l))
+# ======== buses and trolleybuses (modes bus, trolleybus): the same scale, drawn in the lane they drive in
+def _bus(path,script,metres,lamps,liveries,lengths=None,mode="bus"): FAMILIES[path]=dict(mode=mode,script=script,metres=tuple(metres),lamps=tuple(lamps),liveries=liveries,**({"lengths":tuple(lengths)} if lengths else {}))
+_N12={"praha/sor_ns_12":("pidsedocervena","pidcervenomodrobila"),"dpp/ens_12":("pidsedocervena",),"dpmb/sor_ns_12":("dpmbbilocervena",),"mhd-trinec/sor_ns_12":("trinecbilozelena",),"dp-most-litvinov/sor_ns_12":("mostzlutocervena",),
+      "dplj/sor_ns_12":("dpmljzelenobila",),"dplj/sor_nsg_12":("dpmljzelenobila",),"dpmhk/sor_ns_12":("dpmhkcervenozlutobila",),"dpmhk/sor_ns_12_electric":("dpmhkcervenozlutobila",),"dpmo/sor_ns_12_electric":("dpmobilomodrocervena",),
+      "dpmul/sor_ns_12":("dpmulbilocervena",),"dszo/sor_ns_12":("dszozlutomodra",),"mdpo/sor_ns_12_electric":("mdpobilagrafika",),"mdpo/sor_nsg_12":("mdpobilocervena",),"mhd-frydek-mistek/sor_ns_12_electric":("zelenametaliza","frydekmistekpolep"),
+      "mhd-frydek-mistek/sor_nsg_12":("frydekmistekpolep",),"mhd-havirov/sor_ns_12_electric":("zelenametaliza",),"mhd-havirov/sor_nsg_12":("havirovmodra",),"mhd-karvina/sor_ns_12":("karvinabilocerna",),"mhd-karvina/sor_ns_12_electric":("karvinabilocerna",),
+      "mhd-kladno/sor_ns_12_electric":("kladnobilocervena",),"mhd-krnov/sor_ns_12":("krnovbila",),"mhd-trebic/sor_ns_12":("trebicbilocervena",),"mhd-trebic/sor_ns_12_electric":("trebicbilocervena",),"pmdp/sor_ns_12":("pmdpcervenocernobila",),
+      "dpchj/sor_nsg_12":("dpchjbilomodra",),"dpkv/sor_nsg_12":("dpkvbilomodra",),"dpmj/sor_nsg_12":("jihlavakremovocervena",),"idsjmk/sor_nsg_12":("borszlutomodra",)}
+_N18={"praha/sor_ns_18":("pidsedocervena",),"dpp/sor_ns_18":("dppcervenobila",),"dp-most-litvinov/sor_ns_18":("mostzlutocervena",),"dpmhk/sor_ns_18":("dpmhkcervenozlutobila",),"dpmul/sor_ns_18":("dpmulbilocervena",),"pmdp/sor_ns_18":("pmdpcervenocernobila",),
+      "mhd-kladno/sor_ns_18_electric":("kladnobilocervena",),"dpchj/sor_nsg_18":("dpchjbilomodra",),"dplj/sor_nsg_18":("dpmljzelenobila",),"mhd-havirov/sor_nsg_18":("havirovmodra",)}
+for _p,_l in _N12.items(): _bus(_p,"sor_ns.py",(12.0,),("both",),none(*_l))
+for _p,_l in _N18.items(): _bus(_p,"sor_ns.py",(11.10,7.65),("head","tail"),none(*_l),(5,4))

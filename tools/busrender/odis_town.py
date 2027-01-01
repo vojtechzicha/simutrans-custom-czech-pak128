@@ -1213,16 +1213,6 @@ FAMILIES = {
         sprite="original box-model render (vojtechzicha): the dpmhk.py Urbanway body in\n"
                "sor_town.py's havirov palette, with the CNG fairing (until 2026-10-28 the\n"
                "Frýdek-Místek sheet repainted blue)."),
-    "mhd-havirov/sor_nsg_12": dict(
-        agency=HAVIROV, type="SOR_NSG_12", name=("SOR NSG 12", "SOR NSG 12"), copyright="vojtechzicha",
-        vehicles=one("SOR_NSG_12", "NSG 12", BUS,
-                     f_(800000, 95, 80, 12, 24, 135, 2025, 8, "diesel", 213, 53, intro_month=4, retire=2050)),
-        liveries=[("havirovmodra", *HAV_NAME, ns(NSG12, "hav"))],
-        note="SOR NSG 12 (CNG), the 2023 SOR face, doors 2-2-2. Havířov MHD: 40-1542, 1543\n"
-             "(4/2025) and 40-1544, 1545 (6/2026). Blue city scheme with the black cap\n"
-             "and lamp mask, the CNG fairing in the body blue; " + HAV_DECALS + "\n"
-             "(photos Transdev Slezsko, dopravacek.eu).",
-        sprite=RENDER_NS),
     "mhd-havirov/scania_citywide_le_15m_cng": dict(
         agency=HAVIROV, type="Citywide_LE_15M_CNG",
         name=("Scania Citywide LE 15M CNG", "Scania Citywide LE 15M CNG"), copyright="VTPsim",
@@ -1248,16 +1238,6 @@ FAMILIES = {
              "since 12/2023 and 11/2024.",
         sprite="the Frýdek-Místek Citywide LF 12M CNG sheet, repainted blue by\n"
                "odis_town.repaint."),
-    "mhd-havirov/sor_nsg_18": dict(
-        agency=HAVIROV, type="SOR_NSG_18", name=("SOR NSG 18", "SOR NSG 18"), copyright="vojtechzicha",
-        vehicles=artic("SOR_NSG_18", "NSG 18",
-                       f_(580000, 90, 80, 10, 16, 80, 2022, 8, "diesel", None, None, intro_month=7, retire=2050),
-                       f_(420000, 60, 80, 7, 12, 55, 2022, 6, "diesel", 265, 62, intro_month=7, retire=2050)),
-        liveries=[("havirovmodra", *HAV_NAME, ns(NSG18, "hav"))],
-        note="SOR NSG 18 (CNG), the 2022 prototype, doors 2-2-2-2. Havířov MHD: 40-0204\n"
-             "(ex SOR Libchavy, since 7/2022), blue city scheme with the black SOR mask.\n"
-             "Fixed consist: front section A (8) + powered rear section B (6).",
-        sprite=RENDER_NS),
     "mhd-havirov/streetway_18m_cng": dict(
         agency=HAVIROV, type="Streetway_18M_CNG", name=("Iveco Streetway 18M CNG", "Iveco Streetway 18M CNG"),
         copyright="vojtechzicha",
@@ -1319,28 +1299,6 @@ FAMILIES = {
         sprite="the Tábor Rošero First sheet (VTPsim's art shortened), repainted blue by\n"
                "odis_town.repaint."),
     # ------------------------------------------------------------ Karviná
-    "mhd-karvina/sor_ns_12": dict(
-        agency=KARVINA, type="SOR_NS_12", name=("SOR NS 12", "SOR NS 12"), copyright="vojtechzicha",
-        vehicles=one("SOR_NS_12", "NS 12", BUS,
-                     f_(700000, 100, 80, 12, 22, 140, 2023, 8, "diesel", 210, 53, intro_month=11,
-                        retire=2050, smoke="Diesel_small")),
-        liveries=[("karvinabilocerna", *KAR_NAME, ns(KNS12, "kar"))],
-        note="SOR NS 12 diesel, the 2023 SOR face. Karviná MHD (Transdev Slezsko):\n"
-             "50-1409 to 50-1414 (11/2023). The city's white-black scheme of the\n"
-             "2024-2033 contract: white roof and roof edge, gloss black from the roof\n"
-             "down to the arch tops (windows, pillars and panels all black), white\n"
-             "skirt, white lower front with black lamp pods, white rear; the white\n"
-             "\"karviná\" wordmark on the black; white LED displays (photos seznam-autobusu).",
-        sprite=RENDER_NS),
-    "mhd-karvina/sor_ns_12_electric": dict(
-        agency=KARVINA, type="SOR_NS_12_electric", name=("SOR NS 12 electric", "SOR NS 12 electric"),
-        copyright="vojtechzicha",
-        vehicles=one("SOR_NS_12_electric", "NS 12 electric", EBUS,
-                     f_(950000, 85, 80, 12, 20, 150, 2024, 8, "battery", 160, 53, retire=2050)),
-        liveries=[("karvinabilocerna", *KAR_NAME, ns(KNS12E, "kar"))],
-        note="SOR NS 12 electric, the 2023 SOR face. Karviná MHD: 50-1216 and 50-1217\n"
-             "(1/2024), white-black like the diesels, white battery boxes on the roof.",
-        sprite=RENDER_NS),
     "mhd-karvina/urbanway_12m_cng": dict(
         agency=KARVINA, type="Urbanway_12M_CNG", name=("Iveco Urbanway 12M CNG", "Iveco Urbanway 12M CNG"),
         copyright="vojtechzicha",

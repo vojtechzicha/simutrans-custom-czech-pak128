@@ -636,15 +636,11 @@ DUW18H = mk(H.MODELS["uw18h"], reds=[(1.85, 3.70), (6.00, 9.90), (13.90, 15.55)]
 
 # family dir -> {livery colour: [model spec, ...] in sprite-row order}
 FAMILIES = {
-    "vehicle-bus/praha/sor_ns_12": {A: [PNS12], B: [PNS12]},
-    "vehicle-bus/praha/sor_ns_18": {A: [PNS18]},
     "vehicle-bus/praha/urbanway_12m": {B: [PUW12B], A: [PUW12A]},
     "vehicle-bus/praha/sor_nc_18": {W: [NC18]},
-    "vehicle-bus/dpp/sor_ns_18": {C: [DNS18]},
     "vehicle-bus/dpp/sor_nb_12": {C: [DNB12], B: [DNB12], A: [DNB12A]},
     "vehicle-bus/dpp/sor_nb_18": {C: [DNB18], F: [DNB18]},
     "vehicle-bus/praha/sor_nb_12": {B: [DNB12], W: [DNB12], MC: [DNB12]},
-    "vehicle-bus/dpp/ens_12": {A: [DENS12]},
     "vehicle-trolleybus/dpp/tns_12": {A: [DTNS12]},
     "vehicle-trolleybus/dpp/tns_18": {A: [DTNS18]},
     "vehicle-bus/brno/urbanway_12m": {W: [PUW12W]},

@@ -27,13 +27,7 @@ display:
 # roof pod, cant and front cap, black glazing band, white band, red lower body;
 # front: black mask, silver lamp clusters, white centre, red bumper, silver
 # wing (photos of 1752 side, 1759 front).
-# Sprite: rendered by tools/busrender/praha.py on the NS 12 body of
-# tools/busrender/dpmhk.py (the DPMHK / DPP ENS 12 geometry). A matches the DPP
-# ENS 12 render (same colours, cap, columns, doors) without its roof batteries
-# and pantograph: the diesel roof has one A/C unit between the red roof bands
-# (photos of 1768 / 1752), the last window bay of both sides is the louvred
-# engine bay and the rear shows the engine-tower grille on the left and the rear
-# window with the amber route number on the right (photo of 9190).
+# Sprite: 3D model tools/blendrender/sor_ns.py, rendered by tools/blendrender/sheet.py in the scale of the trains (12 m = 6, 18.75 m = 5 + 4).
 
 vehicles:
   - id: "SOR_NS_12"
@@ -56,7 +50,7 @@ vehicles:
       retire_month: 12
       waytype: road
       freight: Passagiere
-      length: 8
+      length: 6
       engine_type: diesel
       power: 210
       gear: 54

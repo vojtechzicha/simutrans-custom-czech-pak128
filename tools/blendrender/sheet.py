@@ -26,11 +26,12 @@ HERE=Path(__file__).resolve().parent; ROOT=HERE.parent.parent
 SS=8*PPM; r2=2**.5
 STEP=[(-4,-2),(0,-2*r2),(4,-2),(4*r2,0),(4,2),(0,2*r2),(-4,2),(-4*r2,0)]      # px per carunit, columns w nw n ne e se s sw
 GROUND=[(59,89.5),(64,81.7),(69,89.5),(60.5,92),(59,89.5),(64,88.7),(69,89.5),(60.5,92)]   # middle of an 8-unit vehicle on the rails
+LANE=[(58,85),(74,89),(84,96),(66,106),(46,96),(50,90),(66,86),(65,92)]                  # the same for a bus in its lane, as the road vehicles of pak128.cs stand
 KEY=(231,255,255); GLASS=(0x4D,0x4D,0x4D); HEAD=(0xFF,0xFF,0x53); TAIL=(0xFF,0x21,0x1D)
 
-def average(a,c,length,k):
+def average(a,c,length,k,ground=GROUND):
     """premultiplied picture -> mean over each pixel of the cell (128 x 128, or k times that)"""
-    H,W=a.shape[:2]; n=128*k; q=SS/PPM/k; st=STEP[c]; gx=(GROUND[c][0]+(4-length/2)*st[0])*k; gy=(GROUND[c][1]+(4-length/2)*st[1])*k
+    H,W=a.shape[:2]; n=128*k; q=SS/PPM/k; st=STEP[c]; gx=(ground[c][0]+(4-length/2)*st[0])*k; gy=(ground[c][1]+(4-length/2)*st[1])*k
     I=np.zeros((H+1,W+1,a.shape[2])); I[1:,1:]=a.cumsum(0,dtype=np.float64).cumsum(1)
     def s(v,n): v=np.clip(v,0,n); i=np.minimum(np.floor(v).astype(int),n-1); return i,v-i
     xi,xf=s(W/2+(np.arange(n+1)-gx)*q,W); yi,yf=s(H/2+(np.arange(n+1)-gy)*q,H); xf=xf[None,:,None]; yf=yf[:,None,None]
@@ -41,13 +42,13 @@ def png16(f):
     """a 16 bit RGBA png as floats; Pillow reads only 8 bits of it, which is enough here"""
     return np.asarray(Image.open(f).convert("RGBA")).astype(np.float32)/255
 
-def cell(a,m,c,length,lamp,thin,k):
-    o=average(a,c,length,k); al=o[...,3]; rgb=o[...,:3]/np.maximum(al,1e-3)[...,None]*255
+def cell(a,m,c,length,lamp,thin,k,ground=GROUND):
+    o=average(a,c,length,k,ground); al=o[...,3]; rgb=o[...,:3]/np.maximum(al,1e-3)[...,None]*255
     solid=al>.9
     p=np.where(solid[...,None],rgb,0); n=np.zeros_like(p); w=np.zeros(al.shape+(1,))        # a little sharper
     for dy,dx in ((0,1),(1,0),(0,-1),(-1,0)): n+=np.roll(p,(dy,dx),(0,1)); w+=np.roll(solid,(dy,dx),(0,1))[...,None]
     rgb=np.where(solid[...,None]&(w>0),rgb+.35/k*(rgb-n/np.maximum(w,1)),rgb)
-    m=average(m,c,length,k)
+    m=average(m,c,length,k,ground)
     out=np.dstack([rgb,np.where(solid,255,np.where(al<.06,0,al*255))]).clip(0,255).round().astype(np.uint8)
     def put(w,colour): out[w]=(*colour,255)
     put(solid&((m[...,0]-m[...,2] if lamp=="both" else m[...,0])>(.62 if k==1 else .85)),GLASS)
@@ -111,7 +112,7 @@ def build(name,liv,tmp):
     for r in has:
         for c in range(8):
             a=colour(d/"c"/f"c{r+1}_{c}.png"); m=png16(d/"m"/f"c{r+1}_{c}.png"); m[...,:3]*=m[...,3:4]
-            for k,s in zip((1,2),sheets): n=128*k; s[r*n:r*n+n,c*n:c*n+n]=cell(a,m,c,at[r],f["lamps"][r],thin,k)
+            for k,s in zip((1,2),sheets): n=128*k; s[r*n:r*n+n,c*n:c*n+n]=cell(a,m,c,at[r],f["lamps"][r],thin,k,LANE if f.get("mode") in ("bus","trolleybus") else GROUND)
     for s in sheets: s[s[...,3]==0]=(*KEY,0)
     return [Image.fromarray(s,"RGBA") for s in sheets]
 

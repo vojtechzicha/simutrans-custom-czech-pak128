@@ -82,9 +82,10 @@ def band(u,v,xs,zs,wd):
     f=pchip(xs,zs,np.clip(u,xs[0],xs[-1])); g=(pchip(xs,zs,np.clip(u+.02,xs[0],xs[-1]))-pchip(xs,zs,np.clip(u-.02,xs[0],xs[-1])))/.04
     w=wd if np.isscalar(wd) else np.interp(u,xs,wd); return (u>xs[0])&(u<xs[-1])&(np.abs(v-f)/np.sqrt(1+g*g)<w/2)
 
-def hull(sec,front,rear,paint,cut=None,dx=.028,m=110,name="body",taper=None):
+def hull(sec,front,rear,paint,cut=None,dx=.028,m=110,name="body",taper=None,lift=None):
     """front(z), rear(z) -> (x of the tip, depth of the rounding, exponent 2 round .. 6 square, bow); paint(Paint) colours the
-    points; cut(x, y, z) -> where there is no skin; taper(x) = a factor on the width"""
+    points; cut(x, y, z) -> where there is no skin; taper(x) = a factor on the width; lift(x, y, z) = how much higher a point lies, for
+    a roof that rises towards an end"""
     W,Z=sec; X=[];Y=[]; ends=[(front(z),rear(z)) for z in Z]; ns=int(max(f[0]-r[0] for f,r in ends)/dx)+2
     for w,(f,r) in zip(W,ends):
         ax,ay=_end(w,*f[1:],m); bx,by=_end(w,*r[1:],m); ax=f[0]-ax; bx=r[0]+bx; s=np.linspace(ax[-1],bx[-1],ns)[1:-1]
@@ -92,6 +93,7 @@ def hull(sec,front,rear,paint,cut=None,dx=.028,m=110,name="body",taper=None):
     X=np.array(X); Y=np.array(Y); X=np.c_[X,X[:,::-1]]; Y=np.c_[Y,-Y[:,::-1]]; ZZ=np.repeat(Z[:,None],X.shape[1],1)
     h=X.shape[1]//2; tx=np.gradient(X[:,:h],axis=1); ty=np.gradient(Y[:,:h],axis=1); q=np.hypot(tx,ty)+1e-9; nx=ty/q; ny=-tx/q; nx=np.c_[nx,nx[:,::-1]]; ny=np.c_[ny,-ny[:,::-1]]
     if taper: Y=Y*taper(X)
+    if lift: ZZ=ZZ+lift(X,Y,ZZ)
     p=Paint(X,Y,ZZ,nx,ny); paint(p); nr,nc=X.shape; i=np.arange(nr*nc).reshape(nr,nc); Q=np.stack([i[:-1,:-1],i[1:,:-1],i[1:,1:],i[:-1,1:]],-1).reshape(-1,4)
     if cut: mid=lambda A: A.ravel()[Q].mean(1); Q=Q[~cut(mid(X),mid(Y),mid(ZZ))]
     return mesh(name,np.c_[X.ravel(),Y.ravel(),ZZ.ravel()],Q,(p.k if MASK else p.c).reshape(-1,3),p.r.ravel())

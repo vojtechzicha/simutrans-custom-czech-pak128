@@ -21,11 +21,7 @@ display:
 # black side panel ahead of the front wheel with the red bumper line along its
 # foot; front: black mask, silver chevron band, white lamp clusters, red lower
 # front; amber displays.
-# Sprite: rendered by tools/busrender/praha.py on the NS 18 body of
-# tools/busrender/dpmhk.py (the same body as the Praha NS 18 family): A/C
-# behind the cap, a low unit mid front section, one on the rear section,
-# louvred engine bay and engine-tower grille at the rear. Sections as the DPP
-# NB 18 (8 + 6).
+# Sprite: 3D model tools/blendrender/sor_ns.py, rendered by tools/blendrender/sheet.py in the scale of the trains (12 m = 6, 18.75 m = 5 + 4).
 
 vehicles:
   - id: "SOR_NS_18-A"
@@ -50,7 +46,7 @@ vehicles:
       retire_month: 12
       waytype: road
       freight: Passagiere
-      length: 8
+      length: 5
       engine_type: diesel
 
   - id: "SOR_NS_18-B"
@@ -75,7 +71,7 @@ vehicles:
       retire_month: 12
       waytype: road
       freight: Passagiere
-      length: 6
+      length: 4
       engine_type: diesel
       power: 243
       gear: 62

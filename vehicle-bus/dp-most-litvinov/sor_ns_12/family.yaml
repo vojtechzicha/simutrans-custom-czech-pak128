@@ -2,8 +2,7 @@ agency: DPMostLitvinov
 type: "SOR_NS_12"
 copyright: vojtechzicha
 
-# Sprites carry their own lane placement (body footprint on the median of
-# native pak128.cs 12 m buses), so no extra shift.
+# Sprites carry their own lane placement.
 image_offset: [0, 0]
 # Windows light up at night only while passengers are aboard.
 windows_lit_when_loaded: true
@@ -19,9 +18,7 @@ display:
 # roof with two A/C pods, black window band, yellow lower sides with a dark
 # bottom trim; black front mask outlined in yellow with a red apron between the
 # headlights; yellow upper rear, white middle, red bumper; green LED displays.
-# Sprite: original box-model render (vojtechzicha): the dpmhk.py SOR NS 12 body
-# on the common SOR base, painted by tools/busrender/sor_town.py. Regenerate
-# with tools/busrender/sor_town.py.
+# Sprite: 3D model tools/blendrender/sor_ns.py, rendered by tools/blendrender/sheet.py in the scale of the trains (12 m = 6, 18.75 m = 5 + 4).
 # Data: 12 m, ~95 passengers, Tector 7 210 kW, 80 km/h, ~11 t (type values).
 
 vehicles:
@@ -48,7 +45,7 @@ vehicles:
       power: 210
       gear: 53
       smoke: Diesel_small
-      length: 8
+      length: 6
       retire_year: 2050
       retire_month: 1
 
