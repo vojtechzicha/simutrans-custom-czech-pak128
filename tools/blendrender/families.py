@@ -85,3 +85,5 @@ for path,lamps,liv in (("ceske-drahy/440",H3,dict(najbrt1_2=YELLOW,najbrt2=YELLO
     FAMILIES[path]=dict(script="panter.py",metres=(26.45,)*len(lamps),lamps=lamps,liveries=liv)
 # ČD CityElefant, 26.4 m a car
 FAMILIES["ceske-drahy/471"]=dict(script="cityelefant.py",metres=(26.4,)*3,lamps=H3,liveries=dict(cityelefantcervena=None,pidsedocervena=YELLOW,najbrt1=YELLOW,najbrt2=YELLOW,ledovec=YELLOW,pid20let=YELLOW,pid25let=None,odis=None,ropmoravskoslezsko=None))
+# ČD 680 Pendolino: cab cars 27.65 m, the others 25.9 m
+FAMILIES["ceske-drahy/680"]=dict(script="pendolino.py",metres=(27.65,)+(25.9,)*5+(27.65,),lamps=("head",None,None,None,None,None,"tail"),liveries=dict(cdpendolino=YELLOW))

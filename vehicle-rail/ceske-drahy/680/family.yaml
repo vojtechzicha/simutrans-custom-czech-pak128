@@ -1,6 +1,6 @@
 agency: CeskeDrahy
 type: "680"
-copyright: TommPa9
+copyright: vojtechzicha      # original art: a 3D model rendered by tools/blendrender
 
 # Windows light up at night only while passengers are aboard.
 windows_lit_when_loaded: true
@@ -15,10 +15,12 @@ display:
 # in 2026): 681 + 081 + 683 + 084 + 684 + 082 + 682, where 681 / 682 are the cab
 # cars and 681 / 683 / 684 / 682 the powered ones (4 x 980 kW = 3920 kW).
 # Approved for 200 km/h (design 230); regular service from Dec 2005.
-# Art: pak128cs rail-psg mail/680/cd_680_pendolino.png (TommPa9) repainted to the
-# real Kotas livery zone by zone by tools/railpaint/cd_680.py, keeping the
-# upstream shading. End cars 27.65 m (length 13),
-# middle cars 25.9 m (length 12).
+# End cars 27.65 m (length 14), the others 25.9 m (length 13).
+#
+# Sprites: a 3D model in the new style (January 2027). Until then the cars were drawn a unit
+# shorter; the whole train is 93 long now instead of 86, which still fits six tiles.
+# `<livery>@2x.png` is the same sheet at double size, shown when zoomed in. Regenerate: `python
+# tools/blendrender/sheet.py ceske-drahy/680`.
 
 vehicles:
   - id: "681"
@@ -42,7 +44,7 @@ vehicles:
       retire_month: 1
       waytype: track
       freight: Passagiere
-      length: 13
+      length: 14
       engine_type: Electric
       power: 980
       gear: 190
@@ -70,7 +72,7 @@ vehicles:
       retire_month: 1
       waytype: track
       freight: Passagiere
-      length: 12
+      length: 13
     extended:
       axles: 4
 
@@ -95,7 +97,7 @@ vehicles:
       retire_month: 1
       waytype: track
       freight: Passagiere
-      length: 12
+      length: 13
       engine_type: Electric
       power: 980
       gear: 190
@@ -123,7 +125,7 @@ vehicles:
       retire_month: 1
       waytype: track
       freight: Passagiere
-      length: 12
+      length: 13
     extended:
       axles: 4
 
@@ -148,7 +150,7 @@ vehicles:
       retire_month: 1
       waytype: track
       freight: Passagiere
-      length: 12
+      length: 13
       engine_type: Electric
       power: 980
       gear: 190
@@ -176,7 +178,7 @@ vehicles:
       retire_month: 1
       waytype: track
       freight: Passagiere
-      length: 12
+      length: 13
     extended:
       axles: 4
 
@@ -201,7 +203,7 @@ vehicles:
       retire_month: 1
       waytype: track
       freight: Passagiere
-      length: 13
+      length: 14
       engine_type: Electric
       power: 980
       gear: 190
