@@ -1,35 +1,7 @@
-"""OLD STYLE, for the sheets that still use it; new trains: tools/blendrender (since 2027-01-01).
-
-Render style for rendered locomotives, agreed with the user on 2026-09-26.
-
-The box renders lost against the hand-drawn pak128.cs art (TommPa9, Lubak91): a
-ČD 362 "Eso" read as a rounded "Laminatka". Four rounds of variants, picked
-visually by the user, gave the rules below. tools/railrender/src/style_ref_362.png
-is the approved result (ČD 362 in Najbrt 2); compare new renders against it.
-
-Model rules (in the generator, not here):
-- Shape before paint. Take the class's signature shape from photos: a boxy
-  class (Eso, Peršing, Bastard) gets a slab box with sharp corners, a vertical
-  front and a flat roof with a hard edge. Chamfered corners, a stepped roof and
-  a leaning front read as a rounded body (Laminatka) and are only for those.
-- Where roof meets body, draw a dark gutter (GUTTER), never a light rim: a light
-  rim reads as a rounded roof.
-- Livery zones in the proportions of the photos (Najbrt 2: the white stripe is
-  one row, the sky blue fills the rest). Measure, do not guess.
-- Horizontal ribbing (every other plain body row x RIB) where the real body is
-  ribbed; the dark louvre band where the real loco has it; heavy roof equipment.
-- No 1-px side lettering: it reads as noise. Keep only marks that read as a shape.
-- Roof ROOF / ROOF_TOP. Pantographs: arms PANTO_ARM, 1 px; head bar PANTO_HEAD,
-  2 px thick.
-
-Post-process: apply polish(img, **POLISH) to every rendered sheet (outline,
-face edges, more saturated colours). Special colours are left bit-exact.
-
-Where TommPa9 drew the class himself, a repaint of his drawing beats any render:
-on 2026-10-10 the user replaced the ČD Eso (162 / 163 / 362 / 371) and Brejlovec
-renders with tools/railpaint/cd_eso.py and cd_brejlovec.py ("this is what I
-expected"). The 362 reference stays the target for families that have to be
-rendered.
+"""The look of the old rendered trains (agreed on 2026-09-26, replaced by tools/blendrender on 2027-01-01). Still read by the
+tram models (tools/tramrender/fieldtram.py) and the cars of the Petřín funicular (dpp_funicular.py): colours of roof, gutter and
+pantographs, and polish(img, **POLISH), the outline, face edges and more saturated colours put on a rendered sheet. Special
+colours are left bit-exact.
 """
 import colorsys
 import numpy as np

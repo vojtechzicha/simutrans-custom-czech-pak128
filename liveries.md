@@ -354,9 +354,9 @@ The **older** PID design in horizontal zones (not the newer vertical grey-red `p
 
 ## Najbrt on the locomotives
 
-The rendered ČD locomotives take every colour from
-`tools/railrender/cd_loco_livery.py` (layouts checked on Commons photos of the
-362, 2024–2026). On a locomotive the light blue reads lighter than the RAL 5015
+The 3D models keep their colours in `tools/blendrender/kit.py` and in the paint functions of
+each script (layouts checked on Commons photos of the 362, 2024–2026); the values here are those
+of the paint itself, before the light of the renderer. On a locomotive the light blue reads lighter than the RAL 5015
 of the units, so it has its own value.
 
 | Zone | Colour | RGB |

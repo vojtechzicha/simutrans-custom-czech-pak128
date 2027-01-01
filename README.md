@@ -108,8 +108,7 @@ ComfortJet coaches are CZR art ported 1:1.
   (Plzeňský kraj). Units of any livery couple in
   multiple (`couple_liveries: prev|next`).
 - **RegioJet** (`VZ-RegioJet-rail.pak`, `VZ-RegioJet-bus.pak`) — the September
-  2026 fleet plus confirmed arrivals, drawn from scratch (units: 3D models,
-  `tools/blendrender/`; locomotives and coaches: `tools/railrender/regiojet.py`;
+  2026 fleet plus confirmed arrivals, drawn from scratch (trains: 3D models, `tools/blendrender/`;
   buses: `tools/busrender/rj_buses.py`):
   - Locomotives: TRAXX 386.2 and 388.2 / 1388 (RegioJet yellow and RegioJet
     Pool), 162 (the two different sides), the 362.2 rebuilds in their ČSD
@@ -160,10 +159,7 @@ ComfortJet coaches are CZR art ported 1:1.
     21WEa to Bohumín, the 21WEa also in the starry "Niebo nad Beskidami") and **European Sleeper** (LINEAS Traxx 186 and its coaches).
   - Narrow-gauge trains (Gepard Express at Jindřichův Hradec, Osoblaha) are left
     out: pak128.cs has no narrow-gauge track.
-  - All multiple units are 3D models (`tools/blendrender/`), locomotives and coaches were
-    rendered with `tools/railrender/` (see `tools/railrender/ops.py`
-    for the list of model scripts; the ÖBB 1216 / 1116 and PKP EU44 Taurus come from
-    `taurus.py`).
+  - All of them are 3D models (`tools/blendrender/`; the table of scripts is in `CLAUDE.md`).
 
 ### City transport
 
@@ -391,19 +387,16 @@ rendered in Blender by `tools/blendrender/`. Look inspired by CZTR ("Czech reali
 shape measured on scale drawings and checked against photographs, all trains in one scale (that of the
 ČD 847), soft edges, ground shadow, lit windows, and a second sheet at double size for zooming in. How to
 make one is in [`CLAUDE.md`](CLAUDE.md), "Trains: the new style". Buses, trams, trolleybuses, ships, stations
-and buildings will move to this style later; until then they are made as follows, and so were the older
-train sheets that are still in the set.
+and buildings will move to this style later; until then they are made as follows. Only the cars of the Petřín
+funicular are left of the older trains.
 
 - **Rendered** from box models in the pak128 projection: `tools/busrender/` (road),
-  `tools/tramrender/` (trams) and `tools/shiprender/` (the PID ferries); older trains in
-  `tools/railrender/`, by the rules in its `style.py`.
-- **Repainted** from upstream pak128.CS art with the zone painter in
-  `tools/railpaint/`, which keeps the original shading (the Eso / Peršing / Bastard
-  and Brejlovec locomotives). Not used for trains any more.
+  `tools/tramrender/` (trams) and `tools/shiprender/` (the PID ferries).
+- **Repainted** from upstream art zone by zone, which keeps the original shading (several trams and buses).
 - **Generated** by `tools/gen_platforms.py`, `tools/gen_shops.py` and
   `tools/gen_signals.py` (stations, supermarkets, signals).
 - **Ported 1:1** from upstream objects that a savegame uses, with the upstream
-  credit kept (e.g. TommPa9's 151 / 242 / 380, the CZR railjet coaches).
+  credit kept.
 
 Change the generators and regenerate; never edit a generated sheet by hand. Before
 a redrawn set ships, it is compared before/after with the art it replaces.
