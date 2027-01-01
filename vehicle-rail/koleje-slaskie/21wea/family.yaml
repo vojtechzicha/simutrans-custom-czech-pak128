@@ -1,8 +1,8 @@
 agency: KolejeSlaskie
 type: "21WEa"
-copyright: vojtechzicha      # original art, drawn from scratch
+copyright: vojtechzicha      # original art: a 3D model rendered by tools/blendrender
 # no image_offset: the rail default [0, 4] matches the renderer's anchors
-
+#
 # Windows light up at night only while passengers are aboard.
 windows_lit_when_loaded: true
 
@@ -22,11 +22,11 @@ display:
 # Livery (KŚ): see 22wed/family.yaml. Photos 21WEa-002 Katowice, 21WEa-003
 # (research/ops/photos/ks), 21WEa-002B (Commons).
 #
-# Sprites: tools/railrender/elf2.py (python tools/railrender/elf2.py 21wea).
-# Lengths 10, 8, 10 carunits (end sections 22 m, middle section 16.3 m),
-# sections start at 0, 10, 18 cu. Sections A-C-B (fronts 21WEa-002B / -003B,
-# middle 21WEa-001C); headlights on A, tail lights on B. Units couple in multiple, also with the
-# 4-section 22WEd (Commons photo "Coupled 22WEd-010 with 21WEa-003").
+# Sprites: a 3D model in the new style (January 2027). One script draws Pesa's Elf.eu,
+# InterRegio200 and Elf 2; measures after vagonWEB's side drawings and press photographs. End
+# sections of 22.0 m are 11 long, the middle one of 16.5 m 8. `<livery>@2x.png` is the same sheet
+# at double size, shown when zoomed in. Regenerate: `python tools/blendrender/sheet.py
+# koleje-slaskie/21wea`.
 
 vehicles:
   - id: "21WEa-A"
@@ -39,6 +39,7 @@ vehicles:
     prev: ["21WEa-B", "22wed/22WEd-B"]
     next: ["21WEa-C"]
     couple_liveries: prev     # the rear car of a unit ahead may wear any livery
+    couple_sibling_liveries: prev
     fields:
       cost: 3200000
       payload: 40
@@ -52,7 +53,7 @@ vehicles:
       retire_month: 1
       waytype: track
       freight: Passagiere
-      length: 10
+      length: 11
       engine_type: electric
       power: 800
       gear: 130
@@ -95,6 +96,7 @@ vehicles:
     prev: ["21WEa-C"]
     next: ["21WEa-A", "22wed/22WEd-A"]
     couple_liveries: next     # the lead car of a unit behind may wear any livery
+    couple_sibling_liveries: next
     fields:
       cost: 3200000
       payload: 40
@@ -108,7 +110,7 @@ vehicles:
       retire_month: 1
       waytype: track
       freight: Passagiere
-      length: 10
+      length: 11
       engine_type: electric
       power: 800
       gear: 130
@@ -119,3 +121,9 @@ liveries:
   - color: bilomodra
     name_en: "white-blue"
     name_cs: "bílo-modrá"
+  - color: niebonadbeskidami
+    name_en: "sky over the Beskids"
+    name_cs: "nebe nad Beskydami"
+    # 21WEa-001, December 2022: the wrap Niebo nad Beskidami, a dark starry sky with pale ground
+    # low on the cars (rynek-kolejowy.pl, Wikimedia Commons); in the standard colours again on
+    # later photographs.

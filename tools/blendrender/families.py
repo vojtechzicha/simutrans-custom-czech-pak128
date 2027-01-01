@@ -91,3 +91,7 @@ FAMILIES["ceske-drahy/680"]=dict(script="pendolino.py",metres=(27.65,)+(25.9,)*5
 FAMILIES["leo-express/480"]=dict(script="flirt.py",metres=(21.09,16.0,16.0,16.0,21.09),lamps=("head",None,None,None,"tail"),liveries=none("cernozlata","cerna","cernooranzova"))
 # ÖBB 4746 Cityjet, Siemens Desiro ML
 FAMILIES["obb/4746"]=dict(script="desiroml.py",metres=(24.67,25.80,24.67),lamps=H3,liveries=none("cityjet"))
+# Pesa Elf.eu, InterRegio200 and Elf 2 (the last with Jakobs bogies: 22 m end sections = 11, 16.5 m middle ones = 8)
+for path,metres,liv in (("regiojet/654",(25.85,25.85),none("dukzelenozluta")),("regiojet/655",(25.8,23.9,25.8),none("pidsedocervena")),("regiojet/666",(26.5,26.0,26.0,26.5),none("zluta")),("regiojet/667",(26.5,26.0,26.5),none("zluta")),
+                        ("koleje-slaskie/21wea",(22.0,16.5,22.0),none("bilomodra","niebonadbeskidami")),("koleje-slaskie/22wed",(22.0,16.45,16.45,22.0),none("bilomodra"))):
+    FAMILIES[path]=dict(script="pesa.py",metres=metres,lamps=("head",)+(None,)*(len(metres)-2)+("tail",),liveries=liv)

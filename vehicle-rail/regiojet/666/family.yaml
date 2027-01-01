@@ -1,8 +1,8 @@
 agency: RegioJet
 type: "666"
-copyright: vojtechzicha      # original art, drawn from scratch
+copyright: vojtechzicha      # original art: a 3D model rendered by tools/blendrender
 # no image_offset for rail: the default [0, 4] matches the renderer's anchors
-
+#
 # Windows light up at night only while passengers are aboard.
 windows_lit_when_loaded: true
 
@@ -48,15 +48,10 @@ display:
 # and 2 x end + 1 x middle = 79 m (667) give end cars 26.5 m and middle cars
 # 26.0 m -> 13 cu each at 26.4 m = 13 cu (unit 52 cu).
 #
-# Sprites: 1024x512, rows 0-3 = cars A, 2, 3, B in consist order, drawn from
-# scratch with the pak128.cs-calibrated box renderer:
-# tools/railrender/rj_pesa.py (regenerate: python tools/railrender/regiojet.py
-# 666). The unit is modelled on one axis and each car rendered with its front
-# on the Simutrans anchor, so the joints close in all 8 views
-# (tools/consist_preview.py). Pantograph drawn raised on car 2 at the car-A end.
-# Passenger and door glass use the lit specials; windscreens and cab windows
-# are plain. Headlights on car A, tail lights on car B. Only the complete unit
-# is buildable: A (head) - 2 - 3 - B (tail).
+# Sprites: a 3D model in the new style (January 2027). One script draws Pesa's Elf.eu,
+# InterRegio200 and Elf 2; measures after vagonWEB's side drawings and press photographs.
+# `<livery>@2x.png` is the same sheet at double size, shown when zoomed in. Regenerate: `python
+# tools/blendrender/sheet.py regiojet/666`.
 
 vehicles:
   - id: "666-A"

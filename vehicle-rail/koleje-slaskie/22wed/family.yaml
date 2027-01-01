@@ -1,8 +1,8 @@
 agency: KolejeSlaskie
 type: "22WEd"
-copyright: vojtechzicha      # original art, drawn from scratch
+copyright: vojtechzicha      # original art: a 3D model rendered by tools/blendrender
 # no image_offset: the rail default [0, 4] matches the renderer's anchors
-
+#
 # Windows light up at night only while passengers are aboard.
 windows_lit_when_loaded: true
 
@@ -24,12 +24,11 @@ display:
 # in azure, KŚ ribbon behind the cabs. Photos 22WEd-002 Gliwice 2025,
 # 22WEd-012 Częstochowa 2025, 22WEd-002A / -006 / -010B (Commons).
 #
-# Sprites: tools/railrender/elf2.py (python tools/railrender/elf2.py 22wed),
-# the Impuls unit model of impuls.py with the Elf 2 cab. Lengths 10, 8, 8, 10
-# carunits (end sections 22 m, middle sections 16.3 m), sections start at 0,
-# 10, 18, 26 cu. Headlights on A, tail lights on B (Pesa letters the sections A-C-D-B, cab
-# ends A and B: fronts 22WEd-010B, 22WEd-012B). Units couple in multiple, also
-# with the 3-section 21WEa (Commons photo "Coupled 22WEd-010 with 21WEa-003").
+# Sprites: a 3D model in the new style (January 2027). One script draws Pesa's Elf.eu,
+# InterRegio200 and Elf 2; measures after vagonWEB's side drawings and press photographs. End
+# sections of 22.0 m are 11 long, the middle ones of 16.5 m 8. `<livery>@2x.png` is the same sheet
+# at double size, shown when zoomed in. Regenerate: `python tools/blendrender/sheet.py
+# koleje-slaskie/22wed`.
 
 vehicles:
   - id: "22WEd-A"
@@ -42,6 +41,7 @@ vehicles:
     prev: ["22WEd-B", "21wea/21WEa-B"]
     next: ["22WEd-C"]
     couple_liveries: prev     # the rear car of a unit ahead may wear any livery
+    couple_sibling_liveries: prev
     fields:
       cost: 3200000
       payload: 38
@@ -55,7 +55,7 @@ vehicles:
       retire_month: 1
       waytype: track
       freight: Passagiere
-      length: 10
+      length: 11
       engine_type: electric
       power: 1000
       gear: 130
@@ -124,6 +124,7 @@ vehicles:
     prev: ["22WEd-D"]
     next: ["22WEd-A", "21wea/21WEa-A"]
     couple_liveries: next     # the lead car of a unit behind may wear any livery
+    couple_sibling_liveries: next
     fields:
       cost: 3200000
       payload: 38
@@ -137,7 +138,7 @@ vehicles:
       retire_month: 1
       waytype: track
       freight: Passagiere
-      length: 10
+      length: 11
       engine_type: electric
       power: 1000
       gear: 130

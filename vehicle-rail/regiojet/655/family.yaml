@@ -1,8 +1,8 @@
 agency: RegioJet
 type: "655"
-copyright: vojtechzicha      # original art, drawn from scratch
+copyright: vojtechzicha      # original art: a 3D model rendered by tools/blendrender
 # no image_offset for rail: the default [0, 4] matches the renderer's anchors
-
+#
 # Windows light up at night only while passengers are aboard.
 windows_lit_when_loaded: true
 
@@ -42,13 +42,10 @@ display:
 # middle car 23.9 m -> 12 cu (26.4 m = 13 cu). Side layout and roof boxes are
 # read off the same drawing.
 #
-# Sprites: 1024x384, row 0 = 655, row 1 = 055, row 2 = 955, drawn from scratch
-# with the pak128.cs-calibrated box renderer: tools/railrender/rj_pesa.py
-# (regenerate: python tools/railrender/regiojet.py 655). The unit is modelled
-# on one axis and each car rendered with its front on the Simutrans anchor, so
-# the joints close in all 8 views (tools/consist_preview.py). Passenger and
-# door glass use the lit specials; windscreens and cab windows are plain.
-# Only the complete unit is buildable: 655 (head) + 055 + 955 (tail).
+# Sprites: a 3D model in the new style (January 2027). One script draws Pesa's Elf.eu,
+# InterRegio200 and Elf 2; measures after vagonWEB's side drawings and press photographs.
+# `<livery>@2x.png` is the same sheet at double size, shown when zoomed in. Regenerate: `python
+# tools/blendrender/sheet.py regiojet/655`.
 
 vehicles:
   - id: "655"
