@@ -87,10 +87,24 @@ def tisnov(G):                                                                # 
     def l(p,m,x,z,R,Lf): b=level(G,m); q=p.flank&(m>2.05+.35*(b-z)*-1)&(x>.20); p.put(q&(z>b-.14)&(z<b-.005),t(L_)); p.put(q&(z>b-.30)&(z<b-.165),t(N))
     return P(late=l)
 def adosa(G): return P(extra=lambda p,m,x,z,R,Lf:[p.put(p.flank&(m>G.A0-.9)&(x>.4)&(z>level(G,m)-a)&(z<=level(G,m)-b),t(c)) for a,b,c in ((.22,.02,(224,142,48)),(.44,.22,(116,68,36)))])      # orange over dark brown under the windows
-def vydos(G):                                                                 # a light blue ribbon that waves along the side (ČD Bus wears it too, with its name)
-    def f(p,m,x,z,R,Lf): c=.62+.16*np.sin((m-1.2)/G.B*6.6)+.16*m/G.B; p.put(p.flank&(z<G.BZ)&(np.abs(z-c)<.125),t((80,166,226))); p.put(p.flank&(z<G.BZ)&(np.abs(z-c+.20)<.05),t((44,92,180)))
-    return P(extra=f)
-def cdbus(G): v=vydos(G); return dict(v,extra=and_(v["extra"],mark(lambda p,s,u,z,a,G:p.word(s,u,a,a+1.6,.74,1.02,(30,52,120),size=.10))(G,mid(G),mid(G)+1.6)))
+RIB=(54,152,206)
+def ribbon_(G):
+    """the VYDOS ribbon, off "Irisbus Crossway VYDOS BUS" (8B5 7042): from the nose up to the driver's window, again from behind the front wheel up to the rear, where it folds over; heights squeezed to the belt of the body"""
+    k=(G.BZ-.30)/1.387; B=G.B; a=G.A0
+    def f(p,m,x,z,R,Lf):
+        v=.30+(z-.30)/k; q=p.flank&(z<level(G,m)-.01); w=.060+.030*np.clip(m/B,0,1); p.put(q&(m<a-.45)&(np.abs(v-np.interp(m,[.2,1.0,a-.4],[1.02,1.12,1.34]))<.055),t(RIB))
+        p.put(q&(m>a+.85)&(m<B-1.9)&(np.abs(v-np.interp(m,[a+.85,a+3.2,B-3.2,B-1.9],[.62,.90,1.12,1.20]))<w),t(RIB)); p.put(q&inside(m,v,[(B-2.0,1.10),(B-2.0,1.28),(B-1.45,1.56),(B-1.15,1.56),(B-1.35,1.18)]),t(RIB)); p.put(q&inside(m,v,[(B-1.38,1.16),(B-1.18,1.56),(B-.45,1.60),(B-.45,1.48),(B-1.0,1.46)]),t((30,112,170)))
+    return f
+def front_(G):
+    def e(p,m,x,z,G): q=(m<.6)&(p.nx>.25)&(p.ay>.72); p.put(q&(np.abs(z-(.98 if getattr(G,"HF",0) else .90))<.045),t(RIB))
+    return e
+def vydos(G):
+    N_=(52,44,120); h=min(.30,.30*(G.BZ-.30)/1.0)
+    def w(p,s,u,z,a,G): W_w=G.w; c=min(h,W_w/5.2); e=_loco_letters(p,s,u,z,a,G.BZ-.10-c,c,"VYDOS",t(N_),.60); _loco_letters(p,s,u,z,e,G.BZ-.10-c,c,"BUS",t(RIB),.60)
+    return P(extra=and_(ribbon_(G),mark(w)(G,G.A0+1.0,G.A0+3.4)),ends=front_(G))
+def cdbus(G):                                                                 # the former VYDOS buses: the same ribbon under the name of ČD Bus
+    def w(p,s,u,z,a,G): c=min(.30,.30*(G.BZ-.30),G.w/3.4); e=_loco_letters(p,s,u,z,a,G.BZ-.10-c,c,"CD",t((30,52,120)),.66); _loco_letters(p,s,u,z,e,G.BZ-.10-c,c,"BUS",t(RIB),.66)
+    return dict(vydos(G),extra=and_(ribbon_(G),mark(w)(G,G.A0+1.0,G.A0+3.0)))
 # ---- Zlínský and Olomoucký kraj
 def idsjmkman(G): R_=(225,27,34); return P(roof=(224,226,226),low=[(.50+.28*(G.BZ>1.05),(154,152,148))],cant=R_,led=GREEN_LED,cap=(224,226,226),pod=(224,226,226))     # the MANs: light roof, red only along its edge
 def idzk(G):                                                                  # violet roof, combs of navy strokes at both ends of the lower body
@@ -327,11 +341,17 @@ def cartourgreen(G):                                                          # 
 def arrivacoach(G):                                                           # Arriva turquoise, a pale slash from the roof down to the front wheel
     return P((22,162,178),roof=(44,180,196),extra=lambda p,m,x,z,R,Lf:(p.put((p.flank|(z>G.EDGE))&(np.abs(m-2.25-.36*(z-.3))<.17),t((226,240,244))),mark(lambda p,s,u,z,a,G:p.word(s,u,a,a+1.8,1.06,1.40,W_,size=.12))(G,5.4,7.2)(p,m,x,z,R,Lf)))
 def zelzgroup(G): return P((88,200,64),roof=(98,208,74),pod=(98,208,74))
+def dszocw(G):                                                                # "Iveco Crossway LE LINE 12M 907": blue up to 1.15 m and under the crease of the nose, the company's sign on the yellow, its name in orange on the blue between the wheels
+    Y_,B_=(246,166,28),(36,92,178); z1=min(1.15,G.BZ-.30)
+    def f(p,m,x,z,R,Lf):
+        for s,u,a in both(R,Lf,m,G.A0+1.15,G.A0+2.35,G):
+            [p.word(s,u,a+.1*i,a+1.2-.1*i,.98-.15*i,1.06-.15*i,(214,150,60),size=.07) for i in range(3)]; d=np.hypot((u-a-.6)/1.5,z-(z1+G.BZ)/2); p.put(s&(d<.11)&(d>.065),(150,70,30))
+    return P(Y_,roof=(250,180,52),low=[(z1,B_)],chin=B_,rbump=B_,undercrease=True,led=GREEN_LED,extra=f)
 REG=dict(sebusfialovobila=sebus,olympia=olympia,zelenoseda=cartourgreen,decinbila=decin,sorzelenametaliza=sorzelena,dpmhkzelenalinka=hklinka,dppcervena=dppcervena,flixbuszelena=flixbus,litourcervena=litour,svetlezelena=svetlezelena,sedametaliza=sedameta,autoexpres=autoexpres,tyrkysova=tyrkysova,tourbusmodra=tourbus,tmaveseda=tmaveseda,arrivaexpress=arrivaexpress,
     zgroupzelena=zgroupzelena,bezovametaliza=bezova,ekobus=ekobus,autokaremoranzova=autokarem,modra=modra,stribrnametaliza=stribrna,stribrna=stribrna,stribrnajicin=stribrna,csadvsetin=csadvsetin,kadcernobila=kadcerno,bilacervenypruh=cervenypruh,transisere=transisere,girardotzelena=girardot,ptransportbila=ptbila,
     tad=tad,kadzelena=kadzelena,chrudimbila=chrudimmd9,benesovzlutomodra=benesov,jhmodrozluta=jhradec,kromerizbilocervena=kromeriz,kromerizcervenobila=kromeriz,stibsedohneda=stib,litomysl=litomysl,icommodra=icommodra,ricanyzelena=ricany,sokolovbilomodra=sokolov,poulickacervena=poulicka,mhdusti=mhdusti,
     valmezcervena=valmez,valassko=valassko,znojmocervena=znojmo,pmdpcervenobila=pmdpcb,ikea=ikea,fashionarena=fashion,cernametaliza=cernametal,fialovametaliza=fialova,vinovametaliza=vinova,zlutostribrna=zlutostribrna,expressvysocina=expressvys,modrametaliza=modrametal,dpomodrozluta=dpoold,dpotyrkysova=dpotq,
-    bilocerna=bilocerna,mdtzlutomodra=lambda G:P((246,204,26),low=[(.90,(38,68,166))]),dszozlutomodra=lambda G:P((246,166,28),roof=(250,180,52),low=[(.80,(28,80,180))],led=GREEN_LED),dpmobilomodrocervena=lambda G:P(low=[(.66,(43,51,122)),(.90,(213,26,31))],led=GREEN_LED),
+    bilocerna=bilocerna,mdtzlutomodra=lambda G:P((246,204,26),low=[(.90,(38,68,166))]),dszozlutomodra=dszocw,dpmobilomodrocervena=lambda G:P(low=[(.66,(43,51,122)),(.90,(213,26,31))],led=GREEN_LED),
     kladnobilocervena=lambda G:P(low=[(.80,(214,30,38))]),ivecopredvadeci=lambda G:P(cantline=(34,150,214),sill=(34,150,214),fstripe=(34,150,214),extra=lambda p,m,x,z,R,Lf:[p.put(p.flank&(np.abs(m-c)<.14)&(np.abs(z-.72)<.12),t((240,120,60))) for c in (G.A0-.8,G.A0+1.0,G.B*.5,G.AX[-1][0]+1.0)]),dpmhkcervenozlutobila=lambda G:dict(hradec(G)),bors=breclav,cervenocerna=cervenocerna,icom=icom,icomzelena=icomzelena,**{"3csadbilozelenazelenybox":csad3box},veoliacervenoseda=veolia,arrivacitycervena=arrivacity,tyrkysovozluta=stenbus,krnovbila=krnovbila,cartourbilooranzova=cartour,bruntalbila=bruntal,havirovmodra=havirov,novyjicincervena=njred,transdevbila=transdev,bila=bila,bilapk=bilapk,bilosediva=bilosediva,arrivabila=arrivabila,transdev=transdev,cds=cds,ptransport=ptransport,buslinezelena=buslinezelena,buslinezlutozelena=buslinezlutozelena,arrivatyrkysova=arrivatyrkys,zdarbilomodra=zdar,dvurkralove=dvurkralove,idsjmk=idsjmk,bdszlutomodra=bds,dopazbarevna=dopaz,
     kyjovbilomodra=kyjov,psotabilozluta=psota,zelena=zelena,tisnovbilomodra=tisnov,adosabilohneda=adosa,vydosbilomodra=vydos,cdbusbilomodra=cdbus,idzk=idzk,tqmzluta=tqm,rvskremovomodra=rvs,krodosmodrobila=krodos,bilazelenomodra=zgroup,retrobuszluta=retrobus,vvautobusymodra=vvautobusy,dukzelena=duk,idol=idol,
     zluta=lambda G:P((246,200,20)),cervena=cervena,busem=busem,gwbus=gwbus,ideska=ideska,vdv=vdv,karlovarskykraj=karlovarskykraj,plzenskykraj=plzenskykraj,bilazelenykruh=odiszelkruh,bilacervenykruh=odiscervkruh,odiscervenocerna=odiscerveno,**{"3csadbilozelena":csad3,"3csadzelena":csadzelena},
