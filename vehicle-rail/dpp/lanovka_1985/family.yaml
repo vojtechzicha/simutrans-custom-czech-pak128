@@ -24,8 +24,8 @@ display:
 # skirt and front apron, three-pane windscreen, DPP logo on the apron (photos:
 # Commons "Prague 07-2016 Petrin Funicular", "J21 958 Laurenziberg-Standseilbahn").
 #
-# Sprite: drawn from scratch, tools/railrender/dpp_metro.py (regenerate with
-# `python tools/railrender/dpp_metro.py lanovka_1985`), length 6. The body is
+# Sprite: drawn from scratch, tools/railrender/dpp_funicular.py (regenerate with
+# `python tools/railrender/dpp_funicular.py lanovka_1985`), length 6. The body is
 # drawn level: the engine draws every vehicle level on slopes as well.
 # Power: the cars are hauled by the winch rope; in game the car is a battery
 # vehicle (user's choice 2026-09-26) so the funicular track needs no catenary.

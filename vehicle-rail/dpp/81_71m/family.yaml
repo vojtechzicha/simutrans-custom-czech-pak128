@@ -1,8 +1,8 @@
 agency: DPPraha
 type: "81-71M"
-copyright: vojtechzicha      # original art, drawn from scratch
+copyright: vojtechzicha      # original art: a 3D model rendered by tools/blendrender
 # no image_offset: the rail default [0, 4] matches the renderer's anchors
-
+#
 # Windows light up at night only while passengers are aboard.
 windows_lit_when_loaded: true
 
@@ -25,16 +25,13 @@ display:
 # front mask with a large black windscreen and the red "M" logo (photos:
 # Commons "Zličín obratiště 81-71M", "2Mt (81-71M) ve stanici Rajská zahrada").
 #
-# Sprites: drawn from scratch with the box renderer, render style V1 (ribbed)
-# picked by the user 2026-09-26: tools/railrender/dpp_metro.py (regenerate with
-# `python tools/railrender/dpp_metro.py 81_71m`). Cars drawn as length 9
-# (TommPa9's native Metro_8171M length) at coach width. Rows: 0 lead 2Mt (cab
-# leading, headlights), 1 4Mt, 2 3Mt, 3 rear 2Mt (cab at the tail, tail lights).
-# The rear 2Mt is its own row rather than `reverse`, as length 9 is not 8.
-# The 4Mt comes twice (-2 and -4, one row) so the only buildable consist is the
-# real five-car set.
-# Price ~7,000 per place, the scale of the Prague trams and of the native metro.
-# Electric like the native pak128.cs metro: the line needs electrification.
+# Sprites: a 3D model in the new style (January 2027). One script draws both types of the Prague
+# metro; doors, windows and heights of the 81-71M are measured on a broadside photograph, the M1
+# follows photographs from the Kačerov depot. A set is 96.4-96.7 m = 48 units long (10 + 9 + 10 +
+# 9 + 10), exactly three tiles; every car has a row of its own, because the joints fall between
+# whole lengths. Only the complete set of five is buildable. `<livery>@2x.png` is the same sheet
+# at double size, shown when zoomed in. Regenerate: `python tools/blendrender/sheet.py
+# dpp/81_71m`.
 
 vehicles:
   - id: "2Mt-front"
@@ -58,7 +55,7 @@ vehicles:
       intro_month: 1
       waytype: track
       freight: Passagiere
-      length: 9
+      length: 10
       engine_type: electric
     extended:
       axles: 4
@@ -98,7 +95,7 @@ vehicles:
     tail: false
     prev: ["4Mt-2"]
     next: ["4Mt-4"]
-    fields: *mid
+    fields: {<<: *mid, length: 10}    # the joints of the set fall between whole lengths
     extended:
       axles: 4
 
@@ -106,7 +103,7 @@ vehicles:
     display_id: "81-71M"
     role_en: "4Mt intermediate car"
     role_cs: "vložený vůz 4Mt"
-    row: 1
+    row: 3
     head: false
     tail: false
     prev: ["3Mt"]
@@ -119,7 +116,7 @@ vehicles:
     display_id: "81-71M"
     role_en: "2Mt cab car (rear)"
     role_cs: "čelní vůz 2Mt (zadní)"
-    row: 3
+    row: 4
     head: false
     tail: true
     prev: ["4Mt-4"]
@@ -132,3 +129,9 @@ liveries:
   - color: sedocervena
     name_en: "grey-red"
     name_cs: "šedo-červená"
+  - color: bilocervena
+    name_en: "white-red"
+    name_cs: "bílo-červená"
+    # The first two rebuilt sets, 3111-3225-3231-3230-3122 and 3153-3203-3209-3216-3154: pale
+    # sides without the grey band and the long red stripe, short red bars at the foot of the doors
+    # (metro.cz, 30 July 2014).

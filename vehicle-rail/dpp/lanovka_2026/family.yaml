@@ -26,8 +26,8 @@ display:
 # each end (photos: Commons "Petrin Funicular 2026", "Lanová dráha na Petřín
 # (2026-09-22)").
 #
-# Sprite: drawn from scratch, tools/railrender/dpp_metro.py (regenerate with
-# `python tools/railrender/dpp_metro.py lanovka_2026`), length 6, body drawn
+# Sprite: drawn from scratch, tools/railrender/dpp_funicular.py (regenerate with
+# `python tools/railrender/dpp_funicular.py lanovka_2026`), length 6, body drawn
 # level. Battery vehicle in game (user's choice 2026-09-26): no catenary needed.
 
 vehicles:

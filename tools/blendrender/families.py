@@ -99,3 +99,6 @@ for path,metres,liv in (("regiojet/654",(25.85,25.85),none("dukzelenozluta")),("
 for path,metres,liv in (("koleje-dolnoslaskie/45we",(21.5,15.95,15.9,15.9,21.55),none("bilozluta")),("koleje-dolnoslaskie/31we",(21.5,15.95,15.9,21.55),none("bilozluta")),("koleje-slaskie/31webc",(21.65,16.3,16.3,21.65),none("bilomodra"))):
     FAMILIES[path]=dict(script="impuls.py",metres=metres,lamps=("head",)+(None,)*(len(metres)-2)+("tail",),liveries=liv)
 FAMILIES["regiojet/665"]=dict(script="sirius.py",metres=(22.0,16.8,16.8,16.8,16.8,22.0),lamps=("head",None,None,None,None,"tail"),liveries=none("antracitovozluta","seda"))
+# Prague metro: a set of five cars is 96.4-96.7 m = 48 units long, exactly three tiles; its joints fall between whole lengths
+FAMILIES["dpp/81_71m"]=dict(script="metro.py",metres=(19.398,19.21,19.21,19.21,19.398),lengths=(10,9,10,9,10),lamps=("head",None,None,None,"tail"),liveries=none("sedocervena","bilocervena"))
+FAMILIES["dpp/m1"]=dict(script="metro.py",metres=(19.521,19.206,19.206,19.206,19.521),lengths=(10,9,10,9,10),lamps=("head",None,None,None,"tail"),liveries=none("stribrnocervena","vodafone","emirates","komercnibanka"))

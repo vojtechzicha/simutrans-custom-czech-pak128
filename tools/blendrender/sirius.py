@@ -74,7 +74,7 @@ def roof(k):
     for y in (-.88,.88): box(.5,l-(5.0 if cab else .5),y-.03,y+.03,z0-.05,z0+.03,(64,70,78),.6)
     if k==5: pantograph(1.95,-1,3.96,WIRE,col=(132,58,50)); [insulator(4.2,y,3.9,4.3) for y in (-.4,.4)]; rod((4.2,-.4,4.33),(4.2,.4,4.33),.07,(112,62,48))
     if k==3: pantograph(l-1.9,1,3.96,None,col=(132,58,50))
-    if cab: [prim("cone" if False else "cyl",(l-4.3,y,4.06),(.16,.16,.16),(60,66,73),.5) for y in (-.42,.42)]; rod((l-4.8,0,4.0),(l-4.95,0,4.24),.07,(50,54,60))
+    if cab: [prim("cyl",(l-4.3,y,4.06),(.16,.16,.16),(60,66,73),.5) for y in (-.42,.42)]; rod((l-4.8,0,4.0),(l-4.95,0,4.24),.07,(50,54,60))
 def vehicle(k,tail=False):
     def f():
         l=CAR[k]; cab=k in(0,5); S.update(k=k,cab=cab,tail=tail); front=(lambda z:(l-nose(z)+.10,*D0)) if cab else (lambda z:(l-G,.03,8,0)); hull(SEC,front,lambda z:(G,.03,8,0),paint,cut); ends(G,-1); ends(l-G,1) if not cab else None; roof(k); bogie(0,2.7,True)

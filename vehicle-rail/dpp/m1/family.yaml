@@ -1,8 +1,8 @@
 agency: DPPraha
 type: "M1"
-copyright: vojtechzicha      # original art, drawn from scratch
+copyright: vojtechzicha      # original art: a 3D model rendered by tools/blendrender
 # no image_offset: the rail default [0, 4] matches the renderer's anchors
-
+#
 # Windows light up at night only while passengers are aboard.
 windows_lit_when_loaded: true
 
@@ -26,13 +26,12 @@ display:
 # raked silver nose with a large windscreen and the red "M" logo (photos:
 # Commons "Metro M1 on test track", Háje and Kačerov depot shots).
 #
-# Sprites: drawn from scratch with the box renderer, render style V2 (continuous
-# window band) picked by the user 2026-09-26: tools/railrender/dpp_metro.py
-# (regenerate with `python tools/railrender/dpp_metro.py m1`). Cars drawn as
-# length 9 at coach width. Rows: 0 lead M1.1 (cab leading, headlights), 1 M1.2,
-# 2 M1.3, 3 rear M1.1 (cab at the tail, tail lights). The M1.2 comes twice (-2
-# and -4, one row) so the only buildable consist is the real five-car set.
-# Price ~7,000 per place, as the 81-71M. Electric: the line needs electrification.
+# Sprites: a 3D model in the new style (January 2027). One script draws both types of the Prague
+# metro; doors, windows and heights of the 81-71M are measured on a broadside photograph, the M1
+# follows photographs from the Kačerov depot. A set is 96.4-96.7 m = 48 units long (10 + 9 + 10 +
+# 9 + 10), exactly three tiles; every car has a row of its own, because the joints fall between
+# whole lengths. Only the complete set of five is buildable. `<livery>@2x.png` is the same sheet
+# at double size, shown when zoomed in. Regenerate: `python tools/blendrender/sheet.py dpp/m1`.
 
 vehicles:
   - id: "M1.1-front"
@@ -56,7 +55,7 @@ vehicles:
       intro_month: 6
       waytype: track
       freight: Passagiere
-      length: 9
+      length: 10
       engine_type: electric
     extended:
       axles: 4
@@ -96,7 +95,7 @@ vehicles:
     tail: false
     prev: ["M1.2-2"]
     next: ["M1.2-4"]
-    fields: *mid
+    fields: {<<: *mid, length: 10}    # the joints of the set fall between whole lengths
     extended:
       axles: 4
 
@@ -104,7 +103,7 @@ vehicles:
     display_id: "M1"
     role_en: "M1.2 intermediate car"
     role_cs: "vložený vůz M1.2"
-    row: 1
+    row: 3
     head: false
     tail: false
     prev: ["M1.3"]
@@ -117,7 +116,7 @@ vehicles:
     display_id: "M1"
     role_en: "M1.1 cab car (rear)"
     role_cs: "čelní vůz M1.1 (zadní)"
-    row: 3
+    row: 4
     head: false
     tail: true
     prev: ["M1.2-4"]
@@ -130,3 +129,20 @@ liveries:
   - color: stribrnocervena
     name_en: "silver-red"
     name_cs: "stříbrno-červená"
+  - color: vodafone
+    name_en: "Vodafone"
+    name_cs: "Vodafone"
+    # Advertising train of 2007: red sides and roof edge with white rings, white door leaves
+    # (Wikimedia Commons, "Vodafone metro"). The cab ends are assumed to have kept the silver
+    # paint.
+  - color: emirates
+    name_en: "Emirates"
+    name_cs: "Emirates"
+    # Advertising train: dark red sides and doors, white pictures along the sill (Wikimedia
+    # Commons, "Siemens M1 train, Budějovická, Emirates advertisement"). The cab ends are assumed
+    # to have kept the silver paint.
+  - color: komercnibanka
+    name_en: "Komerční banka"
+    name_cs: "Komerční banka"
+    # 4177-4415-4416-4417-4178: silver paint, white fields with red and black figures and the KB
+    # sign between the doors (Wikimedia Commons, "Praha, Prosek, stanice metra, reklamní vlak").
