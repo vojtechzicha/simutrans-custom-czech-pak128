@@ -1,6 +1,6 @@
 agency: ZSSK
 type: "193"
-copyright: vojtechzicha      # original art, rendered from a box model
+copyright: vojtechzicha      # original art: a 3D model rendered by tools/blendrender
 # Locomotive: no passengers, so the cab glass is plain and never lights up.
 windows_lit_when_loaded: false
 
@@ -10,12 +10,8 @@ display:
   family_en: "Siemens Vectron MS"
   family_cs: "Siemens Vectron MS"
 
-# Siemens Vectron MS that RS Lease (Rolling Stock Lease, Bratislava) hires to
-# ZSSK: 6193 025 and 032 handed over in Dec 2024, then 7193 131-135 and
-# 141-145 (2025-26). On Czech track they haul the ZSSK expresses Púchov /
-# Žilina - Praha and Humenné - Praha (vagonWEB 16 Feb 2026, owner "RAILL").
-# 18.98 m over buffers, Bo'Bo', 6.4 MW, 200 km/h, 90 t; drawn at length 10 like
-# the other 19 m locomotives (Leo Express / PKP IC Vectron, pak128.cs 1216).
+# Siemens Vectron MS that RS Lease (Rolling Stock Lease, Bratislava) hires to ZSSK: 6193 025 and
+# 032 handed over in Dec 2024, then 7193 131-135 and 141-145 (2025-26)
 #
 # Livery "Držíme Slovensko v pohybe" (railpage.net photos of 6193 032 / 025,
 # Bratislava Dec 2024): bright ZSSK red, black windscreen surround wrapping a
@@ -26,10 +22,10 @@ display:
 # slogan lettering is ~1 px at this scale and is left out (variant B, chosen
 # by the user on the comparison page).
 #
-# Sprites are rendered from a box model: tools/railrender/zssk_vectron.py wraps
-# the Leo Express Vectron (tools/railrender/vectron.py) in the 2026-09-26 style.
-# Regenerate with `python tools/railrender/zssk_vectron.py`.
-# Replaces the CZR objects CZR_RailLeasing_193 and CZR_RailLeasing_193_ZSSK.
+# Sprites: a 3D model in the new style (January 2027). One script draws every Vectron; all
+# measures off a square-on photograph of 384 022 with its lengths written on the frame, 18.98 m
+# over the buffers = 9 long (10 before). `<livery>@2x.png` is the same sheet at double size, shown
+# when zoomed in. Regenerate: `python tools/blendrender/sheet.py zssk/193`.
 
 vehicles:
   - id: "193"
@@ -53,7 +49,7 @@ vehicles:
       engine_type: electric
       power: 6400
       gear: 160
-      length: 10
+      length: 9
     extended:
       axles: 4
 

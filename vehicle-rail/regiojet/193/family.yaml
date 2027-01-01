@@ -13,18 +13,10 @@
 # band, grey roof with side grilles, large "|| REGIOJET" behind the cab door and the
 # black ELL (European Locomotive Leasing) logo low near the other end. 193.227's
 # 2017-21 advert wrap is not drawn.
-#
-# Sprites: original art rendered from vectron.py's box model (the Leo Express
-# Vectron, imported unchanged) with the RJ paint from tools/railrender/rj_locos.py
-# (class VectronRJ); regenerate with `python tools/railrender/regiojet.py 193`.
-# Length 10 like the native 19 m locos.
-# Rendered in the 2026-09-26 render style (tools/railrender/style.py, applied in
-# tools/railrender/rj_style.py; regenerate with `python tools/railrender/regiojet.py 193`):
-# dark gutter row at the roof edge; light pantograph arms with a dark head bar.
 
 agency: RegioJet
 type: "193"
-copyright: vojtechzicha      # original art, drawn from scratch
+copyright: vojtechzicha      # original art: a 3D model rendered by tools/blendrender
 windows_lit_when_loaded: false
 
 display:
@@ -32,6 +24,11 @@ display:
   agency_cs: "RegioJet"
   family_en: "Siemens Vectron MS"
   family_cs: "Siemens Vectron MS"
+
+# Sprites: a 3D model in the new style (January 2027). One script draws every Vectron; all
+# measures off a square-on photograph of 384 022 with its lengths written on the frame, 18.98 m
+# over the buffers = 9 long (10 before). `<livery>@2x.png` is the same sheet at double size, shown
+# when zoomed in. Regenerate: `python tools/blendrender/sheet.py regiojet/193`.
 
 vehicles:
   - id: "193"
@@ -55,7 +52,7 @@ vehicles:
       engine_type: electric
       power: 6400
       gear: 160
-      length: 10
+      length: 9
     extended:
       axles: 4
 

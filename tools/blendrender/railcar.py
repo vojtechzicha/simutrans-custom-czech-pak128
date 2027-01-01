@@ -153,7 +153,7 @@ def trap(x0,x1,w,z0,z1,col,cx=.25,cy=.3,top=None,low=None):
     quads([(x,y,z0) for x,y in a]+[(x,y,zs) for x,y in a],S,col); quads([(x,y,zs) for x,y in a]+[(x,y,z1) for x,y in b],S,tuple(min(255,int(c*1.12)) for c in col)); quads([(x,y,z1) for x,y in b],[(0,1,2,3)],top or col,.5)
 def insulator(x,y,z0,z1,col=(104,58,44),d=.17): prim("cyl",(x,y,(z0+z1)/2),(d,d,z1-z0),col,.35)
 WIRE=6.95                                                           # height of the contact strip of a raised pantograph: it touches the wire of pak128.cs in the game
-def pantograph(x,e,z0,top=WIRE,col=(92,96,102),head=(58,60,64),w=.80,reach=1.75):
+def pantograph(x,e,z0,top=WIRE,col=(92,96,102),head=(58,60,64),w=.80,reach=1.75,upper=None):
     """a single arm pantograph on the roof z0, its foot at x, the knee towards e (+1 front, -1 rear); top=None = lowered"""
     for X in (-.45,.45):
         for Y in (-.50,.50): insulator(x+X,Y,z0,z0+.24)
@@ -161,7 +161,7 @@ def pantograph(x,e,z0,top=WIRE,col=(92,96,102),head=(58,60,64),w=.80,reach=1.75)
     for Y in (-.50,.50): rod((x-.5,Y,z0+.28),(x+.5,Y,z0+.28),.10,col)
     f=(x-e*.25,z0+.34); up=top is not None; k=(f[0]+e*reach*(1 if up else 1.02),z0+.34+((top-z0-.34)*.47 if up else .10)); h=(x-e*.10,top) if up else (x-e*.32,z0+.52)
     rod((f[0],0,f[1]),(k[0],0,k[1]),.17,col); rod((f[0]+e*.35,.12,f[1]-.02),(k[0]-e*.12,.12,k[1]-.14),.06,col)                       # lower arm and its rod
-    for s in (-1,1): rod((k[0],s*.07,k[1]),(h[0],s*.34,h[1]-.13),.09,col)
+    for s in (-1,1): rod((k[0],s*.07,k[1]),(h[0],s*.34,h[1]-.13),.09,upper or col)
     for d in (-.17,.17):
         q=[(h[0]+d,y,h[1]-z) for y,z in ((-w-.16,.24),(-w,.06),(-w+.18,0),(w-.18,0),(w,.06),(w+.16,.24))]
         for a,b in zip(q[:-1],q[1:]): rod(a,b,.085,head)

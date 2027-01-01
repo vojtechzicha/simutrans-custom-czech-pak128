@@ -19,16 +19,10 @@
 #               edge, ČD logo + "České dráhy" mid-side; fronts blue over a
 #               light-blue panel with a V, white stripes on the grey lower corners.
 # Single-unit advertising wraps and 193.569 in RS Lease white are not shipped.
-#
-# Sprites: original art, rendered from a box model (vectron.py geometry, ČD paint in
-# tools/railrender/cd_loco_modern.py) in the 2026-09-26 render style (tools/railrender/
-# style.py: dark roof gutter, no side lettering, light pantograph arms with a dark head
-# bar, polish post-process); regenerate with `python tools/railrender/cd_loco_modern.py
-# 193`. Length 10.
 
 agency: CeskeDrahy
 type: "193"
-copyright: vojtechzicha      # original art, drawn from scratch
+copyright: vojtechzicha      # original art: a 3D model rendered by tools/blendrender
 windows_lit_when_loaded: false
 
 display:
@@ -36,6 +30,11 @@ display:
   agency_cs: "ČD"
   family_en: "Siemens Vectron MS"
   family_cs: "Siemens Vectron MS"
+
+# Sprites: a 3D model in the new style (January 2027). One script draws every Vectron; all
+# measures off a square-on photograph of 384 022 with its lengths written on the frame, 18.98 m
+# over the buffers = 9 long (10 before). `<livery>@2x.png` is the same sheet at double size, shown
+# when zoomed in. Regenerate: `python tools/blendrender/sheet.py ceske-drahy/193`.
 
 vehicles:
   - id: "193"
@@ -57,7 +56,7 @@ vehicles:
       engine_type: electric
       power: 6400
       gear: 160
-      length: 10
+      length: 9
     extended:
       axles: 4
 
@@ -68,3 +67,17 @@ liveries:
   - color: vectronrsl
     name_en: "ČD Vectron, RS Lease"
     name_cs: "ČD Vectron, RS Lease"
+  - color: rslbila
+    name_en: "RS Lease white"
+    name_cs: "RS Lease bílá"
+    # Plain white, as the RS Lease units came; 193.569 in the register of atlasvozu.cz, 2025.
+  - color: vuz
+    name_en: "VUZ"
+    name_cs: "VUZ"
+    # 193.902 of the railway research institute since 2025: black windscreen surround, blue, a
+    # white arc behind the cab and the letters VUZ (zeleznicni-magazin.cz).
+  - color: vanoce
+    name_en: "Christmas 2026"
+    name_cs: "Vánoce 2026"
+    # 193.577 since December 2026: navy with a light blue top, a knitted edge and snowflakes
+    # (railpage.net).

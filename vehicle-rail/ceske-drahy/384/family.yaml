@@ -13,14 +13,10 @@
 # rear half of each side, a big outlined ČD mark near cab 2, navy ČD logo and
 # "České dráhy" behind the cab door; fronts white round the windscreen with a
 # navy cap, navy lower front with white grille stripes; grey underframe.
-#
-# Sprites: original art, rendered from a box model (vectron.py geometry, ČD paint in
-# tools/railrender/cd_loco_modern.py) in the 2026-09-26 render style (tools/railrender/
-# style.py); regenerate with `python tools/railrender/cd_loco_modern.py 384`. Length 10.
 
 agency: CeskeDrahy
 type: "384"
-copyright: vojtechzicha      # original art, drawn from scratch
+copyright: vojtechzicha      # original art: a 3D model rendered by tools/blendrender
 windows_lit_when_loaded: false
 
 display:
@@ -28,6 +24,11 @@ display:
   agency_cs: "ČD"
   family_en: "Siemens Vectron MS 230"
   family_cs: "Siemens Vectron MS 230"
+
+# Sprites: a 3D model in the new style (January 2027). One script draws every Vectron; all
+# measures off a square-on photograph of 384 022 with its lengths written on the frame, 18.98 m
+# over the buffers = 9 long (10 before). `<livery>@2x.png` is the same sheet at double size, shown
+# when zoomed in. Regenerate: `python tools/blendrender/sheet.py ceske-drahy/384`.
 
 vehicles:
   - id: "384"
@@ -49,7 +50,7 @@ vehicles:
       engine_type: electric
       power: 6400
       gear: 150
-      length: 10
+      length: 9
     extended:
       axles: 4
 

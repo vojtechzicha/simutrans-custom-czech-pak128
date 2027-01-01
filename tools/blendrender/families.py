@@ -102,3 +102,7 @@ FAMILIES["regiojet/665"]=dict(script="sirius.py",metres=(22.0,16.8,16.8,16.8,16.
 # Prague metro: a set of five cars is 96.4-96.7 m = 48 units long, exactly three tiles; its joints fall between whole lengths
 FAMILIES["dpp/81_71m"]=dict(script="metro.py",metres=(19.398,19.21,19.21,19.21,19.398),lengths=(10,9,10,9,10),lamps=("head",None,None,None,"tail"),liveries=none("sedocervena","bilocervena"))
 FAMILIES["dpp/m1"]=dict(script="metro.py",metres=(19.521,19.206,19.206,19.206,19.521),lengths=(10,9,10,9,10),lamps=("head",None,None,None,"tail"),liveries=none("stribrnocervena","vodafone","emirates","komercnibanka"))
+# ---- locomotives
+V=("both",)
+for path,liv in (("ceske-drahy/193",none("vectron","vectronrsl","rslbila","vuz","vanoce")),("ceske-drahy/384",none("cd384")),("leo-express/193",none("bilooranzova","railpool")),("regiojet/193",none("zluta")),("zssk/193",none("pohyb")),
+                 ("pkp-intercity/vectron",none("balticexpress","kierunekeuropa","gmpbila","cargounitkrajina","adriaticexpress"))): FAMILIES[path]=dict(script="vectron.py",metres=(18.98,),lamps=V,liveries=liv)

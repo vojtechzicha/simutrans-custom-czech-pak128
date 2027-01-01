@@ -1,6 +1,6 @@
 agency: PKPIntercity
 type: "5370"
-copyright: vojtechzicha      # original art, rendered from a box model
+copyright: vojtechzicha      # original art: a 3D model rendered by tools/blendrender
 # Locomotive: no passengers, so the cab glass is plain and never lights up.
 windows_lit_when_loaded: false
 
@@ -10,20 +10,15 @@ display:
   family_en: "Siemens Vectron MS"
   family_cs: "Siemens Vectron MS"
 
-# Siemens Vectron MS locomotives that lessors hire to PKP Intercity and that
-# haul its trains across Czech track in 2026 (vagonWEB compositions Sep 2026):
-# - Cargounit / Industrial Division 91 51 5 370 07x/09x (Siemens 6193 xxx,
-#   "ID 193 Baltic"): Baltic Express IC 260-265 / 460-461 Praha hl.n. - Kolin -
-#   Pardubice - Usti n.O. - Lichkov (- Wroclaw - Gdynia), also EC 130/131 and
-#   IC 216 / 306 / 307 to Bohumin.
-# - ELL 91 80 6193 428: EC 130/131 "Bathory" Budapest - Breclav - Prerov -
-#   Ostrava - Bohumin - Warszawa (vagonWEB 22 and 25 Sep 2026).
-# - GMP (Green Mobility Partners) 91 81 1293 206, leased since Sep 2025: EC
-#   130/131 (15, 21, 24 Sep 2026) and the Baltic Express.
-# All three are the standard Vectron MS body: 18.98 m over buffers, 3.01 m
-# wide, 4.25 m high, Bo'Bo', 6.4 MW, 200 km/h ("200 PL" on 5370 075), 90 t
-# (193 428 side marking), bogie centres 9.50 m. Drawn at length 10 like the
-# Leo Express 193 and pak128.cs's 19 m locomotives (1216, 1116, ES64U2).
+# Siemens Vectron MS locomotives that lessors hire to PKP Intercity and that haul its trains
+# across Czech track in 2026 (vagonWEB compositions Sep 2026):
+# - Cargounit / Industrial Division 91 51 5 370 07x/09x (Siemens 6193 xxx, "ID 193 Baltic"):
+#   Baltic Express IC 260-265 / 460-461 Praha hl.n. - Kolin - Pardubice - Usti n.O. - Lichkov (-
+#   Wroclaw - Gdynia), also EC 130/131 and IC 216 / 306 / 307 to Bohumin.
+# - ELL 91 80 6193 428: EC 130/131 "Bathory" Budapest - Breclav - Prerov - Ostrava - Bohumin -
+#   Warszawa (vagonWEB 22 and 25 Sep 2026)
+# - GMP (Green Mobility Partners) 91 81 1293 206, leased since Sep 2025: EC 130/131 (15, 21, 24
+#   Sep 2026) and the Baltic Express.
 #
 # Liveries (photos: Commons 5370 073 Bohumin Mar 2026, 5370 076 "Jacek"
 # Wroclaw Jan 2025, 5370 075 Warszawa Wschodnia Apr 2026 side-on, Pardubice;
@@ -40,23 +35,19 @@ display:
 #   stars, light-blue halftone map of Europe, stacked white city names; grey
 #   lower band and lower front.
 # - gmpbila: 1293 206 plain silver-white, anthracite lower band and roof.
-# Not shipped: 5 370 072 (6193 274, Cargounit teal landscape wrap, also seen on
-# IC 260/263), 5 370 095 "Adriatic Express" (once on IC 460) and 5 370 052 /
-# 053 / 194 (no photo of their 2026 livery).
+# Not shipped: 5 370 052 / 053 / 194 (no photo of their 2026 livery).
 #
-# Sprites are rendered from a box model: tools/railrender/ops_vectron.py wraps
-# the Leo Express Vectron (tools/railrender/vectron.py) and repaints it,
-# rendered in the 2026-09-26 style (tools/railrender/style.py: dark roof gutter, light
-# pantograph arms with a dark head bar, style.polish).
-# Regenerate with `python tools/railrender/ops_vectron.py`. Each livery holds
-# one vehicle (its real class number), all on sprite row 0.
+# Sprites: a 3D model in the new style (January 2027). One script draws every Vectron; all
+# measures off a square-on photograph of 384 022 with its lengths written on the frame, 18.98 m
+# over the buffers = 9 long (10 before). `<livery>@2x.png` is the same sheet at double size, shown
+# when zoomed in. Regenerate: `python tools/blendrender/sheet.py pkp-intercity/vectron`.
 
 vehicles:
   - id: "5370"
     role_en: "electric locomotive"
     role_cs: "elektrická lokomotiva"
     row: 0
-    liveries: [balticexpress]
+    liveries: [balticexpress, cargounitkrajina, adriaticexpress]
     prev: any
     next: any
     fields: &vectron
@@ -74,7 +65,7 @@ vehicles:
       engine_type: electric
       power: 6400
       gear: 160
-      length: 10
+      length: 9
     extended:
       axles: 4
 
@@ -113,3 +104,13 @@ liveries:
   - color: gmpbila
     name_en: "GMP white"
     name_cs: "GMP bílá"
+  - color: cargounitkrajina
+    name_en: "Cargounit landscape"
+    name_cs: "Cargounit krajina"
+    # 5 370 072 (6193 274): teal hills under a dark sky, CARGOUNIT in red brackets; Baltic Express
+    # IC 260 / 263 (ilostan.forumkolejowe.pl).
+  - color: adriaticexpress
+    name_en: "Adriatic Express"
+    name_cs: "Adriatic Express"
+    # 5 370 095 (6193 491): light blue cabs, white sides with a beach and ADRIATIC EXPRESS; seen
+    # on IC 460 and the Báthory.
