@@ -1,8 +1,8 @@
 agency: LeoExpress
 type: "480"
-copyright: vojtechzicha      # original art, drawn from scratch
+copyright: vojtechzicha      # original art: a 3D model rendered by tools/blendrender
 # no image_offset: the rail default [0, 4] matches the renderer's anchors
-
+#
 # Windows light up at night only while passengers are aboard.
 windows_lit_when_loaded: true
 
@@ -23,15 +23,6 @@ display:
 # car 2 (as in service photos), lowered on car 4. Dual-voltage conversion began
 # in July 2026 (480.002); its outside changes are unpublished, so not drawn.
 #
-# Car lengths (coordinator): 10, 8, 8, 8, 10 carunits = end cars 21.08 m
-# coupler -> Jakobs centre, middle cars 16.0 m Jakobs -> Jakobs. The whole unit
-# is modelled on one axis and each car row is rendered with its front on the
-# Simutrans anchor (car k's front at 0, 10, 18, 26, 34 cu), so the joints meet
-# in all 8 views (checked with tools/consist_preview.py).
-# Side layout from the Stadler datasheet drawing FREx0711e (63.72 px/m),
-# corrected by the G3 broadside photo: both cab cars have 5 windows behind the
-# door; car 2 has a blank (catering) panel on one side.
-#
 # Liveries (all real; sources: cs.wikipedia "Elektricka jednotka 480",
 # zdopravy.cz Oct 2023 "novy polep", Wikimedia Commons photos):
 #   cernozlata    G1, 2012-2019: gloss black, champagne-gold cantrail band with a
@@ -45,13 +36,10 @@ display:
 #                 large white "leo express" behind the cabs, network map on car 3,
 #                 ticket slogans on cars 2 and 4.
 #
-# Sprites: 1024x640 per livery, one row per car in the order below, drawn from
-# scratch with the pak128.cs-calibrated box renderer:
-#   tools/railrender/flirt.py  (regenerate: python tools/railrender/leo.py 480)
-# Passenger and door glass use the lit-at-night specials; windscreens and cab
-# windows are plain colours. Headlights on car A, tail lights on car B.
+# Sprites: a 3D model in the new style (January 2027). Measures after Stadler's data sheet, paint
+# after photographs. `<livery>@2x.png` is the same sheet at double size, shown when zoomed in.
+# Regenerate: `python tools/blendrender/sheet.py leo-express/480`.
 # Only the complete unit is buildable: A (head) - 2 - 3 - 4 - B (tail).
-# Costs scaled from pak128.cs natives (railjet coach, OBB 1216, DB 642).
 
 vehicles:
   - id: "480-A"

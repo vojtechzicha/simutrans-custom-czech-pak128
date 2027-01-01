@@ -87,3 +87,7 @@ for path,lamps,liv in (("ceske-drahy/440",H3,dict(najbrt1_2=YELLOW,najbrt2=YELLO
 FAMILIES["ceske-drahy/471"]=dict(script="cityelefant.py",metres=(26.4,)*3,lamps=H3,liveries=dict(cityelefantcervena=None,pidsedocervena=YELLOW,najbrt1=YELLOW,najbrt2=YELLOW,ledovec=YELLOW,pid20let=YELLOW,pid25let=None,odis=None,ropmoravskoslezsko=None))
 # ČD 680 Pendolino: cab cars 27.65 m, the others 25.9 m
 FAMILIES["ceske-drahy/680"]=dict(script="pendolino.py",metres=(27.65,)+(25.9,)*5+(27.65,),lamps=("head",None,None,None,None,None,"tail"),liveries=dict(cdpendolino=YELLOW))
+# Leo Express 480, Stadler FLIRT: cab cars 21.09 m, the others 16.0 m from joint to joint
+FAMILIES["leo-express/480"]=dict(script="flirt.py",metres=(21.09,16.0,16.0,16.0,21.09),lamps=("head",None,None,None,"tail"),liveries=none("cernozlata","cerna","cernooranzova"))
+# ÖBB 4746 Cityjet, Siemens Desiro ML
+FAMILIES["obb/4746"]=dict(script="desiroml.py",metres=(24.67,25.80,24.67),lamps=H3,liveries=none("cityjet"))

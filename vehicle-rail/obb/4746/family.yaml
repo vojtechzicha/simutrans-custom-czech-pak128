@@ -1,8 +1,8 @@
 agency: OBB
 type: "4746"
-copyright: vojtechzicha      # original art, drawn from scratch
+copyright: vojtechzicha      # original art: a 3D model rendered by tools/blendrender
 # no image_offset: the rail default [0, 4] matches the renderer's anchors
-
+#
 # Windows light up at night only while passengers are aboard.
 windows_lit_when_loaded: true
 
@@ -31,14 +31,10 @@ display:
 # frame is silver in the Tulln and Wolkersdorf photos), light grey band with a
 # red ÖBB below it, red lower front with the lamp clusters, black coupler area.
 #
-# Sprites: rendered from a box model, original art:
-#   tools/railrender/obb_cityjet.py  (regenerate: python tools/railrender/obb_cityjet.py)
-# Car lengths 12 + 13 + 12 carunits (24.7 + 25.8 + 24.7 m); the unit is modelled
-# on one axis and each row rendered with its front on the Simutrans anchor, so
-# the joints meet in all 8 views (tools/consist_preview.py). Row 0 = car A
-# (leading cab, headlights), row 1 = middle car, row 2 = car B (tail lights,
-# pantograph next to the middle car, drawn raised as in the drawing). Units
-# couple in multiple (A-M-B-A-M-B...).
+# Sprites: a 3D model in the new style (January 2027). Three cars of 24.67 + 25.80 + 24.67 m.
+# `<livery>@2x.png` is the same sheet at double size, shown when zoomed in. Regenerate: `python
+# tools/blendrender/sheet.py obb/4746`.
+# Units couple in multiple (A-M-B-A-M-B ...).
 
 vehicles:
   - id: "4746-A"

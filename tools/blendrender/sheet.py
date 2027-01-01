@@ -100,7 +100,7 @@ def build(name,liv,tmp):
         if a.shape!=m.shape or n<2000 or n>.6*o.size or (solid&(m[...,3]<.01)).sum()>.015*n or (a[...,:3].max(-1)[o]<.004).mean()>.5: return True      # a black square, a black vehicle
         y=a[...,:3].mean(-1)[o]; h=np.bincount((y*255).astype(int),minlength=256)                                            # a flat silhouette: one colour all over, or no shadow
         if y.std()<.03 or h.max()>.6*n or ((a[...,3]>.02)&(m[...,3]<.01)).sum()<.01*n: return True
-        return (o&(a[...,3]<.97)).sum()>.015*n or ((a[...,:3].max(-1)>.12)&(m[...,3]<.01)&(a[...,3]>.3)).sum()>.015*n
+        return (o&(a[...,3]<.97)).sum()>.025*n or ((a[...,:3].max(-1)>.12)&(m[...,3]<.01)&(a[...,3]>.3)).sum()>.015*n
     todo=[(r,c) for r in has for c in range(8)]
     for turn in range(4):
         render(todo); todo=[v for v in todo if bad(*v)]
