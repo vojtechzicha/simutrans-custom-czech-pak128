@@ -67,3 +67,6 @@ FAMILIES["db-regio/612"]=dict(script="db612.py",metres=(25.875,25.875),lamps=("h
 # M 152.0 rebuilt by ŽOS Zvolen into two-car units with new faces, 28.82 m
 for path,liv in (("zssk/813","cervenobilasiva"),("kzc/813_2","pidmodrobilacervena")):
     FAMILIES[path]=dict(script="m813.py",metres=(14.41,14.41),lamps=("head","tail"),liveries=none(liv))
+# KŽC: M 262 "kredenc" (830, 831), 21.24 m, and M 286.1 (851), 24.79 m
+FAMILIES["kzc/830"]=dict(script="m262.py",metres=(21.24,21.24),lamps=("both","both"),liveries=dict(polomaceny=None,cervenozluta=dict(rows=(0,))))
+FAMILIES["kzc/851"]=dict(script="m84x.py",metres=(24.79,),lamps=("both",),liveries=none("polomaceny"))

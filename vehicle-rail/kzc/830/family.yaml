@@ -1,6 +1,6 @@
 agency: KZC
 type: "830"
-copyright: Sim
+copyright: vojtechzicha      # original art: a 3D model rendered by tools/blendrender
 
 # Windows light up at night only while passengers are aboard.
 windows_lit_when_loaded: true
@@ -29,13 +29,10 @@ display:
 # repaint (kzc.cz vehicle page, KŽC drawing M262.0209). So the stripes belong to
 # the class row, not to a livery: row 0 = 830 plain, row 1 = 831 with stripes.
 #
-# Sheet: repainted by a one-off painter script (not in the repo) from the Sim
-# pak128.CS rail-psg mail/830/M262-1.png (CSD_M262_1, plain roof like all three
-# KŽC cars; M262.png draws 830.056's roof exhaust box). The pak's two
-# overlapping half-vehicles (passenger + luggage, dithered halves in the s view)
-# are composited into one; all side glass -> lit specials, windscreens and cab
-# side windows plain, roof headlight of the leading cab lit (three-lamp ČSD
-# pattern), yellow bands added on the 831 row. Length 10 as upstream.
+# Sprites: a 3D model in the new style (January 2027). Both sides solved from the row of equal
+# windows on photographs (2-3 cm), face, roof and paint after photographs. The body has its real
+# 21.24 m (length 11). `<livery>@2x.png` is the same sheet at double size, shown when zoomed in.
+# Regenerate: `python tools/blendrender/sheet.py kzc/830`.
 # The railcars run solo, in multiple (830.209 + Bix + Bixovna + 831.183 on the
 # Mochov trip) or with loco-hauled trailers, so they couple with anything.
 
@@ -59,7 +56,7 @@ vehicles:
       retire_month: 1
       waytype: track
       freight: Passagiere
-      length: 10
+      length: 11
       engine_type: diesel
       power: 301
       smoke: Diesel
@@ -71,6 +68,7 @@ vehicles:
     role_en: "railcar"
     role_cs: "motorový vůz"
     row: 1
+    liveries: [polomaceny]
     prev: any
     next: any
     fields:
@@ -86,7 +84,7 @@ vehicles:
       retire_month: 1
       waytype: track
       freight: Passagiere
-      length: 10
+      length: 11
       engine_type: diesel
       power: 309
       smoke: Diesel
@@ -98,3 +96,8 @@ liveries:
   - color: polomaceny
     name_en: "ČSD cream-red"
     name_cs: "ČSD krémovo-červená"
+  - color: cervenozluta
+    name_en: "red with a yellow band"
+    name_cs: "červená se žlutým pruhem"
+    # 830.180 in 2016-19: red with a broad yellow band under the windows, light beige-grey roof
+    fields: {intro_year: 2016, intro_month: 1}

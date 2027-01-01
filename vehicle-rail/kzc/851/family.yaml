@@ -1,6 +1,6 @@
 agency: KZC
 type: "851"
-copyright: Sim
+copyright: vojtechzicha      # original art: a 3D model rendered by tools/blendrender
 
 # Windows light up at night only while passengers are aboard.
 windows_lit_when_loaded: true
@@ -26,13 +26,9 @@ display:
 # Křivoklátu" and "06.07.19 Kouřim M286.1008", Commons; older photos show a
 # dark grey roof).
 #
-# Sheet: repainted by a one-off painter script (not in the repo) from the Sim
-# pak128.CS rail-psg mail/850_851/851_CSD.png (CSD_M286_1): the two overlapping
-# half-vehicles composited into one (length 12 as upstream), all passenger /
-# vestibule / luggage glass -> lit specials, windscreens, cab windows and the
-# engine-room window plain, the 0xE3E3FF lamps -> headlight special at the
-# leading end, the anti-aliased roof-edge and lower lines made one clear pixel
-# (red / cream), roof lightened. The engine end leads, as in the native.
+# Sprites: a 3D model in the new style (January 2027). The body of the 854, which was made from
+# it; its own faces with the oval lamp pod after photographs. `<livery>@2x.png` is the same sheet
+# at double size, shown when zoomed in. Regenerate: `python tools/blendrender/sheet.py kzc/851`.
 
 vehicles:
   - id: "851"
