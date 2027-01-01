@@ -126,3 +126,14 @@ def irisline(L,wide1,wide2):
     B_,a1,lp={12.0:(11.995,8.703,(.44,1.96,3.41,5.00,6.52,8.05,9.60,11.15,11.82)),12.8:(12.76,9.468,(.44,1.94,3.42,4.25,5.80,7.33,8.90,10.50,11.95,12.58))}[L]
     D1=(.36,1.88,2) if wide1 else (.36,1.28,1); D2=(a1-2.57,a1-1.17,2) if wide2 else (a1-1.57,a1-.69,1); rf=[D1[1]]+[q for q in lp[1:] if D1[1]+.3<q<D2[0]-.3]+[D2[0]]; rb=[D2[1]]+[q for q in lp if q>D2[1]+.3]; R=_P(*rf)+_P(*rb); Lp=_P(*lp); w=lambda Q:tuple(q for q in Q if q[1]-q[0]>1.2)
     return dict(B=B_,AX=(2.503,a1),DR=(D1,D2),R=R,L=Lp,SR=w(R)[1::2] or ((0,0),),SL=w(Lp)[2::2],slide=(2.46,2.63),bz=([.30,.45,1.18,1.96],[1.19,1.19,1.43,1.687]),drv=(.86,1.34,1.90,2.55),grille=(B_-.47,B_-.14,.90,1.22),vent=(B_-1.27,B_-.34,.46,1.17),AC=(5.60,9.45,.80,.19),pid=((D1[1],3.40),(D2[1]+.03,a1+.95)))
+# ---------------------------------------------------------------- the other Crossways of 2013 and 2024: put together from the measured ones
+def crossway(fam,L,n,gas):
+    """LE CITY with two doors, 10,8 and 13 m, and the roofs of the gas, hybrid and electric ones; None = the table above holds"""
+    city="le_city" in fam; c3=BODIES["cw",12.0,3,"",""]; q=None
+    if L==12.0 and n==2: q={**c3,"DR":c3["DR"][:2],"R":((2.01,3.44),(3.52,4.96),(5.04,5.70),(7.30,7.99),(8.06,9.51),(9.59,11.05)),"SR":((3.52,4.96),(9.59,11.05))} if city else BODIES["cw",12.0,2,"",""] if gas else None
+    elif L==10.8 and n==3: w="tesin" in fam; b=BODIES["cw",10.8,2,"",""]; q={**b,"DR":((.53,1.87,2),(4.55,6.02,2),(8.50,9.84,2) if w else (8.51,9.45,1)),"R":((1.99,3.44),(3.52,4.47),(6.10,6.79),(6.87,8.42),(9.92,10.25) if w else (9.53,9.90)),"SR":((6.87,8.42),),"bz":c3["bz"],"bzR":([0.,5.98,6.83],[1.21,1.21,1.465])}      # doors as on the 12M, from the rear axle
+    elif 12.9<L<13 and city: b=BODIES["cw",13.0,2,"",""]; q={**b,"DR":((.53,1.87,2),b["DR"][1]),"R":b["R"][1:],"bz":c3["bz"],"bzR":([0.,8.11,8.95],[1.21,1.21,1.465])}
+    if not gas or not q: return q
+    if "elec" in fam: return {**q,"AC":(.90,11.75,1.04,.33),"gas":"fair"}                                                       # "Qbuzz streekBuzz Iveco Crossway LE ELEC (12mtr) 8301": one cover over the whole roof
+    if "hybrid" in fam: return {**q,"AC":(1.90,6.70,.98,.22),"EXTRA":((9.90,11.65,.82,.34),)}                                  # the show bus of 2023: the long box in front, the units over the engine
+    return {**q,**NP}

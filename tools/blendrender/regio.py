@@ -6,7 +6,7 @@ from reg_data import REG_USE
 from reg_hand import REG_HAND
 ALL={**REG_USE,**REG_HAND}
 import regliv
-from bodies import BODIES,VARIANT,sorcn,sorc,irisle,irisline
+from bodies import BODIES,VARIANT,sorcn,sorc,irisle,irisline,crossway
 def one(q):
     fc,B,AX,DR,AC,h,gas,hf=q; hf=hf or (fc=="irb" and "/irisbus_crossway_1" in "/"+FAM.split("/")[1]); T=dict(TYPES[fc if fc in TYPES else "cw"]); r0=AX[1]; md=[b for a,b in DR if 2.5<b<r0]; x0=(max(md) if md else r0-2.0)+.12
     if hf: T.update(T.get("high",{})); z1=T.get("hi",1.47); bz=([0,.28,2.25],[1.10,1.14,z1]) if fc in("cw","cw24") else ([0,9],[z1,z1])
@@ -15,7 +15,7 @@ def one(q):
     elif fc in("icn","icn25"): bz=([0,.25,1.75],[1.06,1.10,1.30]); z1=1.30
     if fc not in("cw","cw24","irb","cn","icn","icn25","se4","se5"): bz=None; z1=T["BZ"]                # the makes of busmakes.py: one straight edge
     if fc in("lc","lr","gt","gt5","to","ev","iz","iz8","tl","fut","bl","mb","il"): bz=([0,.35,1.85,2.45],[1.20,1.26,1.26+.45*(z1-1.26),z1]); T["drv"]=(.72,1.95,1.50)      # coaches: the driver's window drops below the passengers' line
-    q_=BODIES.get((fc,B,len(DR),"gas" if gas else "",("pro" if "crossway_pro" in FAM else "high") if hf else ""))                      # measured on photographs
+    q_=(crossway(FAM,B,len(DR),gas) if fc in("cw","cw24") and not hf else None) or BODIES.get(("cw" if fc=="cw24" else fc,B,len(DR),"gas" if gas else "",("pro" if "crossway_pro" in FAM else "high") if hf else ""))                      # measured on photographs
     if fc=="cn": q_=(sorc(FAM,gas,(AC or (0,0))) if hf else sorcn(FAM,len(DR),gas,(*(AC or (0,0)),.95 if gas else .80,.50 if gas else .17))); bare=not AC
     if fc=="cn": z1=1.715 if hf else 1.47
     if fc=="irb": q_=irisline(B,False,DR[1][1]-DR[1][0]>1.1) if hf else irisle(FAM,B,len(DR))

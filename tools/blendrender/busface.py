@@ -109,10 +109,18 @@ def cw_back(p,x,z,u,ay,g,o,G):
     a=np.interp(z,[.66,.78,.92,1.05,1.25,1.43],[.84,.97,1.05,1.09,1.11,1.10]); b=np.interp(z,[.66,.78,.99,1.2,1.43],[.89,1.07,1.22,1.27,1.17]); lt=(x<.27)&(ay>a)&(ay<b)&(z>.66)&(z<1.43); p.put(lt,(92,20,24),.3); p.put(lt&(ay>a+.045)&(ay<b-.03),(158,28,32),.25); light(p,-1,lt,np.hypot((ay-1.16)*.8,(z-1.10)*.6),.115,red=(214,40,34)); tcorner(p,-1,-1,x,1.10,.95,1.28,.15,near=.45)
     p.put(g&(np.hypot(ay-.91,(Z-2.915)*1.7)<.10),(150,34,38),.2); plate(p,g,ay,z,.775,.28,.065)
 # ---------------------------------------------------------------- Crossway since 2024: after "Iveco Bus Crossway Line 13 GNV (2024) - BreizhGo 01"; its rear is that of 2013
-def cw24(p,m,z,y,ay,g,o,G):
-    f=m<.95; top=G.EDGE+.05; p.put(f&(z<top),o["nose"]); lo=1.14+.04*(ay/1.2)**2; ws=f&(z>lo)&(z<top-.04-.10*(ay/1.2)**8)&(ay<1.24); p.put(ws,BLK,.3); p.glass(ws&(z>lo+.14)&(z<top-.40)&(ay<1.19)&(p.nx>.15),False,(30,36,42)); p.put(ws&(z<lo+.14),(14,15,17),.3); dots(p,g,y,z,-.90,.90,top-.37,top-.12,o["led"],seed=3); p.put((m<1.2)&(z>top),o["cap"])
-    o["half"] and p.put((m<.72)&(y>.02)&(z<lo),o["half"]); p.put((m<.72)&(z<o.get("chinz",.56)),o["chin"]); p.put(g&(ay<.40)&(np.abs(z-1.01)<.05)&(noise(y,z*0,.08,7)>.38),(70,74,78),.2)
-    zc=.80-.05*(1-ay/1.2); bar=g&(ay<.80)&(np.abs(z-zc)<.042); p.put(bar,(24,26,29),.3); pod=g&(ay>.60+.30*(z-.72))&(ay<1.24)&(z>.70+.06*(ay-.6))&(z<.84+.26*(ay-.6)); p.put(pod,(24,26,29),.3); p.put(pod&(z>.80+.26*(ay-.6)),(196,202,206),.2); light(p,1,g,np.hypot((ay-1.00)*.9,z-.80),.10); tcorner(p,1,1,m,.83,.84,1.22,.11,near=.5); plate(p,g,ay,z,.58); p.put(g&(np.abs(y-.05+(z-1.3)*1.3)<.016)&(z<1.85)&(z>1.28),(12,12,13))
+def cw24(p,m,z,y,ay,g,o,G):                                                    # off the show bus in Brussels, Kroměříž 7Z7 0104, Vyškov 3BK 3318 (measure/crossway_2024.py)
+    zr=z; z=np.interp(z,HIZ,LEZ) if G.HF else z; f=m<.56; p.put(f&(z<2.98),o["nose"]); lo=np.interp(ay,[0,.57,1.26],[.918,.918,1.05]); ws=(m<.46)&(z>lo)&(z<2.885+.02*(1-(ay/1.2)**2))&(ay<1.27-.10*np.clip((z-2.62)/.27,0,1)**2); p.put(ws,BLK,.3)
+    p.glass(ws&(z>1.29)&(z<2.38)&(ay<1.20)&(p.nx>.12),False,(30,36,42)); dots(p,g,y,z,-.82,.82,2.42,2.66,o["led"],seed=3); p.put((m<1.2)&(z>2.92),o["cap"] if sum(o["cap"])>120 else o["roof"]); p.seam(g&(np.abs(z-1.20)<.008)&(ay<1.1),1.9); p.seam(g&(np.abs(z-1.02-.05*(ay/1.2)**2)<.010)&(ay<1.15),1.8)
+    o["sill"] and p.put(f&(z<lo)&(z>lo-.10),o["sill"]); o["half"] and p.put(f&(y>.03)&(y<.92)&(z<lo),o["half"]); k=np.interp(ay,[0,.60,.66,1.0,1.24],[.50,.50,.43,.55,.72]); p.put(f&(z<k),o["chin"]); stripe(p,f&(np.abs(z-.80)<.06),y,o)
+    p.put(g&(ay<.60)&(z>.507)&(z<.577),(20,22,25),.3); p.put(g&(ay<.36)&(z>.655)&(z<.765)&(noise(y,z*0,.085,7)>.36)&((np.abs(z-.71)>.03)|(noise(y,z*0,.04,3)>.5)),(74,78,82),.2)
+    a=(ay-.60)/.625; pod=(m<.46)&(ay>.60)&(ay<1.225)&(z>.432+.27*a**1.2)&(z<.612+.165*a); p.put(pod,(24,26,29),.3); p.put(pod&(z>.49+.22*a)&(ay<1.13)&(ay>.66),(188,194,199),.2); light(p,1,pod,np.hypot((ay-.86)*.8,z-.60),.085); tcorner(p,1,1,m,.66,.76,1.22,.13,near=.48)
+    plate(p,g,ay,z,.42,.252,.061); p.put(g&(np.abs(y-.05+(z-1.22)*1.5)<.016)&(z<1.60)&(z>1.10),(12,12,13))
+def cw24_ears(col,up=0):
+    """long arms from the corners of the roof, the mirrors hang far before the screen"""
+    def f(at):
+        for k,q in ((-1,-.16),(1,.30)): box(at(q+.09),at(q-.09),k*1.40-.10,k*1.40+.10,1.90+up,2.40+up,col,.5,.05); rod((at(.52),k*1.20,2.66+up),(at(q),k*1.40,2.56+up),.075,(26,27,29)); rod((at(q),k*1.40,2.56+up),(at(q),k*1.40,2.38+up),.09,(26,27,29))
+    return f
 # ---------------------------------------------------------------- Irisbus Crossway 2006-2013: after "Ostrava, ÚAN, autobusy ČSAD Karviná a DPO": the windscreen in a frame of the body's colour, the bumper's edge as a wide V, lamps in two grey boxes
 IRH,IRL=[.28,.311,.442,.585,.75,.84,1.12,1.356,1.687,2.93,3.25],[.28,.354,.483,.51,.672,.695,1.037,1.21,1.463,2.80,3.07]      # the same places on the high floor and on the LE (measure/irisbus_line.py)
 def irb(p,m,z,y,ay,g,o,G):                                                    # off 1151 of Jíloviště, 6B9 6624, Prague 3517 (measure/irisbus_le.py); the high floor: the same face higher up
@@ -183,8 +191,8 @@ LEZ,HIZ=[.30,.353,.48,.525,.685,.725,1.25,3.10],[.29,.34,.46,.614,.782,.893,1.43
 _up=lambda L:[(float(np.interp(z,LEZ,HIZ)),x) for z,x in L]
 _H=dict(ROOF=3.24,SEC=[(1.20,.30),(1.255,.45),(1.275,.75),(1.275,2.92),(1.26,3.06),(1.16,3.17),(.94,3.21)],GT=3.05,W=(1.88,2.90),EDGE=3.06,hi=1.77,hop=2.44,crease=1.165,door=("plug",.32,2.62))      # the high-floor Crossway LINE
 TYPES["cw"]["high"]=dict(_H,nose=_up(TYPES["cw"]["nose"]),tail=_up(TYPES["cw"]["tail"]),mir=lambda c:cw_ears(c,.18))
-TYPES["cw24"]=dict(TYPES["cw"],nose=[(.30,.12),(.50,.04),(.82,0),(1.20,.05),(1.8,.15),(2.4,.28),(2.82,.38),(2.96,.54),(3.07,1.0)],face=cw24,mir=lambda c:ears(c,out=1.36,fwd=.02,z=(2.42,2.72),arm=(.55,1.16,2.78),size=(.26,.18)))
-TYPES["cw24"]["high"]=dict(_H,nose=[(.30,.12),(.50,.04),(.82,0),(1.20,.05),(1.8,.14),(2.5,.27),(3.0,.38),(3.12,.54),(3.25,1.0)],tail=TYPES["cw"]["high"]["tail"],mir=lambda c:ears(c,out=1.36,fwd=.02,z=(2.58,2.88),arm=(.55,1.16,2.94),size=(.26,.18)))
+TYPES["cw24"]=dict(TYPES["cw"],nose=[(.30,.10),(.45,.03),(.60,0),(.92,0),(1.27,.05),(1.8,.10),(2.4,.19),(2.88,.28),(2.98,.38),(3.04,.60),(3.07,1.0)],bow=(.30,4.,.08),face=cw24,mir=lambda c:cw24_ears(c))
+TYPES["cw24"]["high"]=dict(TYPES["cw"]["high"],nose=_up(TYPES["cw24"]["nose"]),mir=lambda c:cw24_ears(c,.18))
 TYPES["irb"]=dict(TYPES["cw"],nose=[(.30,.10),(.48,.02),(.70,0),(1.05,.02),(1.25,.035),(2.0,.11),(2.8,.27),(2.95,.36),(3.02,.55),(3.07,1.0)],bow=(.34,4.,.08),tail=[(.30,.04),(.60,0),(1.2,.03),(1.9,.04),(2.8,.10),(2.97,.16),(3.05,.36)],round=(.20,4.,.05),BZ=1.463,GT=2.845,W=(1.50,2.66),EDGE=2.855,face=irb,back=irb_back,mir=lambda c:irb_ears(c))
 TYPES["irb"]["high"]=dict(ROOF=3.12,SEC=[(1.20,.30),(1.255,.45),(1.275,.75),(1.275,2.87),(1.26,2.97),(1.16,3.06),(.94,3.10)],nose=[(min(float(np.interp(z,IRL,IRH)),3.13),x+.06) for z,x in TYPES["irb"]["nose"]],tail=[(float(np.interp(z,IRL,IRH)),x) for z,x in TYPES["irb"]["tail"]],
     BZ=1.687,GT=2.89,W=(1.73,2.72),EDGE=2.90,hi=1.687,hop=0,door=("plug",.30,2.52),crease=1.098,mir=lambda c:irb_ears(c,.13))
