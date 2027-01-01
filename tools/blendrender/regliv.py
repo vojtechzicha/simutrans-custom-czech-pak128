@@ -70,7 +70,14 @@ def dopaz(G):                                                                 # 
 def kyjov(G): B_=(44,92,188); return P(sill=B_,extra=lambda p,m,x,z,R,Lf:(p.put(p.flank&(z<G.BZ)&(z>.62)&(x<2.6-1.9*(z-.62)/(G.BZ-.62)),t(B_)),p.put(p.flank&(z<G.BZ)&(m<1.6-1.0*(z-.4))&(z<.9),t((30,50,120)))))
 def psota(G): Y_=(246,196,20); return P(low=[(.84,Y_)],chin=Y_,rbump=Y_,extra=lambda p,m,x,z,R,Lf:p.put(p.flank&(z>level(G,m)-.16)&(z<level(G,m)-.01),t(Y_)))
 def zelena(G): return P((60,176,60),pod=(232,233,232))
-def tisnov(G): N=(30,52,128); return P(extra=lambda p,m,x,z,R,Lf:(p.put(p.flank&(np.abs(z-G.BZ+.22)<.10)&(m>1.5),t(N)),p.put(p.flank&(np.abs(z-G.BZ+.38)<.05)&(m>1.5),t((90,160,226)))))
+def tisnov(G):                                                                # ČSAD Tišnov: on the low-entry buses light blue over navy right under the windows, over the doors too (7B2 3125, 5B3 4318); on the high-floor ones navy under the moulding, light blue above it (5B3 4314, 4B5 3307)
+    N,L_=(38,58,160),(62,160,222); k=getattr(G,"kind","")
+    if getattr(G,"HF",0):
+        z0={"cn":.99,"irb":1.09}.get(k,1.165); w=G.B-1.45
+        def f(p,m,x,z,R,Lf): r=np.minimum.reduce([np.hypot(m-a,z-.48) for a in (G.AX[0][0],G.AX[1][0])]); p.put(p.flank&(z<z0-.02)&((z>z0-.02-.125*np.clip((m-.6)/1.5,.05,1)) if k=="cn" else (z>z0-.12)&(m>2.95-1.1*(z-z0)))&(m<w)&(r>.60)|p.flank&(k=="cn")&(r>.60)&(r<.70)&(z>.80)&(z<z0-.02),t(N)); p.put(p.flank&(z>z0+.02)&(z<z0+.13)&(m>(2.5 if k=="cn" else 4.25)+1.6*(z-z0))&(m<G.B-.55),t(L_))
+        return P(extra=f)
+    def l(p,m,x,z,R,Lf): b=level(G,m); q=p.flank&(m>2.05+.35*(b-z)*-1)&(x>.20); p.put(q&(z>b-.14)&(z<b-.005),t(L_)); p.put(q&(z>b-.30)&(z<b-.165),t(N))
+    return P(late=l)
 def adosa(G): return P(extra=lambda p,m,x,z,R,Lf:[p.put(p.flank&(m>G.A0-.9)&(x>.4)&(z>level(G,m)-a)&(z<=level(G,m)-b),t(c)) for a,b,c in ((.22,.02,(224,142,48)),(.44,.22,(116,68,36)))])      # orange over dark brown under the windows
 def vydos(G):                                                                 # a light blue ribbon that waves along the side (ČD Bus wears it too, with its name)
     def f(p,m,x,z,R,Lf): c=.62+.16*np.sin((m-1.2)/G.B*6.6)+.16*m/G.B; p.put(p.flank&(z<G.BZ)&(np.abs(z-c)<.125),t((80,166,226))); p.put(p.flank&(z<G.BZ)&(np.abs(z-c+.20)<.05),t((44,92,180)))
@@ -170,7 +177,7 @@ def litomerice(G):                                                            # 
     def f(p,m,x,z,R,Lf): h=.44+.34*noise(np.floor(m/.42)*.42,0*z,.3,17); p.put(p.flank&(z<h)&(m>1.4)&(z<G.BZ),t((206,180,130))); p.put(p.flank&(z<G.BZ-.02)&(np.abs(m-G.A0+.72)<.16),t((204,152,60)))
     return P(extra=f)
 def comett(G): return P(chin=(216,216,216))
-def dppx(G,roof=WH): return dict(dpp(G),**(dict(low=[(.70,RD),(1.21,WT),(9,RD)]) if getattr(G,"kind","") in("irb","cw") else {}),sill=None if getattr(G,"kind","")=="cn" else RD,bonnet=(22,24,28) if G.B<9 else None,roof=t(roof),cant=t(roof),cap=t(roof),rtop=t(roof),pod=t(roof),arch=None,foot=None,extra=None)
+def dppx(G,roof=WH): return dict(dpp(G),**(dict(low=[(.70,RD),(1.21,WT),(9,RD)],rband=RD) if getattr(G,"kind","") in("irb","cw") else {}),sill=None if getattr(G,"kind","")=="cn" else RD,bonnet=(22,24,28) if G.B<9 else None,roof=t(roof),cant=t(roof),cap=t(roof),rtop=t(roof),pod=t(roof),arch=None,foot=None,extra=None)
 def veolia(G): z=getattr(G,"rub",None) or 1.06; return P((214,28,34),roof=(224,34,38),low=[(z,(160,164,168))],chin=(160,164,168),rbump=(160,164,168))          # red, silver-grey below the belt line
 def arrivacity(G): return P((206,34,42),extra=mark(lambda p,s,u,z,a,G:p.word(s,u,a,a+1.5,.66,.96,W_,size=.10))(G,mid(G),mid(G)+1.5))
 def stenbus(G): return P((66,178,186),low=[(.72,(246,200,20))],sill=(246,200,20))
@@ -309,7 +316,7 @@ def dpkv(G):                                                                  # 
 def dpmb(G): return P(low=[(.74,(216,36,28))],chin=(216,36,28),rbump=(216,36,28),led=GREEN_LED,extra=lambda p,m,x,z,R,Lf:G.HF is False and G.kind=="cw" and p.put(p.flank&(np.abs(z-G.BZ-.06)<.05)&(m>max(b for a,b in G.DR if b<G.AX[1][0])),RD))
 def dpmp(G): R_=(210,30,43); return P(chin=(216,216,216),fstripe=R_,extra=lambda p,m,x,z,R,Lf:(p.put(p.flank&(z>.66)&(z<.90),t(R_)),p.put(p.flank&(z>G.GT)&(z<G.EDGE),t(R_))),cant=R_)
 FAMLIV={"mhd-pribram/crossway_le_city_12m/pribramcervenocerna":pribramcw,**{f"idsjmk/{k}/borszlutomodra":borstown for k in ("citywide_lf_12m_cng","citywide_ii_lf_11_5m_cng")},**{f"idsjmk/{k}/borszlutomodra":borsjmk for k in ("crossway_le_line_12m","crossway_line_12m","interlink_ld_14_7m")},"idol/zelena":lambda G:P((60,176,60)),"idsok/irizar_i6s_15_4m/arrivamodra":arrivacoach,"idzk/crossway_le_line_13m/zelena":zelzgroup,"mhd-cesky-tesin/scania_citywide_lf_10_9m/ceskytesinbilozluta":tesinsc,"dpp/36tr/fialova":fialova,"idsok/beulas_aura/retrobuszluta":retroblue,"idsok/magelys_pro_12_8m/retrobuszluta":retroblack,"idsok/irisbus_crossway_le_12m/retrobuszluta":retrole,
-  "odis/sor_cn_12/borszlutomodra":bors,"iredo/sor_cn_12/bors":bors,"praha/sor_bn_10_5/bila":whitebelt,"idsjmk/irisbus_crossway_12m/tisnovbilomodra":tisnovlow,"idzk/sor_cn_12/zelena":dukz,"mhd-znojmo/sor_bng_10_5/znojmocervena":znojmosor,"mhd-znojmo/sor_bn_9_5/znojmocervena":znojmosor,
+  "odis/sor_cn_12/borszlutomodra":bors,"iredo/sor_cn_12/bors":bors,"praha/sor_bn_10_5/bila":whitebelt,"idzk/sor_cn_12/zelena":dukz,"mhd-znojmo/sor_bng_10_5/znojmocervena":znojmosor,"mhd-znojmo/sor_bn_9_5/znojmocervena":znojmosor,
   **{f"{k}/idsjmk":idsjmkman for k in ("brno/lions_city_nl283","idsjmk/lions_city_le_el293","idsjmk/lions_intercity_le_12","idsjmk/lions_intercity_le_12_hybrid")},"dpkv/dpkvbilomodra":dpkv,"dpo/21tr/dpomodrozluta":dpo21,"dpo/scaniaunviurbisdd/dpotyrkysova":urbis,"dpmp/citybus_12m/dpmpbilocervena":lambda G:dict(dpmp(G),chin=(24,25,27)),"regiojet/zluta":rjzluta,"dpmb/dpmbbilocervena":dpmb,"dpmp/dpmpbilocervena":dpmp,"dpmp/bila":bila,"odis/3csadbilozelena":csad3zel,"odis/bila":odisbila,"odis/transdev":transdevruh,"dpp/crossway_le_city_12m/dppcervenobila":lambda G:dppx(G,(38,87,173)),"dpp/dppcervenobila":dppx}
 def paint_of(fam,liv,G):
     """the paint of a family's livery: one of its own, the operator's, the common one, a town's"""

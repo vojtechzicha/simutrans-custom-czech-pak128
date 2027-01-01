@@ -121,3 +121,8 @@ def irisle(fam,L,n):
     else: e=_P(*rb)
     R+=e; Lp=_P(*lp); return dict(B=B_,AX=(2.673,a1),DR=tuple(DR),R=R,L=Lp,SR=tuple(R[i-k] for i in sr if i-k<len(R)) if n<3 else (R[2-k],),SL=tuple(Lp[i] for i in sl),slide=(2.28,2.54),bz=([.30,.83,1.60],[1.21,1.21,1.463]),drv=(.80,1.26,1.62,2.34),
         grille=(B_-.475,B_-.185,1.05,1.34),vent=(B_-1.42,B_-.355,.46,1.26),AC=(4.79,6.69,.80,.19),pid=((1.90 if city else 1.42,3.55),(D2[1]+.03,a1+.95)))
+# ---------------------------------------------------------------- Irisbus Crossway, high floor, 12 and 12,8M: 2.503 m before the front axle, 3.292 behind the rear one (Irisbus's sheet of the 10,6M), wheelbases 6.200 and 6.965 m, and measure/irisbus_line.py. Belt 1.687, glazing to 2.90 m; the double second door is centred 1.87 m before the rear axle, the single one 1.13 m (drawing of the 10,6M)
+def irisline(L,wide1,wide2):
+    B_,a1,lp={12.0:(11.995,8.703,(.44,1.96,3.41,5.00,6.52,8.05,9.60,11.15,11.82)),12.8:(12.76,9.468,(.44,1.94,3.42,4.25,5.80,7.33,8.90,10.50,11.95,12.58))}[L]
+    D1=(.36,1.88,2) if wide1 else (.36,1.28,1); D2=(a1-2.57,a1-1.17,2) if wide2 else (a1-1.57,a1-.69,1); rf=[D1[1]]+[q for q in lp[1:] if D1[1]+.3<q<D2[0]-.3]+[D2[0]]; rb=[D2[1]]+[q for q in lp if q>D2[1]+.3]; R=_P(*rf)+_P(*rb); Lp=_P(*lp); w=lambda Q:tuple(q for q in Q if q[1]-q[0]>1.2)
+    return dict(B=B_,AX=(2.503,a1),DR=(D1,D2),R=R,L=Lp,SR=w(R)[1::2] or ((0,0),),SL=w(Lp)[2::2],slide=(2.46,2.63),bz=([.30,.45,1.18,1.96],[1.19,1.19,1.43,1.687]),drv=(.86,1.34,1.90,2.55),grille=(B_-.47,B_-.14,.90,1.22),vent=(B_-1.27,B_-.34,.46,1.17),AC=(5.60,9.45,.80,.19),pid=((D1[1],3.40),(D2[1]+.03,a1+.95)))
