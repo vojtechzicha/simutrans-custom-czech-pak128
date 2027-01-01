@@ -170,7 +170,7 @@ def litomerice(G):                                                            # 
     def f(p,m,x,z,R,Lf): h=.44+.34*noise(np.floor(m/.42)*.42,0*z,.3,17); p.put(p.flank&(z<h)&(m>1.4)&(z<G.BZ),t((206,180,130))); p.put(p.flank&(z<G.BZ-.02)&(np.abs(m-G.A0+.72)<.16),t((204,152,60)))
     return P(extra=f)
 def comett(G): return P(chin=(216,216,216))
-def dppx(G,roof=WH): return dict(dpp(G),sill=None if getattr(G,"kind","")=="cn" else RD,bonnet=(22,24,28) if G.B<9 else None,roof=t(roof),cant=t(roof),cap=t(roof),rtop=t(roof),pod=t(roof),arch=None,foot=None,extra=None)
+def dppx(G,roof=WH): return dict(dpp(G),**(dict(low=[(.70,RD),(1.21,WT),(9,RD)]) if getattr(G,"kind","") in("irb","cw") else {}),sill=None if getattr(G,"kind","")=="cn" else RD,bonnet=(22,24,28) if G.B<9 else None,roof=t(roof),cant=t(roof),cap=t(roof),rtop=t(roof),pod=t(roof),arch=None,foot=None,extra=None)
 def veolia(G): z=getattr(G,"rub",None) or 1.06; return P((214,28,34),roof=(224,34,38),low=[(z,(160,164,168))],chin=(160,164,168),rbump=(160,164,168))          # red, silver-grey below the belt line
 def arrivacity(G): return P((206,34,42),extra=mark(lambda p,s,u,z,a,G:p.word(s,u,a,a+1.5,.66,.96,W_,size=.10))(G,mid(G),mid(G)+1.5))
 def stenbus(G): return P((66,178,186),low=[(.72,(246,200,20))],sill=(246,200,20))

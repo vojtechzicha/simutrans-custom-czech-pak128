@@ -109,3 +109,15 @@ def sorc(fam,gas,AC):
     f=fam.split("/")[1]; k=next(q for q in ("10_5","9_5","12") if f.endswith(q)); L,a1,D2=dict([("9_5",(9.63,6.79,(4.70,5.60,1))),("10_5",(10.78,7.94,(6.16,7.06,1))),("12",(11.82,8.52,(6.14,7.38,2)))])[k]
     Q=[q for q in (1.45,2.78,4.06,5.31,6.60,7.87,9.15,10.45) if q<L-1.2]+[L-.62]; X=_P(*Q); a,b=D2[:2]; r=[q for q in Q if q<a-.35]+[a]; e=[b]+[q for q in Q if q>b+.35]
     return dict(B=L,AX=(2.34,a1),DR=((.64,1.44,1),D2),R=_P(*r)+_P(*e),L=X,SR=_P(*r)[1:]+_P(*e)[:-1],SL=X[1:-1],hump=None,bz=([.30,.53,1.52],[1.30,1.39,1.715]),slide=(2.33,2.56),rear=L-1.42,band=(-1,.62),AC=((1.95,7.40) if gas else AC[:2])+((.78,.56) if gas else (.80,.15)),gas=gas)
+# ---------------------------------------------------------------- Irisbus Crossway LE 10,8 / 12 / 12,8M: Irisbus's sheet IRIUS110705008 (front overhang 2.673, rear 3.292, wheelbases 6.030 and 6.795 m; the 10,8M with the 4.825 m of Iveco's) and measure/irisbus_le.py. Belt 1.463 m, before the front wheel 1.21
+def irisle(fam,L,n):
+    """n = how many doors the table has. DPP's 12,8M has two double doors ("Libeň, Sokolovská, Crossway 3518", 3517), not the three of its notes"""
+    B_,a1,D2,rf,rb,lp,sr,sl={12.0:(11.995,8.703,(5.84,7.20),(1.42,1.90,3.43,4.97,5.80),(7.24,8.02,9.60,11.13,11.80),(.46,1.94,3.35,4.89,6.46,7.99,9.57,11.15,11.80),(2,6),(2,4,6)),
+      12.8:(12.76,9.468,(6.60,7.92),(1.42,1.89,3.44,4.21,5.74,6.56),(7.96,8.79,10.33,11.86,12.56),(.46,1.92,3.44,4.21,5.74,7.27,8.79,10.33,11.86,12.56),(3,7),(3,5,7)),
+      10.8:(10.79,7.498,(4.55,5.90),(1.42,1.90,3.42,4.51),(5.94,6.80,8.30,9.85,10.59),(.46,1.88,3.43,5.28,6.83,8.36,9.85,10.59),(2,5),(2,4))}[L]
+    if fam.startswith("dpp/"): n=2
+    city=fam.startswith(("dpp/","praha/","mhd-hranice/")); DR=[(.42,1.90,2) if city else (.42,1.34,1),(*D2,2)]; R=_P(*(rf[1:] if city else rf)); k=1 if city else 0
+    if n>2: a,b=(a1+.90,a1+1.82) if L==10.8 else (a1+.92,a1+2.26); DR.append((a,b,1 if L==10.8 else 2)); e=_P(*[q for q in rb if q<a-.35],a-.04)+_P(b+.04,*[q for q in rb if q>b+.35])
+    else: e=_P(*rb)
+    R+=e; Lp=_P(*lp); return dict(B=B_,AX=(2.673,a1),DR=tuple(DR),R=R,L=Lp,SR=tuple(R[i-k] for i in sr if i-k<len(R)) if n<3 else (R[2-k],),SL=tuple(Lp[i] for i in sl),slide=(2.28,2.54),bz=([.30,.83,1.60],[1.21,1.21,1.463]),drv=(.80,1.26,1.62,2.34),
+        grille=(B_-.475,B_-.185,1.05,1.34),vent=(B_-1.42,B_-.355,.46,1.26),AC=(4.79,6.69,.80,.19),pid=((1.90 if city else 1.42,3.55),(D2[1]+.03,a1+.95)))

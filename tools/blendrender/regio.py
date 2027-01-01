@@ -6,7 +6,7 @@ from reg_data import REG_USE
 from reg_hand import REG_HAND
 ALL={**REG_USE,**REG_HAND}
 import regliv
-from bodies import BODIES,VARIANT,sorcn,sorc
+from bodies import BODIES,VARIANT,sorcn,sorc,irisle
 def one(q):
     fc,B,AX,DR,AC,h,gas,hf=q; T=dict(TYPES[fc if fc in TYPES else "cw"]); r0=AX[1]; md=[b for a,b in DR if 2.5<b<r0]; x0=(max(md) if md else r0-2.0)+.12
     if hf: T.update(T.get("high",{})); z1=T.get("hi",1.47); bz=([0,.28,2.25],[1.10,1.14,z1]) if fc in("cw","cw24") else ([0,9],[z1,z1])
@@ -18,6 +18,7 @@ def one(q):
     q_=BODIES.get((fc,B,len(DR),"gas" if gas else "",("pro" if "crossway_pro" in FAM else "high") if hf else ""))                      # measured on photographs
     if fc=="cn": q_=(sorc(FAM,gas,(AC or (0,0))) if hf else sorcn(FAM,len(DR),gas,(*(AC or (0,0)),.95 if gas else .80,.50 if gas else .17))); bare=not AC
     if fc=="cn": z1=1.715 if hf else 1.47
+    if fc=="irb" and not hf: q_=irisle(FAM,B,len(DR))
     if q_:
         q_={**q_,**VARIANT.get(f"{FAM}/{LIV}",{})}
         B,AX=q_["B"],q_["AX"]; DR=tuple(d[:2] for d in q_["DR"]); T["leaves"]={d[0]:d[2] for d in q_["DR"]}; bz=q_["bz"]; T.update(WR=q_["R"],WL=q_["L"],SR=q_["SR"],SL=q_["SL"],slide=q_.get("slide",(2.32,2.57)),hop=0,sash=q_.get("drv"),**(dict(hump=q_["hump"],rear=q_["rear"],band=q_["band"],cnd="full" if FAM=="dpp/sor_bn_12" else "panel",film="all" if "_12_3" in FAM else "roof" if f"{FAM}/{LIV}"=="odis/sor_cn_12/transdev" else None) if fc=="cn" else {}),sash_end=q_["L"][0][1],sash_sill=1.80 if hf else 1.53,drv=None,GR=q_.get("grille"),VL=q_.get("vent"),pro="crossway_pro" in FAM,**(dict(mir=lambda c:ears(c,out=1.42,fwd=.02,z=(2.25,2.78),arm=(.35,1.18,3.02),size=(.12,.20))) if "crossway_pro" in FAM else {}),**({"reds":list(q_["pid"])} if "pid" in q_ else {}),bzR=q_.get("bzR")); AC=q_["AC"][:2]; W_AC,h=q_["AC"][2:]; AC=() if fc=="cn" and bare else AC
