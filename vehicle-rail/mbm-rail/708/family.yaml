@@ -1,6 +1,6 @@
 agency: MBMRail
 type: "708"
-copyright: vojtechzicha      # original art, rendered from a box model
+copyright: vojtechzicha      # original art: a 3D model rendered by tools/blendrender
 # a locomotive carries no passengers: plain cab glass, no lit windows
 windows_lit_when_loaded: false
 
@@ -24,17 +24,9 @@ display:
 # June 2026 timetable leaflet of the Slezský železniční spolek shows a blue /
 # yellow 708 in a stock picture; the dated photo wins.
 #
-# Sheet: rendered in the 2026-09-26 render style (tools/railrender/style.py:
-# dark cab-roof gutter, quieter railings, polish post-process) by
-# tools/railrender/mbm_708.py; regenerate with
-# `python tools/railrender/ops.py mbm-rail/708`. Not the recolour the brief
-# suggested: the pak128.CS CD_708 base (TommPa9) is a flat pure-RGB sketch
-# with a near-centred cab and near-equal hoods; the model has the real long
-# hood / cab / short hood split (photo
-# "Lokomotiva 708.006-2, Svitavská pobřežní dráha 01", Commons, near side
-# view), with the same footprint and front-anchored placement as CD_708 (bboxes
-# match within 1 px in all 8 views). Length 5 (1.89 m/cu, like the natives'
-# 19 m locos at 10).
+# Sprites: a 3D model in the new style (January 2027). Photograph of 708 002 for the body, 9.45 m.
+# `<livery>@2x.png` is the same sheet at double size, shown when zoomed in. Regenerate: `python
+# tools/blendrender/sheet.py mbm-rail/708`.
 
 vehicles:
   - id: "708"

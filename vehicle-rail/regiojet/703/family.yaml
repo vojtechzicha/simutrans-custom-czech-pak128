@@ -1,8 +1,8 @@
 agency: RegioJet
 type: "703"
-copyright: vojtechzicha      # original art, drawn from scratch
+copyright: vojtechzicha      # original art: a 3D model rendered by tools/blendrender
 # no image_offset: the rail default [0, 4] matches the renderer's anchors
-
+#
 # Locomotive: no passengers, so the cab glass is plain and never lights up.
 windows_lit_when_loaded: false
 
@@ -31,13 +31,9 @@ display:
 # beams (photos: Commons "RegioJet 703 602-3", Sächsische IV K, 2024;
 # "703 602 Smichov", Rainerhaufe, 2017).
 #
-# Sprites: drawn from scratch with the pak128.cs-calibrated box renderer,
-# tools/railrender/rj_shunters.py (regenerate: python
-# tools/railrender/rj_shunters.py 703). Length 4 (7.22 m at 26.4 m = 13 cu);
-# hood leading, cab at the rear, headlights at both ends.
-# Rendered in the 2026-09-26 render style (tools/railrender/style.py, applied in
-# tools/railrender/rj_style.py; regenerate with `python tools/railrender/regiojet.py 703`):
-# polished (outlines, face edges, colour).
+# Sprites: a 3D model in the new style (January 2027). Measures off side photographs of 703 602,
+# 7.22 m. `<livery>@2x.png` is the same sheet at double size, shown when zoomed in. Regenerate:
+# `python tools/blendrender/sheet.py regiojet/703`.
 
 vehicles:
   - id: "703"

@@ -11,17 +11,10 @@
 # Livery najbrt2 (all units): sapphire frame, hood roof and cab roof; hood side
 # from the bottom sapphire / white / light blue / thin white / sapphire top
 # edge, the same bands round the cab with a light-blue window zone.
-#
-# Sprites: original art, rendered from a box model in the 2026-09-26 render style
-# (tools/railrender/style.py: dark roof gutters, no 1-px lettering, receding
-# handrails, style.polish),
-# tools/railrender/cd_loco_shunter.py; regenerate with
-# `python tools/railrender/cd_loco_shunter.py 794`. Length 4 like the other
-# two-axle shunters.
 
 agency: CeskeDrahy
 type: "794"
-copyright: vojtechzicha      # original art, drawn from scratch
+copyright: vojtechzicha      # original art: a 3D model rendered by tools/blendrender
 windows_lit_when_loaded: false
 
 display:
@@ -29,6 +22,10 @@ display:
   agency_cs: "ČD"
   family_en: "CZ LOKO"
   family_cs: "CZ LOKO"
+
+# Sprites: a 3D model in the new style (January 2027). Measures off three photographs of 794 010,
+# 7.94 m, wheelbase 3.50 m. `<livery>@2x.png` is the same sheet at double size, shown when zoomed
+# in. Regenerate: `python tools/blendrender/sheet.py ceske-drahy/794`.
 
 vehicles:
   - id: "794"

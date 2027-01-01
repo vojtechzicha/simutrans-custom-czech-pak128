@@ -16,17 +16,10 @@
 #   najbrt1_2       light grey body with a sapphire-over-light-blue trapezoid on
 #                   the long hood, dark sill, light grey roof. No photo of a
 #                   704 in N1.2 was found; the layout follows the 362 / 754.
-#
-# Sprites: original art, rendered from a box model in the 2026-09-26 render style
-# (tools/railrender/style.py: dark roof gutters, no 1-px lettering, receding
-# handrails, style.polish),
-# tools/railrender/cd_loco_shunter.py; regenerate with
-# `python tools/railrender/cd_loco_shunter.py 704`. Length 4 like the native
-# CD_704 and the RegioJet 703.
 
 agency: CeskeDrahy
 type: "704"
-copyright: vojtechzicha      # original art, drawn from scratch
+copyright: vojtechzicha      # original art: a 3D model rendered by tools/blendrender
 windows_lit_when_loaded: false
 
 display:
@@ -34,6 +27,10 @@ display:
   agency_cs: "ČD"
   family_en: "ČKD T 238.0"
   family_cs: "ČKD T 238.0"
+
+# Sprites: a 3D model in the new style (January 2027). Measures off a square side photograph of
+# 704 011, 7.50 m. `<livery>@2x.png` is the same sheet at double size, shown when zoomed in.
+# Regenerate: `python tools/blendrender/sheet.py ceske-drahy/704`.
 
 vehicles:
   - id: "704"

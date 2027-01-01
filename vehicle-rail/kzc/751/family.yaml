@@ -1,6 +1,6 @@
 agency: KZC
 type: "751"
-copyright: vojtechzicha      # original art, rendered from a box model
+copyright: vojtechzicha      # original art: a 3D model rendered by tools/blendrender
 # Locomotive: no passengers, so the cab glass is plain and never lights up.
 windows_lit_when_loaded: false
 
@@ -23,9 +23,10 @@ display:
 # body, a broad yellow band across both noses and along the lower side, red
 # frame band and pilot with black/yellow chevrons, light grey roof.
 #
-# Same body and model as the 749 family (tools/railrender/kzc_t478.py;
-# regenerate with `python tools/railrender/ops.py kzc/751`); rendered at
-# length 8 in the 2026-09-26 render style (tools/railrender/style.py), original art.
+# Sprites: a 3D model in the new style (January 2027). The cab, heights and doors off a square
+# side photograph of T 478.2065, the windows solved on one of T 478.1006, length 16.50 m.
+# `<livery>@2x.png` is the same sheet at double size, shown when zoomed in. Regenerate: `python
+# tools/blendrender/sheet.py kzc/751`.
 
 vehicles:
   - id: "751"

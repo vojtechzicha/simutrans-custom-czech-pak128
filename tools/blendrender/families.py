@@ -123,3 +123,9 @@ FAMILIES["european-sleeper/186"]=dict(script="traxx.py",metres=(18.9,),lamps=V,l
 FAMILIES["pkp-intercity/ep09"]=dict(script="ep09.py",metres=(16.74,),lamps=V,liveries=none("intercity","rodzyn"))
 FAMILIES["pkp-intercity/eu07"]=dict(script="eu07.py",metres=(15.915,),lamps=V,liveries=none("intercity"))
 FAMILIES["die-landerbahn/223"]=dict(script="er20.py",metres=(19.28,),lamps=V,liveries=none("alex"))
+for path,liv in (("ceske-drahy/754",none("najbrt2","najbrt1_2","najbrt1","cervenozluta","modrokremova","zelenobila","modrobilablesk","celocervena","cervenobilablesk","cernobilablesk","zelenobilablesk","cervenobila")),
+                 ("ceske-drahy/750",none("zelenosediva","najbrt1_2")),("ceske-drahy/750_7",none("najbrt2","najbrt1_2"))): FAMILIES[path]=dict(script="brejlovec.py",metres=(16.54,),lamps=V,liveries=liv)
+FAMILIES["kzc/749"]=dict(script="bardotka.py",metres=(16.5,),lamps=V,liveries=none("vinovosediva","cervenosediva","modrobila"))
+FAMILIES["kzc/751"]=dict(script="bardotka.py",metres=(16.5,),lamps=V,liveries=none("cervenozluta"))
+for path,metres,liv in (("ceske-drahy/714",14.24,none("cervenomodra","najbrt2","najbrt1_2","cyklohracek")),("ceske-drahy/743_2",14.22,none("najbrt2")),("ceske-drahy/704",7.5,none("cervenokremova","najbrt2","najbrt1_2")),("ceske-drahy/794",7.94,none("najbrt2")),("ceske-drahy/799",7.24,none("oranzovomodra","najbrt2")),
+                        ("regiojet/703",7.22,none("cervenobila")),("regiojet/730",13.98,none("fialovozluta")),("regiojet/740",13.6,none("bilozelena")),("mbm-rail/708",9.45,none("oranzovomodra"))): FAMILIES[path]=dict(script="hoods.py",metres=(metres,),lamps=V,liveries=liv)

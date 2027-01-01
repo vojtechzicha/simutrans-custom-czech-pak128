@@ -1,8 +1,8 @@
 agency: RegioJet
 type: "730"
-copyright: vojtechzicha      # original art, drawn from scratch
+copyright: vojtechzicha      # original art: a 3D model rendered by tools/blendrender
 # no image_offset: the rail default [0, 4] matches the renderer's anchors
-
+#
 # Locomotive: no passengers, so the cab glass is plain and never lights up.
 windows_lit_when_loaded: false
 
@@ -34,13 +34,9 @@ display:
 # "|| REGIOJET POOL" logo, and a small logo sits on the short hood end
 # (photo: Commons "RJP 730 625-1 Praha-Malešice", Sächsische IV K, 3/2025).
 #
-# Sprites: drawn from scratch with the pak128.cs-calibrated box renderer,
-# tools/railrender/rj_shunters.py (regenerate: python
-# tools/railrender/rj_shunters.py 730). Length 7 (13.98 m at 26.4 m = 13 cu),
-# like the native CD 731; short hood leading, headlights at both ends.
-# Rendered in the 2026-09-26 render style (tools/railrender/style.py, applied in
-# tools/railrender/rj_style.py; regenerate with `python tools/railrender/regiojet.py 730`):
-# polished (outlines, face edges, colour).
+# Sprites: a 3D model in the new style (January 2027). Hoods and cab as measured on a side
+# photograph of 730 625, 13.98 m. `<livery>@2x.png` is the same sheet at double size, shown when
+# zoomed in. Regenerate: `python tools/blendrender/sheet.py regiojet/730`.
 
 vehicles:
   - id: "730"

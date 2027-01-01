@@ -15,15 +15,10 @@
 #   najbrt1_2  light grey cab ends and fronts, light-blue and dark-blue
 #              trapezoids along the hood, dark grey frame and lower front, blue
 #              windscreen frame (750.701-704, 707, 709-711; ≈8)
-#
-# Sprites: TommPa9's pak128.cs Brejlovec with the details redrawn as on the 754
-# (tools/railpaint/cd_brejlovec.py, variant B2) and the rebuilt 750.7 fronts: the
-# goggle pair's centre pillar filled in, so each cab has one wide windscreen in the
-# frame. Regenerate with `python tools/railpaint/cd_brejlovec.py 750_7`. Length 8.
 
 agency: CeskeDrahy
 type: "750.7"
-copyright: TommPa9      # his pak128.cs Brejlovec, repainted
+copyright: vojtechzicha      # original art: a 3D model rendered by tools/blendrender
 windows_lit_when_loaded: false
 
 display:
@@ -31,6 +26,11 @@ display:
   agency_cs: "ČD"
   family_en: '"Brejlovec"'
   family_cs: '"Brejlovec"'
+
+# Sprites: a 3D model in the new style (January 2027). Every length off a square side photograph
+# of 754 019, 16.54 m over the buffers. The rebuilt side has three louvres more, the lamps are LED
+# clusters. `<livery>@2x.png` is the same sheet at double size, shown when zoomed in. Regenerate:
+# `python tools/blendrender/sheet.py ceske-drahy/750_7`.
 
 vehicles:
   - id: "750.7"

@@ -4,10 +4,8 @@
 # now mostly depot and station shunting and reserve: 51 on the books, about 22
 # serviceable in 2026 (atlasvozu.cz 714; research/loco_census.md).
 #
-# Body: low short hood with the black exhaust stack (leading here), raised cab
-# with a rounded roof, long hood; hoods 3.2 m high, cab roof 4.25 m, walkway
-# 1.5 m. Proportions from Commons photos of 714.006, 714.017, 714.204 and
-# 714.217: short hood about 3.3 m, cab 2.4 m, long hood 6.6 m.
+# Proportions from Commons photos of 714.006, 714.017, 714.204 and 714.217: short hood about 3.3
+# m, cab 2.4 m, long hood 6.6 m.
 #
 # Liveries (all three are ČD corporate schemes in regular use; the 714.217
 # "Cyklohráček" advertising wrap is a special and not shipped):
@@ -22,15 +20,10 @@
 #   najbrt1_2     about 7 locos: light grey hood ends, light blue hood and cab
 #                 sides over a sapphire trapezoid rising toward the rear, dark
 #                 blue cab top, grey roof, dark sill (714.222 Liberec, 714.023).
-#
-# Sprites: original art, rendered from a box model in the 2026-09-26 render style
-# (tools/railrender/style.py: dark roof gutters, calm handrails, no 1-px lettering,
-# style.polish post-process) with tools/railrender/cd_loco_hood.py (regenerate:
-# python tools/railrender/cd_loco_hood.py 714). Length 7 like the native CD_714.
 
 agency: CeskeDrahy
 type: "714"
-copyright: vojtechzicha      # original art, drawn from scratch
+copyright: vojtechzicha      # original art: a 3D model rendered by tools/blendrender
 
 # Locomotive: no passengers, so the cab glass is plain and never lights up.
 windows_lit_when_loaded: false
@@ -40,6 +33,10 @@ display:
   agency_cs: "ČD"
   family_en: '"Velká krava"'
   family_cs: '"Velká krava"'
+
+# Sprites: a 3D model in the new style (January 2027). Measures off vagonWEB's side drawing, 14.24
+# m. `<livery>@2x.png` is the same sheet at double size, shown when zoomed in. Regenerate: `python
+# tools/blendrender/sheet.py ceske-drahy/714`.
 
 vehicles:
   - id: "714"
@@ -76,3 +73,8 @@ liveries:
   - color: najbrt1_2
     name_en: "Najbrt 1.2"
     name_cs: "Najbrt 1.2"
+  - color: cyklohracek
+    name_en: "Cyklohráček"
+    name_cs: "Cyklohráček"
+    # 714 217 of the children's train: bands of orange, pink, turquoise and blue with a laughing
+    # face on the hood ends.

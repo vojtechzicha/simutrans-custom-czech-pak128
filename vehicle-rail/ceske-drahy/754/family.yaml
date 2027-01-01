@@ -23,21 +23,10 @@
 #   cervenozluta   red with a broad yellow band at nose level round the loco,
 #                  white windscreen frames, dark grey lamp zone (754.044)
 #   modrokremova   light blue with a cream band, dark blue roof and frame (754.013)
-# Left out: the heritage "brejlovec" repaints (blue-white with the flash,
-# green-white, red with flash, black-white) and the ČSD all-red ones.
-#
-# Sprites: TommPa9's pak128.cs Brejlovec (the T 478 / 75x silhouette all eleven of his
-# Brejlovec liveries share) with the 754's own details redrawn from the photos by
-# tools/railpaint/cd_brejlovec.py: two louvre panels behind cab 1, six portholes, a
-# small louvre before cab 2, the radiator grille raised on the roof, goggle frames
-# wrapping round the cab corners (variant B2, chosen by the user on 2026-10-10).
-# Najbrt 2 and blue-cream by rule, the other liveries from his own sheets in that
-# livery, all in the shared ČD colours. Regenerate with
-# `python tools/railpaint/cd_brejlovec.py 754`. Length 8.
 
 agency: CeskeDrahy
 type: "754"
-copyright: TommPa9      # his pak128.cs Brejlovec, repainted
+copyright: vojtechzicha      # original art: a 3D model rendered by tools/blendrender
 windows_lit_when_loaded: false
 
 display:
@@ -45,6 +34,10 @@ display:
   agency_cs: "ČD"
   family_en: '"Brejlovec"'
   family_cs: '"Brejlovec"'
+
+# Sprites: a 3D model in the new style (January 2027). Every length off a square side photograph
+# of 754 019, 16.54 m over the buffers. `<livery>@2x.png` is the same sheet at double size, shown
+# when zoomed in. Regenerate: `python tools/blendrender/sheet.py ceske-drahy/754`.
 
 vehicles:
   - id: "754"
@@ -87,3 +80,33 @@ liveries:
   - color: modrokremova
     name_en: "blue-cream"
     name_cs: "modro-krémová"
+  - color: zelenobila
+    name_en: "green-white"
+    name_cs: "zeleno-bílá"
+    # The first of the heritage paints, seven locomotives in 2026 (754 031, 042, 076, 080 and
+    # others).
+  - color: modrobilablesk
+    name_en: "blue-white with a flash"
+    name_cs: "modro-bílá s bleskem"
+    # Blue above, white below, a yellow line that ends in a flash at both cabs (754 019, 022,
+    # 057).
+  - color: celocervena
+    name_en: "ČSD all red"
+    name_cs: "ČSD celočervená"
+    # 754 043, 066 and 067 as T 478.4.
+  - color: cervenobilablesk
+    name_en: "red-white with a flash"
+    name_cs: "červeno-bílá s bleskem"
+    # 754 012 and 074.
+  - color: cernobilablesk
+    name_en: "black-silver with a flash"
+    name_cs: "černo-stříbrná s bleskem"
+    # 754 018.
+  - color: zelenobilablesk
+    name_en: "green-white with a flash"
+    name_cs: "zeleno-bílá s bleskem"
+    # 754 023.
+  - color: cervenobila
+    name_en: "red-white"
+    name_cs: "červeno-bílá"
+    # 754 061; drawn as the green-white ones with red above, no photograph seen.
