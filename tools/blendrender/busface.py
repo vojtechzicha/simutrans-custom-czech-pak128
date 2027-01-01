@@ -91,17 +91,17 @@ def sol4_back(p,x,z,u,ay,g,o,G):
     p.put(g&(z<.62),o["rbump"]); p.put(g&(np.abs(z-.62)<.014),(40,42,45)); lt=g&(ay>1.02)&(ay<1.23)&(z>.70)&(z<1.46); p.put(lt,(20,21,23),.3); p.put(lt&(ay>1.12),(150,28,28),.3); light(p,-1,g,np.hypot(ay-1.14,(z-1.12)*.7),.11,red=(214,40,34)); tcorner(p,-1,-1,x,1.12,.95,1.28,.14,near=.45); plate(p,g,ay,z,.80); p.put(g&(np.hypot(ay-1.06,z-2.74)<.045),(190,36,34))
 # ---------------------------------------------------------------- Iveco Crossway since 2013: after "Iveco Crossway LE Line 12M, Arriva autobusy, Všechovice, fotka 1-6", "Iveco Crossway LE LINE 12M 907 DSZO"
 def cw(p,m,z,y,ay,g,o,G):                                                     # every number off the six pictures of 2TF 5303 (measure/crossway_le_line.py)
-    h=G.EDGE-2.88; q=np.clip((z-2.62-h)/.30,0,1); e=.30+.07*np.clip((z-1.25)/1.6,0,1); p.put((m<e+.10)&(z<2.96+h)&(z>1.0),o["nose"]); p.put((m<.46)&(z<level(G,m)),o["nose"]); lo=1.22+.05*(ay/1.28)**4; ws=(m<e)&(z>lo)&(z<2.91+h)&(ay<1.31-.03*np.clip((z-1.25)/1.4,0,1)-.24*q**2.2)
+    zr=z; z=np.interp(z,HIZ,LEZ) if G.HF else z; h=0; q=np.clip((z-2.62-h)/.30,0,1); e=.30+.07*np.clip((z-1.25)/1.6,0,1); p.put((m<e+.10)&(z<2.96+h)&(z>1.0),o["nose"]); p.put((m<.46)&(zr<level(G,m)),o["nose"]); lo=1.22+.05*(ay/1.28)**4; ws=(m<e)&(z>lo)&(z<2.91+h)&(ay<1.31-.03*np.clip((z-1.25)/1.4,0,1)-.24*q**2.2)
     p.put(ws,BLK,.3); p.glass(ws&(z>lo+.05)&(z<2.44+h)&(p.nx>.12),False,(30,36,42)); dots(p,g,y,z,-.93,.90,2.49+h,2.73+h,o["led"],seed=3); p.put((m<1.2)&(z>2.95+h),o["cap"]); p.put(ws&(np.abs(y+.60+(z-1.32)*1.9*np.sign(-1))<.02)&(z<1.52)&(z>1.24),(12,12,13))
-    f=m<.72; o["half"] and p.put(f&(y>0)&(y<.96)&(z<lo),o["half"]); p.put(f&(z<o.get("chinz",.50)),o["chin"]); o["half"] and p.put(f&(y>0)&(y<.96)&(z<.55),o["half"]); stripe(p,f&(np.abs(z-1.02)<.07),y,o)
+    f=m<.46; o["half"] and p.put(f&(y>0)&(y<.90)&(z<lo),o["half"]); p.put(f&(z<o.get("chinz",.50)),o["chin"]); o["half"] and p.put(f&(y>0)&(y<.90)&(z<.55),o["half"]); stripe(p,f&(np.abs(z-1.02)<.07),y,o)
     zb=.545+.19*(ay/.87)**2.2; p.put(g&(ay<.88)&(z>zb)&(z<.715+.02*(ay/.87)**2),(128,133,137),.25); p.put(g&(ay<.325)&(np.abs(z-.66)<.05)&(noise(y,z*0,.08,7)>.34),(212,215,218),.2); zc=.735+.30*np.clip((ay-.86)/.40,0,1); p.seam((m<.5)&(ay>.86)&(np.abs(z-zc)<.014),.72)
-    tri=(m<.34)&(ay>.80)&(ay<1.225)&(z>.70)&(z<.70+.19*(ay-.80)/.42); p.put(tri,(150,155,159),.25); pod=(m<.34)&(ay>.84)&(ay<1.19)&(z>.525)&(z<.685); p.put(pod,(70,74,78),.25); p.put(pod&(ay>.87)&(ay<1.165)&(z>.55)&(z<.665),(188,193,197),.2); light(p,1,pod,np.hypot((ay-1.0)*.8,z-.605),.075); tcorner(p,1,1,m,.61,.84,1.24,.11,near=.45)
+    tri=(m<.34)&(ay>.80)&(ay<1.225)&(z>.70)&(z<.70+.19*(ay-.80)/.42); p.put(tri,(150,155,159),.25); pod=(m<.34)&(ay>.84)&(ay<1.19)&(z>.525)&(z<.685); p.put(pod,(70,74,78),.25); p.put(pod&(ay>.87)&(ay<1.165)&(z>.55)&(z<.665),(188,193,197),.2); light(p,1,pod,np.hypot((ay-1.0)*.8,z-.605),.075); tcorner(p,1,1,m,.70 if G.HF else .61,.84,1.24,.11,near=.45)
     p.put(g&(np.hypot(ay-1.06,z-.44)<.045),(160,165,169)); plate(p,g,ay,z,.43,.265,.06)
-def cw_ears(col):
+def cw_ears(col,up=0):
     """measured: the left mirror hangs at the corner pillar, the right one in front of the screen on an arm from the roof edge"""
     def f(at):
-        box(at(.57),at(.35),1.33,1.50,2.08,2.50,col,.45,.05); box(at(.62),at(.40),1.24,1.42,2.50,2.64,(26,27,29),.5,.03); box(at(-.14),at(-.32),-1.49,-1.27,2.08,2.62,col,.45,.05)
-        rod((at(.55),-1.20,2.55),(at(-.10),-1.34,2.70),.055,(26,27,29)); rod((at(-.10),-1.34,2.70),(at(-.22),-1.38,2.62),.06,(26,27,29))
+        box(at(.57),at(.35),1.33,1.50,2.08+up,2.50+up,col,.45,.05); box(at(.62),at(.40),1.24,1.42,2.50+up,2.64+up,(26,27,29),.5,.03); box(at(-.14),at(-.32),-1.49,-1.27,2.08+up,2.62+up,col,.45,.05)
+        rod((at(.55),-1.20,2.55+up),(at(-.10),-1.34,2.70+up),.055,(26,27,29)); rod((at(-.10),-1.34,2.70+up),(at(-.22),-1.38,2.62+up),.06,(26,27,29))
     return f
 def cw_back(p,x,z,u,ay,g,o,G):
     h=(G.EDGE-2.88)*(z>1.7); Z=z-h; f=x<.27; p.put(f,o["rpanel"]); p.put((x<.27)&(Z>2.93),o["rtop"]); w=np.interp(Z,[2.12,2.17,2.31,2.6,2.85,2.90],[.84,.94,1.03,1.085,1.10,1.06]); win=g&(Z>2.125)&(Z<2.895)&(ay<w); o["half"] and p.put(f&(u<0)&(u>-.96)&(Z<2.05),o["half"]); p.put(win,BLK,.35); p.glass(win&(Z>2.17)&(Z<2.85)&(ay<w-.05),True); dots(p,g,u,Z,.30,.78,2.50,2.74,o["led"],seed=8)
@@ -168,8 +168,10 @@ TYPES["sol4"]=dict(TYPES["uw"],ROOF=3.02,SEC=[(1.20,.30),(1.255,.45),(1.275,.75)
                    BZ=1.20,GT=2.66,W=(1.30,2.54),drv=(.72,1.80,1.04),EDGE=2.90,hop=2.12,bellowcol=(140,144,148),face=sol4,back=sol4_back,end=(.62,1.05),hatch=())
 TYPES["cw"]=dict(TYPES["uw"],ROOF=3.06,SEC=[(1.20,.30),(1.255,.45),(1.275,.75),(1.275,2.74),(1.26,2.88),(1.16,2.99),(.94,3.03)],nose=[(.30,.16),(.40,.03),(.55,0),(.80,.01),(1.22,.035),(1.72,.065),(2.3,.125),(2.75,.18),(2.94,.25),(3.02,.50),(3.07,.95)],bow=(.24,7.,.10),tail=[(.30,.06),(.45,.02),(.70,.0),(2.1,.0),(2.79,.05),(2.95,.11),(3.02,.30),(3.07,.62)],round=(.12,8.,.03),
                  BZ=1.16,GT=2.87,W=(1.27,2.72),drv=(.70,2.0,1.10),EDGE=2.88,hop=2.26,face=cw,back=cw_back,end=(.62,.62),hatch=(7.6,),grille=(2.10,.62,.58,1.20),mir=cw_ears)
-_H=dict(ROOF=3.24,SEC=[(1.20,.30),(1.255,.45),(1.275,.75),(1.275,2.92),(1.26,3.06),(1.16,3.17),(.94,3.21)],GT=3.02,W=(1.75,2.88),EDGE=3.04,hi=1.62,hop=2.44)      # the high-floor Crossway LINE
-TYPES["cw"]["high"]=dict(_H,nose=[(.30,.12),(.50,.04),(.80,0),(1.15,.05),(1.7,.14),(2.5,.30),(2.95,.44),(3.10,.62),(3.25,1.05)],tail=[(.30,.10),(.62,0),(2.1,.02),(2.9,.14),(3.10,.24),(3.25,.52)])
+LEZ,HIZ=[.30,.353,.48,.525,.685,.725,1.25,3.10],[.29,.34,.46,.614,.782,.893,1.43,3.28]      # the same places of the face on the LE and on the high-floor LINE (measure/crossway_line_13.py)
+_up=lambda L:[(float(np.interp(z,LEZ,HIZ)),x) for z,x in L]
+_H=dict(ROOF=3.24,SEC=[(1.20,.30),(1.255,.45),(1.275,.75),(1.275,2.92),(1.26,3.06),(1.16,3.17),(.94,3.21)],GT=3.05,W=(1.88,2.90),EDGE=3.06,hi=1.77,hop=2.44,crease=1.165,door=("plug",.32,2.62))      # the high-floor Crossway LINE
+TYPES["cw"]["high"]=dict(_H,nose=_up(TYPES["cw"]["nose"]),tail=_up(TYPES["cw"]["tail"]),mir=lambda c:cw_ears(c,.18))
 TYPES["cw24"]=dict(TYPES["cw"],nose=[(.30,.12),(.50,.04),(.82,0),(1.20,.05),(1.8,.15),(2.4,.28),(2.82,.38),(2.96,.54),(3.07,1.0)],face=cw24,mir=lambda c:ears(c,out=1.36,fwd=.02,z=(2.42,2.72),arm=(.55,1.16,2.78),size=(.26,.18)))
 TYPES["cw24"]["high"]=dict(_H,nose=[(.30,.12),(.50,.04),(.82,0),(1.20,.05),(1.8,.14),(2.5,.27),(3.0,.38),(3.12,.54),(3.25,1.0)],tail=TYPES["cw"]["high"]["tail"],mir=lambda c:ears(c,out=1.36,fwd=.02,z=(2.58,2.88),arm=(.55,1.16,2.94),size=(.26,.18)))
 TYPES["irb"]=dict(TYPES["cw"],nose=[(.30,.10),(.48,.02),(.72,0),(1.05,.07),(1.7,.19),(2.4,.36),(2.78,.48),(2.95,.66),(3.07,1.05)],tail=[(.30,.06),(.60,0),(2.6,.06),(2.90,.18),(3.07,.44)],face=irb,back=irb_back,mir=lambda c:ears(c,out=1.38,fwd=-.02,z=(1.92,2.40),arm=(.50,1.16,2.58),size=(.16,.24)))

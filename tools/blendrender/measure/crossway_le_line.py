@@ -38,7 +38,7 @@ GUESS=dict(endF=.1,endT=12.1,a0=2.72,a1=8.92,belt0=1.15,belt1=1.4,btop=2.9,skirt
 for n_,(a_,b_,c_) in {'FwbL': (0.12, 1.12, 1.06), 'FwbR': (0.12, -1.12, 1.06), 'FwtL': (0.45, 0.9, 2.9), 'FwtR': (0.45, -0.9, 2.9), 'Fl1': (0.05, 0.78, 0.72), 'Fl2': (0.2, 1.15, 0.72), 'Fl3': (0.2, 1.15, 0.53), 'Fl4': (0.05, 0.78, 0.53), 'Ftri': (0.25, 1.15, 0.9), 'FgL': (0.03, 0.8, 0.78), 'FgR': (0.03, -0.8, 0.78), 'Fi1': (0.0, -0.28, 0.63), 'Fi2': (0.0, 0.28, 0.63), 'Fp1': (0.0, -0.26, 0.5), 'Fp2': (0.0, 0.26, 0.5), 'Fp3': (0.0, 0.26, 0.39), 'Fp4': (0.0, -0.26, 0.39), 'Ffog': (0.1, 1.0, 0.42)}.items(): GUESS.update({n_+'.m':a_,n_+'.y':b_,n_+'.z':c_})
 W=(1920,1440); PH={3:(*W,(6.5,-14.,1.6,6.2,0.,1.6),1560),6:(*W,(-2.,9.,1.6,5.,0.,1.4),1560),4:(*W,(-4.,-5.,1.6,4.,0.,1.5),1560),5:(*W,(-4.5,.8,1.6,2.,0.,1.5),1560),2:(*W,(16.,-6.,1.6,9.,0.,1.5),1560),1:(*W,(17.,6.,1.6,10.5,0.,1.4),1560)}
 PIC="/private/tmp/claude-501/s/041360261984/scratchpad/ph/big/Iveco_Crossway_LE_Line_12M__Arriva_autobusy__Všechovice__fotka_%d_jpg.jpg"; FILES={p:PIC%p for p in PH}
-CUTS,SHIFT=[12.34],.08
-TIE=[("a0",2.72),("a1",8.92),("Fp1.y","Fp2.y",1),("Fp4.y","Fp3.y",1),("Tp1.y","Tp2.y",1)]+mirror(("FwbL","FwbR"),("FwtL","FwtR"),("FgL","FgR"),("TwtL","TwtR"),("TwbL","TwbR"),("TlLt","TlRt"),("TlLb","TlRb"),("TmL","TmR"))
+CUTS,SHIFT=[12.05],0.
+TIE=[("a0",2.725),("a1",8.755),("Fp1.y","Fp2.y",1),("Fp4.y","Fp3.y",1),("Tp1.y","Tp2.y",1)]+mirror(("FwbL","FwbR"),("FwtL","FwtR"),("FgL","FgR"),("TwtL","TwtR"),("TwbL","TwbR"),("TlLt","TlRt"),("TlLb","TlRb"),("TmL","TmR"))
 if __name__=="__main__":
     t=time.time(); R=solve(O,GUESS,PH,tie=TIE,verbose=1); report(O,R[0],R[2],R[3],R[4]); print({k:v.round(2).tolist() for k,v in R[1].items()},"%.1f s"%(time.time()-t))

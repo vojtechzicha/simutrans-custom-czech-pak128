@@ -16,6 +16,12 @@ def windows(G):
         cuts=[a]+[x for j in J if a<j<b for x in (j-.36,j+.36)]+[b]; [out.extend(split(p,q,w,g)) for p,q in zip(cuts[::2],cuts[1::2]) if q-p>.35]
     D=sorted(G.DR); ends=[(a,b) for a,b in zip([G.first]+[d[1]+.10 for d in D],[d[0]-.10 for d in D]+[G.B-G.end[0]]) if b-a>.35]; [run(a,b,R) for a,b in ends]
     dl=sorted(G.DL); s=G.drv[1]+.14; [run(a,b,L) for a,b in zip([s]+[d[1]+.10 for d in dl],[d[0]-.10 for d in dl]+[G.B-G.end[1]]) if b-a>.35]; return R,L
+def prodoor(p,s,m,a,b,z,d0,d1,G):
+    """the coach doors of the Crossway PRO: panels in the colour of the body; the front one glass above the falling belt and a low pane with round corners, the other one glass down to 0.56 m (measure/crossway_line_13.py)"""
+    q=s&(m>a)&(m<b)&(z>d0)&(z<d1)
+    if a<1: p.put(q&(z>level(G,m)),BLK,.35); p.glass(q&(m>a+.07)&(m<b-.08)&(z>level(G,m)+.09)&(z<d1-.08),True); p.put(s&rr(m,z,a+.20,b-.11,.48,1.10,.16),BLK,.35); p.glass(s&rr(m,z,a+.26,b-.17,.54,1.04,.13),True)
+    else: p.put(q&(z>.56),BLK,.35); p.glass(q&(m>a+.08)&(m<b-.08)&(z>.66)&(z<d1-.08),True)
+    p.seam(s&(m>a-.02)&(m<b+.02)&(z>d0)&(z<d1+.02)&~((m>a+.015)&(m<b-.015)&(z<d1-.01)),.35)
 def level(G,m):
     """the lower edge of the windows at m metres from the front: a number, or a line of points (Crossway, SOR)"""
     return np.interp(m,G.bz[0],G.bz[1]) if getattr(G,"bz",None) else G.BZ
@@ -28,6 +34,7 @@ def sides(p,m,x,z,o,G):
     if G.style=="band": a0,b0=(G.band or (-1,99)); p.put(fl&(z>BZ)&(z<GT)&(m>a0)&(m<G.B-b0 if b0<90 else True),BLK,.42)
     o["cantline"] and p.put((ay>1.0)&(z>GT)&(z<GT+.12),o["cantline"]); o["sill"] and p.put(fl&(z>BZ-.11)&(z<BZ+.05),o["sill"])
     rb=getattr(G,"rub",None); rb and p.put(fl&(np.abs(z-rb)<.026)&(rings(G.AX,m,z)>.60),(44,47,51))      # the dark moulding along the side
+    cr=getattr(G,"crease",None); cr and p.seam(fl&(np.abs(z-cr)<.014)&(rings(G.AX,m,z)>.60),.72)        # the joint between the upper and the lower panels
     d0=np.hypot(m-G.A0,z-WD/2); o["arch"] and p.put(fl&(d0<.78)&(z>.5)&(z<BZ),o["arch"]); o["arch_line"] and p.put(fl&(rings(G.AX,m,z)>.66)&(rings(G.AX,m,z)<.80)&(z<BZ),o["arch_line"]); p.seam(fl&(rings(G.AX,m,z)<.645),.35)
     o["extra"] and o["extra"](p,m,x,z,R,Lf)
     z0,z1=G.W; W,V=windows(G); cabs=[(Lf,*G.drv)] if G.drv else []
@@ -49,6 +56,7 @@ def sides(p,m,x,z,o,G):
     for s,D in ((R,G.DR),(Lf,G.DL)):
         for a,b in D:
             n_=getattr(G,"leaves",{}).get(a) or (2 if b-a>.90 else 1)
+            if getattr(G,"pro",False): prodoor(p,s,m,a,b,z,d0,d1,G); continue
             if kind=="plug": plugdoor(p,s,m,a,b,d0,d1,o["door"],rim=.075,bot=.16,n=n_)
             else: leafdoor(p,s,m,a,b,d0,d1,o["door"],n=n_*(2 if kind=="fold" else 1),glass=(.20,None),joint=(24,26,29))
             o["foot"] and p.put(s&(m>a+.02)&(m<b-.02)&(z<d0+.17),o["foot"]); n_==2 and [p.put(s&(np.abs(z-(1.34-.95*(e*(m-c)-.16)))<.030)&(e*(m-c)>.16)&(e*(m-c)<(b-a)/2-.10),o["bar"]) for c,e in ((a,1),(b,-1))]

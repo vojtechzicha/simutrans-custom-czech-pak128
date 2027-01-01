@@ -14,11 +14,25 @@ WT,GY=(214,217,219),(198,202,204)
 S=dict(low=[(.56,(186,28,34)),(9,WT)],roof=WT,cant=None,strip=(186,28,34),cap=(20,21,23),arch=WT,smile=(186,190,193),chin=(186,28,34),lamps=(192,196,199),pod=None,door=(30,32,35),
        rtop=(20,21,23),rframe=(20,21,23),rpanel=WT,rbump=(186,28,34),foot=None,led=AMBER,extra=None,late=None,rim=(164,168,171),face2023=False,sill=None,bar=(214,178,30),mirror=(26,27,29),half=None,arch_line=None,ahead=True,top=None,rails=True,mark=None,cantline=None,grille=(14,15,17))
 RD=(196,26,34); BK=(20,21,23); SI=(186,190,193)
+def belt(G,m,y):
+    """the lower edge of the glazing at m metres from the front; some buses have another one on the door side"""
+    b=np.interp(m,G.bz[0],G.bz[1]) if getattr(G,"bz",None) else G.BZ
+    return np.where(y<0,np.interp(m,*G.bzR),b) if getattr(G,"bzR",None) else b
+def pidsign(p,s,u,z,a,z0,col,k=1.):
+    """the word pid in its round letters, 0.47 m long, z0 = the line they stand on"""
+    u,z=(u-a)/k,(z-z0)/k; ring=lambda c:(np.abs(np.hypot((u-c)/.078,(z-.085)/.085)-1)<.34); p.put(s&(ring(.09)|ring(.38)|((np.abs(u-.018)<.024)&(z>-.075)&(z<.16))|((np.abs(u-.452)<.024)&(z>0)&(z<.25))|((np.abs(u-.235)<.024)&(((z>0)&(z<.165))|((z>.20)&(z<.25))))),col)
 def columns(G,spans,col):
     """the red columns of Prague's buses, up the side and across the roof"""
-    def e(p,m,x,z,R,Lf):
+    def old(p,m,x,z,R,Lf):
         for a,b in spans: p.put((m>a)&(m<b)&(z<G.BZ)&p.flank,col); p.put((m>max(a,2.35))&(m<b)&(z>=(2.72 if G.TALL else 2.64)),col)
-    return e
+    def e(p,m,x,z,R,Lf):                                                      # measured buses: the whole panel up to the glass, on from the edge of the roof, a red "pid" behind each and the white line of words over the windows
+        for a,b in spans:
+            p.put((m>a)&(m<b)&(z<belt(G,m,p.y)+.01)&p.flank,col); p.put((m>a)&(m<b)&(z>=G.EDGE),col)
+            for s_,u in ((R,-m),(Lf,m)):
+                pidsign(p,s_,u,z,-b-.56 if s_ is R else b+.09,1.16,col)
+        for a,b in ((spans[0][1]+.1,spans[0][1]+2.6),(spans[1][1],spans[1][1]+1.5)):
+            for s_,u in ((R,-m),(Lf,m)): p.word(s_&(m>a)&(m<b),u,-99,99,G.EDGE-.16,G.EDGE-.08,(176,178,180),size=.07)
+    return e if getattr(G,"WR",None) else old
 def reds(G):
     """where Prague's red columns stand: behind the first door, over the other axles"""
     if hasattr(G,"reds"): return G.reds
