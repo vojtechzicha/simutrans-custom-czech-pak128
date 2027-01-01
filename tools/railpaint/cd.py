@@ -1,5 +1,7 @@
 #!/usr/bin/env python3
-"""Regenerate every painted ČD rail sheet (the DMUs and EMUs of
+"""OLD STYLE, only for the sheets still made this way; new trains: tools/blendrender (since 2027-01-01).
+
+Regenerate every painted ČD rail sheet (the DMUs and EMUs of
 VZ-CeskeDrahy-rail, and the Eso and Brejlovec locomotives on TommPa9's
 drawings) by running the family painters in this folder.
 

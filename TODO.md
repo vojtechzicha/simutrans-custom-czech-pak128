@@ -1,7 +1,7 @@
 # TODO
 
 Open work only. What ships is listed in [`README.md`](README.md); livery colours
-are in [`liveries.md`](liveries.md). Last checked 2026-10-20.
+are in [`liveries.md`](liveries.md). Last checked 2026-10-20, trains 2027-01-01.
 
 ## Art still borrowed or shared
 
@@ -11,6 +11,16 @@ Kolín NovoCiti), the RegioPanter 440 / 640 / 640.1, 840 / 841, T3G / T3P,
 T3R.PV / T3R.EV. Their
 `family.yaml` comments say so.
 
+
+## Trains still in the old style
+
+Every train will become a 3D model in the style of the ČD 847 (`CLAUDE.md`, "Trains: the new style"); the order is
+the owner's. Later the other vehicles, stations and buildings follow.
+
+- [x] ČD **847** RegioFox, all four liveries (1 January 2027).
+- [ ] All other families in `vehicle-rail/`. Nothing is chosen yet; proposed first: the locomotives 714, 750.7 and 754 with the
+  Bdmteeo 294 / 296 and Bdpee 231 coaches. Those coaches now sit about 3 px too high in the diagonal views and show no bogies there.
+- [ ] 844 RegioShark: the same PESA LINK body as the 847, so most of its model exists.
 
 ## Missing types and liveries
 

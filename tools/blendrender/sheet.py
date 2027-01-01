@@ -7,21 +7,24 @@ pixels and writes <family>/sprites/<livery>.png with soft (half transparent) edg
 shadow, and <livery>@2x.png, the same at double size, which the fork shows when zoomed in. Needs Blender 5 (`blender` on the PATH) and a Metal GPU; a run takes about 15 s. Two runs on
 one machine give the same sheet; another Blender version may not, so commit the sheet.
 
-Scale: 1 px = 1/3.667 m across and up, as CZTR's sprites have at a third of their size. Along the track
-a vehicle is as long as its `length`, so the models are squeezed by F (24.5 m coach = length 12,
-RegioFox section 22.2 m = 11).
+Scale, the same for every train (owner, January 2027: all match the 847): 1 px = 1/3.667 m across and up. Along
+the track a vehicle is squeezed to `length` = metres x 11 / 22.2, rounded (a section of the 847 is 22.2 m and 11
+long, a 24.5 m coach 12, a 26.4 m one 13). kit.length() works it out and the family.yaml must say the same.
 """
 import argparse,os,subprocess,sys,tempfile
 from pathlib import Path
 import numpy as np
+import yaml
+from kit import PPM,length
 from PIL import Image
 
 HERE=Path(__file__).resolve().parent; ROOT=HERE.parent.parent
-# script, car length (m), length (carunits), one row per car; thin = colour of the line along the roof edge
+# One entry per family: the script, metres of each sheet row (over the couplers, for a unit to the middle of the joint), its
+# lamps (head, tail or None) and per livery the colour of the thin line that is kept in full colour (None = no line)
 YELLOW=(236,186,36); RED=(206,34,32)
-FAMILIES={"847":dict(script="cd_847.py",metres=22.2,length=11,rows=2,lamps=("head","tail"),out="vehicle-rail/ceske-drahy/847/sprites",
+FAMILIES={"847":dict(script="cd_847.py",metres=(22.2,22.2),lamps=("head","tail"),out="vehicle-rail/ceske-drahy/847/sprites",
                      liveries=dict(najbrt2=YELLOW,pidsedocervena=YELLOW,plzenskykraj=None,pardubickykraj=RED))}
-PPM=11/3; SS=8*PPM; r2=2**.5
+SS=8*PPM; r2=2**.5
 STEP=[(-4,-2),(0,-2*r2),(4,-2),(4*r2,0),(4,2),(0,2*r2),(-4,2),(-4*r2,0)]      # px per carunit, columns w nw n ne e se s sw
 GROUND=[(59,89.5),(64,81.7),(69,89.5),(60.5,92),(59,89.5),(64,88.7),(69,89.5),(60.5,92)]   # middle of an 8-unit vehicle on the rails
 KEY=(231,255,255); GLASS=(0x4D,0x4D,0x4D); HEAD=(0xFF,0xFF,0x53); TAIL=(0xFF,0x21,0x1D)
@@ -69,18 +72,21 @@ def colour(f):
 
 def build(name,liv,tmp):
     """-> the sheet, the sheet at double size"""
-    f=FAMILIES[name]; F=f["length"]*4/(f["metres"]*PPM/r2); jobs=[]; d=Path(tmp)
+    f=FAMILIES[name]; rows=len(f["metres"]); jobs=[]; d=Path(tmp)
+    said=[int(v["fields"]["length"]) for v in sorted(yaml.safe_load((ROOT/f["out"]).parent.joinpath("family.yaml").read_text(encoding="utf-8"))["vehicles"],key=lambda v:v["row"])]
+    want=[length(m) for m in f["metres"]]
+    if sorted(set(said))!=sorted(set(want)): sys.exit(f"{name}: length in family.yaml is {said}, {f['metres']} m are {want}")
     for kind,env,samples in (("c",{},"32"),("m",{"MASK":"1"},"8")):
         (d/kind).mkdir(parents=True,exist_ok=True)
-        jobs.append(subprocess.Popen(["blender","-b","-P",str(HERE/f["script"]),"--",str(d/kind),f"{F:.5f}","all",str(SS),samples],env={**os.environ,"LIVERY":liv,**env},stdout=subprocess.PIPE,stderr=subprocess.STDOUT,text=True))
+        jobs.append(subprocess.Popen(["blender","-b","-P",str(HERE/f["script"]),"--",str(d/kind),"all",str(SS),samples],env={**os.environ,"LIVERY":liv,**env},stdout=subprocess.PIPE,stderr=subprocess.STDOUT,text=True))
     for j in jobs:
         log=j.communicate()[0]
         if j.returncode or "Traceback" in log: sys.exit(log[-3000:])
-    sheets=[np.zeros((128*k*f["rows"],1024*k,4),np.uint8) for k in (1,2)]
-    for r in range(f["rows"]):
+    sheets=[np.zeros((128*k*rows,1024*k,4),np.uint8) for k in (1,2)]
+    for r in range(rows):
         for c in range(8):
             a=colour(d/"c"/f"c{r+1}_{c}.png"); m=png16(d/"m"/f"c{r+1}_{c}.png"); m[...,:3]*=m[...,3:4]
-            for k,s in zip((1,2),sheets): n=128*k; s[r*n:r*n+n,c*n:c*n+n]=cell(a,m,c,f["length"],f["lamps"][r],f["liveries"][liv],k)
+            for k,s in zip((1,2),sheets): n=128*k; s[r*n:r*n+n,c*n:c*n+n]=cell(a,m,c,want[r],f["lamps"][r],f["liveries"][liv],k)
     for s in sheets: s[s[...,3]==0]=(*KEY,0)
     return [Image.fromarray(s,"RGBA") for s in sheets]
 
@@ -90,7 +96,7 @@ def main():
     if A.check:
         for n,l in todo:
             d=Path(A.check).resolve()/l; d.mkdir(parents=True,exist_ok=True)
-            subprocess.run(["blender","-b","-P",str(HERE/FAMILIES[n]["script"]),"--",str(d),"1"],env={**os.environ,"LIVERY":l,"CHECK":"1"},check=True,stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL)
+            subprocess.run(["blender","-b","-P",str(HERE/FAMILIES[n]["script"]),"--",str(d)],env={**os.environ,"LIVERY":l,"CHECK":"1"},check=True,stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL)
         return
     for n,l in todo:
         with tempfile.TemporaryDirectory() as t:

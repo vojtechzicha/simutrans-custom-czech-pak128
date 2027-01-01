@@ -171,13 +171,14 @@ Every object's `copyright=` line carries the **original upstream credit first**,
 
 ## Sprites / PNG
 
-- One PNG per livery, located at `<family>/sprites/<color>.png`. Pre-composited at the final size — the build copies it verbatim.
+- One PNG per livery, located at `<family>/sprites/<color>.png`. Pre-composited at the final size — the build copies it verbatim. New trains also have `<color>@2x.png`, the same sheet at double size.
+- How a sheet is made depends on the kind: trains only as 3D models ("Trains: the new style"), the others as their sections say.
 - Tile size is 128×128 (pak128). Width is `8 × 128 = 1024 px`; height is `vehicles × 128 px`.
 - **One set of images per vehicle** in the source PNG. The build may derive a second set from it (see "Night-lit windows"); never draw a separate loaded/empty sheet.
 - Rows in the PNG correspond to vehicles in `family.yaml`, in declaration order. The DAT references tiles via `<basename>.<row>.<col>`.
 - Column ordering is the Simutrans 8-direction convention: `0=w, 1=nw, 2=n, 3=ne, 4=e, 5=se, 6=s, 7=sw`.
 - Drop any source columns/rows that are not referenced — upstream files often include a 9th column of stacked extras intended for other pak sizes.
-- Background transparent color is RGB `(231, 255, 255)`; preserve it when compositing or recoloring.
+- Background transparent color is RGB `(231, 255, 255)`; preserve it when compositing or recoloring. In an RGBA sheet it has alpha 0, and half-transparent pixels are kept (32 steps).
 - Some exact RGB values are Simutrans **special colours** (`image_t::rgbtab`): makeobj stores them as player colours, lamps or night-lit windows instead of plain pixels. Avoid them unless intended; notably plain `0x6B6B6B` / `0x9B9B9B` become non-darkening greys (use `0x6B6B6C` etc.). `tools/pak_extract.py` writes extracted specials as their exact rgbtab colour so they round-trip.
 
 ### Night-lit windows
@@ -188,7 +189,48 @@ Convention: a vehicle's windows light up at night **only while passengers are ab
 - Set `windows_lit_when_loaded: true` in `family.yaml` (every family does). The build then copies the sheet as the loaded image (`freightimage`, shown whenever at least one passenger is aboard) and writes a derived `<basename>-unlit.png` for `emptyimage`, where each lit-window special is swapped for a plain colour one step away (`0x4D4D4D` → `0x4D4D4E`, …). The two look identical by day; at night only a loaded vehicle's windows glow.
 - Needs Pillow at build time.
 
-### Rendered rail sprites (`tools/railrender/`)
+### Trains: the new style (`tools/blendrender/`)
+
+**The owner, 1 January 2027: "we'll never do the old style train ever again. We'll make sure all match the 847 scale but take inspiration from CZTR."** Everything in `vehicle-rail/` that is made or changed from now on is a 3D model rendered in Blender, like the RegioFox `vehicle-rail/ceske-drahy/847`, the first one and the pattern. CZTR ("Czech realistic replacement") is the OpenTTD set whose look the owner wants: soft light, muted and slightly dirty paint, real roof equipment and running gear, a light ground shadow.
+
+- **Never use the old methods for a train again**: no box renders (`tools/railrender/`), no zone repaints of pak128.CS drawings (`tools/railpaint/`), no ported drawings. Their sections below only explain the sheets that are still there.
+- **A request for a train means the new style, without asking.** Also a new livery, an art fix or another operator's copy of a train that is still in the old style: model the train and do all liveries of that family, so that no family mixes the two. One body is one script, with the liveries of every operator that runs it.
+- **Other old trains stay until the owner asks for them.** Redoing them all is the plan, the order is theirs.
+- **Only trains so far.** Later every asset will be redone in this style; until the owner says so, trams, buses, trolleybuses, ships, stations, buildings and signs keep the methods described in their sections.
+- CZTR is inspiration, our trains are our own models. Its sets are under CC BY-SA 3.0; converting its sprites (tried on 2027-01-01, it works) would put that licence on our sheets, so only if the owner asks for it.
+
+#### Scale: all match the 847
+
+- Across and up 1 px = 1/3.667 m, for locomotives too (the old ones were drawn 2-3 px taller than coaches; no more).
+- Along the track `length` = metres x 11 / 22.2, rounded (`kit.length`): 7.5 m = 4, 14 m = 7, 16.5 m = 8, 19 m = 9, a 22.2 m section of the 847 = 11, 24.5 m = 12, 26.4 m = 13. Metres over the couplers or buffers, for a section of a unit up to the middle of the joint. `sheet.py` refuses a family.yaml that says otherwise, and the model fills its `length` exactly, so joints close.
+- Keep the model's real size; never fit it to the old sheet, its outline or its `length`. Every vehicle of a train shares one scale and one rail line. (Fitting each car to our old outline made a double-decker and a single-decker uneven.)
+- A train that gets longer may no longer fit a platform: see "Before it ships".
+
+#### Making one
+
+1. **References.** The side drawing on vagonweb.cz for measures (known length over its pixels gives the scale), photographs from Wikimedia Commons: the side, the front, and one from above for the roof. Nothing of them goes into the art. List them in the script.
+2. **The model**, one script in `tools/blendrender/` on `stage.py` (light, camera, materials, `skin` for a body, `prim` for boxes and cylinders, `bogie`, the render loop) and `kit.py` (scale, the paint of each livery, `noise`, `pchip`, `light_roof`; a new livery's colours go there, so that all its trains match). Copy the structure of `cd_847.py`: outline from measured points, paint as a function of x, y, z, livery from `LIVERY`. Don't touch light, camera or scale: they make the trains match. Give it real bogies, underframe and roof equipment; the old coaches have no visible bogies in the diagonal views.
+3. **Check the shape by measuring, not by eye**: `sheet.py FAMILY --check DIR` renders it straight from the side and from the places of the photographs. Lay the outline over the drawing. The first 847 nose was up to 0.9 m too low and only that showed it.
+4. **Sheets**: an entry in `FAMILIES` of `sheet.py`, then `python tools/blendrender/sheet.py [family or family/livery] [--preview DIR]`. It renders the eight directions in colour and as masks and writes `<livery>.png` and `<livery>@2x.png`, about 15 s a livery (several in parallel are fine). Needs Blender 5 and a Metal GPU.
+5. **Set as full pixels, never blended**: passengers' glass in the lit special `4D4D4D` (cab glass stays plain), one lamp pixel a lamp (`FFFF53` in front, `FF211D` at the rear), and any thin line that matters, such as the yellow 1st class stripe, drawn about twice its height (owner: blended in it was "less visible than in photos").
+6. **A white or light grey roof needs `kit.light_roof`**, or domes and steps in it can't be seen (owner, comparing PID and Plzeň with Najbrt). Strengthening light and shadow in the finished picture was tried instead and only bleached the white.
+
+A livery is only new paint on the same model. Lettering is a hint, not text.
+
+#### Before it ships
+
+- Keep the object names, so that saves keep their trains; if one must go, `legacy/pak128cs-road-signs/compat.tab` turns the old name into the new.
+- Look at it in the fork harness (see "Seeing a stop in the game"; `night 5` for the night): several directions, at the zooms 2/1, 3/2, 1/1 and 1/2, by day, by night with and without passengers, coupled to its neighbours.
+- If its `length` changed: load a copy of the owner's newest save with the new pak, let it run and compare `stuck` with the old pak; tell the owner how much longer the trains are.
+- Show the owner old and new side by side with a photograph. Say in which zoom a picture was taken: the sharp one shows only when zoomed in.
+
+#### Sheets at double size (`<livery>@2x.png`)
+
+A sheet exactly twice as wide and high beside a vehicle's normal one: the fork shows it when zoomed in, at normal zoom nothing changes (fork `documentation/fork-features/double-size-pictures.md`). `sheet.py` writes it, `build.py` copies it (and its unlit twin) next to the normal sheet and the fork's makeobj adds it to the images by itself; the yaml needs nothing. An older game or the stock one skips it and shows the normal picture, an older makeobj leaves it out without a word, so build with one from 2027.
+
+### Old style: rendered rail sprites (`tools/railrender/`)
+
+*Only for the sheets that are still there. New trains: "Trains: the new style" above.*
 
 The Leo Express families (`vehicle-rail/leo-express/`) are original art rendered from box models, not painted: `render.py` is an orthographic box raycaster in the pak128 projection, and `railkit.py` calibrates it to native pak128.cs rail art. That calibration covers the front anchor per view (source-sheet pixels before the default rail `image_offset` [0, 4]), body half-width 0.92 carunit, side wall height 10 model px, the ne/sw views drawn 18 % taller, and per-face shading. It fits CD_Bmz241 in all 8 views to within 1 px. Scale is 26.4 m = 13 carunits.
 
@@ -200,13 +242,13 @@ The Arriva (`vehicle-rail/arriva/`) and GW Train Regio (`vehicle-rail/gw-train-r
 
 The ČD loco-hauled coaches (`vehicle-rail/ceske-drahy/coach_*`, `13ev`, `comfortjet`) come from `cdcoach.py` + the driver `cd_coaches.py`, which also writes their `family.yaml` (`python tools/railrender/cd_coaches.py [family …] [--yaml] [--preview DIR]`; review the yaml diff). Same vagonWEB method as `rjcoach.py` (drawings `popisy/img/CD/<name>-a.gif`), 24.5 m cars as length 12, 26.4–26.9 m as 13, in Najbrt 2 (Najbrt 1 = grey roof, no light line; BD = blue lower body; restaurant / sleeper / couchette cars take the dark window band). The yellow 1st-class line covers only the 1st-class part (`first` spans). Look-alike types keep the real details that differ: window rhythm, plug / folding / honecker doors, AC units vs roof vents, pictograms, and on the ex-ÖBB cars the window frame colour (vagonWEB variants `-br` / `-cr` / `-mr` = white / black / blue frames). Driving trailers (sysel, 13Ev) come as `-front` (cab leading) and `-rear` (cab at the tail), each rendered, not `reverse`d. Their cabs are modelled from horizontal slabs along a nose profile (`sysel_nose_m`, `ev_nose_m`), after the vagonWEB drawings and photos: the Sysel's sky-blue cab with the dark-blue hood and lamp, and the 13Ev's long raked nose. The Sysel head is raked further back than on the drawing so it reads at 1×; the user picked that over the measured version (2026-10-11). Double-deckers use `dd()`. The `railjet`, `interjet` and `comfortjet` families are 1:1 ports of the CZR sets (art frozen in `src/czr_cd_jets.png` in the CZR pak's object order, lifted 4 px, the pak-extract offset; coupling lists, cost, capacity, speed and weight as read from the pak, table `CZR` in `cd_coaches.py`). The ComfortJet adds the Afmpz 880 (the CZR railjet cab car) and the BRmpz 882 (the ARbmpz 892 without the yellow line). Lubak91 drew their glass in plain greys, so `czr_glass.py` recolours the side window band inside its black frame to the lit specials (panes `4D4D4D`, light reflections `57656F`; pillars, door glass, windscreens and gangway glass stay plain), and the cars light up when loaded (2026-12-01).
 
-The ČD locomotives (`vehicle-rail/ceske-drahy/`: 111, 113, 151, 162, 163, 193, 210, 242, 362, 371, 380, 384, 704, 714, 743_2, 750, 750_7, 754, 794, 799, 1216) are rendered the same way, one script per body group, each taking `[family …] [--preview DIR]`: `cd_loco_modern.py` (193/384 on `vectron.py`), `cd_loco_classic.py` (the 1216 Taurus; its `Taurus` class also paints the ÖBB 1116/1216 and PKP EU44 through `taurus.py`), `cd_loco_centrecab.py` (111/113/210), `cd_loco_hood.py` (714, 743.2) and `cd_loco_shunter.py` (704/794/799). Three classes keep TommPa9's hand-drawn pak128.cs sheets because the user preferred them to any render: the 151, 242 and 380 (static sheets, extracted and shifted up 4 px to source coordinates, credited per family). Two body groups are TommPa9's drawings repainted instead, the user's pick over every render (2026-10-10): the Eso / Peršing / Bastard (162, 163, 362, 371) from `tools/railpaint/cd_eso.py` and the Brejlovec (754, 750.7, 750) from `tools/railpaint/cd_brejlovec.py` (see "Painted rail sprites"). All paint comes from `cd_loco_livery.py` (colour slugs and names too): Najbrt 2 on a loco is `LOCO_SKY` upper body, a white stripe at headlight level and sapphire below, lighter than the RAL 5015 on the units, as every loco photo shows.
+The ČD locomotives (`vehicle-rail/ceske-drahy/`: 111, 113, 151, 162, 163, 193, 210, 242, 362, 371, 380, 384, 704, 714, 743_2, 750, 750_7, 754, 794, 799, 1216) are rendered the same way, one script per body group, each taking `[family …] [--preview DIR]`: `cd_loco_modern.py` (193/384 on `vectron.py`), `cd_loco_classic.py` (the 1216 Taurus; its `Taurus` class also paints the ÖBB 1116/1216 and PKP EU44 through `taurus.py`), `cd_loco_centrecab.py` (111/113/210), `cd_loco_hood.py` (714, 743.2) and `cd_loco_shunter.py` (704/794/799). Three classes keep TommPa9's hand-drawn pak128.cs sheets because the user preferred them to any render: the 151, 242 and 380 (static sheets, extracted and shifted up 4 px to source coordinates, credited per family). Two body groups are TommPa9's drawings repainted instead, the user's pick over every render (2026-10-10): the Eso / Peršing / Bastard (162, 163, 362, 371) from `tools/railpaint/cd_eso.py` and the Brejlovec (754, 750.7, 750) from `tools/railpaint/cd_brejlovec.py` (see "Old style: painted rail sprites"). All paint comes from `cd_loco_livery.py` (colour slugs and names too): Najbrt 2 on a loco is `LOCO_SKY` upper body, a white stripe at headlight level and sapphire below, lighter than the RAL 5015 on the units, as every loco photo shows.
 
 The Prague metro and the Petřín funicular (`vehicle-rail/dpp/`: 81_71m, m1, lanovka_1985, lanovka_2026 → `VZ-DPPraha-rail.pak`) come from `dpp_metro.py` (`python tools/railrender/dpp_metro.py [family …] [--preview DIR]`). Metro cars (19.2–19.5 m) are length 9, like TommPa9's native Metro_8171M, at coach width (the true 2.71 m section looked skinny next to the natives). Each five-car set is only buildable whole: separate rows for the lead and rear cab cars (length 9, so no `reverse`), and the repeated middle car (4Mt, M1.2) appears twice as `-2` / `-4` on one row. The metro is `electric` like the native one. The funicular cars (length 6) are drawn level, since the engine draws every vehicle level on slopes, and are `battery` vehicles, so the funicular track needs no catenary.
 
-#### Render style (agreed 2026-09-26)
+#### Old render style (agreed 2026-09-26, replaced on 2027-01-01)
 
-Box renders lost against the hand-drawn pak128.cs art, and the ČD 362 "Eso" render read as a rounded "Laminatka". The user picked the agreed style over four rounds of variants. `tools/railrender/style.py` holds its rules and constants, and `tools/railrender/src/style_ref_362.png` is the approved 362. Every new rendered family follows it:
+Box renders lost against the hand-drawn pak128.cs art, and the ČD 362 "Eso" render read as a rounded "Laminatka". The user picked the agreed style over four rounds of variants. `tools/railrender/style.py` holds its rules and constants, and `tools/railrender/src/style_ref_362.png` is the approved 362. No new train follows it any more; the sheets made with it did:
 
 - **Shape before paint.** Take the class's signature shape from photos. A boxy loco gets sharp corners, a vertical front and a flat roof with a hard edge; chamfers, stepped roofs and leaning fronts are only for rounded bodies.
 - **Roof edge.** A dark gutter where roof meets body, never a light rim.
@@ -215,9 +257,9 @@ Box renders lost against the hand-drawn pak128.cs art, and the ČD 362 "Eso" ren
 - **Pantographs.** Light arms with a dark 2-px head bar.
 - **Post-process.** Run `style.polish(img, **style.POLISH)` on every rendered sheet.
 
-Before a rendered family ships, publish a comparison page for the user to pick from. Show photos, the native or hand-drawn reference, and 2–4 variants at 1× and 3× on grass. Existing sheets were drawn before this style and stay as they are unless the user asks.
+At that time, before a rendered family shipped: publish a comparison page for the user to pick from. Show photos, the native or hand-drawn reference, and 2–4 variants at 1× and 3× on grass. Existing sheets were drawn before this style and stay as they are unless the user asks.
 
-Where TommPa9 drew the class himself, repaint his drawing rather than render the class. On 2026-10-10 the user replaced the ČD Eso and Brejlovec renders with repaints of his sheets ("this is what I expected"); see `handpaint.py` under "Painted rail sprites".
+The rule then was: where TommPa9 drew the class himself, repaint his drawing rather than render the class. It no longer holds, the next Eso or Brejlovec is a 3D model. On 2026-10-10 the user replaced the ČD Eso and Brejlovec renders with repaints of his sheets ("this is what I expected"); see `handpaint.py` under "Old style: painted rail sprites".
 
 The small and foreign operator families (KŽC, AŽD, Die Länderbahn, DB Regio, ÖBB, ZSSK, MÁV, PKP Intercity, Koleje Dolnośląskie / Śląskie, European Sleeper, …) have one model script each; `ops.py` lists them and regenerates the ones without a main of their own. `coachkit.py` is the shared builder for loco-hauled coaches: length, windows and doors in metres off the vagonWEB side drawings (both sides), bogies, roof type, and the livery as a colour table with horizontal bands, 1-px lines and marks; `ops_coaches.py`, `es_coaches.py`, `zssk_coaches.py` and `mav_pkp_coaches.py` drive it. To give an existing model another operator's livery, write a wrapper (`ops_desiro.py`, `ops_vectron.py`, `ops_regiosprinter.py`, `arriva_lint.py`) instead of editing the shared model, so the other families' sheets stay byte-identical.
 
@@ -225,21 +267,9 @@ The ÖBB railjet (`vehicle-rail/obb/railjet`) is the CZR set (Lubak91) ported 1:
 
 Articulated units are modelled on one u axis and each car's tile keeps only its own pixels. Lettering must read left to right as seen: on the +v side screen-left is the vehicle's rear, on the -v side its front. Locomotives are drawn about 2–3 px taller than coaches, like the natives (ČD 363, 380, ÖBB 1216).
 
-### 3D models from Blender (`tools/blendrender/`)
+### Old style: painted rail sprites (`tools/railpaint/`)
 
-Since 2027-01-01, in the soft, photo-like style of CZTR ("Czech realistic replacement", the OpenTTD set the owner likes). The RegioFox `847` is the first: a trial beside the drawn one, then its replacement in all four liveries ("this is exactly what I want"). Whether other trains follow is the owner's decision.
-
-- A vehicle is one Blender script (`cd_847.py`: body from measured outlines, paint as a function of x, y, z and of the environment variable LIVERY) on the shared `kit.py`. `python tools/blendrender/sheet.py [family or family/livery] [--preview DIR]` renders the eight directions twice, in colour and as masks (passengers' glass, the thin line along the roof edge, lamps), and averages them down to `<livery>.png` and `<livery>@2x.png`. About 15 s a livery; needs Blender 5 and a Metal GPU.
-- **Check the shape against measurements**: `--check DIR` renders the model straight from the side and from the places of three photographs. The first nose was up to 0.9 m too low, which only the outline of the scale drawing showed.
-- **A light roof needs `kit.light_roof`**: on white paint the cab dome can't be seen otherwise (owner, comparing PID and Plzeň with Najbrt). Strengthening light and shadow in the finished picture was tried instead and only bleached the white.
-- Scale: 3.667 px/m across and up; along the track 24.5 m is length 12, so a 22.2 m RegioFox section is 11 (the drawn 847 had 9). The owner: keep the model's real size, don't fit it to the old art.
-- Edges and the ground shadow are half transparent (RGBA sheet, makeobj keeps 32 steps). Lit glass, lamps and thin lines (yellow 1st class, the red one of Pardubický kraj) are set as full pixels after the averaging; blended in they were lost.
-
-#### Sheets at double size (`<livery>@2x.png`)
-
-A sheet exactly twice as wide and high beside a vehicle's normal one: the fork shows it when zoomed in, at normal zoom nothing changes (fork `documentation/fork-features/double-size-pictures.md`). `build.py` copies it (and its unlit twin) next to the normal sheet and the fork's makeobj adds it to the images by itself; the yaml needs nothing. An older game or the stock one skips it and shows the normal picture, an older makeobj leaves it out without a word, so build with one from 2027.
-
-### Painted rail sprites (`tools/railpaint/`)
+*Only for the sheets that are still there. New trains: "Trains: the new style" above.*
 
 Every ČD diesel and electric unit family (`vehicle-rail/ceske-drahy/`) is painted, not rendered: its sheets are zone-map repaints of upstream pak128.CS / pak128_czr drawings (TommPa9, Sim and others), so they keep the native pak128.cs look and shading. `body.py` builds a per-pixel zone map of one sprite row from row rules in the pure views (ne/sw sides, nw/se ends), and `warp.py` carries it into the diagonal views (each is a sheared copy of a pure view). Every pixel gets a zone, a row offset k and a position u along the car. `paint.py` then recolours zone by zone, multiplying by each pixel's shade factor so the original lighting survives. `palette.py` holds the shared colours: Najbrt, PID, ČD red-cream, IDPK, the battery-unit scheme and JMK.
 

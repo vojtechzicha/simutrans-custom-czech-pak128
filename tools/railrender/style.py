@@ -1,4 +1,6 @@
-"""Render style for rendered locomotives, agreed with the user on 2026-09-26.
+"""OLD STYLE, for the sheets that still use it; new trains: tools/blendrender (since 2027-01-01).
+
+Render style for rendered locomotives, agreed with the user on 2026-09-26.
 
 The box renders lost against the hand-drawn pak128.cs art (TommPa9, Lubak91): a
 ČD 362 "Eso" read as a rounded "Laminatka". Four rounds of variants, picked

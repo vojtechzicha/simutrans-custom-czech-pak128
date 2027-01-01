@@ -1,5 +1,7 @@
 #!/usr/bin/env python3
-"""Regenerate the rendered sheets of the small / foreign operator families that
+"""OLD STYLE, only for the sheets still made this way; new trains: tools/blendrender (since 2027-01-01).
+
+Regenerate the rendered sheets of the small / foreign operator families that
 have no generator of their own.
 
     python tools/railrender/ops.py                 # all of them

@@ -4,6 +4,8 @@ Background color and zone-by-zone RAL/RGB/hex values for the liveries shipped by
 
 Simutrans pak128 transparent background is `RGB(231, 255, 255)` (see CLAUDE.md) — keep it distinct from any body grey.
 
+These are the colours of the paint. A 3D model (new trains, `tools/blendrender/`) takes darker ones, because its light brightens them: compare the result with photographs, not the numbers. Najbrt 2, PID, Plzeňský and Pardubický kraj as used on the 847 are in `tools/blendrender/kit.py`; take them from there and add new liveries there, so that the trains match.
+
 ---
 
 ## Najbrt 2 (`najbrt2`) — 2011+ corporate

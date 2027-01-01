@@ -1,25 +1,17 @@
-# ČD 847 RegioFox (PESA LINK), a 3D model of our own. Run through sheet.py, which calls
-#   blender -b -P cd_847.py -- OUTDIR F [cols|all] [px per m] [samples]
-# F = scale along the track (the game's vehicles are shorter than they are wide and high).
-# Metres; a car has x=0 at the joint, the nose at +x and z=0 on the rail top; car 2 is car 1 turned round.
+# ČD 847 RegioFox (PESA LINK II), the first model in the new style and the pattern for the next. See stage.py and sheet.py.
+# A section has x=0 at the joint, the nose at +x; the rear section is the front one turned round.
 # LIVERY = najbrt2, pidsedocervena, plzenskykraj or pardubickykraj.
-# MASK=1 renders the masks instead: red = passengers' glass, green = the thin line along the roof edge, blue = lamps.
-# CHECK=1 renders car 1 straight from the side (side.png) and from the places of three photographs on
-# Wikimedia Commons (Rakovník, RegioFox PID (02) / CZ 847 010 Nučice-1 / ČD class 847 on approach).
-# Measured on the side drawing of vagonweb.cz (423 px = 44.465 m); the drawing itself is not used.
-import bpy,sys,os,math,numpy as np
+# Measured on the side drawing of vagonweb.cz (423 px = 44.465 m; the drawing itself is not used) and on photographs on
+# Wikimedia Commons: Rakovník, RegioFox PID (02) / CZ 847 010 Nučice-1 / ČD class 847 on approach (p12, p4, p15 of CHECK).
+import sys,os,numpy as np
 sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
-from kit import lin,noise,pchip,light_roof
-MASK="MASK" in os.environ; LIV=os.environ.get("LIVERY","najbrt2")
-A=sys.argv[sys.argv.index("--")+1:]; OUT=A[0]; F=float(A[1]); COLS=[int(c) for c in A[2].split(",")] if len(A)>2 and A[2]!="all" else list(range(8))
-SS=float(A[3]) if len(A)>3 else 88/3; SAMPLES=int(A[4]) if len(A)>4 else 48; RES=int(28*SS/2)*2
-bpy.ops.wm.read_factory_settings(use_empty=True); sc=bpy.context.scene
-NAVY=(14,44,112); SKY=(36,112,186); WHITE=(204,208,213); GLASS=(24,29,36); BLACK=(17,18,21); YEL=(226,178,40); DARK=(70,64,58); SILV=(150,152,152); TBLUE=(18,34,80)
-RED=(214,40,38); PIDBLACK=(25,26,29); SKIRT=(62,63,66)
-C=dict(najbrt2=dict(roof=NAVY,hood=NAVY,body=SKY,low=WHITE,skirt=NAVY,door=TBLUE,panel=(44,140,212)),
-       pardubickykraj=dict(roof=NAVY,hood=NAVY,body=WHITE,low=WHITE,skirt=NAVY,door=(226,184,24),panel=(44,140,212)),
-       plzenskykraj=dict(roof=(214,217,220),hood=(214,217,220),body=(22,80,172),low=(22,80,172),skirt=SKIRT,door=(238,180,28),panel=(22,80,172)),
-       pidsedocervena=dict(roof=(198,201,199),hood=(206,209,207),body=(206,209,207),low=(206,209,207),skirt=(206,209,207),door=PIDBLACK,panel=(206,209,207)))[LIV]
+from kit import *
+from stage import *
+
+C=dict(najbrt2=dict(roof=NAVY,hood=NAVY,body=SKY,low=WHITE,skirt=NAVY,door=TBLUE,panel=PANEL),
+       pardubickykraj=dict(roof=NAVY,hood=NAVY,body=WHITE,low=WHITE,skirt=NAVY,door=PK_DOOR,panel=PANEL),
+       plzenskykraj=dict(roof=PL_WHITE,hood=PL_WHITE,body=PL_BLUE,low=PL_BLUE,skirt=SKIRT,door=PL_DOOR,panel=PL_BLUE),
+       pidsedocervena=dict(roof=PID_ROOF,hood=PID_GREY,body=PID_GREY,low=PID_GREY,skirt=PID_GREY,door=PIDBLACK,panel=PID_GREY))[LIV]
 # outline measured on the scale side drawing: the cab dome rises above the roof
 PX=[0,16.6,17.0,17.4,17.85,18.35,18.86,19.39,19.71,20.03,20.44,20.86,21.08,21.29,21.45,21.58,21.66]; PZ=[3.74,3.74,3.80,3.97,4.14,4.20,4.17,3.98,3.78,3.55,3.16,2.70,2.30,1.86,1.50,1.25,.95]
 ztop=lambda x: pchip(PX,PZ,x)
@@ -114,18 +106,6 @@ def paint(x,y,z,ny,car):
     if LIV in("plzenskykraj","pidsedocervena"): light_roof(c,x,z,edge=3.28,dome=17.75,hollow=16.75)
     mud=(np.clip((.85-z)/.6,0,1)*.28*(.4+fine))[...,None]; c=c*(1-mud)+lin((84,74,64))*mud
     return (k3 if MASK else c),np.clip(r+.25*roof+.1*fine,0.03,1)
-mat=bpy.data.materials.new("m"); mat.use_nodes=True; nt=mat.node_tree; bs=next(n for n in nt.nodes if n.type=="BSDF_PRINCIPLED")
-a=nt.nodes.new("ShaderNodeAttribute"); a.attribute_name="Col"; nt.links.new(a.outputs["Color"],bs.inputs["Base Color"])
-if MASK:
-    em=nt.nodes.new("ShaderNodeEmission"); nt.links.new(a.outputs["Color"],em.inputs["Color"]); nt.links.new(em.outputs[0],next(n for n in nt.nodes if n.type=="OUTPUT_MATERIAL").inputs["Surface"])
-b=nt.nodes.new("ShaderNodeAttribute"); b.attribute_name="Ro"; nt.links.new(b.outputs["Fac"],bs.inputs["Roughness"]); bs.inputs["Specular IOR Level"].default_value=.35
-root=bpy.data.objects.new("root",None); sc.collection.objects.link(root)
-def mesh(name,V,Q,C,R,smooth=True):
-    me=bpy.data.meshes.new(name); me.from_pydata(V.tolist(),[],Q.tolist()); me.update()
-    at=me.attributes.new("Col","FLOAT_COLOR","POINT"); at.data.foreach_set("color",np.c_[C,np.ones(len(C))].astype(np.float32).ravel())
-    at=me.attributes.new("Ro","FLOAT","POINT"); at.data.foreach_set("value",np.asarray(R,np.float32))
-    me.polygons.foreach_set("use_smooth",[smooth]*len(me.polygons)); me.materials.append(mat)
-    o=bpy.data.objects.new(name,me); sc.collection.objects.link(o); o.parent=root; return o
 def body(car):
     x=np.r_[np.arange(.27,20.4,.028),np.arange(20.4,21.5,.014),21.66-.16*np.linspace(1,0,26)**2]; zt=ztop(x); zb=zbot(x); w=halfw(x)
     nose=np.clip((x-17.5)/2,0,1); hc=np.minimum(.72+.5*nose,(zt-zb)*.8); zs=zt-hc; p=2/(2.7-.3*nose)
@@ -133,21 +113,14 @@ def body(car):
     zA=zb[:,None]+(zs-zb)[:,None]*t; tum=1-.035*np.clip((zA-1.3)/1.9,0,1)**2-.03*np.clip((.9-zA)/.6,0,1)**2; yA=w[:,None]*tum
     w2=yA[:,-1:]; yB=w2*np.cos(th)**p[:,None]; zB=zs[:,None]+hc[:,None]*np.sin(th)**p[:,None]
     yh=np.c_[yA,yB[:,1:]]; zh=np.c_[zA,zB[:,1:]]; Y=np.c_[-yh,yh[:,-2::-1]]; Z=np.c_[zh,zh[:,-2::-1]]; X=np.repeat(x[:,None],Y.shape[1],1)
-    C,R=paint(X,Y,Z,None,car); nx,nv=X.shape; i=np.arange(nx*nv).reshape(nx,nv); Q=np.stack([i[:-1,:-1],i[1:,:-1],i[1:,1:],i[:-1,1:]],-1).reshape(-1,4)
-    return mesh("body",np.c_[X.ravel(),Y.ravel(),Z.ravel()],Q,C.reshape(-1,3),R.ravel())
-def prim(kind,c,s,col,ro=.6,axis=None,bev=0):
-    if kind=="box": bpy.ops.mesh.primitive_cube_add(size=1,location=c)
-    else: bpy.ops.mesh.primitive_cylinder_add(radius=.5,depth=1,vertices=28,location=c,rotation={None:(0,0,0),"x":(0,math.pi/2,0),"y":(math.pi/2,0,0)}[axis])
-    o=bpy.context.object; o.scale=s if axis is None else ((s[2],s[1],s[0]) if axis=="x" else s); bpy.ops.object.transform_apply(location=True,rotation=True,scale=True)
-    if bev: m=o.modifiers.new("b","BEVEL"); m.width=bev; m.segments=2; bpy.ops.object.modifier_apply(modifier="b")
-    me=o.data; n=len(me.vertices); P=np.zeros(n*3); me.vertices.foreach_get("co",P); P=P.reshape(-1,3); g=.8+.4*noise(P[:,0]+P[:,2],P[:,1],.3,21)
-    at=me.attributes.new("Col","FLOAT_COLOR","POINT"); at.data.foreach_set("color",np.c_[lin(equipment(col))*g[:,None]*(not MASK),np.ones(n)].astype(np.float32).ravel())
-    at=me.attributes.new("Ro","FLOAT","POINT"); at.data.foreach_set("value",np.full(n,ro,np.float32)); me.materials.clear(); me.materials.append(mat); o.parent=root; return o
+    C,R=paint(X,Y,Z,None,car)
+    return skin("body",X,Y,Z,C,R)
 RB=(28,50,104); RD=(22,36,74)
 def equipment(c):
     """the roof equipment is drawn in the navy of Najbrt; the grey and aluminium ones of the others"""
     if LIV not in("pidsedocervena","plzenskykraj") or c[2]<c[0]+12: return c
     g=sum(c)/3; return (min(190,g*(2.7 if g>40 else 1.5)),)*3 if LIV=="plzenskykraj" else (g*.9+8,)*3
+recolour[0]=equipment
 def details(car):
     prim("box",(.13,0,2.2),(.30,2.56,2.7),(52,54,57),.9)
     for k in range(3): prim("box",(.05+.09*k,0,2.22),(.035,2.68,2.84),(70,72,75),.9)
@@ -164,46 +137,12 @@ def details(car):
     prim("box",(4.3,.3,3.82),(.5,.5,.16),RB,.5,bev=.03); prim("box",(7.3,-.3,3.80),(.7,.6,.12),RB,.5,bev=.03)
     for X in np.arange(1.2,11,1.4): prim("box",(X,0,3.745),(.03,1.9,.006),(24,38,92),.6)
     # running gear
-    def bogie(X,wb,half=False):
-        for s in (-1,1):
-            for d in ((wb/2,) if half else (-wb/2,wb/2)):
-                prim("cyl",(X+d,s*.76,.425),(.85,.85,.13),(104,97,90),.5,axis="y"); prim("cyl",(X+d,s*.98,.43),(.34,.34,.26),(92,86,80),.6,axis="y")
-            prim("box",(X+(wb/4+.12 if half else 0),s*1.03,.56),(wb/2+.25 if half else wb+.5,.16,.20),DARK,.8,bev=.04); prim("box",(X+(.18 if half else 0),s*1.06,.70),(.35 if half else .7,.2,.30),(54,50,46),.8,bev=.04)
-            for d in ((.45,) if half else (-.45,.45)): prim("cyl",(X+d,s*1.06,.78),(.22,.22,.34),(78,74,68),.6)
-            prim("box",(X+(.13 if half else 0),s*1.1,.30),(.25 if half else .5,.1,.16),(40,37,34),.8)
-        prim("box",(X+(wb/4 if half else 0),0,.55),(wb/2 if half else wb,1.7,.3),(24,22,21),.9)
     bogie(0,2.9,True); bogie(15.3,2.4)
     prim("box",(11.0,0,.9),(21,2.3,.5),(20,20,21),.9); prim("box",(7.5,0,.42),(10.4,2.4,.26),(28,28,30),.9)
     prim("box",(18.6,0,.42),(.9,1.5,.25),(36,34,32),.8)
     # coupler
     prim("box",(21.75,0,.95),(.5,.22,.2),(70,70,70),.5); prim("box",(22.02,0,.95),(.26,.40,.38),(120,120,118),.4,bev=.05); prim("cyl",(22.17,.08,.95),(.2,.2,.06),(40,40,40),.5,axis="x"); prim("box",(21.95,0,1.17),(.3,.34,.07),(214,178,60),.5)
-def clear():
-    for o in list(root.children): bpy.data.objects.remove(o,do_unlink=True)
-# ---- ground (shadow only), light, camera
-if not MASK: bpy.ops.mesh.primitive_plane_add(size=200,location=(0,0,-.12)); bpy.context.object.is_shadow_catcher=True
-def sun(travel,e,ang,shadow=True,col=(1,1,1)):
-    from mathutils import Vector
-    l=bpy.data.lights.new("s","SUN"); l.energy=e; l.angle=ang; l.color=col; l.use_shadow=shadow; o=bpy.data.objects.new("s",l); o.rotation_euler=Vector(travel).to_track_quat("-Z","Y").to_euler(); sc.collection.objects.link(o)
-sun((-3.3,-.7,-4),2.5,.05,True,(1,.97,.91)); sun((-.75,1.5,-.55),1.15,.6,False,(.93,.96,1))
-w=bpy.data.worlds.new("w"); sc.world=w; w.use_nodes=True; w.node_tree.nodes["Background"].inputs[0].default_value=(.84,.90,1,1); w.node_tree.nodes["Background"].inputs[1].default_value=.52
-cam=bpy.data.cameras.new("c"); cam.type="ORTHO"; cam.ortho_scale=RES/SS; co=bpy.data.objects.new("c",cam); co.location=(0,-100*math.cos(math.radians(30)),50); co.rotation_euler=(math.radians(60),0,0); cam.clip_end=400; sc.collection.objects.link(co); sc.camera=co
-sc.render.engine="CYCLES"; p=bpy.context.preferences.addons["cycles"].preferences; p.compute_device_type="METAL"; p.get_devices()
-for d in p.devices: d.use=d.type=="METAL"
-sc.cycles.device="GPU"; sc.cycles.samples=SAMPLES; sc.cycles.use_denoising=False; sc.cycles.max_bounces=3
-sc.render.resolution_x=sc.render.resolution_y=RES; sc.render.film_transparent=True; sc.view_settings.view_transform="Raw" if MASK else "Standard"
-sc.render.image_settings.file_format="PNG"; sc.render.image_settings.color_mode="RGBA"; sc.render.image_settings.color_depth="16"
-if "CHECK" in os.environ:
-    clear(); body(1); details(1); root.scale=(1,1,1); from mathutils import Vector
-    sc.render.resolution_x,sc.render.resolution_y=1400,700
-    co.location=(18.5,-60,2.1); co.rotation_euler=(math.radians(90),0,0); cam.ortho_scale=9; sc.render.filepath=OUT+"/side.png"; bpy.ops.render.render(write_still=True)
-    cam.type="PERSP"; cam.lens=50
-    for nm,loc,tgt,lens in (("p12",(28.5,-9.5,1.7),(18.6,0,2.1),44),("p4",(27,-11.5,2.9),(19.0,0,2.3),52),("p15",(52,31,19),(14,0,2.0),92)):
-        co.location=loc; co.rotation_euler=(Vector(tgt)-Vector(loc)).to_track_quat("-Z","Y").to_euler(); cam.lens=lens; sc.render.filepath=f"{OUT}/{nm}.png"; bpy.ops.render.render(write_still=True)
-    sys.exit()
-STEP=[(-4,-2),(0,-2.828),(4,-2),(5.657,0),(4,2),(0,2.828),(-4,2),(-5.657,0)]
-for car in (1,2):
-    clear(); body(car); details(car)
-    for c in COLS:
-        dx,dy=STEP[c]; an=math.atan2(-2*dy,dx)+(math.pi if car==2 else 0)
-        root.rotation_euler=(0,0,an); root.scale=(F,1,1); L=22.2; root.location=(-math.cos(an)*F*L/2,-math.sin(an)*F*L/2,0)   # the car's middle at the picture's middle
-        sc.render.filepath=f"{OUT}/c{car}_{c}.png"; bpy.ops.render.render(write_still=True)
+
+section=lambda car: lambda: (body(car),details(car))
+run([(section(1),22.2,False),(section(2),22.2,True)],
+    check=dict(side=(18.5,2.1,9),photos=[("p12",(28.5,-9.5,1.7),(18.6,0,2.1),44),("p4",(27,-11.5,2.9),(19.0,0,2.3),52),("p15",(52,31,19),(14,0,2.0),92)]))

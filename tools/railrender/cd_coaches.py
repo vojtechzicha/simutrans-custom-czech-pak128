@@ -1,5 +1,7 @@
 #!/usr/bin/env python3
-"""ČD loco-hauled coaches: sprite sheets and family.yaml of every coach family.
+"""OLD STYLE, only for the sheets still made this way; new trains: tools/blendrender (since 2027-01-01).
+
+ČD loco-hauled coaches: sprite sheets and family.yaml of every coach family.
 
     python tools/railrender/cd_coaches.py                  # all families
     python tools/railrender/cd_coaches.py coach_obb        # only these family dirs

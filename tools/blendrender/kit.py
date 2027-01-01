@@ -1,6 +1,22 @@
 """What the Blender models share. Plain numpy, no bpy."""
 import numpy as np
 
+# ---- the scale of every train (owner, January 2027: all match the 847)
+PPM=11/3                                  # pixels at normal zoom for a metre across and up
+def length(metres):
+    """`length` of a vehicle in the yaml: a section of the 847 is 22.2 m and 11 long, a 24.5 m coach 12, a 26.4 m one 13"""
+    return round(metres*11/22.2)
+def squeeze(metres):
+    """how much shorter than wide and high it is drawn, so that it fills exactly its `length`"""
+    return round(length(metres)*4*2**.5/(metres*PPM),5)
+
+# ---- paint, shared so that all trains of a livery match. Darker than the RAL values: the light brightens it.
+NAVY=(14,44,112); SKY=(36,112,186); WHITE=(204,208,213); TBLUE=(18,34,80); PANEL=(44,140,212)   # Najbrt 2: roof and stripe, window band, lower body, doors, front panel
+RED=(214,40,38); PK_DOOR=(226,184,24)                                                              # Pardubicky kraj: NAVY and WHITE with these
+PL_BLUE=(22,80,172); PL_WHITE=(214,217,220); PL_DOOR=(238,180,28); SKIRT=(62,63,66)                # Plzensky kraj
+PID_GREY=(206,209,207); PID_ROOF=(198,201,199); PIDBLACK=(25,26,29)                                # PID since 2021, with RED
+GLASS=(24,29,36); BLACK=(17,18,21); YEL=(226,178,40); SILV=(150,152,152)                          # every train
+
 def lin(c): c=np.asarray(c,float)/255; return np.where(c<=.04045,c/12.92,((c+.055)/1.055)**2.4)
 
 def noise(x,y,s,seed):

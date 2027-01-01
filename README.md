@@ -2,8 +2,13 @@
 
 A custom Czech addon set for [Simutrans (Extended)](https://www.simutrans.com/) pak128.
 Ships Czech rail, bus, tram, trolleybus and metro vehicles in real-world 2026
-liveries, plus rail stations, rail signals and city industries, matching pak128.CS
-art conventions.
+liveries, plus rail stations, rail signals and city industries.
+
+A new generation of the art began in January 2027: 3D models rendered in Blender, in a
+soft, photo-like style inspired by OpenTTD's CZTR set, and sharp when zoomed in. Trains
+go first, the ČD 847 RegioFox was the first of them; the rest of the set will follow.
+The older sheets match the pak128.CS art conventions (see
+[How the art is made](#how-the-art-is-made)).
 
 The addon prefix `VZ-` is used on every shipped `.pak` so the set never collides with
 the upstream pak being shadowed. Where a VZ set replaces upstream vehicles, the
@@ -65,7 +70,7 @@ locomotive types a savegame still runs.
 | ČD řada 842 ("Kvatro") + 054 / 954 trailers | Najbrt 1, Najbrt 2; trailers Najbrt 2, červeno-krémová |
 | ČD řada 843 ("Rakev") + 043 / 943 trailers | Najbrt 1, Najbrt 2, červeno-krémová (943 Najbrt only) |
 | ČD řada 844 (PESA RegioShark) | Najbrt 2, Pardubický kraj, Plzeňský kraj |
-| ČD řada 847 (PESA RegioFox) | Najbrt 2, PID šedo-červená, Plzeňský kraj, Pardubický kraj |
+| ČD řada 847 (PESA RegioFox), **new style** | Najbrt 2, PID šedo-červená, Plzeňský kraj, Pardubický kraj |
 | ČD řada 848 (Stadler GTW 2/6) | Najbrt 2 with Olomoucký kraj decals |
 | ČD řada 854 ("Hydra") | Najbrt 2, červeno-krémová |
 | ČD řada 1216 (Siemens Taurus; the railjet pair runs cab-first) | Najbrt 2, railjet |
@@ -79,7 +84,8 @@ locomotive types a savegame still runs.
 | ČD ComfortJet, 9-car set incl. Afmpz 880 driving trailer and BRmpz 882 (CZR art) | ComfortJet |
 | ČD railjet (7-car) and InterJet (5-car), each also turned round (CZR art, ported 1:1) | railjet, InterJet |
 
-Most ČD sheets are drawn in this repo, either rendered from box models or
+The 847 is a 3D model in the new style, and so will be every ČD train made or changed from
+now on. Most older ČD sheets are drawn in this repo, either rendered from box models or
 repainted from pak128.CS bodies (the units, and the Eso / Peršing / Bastard and
 Brejlovec locomotives on TommPa9's drawings). The 151, 242 and 380 keep
 TommPa9's hand-drawn pak128.cs sheets as they are. The railjet, InterJet and
@@ -155,7 +161,8 @@ ComfortJet coaches are CZR art ported 1:1.
     21WEa to Bohumín) and **European Sleeper** (LINEAS Traxx 186 and its coaches).
   - Narrow-gauge trains (Gepard Express at Jindřichův Hradec, Osoblaha) are left
     out: pak128.cs has no narrow-gauge track.
-  - New models are rendered with `tools/railrender/` (see `tools/railrender/ops.py`
+  - The sheets so far were rendered with `tools/railrender/` (new ones come from
+    `tools/blendrender/`; see `tools/railrender/ops.py`
     for the list of model scripts; the ÖBB 1216 / 1116 and PKP EU44 Taurus come from
     `taurus.py`); the 810-family, RS1 and 830 / 851 sheets are repaints of pak128.CS
     art.
@@ -380,14 +387,20 @@ ComfortJet coaches are CZR art ported 1:1.
 
 ## How the art is made
 
-- **Rendered** from box models in the pak128 projection: `tools/railrender/` (rail),
-  `tools/busrender/` (road) and `tools/shiprender/` (the PID ferries). New renders follow the style agreed in
-  `tools/railrender/style.py`. The rules are shape before paint, a dark roof
-  gutter, livery zones measured from photos and no 1-px lettering. The approved
-  reference is `src/style_ref_362.png`.
+**Trains, the new style (since January 2027):** every new or changed train is a 3D model of our own,
+rendered in Blender by `tools/blendrender/`. Look inspired by CZTR ("Czech realistic replacement", OpenTTD),
+shape measured on scale drawings and checked against photographs, all trains in one scale (that of the
+ČD 847), soft edges, ground shadow, lit windows, and a second sheet at double size for zooming in. How to
+make one is in [`CLAUDE.md`](CLAUDE.md), "Trains: the new style". Buses, trams, trolleybuses, ships, stations
+and buildings will move to this style later; until then they are made as follows, and so were the older
+train sheets that are still in the set.
+
+- **Rendered** from box models in the pak128 projection: `tools/busrender/` (road),
+  `tools/tramrender/` (trams) and `tools/shiprender/` (the PID ferries); older trains in
+  `tools/railrender/`, by the rules in its `style.py`.
 - **Repainted** from upstream pak128.CS art with the zone painter in
-  `tools/railpaint/`, which keeps the original shading (most ČD units, the
-  Eso / Peršing / Bastard and Brejlovec locomotives).
+  `tools/railpaint/`, which keeps the original shading (older ČD units, the
+  Eso / Peršing / Bastard and Brejlovec locomotives). Not used for trains any more.
 - **Generated** by `tools/gen_platforms.py`, `tools/gen_shops.py` and
   `tools/gen_signals.py` (stations, supermarkets, signals).
 - **Ported 1:1** from upstream objects that a savegame uses, with the upstream
@@ -403,7 +416,11 @@ a redrawn set ships, it is compared before/after with the art it replaces.
   (`pip install pyyaml pillow`); Pillow derives the unlit empty-vehicle images
   (see "Night-lit windows" in [`CLAUDE.md`](CLAUDE.md))
 - `makeobj` from a matching Simutrans build, on `PATH` or pointed to by
-  `MAKEOBJ_PATH` (see [Configuration](#configuration))
+  `MAKEOBJ_PATH` (see [Configuration](#configuration)). Only the makeobj of the
+  simutrans-122.0 fork from January 2027 or later adds the sheets at double size
+  (`<livery>@2x.png`); others build the same paks without them
+- Only to make train sheets: [Blender](https://www.blender.org/) 5 on `PATH`, numpy, and a Mac
+  with a Metal GPU (`tools/blendrender/`). The finished sheets are in the repo, a build doesn't need it
 
 ## Configuration
 
@@ -489,12 +506,13 @@ simutrans-custom-czech-pak128/
 ├── vehicle-rail/              # one root per transport mode: vehicle-rail, -bus,
 │   └── <agency>/<family>/     #   -tram, -trolleybus, -water
 │       ├── family.yaml        # data model: base + liveries
-│       └── sprites/<color>.png
+│       └── sprites/<color>.png      # and <color>@2x.png, the same at double size
 ├── names/                     # Czech / English names and Build window cards of other authors' objects
 ├── station-rail/<set>/        # station.yaml + sprites (rail stops)
 ├── signal-rail/signals/       # signal.yaml + sprites
 ├── industry-city/<set>/       # industry.yaml + sprites (city industries)
-├── tools/                     # renderers, painters and generators for the sprites
+├── tools/                     # what makes the sprites: blendrender/ (3D models, all new trains),
+│                              #   renderers, painters and generators
 ├── legacy/                    # committed backup paks kept outside the VZ set
 ├── build/                     # generated source trees (git-ignored)
 └── dist/                      # final .pak files and text/*.tab (git-ignored)

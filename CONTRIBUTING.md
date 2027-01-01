@@ -13,8 +13,13 @@ version.
 - **Edit `family.yaml`, not the build script**, for vehicle data changes (cost,
   speed, weight, intro/retire year, constraints, …). The schema is described in
   detail in `CLAUDE.md` under "`family.yaml` schema".
+- **Trains only in the new style.** Since January 2027 a new or changed train is a 3D
+  model rendered by `tools/blendrender/`, in the scale of the ČD 847. No box renders, no
+  repaints of pak128.CS drawings, no ported drawings. How to make one: `CLAUDE.md`,
+  "Trains: the new style". Other vehicles and objects keep their present methods for now.
 - **One PNG per livery.** Place it at `<family>/sprites/<color>.png`, sized
-  `1024 × (vehicles × 128)`. Transparency color is RGB `(231, 255, 255)`.
+  `1024 × (vehicles × 128)`. Transparency color is RGB `(231, 255, 255)`. Trains also have
+  `<color>@2x.png`, exactly twice that size, for zooming in.
 - **Regenerate, don't paint over generated sheets.** Most sheets come from a
   renderer, painter or generator under `tools/` (see "How the art is made" in the
   README). Change the script and rerun it; a hand edit is lost on the next run.
