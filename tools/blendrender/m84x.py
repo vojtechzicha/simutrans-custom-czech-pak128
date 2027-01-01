@@ -16,7 +16,10 @@ ENDS=dict(c842=([.98,2.1,2.25,3.25,3.45,3.65,3.85,3.95,3.98],[0,0,.03,.14,.28,.5
           c843=([.98,2.05,3.25,3.62,3.92],[0,.02,.20,.30,.42],.26,2.5,.06),
           c943=([.98,2.1,3.25,3.45,3.65,3.85,3.95,3.98],[0,.01,.13,.22,.42,.85,1.35,1.9],.30,3.0,.06),
           c854=([.95,2.05,3.25,3.36,3.5,3.65,3.8,3.87,3.90],[0,0,.10,.13,.28,.55,1.0,1.45,2.1],.36,2.3,.22),
-          coach=([.95,3.28,3.5,3.7,3.84,3.90],[0,0,.12,.36,.8,1.3],.16,3.0,0),flat=([.98,3.3,3.6,3.98],[0,0,.03,.12],.10,4.0,0))
+          coach=([.95,3.28,3.5,3.7,3.84,3.90],[0,0,.12,.36,.8,1.3],.48,2.6,0),flat=([.98,3.3,3.6,3.98],[0,0,.03,.12],.10,4.0,0))
+# from the buffer faces to the end wall where there is no cab: two coupled cars stand much closer than their buffers look. Solved on joints, "Slavkov u Brna,
+# nadrazi, 054.217" and "Brno, hlavni nadrazi, vuz 054.236" (054), "80-29 003 Bftn" and "80-29 002 CD Ostrava-Kuncice" (943 + 043: 0.76-0.9 m between the sides)
+WALL=dict(coach=.22,flat=.30)
 ENDS["g854"]=ENDS["c851"]=ENDS["g851"]=ENDS["c854"]
 A_,B_=dict(z=(2.02,2.92)),dict(z=(2.15,3.09))                        # glass of the 842 / 843 group and of the 854 group
 W842=[(8.50,9.74),(10.10,11.29),(11.69,12.87),(13.28,14.47),(14.86,16.06),(18.62,19.81),(20.26,21.41),(21.86,23.05),(4.53,5.72)]
@@ -146,16 +149,16 @@ def skirts():
 def car(kind,tail=None):
     """tail None = a car with lamps at both ends, False / True = a control car whose cab leads / trails"""
     def make():
-        K.clear(); K.update(CARS[kind],kind=kind); L=K["L"]; n=K["n"]; t0,t1=K["ends"]
+        K.clear(); K.update(CARS[kind],kind=kind); L=K["L"]; t0,t1=K["ends"]; n0,n1=(WALL.get(t,K["n"]) for t in (t0,t1))
         if kind in("054","043"): K["tailend"]=lambda e:e<0; K["lamps"]="tail"
         elif tail is None: K["tailend"]=lambda e:e<0; K["lamps"]="cabs"
         else: K["tailend"]=lambda e:(tail if e>0 else True); K["lamps"]="one" ;
         def shape(t,z): a=ENDS[t]; return float(np.interp(z,a[0],a[1])),a[2],a[3],a[4]
-        def fr(z): d,D,k,B=shape(t0,z); return L-n-d,D,k,B
-        def re(z): d,D,k,B=shape(t1,z); return n+d,D,k,B
+        def fr(z): d,D,k,B=shape(t0,z); return L-n0-d,D,k,B
+        def re(z): d,D,k,B=shape(t1,z); return n1+d,D,k,B
         hull(K["sec"],fr,re,(lambda p:(paint(p),tail is not None and p.k.__setitem__((p.x<3)&(p.k[...,2]>0)&(p.nx<-.05),0))),None); roof=O["roof"]; rc=tuple(int(min(255,c*1.1)) for c in roof); blue=(40,80,150) if LIV.startswith("najbrt") else (88,88,88)
         for i,(t,e) in enumerate(((t0,1),(t1,-1))):
-            X=lambda m:(L-m if e>0 else m); bx=lambda a,b,*r,**k:box(min(X(a),X(b)),max(X(a),X(b)),*r,**k); xe=X(0)
+            n=(n0,n1)[i]; X=lambda m:(L-m if e>0 else m); bx=lambda a,b,*r,**k:box(min(X(a),X(b)),max(X(a),X(b)),*r,**k); xe=X(0)
             rect=kind not in("954","954.2") or True; buffers(xe,e,z=1.05,y=.875,rect=t!="flat" and t!="coach",col=(50,51,53),reach=n-.02); hook(xe-e*.08,e,1.02)
             if t in("c851","g851"):
                 bx(n+.02,n+1.1,-1.30,1.30,.52,1.0,tuple(int(c*.92) for c in CHERRY),.45,.10); hoses(X(n-.04),e)
@@ -163,7 +166,7 @@ def car(kind,tail=None):
             elif t in("c842","c843","c943","c854","g854"):
                 plough(X(n+.02),e,O["plough"],YEL,top=.96,bottom=.22,depth=1.0,edge=.44 if "854" in t else .36); hoses(X(n-.04),e); bx(n+.05,n+.7,-1.25,1.25,.72,1.0,(30,30,31))
             else:
-                for k in range(3): bx(.30+.09*k,.35+.09*k,-.68-.03*(k%2),.68+.03*(k%2),1.05,3.28+.03*(k%2),(34,35,37) if k%2 else (54,55,58),.9)
+                g=(n+.02)/7; [bx(g*k,g*k+g,-.68-.03*(k%2),.68+.03*(k%2),1.05,3.28+.03*(k%2),(34,35,37) if k%2 else (54,55,58),.9) for k in range(7)]      # the rubber gangway reaches the buffer faces, two of them touch
             if t=="c842":
                 d=O["dome"]; bx(.80,1.30,-.30,.30,3.60,3.94,d,.4,.05); prim("cyl",(X(.79),0,3.78),(.03,.34,.20),(28,30,32),.3,axis="x"); prim("cyl",(X(.775),0,3.78),(.02,.14,.14),(216,214,202),.1,axis="x"); bx(1.75,2.95,-.52,.52,3.90,4.14,O["ac"],.45,.05)
                 for s in (-1,1): horn(X(1.5),s*.72,3.90,e);
