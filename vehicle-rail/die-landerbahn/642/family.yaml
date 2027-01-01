@@ -1,6 +1,6 @@
 agency: DieLanderbahn
 type: "642"
-copyright: vojtechzicha      # original art, rendered from a box model
+copyright: vojtechzicha      # original art: a 3D model rendered by tools/blendrender
 
 # Windows light up at night only while passengers are aboard.
 windows_lit_when_loaded: true
@@ -36,13 +36,10 @@ display:
 # 11 Sep 2023 (broadside, both cars), 642 812 + 815 at Zittau (fronts, cab side,
 # pinstripes, logo), 642 316 at Liberec (front), Varnsdorf and Hrádek n. N. 2026.
 #
-# Sprites are rendered from the Desiro box model of tools/railrender/desiro.py
-# (geometry from the Siemens VT 642 datasheet, shared with vehicle-rail/arriva/642)
-# with the trilex paint of tools/railrender/ops_desiro.py; regenerate with
-# `python tools/railrender/ops_desiro.py dlb`. Car lengths 10 + 10 (20.85 m each
-# to the Jakobs centre); row 0 = car A (leading cab, headlights), row 1 = car B
-# (trailing cab, tail lights). Units couple in multiple (A-B-A-B...), also with
-# units of other liveries of this family.
+# Sprites: a 3D model in the new style (January 2027). One body for the Desiro of every operator;
+# doors, windows, bogies and roof after the maker's data sheet, nose, face and paint after
+# photographs. `<livery>@2x.png` is the same sheet at double size, shown when zoomed in.
+# Regenerate: `python tools/blendrender/sheet.py die-landerbahn/642`.
 
 vehicles:
   - id: "642A"
@@ -111,3 +108,8 @@ liveries:
   - color: trilex
     name_en: "trilex"
     name_cs: "trilex"
+  - color: trilexzelena
+    name_en: "trilex green"
+    name_cs: "trilex zelená"
+    # the scheme before the redesign of 2020-23: white sides and doors, green foot, an orange line
+    # between them, black face

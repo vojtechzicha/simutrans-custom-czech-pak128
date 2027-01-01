@@ -1,6 +1,6 @@
 agency: CeskeDrahy
 type: "642"
-copyright: Lubak91/Sim
+copyright: vojtechzicha      # original art: a 3D model rendered by tools/blendrender
 
 # Windows light up at night only while passengers are aboard.
 windows_lit_when_loaded: true
@@ -17,11 +17,10 @@ display:
 # Rumburk, Šluknovsko). 41.7 m, 126 seats, 2 × 275 kW, 120 km/h, 2 sections on
 # 3 bogies (Jakobs). (DB Regio's own leased 642s in DB red are not ČD's.)
 #
-# Two-section articulated DMU. Sprites: pak128.CS db_desiro (db_642_a + db_642_b,
-# Lubak91/Sim), repainted. Both halves are required: 642a always leads, 642b always
-# trails. Minimum consist is a-b; longer runs alternate a-b-a-b. (Simutrans has no
-# bidirectional flag here, so symmetric head/tail would allow a single half to run
-# alone — which is wrong for an articulated DMU.)
+# Sprites: a 3D model in the new style (January 2027). One body for the Desiro of every operator;
+# doors, windows, bogies and roof after the maker's data sheet, nose, face and paint after
+# photographs. `<livery>@2x.png` is the same sheet at double size, shown when zoomed in.
+# Regenerate: `python tools/blendrender/sheet.py ceske-drahy/642`.
 
 vehicles:
   - id: "642a"
@@ -92,4 +91,3 @@ liveries:
     # light grey roof, a white swoosh from the roof behind the cab down to the lower
     # front corner, white floor-level stripe, light grey doors, green cab dome and
     # front number strip, dark grey skirts, black coupler recess; ČD + DÚK logos.
-    source: pak128.CS db_desiro (DB red body), repainted zone by zone from photos of 642 401 / 402

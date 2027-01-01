@@ -57,5 +57,5 @@ for path,rows,liv in (("arriva/845",2,none("arrivamodra","arrivamodrabezpruhu","
 for path,liv in (("ceske-drahy/848",none("najbrt2","jeseniky","konicko")),("arriva/848",none("arrivamodra","jihomoravskykraj","plzenskykraj"))):
     FAMILIES[path]=dict(script="gtw.py",metres=(17.30,4.06,17.30),lengths=(8,3,8),lamps=("head",None,"tail"),liveries=liv)
 # Siemens Desiro Classic, 41.7 m
-for path,liv in (("arriva/642",none("arrivamodra","crystalvalley","dbcervena")),("ceske-drahy/642",none("dukzelenobila")),("db-regio/642",none("dbcervena","vvo")),("die-landerbahn/642",none("trilex","trilexzelena"))):
+for path,liv in (("arriva/642",none("arrivamodra","crystalvalley","dbcervena")),("ceske-drahy/642",none("dukzelenobila")),("db-regio/642",dict(dbcervena=YELLOW,vvo=YELLOW)),("die-landerbahn/642",none("trilex","trilexzelena"))):
     FAMILIES[path]=dict(script="desiro.py",metres=(20.85,20.85),lamps=("head","tail"),liveries=liv)

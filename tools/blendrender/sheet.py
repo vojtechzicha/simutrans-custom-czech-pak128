@@ -93,10 +93,12 @@ def build(name,liv,tmp):
             log=j.communicate()[0]
             if j.returncode or "Traceback" in log: sys.exit(log[-3000:])
     def bad(r,c):
-        """a busy graphics card once returned noise without an error: the two passes must show the same outline (sound ones differ by 0.2-0.6 %)"""
+        """a busy graphics card has returned noise and black squares without an error: the two passes must show the same outline (sound ones differ by 0.2-0.6 %)"""
         try: a,m=[png16(d/k/f"c{r+1}_{c}.png") for k in "cm"]
         except OSError: return True
-        o=m[...,3]>.99; n=o.sum(); return a.shape!=m.shape or n<2000 or (o&(a[...,3]<.97)).sum()>.015*n or ((a[...,:3].max(-1)>.12)&(m[...,3]<.01)&(a[...,3]>.3)).sum()>.015*n
+        o=m[...,3]>.99; n=o.sum(); solid=a[...,3]>.97
+        if a.shape!=m.shape or n<2000 or n>.6*o.size or (solid&(m[...,3]<.01)).sum()>.015*n or (a[...,:3].max(-1)[o]<.004).mean()>.5: return True      # a black square, a black vehicle
+        return (o&(a[...,3]<.97)).sum()>.015*n or ((a[...,:3].max(-1)>.12)&(m[...,3]<.01)&(a[...,3]>.3)).sum()>.015*n
     todo=[(r,c) for r in has for c in range(8)]
     for turn in range(4):
         render(todo); todo=[v for v in todo if bad(*v)]

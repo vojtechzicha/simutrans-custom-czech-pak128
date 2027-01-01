@@ -23,7 +23,7 @@ def arriva(p,m):
     words(p,8.6,1.28,1.74,1.3,(222,228,232)); return dict(roof=AN,hood=AN,band=AN,door=(150,156,160),skirt=(40,43,48),chin=(40,43,48),lip=(170,186,40),logo=(222,228,232),ac=(70,76,84),stripe=True)
 def crystal(p,m):                                                   # 642.336: cut glass over the blue
     z=p.z; p.put(z<5,AB); q=p.flank&(z>.62)&(z<3.3); a=noise(m*1.0+z*.9,z*1.4-m*.5,.95,21); b=noise(m*1.1-z*1.0,z*1.3+m*.4,.60,22)
-    p.put(q&(a>.58),(96,176,200)); p.put(q&(a>.68),(196,220,228)); p.put(q&(b>.72),(24,92,140)); p.put(q&(b>.80),(226,236,240)); p.put(q&(m<4.6)&(m>2.2),AB); words(p,4.9,1.05,1.75,1.6,(232,238,242),.14)
+    p.put(q&(a>.62),(70,160,190)); p.put(q&(a>.72),(178,212,224)); p.put(q&(a>.80),(232,240,242)); p.put(q&(b>.80),(22,104,146)); p.put(q&(m<4.6)&(m>2.2),AB); words(p,4.9,1.05,1.75,1.6,(232,238,242),.14)
     return dict(roof=AN,hood=AN,band=AN,door=(206,210,212),skirt=(40,43,48),chin=(40,43,48),lip=(170,186,40),logo=(222,228,232),ac=(70,76,84))
 def db(p,m): z=p.z; p.put(z<5,DBR); p.put(z<.86,DBW); words(p,7.4,1.32,1.62,1.1,(222,224,226)) if FAM!="arriva/642" else words(p,8.2,1.28,1.74,1.3,(222,224,226)); return dict(band=(66,70,76),logo=(196,28,32) if FAM!="arriva/642" else (222,224,226))
 def vvo(p,m):
@@ -58,9 +58,9 @@ def paint(p):
         for k in (0,1): c=a+(b_-a)*(k+.5)/2; p.win(q,m,c-.19,c+.19,.98,2.86,.06,frame=.03)
         p.seam(q&((np.abs(m-a)<.022)|(np.abs(m-b_)<.022)|(np.abs(m-(a+b_)/2)<.02))&(z>.5)&(z<3.06),.4); p.seam(q&(np.abs(m-4.95)<.018),.55)
         p.put(q&(z>.64)&(z<.74)&(noise(m,z,.11,11)>.68)&(m>5),(150,154,158)); v=q&(m>7.0)&(m<8.9)&(z>.34)&(z<.56); louvre(p,v,m,.10,(30,32,35),O["skirt"])
-    if LIV in("dbcervena","vvo") and FAM=="db-regio/642" and not TAIL[0]: p.put(flank&(z>H1+.12)&(z<H1+.24)&(m>5.5)&(m<8.3),YEL)
+    if LIV in("dbcervena","vvo") and FAM=="db-regio/642" and not TAIL[0]: p.thin(flank&(z>H1+.12)&(z<H1+.26)&(m>5.5)&(m<8.3),YEL)
     # the face: the screen, the display glass with the lamps under it, the coupler recess
-    ro=np.interp(z,[1.05,1.9,2.5,3.1],[1.00,1.14,1.20,1.10]); f=(p.nx>.02)&(m<3.6)&(ay<ro); top=f&(z>1.96)&(m<hx-.10)&(z<3.28); p.put(top,BLACK,.2); g=top&(ay<ro-.10)&(z>2.04); p.put(g,(58,70,82),.06); p.put(g&(z>2.72)&(z<3.02)&(ay<.84),(170,174,170),.25); p.put(g&(z<2.22),(40,46,54),.3)
+    ro=np.interp(z,[1.05,1.9,2.5,3.1],[1.00,1.14,1.20,1.10]); f=(p.nx>.02)&(m<3.6)&(ay<ro); top=f&(z>1.96)&(m<hx-.10)&(z<3.10-.30*(ay/1.15)**2); p.put(top,BLACK,.2); g=top&(ay<ro-.10)&(z>2.04)&(z<3.02-.30*(ay/1.15)**2); p.put(g,(58,70,82),.06); p.put(g&(z>2.60)&(z<2.84)&(ay<.84),(170,174,170),.25); p.put(g&(z<2.22),(40,46,54),.3)
     bot=f&(z>1.10)&(z<=1.96); p.put(bot,BLACK,.2); p.put(bot&(z>1.17)&(z<1.89)&(ay<ro-.05),(28,33,39),.08); p.put(bot&(ay<.56)&(z>1.56)&(z<1.76)&(noise(p.y,z,.06,3)>.46),O["led"]); p.put(f&(np.abs(z-1.96)<.022),(70,74,80))
     p.put(top&(np.abs(yy-.05-(z-2.0)*.55)<.024)&(z<2.72),(14,14,16))
     for Y,c1,c2,rd in ((.80,(246,240,214),(226,52,44),.105),(.54,(196,200,202),(150,154,156),.075)): D=np.hypot(ay-Y,z-1.30); p.put(f&(D<rd+.03),(52,57,63),.3); p.put(f&(D<rd),c2 if TAIL[0] else c1,.1)
