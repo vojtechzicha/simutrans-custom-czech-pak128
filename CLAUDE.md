@@ -297,6 +297,7 @@ A livery is only new paint on the same model. Lettering is a hint, not text. A l
 - One script per body, with every town that runs it: `sor_ns.py` is the SOR NS with NS 12, NS 18, NSG 12, NSG 18 and the electric ones (ENS 12). `TOWN` maps a livery to its function, which returns only what differs from `S` (bands of the lower body, the strip up the pillar, nose, rear, displays). `families.py` has `_bus` (mode `bus`), `sheet.py` puts it in its lane (`LANE`).
 - 12 m = 6, 18.75 m = 5 + 4 (`lengths`). The lane is where the vehicles of pak128.cs drive.
 - The electric NS has two roofs: flat (Hradec Králové, Olomouc and the green cars of 2018) and tall (since 2024). It has no engine tower, so its rear window goes across.
+- **A mark that tells a town apart must be seen** (owner on Chomutov and Karviná: "the blue is hardly visible"): a band of the lower body at least 0.35 m high, better 0.45 (a pixel is 0.31 m), a word or sign drawn larger than it is. Look at every livery at normal zoom too.
 - `lift` in `railcar.hull` raises the roof towards an end.
 - A body that is done is taken out of the tables of `tools/busrender/`, so the old tools can't write over it. The trolleybuses on the NS body (32Tr, 33Tr, TNS 12, TNS 18) are still the old drawings.
 - **Not seen on a photograph**: see the head of `sor_ns.py`.

@@ -5,6 +5,7 @@
 # u cihelny", "SOR NS 12 7732, Brno, Pálavské náměstí", "Brno, Staré Brno, Mendlovo nám., SOR NS 12 č. 7737", "SOR NS 12 Electric Olomouc 2024 2", "SOR NS 18, Libchavy 02",
 # "Prototyp SOR NS 18", "Plzeňský autobus SOR NS 18", "Liberec I-Staré Město - náhradní autobusová doprava .. Průmyslová škola", "Trams in Liberec (8)"; busphoto.eu 851713 and 851715
 # (Třebíč), 879161 (Ústí); the press pictures of ČEZ of the electric cars of Kladno (August 2024) and Opava (February 2026).
+# Chomutov's paint after its trolleybus 109 (transphoto.org 2336159) and Urbino 324 (busphoto.eu 665058).
 # Not seen on a photograph: the NSG of Chomutov, the rears of Most, Prague's 5998 and Zlín; Karviná, Krnov, Havířov, Jihlava and Karlovy Vary follow the earlier drawings.
 import sys,os,numpy as np
 sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
@@ -32,7 +33,7 @@ cuts=[2.06]+[x for j in J for x in (j-.34,j+.34)]+[B-.92]; [WL.extend(split(p,q,
 # ---------------------------------------------------------------- what a livery sets
 WT,GY=(214,217,219),(198,202,204)
 S=dict(low=[(.56,(186,28,34)),(9,WT)],roof=WT,cant=None,strip=(186,28,34),cap=(20,21,23),arch=WT,smile=(186,190,193),chin=(186,28,34),lamps=(192,196,199),pod=None,door=(30,32,35),
-       rtop=(20,21,23),rframe=(20,21,23),rpanel=WT,rbump=(186,28,34),foot=None,led=AMBER,extra=None,rim=(164,168,171),face2023=False,sill=None,bar=(214,178,30),mirror=(26,27,29),half=None,arch_line=None,ahead=True,top=GT,rails=True,cantline=None,grille=(14,15,17))
+       rtop=(20,21,23),rframe=(20,21,23),rpanel=WT,rbump=(186,28,34),foot=None,led=AMBER,extra=None,rim=(164,168,171),face2023=False,sill=None,bar=(214,178,30),mirror=(26,27,29),half=None,arch_line=None,ahead=True,top=GT,rails=True,mark=None,cantline=None,grille=(14,15,17))
 LINE=[.30,.60,1.20,1.80,2.30,2.60,2.76,2.88,3.01]; LM=[.30,.36,.37,.40,.49,.74,1.12,1.48,1.76]
 if TALL: LINE=[.30,.60,1.20,1.80,2.30,2.60,2.85,3.10,3.27]; LM=[.30,.36,.37,.40,.49,.66,.84,1.06,1.34]                         # the strip up the pillar and over the roof, its middle
 def paint(o):
@@ -56,7 +57,7 @@ def paint(o):
         p.put(cap&(z<=2.72),blk,.35); w=cap&rr(y,z,-1.19,1.19,1.10,2.66,.18); p.glass(w&(z>1.16),False,(30,36,42)); p.put(w&(z<1.34)&(ay<.9),(16,17,19),.4)
         dots(p,g,y,z,-.86,.86,2.24,2.56,o["led"],seed=3); p.put(g&(np.abs(y+.05-(z-1.2)*1.1)<.016)&(z<1.7)&(z>1.16),(12,12,13))
         v=.76+.34*np.clip(ay/1.16,0,1)**1.7; q=(m<c)&(z<v+.02)                                                                    # below the curved line of the nose
-        p.put(q,o["chin"]); o["half"] and p.put(q&(y>.14),o["half"]); lm=q&(ay>.66+.16*(v-z))&(z>.52); p.put(lm,o["lamps"],.25); low=q&(z<.50+.10*np.clip((ay-.60)/.5,0,1))&~((ay>.50)&(ay<.66)); p.put(low,(22,23,25),.5); p.put((m<c)&(np.abs(z-v)<.045),o["smile"],.25)
+        p.put(q,o["chin"]); o["half"] and p.put(q&(y>.14),o["half"]); o["mark"] and o["mark"](p,q,y,z); lm=q&(ay>.66+.16*(v-z))&(z>.52); p.put(lm,o["lamps"],.25); low=q&(z<.50+.10*np.clip((ay-.60)/.5,0,1))&~((ay>.50)&(ay<.66)); p.put(low,(22,23,25),.5); p.put((m<c)&(np.abs(z-v)<.045),o["smile"],.25)
         p.put(g&(ay<.27)&(z>.36)&(z<.47),(206,208,206)); light(p,1,g,np.hypot((ay-.93)*.8,z-.74),.10); tcorner(p,1,1,m,.74,.80,1.12,.10,near=.5); p.put(g&(ay<.07)&(np.abs(z-.98)<.05),(168,172,175))
         st=np.abs(m-c)<np.interp(z,[2.4,2.62,2.8,2.9],[.068,.11,.16,.13]); p.put(st&((ay>1.02)|(z>2.74))&(z>.34),o["strip"])
         # ---- the rear
@@ -105,7 +106,7 @@ def dpp(): return dict(low=[(.86,RD),(9,WT)],strip=RD,arch=WT,chin=RD,smile=SI,f
 def brno(): return dict(low=[(.84,RD),(9,WT)],strip=RD,arch=None,chin=RD,smile=WT,rpanel=(22,23,25),rbump=RD,led=GREEN_LED,foot=RD)
 def hradec():                                                              # a yellow line over the red, which follows the wheel arch
     R_,Y=(206,34,26),(236,180,14); return dict(low=[(1.07,R_),(9,Y)],strip=R_,arch=R_,arch_line=Y,chin=Y,smile=SI,foot=R_,rpanel=Y,rbump=R_,rtop=BK,led=AMBER)
-def trinec(): L=(140,198,30); return dict(low=[(.63,L),(9,WT)],strip=L,chin=WT,smile=L,rtop=L,rframe=L,rpanel=WT,rbump=L,pod=L,led=WHITE_LED,rails=False)
+def trinec(): L=(140,198,30); return dict(low=[(.70,L),(9,WT)],strip=L,chin=WT,smile=L,rtop=L,rframe=L,rpanel=WT,rbump=L,pod=L,led=WHITE_LED,rails=False)
 def opava(): return dict(low=[(.84,RD),(9,WT)],cantline=RD,strip=RD,arch=WT,chin=RD,smile=WT,led=GREEN_LED,rpanel=WT,rbump=RD,rframe=WT,rtop=WT,rails=False)
 def ribbon(p,m,x,z,R,Lf):                                                  # Opava's electric cars: a red ribbon in waves with a loop, and one more over the roof
     c=(200,30,38); w=.15
@@ -115,15 +116,15 @@ def ribbon(p,m,x,z,R,Lf):                                                  # Opa
     p.put((z>2.66)&(p.ay>.5)&(np.abs(z-2.92-.16*np.sin((m-2.2)*1.35))<.075)&(m>1.5)&(m<8.5),c)
 def opava_e(): return dict(low=[(9,WT)],strip=WT,chin=WT,smile=WT,extra=ribbon,led=GREEN_LED,rframe=WT,rtop=WT,rbump=(196,199,201),rails=False)
 def olomouc():                                                             # white between red lines, a navy skirt
-    N_=(34,40,112); return dict(low=[(.50,N_),(.58,RD),(9,WT)],sill=RD,strip=RD,arch=WT,arch_line=RD,chin=N_,smile=SI,led=GREEN_LED,cantline=RD,rpanel=WT,rbump=N_,rails=False)
+    N_=(34,40,112); return dict(low=[(.62,N_),(.76,RD),(9,WT)],sill=RD,strip=RD,arch=WT,arch_line=RD,chin=N_,smile=SI,led=GREEN_LED,cantline=RD,rpanel=WT,rbump=N_,rails=False)
 def plzen():                                                               # a red edge over the windows, white with a red line, dark red at the bottom
-    D=(150,24,40); return dict(low=[(.60,D),(1.07,WT),(9,RD)],cantline=RD,strip=RD,arch=RD,chin=RD,smile=SI,foot=D,rpanel=WT,rbump=RD)
+    D=(150,24,40); return dict(low=[(.66,D),(1.05,WT),(9,RD)],cantline=RD,strip=RD,arch=RD,chin=RD,smile=SI,foot=D,rpanel=WT,rbump=RD)
 def usti():                                                                # white even under the driver's window, the red climbing to the windows at the rear
     r_=(206,38,32); a=(7.0,7.65) if not ART else (14.0,14.65)
     def e(p,m,x,z,R,Lf): p.put(p.flank&(z<BZ)&(z<.68+.5*np.clip((m-a[0])/(a[1]-a[0]),0,1)),r_)
     return dict(low=[(.68,r_),(9,WT)],top=2.44,cant=WT,strip=r_,arch=None,ahead=False,chin=WT,smile=WT,lamps=(34,36,39),extra=e,rpanel=r_,rbump=r_)
 def liberec():
-    G,O_=(20,104,82),(222,156,30); return dict(low=[(.50,G),(.82,O_),(9,WT)],strip=O_,arch=WT,chin=G,smile=O_,rtop=G,rframe=G,rpanel=WT,rbump=O_,led=WHITE_LED,rails=False)
+    G,O_=(20,104,82),(222,156,30); return dict(low=[(.58,G),(.92,O_),(9,WT)],strip=O_,arch=WT,chin=G,smile=O_,rtop=G,rframe=G,rpanel=WT,rbump=O_,led=WHITE_LED,rails=False)
 def kladno():                                                              # red under the windows, sweeping up at the tail, white skirt; red lamps in a white nose
     r_=(212,36,30)
     def e(p,m,x,z,R,Lf): p.put(p.flank&(x<.46)&(z>.56)&(x>.04),WT); p.put(p.flank&(np.abs(x-.62+.30*np.clip((z-.7)/1.9,0,1))<.10)&(z>.56)&(z<2.55),r_)
@@ -134,22 +135,27 @@ def trebic():
     return dict(extra=e,low=[(.84,WT),(9,r_)],strip=r_,arch=r_,chin=WT,smile=r_,led=WHITE_LED,rpanel=r_,rbump=BK,rails=False)
 def most(): Y=(238,196,20); return dict(low=[(.38,(44,46,48)),(9,Y)],strip=Y,arch=Y,chin=RD,smile=SI,led=GREEN_LED,rframe=Y,rtop=Y,rpanel=WT,rbump=RD,foot=Y)
 def zlin(): Y,N_=(232,150,24),(24,72,164); return dict(low=[(.80,N_),(9,Y)],roof=(236,160,34),strip=N_,arch=Y,chin=N_,smile=SI,led=GREEN_LED,rpanel=Y,rbump=N_,foot=N_)
-def jihlava(): C,r_,g_=(224,213,188),(200,42,34),(58,64,70); return dict(low=[(.52,g_),(.80,r_),(9,C)],roof=(228,218,196),cantline=r_,strip=r_,arch=C,chin=r_,smile=C,rpanel=C,rbump=r_)
+def jihlava(): C,r_,g_=(224,213,188),(200,42,34),(58,64,70); return dict(low=[(.50,g_),(.86,r_),(9,C)],roof=(228,218,196),cantline=r_,strip=r_,arch=C,chin=r_,smile=C,rpanel=C,rbump=r_)
 def vary():
-    N_,GR,TQ=(18,118,206),(44,142,88),(14,160,184)
+    N_,GR,TQ=(18,118,206),(70,178,96),(20,190,204)
     def e(p,m,x,z,R,Lf):                                                   # patches of triangles behind the front wheel and before the tail
-        for a,n in ((3.65,6),(9.6,5)):
-            for i in range(n): u=(m-a-i*.34)/.34; p.put(p.flank&(z<1.02)&(z>.36)&(np.abs(u)<(1.02-z)/1.3+.05)&(z<1.02-.05*(i%3)),(GR,TQ)[i%2])
+        for a,n in ((3.75,4),(9.7,3)):                                       # larger than they are, or they would melt into the blue
+            for i in range(n): u=(m-a-i*.56)/.56; p.put(p.flank&(z<1.02)&(z>.36)&(np.abs(u)<(1.02-z)/1.3+.05)&(z<1.02-.05*(i%3)),(GR,TQ)[i%2])
     return dict(low=[(.80,N_),(9,WT)],strip=WT,arch=WT,chin=N_,smile=WT,lamps=(206,209,211),extra=e,rpanel=WT,rbump=N_)
-def chomutov(): b_=(44,126,196); return dict(low=[(.58,b_),(.82,(172,177,181)),(9,WT)],strip=WT,arch=WT,chin=b_,smile=WT,rpanel=WT,rbump=b_)
-def karvina():                                                             # black from the roof down to the wheels
-    def e(p,m,x,z,R,Lf): p.put(p.flank&(z<=BZ+.02)&(z>.60),(8,9,10),.42); [letters(p,s,u,z,a,.72,.30,"KARVINA",(208,211,213),.70) for s,u,a in ((R,-m,-7.9),(Lf,m,4.0))]
-    return dict(low=[(9,WT)],strip=WT,arch=None,chin=WT,smile=WT,lamps=(34,36,39),extra=e,led=WHITE_LED,rframe=WT,rtop=WT,rbump=WT)
+def chomutov():                                                            # a light blue band under a grey line, a blue nose with the city's green dachshund
+    b_=(34,132,214)
+    def e(p,m,x,z,R,Lf): p.word(R,-m,-9.3,-8.95,.95,1.12,(70,170,70),size=.2,much=.1)
+    def dog(p,q,y,z): p.put(q&((np.abs(z-.70-.04*np.sin(y*9))<.055)&(y>.16)&(y<.60)|(np.hypot(y-.20,z-.76)<.085)|(np.abs(y-.52)<.035)&(np.abs(z-.63)<.07)|(np.abs(y-.27)<.035)&(np.abs(z-.63)<.07)),(66,176,62))
+    return dict(low=[(.78,b_),(.92,(168,174,178)),(9,WT)],strip=b_,arch=None,chin=WT,smile=b_,mark=dog,rpanel=WT,rbump=b_)
+def karvina():                                                             # black from the roof down to the wheels, the city's name in white on it
+    W=(222,225,227)
+    def e(p,m,x,z,R,Lf): p.put(p.flank&(z<=BZ+.02)&(z>.66),(8,9,10),.42); [letters(p,s,u,z,a,.70,.50,"KARVINA",W,w) for s,u,a,w in ((R,-m,-7.90,.40),(Lf,m,3.9,.86))]
+    return dict(low=[(9,W)],roof=W,cantline=W,strip=W,arch=None,chin=W,smile=W,lamps=(34,36,39),extra=e,led=WHITE_LED,rframe=W,rtop=W,rpanel=W,rbump=W)
 def chevrons(p,m,x,z,R,Lf):                                                # Krnov: pairs of a yellow and a blue chevron
     Y,b_=(232,172,20),(40,84,160)
     for s in (R,Lf):
         for a,c,h in ((4.1,.80,.24),(5.4,.70,.18),(7.1,.82,.24),(9.1,.74,.20),(10.9,.80,.24),(3.3,1.75,.34),(7.0,1.85,.30)):
-            for q,col in ((0,Y),(.30,b_)): d=np.abs(z-c); p.put(s&(d<h)&(np.abs(m-a-q-d*.8)<.10),col)
+            for q,col in ((0,Y),(.38,b_)): d=np.abs(z-c); p.put(s&(d<h)&(np.abs(m-a-q-d*.8)<.15),col)
 def krnov(): return dict(low=[(9,WT)],strip=WT,chin=(26,27,29),smile=SI,sill=BK,extra=chevrons,rpanel=WT,rbump=WT,rframe=WT,rtop=WT)
 def skyline(p,m,x,z,R,Lf):                                                 # Frýdek-Místek: the drawn town along the lower side, black and sky blue on white
     q=p.flank&(z<BZ)&(m>1.8); n=noise(np.floor(m/.16)*.16,np.floor(z/.11)*.11,.19,41); k=noise(m,z,1.0,44); p.put(q&(n>.56)&(z<.55+.62*k+.1),(40,44,50)); p.put(q&(noise(np.floor(m/.22)*.22,np.floor(z/.09)*.09,.25,52)>.70),(66,150,186))
