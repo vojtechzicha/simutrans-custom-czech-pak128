@@ -95,6 +95,18 @@ liveries:
     name_en: "Kraj Vysočina"
     name_cs: "Kraj Vysočina"
     # 841.014: violet-blue and green slants, a town panorama along the windows
+  - color: trebic
+    name_en: "Třebíč"
+    name_cs: "Třebíč"
+    # 841.003: pale above with a red block, photographs of the old town along and below the windows
+  - color: zdarnadsazavou
+    name_en: "Žďár nad Sázavou"
+    name_cs: "Žďár nad Sázavou"
+    # 841.004, from September 2014: dark teal, gold-edged stars with photographs, gold lettering
+  - color: havlickuvbrod
+    name_en: "Havlíčkův Brod"
+    name_cs: "Havlíčkův Brod"
+    # 841.005, from September 2014: a panorama of the square over a rust-brown band
   - color: odeg
     name_en: "ODEG"
     name_cs: "ODEG"

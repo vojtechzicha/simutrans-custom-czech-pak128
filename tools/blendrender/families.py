@@ -15,7 +15,7 @@ FAMILIES={
 def none(*names): return {n:None for n in names}
 # Stadler Regio-Shuttle RS1, 25.5 m
 for path,liv in {"ceske-drahy/840":none("najbrt1","libereckykraj"),
-                 "ceske-drahy/841":none("najbrt1","velkemezirici","jaromerice","namest","chotebor","novemestonamorave","bystricenadpernstejnem","rodinnepasy","jihlava","vysocina","odeg"),
+                 "ceske-drahy/841":none("najbrt1","velkemezirici","jaromerice","namest","chotebor","novemestonamorave","bystricenadpernstejnem","rodinnepasy","jihlava","vysocina","trebic","zdarnadsazavou","havlickuvbrod","odeg"),
                  "ceske-drahy/841_2":dict(none("dukzelenobila","hzlkremovacervena","pidsedocervena","najbrt2","svetlesheda"),pardubickykraj=RED),
                  "ceske-drahy/841_3":none("pidsedocervena","libereckykraj"),
                  "gw-train-regio/841_2":none("plzenskykraj","ideska","oranzovozelena"),

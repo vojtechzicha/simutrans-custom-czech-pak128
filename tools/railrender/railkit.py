@@ -17,6 +17,7 @@ calibrated to the native Bmz241 / 1216 / 642 front edges: Simutrans anchors
 every vehicle at its front, so the anchor does not depend on the length.
 """
 import math
+import os
 import numpy as np
 from render import Box, render as _render, DIRS, back_vec, frame, T, local_to_screen
 
@@ -196,6 +197,8 @@ def save_rows(rows, path):
     bad = {v for v in np.unique(vals).tolist() if v in SPECIAL and v not in KEEP}
     if bad:
         print("WARNING unintended specials", [hex(b) for b in bad])
+    if os.path.exists(os.path.splitext(path)[0] + "@2x.png"):
+        raise SystemExit(f"{path} is made from a 3D model now (tools/blendrender/sheet.py); name only the families still drawn here")
     Image.fromarray(out).save(path)
     return out
 

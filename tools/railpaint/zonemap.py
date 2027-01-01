@@ -406,6 +406,8 @@ def unspecial(a):
 def save(rows, path):
     """Write sprite rows (uint8 [128, 1024, 3] each) as one sheet."""
     out = np.concatenate(rows, axis=0)
+    if os.path.exists(os.path.splitext(path)[0] + "@2x.png"):
+        raise SystemExit(f"{path} is made from a 3D model now (tools/blendrender/sheet.py); name only the families still drawn here")
     Image.fromarray(out).save(path)
     return path
 

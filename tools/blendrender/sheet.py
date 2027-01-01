@@ -93,11 +93,13 @@ def build(name,liv,tmp):
             log=j.communicate()[0]
             if j.returncode or "Traceback" in log: sys.exit(log[-3000:])
     def bad(r,c):
-        """a busy graphics card has returned noise and black squares without an error: the two passes must show the same outline (sound ones differ by 0.2-0.6 %)"""
+        """a busy graphics card has returned noise, black squares and flat silhouettes without an error: the two passes must show the same outline (sound ones differ by 0.2-0.6 %)"""
         try: a,m=[png16(d/k/f"c{r+1}_{c}.png") for k in "cm"]
         except OSError: return True
         o=m[...,3]>.99; n=o.sum(); solid=a[...,3]>.97
         if a.shape!=m.shape or n<2000 or n>.6*o.size or (solid&(m[...,3]<.01)).sum()>.015*n or (a[...,:3].max(-1)[o]<.004).mean()>.5: return True      # a black square, a black vehicle
+        y=a[...,:3].mean(-1)[o]; h=np.bincount((y*255).astype(int),minlength=256)                                            # a flat silhouette: one colour all over, or no shadow
+        if y.std()<.03 or h.max()>.6*n or ((a[...,3]>.02)&(m[...,3]<.01)).sum()<.01*n: return True
         return (o&(a[...,3]<.97)).sum()>.015*n or ((a[...,:3].max(-1)>.12)&(m[...,3]<.01)&(a[...,3]>.3)).sum()>.015*n
     todo=[(r,c) for r in has for c in range(8)]
     for turn in range(4):
@@ -114,7 +116,7 @@ def build(name,liv,tmp):
     return [Image.fromarray(s,"RGBA") for s in sheets]
 
 def main():
-    ap=argparse.ArgumentParser(description=__doc__,formatter_class=argparse.RawDescriptionHelpFormatter); ap.add_argument("family",nargs="*",help="family or family/livery"); ap.add_argument("--preview"); ap.add_argument("--check"); ap.add_argument("--keep",help="folder for the big renders"); ap.add_argument("--jobs",type=int,default=3,help="liveries at a time"); A=ap.parse_args()
+    ap=argparse.ArgumentParser(description=__doc__,formatter_class=argparse.RawDescriptionHelpFormatter); ap.add_argument("family",nargs="*",help="family or family/livery"); ap.add_argument("--preview"); ap.add_argument("--check"); ap.add_argument("--keep",help="folder for the big renders"); ap.add_argument("--jobs",type=int,default=2,help="liveries at a time; with more the graphics card returns damaged pictures more often (they are found and repeated)"); A=ap.parse_args()
     todo=[(n,l) for n,f in FAMILIES.items() for l in f["liveries"] if not A.family or {n,n.split("/")[1],f"{n}/{l}",f"{n.split('/')[1]}/{l}"}&set(A.family)]
     if not todo: sys.exit("no such family: "+" ".join(A.family))
     def one(t):

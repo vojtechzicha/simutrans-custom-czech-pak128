@@ -195,7 +195,7 @@ Convention: a vehicle's windows light up at night **only while passengers are ab
 
 - **Never use the old methods for a train again**: no box renders (`tools/railrender/`), no zone repaints of pak128.CS drawings (`tools/railpaint/`), no ported drawings. Their sections below only explain the sheets that are still there.
 - **A request for a train means the new style, without asking.** Also a new livery, an art fix or another operator's copy of a train that is still in the old style: model the train and do all liveries of that family, so that no family mixes the two. One body is one script, with the liveries of every operator that runs it.
-- **Other old trains stay until the owner asks for them.** Redoing them all is the plan, the order is theirs.
+- **Other old trains stay until the owner asks for them.** Redoing them all is the plan, the order is theirs. Done so far: every diesel unit and railcar of every operator, with their control cars and trailers (1 January 2027, 46 families; table below). Left: electric and battery units, locomotives, coaches (also the railcar coaches KŽC Bix / Bmx and MBM Blm), the metro and the funicular.
 - **Only trains so far.** Later every asset will be redone in this style; until the owner says so, trams, buses, trolleybuses, ships, stations, buildings and signs keep the methods described in their sections.
 - CZTR is inspiration, our trains are our own models. Its sets are under CC BY-SA 3.0; converting its sprites (tried on 2027-01-01, it works) would put that licence on our sheets, so only if the owner asks for it.
 
@@ -209,13 +209,31 @@ Convention: a vehicle's windows light up at night **only while passengers are ab
 #### Making one
 
 1. **References.** The side drawing on vagonweb.cz for measures (known length over its pixels gives the scale), photographs from Wikimedia Commons: the side, the front, and one from above for the roof. Nothing of them goes into the art. List them in the script. No drawing (844): read windows, doors and seams off several photographs and solve them together, `tools/blendrender/measure/` shows how; the lens is in the photograph's EXIF. Look for photographs of every livery, the old sheets and yaml notes had the Plzeň front wrong.
-2. **The model**, one script in `tools/blendrender/` on `stage.py` (light, camera, materials, `skin` for a body, `prim` for boxes and cylinders, `bogie`, the render loop) and `kit.py` (scale, the paint of each livery, `noise`, `pchip`, `light_roof`; a new livery's colours go there, so that all its trains match). Copy the structure of `cd_847.py`: outline from measured points, paint as a function of x, y, z, livery from `LIVERY`. Don't touch light, camera or scale: they make the trains match. Give it real bogies, underframe and roof equipment; the old coaches have no visible bogies in the diagonal views.
+2. **The model**, one script in `tools/blendrender/` on `railcar.py` (the shared parts of a unit: `hull` with its nose line, `Paint` with windows, doors, lettering and dirt, `buffers`, `plough`, `hoses`, `fan`, `horn`) and `stage.py` (light, camera, materials, `skin` for a body, `prim` for boxes and cylinders, `bogie`, the render loop) and `kit.py` (scale, the paint of each livery, `noise`, `pchip`, `light_roof`; a new livery's colours go there, so that all its trains match). Copy the structure of `lint.py` (half a unit, joint at x = 0, cab at +x) or `m262.py` (a railcar with two cabs): outline from measured points, paint as a function of x, y, z, livery from `LIVERY`, operator from `FAMILY`. A row of equal windows on one photograph gives the whole side to 2-3 cm: fit the projection so that they come out equal, scale by the published length. Don't touch light, camera or scale: they make the trains match. Give it real bogies, underframe and roof equipment; the old coaches have no visible bogies in the diagonal views.
 3. **Check the shape by measuring, not by eye**: `sheet.py FAMILY --check DIR` renders it straight from the side and from the places of the photographs. Lay the outline over the drawing, or the model over the photograph from the same camera (the `s14` view of `cd_844.py`). The first 847 nose was up to 0.9 m too low and only that showed it.
-4. **Sheets**: an entry in `FAMILIES` of `sheet.py`, then `python tools/blendrender/sheet.py [family or family/livery] [--preview DIR]`. It renders the eight directions in colour and as masks and writes `<livery>.png` and `<livery>@2x.png`, about 15 s a livery (several in parallel are fine). Needs Blender 5 and a Metal GPU.
+4. **Sheets**: an entry in `families.py` (script, metres of every row, lamps, liveries), then `python tools/blendrender/sheet.py [operator/family[/livery]] [--preview DIR] [--jobs N]`. It renders the eight directions in colour and as masks and writes `<livery>.png` and `<livery>@2x.png`, about 15 s a livery. Needs Blender 5 and a Metal GPU.
+   - **The graphics card fails without an error** when it is busy: noise, black squares, flat silhouettes (all three came on 1 January 2027, more often with 4 jobs). `sheet.py` looks at every view for it and repeats it; still look at every sheet before it ships.
+   - A unit whose joints fall between whole lengths has `lengths` in `families.py` (GTW 17.30 + 4.06 + 17.30 m = 8 + 3 + 8): one scale for the whole unit, each section at its true place. Never squeeze or stretch a short module to a whole length.
+   - The old savers refuse to write over a sheet that has an `@2x` twin.
 5. **Set as full pixels, never blended**: passengers' glass in the lit special `4D4D4D` (cab glass stays plain), one lamp pixel a lamp (`FFFF53` in front, `FF211D` at the rear), and any thin line that matters, such as the yellow 1st class stripe, drawn about twice its height (owner: blended in it was "less visible than in photos").
 6. **A white or light grey roof needs `kit.light_roof`**, or domes and steps in it can't be seen (owner, comparing PID and Plzeň with Najbrt). Strengthening light and shadow in the finished picture was tried instead and only bleached the white.
 
-A livery is only new paint on the same model. Lettering is a hint, not text.
+A livery is only new paint on the same model. Lettering is a hint, not text. A livery or wrap gets its own sheet when one can tell it apart at normal zoom (owner, 1 January 2027); decals, names and small logos don't count.
+
+| Script | Trains |
+| --- | --- |
+| `cd_847.py`, `cd_844.py` | ČD RegioFox, RegioShark |
+| `rs1.py` | Regio-Shuttle RS1: ČD 840, 841, 841.2, 841.3, GWTR 841.2, agilis and Die Länderbahn 650 |
+| `m152.py` | M 152.0: 809, 810, 811, 816 and the trailers 010, 011, 012 of ČD, GWTR, KŽC, AŽD, Gepard, Railway Capital |
+| `m814.py` | RegioNova: ČD 814.0 + 914, 814.2, GWTR 814.5 |
+| `m813.py` | the Zvolen rebuilds: ZSSK 813 + 913, KŽC 813.2 + 913.2 |
+| `m84x.py` | ČD 842, 843, 854, 043, 054, 943, 954, KŽC 851 |
+| `lint.py` | LINT 41 and 27: Arriva and Leo Express 846, 832, 648 |
+| `db628.py` | 628.2: Arriva and GWTR 845 + 945, RegioJet 628.2 |
+| `desiro.py` | Desiro 642: Arriva, ČD, DB Regio, Die Länderbahn |
+| `gtw.py` | GTW 2/6: ČD and Arriva 848 |
+| `regiosprinter.py` | RegioSprinter: GWTR and AŽD 818, Die Länderbahn CZ 654 |
+| `db612.py`, `m262.py`, `m131.py` | DB 612, KŽC 830 / 831, MBM M 131.1 |
 
 #### Before it ships
 
@@ -230,7 +248,7 @@ A sheet exactly twice as wide and high beside a vehicle's normal one: the fork s
 
 ### Old style: rendered rail sprites (`tools/railrender/`)
 
-*Only for the sheets that are still there. New trains: "Trains: the new style" above.*
+*Only for the sheets that are still there. New trains: "Trains: the new style" above. Since 1 January 2027 no diesel unit or railcar comes from here: what this section says about `lint.py`, `db628.py`, `desiro.py`, `gtw.py`, `cd_848.py`, `regiosprinter.py`, `db612.py`, `arriva_lint.py`, `gwtr_rs1.py`, `gwtr_m152.py`, `rj_628.py`, `ops_desiro.py` and `ops_regiosprinter.py` is history, and `mbm_hurvinek.py` draws only the Blm.*
 
 The Leo Express families (`vehicle-rail/leo-express/`) are original art rendered from box models, not painted: `render.py` is an orthographic box raycaster in the pak128 projection, and `railkit.py` calibrates it to native pak128.cs rail art. That calibration covers the front anchor per view (source-sheet pixels before the default rail `image_offset` [0, 4]), body half-width 0.92 carunit, side wall height 10 model px, the ne/sw views drawn 18 % taller, and per-face shading. It fits CD_Bmz241 in all 8 views to within 1 px. Scale is 26.4 m = 13 carunits.
 
@@ -269,9 +287,9 @@ Articulated units are modelled on one u axis and each car's tile keeps only its 
 
 ### Old style: painted rail sprites (`tools/railpaint/`)
 
-*Only for the sheets that are still there. New trains: "Trains: the new style" above.*
+*Only for the sheets that are still there. New trains: "Trains: the new style" above. Since 1 January 2027 no diesel unit comes from here: `cd_sukafon.py`, `cd_rs1.py`, `cd_84x_85x.py`, `cd_642.py` and `cd_814.py` have no sheets left.*
 
-Every ČD diesel and electric unit family (`vehicle-rail/ceske-drahy/`) is painted, not rendered: its sheets are zone-map repaints of upstream pak128.CS / pak128_czr drawings (TommPa9, Sim and others), so they keep the native pak128.cs look and shading. `body.py` builds a per-pixel zone map of one sprite row from row rules in the pure views (ne/sw sides, nw/se ends), and `warp.py` carries it into the diagonal views (each is a sheared copy of a pure view). Every pixel gets a zone, a row offset k and a position u along the car. `paint.py` then recolours zone by zone, multiplying by each pixel's shade factor so the original lighting survives. `palette.py` holds the shared colours: Najbrt, PID, ČD red-cream, IDPK, the battery-unit scheme and JMK.
+Every ČD electric unit family (`vehicle-rail/ceske-drahy/`) is painted, not rendered: its sheets are zone-map repaints of upstream pak128.CS / pak128_czr drawings (TommPa9, Sim and others), so they keep the native pak128.cs look and shading. `body.py` builds a per-pixel zone map of one sprite row from row rules in the pure views (ne/sw sides, nw/se ends), and `warp.py` carries it into the diagonal views (each is a sheared copy of a pure view). Every pixel gets a zone, a row offset k and a position u along the car. `paint.py` then recolours zone by zone, multiplying by each pixel's shade factor so the original lighting survives. `palette.py` holds the shared colours: Najbrt, PID, ČD red-cream, IDPK, the battery-unit scheme and JMK.
 
 `panter.py` is the shared RegioPanter body: cars `A` (pantograph cab, cab at the front), `M` (middle) and `B` (cab at the rear), plus `P` in `cd_panter.py` (a B car with A's pantograph, via `panto_xfer.py`). A livery is a dict of zone → colour or callable(ctx). The zone names and the `paint_car` / `sheet` / `geo` API are documented at the top of `panter.py`. To add a scheme on the same silhouette, write one more dict (see the ČD ones in `cd_panter.py`) and add its family to `FAMILIES`. `interpanter.py` recolours the InterPanter class by class; it has only one livery. `cd_panter_yaml.py` generates the Panter `family.yaml` files so they stay uniform.
 
@@ -444,7 +462,7 @@ Made on 2026-12-28 after the Liberecký timetable session's list (`LBK/2026-12-2
 - **Trams** (`VZ-DPLiberec-tram`): `python tools/tramrender/liberec.py` paints T3R.PV and T3M.04 on the Olomouc T3R.P sheet and T3R.PLF and T3R.SLF on the Prague T3R.PLF sheet, zone by zone; the SLF takes the single-arm pantograph of the Plzeň sheet, shifted onto the same body. It reads those sheets at run time, so run it again after changing one of them. All four couple with each other. Left out: EVO 2 no. 84, T3SUCS, T3R.P.
 - **Town buses** (`VZ-DPLiberec-bus`, palettes in `tools/busrender/lbkraj.py`, listed in `more_towns.py`): white over an orange-yellow band and a green foot; the SORs with the black face and the green rear, the Urbino 18 with a green roof.
 - **Single regional buses** (`VZ-IDOL-bus` through `idsjmk.py`, `regions.py` and `praha_small.py`; `VZ-MHDCeskaLipa-bus`, `VZ-MHDJablonec-bus`): the paints by the words of the bus register only, no photographs seen. The Isuzu Citibus is drawn on the BMC Neocity's box, the Sprinters of Bus Design and VDL on the Erduman's.
-- ČD 841.3 in the kraj's colours is a second livery of `841_3` (`cd_rs1.py`). The Conecto of Česká Lípa in the paint of Třebíč is `VZ-IREDO-Conecto_LF-bilacervenypruh`.
+- ČD 841.3 in the kraj's colours is a second livery of `841_3` (`tools/blendrender/rs1.py`). The Conecto of Česká Lípa in the paint of Třebíč is `VZ-IREDO-Conecto_LF-bilacervenypruh`.
 
 ### Town fleets of the Ústecký kraj and Vysočina (`tools/busrender/more_towns.py`)
 

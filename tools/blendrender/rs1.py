@@ -80,6 +80,23 @@ def vysocina(p,d):                                                  # 841 014: v
     V=town(p,d); u,z=p.seen,p.z; m=wrap(p); B=(42,52,142); G=(66,158,58); p.put(m,B); p.put(m&(np.mod(u+z*.9,6.4)<2.9),G); p.put(m&(z<1.35),G)
     w=m&(z>1.35)&(z<2.57)&((d>7.79)|(d<5.17)); p.put(w,(150,158,168)); q=w&(z<1.35+.42*(.6+.5*np.abs(np.mod(u*1.1,1)-.5)*2)); p.put(q,(196,176,140)); p.put(q&(np.mod(u*1.1,2)<1),(176,112,92)); p.put(q&(np.mod(u*1.1,3)<1),(206,196,172))
     p.put(m&(z<1.07),WHITE); return {**V,"door":(36,60,160)}
+def trebic(p,d):                                                    # 841 003, vlaky.net 5820: pale above with the red block of the town, photographs of the old town from the glass down to a white sill
+    V=town(p,d); u,z=p.seen,p.z; m=wrap(p); p.put(m,(206,204,194)); lo=m&(z<1.95)&(z>1.02)&((d>7.79)|(d<5.17)); p.put(lo,(168,118,66)); p.put(lo&(noise(u,z,.62,71)>.52),(112,74,48)); p.put(lo&(noise(u*.8,z*1.6,.34,72)>.60),(206,182,140)); p.put(lo&(noise(u,z,.9,73)>.60),(36,88,150)); p.put(lo&(z<1.22)&(noise(u,z,.3,74)>.5),(74,92,44))
+    for s in (1,-1): c=-MID if s==1 else MID; q=p.side(s); p.put(q&rr(u,z,c-3.9,c-2.5,2.52,2.90,.03),(196,24,44)); p.word(q,u,c-3.7,c-2.7,2.62,2.80,WHITE,size=.10); p.word(q,u,c-2.0,c+3.0,2.60,2.84,(40,62,92),size=.13)
+    return {**V,"door":(196,194,182)}
+def zdarnadsazavou(p,d):                                            # 841 004, Železničář 20/2014: dark teal, gold-edged stars with photographs, gold lettering
+    V=town(p,d); u,z=p.seen,p.z; m=wrap(p); p.put(m,(12,50,66)); p.put(m&(noise(u,z,1.4,81)>.60),(18,72,88))
+    for x,y,r in ((2.7,1.75,1.05),(9.0,1.70,.95),(11.6,1.9,1.10)):
+        a=np.arctan2(z-y,d-x); D=np.hypot(d-x,z-y); e=r*(.74+.26*np.abs(np.cos(a*4))); g=m&(D<e); p.put(g,(214,166,52)); i=m&(D<e-.13); p.put(i,(122,142,84)); p.put(i&(noise(u,z,.30,82)>.52),(206,196,176)); p.put(i&(noise(u,z,.24,83)>.64),(156,72,44)); p.put(i&(z>y+.35),(150,184,206))
+    for s in (1,-1): c=-MID if s==1 else MID; q=p.side(s); p.word(q,u,c-3.2,c+3.2,2.56,2.86,(226,176,48),size=.14); p.word(q,u,c-1.6,c+1.6,1.00,1.20,WHITE,size=.10)
+    return {**V,"door":(14,44,58)}
+def havlickuvbrod(p,d):                                             # 841 005, Železničář 20/2014: the town square as a panorama over a rust-brown band with a white name
+    V=town(p,d); u,z=p.seen,p.z; m=wrap(p); p.put(m,(178,196,206)); k=np.floor(u/.62); h=2.05+.36*(np.abs(np.sin(k*12.9))); w=m&(z<h)&(z>1.45); hue=np.mod(np.abs(np.floor(k*7.7)),4)
+    for i,c in enumerate(((222,190,140),(206,140,96),(214,206,186),(190,166,90))): p.put(w&(hue==i),c)
+    p.put(w&(z>h-.16),(158,70,44)); p.put(w&(np.mod(u,.31)<.13)&(np.mod(z,.30)<.15)&(z<h-.2),(74,66,64)); p.put(m&(z<1.45),(122,44,24)); p.put(m&(z<1.45)&(z>1.37),(226,172,60))
+    s_=m&(np.abs(d-3.0)<.34*np.interp(z,[.9,2.0,2.5,2.9],[1,.8,.5,.3]))&(z<2.8); p.put(s_,(96,98,92)); p.put(s_&(noise(u,z,.2,91)>.55),(150,152,142))
+    for s in (1,-1): c=-MID if s==1 else MID; q=p.side(s); p.word(q,u,c-1.9,c+2.9,1.04,1.28,WHITE,size=.13)
+    return {**V,"door":(112,42,26)}
 def odeg(p,d):                                                      # 841 065 and sisters, DLB 650 069 Bílý Kostel: yellow cabs and door frames up to the roof, green foot and two green lines
     z=p.z; p.put(z<3.3,WHITE); cab=d<1.43+.46*(z-1.16)*(z>1.16); p.put(cab|(~p.flank),OD_Y); p.put(p.flank&(d>5.17)&(d<7.79),OD_Y); ray=p.flank&(d<5.17)&(z>2.6)&(np.mod(z-.06*d,.30)<.13); p.put(ray,OD_Y)
     p.put((~p.flank)&(z<1.0)|(d<1.43)&(z<.80),OD_G); p.put(p.flank&(z<.66),OD_G)
@@ -165,9 +182,9 @@ def trilex(p,d):                                                    # Trilex.jpg
     for s in (1,-1): p.word(p.side(s),d,8.5,10.4,2.63,2.89,TR_O,size=.12); p.word(p.side(s),d,2.6,4.2,1.00,1.16,(120,126,128))
     p.put((~p.flank)&(z<.98),(84,90,92)); return dict(roof=(198,201,201),door=TR_O,lip=(70,74,77),light=.2)
 
-WRAPS=("velkemezirici","jaromerice","namest","chotebor","novemestonamorave","bystricenadpernstejnem","rodinnepasy","jihlava","vysocina")
+WRAPS=("velkemezirici","jaromerice","namest","chotebor","novemestonamorave","bystricenadpernstejnem","rodinnepasy","jihlava","vysocina","trebic","zdarnadsazavou","havlickuvbrod")
 LIVERIES=dict(najbrt1=lambda p,d:najbrt(p,d,WHITE),najbrt2=lambda p,d:najbrt(p,d,NAVY),velkemezirici=velkemezirici,jaromerice=jaromerice,namest=namest,chotebor=chotebor,novemestonamorave=novemestonamorave,
-    bystricenadpernstejnem=bystricenadpernstejnem,rodinnepasy=rodinnepasy,jihlava=jihlava,vysocina=vysocina,odeg=odeg,libereckykraj=liberec,pardubickykraj=pardubicky,hzlkremovacervena=hzl,dukzelenobila=dukzb,
+    bystricenadpernstejnem=bystricenadpernstejnem,rodinnepasy=rodinnepasy,jihlava=jihlava,vysocina=vysocina,trebic=trebic,zdarnadsazavou=zdarnadsazavou,havlickuvbrod=havlickuvbrod,odeg=odeg,libereckykraj=liberec,pardubickykraj=pardubicky,hzlkremovacervena=hzl,dukzelenobila=dukzb,
     pidsedocervena=pid,svetlesheda=plain,plzenskykraj=plzensky,ideska=ideska,oranzovozelena=gwtr,agilis=agilis,vogtlandbahn=vogtland,oberpfalzbahn=oberpfalz,egronet=egronet,trilex=trilex)
 O=dict(V)
 

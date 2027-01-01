@@ -19,13 +19,12 @@ the owner's. Later the other vehicles, stations and buildings follow.
 
 - [x] ČD **847** RegioFox, all four liveries (1 January 2027).
 - [x] ČD **844** RegioShark, all three liveries (1 January 2027).
-- [ ] All other families in `vehicle-rail/`. Nothing is chosen yet; proposed first: the locomotives 714, 750.7 and 754 with the
+- [x] Every diesel unit and railcar of every operator, 46 families (1 January 2027; table in `CLAUDE.md`).
+- [ ] All other families in `vehicle-rail/`: electric and battery units, locomotives, coaches. Nothing is chosen yet; proposed first: the locomotives 714, 750.7 and 754 with the
   Bdmteeo 294 / 296 and Bdpee 231 coaches. Those coaches now sit about 3 px too high in the diagonal views and show no bogies there.
 
 ## Missing types and liveries
 
-- [ ] ČD **841.3** in Liberecký kraj colours, when the 9 ex-SWEG cars start on
-  13 Dec 2026 (Frýdlant lines): reuse the 840 `libereckykraj` paint.
 - [ ] Havířovsko III (kraj contract, Transdev Slezsko): 4 hydrogen SOR NSF 12 + 9
   CNG buses in the red ODIS scheme from 12/2027 on the Havířov – Ostrava lines.
   They go into `VZ-ODIS-bus` once the CNG type is known.

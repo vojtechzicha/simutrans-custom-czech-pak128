@@ -25,6 +25,7 @@ his stripes, wedges and window frames survive in the shared ČD colours. Colours
 are albedos as seen on the south-facing side (w / e views); FACT darkens them
 per view and face like his own palette steps.
 """
+import os
 import numpy as np
 from PIL import Image
 
@@ -260,6 +261,8 @@ def even_slots(cols, n):
 
 
 def save(a, path):
+    if os.path.exists(os.path.splitext(path)[0] + "@2x.png"):
+        raise SystemExit(f"{path} is made from a 3D model now (tools/blendrender/sheet.py); name only the families still drawn here")
     Image.fromarray(a.astype(np.uint8)).save(path)
     v = hexarr(a)
     bad = set(np.unique(v).tolist()) & (SPECIAL - KEEP_SPECIAL - {0x6B6B6B, 0xC1B1D1, 0x9B9B9B})

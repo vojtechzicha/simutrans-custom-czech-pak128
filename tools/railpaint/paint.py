@@ -88,6 +88,8 @@ def save_sheet(rows, path):
     """Write sprite rows (uint8 [128, 1024, 3] each) as one sheet and warn about
     special colours other than lit glass and lamps."""
     out = np.concatenate(rows, axis=0)
+    if os.path.exists(os.path.splitext(path)[0] + "@2x.png"):
+        raise SystemExit(f"{path} is made from a 3D model now (tools/blendrender/sheet.py); name only the families still drawn here")
     Image.fromarray(out).save(path)
     v = hexarr(out)
     bad = set(np.unique(v).tolist()) & (SPECIAL - KEEP_SPECIAL)
