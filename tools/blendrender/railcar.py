@@ -17,6 +17,10 @@ def section(wall,top,p=2.5,step=.025):
     a=np.linspace(0,np.pi/2,900); W=np.r_[ww,ww[-1]*np.cos(a[1:])**(2/p)]; Z=np.r_[zz,z[-1]+(top-z[-1])*np.sin(a[1:])**(2/p)]; W[-1]=0
     s=np.r_[0,np.cumsum(np.hypot(np.diff(W),np.diff(Z)))]; t=np.linspace(0,s[-1],int(s[-1]/step)+1); return np.interp(t,s,W),np.interp(t,s,Z)
 
+def polysec(pts,step=.025):
+    """a cross section with edges: pts = [(half width, z)] from the sill to the middle of the roof"""
+    w,z=np.array(pts,float).T; s=np.r_[0,np.cumsum(np.hypot(np.diff(w),np.diff(z)))]; t=np.unique(np.r_[np.linspace(0,s[-1],int(s[-1]/step)+1),s]); return np.interp(t,s,w),np.interp(t,s,z)
+
 def _end(w,D,n,B,m):
     """the plan of an end from its middle to the side: x back from the tip, y, equal steps"""
     D=min(D,w+.02); a=np.linspace(0,np.pi/2,500); y=np.sin(a)**(2/n); x=D*(1-np.cos(a)**(2/n))+B*y*y*min(1,w/.6); y=y*w
@@ -107,6 +111,21 @@ def buffers(x,e,z=1.05,y=.875,rect=False,col=(58,56,54),reach=.6):
         prim("cyl",(x-e*(reach/2+.03),s*y,z),(reach-.06,.20,.20),(70,67,63),.6,axis="x"); prim("box",(x-e*reach*.85,s*y,z),(.10,.34,.34),(64,61,58),.7)
         if rect: prim("box",(x-e*.03,s*y,z),(.06,.62,.34),col,.55,bev=.02)
         else: prim("cyl",(x-e*.03,s*y,z),(.06,.45,.45),col,.5,axis="x")
+def plough(x,e,col,lip,wt=1.38,wb=.98,top=.92,bottom=.20,lean=.10,depth=.9,slope=.6,stripes=None,edge=.34):
+    """the plough under an end whose face is at x: wt, wb = half widths at the top and the bottom edge"""
+    z=np.linspace(bottom,top,60); w=np.interp(z,[bottom,bottom+(top-bottom)*.25,bottom+(top-bottom)*.6,top],[wb,wb+(wt-wb)*.35,wt-.05,wt]); X0=x-e*depth
+    tip=lambda z: x-e*lean*float(np.clip((top-z)/(top-bottom),0,1))**2; a=lambda z:(tip(z),.5,2.6,.05); b=lambda z:(X0,.02,6,0)
+    def pnt(p):
+        p.put(p.z>0,col,.5)
+        if stripes: p.put((np.mod(p.y+.5*p.z,.34)<.17)&(p.nx*e>.3),stripes)
+        p.put(p.z<edge,lip,.45); p.weather(9)
+    hull((w,z),a if e>0 else b,b if e>0 else a,pnt,cut=lambda X,Y,Z:(e*(X-X0)<.1)|(e*(X-X0)<depth*.68-(Z-bottom)*slope),m=60,name="plough")
+def hoses(x,e,ys=(.34,.52),z0=.42,z1=.92):
+    for s in (-1,1):
+        for y in ys: prim("cyl",(x,s*y,(z0+z1)/2),(.06,.06,z1-z0),(22,22,24),.6)
+def louvre(p,m,u,step=.16,a=(16,17,20),b=(96,100,104)):
+    """slats across u in the opening m"""
+    p.put(m,a,.8); p.put(m&(np.mod(u,step)<step*.3),b,.6)
 def hook(x,e,z=1.02):
     prim("box",(x-e*.20,0,z),(.30,.09,.16),(74,70,66),.6); prim("box",(x-e*.10,0,z-.20),(.08,.10,.36),(62,59,56),.6)
     for s in (-1,1): prim("cyl",(x-e*.16,s*.42,z-.22),(.07,.07,.42),(22,22,24),.6)

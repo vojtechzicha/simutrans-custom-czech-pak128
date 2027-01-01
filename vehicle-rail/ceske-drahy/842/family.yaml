@@ -1,6 +1,6 @@
 agency: CeskeDrahy
 type: "842"
-copyright: Sim
+copyright: vojtechzicha      # original art: a 3D model rendered by tools/blendrender
 
 # Windows light up at night only while passengers are aboard.
 windows_lit_when_loaded: true
@@ -26,8 +26,11 @@ display:
 # 1st class); either can stand wherever the other can. Each is drawn with its
 # cab at the rear and ends a set; its -front twin is the same car turned round
 # (cab ahead) and leads one.
-# Sources: pak128cs rail-psg mail/842_843/842_balkan.png (842 body), pak128.cs
-# vehicle.motorak.853_854.pak (954) and vehicle.motorak.854_uni.pak (054).
+#
+# Sprites: a 3D model in the new style (January 2027). One script for the 842, 843 and 854 and the
+# cars that run with them, every side measured on a photograph and scaled to the published length.
+# `<livery>@2x.png` is the same sheet at double size, shown when zoomed in. Regenerate: `python
+# tools/blendrender/sheet.py ceske-drahy/842`.
 
 vehicles:
   # 25.2 m, 64 seats, 46 t, 2 x 242 kW (Tedom), 100 km/h. Brno "S41/S6" and
@@ -36,7 +39,6 @@ vehicles:
     role_en: "railcar"
     role_cs: "motorový vůz"
     row: 0
-    liveries: [najbrt1, najbrt2]
     head: true
     tail: true
     prev: ["054", "954-front", "954.2-front", "842", "954", "954.2", "843/843", "843/943"]
@@ -219,13 +221,10 @@ liveries:
   - color: najbrt1
     name_en: "Najbrt 1"
     name_cs: "Najbrt 1"
-    source: painted on the pak128cs 842_balkan body (tools/railpaint/cd_84x_85x.py, ČD Najbrt palette; umbra roof)
   - color: najbrt2
     name_en: "Najbrt 2"
     name_cs: "Najbrt 2"
-    source: painted on the pak128cs 842 / pak128.cs 854-set bodies (sapphire roof, light gutter line)
-  # trailers only: the 842s left red-cream during the 2009-13 rebuild
+  # the 842s left it during the 2009-13 rebuild, many trailers still wear it
   - color: cervenokremova
     name_en: "red-cream"
     name_cs: "červeno-krémová"
-    source: painted on the pak128.cs 954 / 054 bodies (ČD red with the cream band at lamp level)

@@ -1,6 +1,6 @@
 agency: CeskeDrahy
 type: "843"
-copyright: Sim
+copyright: vojtechzicha      # original art: a 3D model rendered by tools/blendrender
 
 # Windows light up at night only while passengers are aboard.
 windows_lit_when_loaded: true
@@ -26,8 +26,12 @@ display:
 # runs in multiple with a whole 814.0 RegioNova set, ahead of it or behind it
 # and either way round (e.g. Krnov - Opava východ 2026); cross-family, so
 # Najbrt 2 only.
-# Sources: pak128cs rail-psg mail/842_843/843_balkan.png, 043_balkan.png,
-# 943_balkan.png (bodies; Najbrt 1 as reference for the zone map).
+#
+# Sprites: a 3D model in the new style (January 2027). One script for the 842, 843 and 854 and the
+# cars that run with them, every side measured on a photograph and scaled to the published length.
+# The 043 and 943 are `length: 10`, their own size (19.7 m; the drawing had 9). `<livery>@2x.png`
+# is the same sheet at double size, shown when zoomed in. Regenerate: `python
+# tools/blendrender/sheet.py ceske-drahy/843`.
 
 vehicles:
   # 25.2 m, 55 seats, 56 t, 2 x 300 kW diesel-electric (600 kW), 110 km/h.
@@ -87,17 +91,16 @@ vehicles:
       retire_month: 12
       waytype: track
       freight: Passagiere
-      length: 9
+      length: 10
     extended:
       axles: 4
 
   # Bftn 791 (ex 943): 19.7 m control car, 64 seats, 30 t, 120 km/h, 11 built,
-  # 10 in service at Olomouc. 3 x Najbrt 1, 8 x Najbrt 2 (red-cream is history).
+  # 10 in service at Olomouc. 3 x Najbrt 1, 8 x Najbrt 2 (red-cream until about 2010).
   - id: "943"
     role_en: "control car Bftn 791"
     role_cs: "řídicí vůz Bftn 791"
     row: 2
-    liveries: [najbrt1, najbrt2]
     head: false
     tail: true
     prev: ["843", "043", "842/054"]
@@ -116,7 +119,7 @@ vehicles:
       retire_month: 12
       waytype: track
       freight: Passagiere
-      length: 9
+      length: 10
     extended:
       axles: 4
 
@@ -126,7 +129,6 @@ vehicles:
     role_en: "front control car Bftn 791"
     role_cs: "přední řídicí vůz Bftn 791"
     row: 3
-    liveries: [najbrt1, najbrt2]
     head: true
     tail: false
     prev: ["043", "843", "842/842", "842/954", "842/954.2", "943"]  # another set ahead (two sets in multiple)
@@ -145,7 +147,7 @@ vehicles:
       retire_month: 12
       waytype: track
       freight: Passagiere
-      length: 9
+      length: 10
     extended:
       axles: 4
 
@@ -153,12 +155,9 @@ liveries:
   - color: najbrt1
     name_en: "Najbrt 1"
     name_cs: "Najbrt 1"
-    source: painted on the pak128cs 843 / 043 / 943 balkan bodies (tools/railpaint/cd_84x_85x.py; stainless-grey roof)
   - color: najbrt2
     name_en: "Najbrt 2"
     name_cs: "Najbrt 2"
-    source: painted on the same bodies (sapphire roof, light gutter line, sky-blue cab cap)
   - color: cervenokremova
     name_en: "red-cream"
     name_cs: "červeno-krémová"
-    source: painted on the same bodies (ČD 1990s red with one cream band at lamp level)

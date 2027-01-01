@@ -67,12 +67,12 @@ locomotive types a savegame still runs.
 | ČD řada 841 (Stadler RegioSpider) | Najbrt 1, nine wraps of Kraj Vysočina and its towns, ODEG |
 | ČD řada 841.2 (Stadler RegioSpider) | DÚK zeleno-bílá, HzL krémovo-červená, Pardubický kraj, PID šedo-červená, Najbrt 2, světle šedá |
 | ČD řada 841.3 (Stadler RegioSpider) | PID šedo-červená, Liberecký kraj |
-| ČD řada 842 ("Kvatro") + 054 / 954 trailers | Najbrt 1, Najbrt 2; trailers Najbrt 2, červeno-krémová |
-| ČD řada 843 ("Rakev") + 043 / 943 trailers | Najbrt 1, Najbrt 2, červeno-krémová (943 Najbrt only) |
+| ČD řada 842 ("Kvatro") + 054 / 954 trailers | Najbrt 1, Najbrt 2, červeno-krémová; trailers Najbrt 2, červeno-krémová |
+| ČD řada 843 ("Rakev") + 043 / 943 trailers | Najbrt 1, Najbrt 2, červeno-krémová |
 | ČD řada 844 (PESA RegioShark), **new style** | Najbrt 2, Pardubický kraj, Plzeňský kraj |
 | ČD řada 847 (PESA RegioFox), **new style** | Najbrt 2, PID šedo-červená, Plzeňský kraj, Pardubický kraj |
 | ČD řada 848 (Stadler GTW 2/6) | Najbrt 2 with Olomoucký kraj decals |
-| ČD řada 854 ("Hydra") | Najbrt 2, červeno-krémová |
+| ČD řada 854 ("Hydra") | Najbrt 2, červeno-krémová, ČSD krémovo-červená |
 | ČD řada 1216 (Siemens Taurus; the railjet pair runs cab-first) | Najbrt 2, railjet |
 | ČD coaches built for ČD, UIC-Z: Ampz 143, Ampz 146, Bmz 241, Bmz 245, WRmz 815, WLABmz 826 | Najbrt 2 |
 | ČD ex-ÖBB coaches: Bmz 226 / 232 / 234 / 235 / 229 / 224, Bdmz 223, Bdmpz 227, Bhmpz 228, ABmz 346, Amz 138, WRmz 817, Bcmz 834 | Najbrt 2; Bmz 232 also ÖBB šedo-červená |

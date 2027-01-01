@@ -1,6 +1,6 @@
 agency: CeskeDrahy
 type: "854"
-copyright: Sim
+copyright: vojtechzicha      # original art: a 3D model rendered by tools/blendrender
 
 # Windows light up at night only while passengers are aboard.
 windows_lit_when_loaded: true
@@ -16,10 +16,11 @@ display:
 # Rakovník); about 10-20 remain as reserves at Brno, Praha-Libeň and Trutnov and
 # are being sold or scrapped. Its trailers (954 control cars, 054 intermediate
 # cars) now run behind the 842 and live in that family.
-# Source: pak128.cs vehicle.motorak.853_854.pak ("CD 854 Hydra" body; the ČSD
-# M 296.1 and the uni_854 sheet serve as extra references for the zone map).
-# Runs in multiple with an 814.0 + 914 RegioNova pair (either orientation),
-# ahead of it or behind it, in any livery (Kladno - Rakovník, 2026).
+#
+# Sprites: a 3D model in the new style (January 2027). One script for the 842, 843 and 854 and the
+# cars that run with them, every side measured on a photograph and scaled to the published length.
+# `<livery>@2x.png` is the same sheet at double size, shown when zoomed in. Regenerate: `python
+# tools/blendrender/sheet.py ceske-drahy/854`.
 
 vehicles:
   # 24.79 m, 48 seats, 50 t, 596 kW Caterpillar 3412E, hydrodynamic, 120 km/h.
@@ -56,9 +57,12 @@ liveries:
   - color: cervenokremova
     name_en: "red-cream"
     name_cs: "červeno-krémová"
-    source: painted on the pak128.cs 854 body (ČD red with the 600 mm cream band round the car)
   # every ČD car in 2024-26
   - color: najbrt2
     name_en: "Najbrt 2"
     name_cs: "Najbrt 2"
-    source: painted on the pak128.cs 854 body (sapphire roof darkened by exhaust soot, light gutter line)
+  - color: polomaceny
+    name_en: "ČSD cream-red"
+    name_cs: "ČSD krémovo-červená"
+    # 854.021 and 027 in the scheme of the M 296.1: cream round the windows, red below and a thin
+    # red line under the grey roof

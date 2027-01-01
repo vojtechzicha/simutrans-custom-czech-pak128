@@ -72,17 +72,31 @@ def colour(f):
 
 def build(name,liv,tmp):
     """-> the sheet, the sheet at double size"""
-    f=FAMILIES[name]; rows=len(f["metres"]); jobs=[]; d=Path(tmp); thin=f["liveries"][liv]; has=range(rows)
+    f=FAMILIES[name]; rows=len(f["metres"]); d=Path(tmp); thin=f["liveries"][liv]; has=range(rows)
     if isinstance(thin,dict): has=thin.get("rows",has); thin=thin.get("thin")
     said=[int(v["fields"]["length"]) for v in sorted(yaml.safe_load((ROOT/"vehicle-rail"/name/"family.yaml").read_text(encoding="utf-8"))["vehicles"],key=lambda v:v["row"])]
     want=[length(m) for m in f["metres"]]
     if sorted(set(said))!=sorted(set(want)): sys.exit(f"{name}: length in family.yaml is {said}, {f['metres']} m are {want}")
-    for kind,env,samples in (("c",{},"32"),("m",{"MASK":"1"},"8")):
-        (d/kind).mkdir(parents=True,exist_ok=True)
-        jobs.append(subprocess.Popen(["blender","-b","-P",str(HERE/f["script"]),"--",str(d/kind),"all",str(SS),samples],env={**os.environ,"FAMILY":name,"LIVERY":liv,"ROWS":",".join(map(str,has)),**env},stdout=subprocess.PIPE,stderr=subprocess.STDOUT,text=True))
-    for j in jobs:
-        log=j.communicate()[0]
-        if j.returncode or "Traceback" in log: sys.exit(log[-3000:])
+    def render(views):
+        """both passes of the given [(row, column)], the colours and the masks at the same time"""
+        cols=",".join(map(str,sorted({c for _,c in views}))); rs=",".join(map(str,sorted({r for r,_ in views}))); jobs=[]
+        for kind,env,samples in (("c",{},"32"),("m",{"MASK":"1"},"8")):
+            (d/kind).mkdir(parents=True,exist_ok=True)
+            jobs.append(subprocess.Popen(["blender","-b","-P",str(HERE/f["script"]),"--",str(d/kind),cols,str(SS),samples],env={**os.environ,"FAMILY":name,"LIVERY":liv,"ROWS":rs,**env},stdout=subprocess.PIPE,stderr=subprocess.STDOUT,text=True))
+        for j in jobs:
+            log=j.communicate()[0]
+            if j.returncode or "Traceback" in log: sys.exit(log[-3000:])
+    def bad(r,c):
+        """a busy graphics card once returned noise without an error: the two passes must show the same outline (sound ones differ by 0.2-0.6 %)"""
+        try: a,m=[png16(d/k/f"c{r+1}_{c}.png") for k in "cm"]
+        except OSError: return True
+        o=m[...,3]>.99; n=o.sum(); return a.shape!=m.shape or n<2000 or (o&(a[...,3]<.97)).sum()>.015*n or ((a[...,:3].max(-1)>.12)&(m[...,3]<.01)&(a[...,3]>.3)).sum()>.015*n
+    todo=[(r,c) for r in has for c in range(8)]
+    for turn in range(4):
+        render(todo); todo=[v for v in todo if bad(*v)]
+        if not todo: break
+        print(f"{name}/{liv}: {len(todo)} views came out damaged, again",flush=True)
+    else: sys.exit(f"{name}/{liv}: views stay damaged: {todo}")
     sheets=[np.zeros((128*k*rows,1024*k,4),np.uint8) for k in (1,2)]
     for r in has:
         for c in range(8):

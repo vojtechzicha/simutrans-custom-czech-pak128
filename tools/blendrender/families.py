@@ -38,3 +38,13 @@ NOVA=("zlutozelena","najbrt2","pidsedocervena")
 FAMILIES["ceske-drahy/814_0"]=dict(script="m814.py",metres=(14.22,)*4,lamps=("head","tail","head","tail"),liveries=none(*NOVA,"plzenskykraj","pardubickykraj","vysocina","ropmoravskoslezsko","loutky","hereret"))
 FAMILIES["ceske-drahy/814_2"]=dict(script="m814.py",metres=(14.22,13.97,14.22),lamps=("head",None,"tail"),liveries=none(*NOVA))
 FAMILIES["gw-train-regio/814_5"]=dict(script="m814.py",metres=(14.22,)*4,lamps=("head","tail","head","tail"),liveries=none("oranzovozelena"))
+# ČD 842, 843, 854 with their trailers and control cars
+FAMILIES["ceske-drahy/842"]=dict(script="m84x.py",metres=(25.2,24.5,24.5,24.5,24.5,24.5),lamps=("both","both","tail","head","tail","head"),
+                                 liveries=dict(najbrt1=dict(rows=(0,)),najbrt2=YELLOW,cervenokremova=YELLOW))
+FAMILIES["ceske-drahy/843"]=dict(script="m84x.py",metres=(25.2,19.7,19.7,19.7),lamps=("both","both","tail","head"),liveries=none("najbrt1","najbrt2","cervenokremova"))
+FAMILIES["ceske-drahy/854"]=dict(script="m84x.py",metres=(24.79,),lamps=("both",),liveries=none("cervenokremova","najbrt2","polomaceny"))
+# Alstom Coradia LINT: 41.81 m in two halves, 27.26 m in one car
+for path,liv in (("arriva/846",none("arrivamodra","bilooranzova")),("leo-express/846",none("bilooranzova")),("leo-express/648",none("modrostribrnazluta"))):
+    FAMILIES[path]=dict(script="lint.py",metres=(20.905,20.905),lamps=("head","tail"),liveries=liv)
+for path,liv in (("arriva/832",none("arrivamodra","bilooranzova")),("leo-express/832",none("bilooranzova"))):
+    FAMILIES[path]=dict(script="lint.py",metres=(27.26,),lamps=("both",),liveries=liv)
