@@ -1,5 +1,5 @@
-"""The look of the old rendered trains (agreed on 2026-09-26, replaced by tools/blendrender on 2027-01-01). Still read by the
-tram models (tools/tramrender/fieldtram.py) and the cars of the Petřín funicular (dpp_funicular.py): colours of roof, gutter and
+"""The look of the old rendered trains (agreed on 2026-09-26, replaced by tools/blendrender on 2027-01-01). Still read by
+the cars of the Petřín funicular (dpp_funicular.py): colours of roof, gutter and
 pantographs, and polish(img, **POLISH), the outline, face edges and more saturated colours put on a rendered sheet. Special
 colours are left bit-exact.
 """

@@ -171,8 +171,8 @@ Every object's `copyright=` line carries the **original upstream credit first**,
 
 ## Sprites / PNG
 
-- One PNG per livery, located at `<family>/sprites/<color>.png`. Pre-composited at the final size — the build copies it verbatim. New trains also have `<color>@2x.png`, the same sheet at double size.
-- How a sheet is made depends on the kind: trains only as 3D models ("Trains: the new style"), the others as their sections say.
+- One PNG per livery, located at `<family>/sprites/<color>.png`. Pre-composited at the final size — the build copies it verbatim. Trains and trams also have `<color>@2x.png`, the same sheet at double size.
+- How a sheet is made depends on the kind: trains and trams only as 3D models ("Trains and trams: the new style"), the others as their sections say.
 - Tile size is 128×128 (pak128). Width is `8 × 128 = 1024 px`; height is `vehicles × 128 px`.
 - **One set of images per vehicle** in the source PNG. The build may derive a second set from it (see "Night-lit windows"); never draw a separate loaded/empty sheet.
 - Rows in the PNG correspond to vehicles in `family.yaml`, in declaration order. The DAT references tiles via `<basename>.<row>.<col>`.
@@ -189,20 +189,21 @@ Convention: a vehicle's windows light up at night **only while passengers are ab
 - Set `windows_lit_when_loaded: true` in `family.yaml` (every family does). The build then copies the sheet as the loaded image (`freightimage`, shown whenever at least one passenger is aboard) and writes a derived `<basename>-unlit.png` for `emptyimage`, where each lit-window special is swapped for a plain colour one step away (`0x4D4D4D` → `0x4D4D4E`, …). The two look identical by day; at night only a loaded vehicle's windows glow.
 - Needs Pillow at build time.
 
-### Trains: the new style (`tools/blendrender/`)
+### Trains and trams: the new style (`tools/blendrender/`)
 
-**The owner, 1 January 2027: "we'll never do the old style train ever again. We'll make sure all match the 847 scale but take inspiration from CZTR."** Everything in `vehicle-rail/` that is made or changed from now on is a 3D model rendered in Blender, like the RegioFox `vehicle-rail/ceske-drahy/847`, the first one and the pattern, and the RegioShark `844`. CZTR ("Czech realistic replacement") is the OpenTTD set whose look the owner wants: soft light, muted and slightly dirty paint, real roof equipment and running gear, a light ground shadow.
+**The owner, 1 January 2027: "we'll never do the old style train ever again. We'll make sure all match the 847 scale but take inspiration from CZTR."** Everything in `vehicle-rail/` and `vehicle-tram/` that is made or changed from now on is a 3D model rendered in Blender, like the RegioFox `vehicle-rail/ceske-drahy/847`, the first one and the pattern, and the RegioShark `844`. CZTR ("Czech realistic replacement") is the OpenTTD set whose look the owner wants: soft light, muted and slightly dirty paint, real roof equipment and running gear, a light ground shadow.
 
-- **Never use the old methods for a train again**: no box renders, no zone repaints of pak128.CS drawings, no ported drawings. Their scripts are gone (git history before 1 January 2027); what is left of them serves the funicular and the trams.
-- **A request for a train means the new style, without asking.** Also a new livery, an art fix or another operator's copy of a train that is still in the old style: model the train and do all liveries of that family, so that no family mixes the two. One body is one script, with the liveries of every operator that runs it.
-- **Every train is done** since 1 January 2027 (table below): all units and railcars, the metro, all 44 locomotive families and all 38 coach families. Only the cars of the Petřín funicular are still in the old style.
-- **Only trains so far.** Later every asset will be redone in this style; until the owner says so, trams, buses, trolleybuses, ships, stations, buildings and signs keep the methods described in their sections.
+- **Never use the old methods for a train or a tram again**: no box renders, no zone repaints of pak128.CS drawings, no ported drawings. Their scripts are gone (git history before 1 January 2027); what is left of them serves the funicular.
+- **A request for a train or a tram means the new style, without asking.** Also a new livery, an art fix or another operator's copy of a train that is still in the old style: model the train and do all liveries of that family, so that no family mixes the two. One body is one script, with the liveries of every operator that runs it.
+- **Every train is done** since 1 January 2027 (table below): all units and railcars, the metro, all 44 locomotive families, all 38 coach families and, since the same day, all 68 tram families. Only the cars of the Petřín funicular are still in the old style.
+- **Only trains and trams so far** (owner on 1 January 2027: "continue with trams. Remember one scale rule"). Later every asset will be redone in this style; until the owner says so, buses, trolleybuses, ships, stations, buildings and signs keep the methods described in their sections.
 - CZTR is inspiration, our trains are our own models. Its sets are under CC BY-SA 3.0; converting its sprites (tried on 2027-01-01, it works) would put that licence on our sheets, so only if the owner asks for it.
 
 #### Scale: all match the 847
 
 - Across and up 1 px = 1/3.667 m, for locomotives too (the old ones were drawn 2-3 px taller than coaches; no more).
 - Along the track `length` = metres x 11 / 22.2, rounded (`kit.length`): 7.5 m = 4, 14 m = 7, 16.5 m = 8, 19 m = 9, a 22.2 m section of the 847 = 11, 24.5 m = 12, 26.4 m = 13. Metres over the couplers or buffers, for a section of a unit up to the middle of the joint. `sheet.py` refuses a family.yaml that says otherwise, and the model fills its `length` exactly, so joints close.
+- Trams too: a T3 (14.65 m from car to car) = 7, a KT8D5 (31.2 m) = 6 + 3 + 6. Metres over the couplers as the cars stand coupled. When lengths change, trams in a save close up by themselves: the game puts vehicles right that stand more than one unit off, on loading (tested on 1 January 2027, 635 trams, 19 small gaps gone within 8 game minutes).
 - Keep the model's real size; never fit it to the old sheet, its outline or its `length`. Every vehicle of a train shares one scale and one rail line. (Fitting each car to our old outline made a double-decker and a single-decker uneven.)
 - A train that gets longer may no longer fit a platform: see "Before it ships".
 
@@ -216,7 +217,7 @@ Convention: a vehicle's windows light up at night **only while passengers are ab
    - **The graphics card fails without an error** when it is busy: noise, black squares, flat silhouettes (all three came on 1 January 2027, more often with 4 jobs). `sheet.py` looks at every view for it and repeats it; still look at every sheet before it ships.
    - A unit whose joints fall between whole lengths has `lengths` in `families.py` (GTW 17.30 + 4.06 + 17.30 m = 8 + 3 + 8): one scale for the whole unit, each section at its true place. Never squeeze or stretch a short module to a whole length. The five metro cars are 10 + 9 + 10 + 9 + 10 the same way, each on a row of its own.
    - The old savers refuse to write over a sheet that has an `@2x` twin.
-5. **Pantographs** (`railcar.pantograph`): one raised, the others lowered, head at `WIRE` 6.95 m. That is where it touches the wire of pak128.cs; the true height left a gap. Roof boxes are `trap`, high-voltage lines `insulator` and `rod`.
+5. **Pantographs** (`railcar.pantograph`): one raised, the others lowered, head at `WIRE` 6.95 m. That is where it touches the wire of pak128.cs; the true height left a gap. Over tram track the wire is higher: `TWIRE` 7.20 m in `tram.py`. Roof boxes are `trap`, high-voltage lines `insulator` and `rod`.
 6. **Set as full pixels, never blended**: passengers' glass in the lit special `4D4D4D` (cab glass stays plain), one lamp pixel a lamp (`FFFF53` in front, `FF211D` at the rear), and any thin line that matters, such as the yellow 1st class stripe, drawn about twice its height (owner: blended in it was "less visible than in photos").
 7. **A white or light grey roof needs `kit.light_roof`**, or domes and steps in it can't be seen (owner, comparing PID and Plzeň with Najbrt). Strengthening light and shadow in the finished picture was tried instead and only bleached the white.
 
@@ -251,10 +252,26 @@ A livery is only new paint on the same model. Lettering is a hint, not text. A l
 | `viaggio.py` | railjet of ČD and ÖBB, InterJet, ComfortJet |
 | `patrove.py`, `cityshuttle.py` | ČD Bdmteeo 294 / 296, 13Ev, ÖBB Wiesel; ÖBB 21-73 / 80-73 |
 | `talgo.py`, `privesy.py` | Leo Express Talgo VI; KŽC Bix, Bmx, MBM Blm |
+| **Trams**: `t3.py` | every Tatra T3 and its rebuilds (T3R, T3R.P, T3R.PV, T3R.EV, T3G, T3P, T3M), the low-floor T3R.PLF and T3R.SLF, K3R-N |
+| `t1.py` | T1, T2, T2R |
+| `kt8.py` | KT8D5N, KT8D5R.N1 / .N2 / .N2P, T6A5 |
+| `vario.py` | Vario LF, LFR, LF plus, LF plus/o, LF2, LF2 plus, LF3, LF3/2, LF2/2 IN, EVO1, EVO1/o, EVO2 |
+| `astra.py` | LTM 10.08, 03T Astra and Anitra, T2001 and 01 Trio, 05T Vektra |
+| `lowfloor.py` | 13T, 14T, 15T, 39T, 40T, 45T, 52T, Tango NF2 |
+| `historic.py` | the horse trams of Prague and Brno with their horses, Křižík's cars of 1891, the Ringhoffer car, the Trabuko |
 
 **Locomotives** share `loco.py` on top of `railcar.py`: the lamps of a vehicle with two cabs (`ends`, `light`, `corner`), bogies, roof gear, big letters (`letters`), the ČD logo.
 
 **Coaches.** A new coach is a row in `coach_data.py` (length, windows, doors, air conditioning, roof type; metres from the left as the side is seen) and a line in `families.py`; a new livery is a function in `coach.py` that returns the colours of roof, doors, skirt and ends. The body types are `z` (flat UIC-Z roof, smooth skirts between the bogies), `y`, `x` (sloping roof ends) and `db`. `-front` / `-rear` cars are the same row with `turn`. The tables of MÁV, PKP and ZSSK still hold bands from the old pixel drawings; only the functions `mav`, `pkp`, `zssk` know what they mean.
+
+**Trams** share `tram.py` on top of `loco.py`. A tram is described once, in metres from its front, and `section` cuts it into the rows of the sheet.
+- The spec holds the joints (`cuts`), the cross section, `front` and `rear`, `paint(p, m, k)`, the bogies and what stands on the roof; `go(rows(spec))` runs it. In `families.py` a tram has `mode="tram"` (`_tram`), and `lengths` if it has joints; every section gets a row of its own.
+- A livery is a function that paints the walls and returns what differs: doors, mask, lamps, pantograph, display. The doors are on the right side, `p.side(-1)`.
+- A bogie under a joint is drawn by halves, one in each section; a lamp seen round the corner needs `tcorner`, because `corner` counts from the end of the section.
+- A photograph at an angle gives the whole side when three points on it are known (ends, joints): m = (p u + q) / (r u + 1). Published bogie distances fix the joints: 7.5 m on the Varios and the KT8D5.
+- **The turquoise trams of Ostrava carry the city's three exclamation marks** (owner), over the second door on the door side: seen on the 39T, Tango, KT8 (1505) and LF2 (1401), drawn on every turquoise type by `tram.ostrava`. They are drawn full and a pixel wide; outlined as on the real cars they would vanish. The blue and yellow cars have none.
+- A car turned round in a back-to-back pair (`…/o`) is the same model with `turned`, its red lamps at the cab.
+- **Not seen on a photograph**: Křižík's cars and the Trabuko (they follow the earlier drawings), the lengths of the historic cars, the joints of the 15T and 45T and the doors of the 52T (estimated), the exclamation marks on the single Vario and the LF3.
 
 **An open hull shows its inside**: a cross section must end at the middle of the roof (`(0, z)`), or the lamps of the far end shine through.
 
@@ -270,13 +287,9 @@ A livery is only new paint on the same model. Lettering is a hint, not text. A l
 
 A sheet exactly twice as wide and high beside a vehicle's normal one: the fork shows it when zoomed in, at normal zoom nothing changes (fork `documentation/fork-features/double-size-pictures.md`). `sheet.py` writes it, `build.py` copies it (and its unlit twin) next to the normal sheet and the fork's makeobj adds it to the images by itself; the yaml needs nothing. An older game or the stock one skips it and shows the normal picture, an older makeobj leaves it out without a word, so build with one from 2027.
 
-### What is left of the old rail renderer (`tools/railrender/`, `tools/railpaint/`)
+### What is left of the old rail renderer (`tools/railrender/`)
 
-The scripts and source drawings of the old trains were deleted on 1 January 2027; they are in the git history. Left are:
-
-- `render.py` (orthographic box raycaster in the pak128 projection), `railkit.py` (its calibration to native pak128.cs rail art: front anchor per view, half-width 0.92 carunit, shading) and `style.py` (rules of the old look, `polish`). The tram tools (`tramkit.py`, `fieldrender.py`, `fieldtram.py`) read them, so don't delete them.
-- `dpp_funicular.py` draws the cars of the Petřín funicular (`vehicle-rail/dpp/`: lanovka_1985, lanovka_2026 → `VZ-DPPraha-rail.pak`). They have length 6, are drawn level, since the engine draws every vehicle level on slopes, and are `battery` vehicles, so the funicular track needs no catenary. They are the only rail vehicles that are not 3D models yet.
-- `tools/railpaint/most_t3m3.py` paints the Most tram T3M.3.
+The scripts and source drawings of the old trains and trams were deleted on 1 January 2027; they are in the git history. Left are `render.py` (orthographic box raycaster in the pak128 projection), `railkit.py` (its calibration to native pak128.cs rail art) and `style.py` (rules of the old look, `polish`), and the only script that reads them: `dpp_funicular.py`, which draws the cars of the Petřín funicular (`vehicle-rail/dpp/`: lanovka_1985, lanovka_2026 → `VZ-DPPraha-rail.pak`). They have length 6, are drawn level, since the engine draws every vehicle level on slopes, and are `battery` vehicles, so the funicular track needs no catenary. They are the only rail vehicles that are not 3D models yet.
 
 Sprites extracted from compiled paks with `tools/pak_extract.py` usually sit **4 px lower** than source coordinates, because makeobj already applied the rail `image_offset` [0, 4].
 
@@ -306,19 +319,7 @@ The DP Ostrava buses and trolleybuses are all generated:
   - The SOR TNB 12 comes from `sor_town.py` (above).
   - A box frame fitted to each frozen sheet gives the side faces their u/z coordinates. The trolley poles are re-drawn in their photographed colours and aimed at the `dpmhk.py` wires, which match the pak128.cs `elec_trolleybus_plain_2000` wire in the straight views.
 
-`tools/busrender/dpo_lane.py` moves a sheet along the road only (no sideways move, so poles stay on the wire) to the native 12 m position by the length rule. It and `odis_town.port_native` measure against VTPsim's native-placed DPP NB 12, frozen in `tools/busrender/src/sor_nb_12-lane-ref.png`. Both generators apply that position themselves, so `dpo_lane.py --dry-run` reports every DPO sheet "ok". Turquoise sheets use `tools/tramrender/dpo_palette.py`: body `00ADD6`, roof `44C1E4`, plain cab glass.
-
-### Rendered tram sprites (`tools/tramrender/`)
-
-The DPO Škoda 39T (`vehicle-tram/dpo/39t_forcitysmart`) comes from `dpo_39t.py`. It is a parameter set for `fieldtram.py`, the two-section one-way tram model, which draws on `fieldrender.py`, an implicit-surface raymarcher in the rail projection of `tools/railrender/render.py`. A solid is a field function, so a nose rounded in plan, a raked windscreen and a curved roof shoulder are one expression each, where the box renderers stack bricks. One ray per pixel centre keeps edges and livery bands crisp. `flat=True` paints every side in one colour in every view, with `top_steps` steps on the shoulder, like the native DPO trams. Regenerate with `python tools/tramrender/dpo_39t.py [--variant NAME] [--out PNG]`.
-
-Every section is drawn complete, the way the native trams are. The engine's draw order covers the hidden end of a section. Cutting each tile to the pixels its section owns in a straight consist would leave a notch on curves. Each section's front sits on the front anchor of the native DPO trams, so any section lengths close at the joints (check with `consist_preview.py`).
-
-The DPO Tango NF2 comes from `dpo_tango.py`, another parameter set for `fieldtram.py` (9 + 8, after the Stadler type sketch). Its `--variant` keeps the roof options; `soft` ships (the owner's pick of 2026-10-20). That is slate equipment between the fairings plus the AC box over the cab.
-
-`dpo_palette.py` holds the DPO turquoise scheme chosen on 2026-10-18 for every DPO vehicle: body `00ADD6` (Pantone 312 C), roof `44C1E4` (the same paint lit from above, lighter on photos), flat sides with one shoulder step.
-
-`tramkit.py` and `dpo_trio.py` edit existing tram sheets in place (roof boxes, ASCII pixel patches). The DPO KT8D5R.N1, T3 (drawn as the T3R.P that runs today), T3SUCS (the classic look, kept as its own object) and T6A5 are TommPa9's / Lubak91's drawings patched by `dpo_tatra.py`. It handles the single-arm pantograph, the KT8's saloon rear end, lamps and plain cab glass, and paints the turquoise KT8 from a zone map. Its AC pods (owner-approved 2026-10-20) can be left out with `--no-ac`. `dpo_astra.py` does the Astra and the Trio. All of them start from bases frozen in `src/dpo/`. The DPO Varios (`variolf`, `variolf2`, `variolf2_plus`, `variolf3`, `variolf3_s2`) are TommPa9's drawings painted by `dpo_vario.py`: one per-pixel zone map of the shared Pelikán module, built from his blue-yellow sheets frozen in `src/dpo_vario/`, paints every livery. A colour map of one livery into another loses lines; paint from the zones instead.
+`tools/busrender/dpo_lane.py` moves a sheet along the road only (no sideways move, so poles stay on the wire) to the native 12 m position by the length rule. It and `odis_town.port_native` measure against VTPsim's native-placed DPP NB 12, frozen in `tools/busrender/src/sor_nb_12-lane-ref.png`. Both generators apply that position themselves, so `dpo_lane.py --dry-run` reports every DPO sheet "ok". Turquoise sheets use `tools/busrender/dpo_palette.py`: body `00ADD6`, roof `44C1E4`, plain cab glass.
 
 ### Prague and Brno packages for other operators (`vehicle-bus/praha/`, `vehicle-bus/brno/`, `vehicle-water/praha/`)
 
@@ -426,7 +427,7 @@ Made on 2026-12-28 after the vehicle list of the Jihočeský timetable session (
 
 Made on 2026-12-28 after the Liberecký timetable session's list (`LBK/2026-12-28/order_art_vehicles.md`, `vehicle_photos.md`).
 
-- **Trams** (`VZ-DPLiberec-tram`): `python tools/tramrender/liberec.py` paints T3R.PV and T3M.04 on the Olomouc T3R.P sheet and T3R.PLF and T3R.SLF on the Prague T3R.PLF sheet, zone by zone; the SLF takes the single-arm pantograph of the Plzeň sheet, shifted onto the same body. It reads those sheets at run time, so run it again after changing one of them. All four couple with each other. Left out: EVO 2 no. 84, T3SUCS, T3R.P.
+- **Trams** (`VZ-DPLiberec-tram`): T3R.PV, T3M.04, T3R.PLF and T3R.SLF, models of `tools/blendrender/t3.py`. All four couple with each other. Left out: EVO 2 no. 84, T3SUCS, T3R.P.
 - **Town buses** (`VZ-DPLiberec-bus`, palettes in `tools/busrender/lbkraj.py`, listed in `more_towns.py`): white over an orange-yellow band and a green foot; the SORs with the black face and the green rear, the Urbino 18 with a green roof.
 - **Single regional buses** (`VZ-IDOL-bus` through `idsjmk.py`, `regions.py` and `praha_small.py`; `VZ-MHDCeskaLipa-bus`, `VZ-MHDJablonec-bus`): the paints by the words of the bus register only, no photographs seen. The Isuzu Citibus is drawn on the BMC Neocity's box, the Sprinters of Bus Design and VDL on the Erduman's.
 - ČD 841.3 in the kraj's colours is a second livery of `841_3` (`tools/blendrender/rs1.py`). The Conecto of Česká Lípa in the paint of Třebíč is `VZ-IREDO-Conecto_LF-bilacervenypruh`.
@@ -539,13 +540,15 @@ This Simutrans build does **not** support `bidirectional=1` (auto-flip) or `can_
 
 ### Section placement for `length` ≠ 8 (gaps at the joints)
 
+For drawn and box-rendered road vehicles; `tools/blendrender/sheet.py` places trains and trams by itself.
+
 Simutrans anchors every vehicle at its **front** and places the next vehicle's anchor `length` carunits behind it (16 carunits = 1 tile; `convoi_t`: `dist = driven - vlen`). A sprite drawn like a native 8-carunit section (body centred in the tile) has its body centre 4 carunits behind its anchor. So a section of length `L` must have its body shifted **along its direction of travel by (4 − L/2) carunits** relative to a tile-centred drawing: `L = 12` → 2 carunits backward, `L = 10` → 1 backward, `L = 6` → 1 forward. Centring every section regardless of length leaves gaps or overlaps between sections of different lengths (a 12 + 6 tram drawn centred shows a 3-carunit gap). The body must also be `L` carunits long (1 carunit = 1.5 m in these sprites).
 
 Screen pixels per carunit of travel: n/s/e/w `(±4, ±2)`, ne/sw `(±5.66, 0)`, nw/se `(0, ±2.83)`.
 
 The lead section of an articulated road vehicle must be at most 8 carunits, as on every native bus. A bus stops with its front near the middle of the stop tile, so a longer lead section puts the next section's anchor on the tile before. On a curve that section is then drawn turned (SOR NB 18 at 9 + 5, 2026-10-29).
 
-Check every multi-section vehicle with `python tools/consist_preview.py <sheet.png> <len0,len1,...> <out.png>` (lengths in consist order, lead first; `--rows` to pick sprite rows). It composites the rows with the engine's spacing and draw order in all 8 directions; sections must meet at the joints in every view. Upstream multi-section sprites (e.g. the DPO Tango NF2, 8 + 6) already follow this.
+Check every multi-section vehicle with `python tools/consist_preview.py <sheet.png> <len0,len1,...> <out.png>` (lengths in consist order, lead first; `--rows` to pick sprite rows). It composites the rows with the engine's spacing and draw order in all 8 directions; sections must meet at the joints in every view.
 
 ### Simple 2-car (cab + motor), e.g. 814.0
 

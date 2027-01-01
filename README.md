@@ -6,7 +6,7 @@ liveries, plus rail stations, rail signals and city industries.
 
 A new generation of the art began in January 2027: 3D models rendered in Blender, in a
 soft, photo-like style inspired by OpenTTD's CZTR set, and sharp when zoomed in. Trains
-go first, the ČD 847 RegioFox was the first of them; the rest of the set will follow.
+and trams are done, the ČD 847 RegioFox was the first of them; the rest of the set will follow.
 The older sheets match the pak128.CS art conventions (see
 [How the art is made](#how-the-art-is-made)).
 
@@ -81,14 +81,11 @@ locomotive types a savegame still runs.
 | ČD UIC-Y coaches: Aee 140, Apee 139, Bee 238, Bpee 237; Aee 145, AB 349, Bee 272 / 273, Bd 264, BDs 449 | Najbrt 2; BDs 449 also Najbrt BD 2 / BD 1 |
 | ČD Studénka coaches: Bdpee 231, ABpee 347, Bdtee 276, Bdt 279 / 280, "sysel" driving trailers Bfhpvee 295 / ABfhpvee 395 | Najbrt 2, Najbrt 1 |
 | ČD double-deck coaches: Görlitz Bdmteeo 294 / 296, Škoda 13Ev set (ABfbdmteeo 396 + Bdmteeo 297 / 298) | Najbrt 2 |
-| ČD ComfortJet, 9-car set incl. Afmpz 880 driving trailer and BRmpz 882 (CZR art) | ComfortJet |
-| ČD railjet (7-car) and InterJet (5-car), each also turned round (CZR art, ported 1:1) | railjet, InterJet |
+| ČD ComfortJet, 9-car set incl. Afmpz 880 driving trailer and BRmpz 882 | ComfortJet |
+| ČD railjet (7-car) and InterJet (5-car), each also turned round | railjet, InterJet |
 
-All multiple units, diesel, electric and battery, are 3D models in the new style, and so will be every
-ČD train made or changed from now on. The older sheets, locomotives and coaches, are rendered from box
-models or repainted (the Eso / Peršing / Bastard and Brejlovec locomotives on TommPa9's drawings). The 151, 242 and 380 keep
-TommPa9's hand-drawn pak128.cs sheets as they are. The railjet, InterJet and
-ComfortJet coaches are CZR art ported 1:1.
+All of them, units, locomotives and coaches, are 3D models in the new style, and so will be every
+ČD train made or changed from now on.
 
 ### Other rail operators
 
@@ -228,9 +225,8 @@ ComfortJet coaches are CZR art ported 1:1.
   - DPP trams: Škoda 52T ForCity Plus (5 sections), 15T, 15T4, 14T (PID and
     original), Tatra KT8D5.RN2P (PID and classic), T3R.P and T3R.PLF (red-cream
     and wine-silver), T3R.PV, T3M.2-DVC; mixed T3 sets such as T3R.PLF + T3R.P.
-    Museum trams, ported 1:1 from pak128.cs: Tatra T1, T2 and T2R, Ringhoffer
-    (1908), Ringhoffer Trabuko with its trailer, Křižík 1891 and the horse
-    tramway (Konka).
+    Museum trams: Tatra T1, T2 and T2R, Ringhoffer (1908), Ringhoffer Trabuko
+    with its trailer, Křižík 1891 and the horse tramway (Konka) with its horses.
   - DPP buses: Iveco Streetway 12M/18M, Urbanway 18M Hybrid, SOR NB 12, NB 18,
     BN 12, ENS 12 (with its tram-style charging pantograph), ICN 9,5, Škoda
     E'City 36BB, Solaris Urbino 8,9 LE and 10,5, Iveco Crossway LE 12,8M and
@@ -241,10 +237,9 @@ ComfortJet coaches are CZR art ported 1:1.
     also the two white first sets) and M1 (line C; also the Vodafone, Emirates and
     Komerční banka trains), both 3D models, and the Petřín funicular
     cars of 1985 (Vagónka Studénka) and 2026 (Doppelmayr/Garaventa).
-  - DPMB trams: Škoda 45T and Pragoimex EVO2 (drawn from scratch), 13T, 03T6
+  - DPMB trams: Škoda 45T and Pragoimex EVO2, 13T, 03T6
     Anitra, Pars nova K3R-N, KT8D5R.N2 and KT8D5N, VarioLFR.E and VarioLF2R.E,
-    T6A5, T3G, T3P, T3R, T3R.PV and T3R.EV; the horse tramway (Konka) as a
-    museum port.
+    T6A5, T3G, T3P, T3R, T3R.PV and T3R.EV; the horse tramway (Konka).
   - DPMB buses: Iveco Urbanway 12M (diesel and CNG) and 18M CNG, SOR NBG 12,
     NS 12, ICN 9,5, Irisbus Citelis 12M CNG, Iveco Crossway LE CITY 12M NP,
     LE CITY 14,5M and LE LINE 12M, Solaris Urbino 18.
@@ -382,17 +377,17 @@ ComfortJet coaches are CZR art ported 1:1.
 
 ## How the art is made
 
-**Trains, the new style (since January 2027):** every new or changed train is a 3D model of our own,
+**Trains and trams, the new style (since January 2027):** every new or changed one is a 3D model of our own,
 rendered in Blender by `tools/blendrender/`. Look inspired by CZTR ("Czech realistic replacement", OpenTTD),
-shape measured on scale drawings and checked against photographs, all trains in one scale (that of the
+shape measured on scale drawings and checked against photographs, all in one scale (that of the
 ČD 847), soft edges, ground shadow, lit windows, and a second sheet at double size for zooming in. How to
-make one is in [`CLAUDE.md`](CLAUDE.md), "Trains: the new style". Buses, trams, trolleybuses, ships, stations
+make one is in [`CLAUDE.md`](CLAUDE.md), "Trains and trams: the new style". Buses, trolleybuses, ships, stations
 and buildings will move to this style later; until then they are made as follows. Only the cars of the Petřín
 funicular are left of the older trains.
 
 - **Rendered** from box models in the pak128 projection: `tools/busrender/` (road),
-  `tools/tramrender/` (trams) and `tools/shiprender/` (the PID ferries).
-- **Repainted** from upstream art zone by zone, which keeps the original shading (several trams and buses).
+  and `tools/shiprender/` (the PID ferries).
+- **Repainted** from upstream art zone by zone, which keeps the original shading (several buses).
 - **Generated** by `tools/gen_platforms.py`, `tools/gen_shops.py` and
   `tools/gen_signals.py` (stations, supermarkets, signals).
 - **Ported 1:1** from upstream objects that a savegame uses, with the upstream
@@ -503,7 +498,7 @@ simutrans-custom-czech-pak128/
 ├── station-rail/<set>/        # station.yaml + sprites (rail stops)
 ├── signal-rail/signals/       # signal.yaml + sprites
 ├── industry-city/<set>/       # industry.yaml + sprites (city industries)
-├── tools/                     # what makes the sprites: blendrender/ (3D models, all new trains),
+├── tools/                     # what makes the sprites: blendrender/ (3D models, all trains and trams),
 │                              #   renderers, painters and generators
 ├── legacy/                    # committed backup paks kept outside the VZ set
 ├── build/                     # generated source trees (git-ignored)

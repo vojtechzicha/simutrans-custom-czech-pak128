@@ -3,7 +3,7 @@ family (dpo_other.py): palette, lane placement, fitted body frames, pole
 redrawing, special-colour checks and previews.
 
 Nothing here changes the behaviour of the modules it imports from
-(render.py, dpmhk.py, dpo_lane.py, tools/tramrender/dpo_palette.py).
+(render.py, dpmhk.py, dpo_lane.py, tools/busrender/dpo_palette.py).
 """
 import math
 import os
@@ -16,7 +16,6 @@ from scipy import ndimage
 HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.dirname(os.path.dirname(HERE))
 sys.path.insert(0, HERE)
-sys.path.insert(0, os.path.join(REPO, "tools", "tramrender"))
 
 from render import P, HEAD, DIRS, project                  # noqa: E402
 from dpmhk import ORIGINS, pole_tips, bresenham            # noqa: E402

@@ -33,7 +33,7 @@ What is drawn (photos in the 2026-10-18 DPO audit):
   photographed colours.
 - Liveries: dpomodrozluta (blue roof edge, white band, black windows, white
   panel, orange-yellow stripe, blue skirt) and dpotyrkysova (the DPO palette of
-  tools/tramrender/dpo_palette.py: body 00ADD6, roof 44C1E4, black window band,
+  tools/busrender/dpo_palette.py: body 00ADD6, roof 44C1E4, black window band,
   white line under the windows). Side faces are flat (one colour in every view).
 - Glass: passenger and door glass on the lit-at-night specials (4D4D4D, 57656F
   as the reflection row); windscreen and driver's window plain.
@@ -69,7 +69,7 @@ def rgb(h):
 
 
 # ------------------------------------------------------------------ palette
-# turquoise (tools/tramrender/dpo_palette.py)
+# turquoise (tools/busrender/dpo_palette.py)
 TQ = rgb(0x00ADD6)
 TQ_ROOF = rgb(0x44C1E4)
 TQ_SHOULDER = rgb(0x22B7DD)        # the one in-between step at the roof edge

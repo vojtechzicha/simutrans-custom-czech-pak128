@@ -643,7 +643,7 @@ TOWNS["mdpo_tm"] = dict(body=WHITE, roof=ROOFW, pod_side=MDPO_RED, lower=WHITE, 
                                    base=(0.10, (0x50, 0x54, 0x58))),
                         front=dict(bumper=MDPO_RED, band=WHITE),
                         rear=dict(bumper=MDPO_RED, panel=WHITE, upper=ROOFW, corner=WHITE))
-# DPO 3741-3758: the DPO turquoise (tramrender/dpo_palette.py), the turquoise
+# DPO 3741-3758: the DPO turquoise (dpo_palette.py), the turquoise
 # cap over the cab, the light grey line under the glazing and the light grey
 # band between the headlamps, the white "ooo" mark on the roof band behind the
 # cab, turquoise rear corners over the black bumper, black poles

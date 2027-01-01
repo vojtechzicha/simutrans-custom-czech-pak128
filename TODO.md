@@ -12,9 +12,9 @@ T3R.PV / T3R.EV. Their
 `family.yaml` comments say so.
 
 
-## Trains still in the old style
+## Still in the old style
 
-Every train will become a 3D model in the style of the ČD 847 (`CLAUDE.md`, "Trains: the new style"); the order is
+Everything will become a 3D model in the style of the ČD 847 (`CLAUDE.md`, "Trains and trams: the new style"); the order is
 the owner's. Later the other vehicles, stations and buildings follow.
 
 - [x] ČD **847** RegioFox, all four liveries (1 January 2027).
@@ -22,6 +22,10 @@ the owner's. Later the other vehicles, stations and buildings follow.
 - [x] Every diesel unit and railcar of every operator, 46 families (1 January 2027; table in `CLAUDE.md`).
 - [x] Every electric and battery unit, 29 families, and the Prague metro (1 January 2027).
 - [x] Every locomotive, 44 families, and every coach and control car, 38 families (1 January 2027).
+- [x] Every tram, 68 families (1 January 2027).
+- [ ] The cars of the Petřín **funicular**, the last old rail vehicles.
+- [ ] Trams, better sources wanted: photographs of Křižík's cars and the Trabuko, lengths of the historic cars, a side view of
+  the 15T, 45T and 52T, the door side of a turquoise Vario LF and LF3 (do they carry the "!!!" too?).
 - [ ] The cars of the Petřín funicular (`vehicle-rail/dpp/lanovka_1985`, `lanovka_2026`), the last old ones in `vehicle-rail/`.
 - [ ] Historic liveries of locomotives and coaches that the set doesn't have yet: left out on purpose in January 2027 (the owner: only
   liveries in use today, for now). Also left out: the wraps of PKP EU44 that could not be shown to be in use.

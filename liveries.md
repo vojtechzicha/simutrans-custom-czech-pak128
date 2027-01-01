@@ -383,7 +383,7 @@ red-blue 714, orange-blue 799, green-yellow 163) are defined in the same file.
 
 ## DPO tyrkysová (`dpotyrkysova`) — DP Ostrava trams
 
-DPO's design manual gives the turquoise as Pantone 312 C / RAL 5012 (screen `#1DD3FF`). Sunlit sides on photos of the Škoda 39T sample at the same hue. The roof fairings are the same paint and look lighter from above, so the roof is drawn as a sunlit tint of the body colour. Sides are one flat colour in every view, and the rounded shoulder gets one in-between step. Source of truth: `tools/tramrender/dpo_palette.py` (chosen 2026-10-18 for the 39T, to be used for all DPO trams).
+DPO's design manual gives the turquoise as Pantone 312 C / RAL 5012 (screen `#1DD3FF`). Sunlit sides on photos of the Škoda 39T sample at the same hue. The roof fairings are the same paint and look lighter from above, so the roof is drawn as a sunlit tint of the body colour. Sides are one flat colour in every view, and the rounded shoulder gets one in-between step. Source of truth: `tools/busrender/dpo_palette.py` (chosen 2026-10-18 for the 39T). The trams are 3D models since January 2027 and take a darker `00A6CE`, because their light brightens it. Every turquoise tram carries the three exclamation marks of the city in white over its second door.
 
 | Zone        | RGB              | Hex     |
 | ----------- | ---------------- | ------- |
