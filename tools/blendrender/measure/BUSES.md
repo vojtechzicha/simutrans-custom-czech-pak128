@@ -4,17 +4,17 @@ Written by `tools/blendrender/measure/buslist.py`. A body is done when it was me
 
 | Body | variants | liveries | right side | left side | front | rear | measured | laid over | paints | rendered |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| SOR NB 12 / 18, NBG, 30Tr, 31Tr, TNB | 11 | 33 |  |  |  |  |  |  |  |  |
+| SOR NB 12 / 18, NBG, 30Tr, 31Tr, TNB | 11 | 33 | 1326 (Veolia), Prague 6704 | Brno 7013, Litvínov 198, Plzeň 577 | Prague 3685 | Kielce, Brno 7113 | NB 12 and NB 18 in every door layout | 1326, 7013, 3685 | Brno, Prague, PID, Plzeň, Most after photographs |  |
 | SOR NS 12 / 18, NSG, ENS, 32Tr, 33Tr, TNS | 13 | 58 |  |  |  |  |  |  |  |  |
 | SOR NC 18 | 1 | 1 |  |  |  |  |  |  |  |  |
 | SOR EBN 8 / 9,5 / 10,5 / 11 | 4 | 15 |  |  |  |  |  |  |  |  |
-| SOR CN, CNG, BN, BNG, C, CG | 17 | 92 |  |  |  |  |  |  |  |  |
+| SOR CN, CNG, BN, BNG, C, CG | 17 | 92 | Paczków (pure side view), 1TU 7044, Transdev 82-1001, Veolia 1076 | Paczków, Vyškov, Transdev 84-1012, Hranice 4981 | Paczków, 1TU 7044 | BN 9.5 Kielce, Dolní Lomná, Vyškov | 8,5 / 9,5 / 10,5 / 12 / 12,3 m, CNG, doors of the BN | Paczków twice, Vyškov, 1TU 7044 | Transdev, 3ČSAD, ODIS ring, Prague after photographs |  |
 | SOR ICN, ICNG | 5 | 14 |  |  |  |  |  |  |  |  |
 | SOR ICNG of 2025 | 2 | 2 |  |  |  |  |  |  |  |  |
-| Iveco Crossway LE LINE / LE CITY, LINE, PRO (2013) | 13 | 125 | LE LINE 12M Všechovice 6; 10,8M Chlumec Sokolovna 2 (04); LE CITY 12M "Iveco Crossway LE City" (Příbram), Přerov Meopta | LE LINE 12M Všechovice 3; 10,8M Dolný Kubín 03; LE CITY 12M NP Orlová Samoobsluha (1) | Všechovice 4, 5 | Všechovice 1, 2, Přerov Meopta | LE LINE 12M, LE LINE 10,8M, LE CITY 12M with three doors, gas roof (±2-8 cm). Open: LE LINE 12M NP, LE CITY 12M with two doors, 10,8M with three, LE LINE 13 and 14,5M, LE CITY 13 and 14,5M, hybrid, elec, LINE and PRO 10,8 / 12 / 13M | the three measured ones | open. Prague: first column 1.1-3.5 m from the front, over the wheel, second 7.3-9.8 m (left side of 9491, Horoušany); rear and front column from the middle to 0.96 m | white ones |
+| Iveco Crossway LE LINE / LE CITY, LINE, PRO (2013) | 13 | 125 | Zlín 907, Všechovice 6, TouGo 1301 and 1281, Dolný Kubín, PRO Dolný Kubín | Semily 374, Všechovice 3, TouGo 1301, Albertville, ČD Bus 1BS 6098 | Všechovice 4, 5, Zlín 907, ČD Bus | Všechovice 1, 2, Dolný Kubín, Rumburk 105 | every length of LE LINE, LE CITY, LINE, PRO; axles off Iveco's sheets DTCLE…, DTCR… | all | PID grey-red (Mladá Boleslav 8207), 3ČSAD; the others open | old white ones only |
 | Iveco Crossway with the face of 2024 | 5 | 9 |  |  |  |  |  |  |  |  |
 | Irisbus Crossway, Crossway LE | 7 | 26 |  |  |  |  |  |  |  |  |
-| Iveco Urbanway, E-Way, 35Tr | 13 | 54 |  |  |  |  |  |  |  |  |
+| Iveco Urbanway, E-Way, 35Tr | 13 | 54 | sheets DTUR092020, Zlín 680, Prague 5515 | Zlín 677 | sheet, Zlín 680, Prague 5515 | sheet, Prague 5518 | 10,5 / 12 / 18 m, diesel, CNG, hybrid | Zlín 677, 680 | Brno, Opava, Pardubice, Zlín, Kladno, PID, Mladá Boleslav, Liberec, Valašské Meziříčí, Tábor after photographs; the others by the old palettes at the right height |  |
 | Irisbus Citelis, Citybus, 24Tr, 25Tr | 6 | 21 |  |  |  |  |  |  |  |  |
 | Iveco Streetway | 4 | 9 |  |  |  |  |  |  |  |  |
 | Solaris Urbino III, Trollino, 26Tr, 27Tr, 28Tr, Alpino | 20 | 49 |  |  |  |  |  |  |  |  |

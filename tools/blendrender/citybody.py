@@ -24,13 +24,13 @@ def prodoor(p,s,m,a,b,z,d0,d1,G):
     p.seam(s&(m>a-.02)&(m<b+.02)&(z>d0)&(z<d1+.02)&~((m>a+.015)&(m<b-.015)&(z<d1-.01)),.35)
 def cndoor(p,s,m,a,b,z,G,n,full):
     """the doors of the low-entry SOR (measure/sor_cn.py): the front one has a panel in the colour of the body under its slanting glass and a dark pane below the moulding, the others are glass down to the moulding at 0.94 m and painted below, or glass all the way on Prague's"""
-    q=s&(m>a)&(m<b)&(z>.27)&(z<2.33); c=(a+b)/2
+    up=.25 if G.HF else 0; mo=.99 if G.HF else .937; q=s&(m>a)&(m<b)&(z>.27)&(z<2.33+up); c=(a+b)/2
     if a<1:
-        sl=1.15+.30*np.clip((m-a)/(b-a),0,1); u=q&(z>sl); p.put(u,BLK,.4); p.glass(u&(m>a+.08)&(m<b-.08)&(z>sl+.07)&(z<2.25),True); l=q&(z<.955); p.put(l,BLK,.4); p.glass(l&(m>a+.07)&(m<b-.07)&(z>.36)&(z<.88),True)
+        sl=1.15+up+.30*np.clip((m-a)/(b-a),0,1); u=q&(z>sl); p.put(u,BLK,.4); p.glass(u&(m>a+.08)&(m<b-.08)&(z>sl+.07)&(z<2.25+up),True); l=q&(z<.955)&(not G.HF); p.put(l,BLK,.4); p.glass(l&(m>a+.07)&(m<b-.07)&(z>.36)&(z<.88),True)
     else:
-        lo=.30 if full else .955; p.put(q&(z>lo),BLK,.4)
-        for i in range(n): x0,x1=a+(b-a)*i/n,a+(b-a)*(i+1)/n; p.glass(q&(m>x0+.06)&(m<x1-.06)&(z>lo+.06)&(z<2.25),True)
-    p.put(s&(z>.27)&(z<2.36)&((np.abs(m-a)<.028)|(np.abs(m-b)<.028)|((n==2)&(np.abs(m-c)<.030))),(26,28,31))
+        lo=.30 if full else mo+.018; p.put(q&(z>lo),BLK,.4)
+        for i in range(n): x0,x1=a+(b-a)*i/n,a+(b-a)*(i+1)/n; p.glass(q&(m>x0+.06)&(m<x1-.06)&(z>lo+.06)&(z<2.25+up),True)
+    p.put(s&(z>.27)&(z<2.36+up)&((np.abs(m-a)<.028)|(np.abs(m-b)<.028)|((n==2)&(np.abs(m-c)<.030))),(26,28,31))
 def level(G,m):
     """the lower edge of the windows at m metres from the front: a number, or a line of points (Crossway, SOR)"""
     return np.interp(m,G.bz[0],G.bz[1]) if getattr(G,"bz",None) else G.BZ
@@ -45,7 +45,7 @@ def sides(p,m,x,z,o,G):
     fm=getattr(G,"film",None)                                                # the black film of the CN 12,3: under the raised windows, so that the belt looks straight, and up the edge of the roof
     if fm: fm!="roof" and p.put(fl&(p.z>1.47)&(p.z<1.72)&(m>G.hump[0]-.1)&(x>G.band[1]),BLK,.42); p.put((ay>1.02)&(z>G.GT-.02)&(z<2.49-.14*np.clip((m-G.hump[0])/(G.hump[1]-G.hump[0]),0,1))&(m<G.hump[1])&(m>.9),BLK,.35)
     if getattr(G,"cnd",None):                                                # the dark moulding, a step higher at the engine
-        k_=m>G.rear-.20; p.put(fl&(np.abs(z-.937)<.022)&(m>.45)&(m<G.rear)&(rings(G.AX,m,z)>.55),(40,43,47)); p.put(fl&(np.abs(p.z-1.273)<.024)&(m>G.rear-.02)&(x>.22),(40,43,47)); p.seam(Lf&(m>G.rear+.08)&(x>.66)&(p.z>.62)&(p.z<1.20)&(np.mod(p.z,.07)<.032),.45)
+        k_=m>G.rear-.20; p.put(fl&(np.abs(z-(.99 if G.HF else .937))<.022)&(m>.45)&(m<G.rear)&(rings(G.AX,m,z)>.55),(40,43,47)); p.put(fl&(np.abs(p.z-(1.322 if G.HF else 1.273))<.024)&(m>G.rear-.02)&(x>.22),(40,43,47)); p.seam(Lf&(m>G.rear+.08)&(x>.66)&(p.z>.62)&(p.z<1.20)&(np.mod(p.z,.07)<.032),.45)
     rb=None if getattr(G,"cnd",None) else getattr(G,"rub",None); rb and p.put(fl&(np.abs(z-rb)<.026)&(rings(G.AX,m,z)>.60),(44,47,51))      # the dark moulding along the side
     cr=getattr(G,"crease",None); cr and p.seam(fl&(np.abs(z-cr)<.014)&(rings(G.AX,m,z)>.60),.72)        # the joint between the upper and the lower panels
     d0=np.hypot(m-G.A0,z-WD/2); o["arch"] and p.put(fl&(d0<.78)&(z>.5)&(z<BZ),o["arch"]); o["arch_line"] and p.put(fl&(rings(G.AX,m,z)>.66)&(rings(G.AX,m,z)<.80)&(z<BZ),o["arch_line"]); p.seam(fl&(rings(G.AX,m,z)<.645),.35)

@@ -66,7 +66,7 @@ CITY={
  "uw7h":dict(_u12,parts=((2.0,6.2,1.05,.28,"fair"),(6.0,8.9,1.0,.44,"gas"),(8.6,11.9,1.05,.28,"fair"))),
 }
 # SOR NB 12 / NB 18 and the trolleybuses on them: SOR's seating plans and measure/sor_nb.py. Panes stand on a grid of 1.265 m; the black panel ends at 0.97 m and steps up to 1.08 m before every driven axle
-_NL=((.50,1.52),(1.62,2.38),(2.48,3.64),(3.74,4.94),(5.04,6.24),(6.34,7.53),(7.64,8.82),(8.92,10.12)); _NB=dict(slide=(2.06,2.36),leaf=2)
+_NL=((.50,1.52),(1.62,2.38),(2.48,3.64),(3.74,4.94),(5.04,6.24),(6.34,7.53),(7.64,8.82),(8.92,10.12)); _NB=dict(slide=(2.06,2.36),leaf=2,band=(-1,.44))
 _NB_=lambda st:([x for a in st for x in (a-.02,a)],[.985,1.10]) if len(st)==1 else ([0,st[0]-.02,st[0],st[1]-.02,st[1],st[2]-.02,st[2],99],[.985,.985,1.10,1.10,.985,.985,1.10,1.10])
 _n12=dict(_NB,B=12.18,J=(),AX=(2.485,8.685),L=(*_NL,(10.22,11.07)),SL=((2.48,3.64),(5.04,6.24),(7.64,8.82),(8.92,10.12)),bz=_NB_((7.58,)),VL=(11.12,11.74,1.42,2.32))
 _d1,_d2,_d3,_d4=(.45,1.50),(3.43,4.92),(6.12,7.62),(9.55,10.92)
@@ -84,7 +84,7 @@ def city(v,V):
     """a variant of bus_data with its measured places"""
     q=CITY.get(v)
     if not q: return V
-    V=dict(V,**{k:q[k] for k in("B","J","AX","DR","parts","gap","slide","bar","panel","bz","VL") if k in q},WR=q["R"],WL=q["L"],SR=q["SR"],SL=q["SL"],hop=0,drv=None,**({"reds":list(q["pid"])} if "pid" in q else {})); V["leaves"]={d[0]:q.get("leaf",2) for d in q["DR"]}; return V
+    V=dict(V,**{k:q[k] for k in("B","J","AX","DR","parts","gap","slide","bar","panel","bz","VL","band") if k in q},WR=q["R"],WL=q["L"],SR=q["SR"],SL=q["SL"],hop=0,drv=None,**({"reds":list(q["pid"])} if "pid" in q else {})); V["leaves"]={d[0]:q.get("leaf",2) for d in q["DR"]}; return V
 # ---------------------------------------------------------------- SOR CN, CNG, BN, BNG: SOR's sheets and measure/sor_cn.py. Over the second door the belt slopes from 1.47 to 1.67 m and the roof edge from 2.36 to 2.55 m (hump); panes off the pictures of every length
 def _P(*q): return tuple((a+.04,b-.04) for a,b in zip(q,q[1:]))
 _CN={                                                                       # length, rear axle, the second door, posts on the right before and behind it, on the left before, behind; panes with sliding tops right, left
@@ -104,3 +104,8 @@ def sorcn(fam,n,gas,AC):
     else: R=_P(*((1.48,2.09,3.40,4.70,6.07) if bn and k=="12" else rf))
     SR=[R[i] for i in sr if i<len(R) and n<4]; r2=_P(*rb); SR+=[r2[i-len(rf)+1] for i in sr if i>=len(rf)-1 and 0<=i-len(rf)+1<len(r2) and n==2]; R+=r2+(_P(*rb2) if rb2 else ()); X=_P(*lf); Y=(( D2[0]+.04,D2[1]-.04),); Z=_P(*lb); Lp=X+Y+Z; SL=[Lp[i] for i in sl if i<len(Lp)]
     return dict(B=L,AX=(2.34,a1),DR=tuple(sorted(DR)),R=R,L=Lp,SR=tuple(SR) or ((0,0),),SL=tuple(SL),hump=None if fam=="mhd-havirov/sor_bng_10_5" else (D2[0],D2[1],.195),bz=([.30,.53,1.52],[1.05,1.14,1.47]),slide=(2.05,2.32),rear=L-1.42,band=(-1,L-lb[-1]),AC={"10_5":(1.85,6.60),"12":(1.95,7.40),"12_3":(1.95,7.70)}.get(k,AC[:2])+(.78,.56) if gas else {"10_5":(2.76,5.12),"12":(2.20,5.40),"12_3":(2.20,5.40)}.get(k,AC[:2])+(.80,.15),gas=gas)
+# ---------------------------------------------------------------- SOR C, high floor: SOR's sheet C_95-105-12 (9.63 / 4.45, 10.78 / 5.60, 11.82 / 6.18 m, the double doors of its plans) and measure/sor_c.py: belt 1.715, glazing to 2.61, posts every 1.28 m. The single second door is that of Srní on the 10,5; on the 9,5 its place is assumed
+def sorc(fam,gas,AC):
+    f=fam.split("/")[1]; k=next(q for q in ("10_5","9_5","12") if f.endswith(q)); L,a1,D2=dict([("9_5",(9.63,6.79,(4.70,5.60,1))),("10_5",(10.78,7.94,(6.16,7.06,1))),("12",(11.82,8.52,(6.14,7.38,2)))])[k]
+    Q=[q for q in (1.45,2.78,4.06,5.31,6.60,7.87,9.15,10.45) if q<L-1.2]+[L-.62]; X=_P(*Q); a,b=D2[:2]; r=[q for q in Q if q<a-.35]+[a]; e=[b]+[q for q in Q if q>b+.35]
+    return dict(B=L,AX=(2.34,a1),DR=((.64,1.44,1),D2),R=_P(*r)+_P(*e),L=X,SR=_P(*r)[1:]+_P(*e)[:-1],SL=X[1:-1],hump=None,bz=([.30,.53,1.52],[1.30,1.39,1.715]),slide=(2.33,2.56),rear=L-1.42,band=(-1,.62),AC=((1.95,7.40) if gas else AC[:2])+((.78,.56) if gas else (.80,.15)),gas=gas)
