@@ -2,26 +2,24 @@
 #   blender -b -P cd_847.py -- OUTDIR F [cols|all] [px per m] [samples]
 # F = scale along the track (the game's vehicles are shorter than they are wide and high).
 # Metres; a car has x=0 at the joint, the nose at +x and z=0 on the rail top; car 2 is car 1 turned round.
-# MASK=1 renders the masks instead: red = passengers' glass, green = 1st class stripe, blue = lamps.
+# LIVERY = najbrt2, pidsedocervena, plzenskykraj or pardubickykraj.
+# MASK=1 renders the masks instead: red = passengers' glass, green = the thin line along the roof edge, blue = lamps.
 # CHECK=1 renders car 1 straight from the side (side.png) and from the places of three photographs on
 # Wikimedia Commons (Rakovník, RegioFox PID (02) / CZ 847 010 Nučice-1 / ČD class 847 on approach).
 # Measured on the side drawing of vagonweb.cz (423 px = 44.465 m); the drawing itself is not used.
 import bpy,sys,os,math,numpy as np
-MASK="MASK" in os.environ
+sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
+from kit import lin,noise,pchip,light_roof
+MASK="MASK" in os.environ; LIV=os.environ.get("LIVERY","najbrt2")
 A=sys.argv[sys.argv.index("--")+1:]; OUT=A[0]; F=float(A[1]); COLS=[int(c) for c in A[2].split(",")] if len(A)>2 and A[2]!="all" else list(range(8))
 SS=float(A[3]) if len(A)>3 else 88/3; SAMPLES=int(A[4]) if len(A)>4 else 48; RES=int(28*SS/2)*2
 bpy.ops.wm.read_factory_settings(use_empty=True); sc=bpy.context.scene
-def lin(c): c=np.asarray(c,float)/255; return np.where(c<=.04045,c/12.92,((c+.055)/1.055)**2.4)
 NAVY=(14,44,112); SKY=(36,112,186); WHITE=(204,208,213); GLASS=(24,29,36); BLACK=(17,18,21); YEL=(226,178,40); DARK=(70,64,58); SILV=(150,152,152); TBLUE=(18,34,80)
-def noise(x,y,s,seed):
-    r=np.random.default_rng(seed).random((257,257)); X=(x/s+500)%256; Y=(y/s+500)%256; i=X.astype(int); j=Y.astype(int); fx=X-i; fy=Y-j; fx=fx*fx*(3-2*fx); fy=fy*fy*(3-2*fy)
-    return (r[i,j]*(1-fx)+r[i+1,j]*fx)*(1-fy)+(r[i,j+1]*(1-fx)+r[i+1,j+1]*fx)*fy
-def pchip(xs,ys,x):
-    xs=np.array(xs,float); ys=np.array(ys,float); h=np.diff(xs); d=np.diff(ys)/h; m=np.zeros(len(xs))
-    for k in range(1,len(xs)-1):
-        if d[k-1]*d[k]>0: w1=2*h[k]+h[k-1]; w2=h[k]+2*h[k-1]; m[k]=(w1+w2)/(w1/d[k-1]+w2/d[k])
-    m[0]=d[0]; m[-1]=d[-1]; i=np.clip(np.searchsorted(xs,x)-1,0,len(h)-1); t=(x-xs[i])/h[i]
-    return (2*t**3-3*t**2+1)*ys[i]+(t**3-2*t**2+t)*h[i]*m[i]+(-2*t**3+3*t**2)*ys[i+1]+(t**3-t**2)*h[i]*m[i+1]
+RED=(214,40,38); PIDBLACK=(25,26,29); SKIRT=(62,63,66)
+C=dict(najbrt2=dict(roof=NAVY,hood=NAVY,body=SKY,low=WHITE,skirt=NAVY,door=TBLUE,panel=(44,140,212)),
+       pardubickykraj=dict(roof=NAVY,hood=NAVY,body=WHITE,low=WHITE,skirt=NAVY,door=(226,184,24),panel=(44,140,212)),
+       plzenskykraj=dict(roof=(214,217,220),hood=(214,217,220),body=(22,80,172),low=(22,80,172),skirt=SKIRT,door=(238,180,28),panel=(22,80,172)),
+       pidsedocervena=dict(roof=(198,201,199),hood=(206,209,207),body=(206,209,207),low=(206,209,207),skirt=(206,209,207),door=PIDBLACK,panel=(206,209,207)))[LIV]
 # outline measured on the scale side drawing: the cab dome rises above the roof
 PX=[0,16.6,17.0,17.4,17.85,18.35,18.86,19.39,19.71,20.03,20.44,20.86,21.08,21.29,21.45,21.58,21.66]; PZ=[3.74,3.74,3.80,3.97,4.14,4.20,4.17,3.98,3.78,3.55,3.16,2.70,2.30,1.86,1.50,1.25,.95]
 ztop=lambda x: pchip(PX,PZ,x)
@@ -40,13 +38,34 @@ def paint(x,y,z,ny,car):
     def rr(x0,x1,z0,z1,rad):   # rounded rectangle on the side
         dx=np.maximum(np.maximum(x0+rad-x,x-x1+rad),0); dz=np.maximum(np.maximum(z0+rad-z,z-z1+rad),0); return dx*dx+dz*dz<=rad*rad
     ay=np.abs(y); arc=pchip(ARCZ,ARCX,np.clip(z,1.45,4.3)); side=ay>.55
-    c[:]=lin(NAVY)
-    body=(z<3.30)&(x<arc)
-    put(body&(z>1.66),SKY); put(body&(z<=1.66)&(z>1.45),NAVY); put(z<=1.45,WHITE)
-    put((z>3.23)&(z<3.31)&(x<arc+.03),WHITE)
-    put((np.abs(x-arc)<.05)&(z>1.45)&(z<3.31)&side,WHITE)
-    cab=(x<arc-.05)&(z>1.45)&(z<3.24)&(x>19.22-.5*np.clip((2.2-z)/.75,0,1)**2); put(cab,NAVY)
-    put((z<=.84)&(x>2.0)&(x<13.1),NAVY)
+    c[:]=lin(C["hood"]); roofed=z>3.30; put(roofed&(x<18.5),C["roof"])
+    body=(z<3.30)&(x<arc); cabin=(x<arc-.05)&(z>1.45)&(z<3.24)&(x>19.22-.5*np.clip((2.2-z)/.75,0,1)**2)
+    if LIV in("najbrt2","pardubickykraj"):
+        put(body&(z>1.66),C["body"]); put(body&(z<=1.66)&(z>1.45),NAVY); put(z<=1.45,C["low"])
+        if LIV=="najbrt2": put((z>3.23)&(z<3.31)&(x<arc+.03),WHITE)
+        else: q=(z>3.20)&(z<3.46)&(x<18.45)&side; put(q,RED); k3[q]=(0,1,0)
+        put((np.abs(x-arc)<.05)&(z>1.45)&(z<3.31)&side,WHITE); put(cabin,NAVY)
+        put((z<=.84)&(x>2.0)&(x<13.1),NAVY)
+    elif LIV=="plzenskykraj":
+        put(body|(z<=1.47)|((x>=arc)&(z<1.80)&(ay<.70)),C["body"]); put((z<=1.0)&(x<17.75),C["skirt"])
+        for s in (1,-1):
+            m=(np.sign(y)==s)&side&body&(z>1.02)
+            for f,lo,hi,sl in ((lambda d: 3.26-2.16*np.clip((16.1-d)/3.2,0,1)**1.6,12.9,16.1,lambda d: 2.16*1.6/3.2*np.clip((16.1-d)/3.2,0,1)**.6),
+                               (lambda d: 3.26-2.16*np.clip((d-1.2)/4.2,0,1)**2,1.2,5.4,lambda d: 2.16*2/4.2*np.clip((d-1.2)/4.2,0,1))):
+                t=(z-f(x))/np.sqrt(1+sl(x)**2); u=(x-lo)/(hi-lo)
+                for off,col,u0,u1 in ((0,(52,150,84),0,1),(.25,(236,184,40),.12,.88),(-.25,(222,226,230),.15,.8)): put(m&(np.abs(t-off)<.085)&(u>u0)&(u<u1),col)
+            put(m&(z>1.26)&(z<1.60)&(x>14.5)&(x<16.9)&(noise(x,z,.10,9)>.40),WHITE)
+            put(m&(z>2.42)&(z<2.66)&(x>6.1)&(x<8.5)&(noise(x,z,.08,13)>.42),WHITE); put(m&(np.abs(z-2.78-.10*np.sin((x-6.3)/2*np.pi))<.05)&(x>6.3)&(x<8.3),(236,184,40))
+    else:                                                                    # PID
+        put(body|(z<=1.47),C["body"])
+        band=body&(z>1.79)&(z<3.26)&(x>10.72)
+        red=side&(x>10.72)&(x<14.45)&(z<3.72); put(red,RED)
+        put(band,PIDBLACK)
+        for s in (1,-1):
+            m=(np.sign(y)==s)&side&(x<8.72)
+            put(m&(z>1.21)&(z<(2.21 if s==1 else 2.63)),PIDBLACK); put(m&(z>1.21)&(z<2.95)&(x<2.28)&(s==1),PIDBLACK)
+            m=(np.sign(y)==s)&side
+            put(m&(z>1.18)&(z<1.62)&(x>14.75)&(x<15.7)&(noise(x,z,.11,9)>.42),RED); put(m&(z>2.9)&(z<3.14)&(x>6.5)&(x<8.4)&(noise(x,z,.08,13)>.45),(40,44,60))
     for s in (1,-1):
         m=(np.sign(y)==s)&side; d=SIDE[s]
         def win(x0,x1,z0,z1):
@@ -56,15 +75,16 @@ def paint(x,y,z,ny,car):
         for a,b in d["lo"]: win(a,b,1.18,2.18)
         for a,b in HI: win(a,b,1.81,2.81)
         a,b,e,f=d["disp"]; put(m&rr(a,b,e,f,.04),BLACK,.2); put(m&rr(a+.1,b-.1,e+.07,f-.07,.01)&(noise(x,z,.05,5)>.5),(210,96,30))
-        put(m&(x>8.78)&(x<10.54)&(z>.36)&(z<3.22),TBLUE,.4)
-        for a,b in ((9.0,9.52),(9.80,10.32)): put(m&rr(a,b,1.18,2.62,.14),GLASS,.1); k3[m&rr(a,b,1.18,2.62,.14)]=(1,0,0); put(m&rr(a+.1,b-.1,.72,1.02,.03),(190,196,214))
+        put(m&(x>8.78)&(x<10.54)&(z>.36)&(z<(3.22 if C['door'] in (TBLUE,PIDBLACK) else 2.98)),C['door'],.4)
+        for a,b in ((9.0,9.52),(9.80,10.32)): put(m&rr(a,b,1.18,2.62,.14),GLASS,.1); k3[m&rr(a,b,1.18,2.62,.14)]=(1,0,0); put(m&rr(a+.1,b-.1,.72,1.02,.03)&(LIV=='najbrt2'),(190,196,214))
         put(m&(np.abs(x-9.66)<.025)&(z>.36)&(z<3.2),BLACK)
         put(m&(np.abs(x-9.72)<.05)&(z>1.5)&(z<1.62),(80,200,90))
         put(m&rr(18.56,19.16,2.30,3.02,.10),GLASS,.08)
         put(m&(x>19.32)&(x<arc-.17)&(z>2.08)&(z<2.90)&(x<20.06),GLASS,.08)
-        put(m&(z>.96)&(z<1.26)&(x>14.55)&(x<15.15),(44,128,204)); put(m&(z>1.0)&(z<1.2)&(x>15.2)&(x<16.5)&(noise(x,z,.09,9)>.42),NAVY)
-        put(m&rr(18.3,18.62,.9,1.08,.03),BLACK); put(m&(np.abs(x-8.4)<.06)&(np.abs(z-.96)<.05),(200,40,40)); put(m&(z>.52)&(z<.64)&(x>3)&(x<8.3)&(noise(x,z,.12,11)>.6),(170,180,205))
-        if car==2: q=m&(x>14.4)&(x<18.0)&(z>3.02)&(z<3.30); put(q,YEL); k3[q]=(0,1,0)   # drawn twice its height, or it is lost at 1 px = 0.3 m
+        if LIV in("najbrt2","pardubickykraj"):
+            put(m&(z>.96)&(z<1.26)&(x>14.55)&(x<15.15),(44,128,204) if LIV=="najbrt2" else NAVY); put(m&(z>1.0)&(z<1.2)&(x>15.2)&(x<16.5)&(noise(x,z,.09,9)>.42),NAVY)
+        put(m&rr(18.3,18.62,.9,1.08,.03),BLACK); put(m&(np.abs(x-8.4)<.06)&(np.abs(z-.96)<.05),(200,40,40)); put(m&(z>.52)&(z<.64)&(x>3)&(x<8.3)&(noise(x,z,.12,11)>.6),(170,180,205) if C['skirt'] in (NAVY,SKIRT) else (70,72,76))
+        if car==2 and LIV in("najbrt2","pidsedocervena"): q=m&(x>14.4)&(x<18.0)&(z>3.02)&(z<3.30); put(q,YEL); k3[q]=(0,1,0)   # drawn twice its height, or it is lost at 1 px = 0.3 m
     # front
     fr=(x>18.3); mw=np.interp(z,[1.72,2.17,2.7,3.3,3.8,4.0,4.15],[.66,.80,.90,.90,.78,.62,.40])
     dome=fr&(x>18.5)&(z>1.74)
@@ -72,7 +92,11 @@ def paint(x,y,z,ny,car):
     put(dome&(ay<mw-.08)&(z>2.50)&(z<3.46),(58,70,82),.06); put(dome&(ay<.62)&(z>2.62)&(z<2.95),(112,124,134),.1)
     put(dome&(ay<.62)&(z>3.52)&(z<3.80),(46,30,28),.2); put(dome&(ay<.52)&(z>3.58)&(z<3.74)&(noise(y,z,.06,3)>.45),(226,120,70))
     put(dome&(np.hypot(y,(z-4.0)*2.2)<.10),(190,190,180),.1)
-    put(dome&(ay<.58)&(z>1.77)&(z<2.16),(44,140,212)); put(dome&(ay<.21)&(z>1.89)&(z<2.05),(236,240,244))
+    panel=dome&(ay<.58)&(z>1.77)&(z<2.16); put(panel,C["panel"])
+    if LIV=="pidsedocervena":
+        put((panel|(fr&(x>20.3)&(z<1.47)&(ay<.58)))&(y>0),RED); put(dome&(np.abs(y-.29)<.13)&(z>1.89)&(z<2.05),(236,240,244)); put(panel&(np.abs(y+.29)<.16)&(z>1.88)&(z<2.06)&(noise(y,z,.07,3)>.4),RED)
+    elif LIV=="plzenskykraj": put(panel&(ay<.40)&(z>1.84)&(z<1.95)&(noise(y,z,.05,3)>.35),(236,240,244)); put(panel&(ay<.34)&(z>2.01)&(z<2.07),(120,180,80))
+    else: put(dome&(ay<.21)&(z>1.89)&(z<2.05),(236,240,244))
     put(fr&(x>20.4)&(ay<.63)&(z>1.47)&(z<1.72),(44,46,50),.3); put(fr&(x>20.4)&(np.abs(z-1.6)<.018)&(ay<.6),(120,122,126))
     lam=fr&(x>20.62+.5*np.clip(1.62-z,0,1))&(ay>.66)&(z>1.47)&(z<1.50+.36*np.clip((ay-.35)/.7,.5,1)); put(lam,(30,33,38),.1)
     col=(250,244,214) if car==1 else (226,52,44)
@@ -87,6 +111,7 @@ def paint(x,y,z,ny,car):
     k=.90+.13*big+.07*(fine-.5); roof=np.clip((z-3.3)/.3,0,1)*(x<18.6)
     k*=1-.13*np.clip(streak-.45,0,1)*(1-roof)*(z>.3); k*=1-.30*np.clip((1.15-z)/.9,0,1)*(.5+.8*fine)
     c*=k[...,None]; dust=(roof*(.02+.10*noise(x,y,.45,7)+.07*noise(x,y*.2,.12,8)))[...,None]; c=c*(1-dust)+lin((96,104,112))*dust
+    if LIV in("plzenskykraj","pidsedocervena"): light_roof(c,x,z,edge=3.28,dome=17.75,hollow=16.75)
     mud=(np.clip((.85-z)/.6,0,1)*.28*(.4+fine))[...,None]; c=c*(1-mud)+lin((84,74,64))*mud
     return (k3 if MASK else c),np.clip(r+.25*roof+.1*fine,0.03,1)
 mat=bpy.data.materials.new("m"); mat.use_nodes=True; nt=mat.node_tree; bs=next(n for n in nt.nodes if n.type=="BSDF_PRINCIPLED")
@@ -116,9 +141,13 @@ def prim(kind,c,s,col,ro=.6,axis=None,bev=0):
     o=bpy.context.object; o.scale=s if axis is None else ((s[2],s[1],s[0]) if axis=="x" else s); bpy.ops.object.transform_apply(location=True,rotation=True,scale=True)
     if bev: m=o.modifiers.new("b","BEVEL"); m.width=bev; m.segments=2; bpy.ops.object.modifier_apply(modifier="b")
     me=o.data; n=len(me.vertices); P=np.zeros(n*3); me.vertices.foreach_get("co",P); P=P.reshape(-1,3); g=.8+.4*noise(P[:,0]+P[:,2],P[:,1],.3,21)
-    at=me.attributes.new("Col","FLOAT_COLOR","POINT"); at.data.foreach_set("color",np.c_[lin(col)*g[:,None]*(not MASK),np.ones(n)].astype(np.float32).ravel())
+    at=me.attributes.new("Col","FLOAT_COLOR","POINT"); at.data.foreach_set("color",np.c_[lin(equipment(col))*g[:,None]*(not MASK),np.ones(n)].astype(np.float32).ravel())
     at=me.attributes.new("Ro","FLOAT","POINT"); at.data.foreach_set("value",np.full(n,ro,np.float32)); me.materials.clear(); me.materials.append(mat); o.parent=root; return o
 RB=(28,50,104); RD=(22,36,74)
+def equipment(c):
+    """the roof equipment is drawn in the navy of Najbrt; the grey and aluminium ones of the others"""
+    if LIV not in("pidsedocervena","plzenskykraj") or c[2]<c[0]+12: return c
+    g=sum(c)/3; return (min(190,g*(2.7 if g>40 else 1.5)),)*3 if LIV=="plzenskykraj" else (g*.9+8,)*3
 def details(car):
     prim("box",(.13,0,2.2),(.30,2.56,2.7),(52,54,57),.9)
     for k in range(3): prim("box",(.05+.09*k,0,2.22),(.035,2.68,2.84),(70,72,75),.9)

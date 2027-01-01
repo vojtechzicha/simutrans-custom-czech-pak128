@@ -69,6 +69,7 @@ simutrans-custom-czech-pak128/
         family.yaml               # data model: base + liveries
         sprites/
           <color>.png             # one consolidated 1024×N PNG per livery
+          <color>@2x.png          # optional: the same at double size, for zooming in
 ```
 
 Transport modes: `vehicle-rail/`, `vehicle-bus/`, `vehicle-tram/`, `vehicle-trolleybus/`, `vehicle-water/` and `vehicle-air/` (no families yet). Bus, tram and trolleybus are separate modes rather than one generic `vehicle-road/`, so each pak holds one kind of rolling stock. The build script walks every `vehicle-*/...family.yaml` regardless of depth and groups by the `agency:` field plus the `vehicle-*` mode root. Family folder names are conventionally the slugified type (`814.0` → `814_0`); the agency folder name is organizational only — the canonical agency identifier is the `agency:` field inside `family.yaml`. Station objects live in parallel `station-*/` roots, city industries in `industry-*/` roots, rail signals in `signal-*/` roots, city buildings in `building-*/` roots and footbridges in `bridge-*/` roots (see "Stations", "Industries", "Signals" and "Buildings" below).
@@ -226,13 +227,17 @@ Articulated units are modelled on one u axis and each car's tile keeps only its 
 
 ### 3D models from Blender (`tools/blendrender/`)
 
-Since 2027-01-01, for trains in the soft, photo-like style of CZTR ("Czech realistic replacement", the OpenTTD set the owner likes). The first one is the RegioFox `vehicle-rail/ceske-drahy/847_regiofox/` (type `847_RegioFox`, display "RegioFox 3D"), a train of its own beside the drawn `847`, so the owner can form an opinion; nothing of the old family changed.
+Since 2027-01-01, in the soft, photo-like style of CZTR ("Czech realistic replacement", the OpenTTD set the owner likes). The RegioFox `847` is the first: a trial beside the drawn one, then its replacement in all four liveries ("this is exactly what I want"). Whether other trains follow is the owner's decision.
 
-- A vehicle is one Blender script (`cd_847.py`: body from measured outlines, paint as a function of x, y, z). `python tools/blendrender/sheet.py [family] [--preview DIR]` renders the eight directions twice, in colour and as masks (passengers' glass, 1st class stripe, lamps), and averages them down to the sheet. About 15 s; needs Blender 5 and a Metal GPU.
+- A vehicle is one Blender script (`cd_847.py`: body from measured outlines, paint as a function of x, y, z and of the environment variable LIVERY) on the shared `kit.py`. `python tools/blendrender/sheet.py [family or family/livery] [--preview DIR]` renders the eight directions twice, in colour and as masks (passengers' glass, the thin line along the roof edge, lamps), and averages them down to `<livery>.png` and `<livery>@2x.png`. About 15 s a livery; needs Blender 5 and a Metal GPU.
 - **Check the shape against measurements**: `--check DIR` renders the model straight from the side and from the places of three photographs. The first nose was up to 0.9 m too low, which only the outline of the scale drawing showed.
-- Scale: 3.667 px/m across and up; along the track 24.5 m is length 12, so a 22.2 m RegioFox section is 11 (the drawn 847 has 9). The owner: keep the model's real size, don't fit it to the old art.
-- Edges and the ground shadow are half transparent (RGBA sheet, makeobj keeps 32 steps). Lit glass, lamps and the yellow 1st class stripe are set as full pixels after the averaging; blended in, the stripe was lost.
-- Tried and not in the fork yet: sheets stored at double size that the game uses when zoomed in.
+- **A light roof needs `kit.light_roof`**: on white paint the cab dome can't be seen otherwise (owner, comparing PID and Plzeň with Najbrt). Strengthening light and shadow in the finished picture was tried instead and only bleached the white.
+- Scale: 3.667 px/m across and up; along the track 24.5 m is length 12, so a 22.2 m RegioFox section is 11 (the drawn 847 had 9). The owner: keep the model's real size, don't fit it to the old art.
+- Edges and the ground shadow are half transparent (RGBA sheet, makeobj keeps 32 steps). Lit glass, lamps and thin lines (yellow 1st class, the red one of Pardubický kraj) are set as full pixels after the averaging; blended in they were lost.
+
+#### Sheets at double size (`<livery>@2x.png`)
+
+A sheet exactly twice as wide and high beside a vehicle's normal one: the fork shows it when zoomed in, at normal zoom nothing changes (fork `documentation/fork-features/double-size-pictures.md`). `build.py` copies it (and its unlit twin) next to the normal sheet and the fork's makeobj adds it to the images by itself; the yaml needs nothing. An older game or the stock one skips it and shows the normal picture, an older makeobj leaves it out without a word, so build with one from 2027.
 
 ### Painted rail sprites (`tools/railpaint/`)
 
@@ -247,7 +252,7 @@ One module paints each group of families:
 | `cd_sukafon.py` (on the older `zonemap.py` framework) | 809, 810 + 010, 811 + 012 |
 | `cd_rs1.py` | 840, 841, 841.2, 841.3 |
 | `cd_84x_85x.py` | 842 + 054 / 954, 843 + 043 / 943, 854 |
-| `cd_pesa.py` | 844, 847 |
+| `cd_pesa.py` | 844 (the 847 is a 3D model, `tools/blendrender`) |
 | `cd_642.py` | 642 Desiro |
 | `cd_814.py` | 814.0 + 914, 814.2 trio |
 | `cd_471.py` | 471 CityElefant |

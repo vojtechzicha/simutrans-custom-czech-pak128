@@ -643,8 +643,9 @@ def lamps(body, a, part):
     return a
 
 
-LIVERIES = {"844": ["najbrt2", "pardubickykraj", "plzenskykraj"],
-            "847": ["najbrt2", "pidsedocervena", "plzenskykraj", "pardubickykraj"]}
+# the 847 is a 3D model since January 2027 (tools/blendrender); its colours and
+# drawings above still serve the 844
+LIVERIES = {"844": ["najbrt2", "pardubickykraj", "plzenskykraj"]}
 
 
 def main(argv):

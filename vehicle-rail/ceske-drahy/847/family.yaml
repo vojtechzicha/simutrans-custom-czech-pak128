@@ -1,6 +1,6 @@
 agency: CeskeDrahy
 type: "847"
-copyright: Sim
+copyright: vojtechzicha      # original art: a 3D model rendered by tools/blendrender
 
 # Windows light up at night only while passengers are aboard.
 windows_lit_when_loaded: true
@@ -16,9 +16,11 @@ display:
 # 2 × 375 kW) on a shared Jakobs bogie, 44.47 m, 115 seats + 96 standing, 82 t,
 # 120 km/h permitted (140 design).
 #
-# Sprites: the pak128_czr PESA drawing shared with the 844 (see
-# 844/family.yaml); row 0 = front section, row 1 = rear section, `length: 9`
-# closes the Jakobs joint. The front section shows lit headlights, the rear
+# Sprites: a 3D model in the style of OpenTTD's CZTR set (owner, January 2027: "this is exactly
+# what I want, replace the original one"), until then a repaint of the pak128_czr PESA drawing.
+# Row 0 = front section, row 1 = rear section with the 1st class. `length: 11` is the model's own
+# size on the scale of the coaches (the drawing had 9). `<livery>@2x.png` is the same sheet at
+# double size, shown when zoomed in. Regenerate: `python tools/blendrender/sheet.py 847`. The front section shows lit headlights, the rear
 # section lit tail lamps. Units run in multiple (847 + 847, any livery): the
 # front section takes a rear section ahead of it, the rear one a front one behind.
 
@@ -45,7 +47,7 @@ vehicles:
       retire_month: 1
       waytype: track
       freight: Passagiere
-      length: 9
+      length: 11
       engine_type: diesel
       power: 375
       smoke: Diesel
@@ -76,7 +78,7 @@ vehicles:
       retire_month: 1
       waytype: track
       freight: Passagiere
-      length: 9
+      length: 11
       engine_type: diesel
       power: 375
       smoke: Diesel
@@ -92,25 +94,21 @@ liveries:
     # and hood, light cantrail line (yellow over the 1st class), sky-blue window
     # band, sapphire stripe, light grey lower band, sapphire doors and skirts;
     # front: black windscreen band, sky-blue ČD panel, black grille band
-    source: pak128_czr CZR-CD-847 drawing repainted by tools/railpaint/cd_pesa.py (zones from the upstream blue, teal 844 and PID sheets)
   - color: pidsedocervena
     name_en: "PID grey-red"
     name_cs: "PID šedo-červená"
     # 38 units (Rakovník, Praha-Libeň): PID grey (RAL 7038), black window band
     # and doors, a red block between cab and door, one red front stripe right of
     # centre, dark grey roof equipment, yellow 1st-class stripe
-    source: pak128_czr CZR-CD-847 drawing repainted by tools/railpaint/cd_pesa.py (red block positions from the upstream CZR-CD-847_PID sheet)
   - color: plzenskykraj
     name_en: "Plzeňský kraj"
     name_cs: "Plzeňský kraj"
     # 847.067–076 (Plzeň): white roof and hood, aluminium roof equipment, IDPK
     # blue body with green / white / yellow swooshes, yellow doors, grey skirt,
     # blue lower front
-    source: pak128_czr CZR-CD-847 drawing repainted by tools/railpaint/cd_pesa.py
   - color: pardubickykraj
     name_en: "Pardubický kraj"
     name_cs: "Pardubický kraj"
     # 847.011–017 (Havlíčkův Brod): navy roof and hood, thin red cantrail
     # stripe, white body, navy stripe and bottom band, yellow doors; front keeps
     # the sky-blue ČD panel
-    source: pak128_czr CZR-CD-847 drawing repainted by tools/railpaint/cd_pesa.py

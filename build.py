@@ -743,6 +743,13 @@ def build_pak(agency: str, mode: str, family_yamls: list[Path]) -> tuple[int, in
             shutil.copy2(png_src, out_dir / f"{bn}.png")
             if family.get("windows_lit_when_loaded", False):
                 write_unlit_png(png_src, out_dir / f"{bn}{UNLIT_SUFFIX}.png")
+            # the same sheet at double size: the fork's makeobj adds it to the
+            # images and the fork shows it when zoomed in (others ignore it)
+            double_src = png_src.with_name(f"{livery['color']}@2x.png")
+            if double_src.exists():
+                shutil.copy2(double_src, out_dir / f"{bn}@2x.png")
+                if family.get("windows_lit_when_loaded", False):
+                    write_unlit_png(double_src, out_dir / f"{bn}{UNLIT_SUFFIX}@2x.png")
             (out_dir / f"{bn}.dat").write_text(emit_dat(family, livery, siblings), encoding="utf-8")
             for lang in TAB_LANGS:
                 tab_lines[lang].extend(emit_tab_entries(family, livery, lang, mode))
