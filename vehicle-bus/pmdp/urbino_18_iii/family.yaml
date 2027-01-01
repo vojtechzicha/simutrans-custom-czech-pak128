@@ -39,7 +39,7 @@ vehicles:
       retire_month: 12
       waytype: road
       freight: Passagiere
-      length: 7
+      length: 6
 
   - id: "Urbino_18_III-B"
     display_id: "Solaris Urbino 18 III"
@@ -62,7 +62,7 @@ vehicles:
       retire_month: 12
       waytype: road
       freight: Passagiere
-      length: 5
+      length: 6
       engine_type: diesel
       power: 231
       gear: 62

@@ -11,7 +11,7 @@ def main():
     for v in (vs if len(set(vs))>1 else vs[:1]):
         V=city(v,dict(VAR[v])); V.update(PARTS.get(FAM,{})); T=dict(TYPES[face if face in TYPES else kind]); poles=V.pop("poles",None); rack=V.pop("rack",None); V["AX"]=[(m,"s" if i==0 or (i==2 and False) else "t") for i,m in enumerate(V["AX"])]; V["parts"]=list(V["parts"])+([(rack[0],rack[1],.82,rack[2],"rack")] if rack else [])
         G=body({**T,**V,"kind":kind,"EL":poles is not None or T.get("EL",False),**TUNE.get(v,{})}); o=convert(PAL[pal],G,buslogo.D) if pal in PAL else {**S,**dict(body=None,nose=None,mask=None,corner=None,band=None,fstripe=None,chin2=None,pod_ac=None),**(regliv.paint_of(FAM,LIV,G) if pal=="reg" else busliv.TOWN[LIV](G))}
-        o["nose"]=o["nose"] or o["low"][-1][1]; o.update(FIX.get((pal,kind),{})); f_=PHOTO.get((pal,kind)); f_ and o.update(f_(G)); o.update(ONE.get(f"{FAM}/{LIV}",{})); pal=="dpmb_27tr" and o.update(extra=lambda p,m,x,z,R,Lf,G=G:buslogo.black27(p,m,x,z,R,Lf,G)); R_+=rows(spec(G,o))
+        o["nose"]=o["nose"] or o["low"][-1][1]; o.update(FIX.get((pal,kind),{})); f_=PHOTO.get((pal,kind)); setattr(_w4,"roof",o["pod"] if not callable(o["pod"]) else o["roof"]); f_ and not (f_ is PHOTO.get(("ch_sol","sol")) and G.EDGE<2.7) and o.update(f_(G)); o.update(ONE.get(f"{FAM}/{LIV}",{})); pal=="dpmb_27tr" and o.update(extra=lambda p,m,x,z,R,Lf,G=G:buslogo.black27(p,m,x,z,R,Lf,G)); R_+=rows(spec(G,o))
     go(R_)
 # corrections of single bodies and palettes after photographs
 TUNE={}
@@ -47,7 +47,23 @@ def _mostcit(G): return dict(low=[(.77,_MY),(9,_W)],tailside=_MY,rframe=_MY,rpan
 def _rw(G): return dict(low=[(.77,_R),(9,_W)],chin=_R,rbump=_R)                                                     # "Opava, Irisbus Citelis 12M č. 150": red up to the moulding and the crease of the nose
 def _jicit(G): f=tone((67,74,82)); c=tone((239,229,204)); return dict(low=[(.55,f),(.77,_R),(9,c)],chin=_R,chinfoot=f,rbump=_R,cantline=_R,cant=c)      # "CitelisJihlava" (208)
 def _lbcit(G): return dict(low=[(.50,_G),(.77,_Y),(9,_W)],chin=_Y,chinfoot=_G,rbump=_Y,cantline=_G,cant=_W)          # "Liberec, Fügnerova, autobus 704 na lince 12"
-PHOTO={("most_cit","cit"):_mostcit,("mdpo_cit","cit"):_rw,("hb_uw","cit"):_rw,("ji_cit","cit"):_jicit,("lb_cit","cit"):_lbcit,("dpmp_uw","cit"):lambda G:_dpmp(G),("dpmp_uw","uw"):_dpmp,("pmdp_nb","nb"):_pmdp,("most_nb","nb"):_most,("kladno_uw","uw"):_kladno,("lb_uw","uw"):_lb,("dpmlb_uw","uw"):_mlb,("tabor_uwc","uw"):_tabor,**{(k,"uw"):(lambda G:dict(pods=True)) for k in ("dpmb_uw","mdpo_uw","hb_uw","most_uw")}}
+# ---------------------------------------------------------------- the Solaris after photographs
+from citybody import wedges
+_K=(20,21,23)
+def _w4(line=None,left=True,rear=8.2,**k):                                     # the new generation: wedges in the colour of the roof on the black cornice
+    def f(G):
+        def l(p,m,x,z,R,Lf): wedges(p,m,z,x,R,Lf,G,_w4.roof,line,left,rear)
+        return dict(k,late=l,_roof=True)
+    return f
+def _tq(G): return dict(podcol=_K,fstripe=None)                                 # "Trolejbus ŠKODA 26Tr DPO 3734": black housings of the lamps, the grille silver
+def _old(G):                                                                  # "Czech Raildays 2013, Škoda 26Tr Solaris, DPO, 3721": the red motto on the white edge of the roof on both sides, orange round the rear lamps
+    o_=tone((245,162,30))
+    def l(p,m,x,z,R,Lf):
+        for s,u,a in ((R,-m,-9.3),(Lf,m,6.95)): p.word(s&(z>2.42)&(z<2.56),u,a,a+2.35,2.43,2.55,(178,44,56),size=.07)
+    return dict(late=l,rstripe=o_)
+PHOTO={("dpo_tq","sol"):_tq,("dpo_old","sol"):_old,("mdpo_26tr","sol"):lambda G:dict(podcol=_K,low=[(.84,tone((200,16,28))),(9,_W)],arch_line=tone((200,16,28))),**{(k,"sol"):(lambda G,c=c:dict(arch_line=tone(c))) for k,c in (("pmdp_26tr",(28,70,60)),("pmdp_27tr",(28,70,60)),("pmdp_u3",(220,48,44)))},
+       ("dpo_tq4","sol"):_w4(left=False,rear=11.8),("pmdp_nu","sol"):_w4(line=tone((28,70,60))),("ji_sol4","sol"):_w4(line=_R),("cb_sol4","sol"):_w4(cant=(9,10,11),arch_line=None,chin=tone((220,32,38)),chin2=None),**{(k,"sol"):_w4() for k in ("pmdp_u4","lb_sol4","ul_sol4","ch_sol")},
+       ("most_cit","cit"):_mostcit,("mdpo_cit","cit"):_rw,("hb_uw","cit"):_rw,("ji_cit","cit"):_jicit,("lb_cit","cit"):_lbcit,("dpmp_uw","cit"):lambda G:_dpmp(G),("dpmp_uw","uw"):_dpmp,("pmdp_nb","nb"):_pmdp,("most_nb","nb"):_most,("kladno_uw","uw"):_kladno,("lb_uw","uw"):_lb,("dpmlb_uw","uw"):_mlb,("tabor_uwc","uw"):_tabor,**{(k,"uw"):(lambda G:dict(pods=True)) for k in ("dpmb_uw","mdpo_uw","hb_uw","most_uw")}}
 ONE={"pid/sor_nb_18/pidcervenomodrobila":dict(mask=(216,218,220))}                  # "Sor city NB 18 PID" (Arriva 9939): the nose is white under the screen
 _TOP=(.55,2.25,.62,.26,"ac"); _H12=(5.65,10.46,1.05,.42,"gas"); _D12=(11.14,11.90,.98,.20,"dark")
 PARTS={"mdpo/urbanway_12m":dict(parts=(_TOP,_H12,_D12)),"mdpo/urbanway_10_5m":dict(parts=((.45,1.55,.62,.26,"ac"),(1.65,5.9,1.05,.42,"gas"),(9.60,10.36,.98,.20,"dark"))),"dplj/urbanway_12m_cng":dict(parts=(_TOP,_H12,_D12)),

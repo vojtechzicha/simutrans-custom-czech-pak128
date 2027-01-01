@@ -38,7 +38,7 @@ vehicles:
       retire_month: 12
       waytype: road
       freight: Passagiere
-      length: 7
+      length: 6
       engine_type: electric
 
   - id: "27Tr-B"
@@ -62,7 +62,7 @@ vehicles:
       retire_month: 12
       waytype: road
       freight: Passagiere
-      length: 5
+      length: 6
       engine_type: electric
       power: 260
       gear: 62

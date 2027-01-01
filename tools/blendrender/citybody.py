@@ -31,6 +31,13 @@ def cndoor(p,s,m,a,b,z,G,n,full):
         lo=.30 if full else mo+.018; p.put(q&(z>lo),BLK,.4)
         for i in range(n): x0,x1=a+(b-a)*i/n,a+(b-a)*(i+1)/n; p.glass(q&(m>x0+.06)&(m<x1-.06)&(z>lo+.06)&(z<2.25+up),True)
     p.put(s&(z>.27)&(z<2.36+up)&((np.abs(m-a)<.028)|(np.abs(m-b)<.028)|((n==2)&(np.abs(m-c)<.030))),(26,28,31))
+def wedges(p,m,z,x,R,Lf,G,c,line=None,left=True,rear=8.2):
+    """the slanting fields in the roof's colour on the black cornice of the Solaris IV: off 598 and 592 of Plzeň, 237 of Jihlava, Ostrava's electric one"""
+    t=(z-2.36)/.37; q=(p.ay>1.02)&(z>2.36)&(z<2.80); A=[(Lf|(q&(p.y>0)),2.58-.28*t,7.7+.9*t)] if left else []; A+=[(R|(q&(p.y<0)),2.92+.25*t,3.30+.25*t),(R|(q&(p.y<0)),4.95-.25*t,rear-.9*t if rear<11 else rear+0*t)]
+    for s,a,b in A: w=q&s&(m>a)&(m<b); p.put(w,c); line and p.put(w&(z<2.47),line)
+def archcover(p,m,z,fl,o,G):
+    """the angular covers of the wheel arches of the Solaris IV, off its catalogue"""
+    for a,*_ in G.AX: w=np.interp(z,[.30,.95,1.17,1.26],[.80,.70,.52,.28]); q=fl&(np.abs(m-a+.04)<w)&(z<1.26)&(rings(G.AX,m,z)>.56); p.put(q,o["arch_line"]) if o["arch_line"] else p.seam(q&~((np.abs(m-a+.04)<w-.035)&(z<1.225)),.55)
 def level(G,m):
     """the lower edge of the windows at m metres from the front: a number, or a line of points (Crossway, SOR)"""
     return np.interp(m,G.bz[0],G.bz[1]) if getattr(G,"bz",None) else G.BZ
@@ -48,7 +55,7 @@ def sides(p,m,x,z,o,G):
         k_=m>G.rear-.20; p.put(fl&(np.abs(z-(.99 if G.HF else .937))<.022)&(m>.45)&(m<G.rear)&(rings(G.AX,m,z)>.55),(40,43,47)); p.put(fl&(np.abs(p.z-(1.322 if G.HF else 1.273))<.024)&(m>G.rear-.02)&(x>.22),(40,43,47)); p.seam(Lf&(m>G.rear+.08)&(x>.66)&(p.z>.62)&(p.z<1.20)&(np.mod(p.z,.07)<.032),.45)
     rb=None if getattr(G,"cnd",None) else getattr(G,"rub",None); rb and p.put(fl&(np.abs(z-rb)<.026)&(rings(G.AX,m,z)>.60),(44,47,51))      # the dark moulding along the side
     cr=getattr(G,"crease",None); cr and p.seam(fl&(np.abs(z-cr)<.014)&(rings(G.AX,m,z)>.60),.72)        # the joint between the upper and the lower panels
-    d0=np.hypot(m-G.A0,z-WD/2); o["arch"] and p.put(fl&(d0<.78)&(z>.5)&(z<BZ),o["arch"]); o["arch_line"] and p.put(fl&(rings(G.AX,m,z)>.66)&(rings(G.AX,m,z)<.80)&(z<BZ),o["arch_line"]); p.seam(fl&(rings(G.AX,m,z)<.645),.35)
+    d0=np.hypot(m-G.A0,z-WD/2); o["arch"] and p.put(fl&(d0<.78)&(z>.5)&(z<BZ),o["arch"]); o["arch_line"] and not getattr(G,"trap",False) and p.put(fl&(rings(G.AX,m,z)>.66)&(rings(G.AX,m,z)<.80)&(z<BZ),o["arch_line"]); getattr(G,"trap",False) and archcover(p,m,z,fl,o,G); p.seam(fl&(rings(G.AX,m,z)<.645),.35)
     o["extra"] and o["extra"](p,m,x,z,R,Lf)
     z0,z1=G.W; W,V=windows(G); cabs=[(Lf,*G.drv)] if G.drv else []
     for s,a,b,c in cabs:
@@ -79,11 +86,11 @@ def sides(p,m,x,z,o,G):
             o["foot"] and p.put(s&(m>a+.02)&(m<b-.02)&(z<d0+.17),o["foot"]); n_==2 and [p.put(s&(np.abs(z-(1.34-.95*(e*(m-c)-.16)))<.030)&(e*(m-c)>.16)&(e*(m-c)<(b-a)/2-.10),o["bar"]) for c,e in ((a,1),(b,-1))]
     if W and G.sdisp:
         a,b=(W[1] if len(W[0])>2 else W[0])[:2] if G.sdisp is True else G.sdisp; dots(p,R,-m,z,-b+.06,-max(a,b-1.35)-.06,z1-.25,z1-.03,o["led"],seed=6)
+    o["late"] and o["late"](p,m,x,z,R,Lf)
     if o.get("excl"):                                                       # the three exclamation marks of Ostrava over the second door: dots on the roof edge, strokes up the roof (outlined on the buses, full here)
         c=sum(sorted(G.DR)[1])/2; E=G.EDGE; r=(y<-.9)&(z>GT-.02)&(z<E+.03)
         if o.get("field"): p.put(r&(np.abs(m-c)<.95+.8*(z-GT)),o["field"]); p.put(r&(np.abs(m-G.DR[0][1]-.62-1.3*(z-GT))<.25),o["field"])
         for i in (-1,0,1): q=np.abs(m-c-i*.58)<.13; p.put(r&q&(z>E-.27)&(z<E-.02),o["excl"]); any(k_[0]+.3<c<k_[1]-.3 and k_[3]>.1 for k_ in G.parts) or p.put((y<-.40)&(y>-1.13)&q&(z>E+.05),o["excl"])
-    o["late"] and o["late"](p,m,x,z,R,Lf)
 def step(G,m):
     """the hump of the low-entry SOR: how much higher the upper body is at m metres from the front (G.hump = from, to, height)"""
     h=getattr(G,"hump",None); return h[2]*(np.clip((m-h[0])/(h[1]-h[0]),0,1) if getattr(G,"WR",None) else sm((m-h[0])/(h[1]-h[0]))) if h else 0.0
@@ -142,16 +149,16 @@ def tone(c):
 def convert(P,G,decals):
     """a palette of the old tables -> what the paint needs"""
     t=lambda c:None if c is None else tone(c); b=P["body"]; lo=P.get("lower",b); BZ=G.BZ; L=[]
-    uw=G.kind in("uw","nb","cit") and getattr(G,"WR",None) is not None                                                            # the Urbanway's bands end at its dark moulding, 0.75 m up
-    if P.get("skirt"): L.append((.25+P["skirt"][0] if uw else .30+P["skirt"][0]+.10,t(P["skirt"][1])))
-    if P.get("stripe"): a,c,col=P["stripe"]; a+=.25 if uw else .30; c+=.25 if uw else .34; c=max(c,(L[-1][0] if L else a)+.19); L+=[(a,t(lo)),(c,t(col))] if not L or a>L[-1][0]+.05 else [(c,t(col))]
+    sl=(.27 if G.EDGE<2.7 else .14) if G.kind=="sol" and getattr(G,"WR",None) is not None else None; uw=G.kind in("uw","nb","cit") and getattr(G,"WR",None) is not None                                                            # the Urbanway's bands end at its dark moulding, 0.75 m up
+    if P.get("skirt"): L.append((sl+P["skirt"][0] if sl else .25+P["skirt"][0] if uw else .30+P["skirt"][0]+.10,t(P["skirt"][1])))
+    if P.get("stripe"): a,c,col=P["stripe"]; a+=sl or (.25 if uw else .30); c+=sl or (.25 if uw else .34); c=max(c,(L[-1][0] if L else a)+(.08 if sl else .19)); L+=[(a,t(lo)),(c,t(col))] if not L or a>L[-1][0]+.05 else [(c,t(col))]
     for zt,col in P.get("bands") or []: L.append((zt,t(col)))
     L=sorted(L,key=lambda q:q[0])+[(9,t(lo))]; F=P.get("front") or {}; Q=P.get("rear") or {}; rf=P.get("roof",b); ds=[decals[P[k]] for k in ("decal","overlay") if P.get(k) in decals]; d=(lambda *q:[f(*q) for f in ds]) if ds else None; pole=P.get("poles") or {}
     R_=dict(S,low=L,roof=t(rf),cant=t(P.get("cant")) or t(rf),cantline=t(P.get("roofedge")),sill=t(P.get("sill")),body=t(b),nose=t(F.get("nose") or F.get("mask") or b),mask=t(F.get("mask")),chin=t(F.get("bumper") or lo),chin2=t(F.get("chin")),corner=t(F.get("corner")),band=t(F.get("band")),fstripe=t(F.get("stripe")),
-                strip=t(F.get("trim") or b),cap=t(P.get("cap") or rf),arch=None,rpanel=t(Q.get("panel") or b),rbump=t(Q.get("bumper") or lo),rframe=t(Q.get("upper") or b),rtop=t(rf),pod=t(P.get("pod") or rf),pod_ac=t(P.get("pod_ac")),excl=t(P.get("excl")),field=t(P.get("field")),led=t(P.get("disp") or (250,172,44)),foot=None,
+                strip=t(F.get("trim") or b),cap=t(P.get("cap") or rf),podcol=t(P.get("podcol")),arch=None,rpanel=t(Q.get("panel") or b),rbump=t(Q.get("bumper") or lo),rframe=t(Q.get("upper") or b),rtop=t(rf),rstripe=t(Q.get("stripe")),pod=t(P.get("pod") or rf),pod_ac=t(P.get("pod_ac")),excl=t(P.get("excl")),field=t(P.get("field")),led=t(P.get("disp") or (250,172,44)),foot=None,
                 extra=d and (lambda p,m,x,z,R,Lf:d(p,m,x,z,R,Lf,G)),rails=False)
     if G.kind=="sol":                                                       # the Solaris: nose in the body's colour, black cornice and coloured arches on the IV, the unit over the cab
-        four=G.EDGE>2.85; ar=P.get("arch"); R_.update(nose=t(F.get("nose") or b),chin2=t(F.get("bumper_mid")),cant=t(P["cant4"]) if four and P.get("cant4") else (9,10,11) if four else t(P.get("cant") or b),arch_line=t(ar[0]) if ar else None,strip=t(b))
+        four=G.EDGE>2.7; ar=P.get("arch"); R_.update(nose=t(F.get("nose") or b),chin2=t(F.get("bumper_mid")),cant=t(P["cant4"]) if four and P.get("cant4") else (9,10,11) if four else t(P.get("cant") or b),arch_line=t(ar[0]) if ar else None,strip=t(b))
         if P.get("cant4") or four: R_["cantline"]=None
         if F.get("apron"): R_["chin"]=t(F["apron"])
         if P.get("ac_front"): u=t(P["ac_front"]); R_["pod"]=(lambda m,a=R_["pod"]:u if m<2.6 else a)

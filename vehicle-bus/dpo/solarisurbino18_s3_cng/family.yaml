@@ -41,7 +41,7 @@ vehicles:
       retire_month: 1
       waytype: road
       freight: Passagiere
-      length: 7
+      length: 6
       engine_type: diesel
       power: 0
 
@@ -65,7 +65,7 @@ vehicles:
       retire_month: 1
       waytype: road
       freight: Passagiere
-      length: 5
+      length: 6
       engine_type: diesel
       power: 239
       gear: 61

@@ -229,6 +229,7 @@ VAR.update({
  "tr12":dict(B=12.0,J=(),AX=(2.7, 8.6),DR=((0.3, 1.58), (4.95, 6.25), (9.35, 10.65)),parts=((0.55, 1.85, 0.7, 0.28, 'ac', (226, 229, 230)), (2.2, 6.05, 1.0, 0.4, 'fair'), (9.1, 10.7, 0.8, 0.22, 'fair')),poles=6.45,pz=3.34),
  "tr15":dict(B=14.59,J=(),AX=(2.7, 9.5, 11.19),DR=((0.3, 1.58), (5.25, 6.55), (11.9, 13.2)),parts=((0.55, 1.95, 0.7, 0.28, 'ac', (226, 229, 230)), (2.4, 9.9, 1.0, 0.4, 'fair')),poles=10.4,pz=3.34,rack=(11.3, 13.9, 0.3)),
  "tr18":dict(B=18.0,J=(10.1,),AX=(2.7, 7.83, 14.6),DR=((0.3, 1.58), (4.5, 5.8), (10.75, 12.05), (15.3, 16.6)),parts=((0.55, 1.85, 0.7, 0.26, 'ac'), (2.2, 9.55, 1.04, 0.42, 'fair'), (10.65, 11.95, 1.0, 0.4, 'fair')),poles=11.3,pz=3.34,rack=(14.4, 17.3, 0.3)),
+ "u105":dict(B=10.55,J=(),AX=(2.7,7.17),DR=((.40,1.76),(4.78,6.17),(8.12,9.55)),parts=(),tower=True),      # the new generation, its places in bodies.py
  "u10":dict(B=9.94,J=(),AX=(2.08, 6.88),DR=((0.4, 1.22), (3.78, 5.08), (7.95, 9.25)),parts=((0.85, 2.25, 0.62, 0.26, 'ac'),),tower=True),
  "u12_3":dict(B=12.0,J=(),AX=(2.7, 8.6),DR=((0.3, 1.58), (4.95, 6.25), (9.35, 10.65)),parts=((0.85, 2.45, 0.66, 0.26, 'ac'),),tower=True),
  "u12_3cng":dict(B=12.0,J=(),AX=(2.7, 8.6),DR=((0.3, 1.58), (4.95, 6.25), (9.35, 10.65)),parts=((0.35, 1.35, 0.66, 0.26, 'ac'), (1.4, 6.8, 1.06, 0.5, 'fair'), (8.9, 11.6, 0.9, 0.24, 'fair')),tower=True),
@@ -316,8 +317,8 @@ USE.update({
  "dpmo/solaris_urbino_12/zelena":("sol3",('u12_3',),"dpmo_green"),
  "dpmo/solaris_urbino_12_iv/dpmobilomodrocervena":("sol4",('u12_4',),"dpmo_sol4"),
  "mhd-tabor/solaris_urbino_12_electric/comettbila":("sol4",('u12_4e',),"tabor_sol_e"),
- "dpp/urbino_10_5/dppcervenobila":("sol3",('u10',),"most_dpp18"),
- "dpp/urbino_10_5/pidsedocervena":("sol3",('u10',),"pid:pa"),
+ "dpp/urbino_10_5/dppcervenobila":("sol4",('u105',),"most_dpp18"),
+ "dpp/urbino_10_5/pidsedocervena":("sol4",('u105',),"pid:pa"),
  "mhd-trinec/perun_26bb_he/trinecbilozelena":("sol4",('u12_4e',),"trinec_sol"),
  "mhd-tabor/solaris_urbino_18_iii_cng/comettbila":("sol3",('u18_3cng',),"tabor_uw"),
  "dplj/urbino_18_iv_cng/dpmljzelenobila":("sol4",('u18_4',),"lb_sol4"),
@@ -350,7 +351,7 @@ VAR.update({
  "m18gc":dict(B=17.98,J=(9.15,),AX=(2.67,7.78,14.55),DR=((.25,1.50),(5.40,6.65),(9.95,11.20)),parts=((1.8,8.4,1.0,.36,"fair"),(11.3,13.7,.95,.24,"ac"))),"c218":dict(B=18.125,J=(10.0,),AX=(2.805,8.705,14.695),DR=((.30,1.18),(5.60,6.85),(10.55,11.80)),parts=((4.2,7.6,.95,.26,"ac"),(12.0,14.6,.95,.26,"ac"))),
  "u18pid3":dict(VAR["u18_3"],DR=((.30,1.58),(4.50,5.80),(10.75,12.05)),parts=((.85,2.45,.66,.26,"ac"),(14.0,15.8,.80,.26,"ac"))),"u18pid4":dict(VAR["u18_4d"],DR=((.30,1.58),(4.95,6.25),(10.85,12.15))),"u89":dict(B=8.95,J=(),AX=(2.70,5.95),DR=((.35,1.55),(3.75,5.05)),parts=((1.2,2.8,.66,.24,"ac"),)),
  "ebn105":dict(B=10.37,J=(),AX=(2.55,7.35),DR=((.3,1.55),(4.35,5.65),(8.15,9.40)),parts=((1.0,3.6,.95,.3,"fair"),(5.4,8.6,.95,.3,"fair"))),"nbg12p":dict(VAR["nb4"],DR=((.3,1.55),(5.35,6.65),(9.25,10.45))),
- "s24":dict(B=24.70,J=(9.90,16.90),AX=(2.70,8.60,15.40,22.00),DR=((.30,1.58),(4.95,6.25),(11.5,12.8),(17.6,18.9),(20.0,21.3)),parts=((1.9,9.2,1.06,.44,"fair"),(10.9,15.8,1.04,.40,"fair"),(18.0,21.0,1.0,.36,"fair")),poles=17.9,pz=3.34),
+ "s24":dict(B=24.70,J=(9.90,16.90),AX=(2.70,8.60,15.40,22.00),DR=((.30,1.58),(4.95,6.25),(11.5,12.8),(17.6,18.9),(20.0,21.3)),parts=((1.9,9.2,1.06,.44,"fair"),(10.9,15.8,1.04,.40,"fair"),(18.0,21.0,1.0,.36,"fair")),poles=19.6,pz=3.34),
 })
 USE.update({
  "idsjmk/citelis_12m/bila":("cit",("cit0",),"reg"),"mhd-havirov/citelis_12m_cng/havirovmodra":("cit",("cit1",),"havirov"),"dpmhk/citelis_18m/dpmhkcervenozlutobila":("cit",("cit2",),None),"dp-most-litvinov/eway_12m/ivecopredvadeci":("uw1",("uw6",),"reg"),"praha/e_way_12m/pidsedocervena":("uw1",("uw6",),None),

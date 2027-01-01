@@ -48,7 +48,7 @@ vehicles:
       retire_month: 12
       waytype: road
       freight: Passagiere
-      length: 6
+      length: 7
       engine_type: battery
       power: 160
       gear: 62
@@ -75,7 +75,7 @@ vehicles:
       retire_month: 12
       waytype: road
       freight: Passagiere
-      length: 5
+      length: 4
       engine_type: battery
       power: 160
       gear: 62
