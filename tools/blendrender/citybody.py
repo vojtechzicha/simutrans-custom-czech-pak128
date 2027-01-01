@@ -150,7 +150,7 @@ def tone(c):
 def convert(P,G,decals):
     """a palette of the old tables -> what the paint needs"""
     t=lambda c:None if c is None else tone(c); b=P["body"]; lo=P.get("lower",b); BZ=G.BZ; L=[]
-    sl=(.27 if G.EDGE<2.7 else .14) if G.kind=="sol" and getattr(G,"WR",None) is not None else None; uw=G.kind in("uw","nb","cit") and getattr(G,"WR",None) is not None                                                            # the Urbanway's bands end at its dark moulding, 0.75 m up
+    sl=(.27 if G.EDGE<2.7 else .14) if G.kind=="sol" and getattr(G,"WR",None) is not None else None; uw=G.kind in("uw","nb","cit","ew") and getattr(G,"WR",None) is not None                                                            # the Urbanway's bands end at its dark moulding, 0.75 m up
     if P.get("skirt"): L.append((sl+P["skirt"][0] if sl else .25+P["skirt"][0] if uw else .30+P["skirt"][0]+.10,t(P["skirt"][1])))
     if P.get("stripe"): a,c,col=P["stripe"]; a+=sl or (.25 if uw else .30); c+=sl or (.25 if uw else .34); c=max(c,(L[-1][0] if L else a)+(.08 if sl else .19)); L+=[(a,t(lo)),(c,t(col))] if not L or a>L[-1][0]+.05 else [(c,t(col))]
     for zt,col in P.get("bands") or []: L.append((zt,t(col)))

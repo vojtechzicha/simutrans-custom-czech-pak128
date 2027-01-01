@@ -159,7 +159,7 @@ USE={
  "pmdp/24tr/pmdpzelenobila":("cit",('cit3',),"pmdp_cit"),
  "pmdp/25tr/pmdpzelenobila":("cit",('cit4',),"pmdp_cit"),
  "dszo/urbanway_12m/dszozlutomodra":("uw1",('uw0',),"dszo_uw"),
- "dszo/e_way_12m/dszozlutomodra":("uw1",('uw6',),"dszo_uw"),
+ "dszo/e_way_12m/dszozlutomodra":("ew",('uw6',),"dszo_uw"),
  "dszo/urbanway_18m/dszozlutomodra":("uw2",('uw3',),"dszo_uw"),
  "dszo/citelis_10_5m/dszozlutomodra":("cit",('cit5',),"dszo_uw"),
  "dszo/citelis_18m/dszozlutomodra":("cit",('cit2',),"dszo_uw"),
@@ -354,7 +354,7 @@ VAR.update({
  "s24":dict(B=24.70,J=(9.90,16.90),AX=(2.70,8.60,15.40,22.00),DR=((.30,1.58),(4.95,6.25),(11.5,12.8),(17.6,18.9),(20.0,21.3)),parts=((1.9,9.2,1.06,.44,"fair"),(10.9,15.8,1.04,.40,"fair"),(18.0,21.0,1.0,.36,"fair")),poles=19.6,pz=3.34),
 })
 USE.update({
- "idsjmk/citelis_12m/bila":("cit",("cit0",),"reg"),"mhd-havirov/citelis_12m_cng/havirovmodra":("cit",("cit1",),"havirov"),"dpmhk/citelis_18m/dpmhkcervenozlutobila":("cit",("cit2",),None),"dp-most-litvinov/eway_12m/ivecopredvadeci":("uw1",("uw6",),"reg"),"praha/e_way_12m/pidsedocervena":("uw1",("uw6",),None),
+ "idsjmk/citelis_12m/bila":("cit",("cit0",),"reg"),"mhd-havirov/citelis_12m_cng/havirovmodra":("cit",("cit1",),"havirov"),"dpmhk/citelis_18m/dpmhkcervenozlutobila":("cit",("cit2",),None),"dp-most-litvinov/eway_12m/ivecopredvadeci":("ew",("uw6",),"reg"),"praha/e_way_12m/pidsedocervena":("ew",("uw6",),None),
  "dpmhk/urbanway_12m/dpmhkcervenozlutobila":("uw1",("uw0","uw7h"),None),"dpmhk/urbanway_18m_hybrid/dpmhkcervenozlutobila":("uw2",("uw7",),None),"idsjmk/urbanway_12m_cng/tisnovbilomodra":("uw1",("uw1",),"reg"),"iredo/urbanway_12m_cng/kladnobilocervena":("uw1",("uw1",),"kladno_uw"),"mhd-havirov/urbanway_12m_cng/havirovmodra":("uw1",("uw1",),"havirov"),
  "mhd-karvina/urbanway_12m_cng/3csadbilozelena":("uw1",("uw1",),"fm_uw"),"mhd-karvina/urbanway_12m_cng/bila":("uw1",("uw1",),"reg"),"mhd-kromeriz/urbanway_12m_cng/kromerizcervenobila":("uw1",("uw1",),"reg"),"mhd-orlova/urbanway_12m_cng/3csadbilozelena":("uw1",("uw1",),"fm_uw"),"mhd-valasske-mezirici/urbanway_12m_cng/valmezcervena":("uw1",("uw1",),"reg"),
  "pid/urbanway_12m_cng/pidcervenomodrobila":("uw1",("uw1",),None),"pid/urbanway_12m_cng/pidsedocervena":("uw1",("uw1",),None),"odis/urbanway_10_5m_cng/3csadbilozelena":("uw1",("uw8",),"fm_uw"),"mhd-havirov/streetway_12m_cng/havirovmodra":("sw",("sw2",),"havirov"),"mhd-karvina/streetway_12m_cng/bila":("sw",("sw2",),"reg"),"mhd-havirov/streetway_18m_cng/havirovmodra":("sw",("sw3",),"havirov"),

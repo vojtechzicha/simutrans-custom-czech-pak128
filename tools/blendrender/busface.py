@@ -278,3 +278,24 @@ def sw_ears(col):
     return f
 TYPES["sw"]=dict(TYPES["uw"],ROOF=2.90,SEC=[(1.20,.32),(1.25,.44),(1.27,.74),(1.27,2.70),(1.25,2.78),(1.17,2.85),(1.0,2.885)],nose=[(.32,.06),(.44,.0),(.62,.04),(.92,.06),(1.3,.08),(2.0,.16),(2.60,.25),(2.80,.30),(2.87,.45),(2.90,.90)],bow=(.32,3.2,.06),tail=[(.36,.05),(.55,.0),(1.4,.0),(1.6,.03),(2.70,.05),(2.84,.10),(2.90,.35)],round=(.18,4.5,.03),
     BZ=1.345,GT=2.72,W=(1.42,2.35),EDGE=2.73,drv=None,door=("plug",.33,2.40),rub=None,crease=None,hatch=(),hop=0,face=sw,back=sw_back,mir=sw_ears)
+# ---------------------------------------------------------------- Iveco E-Way (Heuliez): off Iveco's sheet, "Steiermarkbahn Iveco E-Way beim Bahnhof Gleisdorf" and "DSZO E-Way" (measure/eway.py)
+def ew(p,m,z,y,ay,g,o,G):
+    """the black of the screen runs down to a broad flat V, slanting black lamps at the corners, a dark intake with the plate"""
+    f=(m<.46)|(m<.60)&~p.flank; p.put(f&(z<2.64),o["nose"]); v=np.interp(ay,[0,.73,1.22],[.775,.775,.93]); scr=(m<.42)&(z>v)&(z<2.64)&(ay<1.25); p.put(scr,BLK,.3); p.glass(scr&(z>1.12)&(z<2.23)&(ay<1.21)&(p.nx>.15),False,(30,36,42)); dots(p,g,y,z,-.86,.86,2.28,2.56,o["led"],seed=3); p.put((m<.95)&(z>2.66),o["cap"])
+    o["half"] and p.put(f&(y>.03)&(y<.92)&(z<v),o["half"]); p.put(f&(z<.56)&((ay>.66)|(z<.44)),o["chin"]); stripe(p,f&(np.abs(z-.62)<.05)&(ay<.62),y,o); p.put(f&(ay<.60+.25*(.45-z))&(z<.45)&(z>.28),(26,28,31),.5)
+    pod=(m<.52)&poly(ay,z,[(1.10,.92),(1.14,.70),(.72,.46),(.67,.49),(.84,.60),(.90,.72),(.89,.83)]); p.put(pod,(20,22,25),.3); [p.put(pod&(np.hypot(ay-a,z-b)<.048),(200,206,210),.2) for a,b in ((1.0,.79),(.98,.66))]; light(p,1,pod,np.hypot((ay-.99)*.9,z-.73),.085); tcorner(p,1,1,m,.75,.84,1.24,.11,near=.45)
+    p.put((m<.5)&(np.hypot(ay-1.0,z-.42)<.045),(196,201,204)); plate(p,g,ay,z,.325,.25,.055); p.put(g&(ay<.20)&(np.abs(z-.86)<.03)&(noise(y,z*0,.06,7)>.4),(170,175,179),.2); p.put(g&(np.abs(y+.10-(z-1.02)*2.0)<.016)&(z<1.30)&(z>1.0),(12,12,13))
+def ew_back(p,x,z,u,ay,g,o,G):
+    """a window that narrows downwards between two fins of the roof, black under it, tall lamps, and on both sides the honeycomb in front of the tail"""
+    c=p.flank&poly(x,z,[(.94,2.38),(.50,2.36),(.27,2.18),(.25,1.93),(.60,1.20),(.94,1.20)]); p.put(c,BLK,.4); h=.17; i=np.round((x-.25)/h); j=(z-1.2)/(h*1.1)+.5*np.mod(i,2); d=np.maximum(np.abs((x-.25)/h-i),np.abs(j-np.round(j))); p.put(c&(d>.38),(58,62,67),.35)
+    f=x<.24; p.put(f,o["rpanel"]); p.put((x<.45)&(z>2.45),o["rtop"]); w=np.interp(z,[1.65,1.74,2.02,2.68],[.44,.60,.68,.77]); bw=f&(z>1.65)&(z<2.68)&(ay<w); p.put(bw,BLK,.35); p.glass(bw&(z>2.04)&(z<2.62)&(ay<w-.05),True); dots(p,g,u,z,.18,.56,2.22,2.46,o["led"],seed=8); p.put(g&(ay<.20)&(np.abs(z-1.86)<.035)&(noise(u,z*0,.06,7)>.4),(170,175,179),.2)
+    o["half"] and p.put(f&(u<.10)&(u>-.84)&(z<1.65),o["half"]); p.seam(g&(np.abs(ay-.90)<.010)&(z>1.38)&(z<2.0),.6); p.put((x<.30)&(z<.66),o["rbump"]); p.seam((x<.30)&(np.abs(z-.66)<.012),.5)
+    lt=(x<.28)&poly(ay,z,[(.94,1.40),(1.07,1.38),(1.14,1.02),(1.12,.80),(.95,.66),(.85,.66),(.86,1.05)]); p.put(lt,(22,24,27),.3); p.put(lt&(np.hypot(ay-.99,z-.86)<.060),(206,208,210),.2); light(p,-1,lt,np.hypot(ay-.99,z-1.08),.085,red=(214,40,34)); tcorner(p,-1,-1,x,1.05,.90,1.28,.15,near=.45)
+    p.put(g&(np.hypot(ay-.97,z-2.40)<.055),(186,40,36),.2); p.put((x<.3)&(np.hypot(ay-1.02,z-.44)<.045),(170,36,36)); plate(p,g,ay,z,.50,.27,.06)
+def ew_ears(col):
+    """short arms from the corners of the roof"""
+    def f(at):
+        for k in (-1,1): rod((at(.34),k*1.20,2.44),(at(-.04),k*1.40,2.42),.09,(26,27,29)); box(at(.02),at(-.16),k*1.40-.11,k*1.40+.11,1.88,2.40,col,.5,.05)
+    return f
+TYPES["ew"]=dict(TYPES["uw"],ROOF=2.84,SEC=[(1.20,.30),(1.255,.42),(1.275,.72),(1.275,2.40),(1.26,2.62),(1.20,2.72),(1.02,2.81)],nose=[(.30,.03),(.45,.0),(.62,.0),(1.0,.05),(2.2,.16),(2.62,.23),(2.72,.28),(2.80,.50),(2.84,.95)],bow=(.32,3.2,.05),tail=[(.38,.05),(.48,.0),(.66,.0),(.68,.08),(1.4,.05),(2.3,.08),(2.55,.16),(2.70,.30),(2.84,.62)],round=(.24,4.,.03),
+    BZ=1.21,GT=2.39,W=(1.24,2.17),EDGE=2.40,drv=None,door=("plug",.30,2.26),rub=None,crease=.76,hatch=(),hop=0,face=ew,back=ew_back,mir=ew_ears)
