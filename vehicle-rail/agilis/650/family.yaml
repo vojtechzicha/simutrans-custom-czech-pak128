@@ -1,6 +1,6 @@
 agency: Agilis
 type: "650"
-copyright: Lubak91
+copyright: vojtechzicha      # original art: a 3D model rendered by tools/blendrender
 
 # Windows light up at night only while passengers are aboard.
 windows_lit_when_loaded: true
@@ -30,15 +30,10 @@ display:
 # headlights, dark lower front with the buffers; grey "agilis" high on the
 # middle section.
 #
-# Sheet: the ČD 840 body, pak128.CS CD_840 by Lubak91 (vehicle.motorak.840_841
-# row 1), zone-map repainted with the ČD p2 zone painter (one-off painter
-# script, not in the repo; the same script paints the die-landerbahn/650
-# sheets). Roof A/C pods lengthened
-# to about 5.5 m (door to the far end of the next section, 650 716 Hochstadt;
-# the ČD 840's end halfway), upper headlight of the German three-light code
-# lit, windscreen and driver's side windows plain dark glass, no yellow ČD
-# buffer-beam edge, door leaves in the door colour with a glass centre line.
-# One row, length 12 like the ČD 840.
+# Sprites: a 3D model in the new style (January 2027). One body for every RS1, measured on
+# photographs (0.6 px). `length: 13` is the model's own size (25.5 m; the drawing had 12).
+# `<livery>@2x.png` is the same sheet at double size, shown when zoomed in. Regenerate: `python
+# tools/blendrender/sheet.py agilis/650`.
 
 vehicles:
   - id: "650"
@@ -62,7 +57,7 @@ vehicles:
       retire_month: 1
       waytype: track
       freight: Passagiere
-      length: 12
+      length: 13
       engine_type: diesel
       power: 530
       smoke: Diesel_small
@@ -74,4 +69,3 @@ liveries:
   - color: agilis
     name_en: "agilis"
     name_cs: "agilis"
-    source: CD_840 body in agilis silver-grey with dark anthracite cab sections, lime doors, lime sill band, lime windscreen frame and headlight panel

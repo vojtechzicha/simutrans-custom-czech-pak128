@@ -1,6 +1,6 @@
 agency: DieLanderbahn
 type: "650"
-copyright: Lubak91
+copyright: vojtechzicha      # original art: a 3D model rendered by tools/blendrender
 
 # Windows light up at night only while passengers are aboard.
 windows_lit_when_loaded: true
@@ -23,7 +23,7 @@ display:
 #   oberpfalzbahn  650 665-673 (VT 32-40), in service since summer 2001:
 #                  RB 27 Schwandorf - Cham - Furth im Wald - Česká Kubice -
 #                  Domažlice.
-# The one-off EgroNet advertising wrap of VT 72 is not modelled.
+#   egronet        VT 72, a wrap of its own, trilex 650 065 and 073 (Liberec).
 #
 # Liveries (research ops/de_at_operators.md A2/A3; photos win):
 #   vogtlandbahn   off-white body and light roof; teal-green band at the foot of
@@ -40,16 +40,10 @@ display:
 #                  doors, black windscreen, blue ≡ "oberpfalzbahn" lettering
 #                  (650DB 650 666 B W, 650 665 A W, RS1 close-up 650 665 B).
 #
-# Sheets: the ČD 840 body, pak128.CS CD_840 by Lubak91 (vehicle.motorak.840_841
-# row 1), zone-map repainted with the ČD p2 zone painter (one-off painter
-# script, not in the repo; the same script paints the agilis/650 sheet).
-# German changes to the body: automatic coupler recess instead of buffers, no
-# yellow ČD buffer-beam edge, upper headlight of the German three-light code
-# lit, the two roof A/C pods lengthened from 3.3 to about 5.5 m (each runs from
-# its door along the whole next section, 650 666 B broadside and VT 51 at Eger;
-# the ČD 840's end halfway, 840 011 Frýdlant), windscreen and driver's side
-# windows plain dark glass, door leaves in the door colour with a glass centre
-# line. One row, length 12 like the ČD 840.
+# Sprites: a 3D model in the new style (January 2027). One body for every RS1, measured on
+# photographs (0.6 px). `length: 13` is the model's own size (25.5 m; the drawing had 12).
+# `<livery>@2x.png` is the same sheet at double size, shown when zoomed in. Regenerate: `python
+# tools/blendrender/sheet.py die-landerbahn/650`.
 
 vehicles:
   - id: "650"
@@ -74,7 +68,7 @@ vehicles:
       retire_month: 1
       waytype: track
       freight: Passagiere
-      length: 12
+      length: 13
       engine_type: diesel
       power: 514
       smoke: Diesel_small
@@ -86,8 +80,15 @@ liveries:
   - color: vogtlandbahn
     name_en: "vogtlandbahn"
     name_cs: "vogtlandbahn"
-    source: CD_840 body in vogtlandbahn white with the teal-green sill band and door portals, yellow doors, dark grey skirt, white front with the coupler recess
   - color: oberpfalzbahn
     name_en: "oberpfalzbahn"
     name_cs: "oberpfalzbahn"
-    source: CD_840 body in oberpfalzbahn golden yellow with the green sill band and green lower front, dark blue doors
+  - color: egronet
+    name_en: "EgroNet"
+    name_cs: "EgroNet"
+    # VT 072 since 2022 (Aš - Hof, Klingenthal - Kraslice): light blue, darker towards one end,
+    # yellow doors, people along the foot
+  - color: trilex
+    name_en: "trilex"
+    name_cs: "trilex"
+    # 650 065 and 073 on Liberec - Varnsdorf: white, orange round the doors, dark grey foot

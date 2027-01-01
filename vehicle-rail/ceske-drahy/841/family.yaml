@@ -1,6 +1,6 @@
 agency: CeskeDrahy
 type: "841"
-copyright: Lubak91
+copyright: vojtechzicha      # original art: a 3D model rendered by tools/blendrender
 
 # Windows light up at night only while passengers are aboard.
 windows_lit_when_loaded: true
@@ -13,14 +13,17 @@ display:
 
 # Single Stadler Regio-Shuttle RS1 railcar, ČD class 841 (841.0): 17 built by
 # Stadler Pankow in 2011–13 for Kraj Vysočina (Havlíčkův Brod), some at Česká
-# Třebová. All still in Najbrt 1 (a few carry partial town ad wraps). Same body
-# and data as the 840: 25.5 m, 2 × 265 kW, 120 km/h, 43 t tare.
+# Třebová, in Najbrt 1. Nine of them wore wraps of Vysočina towns and of the
+# region from 2013 on. 841.065, 072, 073 and 074 were leased from ODEG in 2015.
+# 25.5 m, 2 × 265 kW, 120 km/h, 43 t tare.
 #
 # Runs solo or in multiple, 841 + 841 (e.g. Os 24871 Zruč nad Sázavou -
 # Havlíčkův Brod, Řazení vlaků 2026).
 #
-# Body: pak128.CS CD_840 (Lubak91; CD_841 in the same pak is identical), see
-# the 840 family; one shared sheet per livery.
+# Sprites: a 3D model in the new style (January 2027). One body for every RS1, measured on
+# photographs (0.6 px). `length: 13` is the model's own size (25.5 m; the drawing had 12).
+# `<livery>@2x.png` is the same sheet at double size, shown when zoomed in. Regenerate: `python
+# tools/blendrender/sheet.py ceske-drahy/841`.
 
 vehicles:
   - id: "841"
@@ -29,6 +32,7 @@ vehicles:
     row: 0
     prev: ["841"]
     next: ["841"]
+    couple_liveries: true         # wrapped and plain cars run together
     fields:
       cost: 3290000
       payload: 113
@@ -42,7 +46,7 @@ vehicles:
       retire_month: 1
       waytype: track
       freight: Passagiere
-      length: 12
+      length: 13
       engine_type: diesel
       power: 530
       smoke: Diesel_small
@@ -54,4 +58,45 @@ liveries:
   - color: najbrt1
     name_en: "Najbrt 1"
     name_cs: "Najbrt 1"
-    source: CD_840 body repainted in ČD Najbrt 1 (same sheet as the 840)
+  - color: velkemezirici
+    name_en: "Velké Meziříčí"
+    name_cs: "Velké Meziříčí"
+    # 841.002, town wrap since 2013: red with a white wave along the foot; front, roof and sill
+    # stay Najbrt 1 on all the wraps
+  - color: jaromerice
+    name_en: "Jaroměřice nad Rokytnou"
+    name_cs: "Jaroměřice nad Rokytnou"
+    # 841.006: night-blue sky, ochre castle, dark panels, red-orange blocks round the doors
+  - color: namest
+    name_en: "Náměšť nad Oslavou"
+    name_cs: "Náměšť nad Oslavou"
+    # 841.008: green and blue shreds, woods at one cab, black doors
+  - color: chotebor
+    name_en: "Chotěboř"
+    name_cs: "Chotěboř"
+    # 841.009: bright lime, the rocky gorge of the Doubrava below the windows
+  - color: novemestonamorave
+    name_en: "Nové Město na Moravě"
+    name_cs: "Nové Město na Moravě"
+    # 841.010: white with coloured rings, one blue cab, red signs by the doors
+  - color: bystricenadpernstejnem
+    name_en: "Bystřice nad Pernštejnem"
+    name_cs: "Bystřice nad Pernštejnem"
+    # 841.011: a map, yellow plain with green hills above the windows, blue doors and a blue end
+  - color: rodinnepasy
+    name_en: "Rodinné pasy"
+    name_cs: "Rodinné pasy"
+    # 841.012: gold, burgundy round the doors, large figures
+  - color: jihlava
+    name_en: "Jihlava"
+    name_cs: "Jihlava"
+    # 841.013: one end green, the other grey, red round the windows, white below
+  - color: vysocina
+    name_en: "Kraj Vysočina"
+    name_cs: "Kraj Vysočina"
+    # 841.014: violet-blue and green slants, a town panorama along the windows
+  - color: odeg
+    name_en: "ODEG"
+    name_cs: "ODEG"
+    # 841.065, 072, 073, 074, leased from 2015: yellow cabs and doors, white sides, green foot of
+    # the front

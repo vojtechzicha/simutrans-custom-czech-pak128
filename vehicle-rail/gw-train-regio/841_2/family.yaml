@@ -1,6 +1,6 @@
 agency: GWTrainRegio
 type: "841.2"
-copyright: Lubak91
+copyright: vojtechzicha      # original art: a 3D model rendered by tools/blendrender
 
 # Windows light up at night only while passengers are aboard.
 windows_lit_when_loaded: true
@@ -20,11 +20,6 @@ display:
 # 2023 - Dec 2033) 8 cars, Šumava 8 cars. 25.5 m, 2 × 257-265 kW, 120 km/h,
 # about 40 t, 71 seats, AC. Two cars run in multiple on busy trains.
 #
-# Sprites: zone-map repaint of the ČD 841.2 sheets (pak128.CS CD_840 body by
-# Lubak91), so both operators' RS1 share one silhouette; the sheets are
-# written by tools/railrender/gwtr_rs1.py (regenerate with
-# `python tools/railrender/gwtr.py 841_2`).
-#
 # Liveries in service in 2026:
 #   plzenskykraj    Plzeňský kraj (IDPK) blue-white-yellow with the regional
 #                   swoosh, the 8 Pošumaví cars.
@@ -39,6 +34,11 @@ display:
 #                   bars, white window bar.
 # Left out: the TRD silver of 841 278 (in the works at Hranice since April
 # 2026, due for IDESKA).
+#
+# Sprites: a 3D model in the new style (January 2027). One body for every RS1, measured on
+# photographs (0.6 px). `length: 13` is the model's own size (25.5 m; the drawing had 12).
+# `<livery>@2x.png` is the same sheet at double size, shown when zoomed in. Regenerate: `python
+# tools/blendrender/sheet.py gw-train-regio/841_2`.
 
 vehicles:
   - id: "841.2"
@@ -61,7 +61,7 @@ vehicles:
       retire_month: 1
       waytype: track
       freight: Passagiere
-      length: 12
+      length: 13
       engine_type: diesel
       power: 514
       smoke: Diesel_small

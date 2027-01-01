@@ -1,6 +1,6 @@
 agency: CeskeDrahy
 type: "840"
-copyright: Lubak91
+copyright: vojtechzicha      # original art: a 3D model rendered by tools/blendrender
 
 # Windows light up at night only while passengers are aboard.
 windows_lit_when_loaded: true
@@ -17,10 +17,10 @@ display:
 # from June 2026 they are being repainted into the Liberecký kraj / IDOL
 # red-white scheme (840.005 first). 25.5 m, 2 × 265 kW, 120 km/h, 43 t tare.
 #
-# Body: pak128.CS CD_840 (Lubak91) from vehicle.motorak.840_841.pak, extracted
-# with tools/pak_extract.py and repainted zone by zone by tools/railpaint/cd_rs1.py (every view, lit glass,
-# plain amber destination displays). The old sheet had the n/s, ne/sw and
-# nw/se views swapped; this one matches the upstream placement.
+# Sprites: a 3D model in the new style (January 2027). One body for every RS1, measured on
+# photographs (0.6 px). `length: 13` is the model's own size (25.5 m; the drawing had 12).
+# `<livery>@2x.png` is the same sheet at double size, shown when zoomed in. Regenerate: `python
+# tools/blendrender/sheet.py ceske-drahy/840`.
 
 vehicles:
   - id: "840"
@@ -40,7 +40,7 @@ vehicles:
       retire_month: 1
       waytype: track
       freight: Passagiere
-      length: 12
+      length: 13
       engine_type: diesel
       power: 530
       smoke: Diesel_small
@@ -52,8 +52,6 @@ liveries:
   - color: najbrt1
     name_en: "Najbrt 1"
     name_cs: "Najbrt 1"
-    source: CD_840 body repainted in ČD Najbrt 1 (light grey roof, azure band and pillars, sapphire stripe, light grey lower body, darker blue doors; blue front mask, sapphire band under the lamps, yellow skirt edge)
   - color: libereckykraj
     name_en: "Liberecký kraj"
     name_cs: "Liberecký kraj"
-    source: CD_840 body repainted in the Liberecký kraj / IDOL base layout (white body and roof, red doors, red bottom band sweeping up into red cab fronts, thin red windscreen frame, red IDOL rings behind the cabs); the eight per-car wrap variants are not modelled

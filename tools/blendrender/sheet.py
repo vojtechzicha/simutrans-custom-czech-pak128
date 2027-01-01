@@ -1,6 +1,8 @@
 """Sprite sheets of vehicles modelled in Blender, in the soft style of OpenTTD's CZTR set.
 
-    python tools/blendrender/sheet.py [family ...] [--preview DIR] [--check DIR]
+    python tools/blendrender/sheet.py [family ...] [--preview DIR] [--check DIR] [--jobs N]
+
+family = 847, ceske-drahy/847, 847/najbrt2 or ceske-drahy/847/najbrt2; the table is families.py.
 
 Renders a model (one Blender script each) in the eight directions, averages it down to the pak's
 pixels and writes <family>/sprites/<livery>.png with soft (half transparent) edges and a light ground
@@ -12,20 +14,15 @@ the track a vehicle is squeezed to `length` = metres x 11 / 22.2, rounded (a sec
 long, a 24.5 m coach 12, a 26.4 m one 13). kit.length() works it out and the family.yaml must say the same.
 """
 import argparse,os,subprocess,sys,tempfile
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 import numpy as np
 import yaml
+from families import FAMILIES
 from kit import PPM,length
 from PIL import Image
 
 HERE=Path(__file__).resolve().parent; ROOT=HERE.parent.parent
-# One entry per family: the script, metres of each sheet row (over the couplers, for a unit to the middle of the joint), its
-# lamps (head, tail or None) and per livery the colour of the thin line that is kept in full colour (None = no line)
-YELLOW=(236,186,36); RED=(206,34,32)
-FAMILIES={"847":dict(script="cd_847.py",metres=(22.2,22.2),lamps=("head","tail"),out="vehicle-rail/ceske-drahy/847/sprites",
-                     liveries=dict(najbrt2=YELLOW,pidsedocervena=YELLOW,plzenskykraj=None,pardubickykraj=RED)),
-          "844":dict(script="cd_844.py",metres=(21.865,21.865),lamps=("head","tail"),out="vehicle-rail/ceske-drahy/844/sprites",
-                     liveries=dict(najbrt2=YELLOW,pardubickykraj=RED,plzenskykraj=None))}
 SS=8*PPM; r2=2**.5
 STEP=[(-4,-2),(0,-2*r2),(4,-2),(4*r2,0),(4,2),(0,2*r2),(-4,2),(-4*r2,0)]      # px per carunit, columns w nw n ne e se s sw
 GROUND=[(59,89.5),(64,81.7),(69,89.5),(60.5,92),(59,89.5),(64,88.7),(69,89.5),(60.5,92)]   # middle of an 8-unit vehicle on the rails
@@ -53,17 +50,18 @@ def cell(a,m,c,length,lamp,thin,k):
     m=average(m,c,length,k)
     out=np.dstack([rgb,np.where(solid,255,np.where(al<.06,0,al*255))]).clip(0,255).round().astype(np.uint8)
     def put(w,colour): out[w]=(*colour,255)
-    put(solid&(m[...,0]>(.62 if k==1 else .85)),GLASS)
+    put(solid&((m[...,0]-m[...,2] if lamp=="both" else m[...,0])>(.62 if k==1 else .85)),GLASS)
     if thin and c not in (1,5):                                                # one unbroken row of full colour, two at double size
         line=m[...,1]; best=line>.5 if k==2 else np.zeros_like(solid)
         for x in range(128*k):
             if line[:,x].max()>.22: best[line[:,x].argmax(),x]=True
         put(best&solid,tuple(int(v*(.9 if c==4 else 1)) for v in thin))
-    lp=m[...,2].copy()
-    for _ in range(2):                                                         # a pixel a lamp, four at double size
-        y,x=np.unravel_index(lp.argmax(),lp.shape)
-        if lp[y,x]<.2: break
-        put(np.s_[y:y+k,x:x+k],HEAD if lamp=="head" else TAIL); lp[max(0,y-2*k):y+3*k,max(0,x-2*k):x+3*k]=0
+    both=lamp=="both"                                                          # then tail lamps are blue and red in the mask
+    for lp,colour in ((m[...,2]-m[...,0],HEAD),(np.minimum(m[...,0],m[...,2]),TAIL)) if both else ((m[...,2].copy(),HEAD if lamp=="head" else TAIL),):
+        for _ in range(2 if lamp else 0):                                      # a pixel a lamp, four at double size
+            y,x=np.unravel_index(lp.argmax(),lp.shape)
+            if lp[y,x]<.2: break
+            put(np.s_[y:y+k,x:x+k],colour); lp[max(0,y-2*k):y+3*k,max(0,x-2*k):x+3*k]=0
     return out
 
 def colour(f):
@@ -74,34 +72,39 @@ def colour(f):
 
 def build(name,liv,tmp):
     """-> the sheet, the sheet at double size"""
-    f=FAMILIES[name]; rows=len(f["metres"]); jobs=[]; d=Path(tmp)
-    said=[int(v["fields"]["length"]) for v in sorted(yaml.safe_load((ROOT/f["out"]).parent.joinpath("family.yaml").read_text(encoding="utf-8"))["vehicles"],key=lambda v:v["row"])]
+    f=FAMILIES[name]; rows=len(f["metres"]); jobs=[]; d=Path(tmp); thin=f["liveries"][liv]; has=range(rows)
+    if isinstance(thin,dict): has=thin.get("rows",has); thin=thin.get("thin")
+    said=[int(v["fields"]["length"]) for v in sorted(yaml.safe_load((ROOT/"vehicle-rail"/name/"family.yaml").read_text(encoding="utf-8"))["vehicles"],key=lambda v:v["row"])]
     want=[length(m) for m in f["metres"]]
     if sorted(set(said))!=sorted(set(want)): sys.exit(f"{name}: length in family.yaml is {said}, {f['metres']} m are {want}")
     for kind,env,samples in (("c",{},"32"),("m",{"MASK":"1"},"8")):
         (d/kind).mkdir(parents=True,exist_ok=True)
-        jobs.append(subprocess.Popen(["blender","-b","-P",str(HERE/f["script"]),"--",str(d/kind),"all",str(SS),samples],env={**os.environ,"LIVERY":liv,**env},stdout=subprocess.PIPE,stderr=subprocess.STDOUT,text=True))
+        jobs.append(subprocess.Popen(["blender","-b","-P",str(HERE/f["script"]),"--",str(d/kind),"all",str(SS),samples],env={**os.environ,"FAMILY":name,"LIVERY":liv,"ROWS":",".join(map(str,has)),**env},stdout=subprocess.PIPE,stderr=subprocess.STDOUT,text=True))
     for j in jobs:
         log=j.communicate()[0]
         if j.returncode or "Traceback" in log: sys.exit(log[-3000:])
     sheets=[np.zeros((128*k*rows,1024*k,4),np.uint8) for k in (1,2)]
-    for r in range(rows):
+    for r in has:
         for c in range(8):
             a=colour(d/"c"/f"c{r+1}_{c}.png"); m=png16(d/"m"/f"c{r+1}_{c}.png"); m[...,:3]*=m[...,3:4]
-            for k,s in zip((1,2),sheets): n=128*k; s[r*n:r*n+n,c*n:c*n+n]=cell(a,m,c,want[r],f["lamps"][r],f["liveries"][liv],k)
+            for k,s in zip((1,2),sheets): n=128*k; s[r*n:r*n+n,c*n:c*n+n]=cell(a,m,c,want[r],f["lamps"][r],thin,k)
     for s in sheets: s[s[...,3]==0]=(*KEY,0)
     return [Image.fromarray(s,"RGBA") for s in sheets]
 
 def main():
-    ap=argparse.ArgumentParser(description=__doc__,formatter_class=argparse.RawDescriptionHelpFormatter); ap.add_argument("family",nargs="*",help="family or family/livery"); ap.add_argument("--preview"); ap.add_argument("--check"); ap.add_argument("--keep",help="folder for the big renders"); A=ap.parse_args()
-    todo=[(n,l) for n,f in FAMILIES.items() for l in f["liveries"] if not A.family or n in A.family or f"{n}/{l}" in A.family]
-    if A.check:
-        for n,l in todo:
+    ap=argparse.ArgumentParser(description=__doc__,formatter_class=argparse.RawDescriptionHelpFormatter); ap.add_argument("family",nargs="*",help="family or family/livery"); ap.add_argument("--preview"); ap.add_argument("--check"); ap.add_argument("--keep",help="folder for the big renders"); ap.add_argument("--jobs",type=int,default=3,help="liveries at a time"); A=ap.parse_args()
+    todo=[(n,l) for n,f in FAMILIES.items() for l in f["liveries"] if not A.family or {n,n.split("/")[1],f"{n}/{l}",f"{n.split('/')[1]}/{l}"}&set(A.family)]
+    if not todo: sys.exit("no such family: "+" ".join(A.family))
+    def one(t):
+        n,l=t
+        if A.check:
             d=Path(A.check).resolve()/l; d.mkdir(parents=True,exist_ok=True)
-            subprocess.run(["blender","-b","-P",str(HERE/FAMILIES[n]["script"]),"--",str(d)],env={**os.environ,"LIVERY":l,"CHECK":"1"},check=True,stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL)
-        return
-    for n,l in todo:
-        with tempfile.TemporaryDirectory() as t:
-            out=Path(A.preview)/n if A.preview else ROOT/FAMILIES[n]["out"]; out.mkdir(parents=True,exist_ok=True)
-            for im,x in zip(build(n,l,Path(A.keep)/l if A.keep else t),("","@2x")): im.save(out/f"{l}{x}.png"); print(out/f"{l}{x}.png")
+            r=subprocess.run(["blender","-b","-P",str(HERE/FAMILIES[n]["script"]),"--",str(d)],env={**os.environ,"FAMILY":n,"LIVERY":l,"CHECK":"1"},stdout=subprocess.PIPE,stderr=subprocess.STDOUT,text=True)
+            if r.returncode or "Traceback" in r.stdout: sys.exit(r.stdout[-3000:])
+            return print(d)
+        with tempfile.TemporaryDirectory() as tmp:
+            out=Path(A.preview)/n if A.preview else ROOT/"vehicle-rail"/n/"sprites"; out.mkdir(parents=True,exist_ok=True)
+            for im,x in zip(build(n,l,Path(A.keep)/n/l if A.keep else tmp),("","@2x")): im.save(out/f"{l}{x}.png")
+            print(out/f"{l}.png",flush=True)
+    with ThreadPoolExecutor(A.jobs) as ex: list(ex.map(one,todo))
 if __name__=="__main__": main()

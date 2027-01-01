@@ -64,9 +64,9 @@ locomotive types a savegame still runs.
 | ČD řada 814.0 (RegioNova) | žluto-zelená, Najbrt 2, Plzeňský kraj, Pardubický kraj, Kraj Vysočina, PID šedo-červená |
 | ČD řada 814.2 (RegioNova Trio) | žluto-zelená, Najbrt 2, PID šedo-červená |
 | ČD řada 840 (Stadler RegioSpider) | Najbrt 1, Liberecký kraj |
-| ČD řada 841 (Stadler RegioSpider) | Najbrt 1 |
+| ČD řada 841 (Stadler RegioSpider) | Najbrt 1, nine wraps of Kraj Vysočina and its towns, ODEG |
 | ČD řada 841.2 (Stadler RegioSpider) | DÚK zeleno-bílá, HzL krémovo-červená, Pardubický kraj, PID šedo-červená, Najbrt 2, světle šedá |
-| ČD řada 841.3 (Stadler RegioSpider) | PID šedo-červená |
+| ČD řada 841.3 (Stadler RegioSpider) | PID šedo-červená, Liberecký kraj |
 | ČD řada 842 ("Kvatro") + 054 / 954 trailers | Najbrt 1, Najbrt 2; trailers Najbrt 2, červeno-krémová |
 | ČD řada 843 ("Rakev") + 043 / 943 trailers | Najbrt 1, Najbrt 2, červeno-krémová (943 Najbrt only) |
 | ČD řada 844 (PESA RegioShark), **new style** | Najbrt 2, Pardubický kraj, Plzeňský kraj |

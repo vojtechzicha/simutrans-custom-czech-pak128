@@ -1,6 +1,6 @@
 agency: CeskeDrahy
 type: "841.3"
-copyright: Lubak91
+copyright: vojtechzicha      # original art: a 3D model rendered by tools/blendrender
 
 # Windows light up at night only while passengers are aboard.
 windows_lit_when_loaded: true
@@ -18,7 +18,11 @@ display:
 # enter service in December 2026 and are not included yet.
 # 2 × 257 kW, 120 km/h, about 43 t tare, same 25.5 m shell as the 840.
 #
-# Body: pak128.CS CD_840 (Lubak91), same PID sheet as the 841.2.
+# Sprites: a 3D model in the new style (January 2027). One body for every RS1, measured on
+# photographs (0.6 px). `length: 13` is the model's own size (25.5 m; the drawing had 12). The
+# 841.3 has the maker's central coupler and larger cooling units. `<livery>@2x.png` is the same
+# sheet at double size, shown when zoomed in. Regenerate: `python tools/blendrender/sheet.py
+# ceske-drahy/841_3`.
 
 vehicles:
   - id: "841.3"
@@ -38,7 +42,7 @@ vehicles:
       retire_month: 1
       waytype: track
       freight: Passagiere
-      length: 12
+      length: 13
       engine_type: diesel
       power: 514
       smoke: Diesel_small
@@ -50,8 +54,6 @@ liveries:
   - color: pidsedocervena
     name_en: "PID grey-red"
     name_cs: "PID šedo-červená"
-    source: CD_840 body in PID grey (black window band, red blocks behind each cab, red panel right of centre on the fronts, yellow skirt edge)
   - color: libereckykraj
     name_en: "Liberecký kraj"
     name_cs: "Liberecký kraj"
-    source: CD_840 body repainted in the Liberecký kraj / IDOL base layout (white body and roof, red doors, red bottom band sweeping up into red cab fronts, thin red windscreen frame, red IDOL rings behind the cabs); the eight per-car wrap variants are not modelled

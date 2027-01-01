@@ -3,8 +3,8 @@ and the render loop. Import it in the model's script (`from stage import *`); sh
 
     blender -b -P <model>.py -- OUTDIR [cols|all] [px per m] [samples]
 
-LIVERY in the environment = livery, MASK=1 renders
-the masks (red = passengers' glass, green = a thin line kept in full colour, blue = lamps), CHECK=1 the views that check the shape.
+FAMILY and LIVERY in the environment = what is drawn, ROWS = only these sheet rows, MASK=1 renders
+the masks (red = passengers' glass, green = a thin line kept in full colour, blue = lamps, blue and red = tail lamps of a car with lamps at both ends), CHECK=1 the views that check the shape.
 
 A model is in metres: x along the vehicle with the front at +x, y to its left, z up from the rail top. It ends in
 `run(cars, check)`, cars = [(make, metres, turned)], one per sheet row: `make()` builds the car, x = 0 at its rear end;
@@ -13,7 +13,7 @@ import bpy,sys,os,math,numpy as np
 from mathutils import Vector
 from kit import lin,noise,squeeze
 
-MASK="MASK" in os.environ; LIV=os.environ.get("LIVERY","")
+MASK="MASK" in os.environ; LIV=os.environ.get("LIVERY",""); FAM=os.environ.get("FAMILY",""); ROWS=[int(r) for r in os.environ.get("ROWS","").split(",") if r]
 A=sys.argv[sys.argv.index("--")+1:]; OUT=A[0]; COLS=[int(c) for c in A[1].split(",")] if len(A)>1 and A[1]!="all" else list(range(8))
 SS=float(A[2]) if len(A)>2 else 88/3; SAMPLES=int(A[3]) if len(A)>3 else 48; RES=int(28*SS/2)*2
 bpy.ops.wm.read_factory_settings(use_empty=True); sc=bpy.context.scene
@@ -26,7 +26,8 @@ if MASK:
 b=nt.nodes.new("ShaderNodeAttribute"); b.attribute_name="Ro"; nt.links.new(b.outputs["Fac"],bs.inputs["Roughness"]); bs.inputs["Specular IOR Level"].default_value=.35
 root=bpy.data.objects.new("root",None); sc.collection.objects.link(root)
 def mesh(name,V,Q,C,R,smooth=True):
-    me=bpy.data.meshes.new(name); me.from_pydata(V.tolist(),[],Q.tolist()); me.update()
+    me=bpy.data.meshes.new(name); n=len(Q); me.vertices.add(len(V)); me.vertices.foreach_set("co",np.asarray(V,np.float32).ravel())
+    me.loops.add(n*4); me.loops.foreach_set("vertex_index",np.asarray(Q,np.int32).ravel()); me.polygons.add(n); me.polygons.foreach_set("loop_start",np.arange(0,n*4,4,dtype=np.int32)); me.update(calc_edges=True)
     at=me.attributes.new("Col","FLOAT_COLOR","POINT"); at.data.foreach_set("color",np.c_[C,np.ones(len(C))].astype(np.float32).ravel())
     at=me.attributes.new("Ro","FLOAT","POINT"); at.data.foreach_set("value",np.asarray(R,np.float32))
     me.polygons.foreach_set("use_smooth",[smooth]*len(me.polygons)); me.materials.append(mat)
@@ -87,6 +88,7 @@ def run(cars,check=None):
             co.location=loc; co.rotation_euler=(Vector(target)-Vector(loc)).to_track_quat("-Z","Y").to_euler(); cam.lens=lens; shot(name)
         return
     for n,(make,metres,turned) in enumerate(cars,1):
+        if ROWS and n-1 not in ROWS: continue
         clear(); make(); F=squeeze(metres)
         for c in COLS:
             dx,dy=STEP[c]; an=math.atan2(-2*dy,dx)+(math.pi if turned else 0)
