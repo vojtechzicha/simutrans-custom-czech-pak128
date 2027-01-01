@@ -47,7 +47,7 @@ vehicles:
       retire_month: 12
       waytype: road
       freight: Passagiere
-      length: 8
+      length: 7
       engine_type: diesel
 
   - id: "NB_18-B"
@@ -72,7 +72,7 @@ vehicles:
       retire_month: 12
       waytype: road
       freight: Passagiere
-      length: 4
+      length: 5
       engine_type: diesel
       power: 243
       gear: 62

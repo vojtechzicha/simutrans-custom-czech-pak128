@@ -46,7 +46,7 @@ def inside(u,z,P):
 def transdev(G):                                                              # "TransdevSorMoravskyBeroun2" (84-1012), 82-1001: the red man with his arc between the wheels, the small word behind the front door
     c=(204,40,52); a0=max(G.A0+.78,1.5); D=[d[0] for d in G.DR if d[0]>a0+.3]; r=min([G.AX[1][0]-.75]+D); w=1.87; k=min(1.,max(.55,(r-a0-.1)/w))
     def f(p,s,u,z,a,G):
-        v=(z-.26)/k+.26; x=(u-a)/k; an=np.degrees(np.arctan2(v-.76,x-.69))%360; p.put(s&(z<G.BZ)&(np.abs(np.hypot(x-.69,v-.76)-.625)<.072)&(an>68)&(an<236),c); p.put(s&(np.hypot(x-1.37,v-1.33)<.10),c); p.put(s&inside(x,v,FIG),c)
+        v=(z-.26)/k+.26; x=(u-a)/k; an=np.degrees(np.arctan2(v-.76,x-.69))%360; s=s&(z<level(G,np.abs(u))); p.put(s&(np.abs(np.hypot(x-.69,v-.76)-.625)<.072)&(an>68)&(an<236),c); p.put(s&(np.hypot(x-1.37,v-1.33)<.10),c); p.put(s&inside(x,v,FIG),c)
     def g(p,s,u,z,a,G): p.word(s,u,a,a+.85,1.13,1.28,c,size=.09)
     return P(extra=and_(mark(f)(G,a0,a0+w*k),mark(g)(G,1.62,2.47) if G.A0>2.2 else (lambda *q:None)))
 def cds(G):                                                                   # all over yellow, CDS in red, NÁCHOD in black
