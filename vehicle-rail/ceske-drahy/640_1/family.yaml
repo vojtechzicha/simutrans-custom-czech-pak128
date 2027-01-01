@@ -1,6 +1,6 @@
 agency: CeskeDrahy
 type: "640.1"
-copyright: TommPa9
+copyright: vojtechzicha      # original art: a 3D model rendered by tools/blendrender
 
 # Windows light up at night only while passengers are aboard.
 windows_lit_when_loaded: true
@@ -15,9 +15,13 @@ display:
 # 3-car 640.1 + 642.1 + 641.1, since 2025 mostly in Pardubický kraj. They kept
 # their paint: Najbrt 1.2 on 10 units, Najbrt 2 on 640.110 / 112.
 # Every car has one powered bogie (2 x 340 kW); units of any livery couple end
-# to end. Sources: TommPa9's RegioPanter drawing (pak128cs rail-psg
-# mail/440_640_650, the same body as the pak128_czr sheets), repainted per livery.
-# Sprite rows: row 0 = 640.1, row 1 = 642.1, row 2 = 641.1.
+# to end.
+# Rows: row 0 = 640.1, row 1 = 642.1, row 2 = 641.1.
+#
+# Sprites: a 3D model in the new style (January 2027). All RegioPanters, InterPanters and Moravias
+# share one body of 26.45 m a car, measured on square-on photographs. `<livery>@2x.png` is the
+# same sheet at double size, shown when zoomed in. Regenerate: `python tools/blendrender/sheet.py
+# ceske-drahy/640_1`.
 
 vehicles:
   - id: "640.1"
@@ -113,3 +117,9 @@ liveries:
   - color: najbrt2
     name_en: "Najbrt 2"
     name_cs: "Najbrt 2"
+  - color: pardubickykraj
+    name_en: "Pardubický kraj"
+    name_cs: "Pardubický kraj"
+    # 640.111 since November 2026: white sides, navy hood, roof edge and sill, a red line under
+    # the roof and down the hood, yellow doors in navy frames (k-report.net, 26 November and 17
+    # December 2026).

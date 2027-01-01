@@ -72,3 +72,14 @@ FAMILIES["kzc/830"]=dict(script="m262.py",metres=(21.24,21.24),lamps=("both","bo
 FAMILIES["kzc/851"]=dict(script="m84x.py",metres=(24.79,),lamps=("both",),liveries=none("polomaceny"))
 # Tatra M 131.1 "Hurvínek", 12.10 m
 FAMILIES["mbm-rail/m131_1"]=dict(script="m131.py",metres=(12.10,),lamps=("both",),liveries=none("vinova"))
+# ---- electric and battery units
+# Škoda RegioPanter, InterPanter, Moravia: every car 26.45 m
+H2=("head","tail"); H3=("head",None,"tail")
+for path,lamps,liv in (("ceske-drahy/440",H3,dict(najbrt1_2=YELLOW,najbrt2=YELLOW)),("ceske-drahy/640",H3,dict(najbrt1_2=YELLOW,najbrt2=YELLOW)),
+                       ("ceske-drahy/640_1",H3,dict(najbrt1_2=YELLOW,najbrt2=YELLOW,pardubickykraj=RED)),("ceske-drahy/640_2",H3,dict(najbrt2=YELLOW,pidsedocervena=None)),
+                       ("ceske-drahy/650",H2,dict(najbrt1_2=YELLOW,najbrt2=YELLOW)),("ceske-drahy/650_2",H2,dict(najbrt2=YELLOW,plzenskykraj=None,odis=None)),("arriva/650",H2,none("plzenskykraj")),
+                       ("ceske-drahy/690_0",H2,dict(cdzelenomodrobila=YELLOW)),("ceske-drahy/690_2",H2,dict(cdzelenomodrobila=YELLOW)),
+                       ("ceske-drahy/530",("head",None,None,"tail"),none("jihomoravskykraj")),("ceske-drahy/550",H2,none("jihomoravskykraj")),
+                       ("regiojet/640_2",H3,none("dukzelenozluta")),("regiojet/650_2",H2,none("dukzelenozluta")),
+                       ("ceske-drahy/660_0",H3,dict(najbrt2=YELLOW)),("ceske-drahy/660_1",("head",None,None,None,"tail"),dict(najbrt2=YELLOW))):
+    FAMILIES[path]=dict(script="panter.py",metres=(26.45,)*len(lamps),lamps=lamps,liveries=liv)

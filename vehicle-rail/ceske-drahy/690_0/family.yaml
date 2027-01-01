@@ -1,6 +1,6 @@
 agency: CeskeDrahy
 type: "690.0"
-copyright: TommPa9
+copyright: vojtechzicha      # original art: a 3D model rendered by tools/blendrender
 
 # Windows light up at night only while passengers are aboard.
 windows_lit_when_loaded: true
@@ -16,13 +16,17 @@ display:
 # InnoTrans in September 2026). Three doors per side instead of four, 150 seats
 # instead of 140, 440 kWh LTO batteries, 80 km off the wire at up to 120 km/h,
 # 160 km/h under the wire (rollingstockworld.com, railwaypro.com, dopravacek.eu).
-# The ČD green-blue-white scheme of the 690.2 with a black-navy front panel; the
-# inner door of the 691.0 is wall. engine_type Battery: runs with or without
+# The ČD green-blue-white scheme of the 690.2, the front panel green as well (units on
+# their way to Ostrava, zdopravy.cz, December 2026); the inner door of the 691.0 is wall. engine_type Battery: runs with or without
 # catenary.
 # Every car has one powered bogie (2 x 340 kW); units of any livery couple end
-# to end. Sources: TommPa9's RegioPanter drawing (pak128cs rail-psg
-# mail/440_640_650, the same body as the pak128_czr sheets), repainted per livery.
-# Sprite rows: row 0 = 690.0, row 1 = 691.0.
+# to end.
+# Rows: row 0 = 690.0, row 1 = 691.0.
+#
+# Sprites: a 3D model in the new style (January 2027). All RegioPanters, InterPanters and Moravias
+# share one body of 26.45 m a car, measured on square-on photographs. `<livery>@2x.png` is the
+# same sheet at double size, shown when zoomed in. Regenerate: `python tools/blendrender/sheet.py
+# ceske-drahy/690_0`.
 
 vehicles:
   - id: "690.0"

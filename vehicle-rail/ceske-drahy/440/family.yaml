@@ -1,6 +1,6 @@
 agency: CeskeDrahy
 type: "440"
-copyright: TommPa9
+copyright: vojtechzicha      # original art: a 3D model rendered by tools/blendrender
 
 # Windows light up at night only while passengers are aboard.
 windows_lit_when_loaded: true
@@ -17,9 +17,13 @@ display:
 # ends in 2022. Najbrt 1.2 on 440.001–009 / 011, Najbrt 2 on 440.010 / 012.
 # Same drawing and sheets as 640.1.
 # Every car has one powered bogie (2 x 340 kW); units of any livery couple end
-# to end. Sources: TommPa9's RegioPanter drawing (pak128cs rail-psg
-# mail/440_640_650, the same body as the pak128_czr sheets), repainted per livery.
-# Sprite rows: row 0 = 440, row 1 = 442, row 2 = 441.
+# to end.
+# Rows: row 0 = 440, row 1 = 442, row 2 = 441.
+#
+# Sprites: a 3D model in the new style (January 2027). All RegioPanters, InterPanters and Moravias
+# share one body of 26.45 m a car, measured on square-on photographs. `<livery>@2x.png` is the
+# same sheet at double size, shown when zoomed in. Regenerate: `python tools/blendrender/sheet.py
+# ceske-drahy/440`.
 
 vehicles:
   - id: "440"

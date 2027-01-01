@@ -1,6 +1,6 @@
 agency: CeskeDrahy
 type: "660.1"
-copyright: TommPa9
+copyright: vojtechzicha      # original art: a 3D model rendered by tools/blendrender
 
 # Windows light up at night only while passengers are aboard.
 windows_lit_when_loaded: true
@@ -19,10 +19,10 @@ display:
 # car side. Units couple in multiple: a 661.1 takes the 660.1 of the next unit,
 # in any livery.
 #
-# Sprites: the native pak128.CS InterPanter by TommPa9 (CD_660 / 662 / 064 /
-# 661), repainted in Najbrt 2 like the 660.0 (tools/railpaint/interpanter.py);
-# the two 662s share one drawing, the 064 is the 662 without the 1st-class
-# stripe.
+# Sprites: a 3D model in the new style (January 2027). All RegioPanters, InterPanters and Moravias
+# share one body of 26.45 m a car, measured on square-on photographs. `<livery>@2x.png` is the
+# same sheet at double size, shown when zoomed in. Regenerate: `python tools/blendrender/sheet.py
+# ceske-drahy/660_1`.
 
 vehicles:
   - id: "660.1"

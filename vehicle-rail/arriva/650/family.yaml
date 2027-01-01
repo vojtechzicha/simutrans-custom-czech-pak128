@@ -1,6 +1,6 @@
 agency: Arriva
 type: "650"
-copyright: TommPa9
+copyright: vojtechzicha      # original art: a 3D model rendered by tools/blendrender
 
 # Windows light up at night only while passengers are aboard.
 windows_lit_when_loaded: true
@@ -39,13 +39,10 @@ display:
 # "Station Pilsen 2024 3", "Jednotka 650 Arriva, Nepomuk" (Arriva era) and the
 # broadsides "CD 650 + VUZ 794" / "Regiopanter + VUZ 794" (Velim 2018).
 #
-# Sheet: zone-map repaint of the ČD 650 art by TommPa9 (pak128_czr 650_P2, the
-# art of vehicle-rail/ceske-drahy/650), so ČD's and Arriva's RegioPanters are
-# the same train in game. Script tools/railrender/regiopanter_idpk.py (regenerate
-# with `python tools/railrender/arriva.py 650`): the side band of every view is mapped to car coordinates
-# (distance behind the cab nose) through the source's window/door positions and
-# repainted per zone; glass stays the lit special 0x4D4D4D. Rows: 0 = 650,
-# 1 = 651; car lengths 13 + 13 (same as the ČD family, 26.45 m per car).
+# Sprites: a 3D model in the new style (January 2027). All RegioPanters, InterPanters and Moravias
+# share one body of 26.45 m a car, measured on square-on photographs. `<livery>@2x.png` is the
+# same sheet at double size, shown when zoomed in. Regenerate: `python tools/blendrender/sheet.py
+# arriva/650`.
 
 vehicles:
   - id: "650"

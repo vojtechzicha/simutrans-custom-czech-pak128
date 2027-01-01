@@ -137,3 +137,32 @@ def horn(x,y,z,e=1): prim("cyl",(x,y,z),(.34,.09,.09),(150,150,150),.35,axis="x"
 def gangway(x,e,w=1.0,z0=1.0,z1=3.1,col=(34,35,38)):
     """rubber bellows of a coach end"""
     for k in range(4): prim("box",(x+e*(.04+.07*k),0,(z0+z1)/2),(.05,w+.06*(k%2),z1-z0+.05*(k%2)),col if k%2 else (52,53,56),.9)
+
+# ---- the roof of an electric train
+def quads(V,Q,col,ro=.55,name="q",shade=None):
+    """flat faces from points, one colour (or one per point), with the unevenness of prim()"""
+    V=np.array(V,float); g=.85+.3*noise(V[:,0]+V[:,2],V[:,1],.5,21); C=np.broadcast_to(lin(np.array([recolour[0](c) for c in col]) if np.ndim(col)==2 else recolour[0](col)),(len(V),3))*g[:,None]
+    return mesh(name,V,np.array(Q),C*(not MASK),np.full(len(V),ro),False)
+def rod(a,b,d,col,ro=.45,n=7):
+    """a round bar from a to b"""
+    a=np.array(a,float); b=np.array(b,float); t=b-a; t/=np.linalg.norm(t); u=np.cross(t,(0,0,1) if abs(t[2])<.9 else (1,0,0)); u/=np.linalg.norm(u); w=np.cross(t,u); an=np.arange(n)*2*np.pi/n
+    R=(np.cos(an)[:,None]*u+np.sin(an)[:,None]*w)*d/2; V=np.r_[a+R,b+R]; return quads(V,[(i,(i+1)%n,n+(i+1)%n,n+i) for i in range(n)],col,ro,"rod")
+def trap(x0,x1,w,z0,z1,col,cx=.25,cy=.3,top=None,low=None):
+    """a roof box with sloping shoulders: half width w at the foot, cx and cy = how far its top is set in, top = colour of the lid, low = where the slopes begin"""
+    zs=z0+.45*(z1-z0) if low is None else low; a=[(x,y) for x,y in ((x0,-w),(x1,-w),(x1,w),(x0,w))]; b=[(x0+cx,-w+cy),(x1-cx,-w+cy),(x1-cx,w-cy),(x0+cx,w-cy)]; S=[(i,(i+1)%4,4+(i+1)%4,4+i) for i in range(4)]
+    quads([(x,y,z0) for x,y in a]+[(x,y,zs) for x,y in a],S,col); quads([(x,y,zs) for x,y in a]+[(x,y,z1) for x,y in b],S,tuple(min(255,int(c*1.12)) for c in col)); quads([(x,y,z1) for x,y in b],[(0,1,2,3)],top or col,.5)
+def insulator(x,y,z0,z1,col=(104,58,44),d=.17): prim("cyl",(x,y,(z0+z1)/2),(d,d,z1-z0),col,.35)
+WIRE=6.95                                                           # height of the contact strip of a raised pantograph: it touches the wire of pak128.cs in the game
+def pantograph(x,e,z0,top=WIRE,col=(92,96,102),head=(58,60,64),w=.80,reach=1.75):
+    """a single arm pantograph on the roof z0, its foot at x, the knee towards e (+1 front, -1 rear); top=None = lowered"""
+    for X in (-.45,.45):
+        for Y in (-.50,.50): insulator(x+X,Y,z0,z0+.24)
+        rod((x+X,-.58,z0+.28),(x+X,.58,z0+.28),.10,col)
+    for Y in (-.50,.50): rod((x-.5,Y,z0+.28),(x+.5,Y,z0+.28),.10,col)
+    f=(x-e*.25,z0+.34); up=top is not None; k=(f[0]+e*reach*(1 if up else 1.02),z0+.34+((top-z0-.34)*.47 if up else .10)); h=(x-e*.10,top) if up else (x-e*.32,z0+.52)
+    rod((f[0],0,f[1]),(k[0],0,k[1]),.17,col); rod((f[0]+e*.35,.12,f[1]-.02),(k[0]-e*.12,.12,k[1]-.14),.06,col)                       # lower arm and its rod
+    for s in (-1,1): rod((k[0],s*.07,k[1]),(h[0],s*.34,h[1]-.13),.09,col)
+    for d in (-.17,.17):
+        q=[(h[0]+d,y,h[1]-z) for y,z in ((-w-.16,.24),(-w,.06),(-w+.18,0),(w-.18,0),(w,.06),(w+.16,.24))]
+        for a,b in zip(q[:-1],q[1:]): rod(a,b,.085,head)
+    for s in (-1,1): rod((h[0]-.17,s*.34,h[1]-.05),(h[0]+.17,s*.34,h[1]-.05),.06,head)

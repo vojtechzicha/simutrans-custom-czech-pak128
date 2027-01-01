@@ -1,6 +1,6 @@
 agency: CeskeDrahy
 type: "650"
-copyright: TommPa9
+copyright: vojtechzicha      # original art: a 3D model rendered by tools/blendrender
 
 # Windows light up at night only while passengers are aboard.
 windows_lit_when_loaded: true
@@ -15,9 +15,13 @@ display:
 # units went to Arriva in Dec 2023 (vehicle-rail/arriva/650), ČD keeps
 # 650.001–008: Najbrt 1.2 on 001–004, Najbrt 2 on 005–008.
 # Every car has one powered bogie (2 x 340 kW); units of any livery couple end
-# to end. Sources: TommPa9's RegioPanter drawing (pak128cs rail-psg
-# mail/440_640_650, the same body as the pak128_czr sheets), repainted per livery.
-# Sprite rows: row 0 = 650, row 1 = 651.
+# to end.
+# Rows: row 0 = 650, row 1 = 651.
+#
+# Sprites: a 3D model in the new style (January 2027). All RegioPanters, InterPanters and Moravias
+# share one body of 26.45 m a car, measured on square-on photographs. `<livery>@2x.png` is the
+# same sheet at double size, shown when zoomed in. Regenerate: `python tools/blendrender/sheet.py
+# ceske-drahy/650`.
 
 vehicles:
   - id: "650"

@@ -1,6 +1,6 @@
 agency: CeskeDrahy
 type: "650.2"
-copyright: TommPa9
+copyright: vojtechzicha      # original art: a 3D model rendered by tools/blendrender
 
 # Windows light up at night only while passengers are aboard.
 windows_lit_when_loaded: true
@@ -17,9 +17,13 @@ display:
 # 13 Plzeň units (650.201, 202, 205–215) wear the Plzeňský kraj (IDPK) scheme,
 # the same design as the Arriva 650 (vehicle-rail/arriva/650).
 # Every car has one powered bogie (2 x 340 kW); units of any livery couple end
-# to end. Sources: TommPa9's RegioPanter drawing (pak128cs rail-psg
-# mail/440_640_650, the same body as the pak128_czr sheets), repainted per livery.
-# Sprite rows: row 0 = 650.2, row 1 = 651.2.
+# to end.
+# Rows: row 0 = 650.2, row 1 = 651.2.
+#
+# Sprites: a 3D model in the new style (January 2027). All RegioPanters, InterPanters and Moravias
+# share one body of 26.45 m a car, measured on square-on photographs. `<livery>@2x.png` is the
+# same sheet at double size, shown when zoomed in. Regenerate: `python tools/blendrender/sheet.py
+# ceske-drahy/650_2`.
 
 vehicles:
   - id: "650.2"
@@ -87,3 +91,7 @@ liveries:
   - color: plzenskykraj
     name_en: "Plzeňský kraj"
     name_cs: "Plzeňský kraj"
+  - color: odis
+    name_en: "ODIS red"
+    name_cs: "ODIS červená"
+    # 650.233 since June 2025, red all over with white doors (odis.cz).
