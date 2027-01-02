@@ -30,7 +30,7 @@ def columns(G,spans,col):
             p.put((m>a)&(m<b)&(z<belt(G,m,p.y)+.01)&p.flank,col); p.put((m>a)&(m<b)&(z>=G.EDGE),col)
             for s_,u in ((R,-m),(Lf,m)):
                 pidsign(p,s_,u,z,-b-.56 if s_ is R else b+.09,float(np.min(belt(G,np.array([b+.3]),np.array([-1. if s_ is R else 1.]))))-.31,col)
-        for a,b in ((spans[0][1]+.1,spans[0][1]+2.6),(spans[1][1],spans[1][1]+1.5)):
+        for a,b in ((spans[0][1]+.1,spans[0][1]+2.6),*(((spans[1][1],spans[1][1]+1.5),) if len(spans)>1 else ())):
             for s_,u in ((R,-m),(Lf,m)): p.word(s_&(m>a)&(m<b),u,-99,99,G.EDGE-.16,G.EDGE-.08,(176,178,180),size=.07)
     return e if getattr(G,"WR",None) else old
 def reds(G):
@@ -43,7 +43,7 @@ def reds(G):
     return out
 def pida(G):                                                                # PID since 2021: grey, the red columns, one half of the nose and of the rear red, black up to the roof
     g_=(200,203,205); sp=reds(G)
-    return dict(body=g_,nose=g_,mask=None,corner=g_,low=[(9,g_)],roof=(206,209,210),arch=RD,**({} if getattr(G,"WR",None) else dict(cant=(26,27,29),top=2.68)),strip=(204,207,209),chin=g_,smile=(176,180,183),extra=columns(G,sp,RD),rpanel=g_,rbump=g_,half=RD,foot=None,rails=not G.EL,
+    return dict(body=g_,nose=g_,mask=None,corner=g_,low=[(9,g_)],roof=(206,209,210),arch=None if getattr(G,"kind","") in("dek","ros") else RD,**({} if getattr(G,"WR",None) else dict(cant=(26,27,29),top=2.68)),strip=(204,207,209),chin=g_,smile=(176,180,183),extra=columns(G,sp,RD),rpanel=g_,rbump=g_,half=RD,foot=None,rails=not G.EL,
                 pod=lambda m:RD if any(a<m<b for a,b in sp) else (206,209,210))
 def pidb(G):                                                                # the tricolour: blue roof, white band, red below
     BL,W=(28,70,140),(216,218,220); uw=getattr(G,"kind","")=="uw"; U=dict(pillar=BL) if uw else {}      # "4SJ 9579 (1)": the whole bumper of the Urbanway is red, its pillars are blue

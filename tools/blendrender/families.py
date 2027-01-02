@@ -224,11 +224,12 @@ def _city():
 _city()
 from reg_data import REG_USE as _RA
 from reg_hand import REG_HAND as _RB
+from bodies import MEASURED as _ME
 _RU={**_RA,**_RB}
 def _regional():
     """the regional buses of reg_data.py: one vehicle a family"""
     from pathlib import Path
     R=Path(__file__).resolve().parents[2]; F={}
     for k,v in _RU.items(): F.setdefault(k.rsplit("/",1)[0],[v,[]])[1].append(k.rsplit("/",1)[1])
-    for k,(v,l) in F.items(): _bus(k,"regio.py",[q[1] for q in v],["both"]*len(v),none(*l),False,"trolleybus" if (R/"vehicle-trolleybus"/k).is_dir() else "bus")
+    for k,(v,l) in F.items(): _bus(k,"regio.py",[round(_ME[q[0]](k,q[1],len(q[3]),q[6])["B"],3) if q[0] in _ME else q[1] for q in v],["both"]*len(v),none(*l),False,"trolleybus" if (R/"vehicle-trolleybus"/k).is_dir() else "bus")
 _regional()

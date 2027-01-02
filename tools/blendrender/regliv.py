@@ -26,8 +26,8 @@ def letters(p,q,u,z,u0,z0,h,text,col,wide=.62,slant=0,gap=1):
 def mark(f):
     """a decoration f(p, mask, u = metres along the side as one reads it, z, a = its left end) put at from .. to metres from the front on both sides; it ends before the rear wheel, on the door side before the next door"""
     def g(G,a,b):
-        D=[d for d,_ in G.DR if d>a]; r=min([x for x,*_ in G.AX if x>a+1] or [G.B])-.62; b=min(b,r) if a<r-1 else b; lim=(min(D)-.12) if D else G.B-.4; br=min(b,lim)
-        def h(p,m,x,z,R,Lf): G.w=FITW[0]=b-a; f(p,Lf,m,z,a,G); G.w=FITW[0]=br-a; f(p,R,-m,z,-br,G); FITW[0]=None
+        D=[d for d,_ in G.DR if d>a]; r=min([x for x,*_ in G.AX if x>a+1] or [G.B])-.62; b=min(b,r) if a<r-1 else b; lim=(min(D)-.12) if D else G.B-.4; e=[q for o,q in G.DR if o<=a<q]; ar=e[0]+.10 if e else a; br=min(ar+b-a,lim,r) if e else min(b,lim)      # a door where the mark would begin: it moves behind it
+        def h(p,m,x,z,R,Lf): G.w=FITW[0]=b-a; f(p,Lf,m,z,a,G); G.w=FITW[0]=br-ar; f(p,R,-m,z,-br,G); FITW[0]=None
         return h
     return g
 mid=lambda G:G.A0+.75                                                         # just behind the front wheel
@@ -50,8 +50,8 @@ def transdev(G):                                                              # 
     def g(p,s,u,z,a,G): p.word(s,u,a,a+.85,1.13,1.28,c,size=.09)
     return P(extra=and_(mark(f)(G,a0,a0+w*k),mark(g)(G,1.62,2.47) if G.A0>2.2 else (lambda *q:None)))
 def cds(G):                                                                   # all over yellow, CDS in red, NÁCHOD in black
-    def f(p,s,u,z,a,G): letters(p,s,u,z,a,.46,G.BZ-.58,"CDS",(204,30,30),.84); G.w>2.5 and p.word(s,u,a+1.65,a+2.9,.56,.84,(30,31,33),size=.10)
-    return P((252,200,8),extra=mark(f)(G,mid(G),mid(G)+2.9))
+    def f(p,s,u,z,a,G): (letters(p,s,u,z,a,.98,.38,"CDS",(204,30,30),.96),letters(p,s,u,z,a+1.52,1.00,.32,"NACHOD",(30,60,160),.66)) if G.kind=="ros" else (letters(p,s,u,z,a,.46,G.BZ-.58,"CDS",(204,30,30),.84),G.w>2.5 and p.word(s,u,a+1.65,a+2.9,.56,.84,(30,31,33),size=.10))
+    return P((252,200,8),extra=(lambda p,m,x,z,R,Lf:(f(p,Lf,m,z,2.95,G),f(p,R,-m,z,-6.02,G))) if G.kind=="ros" else mark(f)(G,mid(G),mid(G)+2.9))      # the Rošero: 4H4 3234 at Náchod
 def ptransport(G):                                                            # golden yellow, red skirt, a red sweep over the front half, pinstripes, red unit
     R_=(206,30,28)
     def f(p,m,x,z,R,Lf): e=.50+.55*sm((m-.3)/(G.A0+1.6)); q=p.flank&(z<G.BZ-.1); p.put(q&(np.abs(z-e)<.10)&(m<G.A0+2.6),t(R_)); e2=.48+.45*sm((m-G.A0-2.2)/3.0); p.put(q&(np.abs(z-e2)<.07)&(m>G.A0+2.0)&(m<G.A0+5.4),t(R_)); p.put(p.flank&(np.abs(z-G.BZ+.16)<.035),t(R_))
@@ -175,10 +175,24 @@ def icom(G): N=(30,58,136); return P(low=[(.84,N)],chin=N,rbump=N,led=GREEN_LED,
 def karlovarskykraj(G):                                                       # the kraj's sign: a narrow blue and a taller red wedge, two dark lines of words
     def f(p,s,u,z,a,G): h=G.BZ-.50; p.put(s&(z>.44)&(z<.44+h*.72)&(np.abs(u-a-.16-(z-.44)*-.22)<.04+.16*(z-.44)/h),(28,86,170)); p.put(s&(z>.44)&(z<.44+h)&(np.abs(u-a-.42-(z-.44)*.34)<.05+.20*(z-.44)/h),(206,34,42)); [p.word(s,u,a+.95,a+2.5-.3*i,.84-.24*i,1.00-.24*i,(46,49,54),size=.075) for i in range(2)]
     return P(extra=mark(f)(G,mid(G),mid(G)+2.5))
-def plzenskykraj(G):                                                          # white above, blue below with yellow flecks, the lower leaves of the doors yellow
-    B_,Y=(20,92,190),(250,206,30); D=sorted(G.DR)[1:]
-    def f(p,m,x,z,R,Lf): q=p.flank&(z<G.BZ-.06); p.put(q&(noise(np.floor(m/.24)*.24,np.floor(z/.2)*.2,.2,21)>.87),t(Y)); p.put(q&(noise(np.floor(m/.24)*.24,np.floor(z/.2)*.2,.2,23)>.90),t((120,190,70)))
-    return P(low=[(G.BZ-.06,B_)],chin=B_,rear=B_,rbump=B_,extra=f,late=lambda p,m,x,z,R,Lf:[p.put(R&(m>a+.06)&(m<b-.06)&(z>.42)&(z<1.18),t(Y)) for a,b in D])
+def arc(p,q,m,z,P0,P1,P2,col,w=.115):
+    """three stripes side by side along a curve from P0 to P2 that leans towards P1"""
+    k=np.linspace(0,1,26)[:,None]; C=(1-k)**2*np.array(P0)+2*k*(1-k)*np.array(P1)+k*k*np.array(P2); T=np.gradient(C,axis=0); T/=np.hypot(*T.T)[:,None]+1e-9; lo,hi=C.min(0)-.4,C.max(0)+.4
+    i=np.nonzero((q&(m>lo[0])&(m<hi[0])&(z>lo[1])&(z<hi[1])).ravel())[0]
+    if not len(i): return
+    M,Z=np.broadcast_to(m,q.shape).ravel()[i],np.broadcast_to(z,q.shape).ravel()[i]; D=np.hypot(M[:,None]-C[:,0],Z[:,None]-C[:,1]); n=D.argmin(1); d=(M-C[n,0])*-T[n,1]+(Z-C[n,1])*T[n,0]; ok=(n>0)&(n<25)
+    for e,c in enumerate(col): g=np.zeros(q.size,bool); g[i[ok&(d>(e-1.5)*w)&(d<=(e-.5)*w)]]=True; p.put(g.reshape(q.shape),c)
+def plzenskykraj(G):                                                          # off the Crossways at Stod and Kralovice, the Setra 8P2 9547, the MAN 8P2 9629, the Dekstra at Rokycany: white above, blue up to the windows, bundles of yellow, green and white arcs round the wheels, the lower leaves of the doors yellow; on the nose blue between white corners, on the tail blue up to the window
+    B_,Y,g_,W=(20,92,190),(238,214,36),(44,156,74),(206,220,236); A0,Ar,B=G.AX[0][0],G.AX[-1][0],G.B; K3=[t(c) for c in (Y,g_,W)]; D=[d for d in G.DR if d[0]>.9]; dy=G.kind in("dek","ros"); zd=.58 if dy else .40
+    def f(p,m,x,z,R,Lf):
+        b=level(G,m); p.put((p.flank|(m<1.0))&(p.ay>1.0)&(z<b+.01)&(m>.5)&(x>.25),t(B_)); q=p.flank&(z<b-.02)&(z>.30); bf=float(level(G,np.array([A0+1.2]))[0]); br=float(level(G,np.array([Ar]))[0])
+        for s in (Lf,R):
+            s=s&q; A0>2 and (arc(p,s,m,z,(A0-1.75,.60),(A0-1.25,bf-.10),(A0-.25,bf-.06),K3) if s is not R and not any(a<1 for a,_ in G.DR if False) else None)
+            arc(p,s,m,z,(A0+.75,bf+.05),(A0+1.30,bf-.28),(A0+1.85,.38),K3); Ar-A0>4.6 and arc(p,s,m,z,(Ar-1.15,br+.05),(Ar-1.85,br-.25),(Ar-2.15,.38),K3[::-1]); arc(p,s,m,z,(Ar-1.05,br-.22),(Ar+.75,br+.02),(Ar+1.55,.52),K3[::-1])
+            B-Ar>2.9 and arc(p,s,m,z,(B-1.05,.50),(B-.45,.62),(B-.02,1.02),K3)
+    w=lambda p,s,u,z,a,G:p.word(s,u,a,a+1.05,G.BZ-.34,G.BZ-.20,t((226,234,244)),size=.07); H=G.BZ+(.16 if dy else .50); nose=lambda p,m,x:(p.ay<(.50 if dy else .80))&(m<(1.1 if dy else .9))&(p.z<1.46)
+    return P(low=[(G.BZ+.01,B_)],chin=WH,nose=WH,rear=B_,rbump=B_,extra=and_(f,mark(w)(G,A0+2.0,A0+3.1)),swap=[(lambda p,m,x:(x<.6)&(p.z>H),t(B_),t(WH)),(nose,t(WH),t(B_))]+([] if dy else [(lambda p,m,x:(p.ay<.80)&(m<.5)&(p.z<.8),t(WH),t(B_))]),
+             ends=lambda p,m,x,z,G:p.word((x<.3)&~p.flank,-p.y,-.52,.52,H-.34,H-.20,t((226,234,244)),size=.07),late=lambda p,m,x,z,R,Lf:[p.put(R&(m>a+.07)&(m<b-.07)&(np.abs(m-(a+b)/2)>.03)&(z>zd)&(z<G.BZ-.04),t((214,196,44))) for a,b in D if a>A0+1.6])
 # ---- Moravskoslezský kraj
 RING=dict(red=((238,178,158),(204,40,52),(186,64,54)),green=((168,214,138),(74,164,70),(112,190,92)),kraj=((166,172,173),(204,40,52),(44,92,176)))      # outer, middle, inner band
 def ring(G,c):                                                                # the kraj's ring behind the rear axle: an outer and two inner bands cut into segments, open at the lower front ("Dolní Lomná, autobus", 84-1012; on the Crossway 51-1006)

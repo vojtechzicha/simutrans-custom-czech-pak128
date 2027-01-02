@@ -224,4 +224,19 @@ def citywide(fam,L,n,gas):
     rise=dict(bz=([0,1.86,1.92,B_-2.45,B_-.20],[1.03,1.03,1.14,1.16,1.46]),bzR=([0,B_-2.45,B_-.20],[1.14,1.16,1.46]),extra=dict(vee=.945)) if not lf and not old else dict(bz=([0,B_],[1.14,1.14]),bzR=([0,B_],[1.14,1.14]),type="sc1") if old else dict(bz=([0,1.86,1.92,B_],[1.03,1.03,1.14,1.14]),bzR=([0,B_],[1.14,1.14]))
     bev="_bev" in f; top=((1.5,B_-1.4,1.0,.28,"fair"),) if bev else ((.85,5.3,1.0,.30,"dome"),(6.0,min(9.5,B_-3),.85,.10,"fair"),(B_-1.35,B_-.50,.80,.08,"fair")) if gas else ((2.6,5.4,.85,.17,"ac"),(B_-1.35,B_-.50,.80,.08,"fair"))
     return dict(B=B_,J=(),AX=ax,DR=D,R=R,L=L_,SR=R[1::2],SL=L_[2::2],slide=(1.84,2.20),bar=True,leaf=2,band=(-1,.16),parts=top,GR=(B_-1.02,B_-.30,1.25,2.35) if lf else None,VL=None if old else (B_-1.34,B_-.44,.43,1.02),**rise)
-MEASURED={"sc":citywide}
+# ---------------------------------------------------------------- midibuses on the Iveco Daily (measure/rosero.py, dekstra.py, dekstra_lf.py): front overhang .995 m, wheelbase 4.350, 4.750 or (the XL, not documented) 5.100
+def rosero(fam,L,n,gas):
+    """Rošero First: 8.040 m; a single door behind the front axle and a double one behind the rear one ("Stráž nad Nežárkou", "Náchod"), in Ostrava two double ones (7311)"""
+    gas=gas or "_cng" in fam or "roserofirst" in fam; w=5.10 if "_xl" in fam else 4.75; d=w-4.75; a=.995+w; B_=8.04+d; two="roserofirst" in fam
+    D=((2.19,3.42) if two else (1.64,2.55),(6.45+d,7.60+d)); R=(_P(3.48,4.46,6.40) if two else _P(2.61,4.28+d/2,6.40+d)); L_=_P(1.95,2.79,4.50+d/2,6.30+d,7.72+d)
+    return dict(B=B_,J=(),AX=(.995,a),DR=D,R=R,L=L_,SR=R[1:2],SL=L_[1:2],slide=(2.08,2.45),bar=True,leaf=2,band=(-1,.33),parts=((3.0,4.4,.62,.17,"ac"),(4.5,7.5+d,.85,.34,"fair")) if gas else ((4.38,6.15,.62,.14,"ac"),),bz=([0,1.20,1.75,2.2],[1.26,1.26,1.40,1.50]),bzR=([0,1.20,1.64,1.66],[1.26,1.26,1.38,1.50]))
+def dekstra(fam,L,n,gas):
+    """Dekstra LE 37 (8.480 m), the Stratos LE 37 before it (7.765 m) and the low-floor LF 38 (7.560 m, 2.15 m wide, deep panes over the low floor)"""
+    gas=gas or "_cng" in fam
+    if "lf_38" in fam:
+        a=5.345; B_=7.56; D=((1.60,2.82),(5.98,7.10)); R=(*_P(2.88,4.37),*_P(4.43,5.94)); L_=(*_P(2.28,2.98),*_P(3.0,4.37),*_P(4.45,6.13,7.20)); z=[1.24,1.24,1.36,1.40,1.065,1.065,1.40]
+        return dict(B=B_,J=(),AX=(.995,a),DR=D,R=R,L=L_,SR=(),SL=(),leaf=2,band=(-1,.33),parts=((3.2,5.6,.85,.22,"fair"),) if gas else ((3.4,4.8,.55,.12,"ac"),),bz=([0,1.10,1.54,2.21,2.24,2.98,4.41],z),extra=dict(narrow=.843))
+    st="stratos" in fam; w=4.35 if st else 4.75; d=w-4.75; a=.995+w; B_=7.765 if st else 8.48
+    D=((1.70,2.63),(a+.78,a+2.02)); R=_P(2.69,4.56+d/2,a+.74); L_=_P(2.25,3.98+d/3,5.62+d*.7,7.28+d,a+2.34); G_=((3.1,5.4,.80,.18,"fair"),) if gas and fam.startswith("odis") else ((3.6,5.0,.55,.10,"ac"),)
+    return dict(B=B_,J=(),AX=(.995,a),DR=D,R=R,L=L_,SR=(),SL=(),leaf=2,band=(-1,B_-a-2.36),parts=G_,bz=([0,1.10,1.60,2.2],[1.24,1.24,1.36,1.41]),type="str" if st else "dek",extra=dict(reds=[(2.55,4.26)]))
+MEASURED={"sc":citywide,"ros":rosero,"dek":dekstra}

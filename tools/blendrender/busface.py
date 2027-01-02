@@ -341,3 +341,44 @@ def sc2_back(p,x,z,u,ay,g,o,G):
     p.put(f&poly(ay,z,[(1.30,.62),(1.24,.60),(.93,.44),(.93,.38),(1.30,.38)]),(30,32,35),.4); p.put(f&(np.abs(ay-1.10)<.07)&(np.abs(z-.455)<.025),(190,34,38)); p.put((x<.3)&(np.hypot(ay-.94,z-2.52)<.055),(196,60,56),.2); plate(p,g,ay,z,.925,.26,.06); p.put(g&(u>.28)&(u<.72)&(z>.86)&(z<1.0-.30*(u-.28)),(40,42,45),.4)
 TYPES["sc2"]=dict(TYPES["sc"],ROOF=2.77,SEC=[(1.20,.28),(1.255,.42),(1.275,.72),(1.275,2.42),(1.25,2.58),(1.15,2.70),(.95,2.755)],nose=[(.28,.06),(.42,.0),(.60,.02),(1.05,.05),(2.0,.08),(2.60,.12),(2.69,.20),(2.745,.42),(2.77,.8)],bow=(.34,3.2,.06),tail=[(.34,.04),(.50,.0),(.66,.03),(1.5,.04),(1.8,.06),(2.56,.16),(2.69,.24),(2.77,.5)],round=(.20,4.,.04),
     BZ=1.17,GT=2.38,W=(1.24,2.30),EDGE=2.39,door=("plug",.28,2.30),rub=.72,face=sc2,back=sc2_back,mir=lambda c:sc_ears(c,(1.90,2.46),(1.72,2.36)))
+# ---------------------------------------------------------------- midibuses on the Iveco Daily of 2014: the cab off 6608 of Qbuzz, 7519 of Brno and 1214 of Lutan, the tails off "Náchod, autobusové nádraží, autobus", "Žebice, silnice u zastávky" and "Sokolov, Terminál, minibus Stratos u stání 6, zezadu" (measure/rosero.py, dekstra.py, dekstra_lf.py). r and s are true metres, the body is drawn at full width and narrowed afterwards
+def _dbow(z): return tuple(np.interp(z,[1.28,1.50],q) for q in ((.55,.42),(2.2,4.0),(.18,.04)))
+def daily(p,m,z,y,ay,g,o,G):
+    """slanting lamps at the corners of the bonnet, a smiling grille, a raked screen between body-coloured pillars"""
+    q=getattr(G,"narrow",1); r,s=ay*q,y*q; top=G.scr; PZ,PM=G.pillar; a_,b_=min(G.DR)[:2]
+    if G.kind=="ros" and b_-a_<1: p.put(p.side(-1)&(m>a_+.03)&(m<b_-.03)&(z>1.27)&(z<1.50),o["low"][-1][1])      # the single door has a bar in the colour of the body
+    o["sill"] and p.put((m<1.25)&(z>1.0)&(z<1.60),o["nose"]); p.put(p.flank&(z>1.24)&(z<PZ[-1])&(m<np.interp(z,PZ,PM)),o["nose"]); f=(m<.62)|(m<1.0)&~p.flank; p.put(f&(z<1.50),o["nose"]); fr=(m<2.3)&~p.flank&(p.nx>.30); p.put(fr&(z>=1.46)&(z<top+.25),o["nose"]); p.put((m<2.2)&(z>top+.02),o["cap"] if sum(o["cap"])>150 else o["nose"])
+    scr=(m<2.3)&(p.nx>.18)&(z>1.48)&(z<top)&(r<.945-.045*(z-1.48)); p.put(scr,BLK,.3); p.glass(scr&(z>1.56)&(z<top-.34)&(r<.87),False,(30,36,42)); dots(p,scr,s,z,-.60,.60,top-.32,top-.08,o["led"],seed=3)
+    bump=o["bumper"] if "bumper" in o else G.bumper or o["chin"]; h=(m<1.2)&(z<1.48)
+    if o["half"]: p.put(h&(s>.02)&(s<.66),o["half"])
+    p.put(f&(z<np.interp(r,[0,.5,.95],[.80,.80,.88])),bump); stripe(p,f&(np.abs(z-.84)<.04),y,o); o["half"] and sum(bump)>200 and p.put(f&(s>.02)&(s<.66)&(z<.9),o["half"])
+    gr=(m<.6)&(z>.90)&(z<1.00+.09*np.clip(r/.63,0,1)**2)&(r<.46+(z-.90)*.95); p.put(gr,(26,28,31),.4); p.put(gr&(np.abs(z-.965)<.016)&(r<.50),(150,155,160),.3); p.put((m<.5)&(z>.52)&(z<.77)&(r<.44+(z-.52)*.3),(24,26,29),.5)
+    lm=(m<.95)&poly(r,z,[(1.02,1.37),(.66,1.15),(.63,1.09),(.70,1.02),(.88,1.09),(1.02,1.25)]); p.put(lm,(104,110,116),.2); p.put(lm&(np.hypot(r-.76,z-1.085)<.05),(226,230,232),.2); light(p,1,lm,np.hypot((r-.78)*.8,z-1.09),.085); tcorner(p,1,1,m,1.10,.66/q,1.05/q,.11,near=.75)
+    p.put((m<.75)&(r<.93)&poly(r,z,[(1.10,.77),(.66,.72),(.62,.62),(.72,.56),(1.10,.59)]),(28,30,33),.5); p.put((m<.7)&(np.hypot(r-.84,z-.65)<.045),(190,196,199)); p.put((m<.5)&(r<.26)&(np.abs(z-.47)<.055),(206,208,206)); p.put((m<1.0)&(r<.20)&(np.abs(z-1.10)<.03)&(noise(s,z*0,.06,7)>.4),(120,125,130),.2)
+def _tail(p,f,lt,r,z,x,L_,q):
+    for a,b,c,w in L_: p.put(lt&(np.hypot(r-a,z-b)<w),c,.2)
+def ros_back(p,x,z,u,ay,g,o,G):
+    """a window that narrows a little downwards, a curved lid with the plate in a recess, four round lamps one over the other"""
+    q=getattr(G,"narrow",1); r,s=ay*q,u*q; f=x<.24; p.put(f,o["rpanel"]); p.put((x<.45)&(z>2.66),o["rtop"] if sum(o["rtop"])>150 else o["roof"]); bw=(x<.35)&(z>1.90)&(z<2.63)&(r<np.interp(z,[1.90,2.63],[.79,.905])); p.put(bw,BLK,.35); p.glass(bw&(z>1.96)&(z<2.57)&(r<np.interp(z,[1.90,2.63],[.73,.845])),True); dots(p,g,s,z,.18,.66,2.34,2.54,o["led"],seed=8)
+    o["half"] and p.put(f&(s<.02)&(s>-.84)&(z<1.90),o["half"]); p.seam(g&(np.abs(z-1.75+.10*r*r)<.012)&(r<.94),.6); p.seam(g&(np.abs(r-.86)<.010)&(z>.55)&(z<1.68),.72); p.put(f&(z<.51),o["rbump"]); p.seam(f&(np.abs(z-.515)<.011),.55)
+    lt=(x<.30)&(r>.90); _tail(p,f,lt,r,z,x,[(1.01,1.243,(214,132,48),.062),(1.005,1.094,(196,36,38),.062),(.995,.946,(206,208,210),.062),(.98,.80,(190,36,40),.062),(.97,.58,(160,34,38),.040)],q); light(p,-1,lt,np.hypot(r-1.0,z-1.094),.08,red=(214,40,34)); tcorner(p,-1,-1,x,1.094,.93,1.28,.13,near=.40); p.put((x<.42)&(np.hypot(r-.88,z-2.725)<.05),(150,40,40)); p.put(g&(r<.34)&(z>.86)&(z<1.10),tuple(int(c*.72) for c in o["rpanel"])); p.put(g&(r<.27)&(np.abs(z-.97)<.055),(206,208,206))
+def dek_back(p,x,z,u,ay,g,o,G):
+    """a broad window under two slots, three round lamps, a crease over the plate"""
+    q=getattr(G,"narrow",1); r,s=ay*q,u*q; f=x<.24; w=.93*q/.918; p.put(f,o["rpanel"]); p.put((x<.45)&(z>2.62),o["rtop"] if sum(o["rtop"])>150 else o["roof"]); bw=(x<.35)&(z>1.72)&(z<2.52)&(r<w); p.put(bw,BLK,.35); p.glass(bw&(z>1.78)&(z<2.46)&(r<w-.06),True); dots(p,g,s,z,.22,.72,2.20,2.42,o["led"],seed=8); p.put((x<.5)&(z>2.575)&(z<2.63)&(r>.16)&(r<.62),(34,36,39),.5)
+    o["half"] and p.put(f&(s<.0)&(s>-.96)&(z<1.72+.28*np.clip(-s/.95,0,1)),o["half"]); p.seam(f&(np.abs(z-.72+.06*(1-r*r))<.012),.6); p.put(f&(z<.38),(30,32,35),.5); p.put(f&(z<.60)&(z>=.38),o["rbump"])
+    lt=(x<.30)&(r>.90*q/.918); e=1.09*q/.918; _tail(p,f,lt,r,z,x,[(e,1.24,(214,132,48),.064),(e-.01,1.05,(196,36,38),.064),(e-.02,.87,(206,208,210),.064)],q); light(p,-1,lt,np.hypot(r-e,z-1.05),.08,red=(214,40,34)); tcorner(p,-1,-1,x,1.05,.96,1.28,.13,near=.40); p.put((x<.42)&(np.hypot(r-.94*q/.918,z-2.56)<.05),(150,40,40)); p.put(g&(r<.27)&(np.abs(z-.50)<.055),(206,208,206)); p.put(f&(np.abs(r-.92*q/.918)<.04)&(np.abs(z-.66)<.03),(150,34,38))
+def str_back(p,x,z,u,ay,g,o,G):
+    """the Stratos: a low window with cut corners, a dark line over the lid, tall red lamps, a dark bumper"""
+    q=getattr(G,"narrow",1); r,s=ay*q,u*q; f=x<.24; p.put(f,o["rpanel"]); p.put((x<.45)&(z>2.62),o["rtop"] if sum(o["rtop"])>150 else o["roof"]); bw=(x<.35)&poly(r,z,[(-.1,2.50),(.62,2.50),(.80,2.24),(.80,1.92),(-.1,1.92)]); p.put(bw,BLK,.35); p.glass(bw&(z>1.98)&(z<2.44)&(r<np.interp(z,[2.2,2.44],[.74,.58])),True)
+    o["half"] and p.put(f&(s<.02)&(s>-.84)&(z<1.90),o["half"]); p.put(g&(np.abs(z-1.60)<.030)&(r<.82),(34,36,39),.5); p.seam(g&(np.abs(r-.82)<.010)&(z>.72)&(z<1.60),.6); p.put(f&(z<.72),o["rbump"] if sum(o["rbump"])<330 else (52,54,57))
+    lt=(x<.30)&(r>.95)&(r<1.18)&(z>.78)&(z<1.46); p.put(lt,(186,34,38),.25); p.put(lt&(z>.90)&(z<1.02),(200,202,204),.2); light(p,-1,lt,np.hypot(r-1.06,z-1.14),.09,red=(220,44,36)); tcorner(p,-1,-1,x,1.14,.96,1.28,.14,near=.40); p.put((x<.42)&(np.hypot((r-.82)*1.5,z-2.44)<.075),(196,70,48)); p.put(g&(r<.27)&(np.abs(z-.98)<.055),(206,208,206))
+def daily_ears(col,w=1.0):
+    def f(at):
+        for k in (-1,1): box(at(.84),at(1.14),k*1.44*w-.11,k*1.44*w+.11,1.30,1.62,col,.5,.05); rod((at(1.02),k*1.10,1.40),(at(1.0),k*1.40*w,1.40),.07,(26,27,29))
+    return f
+_NR=[(.36,.06),(.45,.0),(.60,.0),(.80,.03),(.98,.11),(1.15,.17),(1.33,.33),(1.43,.55),(1.50,.83),(2.10,1.27),(2.45,1.62),(2.62,1.82),(2.72,2.02),(2.79,2.30),(2.83,2.80)]
+_ND=[*_NR[:7],(1.43,.53),(1.49,.80),(2.05,1.18),(2.34,1.42),(2.50,1.60),(2.60,1.74),(2.68,1.98),(2.72,2.40)]
+TYPES["ros"]=dict(TYPES["uw"],ROOF=2.83,SEC=[(1.22,.28),(1.26,.45),(1.275,.80),(1.275,2.30),(1.245,2.60),(1.16,2.74),(.95,2.81)],nose=_NR,bow=_dbow,tail=[(.28,.12),(.45,.03),(.60,.0),(1.05,.01),(1.24,.03),(1.76,.07),(1.92,.06),(2.63,.20),(2.73,.26),(2.80,.42),(2.83,.62)],round=(.18,4.,.04),BZ=1.50,GT=2.59,W=(1.56,2.52),EDGE=2.60,drv=(1.34,1.92,1.44),door=("plug",.28,2.30),rub=None,crease=.87,hatch=(),hop=0,
+    narrow=.9216,wd=.735,scr=2.62,pillar=([1.24,1.77,2.49,2.63],[1.20,1.36,2.08,2.55]),bumper=(40,42,45),face=daily,back=ros_back,mir=daily_ears)
+TYPES["dek"]=dict(TYPES["ros"],ROOF=2.72,SEC=[(1.22,.26),(1.26,.45),(1.275,.80),(1.275,2.38),(1.25,2.52),(1.15,2.64),(.95,2.70)],nose=_ND,tail=[(.28,.10),(.45,.02),(.60,.0),(1.6,.01),(2.40,.05),(2.58,.12),(2.69,.24),(2.72,.5)],BZ=1.41,GT=2.50,W=(1.47,2.42),EDGE=2.51,drv=(1.58,2.17,1.43),door=("plug",.26,2.28),crease=.88,narrow=.9176,scr=2.50,pillar=([1.24,1.63,2.34,2.50],[1.18,1.28,1.66,2.02]),bumper=None,back=dek_back)
+TYPES["str"]=dict(TYPES["dek"],back=str_back)

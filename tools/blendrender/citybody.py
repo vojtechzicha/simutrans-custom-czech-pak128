@@ -44,7 +44,7 @@ def level(G,m):
 def sides(p,m,x,z,o,G):
     """everything but the face and the tail"""
     ay,y=p.ay,p.y; R,Lf=p.side(-1),p.side(1); fl=p.flank; BZ,GT=level(G,m),o["top"] or G.GT
-    top=o["roof"]
+    top=o["roof"]; WD_=getattr(G,"wd",WD); RG=rings(G.AX,m,z,WD_)*(WD/WD_)                 # small wheels: the same rings round a smaller circle
     if getattr(G,"bzR",None): BZ=np.where(y<0,np.interp(m,*G.bzR),BZ)            # the door side has a belt of its own
     p.put(z>-9,top,.35); bands(p,z<BZ+.01,z,o["low"]); p.put((z>=BZ)&(z<G.EDGE)&(ay>1.0),o["cant"] or top); side=fl|(m<1.0)|(x<.6)
     if G.style=="band": a0,b0=(G.band or (-1,99)); p.put(fl&(z>BZ)&(z<GT)&(m>a0)&(m<G.B-b0 if b0<90 else True),BLK,.42)
@@ -52,10 +52,10 @@ def sides(p,m,x,z,o,G):
     fm=getattr(G,"film",None)                                                # the black film of the CN 12,3: under the raised windows, so that the belt looks straight, and up the edge of the roof
     if fm: fm!="roof" and p.put(fl&(p.z>1.47)&(p.z<1.72)&(m>G.hump[0]-.1)&(x>G.band[1]),BLK,.42); p.put((ay>1.02)&(z>G.GT-.02)&(z<2.49-.14*np.clip((m-G.hump[0])/(G.hump[1]-G.hump[0]),0,1))&(m<G.hump[1])&(m>.9),BLK,.35)
     if getattr(G,"cnd",None):                                                # the dark moulding, a step higher at the engine
-        k_=m>G.rear-.20; p.put(fl&(np.abs(z-(.99 if G.HF else .937))<.022)&(m>.45)&(m<G.rear)&(rings(G.AX,m,z)>.55),(40,43,47)); p.put(fl&(np.abs(p.z-(1.322 if G.HF else 1.273))<.024)&(m>G.rear-.02)&(x>.22),(40,43,47)); p.seam(Lf&(m>G.rear+.08)&(x>.66)&(p.z>.62)&(p.z<1.20)&(np.mod(p.z,.07)<.032),.45)
-    rb=None if getattr(G,"cnd",None) else getattr(G,"rub",None); rb and p.put(fl&(np.abs(z-rb)<.026)&(rings(G.AX,m,z)>.60),(44,47,51))      # the dark moulding along the side
-    cr=getattr(G,"crease",None); cr and p.seam(fl&(np.abs(z-cr)<.014)&(rings(G.AX,m,z)>.60),.72)        # the joint between the upper and the lower panels
-    d0=np.hypot(m-G.A0,z-WD/2); o["arch"] and p.put(fl&(d0<.78)&(z>.5)&(z<BZ),o["arch"]); o["arch_line"] and not getattr(G,"trap",False) and p.put(fl&(rings(G.AX,m,z)>.66)&(rings(G.AX,m,z)<.80)&(z<BZ),o["arch_line"]); getattr(G,"trap",False) and archcover(p,m,z,fl,o,G); p.seam(fl&(rings(G.AX,m,z)<.645),.35)
+        k_=m>G.rear-.20; p.put(fl&(np.abs(z-(.99 if G.HF else .937))<.022)&(m>.45)&(m<G.rear)&(RG>.55),(40,43,47)); p.put(fl&(np.abs(p.z-(1.322 if G.HF else 1.273))<.024)&(m>G.rear-.02)&(x>.22),(40,43,47)); p.seam(Lf&(m>G.rear+.08)&(x>.66)&(p.z>.62)&(p.z<1.20)&(np.mod(p.z,.07)<.032),.45)
+    rb=None if getattr(G,"cnd",None) else getattr(G,"rub",None); rb and p.put(fl&(np.abs(z-rb)<.026)&(RG>.60),(44,47,51))      # the dark moulding along the side
+    cr=getattr(G,"crease",None); cr and p.seam(fl&(np.abs(z-cr)<.014)&(RG>.60),.72)        # the joint between the upper and the lower panels
+    d0=np.hypot(m-G.A0,z-WD/2); o["arch"] and p.put(fl&(d0<.78)&(z>.5)&(z<BZ),o["arch"]); o["arch_line"] and not getattr(G,"trap",False) and p.put(fl&(RG>.66)&(RG<.80)&(z<BZ),o["arch_line"]); getattr(G,"trap",False) and archcover(p,m,z,fl,o,G); p.seam(fl&(RG<.645),.35)
     o["extra"] and o["extra"](p,m,x,z,R,Lf)
     z0,z1=G.W; W,V=windows(G); cabs=[(Lf,*G.drv)] if G.drv else []
     for s,a,b,c in cabs:
@@ -94,9 +94,12 @@ def sides(p,m,x,z,o,G):
 def step(G,m):
     """the hump of the low-entry SOR: how much higher the upper body is at m metres from the front (G.hump = from, to, height)"""
     h=getattr(G,"hump",None); return h[2]*(np.clip((m-h[0])/(h[1]-h[0]),0,1) if getattr(G,"WR",None) else sm((m-h[0])/(h[1]-h[0]))) if h else 0.0
+def recolour(p,q,c0,c1):
+    """c1 in place of c0 within q: a nose or tail in two colours, whatever stands on it"""
+    p.put(q&(np.abs(p.c-lin(c0)).sum(1 if p.c.ndim==2 else -1)<.004),c1)
 def paint(o,G):
     def f(p,m,k):
-        x=G.B-m; Z=p.z-step(G,m)*np.clip((p.z-1.20)/.35,0,1); sides(p,m,x,Z,o,G); G.face(p,m,p.z,p.y,p.ay,(p.nx>.28)&(m<1.3),o,G); G.back(p,x,Z,-p.y,p.ay,(p.nx<-.45)&(x<.9),o,G); o.get("ends") and o["ends"](p,m,x,p.z,G)      # marks on front and tail, after them
+        x=G.B-m; Z=p.z-step(G,m)*np.clip((p.z-1.20)/.35,0,1); sides(p,m,x,Z,o,G); G.face(p,m,p.z,p.y,p.ay,(p.nx>.28)&(m<1.3),o,G); G.back(p,x,Z,-p.y,p.ay,(p.nx<-.45)&(x<.9),o,G); [recolour(p,q(p,m,x),c0,c1) for q,c0,c1 in o.get("swap",())]; o.get("ends") and o["ends"](p,m,x,p.z,G)      # marks on front and tail, after them
         p.weather(G.EDGE,dirt=.55,light=.10 if sum(o["roof"])>560 else 0,soot=G.soot)
     return f
 def roof(o,G):
@@ -145,7 +148,7 @@ def body(T):
     return G
 def spec(G,o):
     N=lambda L:(lambda z:float(np.interp(z,[q for q,_ in L],[q for _,q in L]))); n_,t_=N(G.nose),N(G.tail)
-    return dict(cuts=(0,*G.J,G.B),sec=polysec([*G.SEC,(.5,G.ROOF-.005),(0,G.ROOF)]),front=lambda z:(n_(z),*G.bow),rear=lambda z:(t_(z),*G.round),lift=(lambda m,y,z:step(G,m)*np.clip((z-1.20)/.30,0,1)) if getattr(G,"hump",None) else G.lift and (lambda m,y,z:G.lift(m,y,z,G)),paint=paint(o,G),axles=G.AX,rim=o["rim"],roof=roof(o,G),
+    return dict(cuts=(0,*G.J,G.B),sec=polysec([*G.SEC,(.5,G.ROOF-.005),(0,G.ROOF)]),front=lambda z:(n_(z),*(G.bow(z) if callable(G.bow) else G.bow)),rear=lambda z:(t_(z),*G.round),lift=(lambda m,y,z:step(G,m)*np.clip((z-1.20)/.30,0,1)) if getattr(G,"hump",None) else G.lift and (lambda m,y,z:G.lift(m,y,z,G)),paint=paint(o,G),axles=G.AX,rim=o["rim"],roof=roof(o,G),
                 mirrors=G.mir(o["mirror"]) if G.mir else ears(o["mirror"]),bellow=(1.10,.42,G.ROOF-.10),bellowcol=getattr(G,"bellowcol",(92,95,98)),arch=getattr(G,"arch",.60),gap=G.gap,narrow=getattr(G,"narrow",1),wd=getattr(G,"wd",WD))
 # ---------------------------------------------------------------- the palettes of the earlier drawings (bus_pal.py), toned like paint in soft light
 def tone(c):

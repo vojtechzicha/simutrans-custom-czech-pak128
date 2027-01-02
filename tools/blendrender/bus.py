@@ -30,7 +30,7 @@ def section(T,k):
         for o,e,x in ((k>0,1,at(a)),(k<n-1,-1,0)):
             if o: [box(min(x-e*.055*j,x-e*.055*(j+1)),max(x-e*.055*j,x-e*.055*(j+1)),-hw-.03*(j%2),hw+.03*(j%2),z0,z1+.03*(j%2),(34,36,39) if j==0 else col if j%2 else tuple(int(v*1.25) for v in col),.95) for j in range(5)]
         for m,kind in ax:
-            if on(m): wheel(at(m),kind,T.get("rim",(164,168,171)),d=wd); [box(at(m)-.60,at(m)+.60,min(s*.66,s*1.10),max(s*.66,s*1.10),wd/2,1.02*(wd/WD)**.5,(18,18,19),.95) for s in (-1,1)]
+            if on(m): wheel(at(m),kind,T.get("rim",(164,168,171)),d=wd); [box(at(m)-.60*min(1,wd/WD),at(m)+.60*min(1,wd/WD),min(s*.66,s*1.10),max(s*.66,s*1.10),wd/2,1.02*(wd/WD)**.5,(18,18,19),.95) for s in (-1,1)]
         x0=at(b)+(.35 if k==n-1 else .10); x1=at(a)-(.75 if k==0 else .10); e=sorted([at(m) for m,_ in ax if on(m)]); z=[x0]+[q for m in e for q in (m-.62,m+.62)]+[x1]
         for p0,p1 in zip(z[::2],z[1::2]): p1>p0 and box(p0,p1,-1.20,1.20,.30,.44,(28,29,30),.9)
         box(x0,x1,-.62,.62,.30,.50,(28,29,30),.9)
@@ -48,7 +48,7 @@ def ears(col=(26,27,29),out=1.42,fwd=.10,z=(1.74,2.42),arm=(.50,1.16,2.60),size=
     def f(at):
         for s in (-1,1): box(at(-fwd)-size[0]/2,at(-fwd)+size[0]/2,s*out-size[1]/2,s*out+size[1]/2,*z,col,.45,.05); rod((at(arm[0]),s*arm[1],arm[2]),(at(-fwd),s*(out-.03),z[1]-.03),.17,col)
     return f
-def rings(ax,m,z): return np.minimum.reduce([np.hypot(m-a,z-WD/2) for a,_ in ax])      # the distance from the nearest wheel
+def rings(ax,m,z,wd=WD): return np.minimum.reduce([np.hypot(m-a,z-wd/2) for a,_ in ax])      # the distance from the nearest wheel
 def bands(p,q,z,L):
     """horizontal bands from the bottom: [(upper edge, colour)]"""
     lo=-1
