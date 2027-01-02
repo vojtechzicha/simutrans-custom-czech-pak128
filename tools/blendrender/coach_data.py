@@ -2153,3 +2153,17 @@ MORE["kzc/y_vozy", 1].update(num=[21.70], numb=[2.80]); MORE["kzc/y_vozy", 2].up
 COACH["obb/nightjet"][1].update(win=[(2.40, 3.30, "t"), (4.08, 4.97, "t"), (5.35, 6.25, "t"), (6.95, 7.87, "t"), (8.25, 9.17, "t"), (10.42, 11.70, "t"), (12.10, 13.00, "t"), (14.28, 15.56, "t"), (15.98, 16.90, "t"), (18.20, 19.48, "t"), (19.90, 20.80, "t"), (21.65, 22.53, "t"), (23.23, 24.12, "d")],
     winb=[(a, b, "t") for a, b, k in COACH["obb/nightjet"][1]["winb"]], doors=[(24.92, 25.96, "single", "plug")], win_z=(2.04, 3.06), roof_end_m=0.9)
 MORE["obb/nightjet", 1] = dict(smooth=True, apron=False, num=[], numb=[], wfr=(198, 203, 206), texts=[("schlafwagen", 4.1, 5.8), ("obb", 7.9, 8.9), ("nightjet", 14.2, 17.9), ("sleeping car", 20.8, 22.4)], textsb=[("schlafwagen", 3.0, 4.6), ("obb", 8.26, 9.15), ("beige", 12.8, 13.5), ("nightjet", 14.3, 18.0), ("sleeping car", 21.7, 23.2)])
+# PKP Intercity (2 January 2027): see `pkp` in coach.py. The drawings' windows hold within 10 cm on the 170A; the end windows are wider, clear and open at the top; the sleeper 308A is solved on its photograph
+_pd = [(0.47, 1.53, "single", "plug"), (24.87, 25.93, "single", "plug")]
+for _i, _T in COACH["pkp-intercity/vozy"].items():
+    _T["win_z"] = (2.00, 2.94); _T["doors"] = [d for d in _pd if any(abs(d[0] - o[0]) < 1 for o in _T["doors"])]
+    _T["win"] = [(1.64, 2.55, "t") if b < 2.5 and k == "f" else (23.85, 24.76, "t") if a > 23.7 and k == "f" else (a, b, "f" if k == "x" else k) for a, b, k in _T["win"]]
+    MORE["pkp-intercity/vozy", _i] = dict(smooth=True, texts=(), num=[], numz=(2.30, 2.92))
+for _i, _n in ((0, (3.10, 23.25)), (1, (2.80, 23.62)), (2, (2.80, 23.45)), (3, (3.10, 23.30)), (6, (2.55, 23.80))): MORE["pkp-intercity/vozy", _i]["num"] = list(_n)
+for _i in (4, 5): MORE["pkp-intercity/vozy", _i]["cls"] = 0
+for _i, _T in COACH["pkp-intercity/nocni"].items():
+    _T["win_z"] = (2.04, 3.14); _T["win"] = [(a, b, "t") for a, b, k in _T["win"]]; _T["doors"] = [(0.47, 1.53, "single", "plug")] if _T["doors"][0][0] < 5 else [(_T["L"] - 1.53, _T["L"] - 0.47, "single", "plug")]
+    MORE["pkp-intercity/nocni", _i] = dict(smooth=True, iclogo=8.6, apron=True)
+COACH["pkp-intercity/nocni"][2].update(win=[(1.74, 2.60, "t")] + [(round(3.18 + 1.72 * i, 2), round(4.27 + 1.72 * i, 2), "t") for i in range(10)] + [(22.31, 23.15, "t")], doors=[(23.36, 24.24, "single", "plug")])
+MORE["pkp-intercity/nocni", 2].update(iclogo=6.24, top=[("box", 3.7, 4.1, .22, -.5), ("box", 4.5, 4.9, .22, -.5), ("bump", 1.78, 2.17, .16, .62), ("bump", 20.9, 21.7, .16, .62)])
+MORE["pkp-intercity/vozy", 5]["iclogo"] = 6.76
