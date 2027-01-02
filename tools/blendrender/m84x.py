@@ -7,6 +7,8 @@
 import sys,os,numpy as np
 sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
 from railcar import *
+import marks as MK
+from loco import cdlogo
 
 ROUND=lambda z0,top,p:section([(z0,1.42),(z0+.35,1.44),(2.6,1.44),(3.30,1.40)],top,p)
 S842=ROUND(.98,3.98,2.3); S854=ROUND(.95,3.90,2.2)
@@ -22,6 +24,8 @@ ENDS=dict(c842=([.98,2.1,2.25,3.25,3.45,3.65,3.85,3.95,3.98],[0,0,.03,.14,.28,.5
 WALL=dict(coach=.22,flat=.30)
 ENDS["g854"]=ENDS["c851"]=ENDS["g851"]=ENDS["c854"]
 A_,B_=dict(z=(2.02,2.92)),dict(z=(2.15,3.09))                        # glass of the 842 / 843 group and of the 854 group
+# marks seen on both sides (2 January 2027): "842 033-3 at Nemotice", "CD842 030-9 Plsen", "Hulín 842.011", "842.021-8 Rajnochovice", "842 005 Ostrava"; "843.009 Košťálov", "843 010 CZ-CD Novy Bor", "843.030 Košťálov"; "854.015 Česká-Skalice",
+# "854 004-9 in Praha-Čakovice", "12.05.14 Turnov 854.032"; "80-29.007 Košťálov"; "Liberec, vůz Btn"; the 054 and 954 as above. ČD stands at the left end of a side as it is seen, on either side.
 W842=[(8.50,9.74),(10.10,11.29),(11.69,12.87),(13.28,14.47),(14.86,16.06),(18.62,19.81),(20.26,21.41),(21.86,23.05),(4.53,5.72)]
 W843=[(3.07,4.33),(4.68,6.0),(10.12,11.35),(11.72,12.93),(13.35,14.51),(14.94,16.13),(16.51,17.74)]
 W854=[(10.8,12.15),(12.65,14.0),(14.5,15.8),(16.3,17.65),(18.05,19.4),(20.0,21.3),(2.78,4.1),(5.55,6.85)]
@@ -31,8 +35,8 @@ W954=R(24.5,[(2.1,3.23),(3.75,4.93),(5.46,6.72),(7.22,8.44),(8.98,10.16),(10.7,1
 W943=[(3.06,4.28),(4.65,5.79),(7.58,8.76),(9.11,10.28),(10.65,11.82),(14.64,15.76),(16.19,17.26),(17.69,18.74)]
 # doors: (from, to, leaves, passengers' door)
 CARS={"842":dict(L=25.2,n=.65,sec=S842,ends=("c842","c842"),W=W842,N=[(6.37,6.76)],D=[(7.2,8.07,1,1),(16.51,18.06,2,1),(2.75,3.92,2,0),(1.5,2.15,1,0),(23.05,23.70,1,0)],C=[(.84,1.33)],piv=17.2,**A_),
-      "843":dict(L=25.2,n=.65,sec=S843,ends=("c843","c843"),W=W843,N=[(6.45,6.95),(20.2,20.9)],D=[(8.08,9.59,2,1),(18.40,19.0,1,1),(22.3,23.5,2,1)],C=[(.84,1.42),(1.88,2.32)],piv=17.2,**A_),
-      "854":dict(L=24.79,n=.55,sec=S854,ends=("c854","g854"),W=W854,N=[(8.35,8.80)],D=[(9.45,10.30,1,1),(22.0,22.95,1,1),(7.0,8.15,2,0),(1.0,1.62,1,0)],C=[(23.05,23.55)],piv=17.2,**B_),
+      "843":dict(L=25.2,n=.65,sec=S843,ends=("c843","c843"),W=W843,N=[(20.2,20.9)],W1=[(6.35,7.60)],N2=[(6.45,6.95)],D=[(8.08,9.59,2,1),(18.40,19.0,1,1),(22.3,23.5,2,1)],C=[(.84,1.42),(1.88,2.32)],piv=17.2,**A_),
+      "854":dict(L=24.79,n=.55,sec=S854,ends=("c854","g854"),W=W854,N=[],N1=[(8.35,8.80)],plain=(2.78,10.8,20.0),D=[(9.45,10.30,1,1),(22.0,22.95,1,1),(7.0,8.15,2,0),(1.0,1.62,1,0)],C=[(23.05,23.55)],piv=17.2,**B_),
       "054":dict(L=24.5,n=.6,sec=S854,ends=("coach","coach"),W=W054,N=[(2.18,2.67),(21.83,22.32)],D=[(.96,1.83,1,1),(22.67,23.54,1,1)],C=[],piv=17.2,**B_),
       "954":dict(L=24.5,n=.55,sec=S854,ends=("c854","coach"),W=W954,N=[(3.37,4.64)],D=[(7.22,8.53,2,1),(22.70,23.55,1,1)],C=[(1.46,1.88)],piv=17.2,**B_),
       "943":dict(L=19.7,n=.65,sec=S842,ends=("c943","flat"),W=W943,N=[(12.7,13.04)],D=[(6.18,7.09,1,1),(13.35,14.27,1,1),(1.75,2.40,1,0)],C=[(.90,1.50)],piv=13.0,**A_),
@@ -65,7 +69,7 @@ def face(p,end,f,m):
         L_=[(1.08,1.80,.11),(1.08,1.52,.11)]
     elif t=="c843":
         p.put(f&rr(ay,z,0,.50,1.72,3.24,.06),(28,29,32),.5); pane(.55,1.30,2.14,3.16); pane(-.26,.26,2.24,3.04); p.put(f&rr(ay,z,0,.64,1.86,2.10,.04),(20,20,22),.7); o=f&rr(ay,z,0,.34,3.38,3.58,.10); p.put(o,(26,28,30),.3); p.put(f&(np.hypot(ay,z-3.48)<.07),(214,212,200),.1)
-        L_=[(.80,1.98,.10),(1.04,1.98,.10)]
+        L_=[(.80,2.03,.10),(1.04,2.03,.10)]
     elif t=="c943":
         pane(.10,1.28,2.16,3.18); o=f&rr(ay,z,0,.36,3.34,3.56,.10); p.put(o,(34,36,38),.3); p.put(f&(np.abs(ay-.16)<.10)&(z>3.38)&(z<3.52),(196,194,184),.15); L_=[(.80,1.86,.11),(1.06,1.86,.11)]
     elif t=="c854":
@@ -77,15 +81,20 @@ def face(p,end,f,m):
         g=(p.nx*end>.02)&(m<1.25); w=g&rr(ay,z,.46,1.46,2.14,3.06,.12); p.put(w,(26,28,31),.3); i=g&rr(ay,z,.51,1.45,2.19,3.01,.10); p.glass(i,False,(60,72,82)); p.put(i&(z>2.74)&(yy>0),(150,146,130),.3); p.put(i&(z<2.36),(46,50,54),.35)
         if t=="c851": pane(-.25,.25,2.48,3.06); p.seam(f&(np.abs(ay-.36)<.016)&(z>1.1)&(z<3.15),.45); p.seam(f&(ay<.014)&(z>1.1)&(z<2.42),.45)
         else: pane(.07,.32,2.10,3.06,.12); p.put(f&(np.abs(ay-.41)<.024)&(z>1.1)&(z<3.3),(24,24,26),.8); p.seam(f&(ay<.016)&(z>1.1)&(z<3.2),.4)
-        D=np.hypot(ay-.86,z-1.62); p.seam(f&(D<.19)&(D>.165),.6); p.put(f&(D<.13),(70,70,72),.3); p.put(f&(D<.10),(226,52,44) if K["tailend"](end) else (246,240,214),.1); q=f&(yy<-.52)&(yy>-1.1); p.put(q&(np.abs(z-1.90)<.05)&(noise(p.y,z,.06,6)>.50),O["num"]); return [(.86,1.62)]
+        D=np.hypot(ay-.86,z-1.62); p.seam(f&(D<.19)&(D>.165),.6); p.put(f&(D<.13),(70,70,72),.3); p.put(f&(D<.10),(226,52,44) if K["tailend"](end) else (246,240,214),.1); q=f&(yy<-.52)&(yy>-1.1); MK.text(p,f,yy,z,-1.24,1.86,.12,"M 286.1008",O["num"],width=.74,bold=.012); return [(.86,1.62)]
     elif t=="coach":
         p.put(f&(ay<.72)&(z>1.0)&(z<3.25),(38,36,38),.8); p.put(f&(ay<.42)&(z>1.05)&(z<3.05),(92,92,92),.6); p.put(f&(ay<.28)&(z>2.0)&(z<2.9),(40,46,52),.2); p.put(f&(np.abs(ay-1.15)<.07)&(z>1.44)&(z<1.60),(190,30,34),.1); return [(1.15,1.52)]
     else: p.put(f&(ay<.72)&(z>1.0)&(z<3.25),(38,36,38),.8); p.put(f&(ay<.40)&(z>1.05)&(z<3.05),(96,98,100),.6); p.put(f&(ay<.26)&(z>2.0)&(z<2.9),(40,46,52),.2); p.put(f&(np.abs(ay-1.15)<.07)&(z>1.44)&(z<1.60),(190,30,34),.1); return [(1.15,1.52)]
     if O["house"] and t in("c854","g854"): p.put(f&rr(ay,z,L_[0][0]-.16,L_[1][0]+.18,1.42,1.74,.04),O["house"]); p.seam(f&rr(ay,z,L_[0][0]-.16,L_[1][0]+.18,1.395,1.42,.01),.5)
     for i,(Y,Z,r) in enumerate(L_):
         D=np.hypot(ay-Y,z-Z); p.put(f&(D<r+.035),(24,25,28),.3); red=(i==1 if t!="c842" else i==0); lit=(246,240,214) if not K["tailend"](end) else (226,52,44); p.put(f&(D<r),lit if red==K["tailend"](end) else (196,196,190),.1)
-    p.put(f&(ay<.28)&(np.abs(z-(1.44 if t!="c943" else 1.90))<.13)&(noise(p.y,z,.085,5)>.30),O["logo"] if t!="c842" else O["num"] if 0 else O["logo"]); q=f&(yy<-.52)&(yy>-1.2); p.put(q&(np.abs(z-(1.96 if t!="c943" else 1.70))<.06)&(noise(p.y,z,.06,6)>.42)&(t in("c842","c943","c854","g854")),O["num"])
-    if t=="c843": p.put(q&(np.abs(z-1.76)<.06)&(noise(p.y,z,.06,6)>.42),O["num"] if LIV!="najbrt1" and LIV!="najbrt2" else WHITE)
+    naj=LIV.startswith("najbrt"); no={"842":"842 030-9","843":"843 010-0","943":"80-29 007","854":"854 015-5","954":"954 102-0","954.2":"954 202-8"}[K["kind"]]
+    if t=="c842":                                                       # ČD on the right above the lamps in the older paints, in the middle of the white today
+        c=NAVY if LIV=="najbrt1" else WHITE; MK.text(p,f,yy,z,-1.26,1.93,.14,no,c if naj else (236,226,206),width=.72,bold=.012)
+        cdlogo(p,f,yy,z,*((-.25,1.33,.29,NAVY) if LIV=="najbrt2" else (.70,1.90,.25,c if naj else (236,226,206))))
+    elif t=="c843": MK.text(p,f,yy,z,-1.26,1.765 if naj else 1.66,.11,no,WHITE if naj else (40,34,34),width=.72,bold=.012); cdlogo(p,f,yy,z,-.25,1.32,.29,O["logo"])
+    elif t=="c943": MK.text(p,f,yy,z,-1.20 if naj else -1.2,1.765 if naj else 1.70,.12,no,WHITE if naj else (40,34,34),width=.66,bold=.012); cdlogo(p,f,yy,z,-.25,1.36,.28,NAVY if naj else O["logo"])
+    else: MK.text(p,f,yy,z,-1.10,1.82 if naj else 1.80,.13,no,WHITE if naj else (40,34,34),width=.72,bold=.012); cdlogo(p,f,yy,z,-.25,1.34 if naj else 1.38,.28,O["logo"])
     if t in("c842","c854","g854"): return [(np.mean([a[0] for a in L_]),np.mean([a[1] for a in L_]))]
     return [(np.mean([a[0] for a in L_]),L_[0][1])]
 
@@ -98,8 +107,8 @@ def paint(p):
         if t in("c854","g854"): p.put((me<1.9)&(z>3.34)&(z<3.40)&(LIV!="polomaceny"),O["roof"])
     for s in (1,-1):
         q=p.side(s)
-        for a,b_ in K["W"]: p.win(q,m,a+.06,b_-.06,z0,z1,.07,frame=.05,fcol=FRAME); p.put(q&rr(m,z,a+.08,b_-.08,z1-.36,z1-.31,.01),FRAME,.4)
-        for a,b_ in K["N"]: p.win(q,m,a+.05,b_-.05,z0,z1,.07,frame=.05,fcol=FRAME,lit=True)
+        for a,b_ in K["W"]+(K.get("W1",[]) if s>0 else []): p.win(q,m,a+.06,b_-.06,z0,z1,.07,frame=.05,fcol=FRAME); a in K.get("plain",()) or a==6.35 or p.put(q&rr(m,z,a+.08,b_-.08,z1-.36,z1-.31,.01),FRAME,.4)
+        for a,b_ in K["N"]+K.get("N1" if s>0 else "N2",[]): p.win(q,m,a+.05,b_-.05,z0,z1,.07,frame=.05,fcol=FRAME,lit=True)
         for a,b_,n,pas in K["D"]:
             bot=.62 if pas and K["sec"] is not S854 else (.80 if pas and K["kind"] in("054",) else 1.02); d=q&(m>a)&(m<b_)&(z>bot)&(z<3.20)
             if pas and O["door"]: p.put(d,O["door"],.4)
@@ -110,10 +119,22 @@ def paint(p):
             if not pas: p.put(q&(np.abs(m-b_-.09)<.022)&(z>1.1)&(z<2.0),(200,202,202),.3)
         for a,b_ in K["C"]: p.win(q,m,a,b_,z0+.06,z1+.02,.10,frame=.045,fcol=BLACK,lit=False)
         # lettering along the sill, logo, louvres
-        p.put(q&(z>1.02)&(z<1.10)&(noise(m,z,.11,11)>.66),(118,122,126) if LIV.startswith("najbrt") else (196,180,150)); c={"842":5.2,"843":17.2,"854":6.4,"851":16.5,"054":5.0,"954":20.6,"954.2":20.6,"943":3.9,"043":4.6}[K["kind"]]
-        u=p.seen+s*(L-c); zc=1.50 if K["sec"] is not S854 else 1.55; col=NAVY if LIV.startswith("najbrt") else (34,30,30) if LIV!="polomaceny" else (214,168,40); p.put(q&rr(u,z,-.95,-.50,zc-.17,zc+.17,.08),col); p.word(q,u,-.40,1.05,zc-.11,zc+.12,col)
+        p.put(q&(z>1.02)&(z<1.10)&(noise(m,z,.11,11)>.66),(118,122,126) if LIV.startswith("najbrt") else (196,180,150)); kind=K["kind"]; naj=LIV.startswith("najbrt")
+        u=m if s>0 else L-m; at=lambda a:a if s>0 else L-a; col=NAVY if naj else (34,30,30) if LIV!="polomaceny" else (214,168,40); zc=1.50 if K["sec"] is not S854 else 1.56
+        left,right={"842":(4.1,21.5) if naj else (5.0,20.3),"843":(4.2,17.72),"854":(3.3,19.9),"851":(3.3,19.9),"054":(4.45,20.05),"954":(5.2,21.7),"954.2":(5.2,21.7),"943":(3.2,17.45),"043":(3.06,16.64)}[kind]; a=at(left if s>0 else right)
+        if kind=="851": MK.text(p,q,u,z,at(12.4)-.55,1.58,.17,"M 286.1008",col,width=1.1)
+        elif not(kind=="842" and LIV=="najbrt1"):
+            long=(naj and kind!="043") or kind=="843"; h=.36 if long else .42; cdlogo(p,q,u,z,a,zc-h/2,h,col)
+            if long: MK.text(p,q,u,z,a+.74,zc-.11,.25,"České dráhy",col,width=1.33,bold=.012); p.word(q,u,a+.75,a+1.55,zc-.24,zc-.16,col,size=.05,much=.45)
+        n={"842":"95 54 5 842 033-3","843":"95 54 5 843 010-0","854":"95 54 5 854 015-5","054":"50 54 21-29 217","954":"50 54 80-29 102","954.2":"50 54 80-29 202","943":"50 54 80-29 007","043":"50 54 24-29 007"}.get(kind)
+        if n and not(kind=="842" and LIV!="najbrt2") and LIV!="polomaceny": c={"842":9.3,"843":15.8,"854":13.6,"054":9.5,"954":17.5,"954.2":17.5,"943":16.0,"043":4.6}[kind]; MK.text(p,q,u,z,at(c)-.75,1.13,.10,"CZ-ČD "+n,NAVY if naj else (226,214,190),width=1.5)
+        for a_,b_,nl,pas in K["D"]:                                        # the 2 in its frame and small signs under it on the doors; beside the last window on the 054
+            if not pas or kind=="851" or LIV=="polomaceny": continue
+            w_=(226,230,236) if naj else (236,222,196); c=at((a_+b_)/2)+(.25*(b_-a_) if nl>1 else 0); top=1.74 if K["sec"] is not S854 else 1.80
+            if kind=="054": c=at(2.93 if a_<9 else L-2.93); MK.digit(p,q,u,z,c,2,w_,2.50,2.80); p.put(q&(np.abs(u-c)<.09)&(np.abs(z-2.40)<.06),w_); continue
+            e=q&(np.abs(u-c)<.13)&(z<top)&(z>top-.33); p.put(e&~((np.abs(u-c)<.105)&(z<top-.025)&(z>top-.305)),w_); MK.digit(p,q,u,z,c,2,w_,top-.28,top-.06); [p.put(q&(np.abs(u-c-X)<.045)&(np.abs(z-top+.42+.13*k)<.045),w_) for X in (-.06,.06) for k in range(3 if top<1.8 else 2)]
         if K["kind"] in("842","843","943"): v={"842":(11.4,11.8),"843":(14.7,15.2),"943":(10.2,10.6)}[K["kind"]]; w=q&(m>v[0])&(m<v[1])&(z>1.2)&(z<1.72); p.put(w&(np.mod(z,.09)<.045),(120,124,128) if LIV.startswith("najbrt") else (110,100,84))
-        if K["kind"] in("842","843"): p.put(q&rr(m,z,12.7,13.25,1.50,1.68,.02),(160,40,30))
+        if kind in("842","854") and (not naj or (LIV=="najbrt1" and kind=="842")) and LIV!="polomaceny": c=12.75 if kind=="842" else 16.6; p.put(q&rr(m,z,c-.3,c+.3,1.50,1.68,.02),(160,40,30)); MK.text(p,q,u,z,at(c)-.26,1.55,.09,kind+" 005-1",(232,218,200),width=.52)
         if K["kind"]=="954.2": w=q&(m>17.56)&(m<22.4)&(z>3.14)&(z<3.30); p.thin(w,YEL)
         g={"854":[(1.55,4.75),(21.6,23.0)],"851":[(2.4,5.2)],"054":[(.95,1.95)],"954":[(23.0,23.85)],"954.2":[(23.0,23.85)]}.get(K["kind"],[])
         for a,b_ in g: w=q*0+((p.sg==s)&(m>a)&(m<b_)&(z>3.40)&(z<3.68)); w=w.astype(bool); louvre(p,w,z,.095); p.seam((p.sg==s)&(np.abs(z-3.54)<.3)&((np.abs(m-a)<.03)|(np.abs(m-b_)<.03)),.5)
