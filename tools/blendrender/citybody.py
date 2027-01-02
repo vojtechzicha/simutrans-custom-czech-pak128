@@ -112,8 +112,8 @@ def roof(o,G):
                 cy,lo={"fair":(.15,.14),"gas":(.18,.20),"ac":(.20,.12)}.get(kind,(.04,h-.02))
                 for i in (-1,0,1):
                     q0=at(e_+i*.58); Y=[(-w-.008,z0),(-w-.008,z0+lo),(-w+cy-.006,zt+.008),(-w+cy+.25,zt+.008)]; V=[(x_,y_,z_) for x_ in (q0-.13,q0+.13) for y_,z_ in Y]; quads(V,[(n,n+1,n+5,n+4) for n in range(3)],o["excl"])
-            if callable(pod) and not c and kind in("fair","gas") and b-a>3.2:          # Prague's columns cross a long cover as bands
-                cx,cy,lo={"fair":(.45,.15,.14),"gas":(.60,.18,.20)}[kind]; M=np.arange(a+cx,b-cx,.05); C=[pod(m) for m in M]; i=0
+            if callable(pod) and not c and kind in("fair","gas","dome") and b-a>3.2:          # Prague's columns cross a long cover as bands
+                cx,cy,lo={"fair":(.45,.15,.14),"gas":(.60,.18,.20),"dome":(.35,.20,.16)}[kind]; M=np.arange(a+(1.6 if kind=="dome" else cx),b-cx,.05); C=[pod(m) for m in M]; i=0
                 while i<len(M):
                     j=i
                     while j+1<len(M) and C[j+1]==C[i]: j+=1
@@ -123,6 +123,9 @@ def roof(o,G):
                     i=j+1
             if kind=="ac": trap(x0,x1,w,z0,zt,col,.22,.20,low=z0+.07); [box(x0+(x1-x0)*q-.28,x0+(x1-x0)*q+.28,-w+.28,w-.28,zt-.01,zt+.015,dk(.52),.7) for q in (.28,.72)]
             elif kind=="fair": trap(x0,x1,w,z0,zt,col,.45,.15,low=z0+.14)
+            elif kind=="dome":                                                 # Scania's gas cover: it rises slowly from the front and ends steeply
+                S=[(b,.03),(b-.30,h),(a+1.55,h),(a+.35,h*.42),(a,.02)]; V=[(at(m_),s_*q_,z_) for m_,e_h in S for s_,q_,z_ in ((-1,w,z0),(-1,w,G.ROOF+e_h*.45),(-1,w-.20,G.ROOF+e_h),(1,w-.20,G.ROOF+e_h),(1,w,G.ROOF+e_h*.45),(1,w,z0))]
+                quads(V,[(6*i+n,6*i+n+1,6*i+n+7,6*i+n+6) for i in range(4) for n in range(5)],tuple(min(255,int(v*1.06)) for v in col))
             elif kind=="gas": trap(x0,x1,w,z0,zt,col,.60,.18,low=z0+.20)
             elif kind=="cool": trap(x0,x1,w,z0,zt,(214,214,208),.16,.06); box((x0+x1)/2-.30,(x0+x1)/2+.25,-w*.55,w*.55,zt,zt+.012,(120,124,128),.7)      # the small unit over the cab
             elif kind=="tower": box(x0,x1,-w,w,z0,G.ROOF+.15,o["roof"],.5,.05); trap(x0-.02,x1+.45,w+.02,G.ROOF+.10,zt,(36,38,41),.50,.12)      # the Streetway: the foot in the colour of the roof, a black cap that slopes forward

@@ -149,7 +149,7 @@ def duk(G):                                                                   # 
     W=(236,246,232); a,b=mid(G),G.AX[-1][0]
     def f(p,m,x,z,R,Lf):
         for s,u,c in both(R,Lf,m,a,a+2.3,G): star(p,s,u,z,c+.42,1.00,.36); [p.word(s,u,c+.92,c+2.0-.2*i,1.14-.17*i,1.25-.17*i,W,size=.08) for i in range(3)]
-        for s,u,c in both(R,Lf,m,b+.75,G.B-.4,G): p.word(s&(z<level(G,m)),u,c,c+2.2,1.12,1.34,W,size=.11)
+        for s,u,c in both(R,Lf,m,b+.75,G.B-.4,G): p.word(s&(z<level(G,m)),u,c,c+2.2,min(1.12,G.BZ-.28),min(1.34,G.BZ-.06),W,size=.11)
     def e(p,m,x,z,G):
         k=(x<.30)&(p.nx<-.5); u=-p.y; star(p,k,u,z,-.30,.92,.24); [p.word(k,u,-.02,.72-.1*i,.98-.13*i,1.06-.13*i,W,size=.07) for i in range(2)]; [p.word(k,u,-.72+.1*i,.72-.1*i,1.50-.16*i,1.60-.16*i,W,size=.08) for i in range(2)]
     return P((70,178,46),roof=(98,190,68),extra=f,ends=e)
@@ -182,7 +182,7 @@ def plzenskykraj(G):                                                          # 
 # ---- Moravskoslezský kraj
 RING=dict(red=((238,178,158),(204,40,52),(186,64,54)),green=((168,214,138),(74,164,70),(112,190,92)),kraj=((166,172,173),(204,40,52),(44,92,176)))      # outer, middle, inner band
 def ring(G,c):                                                                # the kraj's ring behind the rear axle: an outer and two inner bands cut into segments, open at the lower front ("Dolní Lomná, autobus", 84-1012; on the Crossway 51-1006)
-    C=RING[c]; sor=getattr(G,"kind","")=="cn"; a1=G.AX[1][0]; r0,z0,R=(a1+.57,1.40,.84) if sor else (a1+1.05,1.18,.78)
+    C=RING[c]; sor=getattr(G,"kind","")=="cn"; a1=G.AX[1][0]; r0,z0,R=(a1+.57,1.40,.84) if sor else (G.AX[-1][0]+.85,1.45,1.0) if getattr(G,"kind","")=="sc" else (a1+1.05,1.18,.78)      # the Scania off 42-0008
     def l(p,m,x,z,R_,Lf):
         v=p.z-z0; d=np.hypot(m-r0,v)/R; an=np.degrees(np.arctan2(v,m-r0))%360; q=p.flank&~((an>184)&(an<258))&(np.abs(np.mod(an+15,30)-15)*d*R>.9)
         [p.put(q&(d>e)&(d<f),t(k),.25) for (e,f),k in zip(((.58,1.0),(.41,.57),(.24,.40)),C)]
@@ -192,10 +192,11 @@ def odiszelkruh(G): return P(late=ring(G,"green"))
 def odiscervkruh(G): return P(late=ring(G,"red"))
 def odiscerveno(G):                                                           # signal red, a line of folk ornament under the windows, the big white ODIS
     R_=(224,26,34); return P(R_,extra=and_(lambda p,m,x,z,R,Lf:p.put(p.flank&(z<G.BZ-.06)&(z>G.BZ-.20)&(np.mod(m,.24)<.13),W_),mark(lambda p,s,u,z,a,G:letters(p,s,u,z,a,.44,G.BZ-.72,"ODIS",W_,.86))(G,mid(G),mid(G)+2.3)))
+BLK_=(20,21,23)
 def csad3(G):                                                                 # 3ČSAD ("SOR CNG12 č. 628 in Zlatník", 43-1106, the Crossway 51-1006): green up to the moulding, a white bonnet, green under the crease of the nose, ČSAD and its round sign above the front wheel (left) and behind the front door (right)
-    g,d=(87,166,57),(28,128,58); z1={"cn":.937,"cw":1.05,"irb":.98,"uw":.75,"nb":.765,"cit":.77}.get(getattr(G,"kind",""),.80)
+    g,d=(87,166,57),(28,128,58); z1={"cn":.937,"cw":1.05,"sc":.733,"irb":.98,"uw":.75,"nb":.765,"cit":.77}.get(getattr(G,"kind",""),.80)
     def f(p,s,u,z,a,G): h=max(G.BZ-z1,.38); b=z1; letters(p,s,u,z,a,b+h*.22,h*.60,"CSAD",d,.72); p.put(s&(np.abs(np.hypot(u-a-h*2.25,z-b-h*.50)-h*.27)<h*.07),d); p.put(s&(np.abs(u-a-h*2.25)<h*.05)&(np.abs(z-b-h*.5)<h*.24),d)
-    return P(low=[(z1,g)],chin=g,rbump=g,undercrease=True,extra=mark(f)(G,max(1.95,G.A0-.45),max(1.95,G.A0-.45)+2.7*max(G.BZ-z1,.36)))
+    return P(low=[(z1,g)],chin=g,rbump=g,undercrease=True,**(dict(cap=BLK_) if getattr(G,"kind","")=="sc" and getattr(G,"vee",None) else {}),extra=mark(f)(G,*((3.35,4.75) if getattr(G,"kind","")=="sc" else (max(1.95,G.A0-.45),max(1.95,G.A0-.45)+2.7*max(G.BZ-z1,.36)))))
 def csad3zel(G): v=csad3(G); return dict(v,late=ring(G,"green"))
 def csadzelena(G): g=(38,114,46); return P(g,roof=(48,128,56),extra=lambda p,m,x,z,R,Lf:(p.put(p.flank&(z<G.BZ)&(x<2.4)&(noise(m,z,.35,5)>.58),t((70,168,68))),p.put(Lf&(np.abs(m-G.A0-1.3)<.10)&(z>.52)&(z<.98),W_)))
 def transdevruh(G): v=transdev(G); return dict(v,late=ring(G,"red"))
@@ -377,4 +378,7 @@ FAMLIV={"mhd-pribram/crossway_le_city_12m/pribramcervenocerna":pribramcw,**{f"id
 def paint_of(fam,liv,G):
     """the paint of a family's livery: one of its own, the operator's, the common one, a town's"""
     f=FAMLIV.get(f"{fam}/{liv}") or FAMLIV.get(f"{fam.split('/')[0]}/{liv}") or TOWN.get(liv) if liv in("pidsedocervena","pidcervenomodrobila","borszlutomodra") else FAMLIV.get(f"{fam}/{liv}") or FAMLIV.get(f"{fam.split('/')[0]}/{liv}") or REG.get(liv) or TOWN[liv]
-    return f(G)
+    o=f(G)
+    if fam.startswith("odis/") or liv=="3csadbilozelena": o["led"]=GREEN_LED if fam.startswith("mhd-frydek-mistek/") and "crossway" in fam else WHITE_LED                  # every photograph of a bus of the kraj (42-1003, 51-1006, 51-1108, 22-1035, 43-1106, 82-1001, 42-0008, 52-0004) shows a white display
+    if getattr(G,"kind","")=="sc" and fam.startswith("duk/"): o["panel"]=BLK_; o["led"]=WHITE_LED                     # 528, 555: black between the lamps
+    return o

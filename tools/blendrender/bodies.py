@@ -82,7 +82,7 @@ CITY.update({"nb1":dict(_n12_4,parts=(_BC,)),"nb6":dict(_n12_3,parts=(_BC,)),"nb
  "nb7":dict(_n12_4),"nb9":dict(_n12_4),"nb8":dict(_n18_5,parts=((.45,1.65,.60,.20,"ac"),(5.4,10.0,1.0,.46,"fair"),(12.3,14.0,1.0,.40,"fair")))})
 def city(v,V):
     """a variant of bus_data with its measured places"""
-    q=CITY.get(v)
+    q=CITY.get(v) if isinstance(v,str) else v
     if not q: return V
     V=dict(V,**{k:q[k] for k in("B","J","AX","DR","parts","gap","slide","bar","panel","bz","bzR","VL","GR","band","tower","narrow") if k in q},WR=q["R"],WL=q["L"],SR=q["SR"],SL=q["SL"],hop=0,drv=None,**({"reds":list(q["pid"])} if "pid" in q else {}),**q.get("extra",{})); V["leaves"]={d[0]:q.get("leaf",2) if d[1]-d[0]>1.0 else 1 for d in q["DR"]}; return V
 # ---------------------------------------------------------------- SOR CN, CNG, BN, BNG: SOR's sheets and measure/sor_cn.py. Over the second door the belt slopes from 1.47 to 1.67 m and the roof edge from 2.36 to 2.55 m (hump); panes off the pictures of every length
@@ -204,3 +204,24 @@ CITY.update(sw0=_sw(12.0,(2.70,8.60),_S12D,_S12R,_SWL,((3.45,4.62),(7.73,9.35)),
 # ---------------------------------------------------------------- Iveco E-Way 12m: Iveco's sheet DTHQEWAY12102019, checked on two photographs (measure/eway.py); the Škoda 35Tr is the Urbanway 18M with trolley gear
 CITY["uw6"]=dict(B=12.06,J=(),AX=(2.715,8.835),DR=((.484,1.895),(5.83,7.27),(9.69,11.09)),R=((2.03,3.44),(3.575,5.01),(5.14,5.77),(7.41,8.06),(8.19,9.57)),L=((.55,1.68),(2.07,3.445),(3.60,4.98),(5.13,6.53),(6.68,8.055),(8.19,9.60),(9.72,11.06)),SR=((8.19,9.57),),SL=((3.60,4.98),(8.19,9.60)),slide=(1.93,2.15),leaf=2,band=(-1,.91),parts=((4.15,11.35,1.0,.27,"fair"),))
 CITY["uw5"]=dict(CITY["uw3"],parts=((.9,2.3,.90,.24,"dark"),(2.5,7.9,1.05,.32,"fair"),(11.0,14.6,1.0,.30,"fair")))
+def posts(a,b,w):
+    """window posts from a to b, about w apart"""
+    n=max(1,round((b-a)/w)); return [a+(b-a)*i/n for i in range(n+1)]
+# ---------------------------------------------------------------- Scania Citywide, first generation: axles and doors off the plans of Scania's sheets (2.63 m before the front axle, 3.37 behind the last one), the rest measure/citywide.py. The doors of the 12,6 and 13,7M and the posts of the off side are put in the same rhythm
+def citywide2(fam,L,n,gas):
+    """the second generation (measure/citywide2.py): overhangs 2.780 and 3.415 m; the doors of 461 of Karlovy Vary, in the 11.5 m bus the middle one put half of the .6 m forward (not seen), the LE after the first generation's doors"""
+    a=L-3.415; bev="_bev" in fam; top=((1.5,L-1.4,1.0,.28,"fair"),) if bev else ((.9,7.6-(12.1-L),1.05,.38,"gas"),(7.7-(12.1-L),L-.9,.85,.12,"fair")) if gas else ((4.2,7.2,.90,.20,"ac"),(L-2.1,L-.8,.85,.20,"fair"))
+    if n==2: D=((.30,1.25),(a-2.93,a-1.50)); R=_P(1.32,1.95)+_P(*posts(2.0,D[1][0]-.04,1.40))+_P(*posts(D[1][1]+.04,L-.95,1.40))
+    else: m=5.39-(12.1-L)/2; D=((.30,1.76),(m,m+1.46),(a+.71,a+2.30)); R=_P(*posts(1.82,m-.04,1.75))+_P(*posts(D[1][1]+.04,D[2][0]-.04,1.30))
+    L_=_P(.45,1.70)+_P(*posts(1.99,L-.95,1.75)); return dict(B=L,J=(),AX=(2.78,a),DR=D,R=R,L=L_,SR=R[1::2],SL=L_[2::3],slide=(1.90,2.26),bar=True,leaf=2,band=(-1,.30),parts=top,GR=(L-.20,L-.05,1.25,2.30) if n>2 else None,VL=(L-.90,L-.20,1.54,2.30),bz=([0,1.68,1.72,L],[.75,.75,1.17,1.17]),bzR=([0,L],[1.17,1.17]),type="sc2")
+def citywide(fam,L,n,gas):
+    gas=gas or "_cng" in fam
+    if "citywide_ii" in fam or "_bev" in fam: return citywide2(fam,L,n,gas)
+    f=fam.split("/")[1]; lf="_lf_" in f; old=not lf and L<12.5 and "suburban" not in f; ax=(2.63,L-3.37) if L<13 else (2.63,L-4.87,L-3.37); a=ax[1]
+    if lf: k=10.9 if L<11.2 else 12.0; B_={10.9:10.885,12.0:11.985}[k]; ax=(2.63,B_-3.355); D=((.51,1.83),(4.17,5.585),(8.41,9.74)) if k==10.9 else ((.51,1.83),(4.90,6.37),(9.43,10.88)); p=[1.89,3.0,4.13] if k==10.9 else [1.89,3.34,4.86]; R=_P(*p)+_P(*posts(D[1][1]+.06,D[2][0]-.04,1.40)); L_=_P(.45,1.80)+_P(*posts(1.92,B_-1.05,1.42))
+    else:
+        B_=L; d=a-(1.50 if L<13 else 1.68); D=((.51,1.42),(d-1.41,d)); R=_P(1.46,1.90)+_P(*posts(1.90,D[1][0]-.04,1.35))+_P(*posts(D[1][1]+.04,B_-2.47,1.35))+_P(B_-2.47,B_-1.15); L_=_P(.45,1.80)+_P(*posts(1.92,B_-2.47,1.35))+_P(B_-2.47,B_-1.15)
+    rise=dict(bz=([0,1.86,1.92,B_-2.45,B_-.20],[1.03,1.03,1.14,1.16,1.46]),bzR=([0,B_-2.45,B_-.20],[1.14,1.16,1.46]),extra=dict(vee=.945)) if not lf and not old else dict(bz=([0,B_],[1.14,1.14]),bzR=([0,B_],[1.14,1.14]),type="sc1") if old else dict(bz=([0,1.86,1.92,B_],[1.03,1.03,1.14,1.14]),bzR=([0,B_],[1.14,1.14]))
+    bev="_bev" in f; top=((1.5,B_-1.4,1.0,.28,"fair"),) if bev else ((.85,5.3,1.0,.30,"dome"),(6.0,min(9.5,B_-3),.85,.10,"fair"),(B_-1.35,B_-.50,.80,.08,"fair")) if gas else ((2.6,5.4,.85,.17,"ac"),(B_-1.35,B_-.50,.80,.08,"fair"))
+    return dict(B=B_,J=(),AX=ax,DR=D,R=R,L=L_,SR=R[1::2],SL=L_[2::2],slide=(1.84,2.20),bar=True,leaf=2,band=(-1,.16),parts=top,GR=(B_-1.02,B_-.30,1.25,2.35) if lf else None,VL=None if old else (B_-1.34,B_-.44,.43,1.02),**rise)
+MEASURED={"sc":citywide}

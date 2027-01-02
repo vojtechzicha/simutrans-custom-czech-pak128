@@ -41,7 +41,6 @@ TYPES["c2"]=make(H=2.98,bz=1.14,gt=2.74,rake=.44,bow=(.40,2.9,.14),f=dict(lo=(1.
 TYPES["mb"]=make(H=3.24,bz=1.58,rake=.52,bow=(.42,2.8,.15),f=dict(lo=(1.08,1.18),w=1.17,disp=.84,e=5,badge=("star",.90),bar=(.76,.05,.50,(60,64,68)),lamp=(.66,1.22,.64,.84,.28,SI,True)),b=dict(win=(1.02,.10,.90),lamp=("r",1.02,1.21,.82,1.48),bump=.62,plate=1.00,grille=(-.5,.5,1.25,1.5)))
 TYPES["to"]=make(H=3.60,bz=1.80,rake=.76,bow=(.52,2.6,.18),f=dict(lo=(1.04,1.22),w=1.18,disp=.42,dz=.20,e=4,badge=("star",.86),bar=(.72,.055,.60,(120,125,129)),lamp=(.64,1.24,.64,.86,.30,(186,191,195),True)),b=dict(win=(.98,.14,1.00,.2),lamp=V(.82,1.52),bump=.66,plate=.96))
 # ---- Scania Citywide and Interlink
-TYPES["sc"]=make(H=2.98,bz=1.12,gt=2.74,f=dict(lo=(1.06,1.14),w=1.17,badge=("text",.94),lamp=(.68,1.23,.64,.84,.24,(58,62,67),True),plate=.50),b=dict(black=1.06,win=(1.04,.10,.84),lamp=("r",1.02,1.20,.80,1.44),bump=.60,plate=.90,grille=(-.6,.6,1.06,1.36)),end=(.62,1.10))
 TYPES["il"]=make(H=3.40,bz=1.70,rake=.50,f=dict(lo=(1.06,1.14),w=1.17,disp=.70,mask=(.72,.66),badge=("dot",.88),lamp=(.70,1.22,.62,.90,.10,(60,64,68),True)),b=dict(win=(1.02,.10,.92),lamp=("r",1.02,1.20,.84,1.50),bump=.62,plate=1.00))
 # ---- Iveco coaches: Evadys, Evadys H, Magelys PRO, Arway; Karosa Axer and Recreo; Otokar Vectio
 TYPES["ev"]=make(H=3.46,bz=1.72,rake=.66,bow=(.48,2.7,.16),f=dict(lo=(1.06,1.20),w=1.17,disp=.70,dz=.22,e=5,bar=(.82,.045,.70,(126,131,135)),badge=("text",.82),lamp=(.66,1.23,.64,.84,.30,(90,95,100),True)),b=dict(win=(.98,.12,.92,.2),lamp=V(.82,1.46),bump=.62,plate=.92))
