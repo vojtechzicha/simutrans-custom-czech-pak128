@@ -4,6 +4,7 @@
 import sys,os,numpy as np
 sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
 from loco import *
+import marks as MK
 L=16.74; O={}
 SEC=polysec([(1.44,.72),(1.465,1.0),(1.47,3.26),(1.43,3.40),(1.24,3.62),(1.0,3.84),(.9,3.88),(0,3.95)])
 PZ=[.72,1.50,1.95,2.48,2.60,3.40,3.62,3.84,3.95]; PM=[.60,.50,.38,.30,.33,1.06,1.34,1.85,2.3]; D0=(.34,3.2,.09)
@@ -15,7 +16,7 @@ def csd(p,m,u,f,fa): z=p.z; p.put(z>0,(222,212,170)); p.put(z<1.95,(18,104,86));
 def fakulta(p,m,u,f,fa):                                                # 151.006 of the transport faculty in Pardubice
     B=(44,58,150); z=p.z; p.put(z>0,B); r=np.hypot(m-.3,(z-1.85)*1.2); t=np.arctan2(z-1.85,np.maximum(m-.2,.01)); q=(m<4.3)&(z>1.0); k=np.sin(t*13+.6); p.put(q&(k>.55)&(r>.45+.8*noise(t*3,0*t,.5,4)),(214,218,228)); p.put(q&(k<-.62)&(r>.6),(196,52,64)); p.put(fa&(z<2.46)&(z>1.5)&(np.abs(p.y)>.75),(200,206,222)); p.put(fa&(z<1.92),(206,211,224)); [p.put(f&(np.abs(z-1.45-.38*np.sin((u+d)*.5)*np.exp(-((m-5)/5)**2))<.022)&(m>3),c) for d,c in ((0,(214,218,228)),(.6,(206,120,90)))]
     letters(p,f,u,z,5.6,2.92,.34,"JEDEME V TOM SPOLU",WHITE,.56); return dict(roof=(74,86,140),logo=WHITE,num=(196,36,42),plate=True,ws=(196,202,214),beam=(206,211,224),face=(40,46,70))
-PAINT=dict(najbrt2=n2,najbrt1_2=n12,csdzelenokremova=csd,fakulta=fakulta)
+NO=dict(najbrt2="151 007",csdzelenokremova="151 023-9",fakulta="151 006").get(LIV,"151"); PAINT=dict(najbrt2=n2,najbrt1_2=n12,csdzelenokremova=csd,fakulta=fakulta)
 def paint(p):
     x,z=p.x,p.z; f=p.flank; m=np.minimum(x,L-x); u=np.where(p.y>0,L-x,x); m1=L-x; fa=(np.abs(p.nx)>.5)&(z<3.42); O.clear(); O.update(PAINT[LIV](p,m,u,f,fa)); p.put((z>3.40)&(m>1.55)|(z>3.56),O["roof"])
     for zz in np.arange(2.08,3.36,.16): p.seam(f&(m>3.15)&(np.abs(z-zz)<.020),.80)
@@ -28,17 +29,17 @@ def paint(p):
     q=R_&(m1>6.42)&(m1<7.3)&(z>2.06)&(z<2.28)|Z_&(m1>4.39)&(m1<5.34)&(z>2.06)&(z<2.52); p.put(q,(60,58,54),.7); p.put(q&(np.mod(z,.10)<.04),(150,148,136))
     for a,b in ((4.39,5.2),(7.66,8.45),(9.56,10.44),(12.85,13.8)): p.win(Z_,m1,a,b,2.74,3.24,.05,frame=.04,fcol=(40,41,43),lit=False)
     d=f&rr(m,z,1.95,2.85,1.50,3.34,.05); p.seam(d&~rr(m,z,1.99,2.81,1.54,3.30,.04),.5); p.win(f,m,2.12,2.68,2.56,3.24,.07,frame=.04,lit=False); [p.put(f&(np.abs(m-c)<.03)&(z>1.45)&(z<3.0),(190,193,193)) for c in (1.84,2.96)]; [p.put(f&rr(m,z,2.1,2.7,a,a+.16,.02),(30,31,32)) for a in (1.02,1.26)]
-    c=O.get("side",O["logo"]); cdlogo(p,Z_,u,z,6.0,2.06,.40,c); p.word(Z_,u,6.9,8.4,2.14,2.36,c,size=.08); cdlogo(p,R_,u,z,3.2,2.02,.36,c); p.word(R_,u,4.0,5.4,2.1,2.3,c,size=.08)
-    if O.get("plate"): q=f&rr(u,z,7.9,8.8,1.98,2.18,.02); p.put(q,(184,30,34)); p.word(q,u,7.97,8.73,2.01,2.15,WHITE,size=.05,much=.4)
-    p.word(f,u,4.0,6.2,1.14,1.24,(196,200,200),size=.05,much=.5)
+    c=O.get("side",O["logo"]); cdlogo(p,Z_,u,z,6.0,2.06,.40,c); MK.fit(p,Z_,u,z,6.85,8.4,2.14,2.35,"České dráhy",c,bold=.02) if LIV!="csdzelenokremova" else None; cdlogo(p,R_,u,z,3.2,2.02,.36,c); MK.fit(p,R_,u,z,3.95,5.4,2.1,2.3,"České dráhy",c,bold=.02) if LIV!="csdzelenokremova" else None
+    if O.get("plate"): q=f&rr(u,z,7.9,8.8,1.98,2.18,.02); p.put(q,(184,30,34)); MK.fit(p,q,u,z,7.97,8.73,2.01,2.14,NO,WHITE,bold=.01)
+    MK.fit(p,f,u,z,4.0,6.3,1.13,1.23,"CZ-ČD 91 54 7 "+NO,(196,200,200))
     for e,m_,g,yy in ends(p,L,2.4,.40):
         ay=p.ay; out=np.interp(z,[2.60,3.36],[1.34,1.12])
         for s in (-1,1): w=(ay<out)&(yy*s>.045)&(z>2.56)&(z<3.38)&(m_<1.5)&(p.nx*e>.2); p.put(w,O["ws"]); i=w&(ay<out-.06)&(yy*s>.10)&(z>2.62)&(z<3.32); p.put(i,(26,28,30)); i=i&(ay<out-.08)&(z>2.64)&(z<3.30)&(yy*s>.12); p.glass(i,False,(66,78,84)); p.put(i&(z>3.06),(152,162,160),.3); p.put(i&(np.abs(yy-s*.66+(z-2.66)*-.5*s)<.022)&(z<3.04),(14,14,16))
         p.put(g&(np.abs(z-2.46)<.018)&(ay<1.1),(176,180,180)); cdlogo(p,g,yy,z,-.30,2.04,.34,O.get("face") or O["logo"])
         for y in (.80,1.10): D=np.hypot(ay-y,z-1.78); p.put(g&(D<.15),(60,62,62),.35); y==1.10 and p.put(g&(D<.115),(178,42,36) if e<0 else (176,180,176),.1)
         light(p,e,g,np.hypot(ay-.80,z-1.78),.115,off=(196,198,190),key=False); k=.80 if e>0 else 1.10; p.k[g&(np.hypot(ay-k,z-1.78)<.18)]=(0,0,1) if e>0 else (1,0,1); corner(p,e,1.78,y0=1.28,y1=1.47,L=L)
-        if O.get("plate"): q=g&rr(yy,z,-.42,.42,1.68,1.88,.02); p.put(q,(184,30,34)); p.word(q,yy,-.37,.37,1.71,1.85,WHITE,size=.055,much=.4)
-        else: p.word(g,yy,-.36,.36,1.70,1.86,O["num"],size=.055,much=.42)
+        if O.get("plate"): q=g&rr(yy,z,-.42,.42,1.68,1.88,.02); p.put(q,(184,30,34)); MK.fit(p,q,yy,z,-.37,.37,1.71,1.85,NO,WHITE,bold=.012)
+        else: MK.fit(p,g,yy,z,-.36,.36,1.70,1.86,NO,O["num"],bold=.015)
     p.weather(3.4,light=.04,dirt=.9)
 def cut(x,y,z): m=np.minimum(x,L-x); return z<np.interp(m,[5.9,6.5],[.98,.72])
 def make():

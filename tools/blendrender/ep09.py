@@ -4,6 +4,7 @@
 import sys,os,numpy as np
 sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
 from loco import *
+import marks as MK
 L=16.74; O={}
 SEC=polysec([(1.43,.98),(1.465,1.3),(1.48,1.6),(1.47,3.40),(1.43,3.52),(1.12,3.82),(1.0,3.86),(0,3.90)])
 PZ=[.98,1.48,2.30,2.6,3.46,3.54,3.80,3.90]; PM=[.56,.54,.44,.52,.86,.94,1.16,1.5]; D0=(.16,5.5,.05)
@@ -11,8 +12,8 @@ def nose(z): return float(np.interp(z,PZ,PM))
 S_=(196,199,200); B_=(36,56,176); OR=(228,92,40); GY=(120,124,128)
 def ic(p,m,u,f):
     z=p.z; p.put(z>0,S_); p.put(f&(z>3.30),B_); p.put(z<1.44,GY); c=L*.5-2.5; d=np.where(u<c,c-u-.5,u-c-3.6); q=f&(z>1.52)&(z<2.34); k=np.clip(d/2.2,0,1); p.put(q&(d>0)&(((np.mod(u,.20)-.10)**2+(np.mod(z,.20)-.10)**2<(.02+.15*k)**2)|(k>.95)),B_); p.put(q&(m<2.9),B_); p.put(~f&(z>1.46)&(z<3.52),B_)
-    e=letters(p,f,u,z,c-.2,1.58,.74,"iC",OR,.62,.12); D=np.hypot((u-e-.34-.12*(z-1.95))/.34,(z-1.95)/.37); p.put(f&(D<1)&(D>.64)&~((u>e+.42)&(np.abs(z-1.95)<.14)),B_); p.word(f,u,c+1.5,c+3.3,1.64,1.90,(44,56,120),size=.085); return dict(roof=(152,156,158),beam=(140,144,147),num=WHITE,logo=True,lamp=(206,209,210),panto=(150,52,44),plough=(150,154,156),bar=(196,200,202))
-def rodzyn(p,m,u,f): z=p.z; Y_=(236,154,30); BR=(112,44,34); p.put(z>0,Y_); p.put((z>1.50)&(z<2.26),BR); p.put(~f&(z<1.50),(206,54,34)); p.word(f,u,4.9,5.5,1.9,2.1,(214,200,180),size=.06); p.word(f,u,11.4,12.6,1.9,2.1,(214,200,180),size=.06); return dict(roof=(126,128,128),beam=(206,54,34),num=(228,222,212),lamp=(198,194,186),panto=(120,48,42),plough=(40,42,44),bar=(160,80,50),round=True)
+    e=letters(p,f,u,z,c-.2,1.58,.74,"iC",OR,.62,.12); D=np.hypot((u-e-.34-.12*(z-1.95))/.34,(z-1.95)/.37); p.put(f&(D<1)&(D>.64)&~((u>e+.42)&(np.abs(z-1.95)<.14)),B_); MK.fit(p,f,u,z,c+1.5,c+3.3,1.66,1.88,"PKP INTERCITY",(44,56,120),slant=.15,bold=.02); return dict(roof=(152,156,158),beam=(140,144,147),num=WHITE,logo=True,lamp=(206,209,210),panto=(150,52,44),plough=(150,154,156),bar=(196,200,202))
+def rodzyn(p,m,u,f): z=p.z; Y_=(236,154,30); BR=(112,44,34); p.put(z>0,Y_); p.put((z>1.50)&(z<2.26),BR); p.put(~f&(z<1.50),(206,54,34)); MK.fit(p,f,u,z,4.9,5.5,1.9,2.1,"PKP",(214,200,180),bold=.02); MK.fit(p,f,u,z,11.4,12.6,1.9,2.1,"EP09-046",(214,200,180),bold=.02); return dict(roof=(126,128,128),beam=(206,54,34),num=(228,222,212),lamp=(198,194,186),panto=(120,48,42),plough=(40,42,44),bar=(160,80,50),round=True)
 PAINT=dict(intercity=ic,rodzyn=rodzyn)
 def paint(p):
     x,z,f=p.x,p.z,p.flank; m=np.minimum(x,L-x); u=np.where(p.y>0,L-x,x); O.clear(); O.update(PAINT[LIV](p,m,u,f)); p.put(z>3.50,O["roof"]); p.seam((np.abs(z-3.51)<.02),.55)
@@ -27,7 +28,7 @@ def paint(p):
         for s in (-1,1):
             q=g&(rr(yy*s,z,.60,1.14,1.56,1.90,.12) if "round" not in O else (np.hypot(yy*s-.86,z-1.80)<.27)); p.put(q,O["lamp"],.3); p.put(g&(np.hypot(yy*s-.99,z-(1.73 if "round" not in O else 1.80))<.10),(190,194,190),.1); p.put(g&(np.hypot(yy*s-.74,z-(1.73 if "round" not in O else 1.80))<.085),(168,40,36),.1)
         zl=1.73 if "round" not in O else 1.80; a=.99 if e>0 else .74; light(p,e,g,np.hypot(ay-a,z-zl),.10,off=(190,194,188),key=False); p.k[g&(np.hypot(ay-a,z-zl)<.17)]=(0,0,1) if e>0 else (1,0,1); corner(p,e,zl,y0=1.25,y1=1.46,L=L)
-        p.word(g,yy,-.42,.42,(1.56,1.74) [0] if "round" not in O else 2.06,1.74 if "round" not in O else 2.26,O["num"],size=.055,much=.42)
+        MK.fit(p,g,yy,z,-.42,.42,*((1.56,1.74) if "round" not in O else (2.06,2.26)),"EP09-047" if LIV=="intercity" else "EP09-046",O["num"],bold=.012)
         O.get("logo") and letters(p,g,yy,z,.62,2.06,.26,"iC",OR,.62,.12)
     p.weather(3.4,dirt=.9)
 def loco():

@@ -31,10 +31,10 @@ display:
 # (photos zub_M1311280_2022, zub_Zubrnice_2025_01, zub_Hurvinek; KŽC drawing
 # M131.1302 for the layout).
 #
-# Sprites: a 3D model in the new style (January 2027). Doors, windows and wheels from the side
-# drawing of M 131.1302, the plan with its tapered ends, face and roof after photographs.
-# `<livery>@2x.png` is the same sheet at double size, shown when zoomed in. Regenerate: `python
-# tools/blendrender/sheet.py mbm-rail/m131_1`.
+# Sprites: a 3D model in the new style (January 2027). Doors, windows and marks checked on
+# photographs of M 131.1228, 1280, 1515 and a 132x, the plan with its tapered ends, face and roof
+# after the same. `<livery>@2x.png` is the same sheet at double size, shown when zoomed in.
+# Regenerate: `python tools/blendrender/sheet.py mbm-rail/m131_1`.
 
 vehicles:
   - id: "M131.1"

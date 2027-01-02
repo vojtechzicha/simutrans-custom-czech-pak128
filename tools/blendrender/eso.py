@@ -6,6 +6,7 @@
 import sys,os,numpy as np
 sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
 from loco import *
+import marks as MK
 
 L=16.8; OP,NUM=FAM.split("/"); B371=NUM=="371"; BLK=(30,31,34); O={}
 SEC=polysec([(1.43,1.22),(1.465,1.27),(1.47,3.44),(1.44,3.53),(1.20,3.76),(.97,3.98),(.90,4.00),(0,4.03)])
@@ -24,7 +25,13 @@ def es4991(p,m,u,f,fa):                                                # 362.001
     OR_=(228,76,24); z=p.z; p.put(z>0,OR_); q=f&(m>2.45)&(z>2.26)&(z<3.46); p.put(q,WHITE); p.put(f&(m>2.60)&(z>2.38)&(z<3.36),(28,66,130)); FR(p,2.24,3.50,(28,66,130),fa); FR(p,1.58,2.24,(186,190,194),fa); FR(p,0,1.58,(28,66,130),fa); return dict(roof=OR_,frame=(38,60,92),beam=(28,56,110),ws=WHITE,num=(190,30,34),plate=True,panto=(190,64,30),lid=(206,84,40),post=OR_,louv=(118,112,100))
 def runczech(p,m,u,f,fa):
     z=p.z; p.put(z>0,(24,30,40)); n=noise(u,z,1.5,5); p.put(f&(u>5)&(n>.52),(20,54,70)); p.put((z>3.5)&(m>4.2)&(m<8.5),(30,78,100)); return dict(roof=(44,52,62),frame=(26,30,36),beam=(26,30,36),ws=(58,66,78),logo=WHITE,num=WHITE,louv=(24,30,38),lid=(40,66,80))
-def rjyellow(p,m,u,f,fa): p.put(p.z>0,(236,166,18)); regiojet_word(p,f&(p.y>0),u,p.z,2.9,1.46,.66); regiojet_word(p,f&(p.y<0),u,p.z,5.2,1.70,.92); return dict(roof=(86,90,96),frame=(40,43,48),beam=(38,40,44),ws=(236,166,18),rj=True,louv=(132,92,22) if NUM=="162" else (34,34,36),panto=(112,48,44),num=(150,150,150),lid=(108,112,118))
+def giant(p,q,u):
+    """the letters over the whole side of 162 115 with the portholes, one by one by their places on a photograph, "20230321 Regiojet 162115" """
+    z=p.z; R_,B_=(196,40,44),(40,68,146); k=(z-1.33)/1.97
+    for a,b,c,d in ((2.16,2.57,2.75,3.08),(2.88,3.25,3.42,3.76)): p.put(q&(z>1.33)&(z<3.30)&(u>a+(c-a)*k)&(u<b+(d-b)*k),R_)
+    for t,a,b,z0 in (("R",4.07,5.30,1.79),("E",5.52,6.62,1.79),("G",6.90,8.16,1.79),("O",9.31,10.60,1.79),("J",10.80,11.40,1.36),("E",11.87,13.0,1.79),("T",13.10,14.35,1.79)): MK.fit(p,q,u,z,a,b,z0,3.24,t,R_ if a<10.7 else B_,slant=.19)
+    p.put(q&(z>1.79)&(z<3.24)&(np.abs(u-8.68-.19*(z-1.79))<.20),R_)
+def rjyellow(p,m,u,f,fa): p.put(p.z>0,(236,166,18)); regiojet_word(p,f&(p.y>0),u,p.z,2.9,1.46,.66); giant(p,f&(p.y<0),u) if NUM=="162" else regiojet_word(p,f&(p.y<0),u,p.z,5.2,1.70,.92); return dict(roof=(86,90,96),frame=(40,43,48),beam=(38,40,44),ws=(236,166,18),rj=True,louv=(132,92,22) if NUM=="162" else (34,34,36),panto=(112,48,44),num=(150,150,150),lid=(108,112,118))
 def csd88(p,m,u,f,fa):                                                  # 362.212, the blue with the yellow belt of 1988
     B=(28,78,176); z=p.z; p.put(z>0,B); FR(p,1.60,2.18,YELB); p.put(z>3.50,(206,196,172)); regiojet_word(p,f,u,z,3.1,1.70,.38); letters(p,f,u,z,6.1,1.70,.30,"POOL",(60,64,80),.6); return dict(roof=(206,196,172),frame=B,beam=B,ws=YELB,num=(196,34,40),plate=True,louv=(176,178,180),panto=(226,172,30),plough=YEL,lid=(226,220,204),rj=True)
 def fnm(p,m,u,f,fa):                                                    # 362.220, as it ran for the Ferrovie Nord Milano
@@ -45,6 +52,9 @@ PAINT={"najbrt2":najbrt2,"najbrt1_2":najbrt12,"zelenokremova":belt(GREEN,CREAM,f
 
 def cdlogo(p,q,u,z,u0,z0,h,col):
     a=(u-u0)/h; b=(z-z0)/h; fr=rr(a,b,0,1.75,0,1,.3)&~rr(a,b,.15,1.60,.15,.85,.18); C=(np.hypot(a-.55,b-.5)<.27)&~((np.hypot(a-.55,b-.5)<.13)|(a>.62)&(np.abs(b-.5)<.12)); D=(a>.85)&(a<1.38)&(b>.23)&(b<.77)&~((a>.99)&(a<1.24)&(b>.36)&(b<.64)); p.put(q&(fr|C|D),col)
+# the locomotive each paint was read off, as far as it is known; else only its class
+NO={("ceske-drahy/162","najbrt1_2"):"162 054-1",("ceske-drahy/162","zelenokremova"):"162 035",("ceske-drahy/163","zelenozluta"):"163 004",("ceske-drahy/362","najbrt2"):"362 172",("ceske-drahy/362","es4991"):"362 001",("ceske-drahy/362","modrozluta"):"362 078",("ceske-drahy/362","runczech"):"362 027",
+    ("ceske-drahy/371","najbrt2"):"371 003",("ceske-drahy/371","cervenozluta"):"371 005-0",("regiojet/162","zluta"):"162 115"}.get((FAM,LIV),{"361_1":"361","362_2":"362"}.get(NUM,NUM))
 def paint(p):
     x,z=p.x,p.z; f=p.flank; m=np.minimum(x,L-x); u=np.where(p.y>0,L-x,x); fa=(np.abs(p.nx)>.5)&(z<3.53); O.clear(); O.update(dict(plough=YEL,panto=(92,96,102),louv=(38,40,44)),**PAINT["rj"+LIV if "rj"+LIV in PAINT and OP=="regiojet" else LIV](p,m,u,f,fa)); corner=(np.abs(p.nx)<=.5)&~f&(m<1)&(z<3.53)
     O.get("post") and p.put(corner,O["post"]); p.put(z>3.52,O["roof"]); p.seam((np.abs(z-3.53)<.03),.6); ribs=f&(m>.35)&((m<1.2)|(m>2.1))
@@ -56,24 +66,27 @@ def paint(p):
     else:
         for a,b in BIG371: q=L1&(u>a)&(u<b)&(z>2.05)&(z<3.34); p.put(q,O["louv"],.6); p.c[q&(np.mod(u,.16)<.06)]*=.6; p.c[q&(np.abs(np.mod(z,.43)-.2)<.02)]*=.5
         for a,b,c,d in WIN371: p.win(f&(p.y<0),u,a,b,c,d,.05,frame=.04,lit=False)
-    if LIV=="runczech": b_=f&(noise(u,z,1.7,5)>.50)&(u>6)&(u<13.5); p.put(b_,(26,92,124)); letters(p,f,u,z,2.9,2.86,.40,"NA ZAVODY",WHITE,.64); letters(p,f,u,z,2.9,2.26,.40,"BEZPECNE A VYHODNE",WHITE,.60); p.word(f,u,2.9,6.2,1.60,1.94,(206,160,60),size=.11); p.put(f&(m>.9)&(m<1.2)&(np.mod(z,.22)<.11)&(z>1.5)&(z<2.5),(196,200,204)); cdlogo(p,f,u,z,11.6,1.56,.50,WHITE)
+    if LIV=="runczech": b_=f&(noise(u,z,1.7,5)>.50)&(u>6)&(u<13.5); p.put(b_,(26,92,124)); MK.text(p,f,u,z,2.9,2.82,.38,"NA ZÁVODY",WHITE,wide=.64); MK.text(p,f,u,z,2.9,2.22,.38,"BEZPEČNĚ A VÝHODNĚ",WHITE,wide=.60); MK.fit(p,f,u,z,2.9,6.2,1.60,1.94,"RunCzech",(206,160,60),bold=.04); p.put(f&(m>.9)&(m<1.2)&(np.mod(z,.22)<.11)&(z>1.5)&(z<2.5),(196,200,204)); cdlogo(p,f,u,z,11.6,1.56,.50,WHITE)
     d=f&(m>1.30)&(m<1.97)&(z>1.45)&(z<3.42); p.seam(d&~((m>1.34)&(m<1.93)&(z>1.49)&(z<3.38)),.45); p.win(f,m,1.40,1.84,2.70,3.34,.04,frame=.03,lit=False)
     p.win(f,m,.60,.98,2.68,3.36,.08,frame=.045,fcol=(34,36,40),lit=False); [p.put(f&(np.abs(m-c)<.022)&(z>1.5)&(z<2.5),(190,192,190)) for c in (1.24,2.03)]
-    c=O.get("side",O.get("logo"))
-    if c is not None and OP=="ceske-drahy" and LIV!="runczech": a0=6.9 if B371 else 3.1; cdlogo(p,f&(p.y>0),u,z,a0,1.56 if LIV!="najbrt2" else 2.02,.36,c); p.word(f&(p.y>0),u,a0+.8,a0+2.2,1.66 if LIV!="najbrt2" else 2.1,1.84 if LIV!="najbrt2" else 2.3,c,size=.08); cdlogo(p,f&(p.y<0),u,z,5.4,2.02 if LIV=="najbrt2" else 1.56,.36,c); p.word(f&(p.y<0),u,6.2,7.6,2.1 if LIV=="najbrt2" else 1.66,2.3 if LIV=="najbrt2" else 1.84,c,size=.08)
-    if O.get("plate"): q=f&rr(u,z,L/2-.45,L/2+.45,1.86 if LIV not in("es4991",) else 1.9,2.04,.02); p.put(q,(184,30,34)); p.word(q,u,L/2-.38,L/2+.38,1.89,2.01,WHITE,size=.05,much=.4)
+    c=O.get("side",O.get("logo")); NJ=LIV.startswith("najbrt")
+    if OP=="ceske-drahy" and LIV in("zelenozluta","zelenokremova","modrokremova","modrozluta"):   # a black ČD on the belt and the number on a plate, as on 162 054
+        cdlogo(p,f,u,z,np.where(p.y>0,3.9,5.4),1.74,.36,(34,35,38)); q=f&rr(u,z,L/2-.45,L/2+.45,1.84,2.03,.01); p.put(q,(138,36,46)); MK.fit(p,q,u,z,L/2-.38,L/2+.38,1.875,2.0,NO,WHITE); c=None
+    if c is not None and OP=="ceske-drahy" and LIV!="runczech": a0=6.9 if B371 else 3.1; cdlogo(p,f&(p.y>0),u,z,a0,1.56 if LIV!="najbrt2" else 2.02,.36,c); NJ and MK.fit(p,f&(p.y>0),u,z,a0+.78,a0+2.2,1.64 if LIV!="najbrt2" else 2.1,1.82 if LIV!="najbrt2" else 2.29,"České dráhy",c,bold=.015); cdlogo(p,f&(p.y<0),u,z,5.4,2.02 if LIV=="najbrt2" else 1.56,.36,c); NJ and MK.fit(p,f&(p.y<0),u,z,6.18,7.6,2.1 if LIV=="najbrt2" else 1.64,2.29 if LIV=="najbrt2" else 1.82,"České dráhy",c,bold=.015)
+    if O.get("plate"): q=f&rr(u,z,L/2-.45,L/2+.45,1.86 if LIV not in("es4991",) else 1.9,2.04,.02); p.put(q,(184,30,34)); MK.fit(p,q,u,z,L/2-.38,L/2+.38,1.89,2.01,NO,WHITE)
     for e,m_,g,yy in ends(p,L,2.0,.45):
         ay=p.ay; g=g&(z<3.53)
         for s in (-1,1): w=g&rr(yy*s,z,.05,1.30,2.56,3.42,.05); p.put(w,O["ws"]); i=g&rr(yy*s,z,.115,1.235,2.62,3.36,.05); p.put(i,(26,28,30)); i=g&rr(yy*s,z,.135,1.215,2.64,3.34,.04); p.glass(i,False,(66,78,84)); p.put(i&(z>3.06),(150,160,158),.3); p.put(g&(np.abs(yy-s*.62+(z-2.66)*-.55*s)<.022)&(z>2.6)&(z<3.0),(14,14,16))
         p.put(g&rr(yy,z,-.24,.24,2.26,2.50,.04),(36,38,42),.3); D=np.minimum(np.hypot(yy-.11,z-2.38),np.hypot(yy+.11,z-2.38)); p.put(g&(D<.085),(206,208,200),.1); p.seam(g&(np.abs(z-2.18)<.014),.6)
         for y in (.82,1.10): D=np.hypot(ay-y,z-1.45); p.put(g&(D<.135),(36,37,40),.35); y==1.10 and p.put(g&(D<.095),(176,38,34) if e<0 else (120,40,38),.1)
         light(p,e,g,np.hypot(ay-.82,z-1.45),.095,off=(206,206,196),key=False); k=.82 if e>0 else 1.10; p.k[g&(np.hypot(ay-k,z-1.45)<.17)]=(0,0,1) if e>0 else (1,0,1); globals()["corner"](p,e,1.45,y0=1.30,y1=1.47,L=L)
-        if O.get("plate"): q=g&rr(yy,z,-.36,.36,1.36,1.54,.02); p.put(q,(184,30,34)); p.word(q,yy,-.31,.31,1.39,1.51,WHITE,size=.05,much=.4)
-        else: p.word(g,yy,-.34,.34,1.38,1.52,O["num"],size=.05,much=.42)
-        if OP=="ceske-drahy" and O.get("logo") is not None: cdlogo(p,g,yy,z,-.27,1.80 if LIV!="najbrt2" else 1.88,.28,O["logo"])
+        if O.get("plate"): q=g&rr(yy,z,-.36,.36,1.36,1.54,.02); p.put(q,(184,30,34)); MK.fit(p,q,yy,z,-.31,.31,1.385,1.515,NO,WHITE,bold=.01)
+        else: MK.fit(p,g,yy,z,-.34,.34,1.38,1.52,NO,O["num"],bold=.012)
+        if OP=="ceske-drahy" and O.get("logo") is not None and LIV!="runczech": cdlogo(p,g,yy,z,-.27,1.80 if LIV!="najbrt2" else 1.88,.28,O["logo"])
         if O.get("rj"): regiojet_word(p,g,yy,z,.10,1.90,.16)
         if O.get("ring"): D=np.hypot(yy,(z-2.06-.06)*1.2); p.put(g&(np.abs(D-.15)<.025),WHITE)
         if LIV=="runczech": cdlogo(p,g,yy,z,-.27,1.75,.28,WHITE)
+        if LIV=="cervenozluta": MK.fit(p,g,yy,z,-1.12,-.66,1.64,1.78,"Pepin",(40,38,38),slant=.2,bold=.01)
         p.put(g&(np.abs(ay-1.34)<.02)&(z>1.7)&(z<2.3),(196,198,198))
     p.weather(3.52,light=.05 if sum(O["roof"])>420 else 0,dirt=1.0)
 def make():

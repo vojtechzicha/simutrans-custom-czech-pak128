@@ -35,9 +35,10 @@ display:
 # "|| REGIOJET POOL" logo, and a small logo sits on the short hood end
 # (photo: Commons "RJP 730 625-1 Praha-Malešice", Sächsische IV K, 3/2025).
 #
-# Sprites: a 3D model in the new style (January 2027). Hoods and cab as measured on a side
-# photograph of 730 625, 13.98 m. `<livery>@2x.png` is the same sheet at double size, shown when
-# zoomed in. Regenerate: `python tools/blendrender/sheet.py regiojet/730`.
+# Sprites: a 3D model in the new style (January 2027). Solved on four photographs of 730 625 (all of
+# its right side, the left one is taken as its mirror); 13.98 m. `<livery>@2x.png` is the same sheet
+# at double size, shown when zoomed in. Regenerate: `python tools/blendrender/sheet.py
+# regiojet/730`.
 
 vehicles:
   - id: "730"

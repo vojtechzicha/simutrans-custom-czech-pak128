@@ -15,9 +15,10 @@ display:
   family_en: '"Plecháč"'
   family_cs: '"Plecháč"'
 
-# Sprites: a 3D model in the new style (January 2027). Length 16.44 m; louvre, windows and wheels
-# off vagonWEB's side drawing. `<livery>@2x.png` is the same sheet at double size, shown when
-# zoomed in. Regenerate: `python tools/blendrender/sheet.py ceske-drahy/242`.
+# Sprites: a 3D model in the new style (January 2027). Lengths off vagonWEB's side drawing, heights,
+# windows and paints solved on photographs of 242 207, 235, 237 and 238; 16.44 m. `<livery>@2x.png`
+# is the same sheet at double size, shown when zoomed in. Regenerate: `python
+# tools/blendrender/sheet.py ceske-drahy/242`.
 
 vehicles:
   - id: "242"

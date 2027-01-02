@@ -25,9 +25,9 @@ display:
 # June 2026 timetable leaflet of the Slezský železniční spolek shows a blue /
 # yellow 708 in a stock picture; the dated photo wins.
 #
-# Sprites: a 3D model in the new style (January 2027). Photograph of 708 002 for the body, 9.45 m.
-# `<livery>@2x.png` is the same sheet at double size, shown when zoomed in. Regenerate: `python
-# tools/blendrender/sheet.py mbm-rail/708`.
+# Sprites: a 3D model in the new style (January 2027). Solved on a photograph of 708 014 itself, the
+# short hood's end after 708 002; 9.45 m. `<livery>@2x.png` is the same sheet at double size, shown
+# when zoomed in. Regenerate: `python tools/blendrender/sheet.py mbm-rail/708`.
 
 vehicles:
   - id: "708"

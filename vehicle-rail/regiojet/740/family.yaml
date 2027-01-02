@@ -34,9 +34,9 @@ display:
 # (photos: Commons "740 832 Smichov" and "Lokomotiva 740 832", 2017 / 2021;
 # "20230326 Regiojet 740832", Alex Noble, 2023).
 #
-# Sprites: a 3D model in the new style (January 2027). Photographs of 740 832, 13.60 m.
-# `<livery>@2x.png` is the same sheet at double size, shown when zoomed in. Regenerate: `python
-# tools/blendrender/sheet.py regiojet/740`.
+# Sprites: a 3D model in the new style (January 2027). Solved on two photographs of 740 832, one of
+# either side; 13.60 m. `<livery>@2x.png` is the same sheet at double size, shown when zoomed in.
+# Regenerate: `python tools/blendrender/sheet.py regiojet/740`.
 
 vehicles:
   - id: "740"

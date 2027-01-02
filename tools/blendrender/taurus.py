@@ -6,6 +6,7 @@
 import sys,os,numpy as np
 sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
 from loco import *
+import marks as MK
 U2=FAM.endswith("/1116"); L=19.28 if U2 else 19.58; TURN=[False]; O={}
 SEC=polysec([(1.46,1.44),(1.495,1.8),(1.50,2.9),(1.465,3.35),(1.37,3.66),(1.17,3.93),(.90,4.11),(.5,4.23),(0,4.28)])
 PZ=[1.44,1.87,2.25,2.56,3.0,3.35,3.70,3.94,4.08,4.20,4.28]; PM=[.55,.67,.76,.85,1.03,1.25,1.55,1.77,1.96,2.20,2.60] if not U2 else [.58,.66,.73,.80,.95,1.14,1.42,1.66,1.88,2.16,2.60]; D0=(.55,2.8,.12)
@@ -17,22 +18,22 @@ def obb(p,q,u,z,u0,z0,h,col):
     e=letters(p,q,u,z,u0,z0,h,"OBB",col,.74); p.put(q&(np.abs(u-u0-h*.60-(z-z0-h*1.02)*.8)<h*.09)&(z>z0+h*.95)&(z<z0+h*1.20),col)
 def red(p,m,u,z,f,t): p.put(z>0,RED_); p.put((z>3.66)&(m>4.05),tuple(int(c*.9) for c in RED_)); obb(p,f,u,z,L-7.1,2.02,.86,W_); return dict(sole=GR,flogo=W_,roof=(168,40,42))
 def cityjet(p,m,u,z,f,t):
-    w=(226,224,216); p.put(z>0,w); b=np.interp(m,[.5,1.3,2.5,4.0,6.0],[2.28,2.40,2.66,2.44,2.38]); p.put(z<b,RED_); p.put((z>3.62)&(m>4.05),(98,104,112)); p.put((z>3.95)&(p.ay<.95),(38,40,46)); p.word(f,u,L-8.6,L-5.6,2.72,3.18,(74,76,82),size=.10,much=.5)
+    w=(226,224,216); p.put(z>0,w); b=np.interp(m,[.5,1.3,2.5,4.0,6.0],[2.28,2.40,2.66,2.44,2.38]); p.put(z<b,RED_); p.put((z>3.62)&(m>4.05),(98,104,112)); p.put((z>3.95)&(p.ay<.95),(38,40,46)); MK.fit(p,f,u,z,L-8.6,L-5.6,2.66,3.18,"cityjet",(74,76,82),bold=.05)
     return dict(sole=(180,32,38),flogo=W_,mask=(28,29,34),roof=(92,98,106),low=(168,26,34))
 def rj(p,m,u,z,f,t):
     C=(146,26,42); p.put(z>0,C); b=np.interp(t,[0,4,8,12,15.4,19.6],[2.30,2.28,2.20,1.98,1.70,1.44]); p.put(f&(z<b),(74,77,84)); p.put(f&(z>b)&(z<b+.20)&(t<16.2),(222,42,38)); letters(p,f,u,z,np.where(p.y>0,8.2,8.0),2.44,.80,"railjet",(186,104,114),.66,.12); p.word(f,u,L-6.2,L-4.3,2.9,3.06,(214,190,194),size=.07)
     return dict(sole=(62,64,70),flogo="railjet",fl=(226,196,200),top=(64,30,40),roof=(128,34,46),win=(30,26,32))
 def cdrj(p,m,u,z,f,t):
     S_=SKY; N_=(20,46,108); W_=(208,212,214); p.put(z>0,S_); b=np.interp(t,[0,3.4,7,11,14.6],[2.50,2.46,2.16,1.74,1.44]); p.put(f&(z<b),W_); p.put(f&(z>b)&(z<b+.13)&(t<14.8),N_); r=np.interp(t,[13.4,15.2,16.8,19.6],[1.40,1.72,2.14,2.34]); p.put(f&(z<r)&(t>13.6),N_); p.put((~f)|(m<arch(z))&(z<3.75),N_); p.put(z>3.66,S_)
-    cdlogo(p,f,u,z,4.5,2.78,.34,W_); letters(p,f,u,z,5.2,2.78,.36,"railjet",W_,.66,.12); cdlogo(p,f,u,z,L-7.2,2.60,.34,W_); p.word(f,u,L-6.5,L-5.0,2.66,2.90,W_,size=.09); return dict(sole=(58,62,70),flogo="railjet",fl=W_,top=(50,70,126),roof=(36,106,176),win=(30,32,40),plough=(214,172,34),hood=(50,70,126))
+    cdlogo(p,f,u,z,4.5,2.78,.34,W_); letters(p,f,u,z,5.2,2.78,.36,"railjet",W_,.66,.12); cdlogo(p,f,u,z,L-7.2,2.60,.34,W_); MK.fit(p,f,u,z,L-6.5,L-5.0,2.66,2.88,"České dráhy",W_,bold=.02); return dict(sole=(58,62,70),flogo="railjet",fl=W_,top=(50,70,126),roof=(36,106,176),win=(30,32,40),plough=(214,172,34),hood=(50,70,126))
 def n2(p,m,u,z,f,t):
-    p.put(z>0,SKY); p.put(z<2.02,W_); p.put((m<arch(z))&(z>3.3)|(z>3.62),NAVY); cdlogo(p,f,u,z,6.6,2.50,.46,W_); p.word(f,u,7.6,9.6,2.58,2.90,W_,size=.10); return dict(sole=NAVY,flogo="cd",fl=W_,roof=NAVY,plough=(226,178,34))
+    p.put(z>0,SKY); p.put(z<2.02,W_); p.put((m<arch(z))&(z>3.3)|(z>3.62),NAVY); cdlogo(p,f,u,z,6.6,2.50,.46,W_); MK.fit(p,f,u,z,7.6,9.6,2.57,2.86,"České dráhy",W_,bold=.03); return dict(sole=NAVY,flogo="cd",fl=W_,roof=NAVY,plough=(226,178,34))
 def pkp(p,m,u,z,f,t):
     S_=(196,203,210); B_=(34,72,180); OR=(232,92,34); p.put(z>0,S_); h=(m<arch(z)+.02)&(p.ay>1.02)|(z>3.62)&(m<4.05); p.put(h&(m<4.05),B_); p.put(f&(m>4.1)&(z>3.42)&(z<3.53),OR); p.put(f&(m>4.1)&(z>=3.53),(150,154,158)); p.put(f&(z<1.55),W_)
     c=L*.5-1.1
     if LIV=="intercitypruh":
         d=np.minimum(np.abs(u-c-1.0)-1.5,99); q=f&(m>4.1)&(z>1.76)&(z<2.76); k=np.clip(d/3.2,0,1); p.put(q&(d>0)&((noise(u,z*5,.28,3)<.25+k*.95)|(k>.9)),B_)
-    e=letters(p,f,u,z,c-.2,1.80,.98,"iC",OR,.62,.12); q=f&(u>e-.05)&(u<e+.95)&(z>1.80)&(z<2.78); D=np.hypot((u-e-.42-.12*(z-2.3))/.42,(z-2.29)/.49); p.put(q&(D<1)&(D>.66)&~((u>e+.5)&(np.abs(z-2.29)<.18)),B_); p.word(f,u,c+2.4,c+5.0,2.0,2.24,B_,size=.09)
+    e=letters(p,f,u,z,c-.2,1.80,.98,"iC",OR,.62,.12); q=f&(u>e-.05)&(u<e+.95)&(z>1.80)&(z<2.78); D=np.hypot((u-e-.42-.12*(z-2.3))/.42,(z-2.29)/.49); p.put(q&(D<1)&(D>.66)&~((u>e+.5)&(np.abs(z-2.29)<.18)),B_); MK.fit(p,f,u,z,c+2.4,c+5.0,2.0,2.24,"PKP INTERCITY",B_,slant=.15,bold=.02)
     return dict(sole=(74,77,81),flogo="ic",roof=(150,153,156),hood=None,face=S_)
 PAINT={("obb","obbcervena"):red,("obb","cityjet"):cityjet,("obb","railjet"):rj,("ceske-drahy","railjet"):cdrj,("ceske-drahy","najbrt2"):n2,("pkp-intercity","intercity"):pkp,("pkp-intercity","intercitypruh"):pkp}
 def paint(p):
@@ -49,7 +50,7 @@ def paint(p):
         l=O.get("flogo")
         if l=="railjet": letters(p,g,yy,z,-.58,1.92,.26,"railjet",O["fl"],.64,.12)
         elif l=="cd": cdlogo(p,g,yy,z,-.28,1.92,.32,NAVY)
-        elif l=="ic": letters(p,g,yy,z,-.45,1.82,.40,"iC",(232,92,34),.64,.12); p.word(g,yy,.10,.62,1.86,2.14,(34,72,180),size=.07)
+        elif l=="ic": letters(p,g,yy,z,-.45,1.82,.40,"iC",(232,92,34),.64,.12); MK.fit(p,g,yy,z,-.45,.45,1.64,1.76,"PKP INTERCITY",(34,72,180),slant=.15)
         elif l: obb(p,g,yy,z,-.42,1.72,.38,l)
     p.weather(3.62,dirt=.8)
 def loco():

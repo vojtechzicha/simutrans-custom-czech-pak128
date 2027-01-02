@@ -32,9 +32,9 @@ display:
 # beams (photos: Commons "RegioJet 703 602-3", Sächsische IV K, 2024;
 # "703 602 Smichov", Rainerhaufe, 2017).
 #
-# Sprites: a 3D model in the new style (January 2027). Measures off side photographs of 703 602,
-# 7.22 m. `<livery>@2x.png` is the same sheet at double size, shown when zoomed in. Regenerate:
-# `python tools/blendrender/sheet.py regiojet/703`.
+# Sprites: a 3D model in the new style (January 2027). Shape solved on a side photograph of 703 602,
+# today's paint after a newer one; 7.22 m. `<livery>@2x.png` is the same sheet at double size, shown
+# when zoomed in. Regenerate: `python tools/blendrender/sheet.py regiojet/703`.
 
 vehicles:
   - id: "703"

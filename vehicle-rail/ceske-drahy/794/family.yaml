@@ -24,9 +24,9 @@ display:
   family_en: "CZ LOKO"
   family_cs: "CZ LOKO"
 
-# Sprites: a 3D model in the new style (January 2027). Measures off three photographs of 794 010,
-# 7.94 m, wheelbase 3.50 m. `<livery>@2x.png` is the same sheet at double size, shown when zoomed
-# in. Regenerate: `python tools/blendrender/sheet.py ceske-drahy/794`.
+# Sprites: a 3D model in the new style (January 2027). Solved on two photographs of 794 010, 7.94 m,
+# wheelbase 3.50 m. `<livery>@2x.png` is the same sheet at double size, shown when zoomed in.
+# Regenerate: `python tools/blendrender/sheet.py ceske-drahy/794`.
 
 vehicles:
   - id: "794"

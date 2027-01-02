@@ -4,12 +4,15 @@
 import sys,os,numpy as np
 sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
 from loco import *
+import marks as MK
 L=14.4; NUM=FAM.split("/")[1]; O={}; CR=(222,212,166)
 def scheme(body,band=None,cab=CR,frame=(40,41,43),vee=True,z=(2.10,2.42),**k): return dict(dict(body=body,band=band,cab=cab,frame=frame,vee=vee,bz=z,rail=(206,208,206),roof=(150,142,116) if cab==CR else tuple(int(c*.72) for c in cab)),**k)
 LV=dict(najbrt2=dict(najbrt=True,body=SKY,cab=NAVY,frame=NAVY,rail=(214,217,218),roof=NAVY,win=WHITE),
         najbrt1_2=dict(trap=True,body=(212,215,216),cab=(212,215,216),frame=(62,64,67),rail=(214,217,218),roof=(150,152,148),win=(60,62,66)),
         modrokremova=scheme((26,74,156),CR),cervenozluta=scheme((182,26,32),(232,178,40),cab=(232,206,120)),oranzovokremova=scheme((220,72,28),(226,214,180),cab=(226,206,160),vee=False,rail=(226,178,34),z=(2.16,2.38)),
         zelenokremova=scheme((26,98,74),(216,218,200),frame=(112,106,94)),csdzelenokremova=scheme((20,84,54),None,vee=False,frame=(122,118,106),rail=(216,218,214)))
+# the number on the plates, where the paint is known from one locomotive
+NO={("111","csdzelenokremova"):"E 458.1011",("111","najbrt1_2"):"111 010",("113","oranzovokremova"):"E426 0001",("113","zelenokremova"):"113 003-8",("113","csdzelenokremova"):"E 426.0002",("210","modrokremova"):"210 021-2",("210","cervenozluta"):"210 059"}.get((NUM,LIV),NUM)
 def bands(p,z,m=None):
     o=O
     if o.get("najbrt"): p.put(z>0,SKY); p.put(z<1.95,WHITE); p.put((z>2.62)&(z<2.82),WHITE); p.put(z>=2.82,NAVY)
@@ -24,8 +27,8 @@ def hood(e):
         g=fr&rr(yy,z,-.28,.28,2.56,2.84,.05); p.put(g,(34,36,38),.3); [p.put(g&(np.hypot(yy-s*.13,z-2.70)<.10),(220,222,214),.1) for s in (-1,1)]
         if O.get("vee"): [p.put(fr&(np.abs(z-zz)<.042)&(ay<w_+(z-zz)*.5),O["band"]) for zz,w_ in ((2.02,.66),(1.88,.52),(1.74,.38))]; p.put(fr&(z>O["bz"][0])&(z<O["bz"][1]),O["band"])
         if LIV=="csdzelenokremova" and NUM=="113": p.put(fr&(z>2.10)&(z<2.34),(232,92,36))            # the warning stripe of 113.002 (Železničář 11/2023)
-        if LIV=="oranzovokremova": p.put(fr&(z>1.94)&(z<2.2)&(ay<.55+(z-1.94)*.9),O["band"])
-        p.seam(fr&((np.abs(ay-.55)<.012)|(ay<.012))&(z>1.55)&(z<2.5),.6); cdlogo(p,fr,yy,z,-.92,2.54,.26,WHITE)
+        if LIV=="oranzovokremova": [p.put(fr&(np.abs(z-zz)<.032)&(ay<w_+(z-zz)*.8),O["band"]) for zz,w_ in ((2.06,.72),(1.94,.56))]
+        p.seam(fr&((np.abs(ay-.55)<.012)|(ay<.012))&(z>1.55)&(z<2.5),.6); cdlogo(p,fr,yy,z,-.92,2.54,.26,WHITE if not O.get("trap") else (28,48,112))
         for zz in (1.98,1.70): D=np.hypot(ay-.96,z-zz); p.put(fr&(D<.135),(52,54,54),.35); zz==1.70 and p.put(fr&(D<.095),(180,42,36) if e<0 else (92,40,38),.1)
         light(p,e,fr,np.hypot(ay-.96,z-1.98),.10,off=(190,192,186),key=False); k=1.98 if e>0 else 1.70; p.k[fr&(np.hypot(ay-.96,z-k)<.17)]=(0,0,1) if e>0 else (1,0,1); p.k[f&(m<1.55)&(np.abs(z-k)<.13)]=np.array((0,0,1) if e>0 else (1,0,1))*.45
         p.weather(2.9,light=.04,dirt=1.0)
@@ -44,9 +47,9 @@ def hood(e):
 def cab():
     X0,X1=5.90,8.50; CC=O["cab"]; W_=O.get("win",CC)
     def paint(p):
-        z,f=p.z,p.flank; u=np.where(p.y>0,X1-p.x,p.x-X0); fr=~f; bands(p,z); up=z>2.90; p.put(up,CC); O.get("trap") and p.put((z<2.8)&f,SKY)
+        z,f=p.z,p.flank; u=np.where(p.y>0,X1-p.x,p.x-X0); fr=~f; bands(p,z); LIV in("modrokremova","cervenozluta","oranzovokremova") and p.put(z<2.9,O["body"]); up=z>2.90; p.put(up,CC); O.get("trap") and p.put((z<2.8)&f,SKY)
         for a,b in ((.14,.55),(1.38,1.88),(1.98,2.44)): q=f&(u>a)&(u<b)&(z>2.98)&(z<3.62); p.put(q,W_); p.glass(f&(u>a+.05)&(u<b-.05)&(z>3.03)&(z<3.57),False,(70,82,88))
-        d=f&(u>.66)&(u<1.28)&(z>1.56)&(z<3.64); p.seam(d&~((u>.70)&(u<1.24)&(z>1.6)&(z<3.6)),.5); p.glass(f&(u>.76)&(u<1.18)&(z>2.86)&(z<3.54),False,(64,76,82)); [p.put(f&(np.abs(u-c)<.03)&(z>1.5)&(z<2.9),(206,208,206)) for c in (.60,1.34)]; p.put(f&(u>1.50)&(u<2.2)&(z>2.36)&(z<2.54),(184,30,34) if not O.get("najbrt") else SKY)
+        d=f&(u>.66)&(u<1.28)&(z>1.56)&(z<3.64); p.seam(d&~((u>.70)&(u<1.24)&(z>1.6)&(z<3.6)),.5); p.glass(f&(u>.76)&(u<1.18)&(z>2.86)&(z<3.54),False,(64,76,82)); [p.put(f&(np.abs(u-c)<.03)&(z>1.5)&(z<2.9),(206,208,206)) for c in (.60,1.34)]; (None if O.get("najbrt") else (p.put(f&(u>1.46)&(u<2.24)&(z>2.34)&(z<2.55),(216,212,206)),p.put(f&(u>1.485)&(u<2.215)&(z>2.365)&(z<2.525),(178,32,38)),MK.fit(p,f,u,z,1.54,2.16,2.39,2.50,NO,WHITE,bold=.012)))
         for s in (-1,1): q=fr&rr(p.y*s,z,.07,1.16,3.0,3.62,.05); p.put(q,W_); i=fr&rr(p.y*s,z,.12,1.11,3.05,3.57,.04); p.glass(i,False,(70,82,88)); p.put(i&(z>3.36),(150,160,160),.3)
         cdlogo(p,f,u,z,1.62,2.56,.24,WHITE); p.weather(3.7,dirt=.7)
     S=polysec([(1.44,1.49),(1.46,1.7),(1.46,2.92),(1.30,3.72),(0,3.74)]); en=lambda z:.16*np.clip((z-2.92)/.8,0,1); hull(S,lambda z:(X1-en(z),.05,6,0),lambda z:(X0+en(z),.05,6,0),paint,None,dx=.03)
@@ -54,11 +57,15 @@ def cab():
 def make():
     O.clear(); O.update(LV[LIV]); fr=O["frame"]; R_=O["rail"]; box(.69,L-.69,-1.47,1.47,.98,1.50,fr,.6,.02); box(.9,L-.9,-1.475,1.475,1.44,1.49,tuple(min(255,int(c*1.3)) for c in fr),.6); [box(1.2+1.5*k,1.23+1.5*k,s*1.475-.01,s*1.475+.01,1.0,1.46,tuple(int(c*.7) for c in fr),.7) for k in range(9) for s in (-1,1)]
     hood(1); hood(-1); cab()
+    def side(p):                                                                # the frame's sides: lines and, on 113 001, the operator's name
+        z,f=p.z,p.flank; u=np.where(p.y>0,L-p.x,p.x); p.put(z>0,fr); [p.put(f&(np.abs(u-1.2-1.5*k)<.014),tuple(int(c*.7) for c in fr)) for k in range(9)]; p.put(z>1.455,tuple(min(255,int(c*1.3)) for c in fr))
+        if LIV=="oranzovokremova": p.put(f&((np.abs(z-1.40)<.012)|(np.abs(z-1.05)<.012)),(206,208,208)); cdlogo(p,f,u,z,4.55,1.07,.33,WHITE); MK.fit(p,f,u,z,5.25,6.75,1.16,1.34,"České dráhy",WHITE,bold=.02)
+    hull(polysec([(1.476,.99),(1.484,1.0),(1.484,1.485),(1.476,1.495)]),lambda z:(L-.69,.02,8,0),lambda z:(.69,.02,8,0),side,None,dx=.03,name="frame")
     for X in (L/2-3.15,L/2+3.15): lbogie(X,2.8,d=1.05,frame=(62,60,57),beam=(.48,.76),y=1.05)
     box(L/2-.9,L/2+.9,-1.15,1.15,.40,.98,(52,52,52),.8,.05); steps(L/2+.35,1.44,(.42,.66,.90),YEL,.45)
     for e in (1,-1):
         at=lambda a:(L-a if e>0 else a); bx=lambda a,b,*r,**k:box(min(at(a),at(b)),max(at(a),at(b)),*r,**k); front_end(at,bx,e,fr,width=1.40,depth=(.66,.90),z=(.62,1.50),reach=.64,tank=1.45,plough=O.get("plough",YEL)); steps(at(1.15),1.36,(.40,.66,.92,1.18),YEL,.45)
-        bx(.60,.64,-.36,.36,1.28,1.44,(184,30,34),.5)
+        numplate(at(.60),e,.38,1.27,.18,NO,(178,32,38))
         for s in (-1,1):                                                         # handrails of the platform
             rod((at(.74),s*1.30,1.5),(at(.74),s*1.30,2.28),.05,R_); rod((at(.74),s*1.30,2.28),(at(.74),s*.42,2.28),.05,R_); rod((at(.74),s*.42,2.28),(at(.74),s*.42,1.5),.05,R_); rod((at(.74),s*1.30,1.9),(at(.74),s*.42,1.9),.04,R_); rod((at(.74),s*1.30,2.28),(at(1.12),s*1.42,1.5),.05,R_); rod((at(1.85),s*1.44,1.5),(at(1.75),s*1.44,2.34),.05,R_)
     horn(8.3,.95,3.98,1); pantograph(7.55,-1,3.88,WIRE,col=(84,70,62),reach=1.45)

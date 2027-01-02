@@ -31,9 +31,10 @@ display:
   family_en: "Adéla"
   family_cs: "Adéla"
 
-# Sprites: a 3D model in the new style (January 2027). Measures off a square side photograph of
-# 799 030, 7.24 m. `<livery>@2x.png` is the same sheet at double size, shown when zoomed in.
-# Regenerate: `python tools/blendrender/sheet.py ceske-drahy/799`.
+# Sprites: a 3D model in the new style (January 2027). Solved on a photograph of 799 035, the other
+# side after 799 030; 7.24 m. Najbrt 2 is painted like the 704, no photograph found.
+# `<livery>@2x.png` is the same sheet at double size, shown when zoomed in. Regenerate: `python
+# tools/blendrender/sheet.py ceske-drahy/799`.
 
 vehicles:
   - id: "799"

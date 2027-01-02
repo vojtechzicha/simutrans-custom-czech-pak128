@@ -6,6 +6,7 @@
 import sys,os,numpy as np
 sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
 from loco import *
+import marks as MK
 L=16.54; NUM=FAM.split("/")[1]; O={}
 SEC=polysec([(1.49,1.64),(1.50,2.0),(1.50,3.50),(1.45,3.64),(1.28,3.90),(1.0,4.08),(.5,4.19),(0,4.22)])
 def end(z):
@@ -36,18 +37,20 @@ def paint(p):
     wf=(214,218,218); p.win(f,m,.74,1.07,2.94,3.52,.06,frame=.035,fcol=wf,lit=False); p.win(f,m,1.11,1.58,2.94,3.52,.06,frame=.035,fcol=wf,lit=False); p.win(f,m,1.76,2.23,2.90,3.52,.06,frame=.035,fcol=wf,lit=False); d=f&rr(m,z,1.69,2.30,1.66,3.58,.05); p.seam(d&~rr(m,z,1.72,2.27,1.69,3.55,.04),.5); [p.put(f&(np.abs(m-c)<.032)&(z>1.66)&(z<3.0),(206,210,210)) for c in (1.62,2.36)]
     lo=o["logo"]
     if lo: cdlogo(p,f,u,z,np.where(p.y>0,3.6,L-5.5),2.10,.46,lo)
-    if o.get("nb"): [p.word(f&(p.y*h>0),u,a,a+1.5,2.2,2.44,WHITE,size=.09) for h,a in ((1,4.6),(-1,L-4.5))]
-    q=f&rr(s,z,7.9,8.75,2.14,2.34,.02); p.put(q,(184,34,38)); p.word(q,s,7.96,8.69,2.17,2.31,WHITE,size=.055,much=.4); D_=np.hypot(m-1.98,z-2.36); p.put(f&(D_<.13),(196,52,50)); p.put(f&(D_<.07),(232,230,226))
+    if o.get("nb"): [MK.fit(p,f&(p.y*h>0),u,z,a,a+1.5,2.2,2.42,"České dráhy",WHITE,bold=.02) for h,a in ((1,4.6),(-1,L-4.5))]
+    q=f&rr(s,z,7.9,8.75,2.14,2.34,.02); p.put(q,(184,34,38)); [MK.fit(p,q&(p.y*h>0),u,z,a,a+.73,2.175,2.305,NO,WHITE) for h,a in ((1,7.96),(-1,L-8.69))]; D_=np.hypot(m-1.98,z-2.36); p.put(f&(D_<.13),(196,52,50)); p.put(f&(D_<.07),(232,230,226))
     for e,m_,g,yy in ends(p,L,1.5,.22):
         bx_=(z>2.86)&(z<3.90)&(m_<.80)&(p.nx*e>.05); p.put(bx_,o["win"]); k=np.where(ay<1.5,ay/1.5,1); t=3.70-.08*k**2; b=3.04; p.put(bx_&(z>b-.05)&(z<t+.04)&(ay<1.30),(28,30,32),.3)
         for s_ in (-1,1): i=bx_&(z>b)&(z<t-.02)&(yy*s_>.045)&(ay<1.25); p.glass(i,False,(62,74,82)); p.put(i&(z>3.44),(150,160,162),.3); p.put(i&(z<3.20),(44,50,56),.3); p.put(i&(np.abs(yy*s_-.28-(z-3.0)*.75)<.028)&(z<3.5),(12,12,14))
         n=g&(z<2.84); lo and cdlogo(p,n,yy,z,-.33,2.16,.38,lo)
         p.put(n&rr(yy,z,-.14,.14,1.84,1.98,.02),(40,42,44)) if "up" in o else None; p.put(n&(np.abs(z-2.78)<.018)&(ay<.9),(196,200,200))
     p.weather(3.6,dirt=.9)
+NO={("ceske-drahy/754","modrobilablesk"):"754 019-8",("ceske-drahy/754","zelenobilablesk"):"754 023-0",("ceske-drahy/754","zelenobila"):"754 031",("ceske-drahy/754","celocervena"):"754 066",("ceske-drahy/754","cervenobilablesk"):"754 012",("ceske-drahy/754","cernobilablesk"):"754 018",
+    ("ceske-drahy/754","cervenozluta"):"754 044",("ceske-drahy/754","modrokremova"):"754 013-1",("ceske-drahy/754","najbrt1"):"754 068",("ceske-drahy/754","najbrt2"):"754 075",("ceske-drahy/754","cervenobila"):"754 061",("ceske-drahy/750_7","najbrt1_2"):"750 707"}.get((FAM,LIV),"750" if "750" in FAM else "754")
 def frame(p):
-    z,f=p.z,p.flank; x=p.x; m=np.minimum(x,L-x); u=np.where(p.y>0,L-x,x); p.put(z>0,O["frame"]); p.word(f,u,L-1.55,L-.75,1.30,1.54,(222,224,222),size=.06,much=.45); p.word(f,u,7.6,9.4,1.34,1.46,(206,210,212),size=.05,much=.5); [p.put(f&(np.abs(x-c)<.10)&(z>1.32)&(z<1.48),(30,32,34)) for c in (3.0,5.6,11.2,13.6)]
+    z,f=p.z,p.flank; x=p.x; m=np.minimum(x,L-x); u=np.where(p.y>0,L-x,x); p.put(z>0,O["frame"]); [(MK.fit(p,f,u,z,a,a+.72,1.43,1.54,"EL.TOPENÍ",(222,224,222)),MK.fit(p,f,u,z,a+.12,a+.58,1.28,1.38,"3000V",(222,224,222))) for a in (L-1.50,)] if "750" not in FAM else None; MK.fit(p,f,u,z,7.6,9.5,1.34,1.45,"CZ-ČD 92 54 2 "+NO,(206,210,212)); [p.put(f&(np.abs(x-c)<.10)&(z>1.32)&(z<1.48),(30,32,34)) for c in (3.0,5.6,11.2,13.6)]
     for e,m_,g,yy in ends(p,L,1.0,.25):
-        ay=p.ay; q=g&rr(yy,z,-.50,.50,1.27,1.53,.02); p.put(q,(192,34,38)); p.word(q,yy,-.44,.44,1.30,1.50,WHITE,size=.06,much=.42)
+        ay=p.ay; q=g&rr(yy,z,-.50,.50,1.27,1.53,.02); p.put(q,(192,34,38)); MK.fit(p,q,yy,z,-.43,.43,1.31,1.49,NO,WHITE,bold=.02)
         for a,c in ((.70,(226,226,214)),(.98,(150,40,36) if e<0 or NUM!="750_7" else (222,224,220))): D_=np.hypot(ay-a,z-1.40); p.put(g&(D_<.135),(176,180,180),.3); p.put(g&(D_<.10),c,.1)
         light(p,e,g,np.hypot(ay-.70,z-1.40),.10,off=(206,206,196),key=False); a=.70 if e>0 else .98; p.k[g&(np.hypot(ay-a,z-1.40)<.17)]=(0,0,1) if e>0 else (1,0,1); corner(p,e,1.40,y0=1.2,y1=1.5,L=L)
 def skirt(p):

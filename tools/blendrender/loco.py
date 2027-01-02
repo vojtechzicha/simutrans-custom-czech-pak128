@@ -51,6 +51,18 @@ def show(make,L,side=None,cam=None,rows=None):
 _F="f087E090102 A7E1111117E B7F49494936 C3E41414122 D7F4141221C E7F49494941 F7F09090901 G3E4149497A H7F0808087F I00417F4100 J2040413F01 K7F08142241 L7F40404040 M7F020C027F N7F0408107F O3E4141413E P7F09090906 Q3E4151215E R7F09192946 S4649494931 T01017F0101 U3F4040403F V1F2040201F W3F4038403F X6314081463 Y0708700807 Z6151494543 03E5149453E 100427F4000 24261514946 32141454B31 41814127F10 52745454539 63C4A494930 70171090503 83649494936 9064949291E a2054545478 b7F48444438 c3844444420 d384444487F e3854545418 g0C5252523E h7F08040478 i00447D4000 j2040443D00 k7F10284400 l00417F4000 m7C04180478 n7C08040478 o3844444438 p7C14141408 r7C08040408 s4854545420 t043F444020 u3C4040207C v1C2040201C w3C4030403C x4428102844 y0C5050503C z4464544C44 |007F7F0000 -0808080808 !00005F0000".split()
 FONT={a[0]:np.array([[int(a[1+2*i:3+2*i],16)>>r&1 for i in range(5)] for r in range(7)],bool) for a in _F}
 FONT["."]=np.array([[0]]*6+[[1]],bool)
+def walls(name,P,z0,z1,fn):
+    """upright walls over the corners P = [(x, y), ...] of a plan; `fn` paints one after the other: p.w = its number, p.u = metres from its left end as it is seen
+    from outside, p.l = its length"""
+    n=len(P); cc=sum(P[k][0]*P[(k+1)%n][1]-P[(k+1)%n][0]*P[k][1] for k in range(n))>0
+    for k in range(n):
+        A,B=(P[k],P[(k+1)%n]) if cc else (P[(k+1)%n],P[k]); l=float(np.hypot(B[0]-A[0],B[1]-A[1])); t=np.linspace(0,1,int(l/.02)+2); z=np.linspace(z0,z1,int((z1-z0)/.02)+2); T,Z=np.meshgrid(t,z); X=A[0]+(B[0]-A[0])*T; Y=A[1]+(B[1]-A[1])*T; o=np.ones_like(T)
+        p=Paint(X,Y,Z,o*(B[1]-A[1])/l,o*(A[0]-B[0])/l); p.w,p.u,p.l=k,T*l,l; fn(p); nr,nc=X.shape; i=np.arange(nr*nc).reshape(nr,nc); Q=np.stack([i[:-1,:-1],i[:-1,1:],i[1:,1:],i[1:,:-1]],-1).reshape(-1,4); mesh(f"{name}{k}",np.c_[X.ravel(),Y.ravel(),Z.ravel()],Q,(p.k if MASK else p.c).reshape(-1,3),p.r.ravel())
+def numplate(x,e,w,z0,h,txt,col,rim=(214,216,210),y=0):
+    """a number plate across an end, its face at x, looking towards e"""
+    import marks
+    def f(p): z,u=p.z,p.u; p.put(p.ay<9,rim); q=(np.abs(u-p.l/2)<p.l/2-.02)&(z>z0+.02)&(z<z0+h-.02); p.put(q,col,.4); p.l>.3 and marks.text(p,q,u,z,.06,z0+h*.22,h*.58,txt,WHITE,width=p.l-.12,bold=.012)
+    walls(f"np{x:.1f}{y}",[(x,y-w),(x,y+w),(x-e*.04,y+w),(x-e*.04,y-w)],z0,z0+h,f)
 def letters(p,q,u,z,u0,z0,h,text,col,wide=.62,slant=0,gap=1):
     """text in capitals h high on the points q, its left end at u0 (u = metres from the left as the side is seen), wide = width of a letter / height"""
     M=np.concatenate([np.c_[FONT.get(c,np.zeros((7,5),bool)),np.zeros((7,gap),bool)] for c in text],1); w=h*wide/5; i=np.floor((u-u0-slant*(z-z0))/w).astype(int); j=np.floor((z0+h-z)/(h/7)).astype(int); ok=q&(i>=0)&(i<M.shape[1])&(j>=0)&(j<7); o=np.zeros(ok.shape,bool); o[ok]=M[j[ok],i[ok]]; p.put(o,col); return u0+M.shape[1]*w

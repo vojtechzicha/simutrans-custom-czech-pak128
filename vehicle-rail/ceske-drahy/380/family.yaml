@@ -29,8 +29,8 @@ display:
   family_en: "Škoda 109E"
   family_cs: "Škoda 109E"
 
-# Sprites: a 3D model in the new style (January 2027). Outline, doors, ribs and roof off
-# vagonWEB's side drawing, length 18.0 m. `<livery>@2x.png` is the same sheet at double size,
+# Sprites: a 3D model in the new style (January 2027). Side and roof solved on a photograph of 380
+# 012, faces after 380 013 and 016; 18.0 m. `<livery>@2x.png` is the same sheet at double size,
 # shown when zoomed in. Regenerate: `python tools/blendrender/sheet.py ceske-drahy/380`.
 
 vehicles:

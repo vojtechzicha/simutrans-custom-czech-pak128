@@ -35,9 +35,10 @@ display:
   family_en: '"Velká krava"'
   family_cs: '"Velká krava"'
 
-# Sprites: a 3D model in the new style (January 2027). Measures off vagonWEB's side drawing, 14.24
-# m. `<livery>@2x.png` is the same sheet at double size, shown when zoomed in. Regenerate: `python
-# tools/blendrender/sheet.py ceske-drahy/714`.
+# Sprites: a 3D model in the new style (January 2027). Solved on photographs of 714 205 and 214
+# (both sides), paints after 714 017, 202, 217 and 222; 14.24 m. `<livery>@2x.png` is the same sheet
+# at double size, shown when zoomed in. Regenerate: `python tools/blendrender/sheet.py ceske-
+# drahy/714`.
 
 vehicles:
   - id: "714"

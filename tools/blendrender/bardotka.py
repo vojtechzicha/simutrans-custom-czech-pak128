@@ -5,6 +5,7 @@
 import sys,os,numpy as np
 sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
 from loco import *
+import marks as MK
 L=16.5; O={}
 SEC=polysec([(1.47,1.69),(1.50,2.1),(1.50,3.50),(1.46,3.62),(1.30,3.82),(1.0,3.98),(.5,4.07),(0,4.10)])
 PZ=[1.69,2.50,2.62,2.80,2.84,3.58,3.60,3.80,3.94,4.04,4.10]; PM=[.44,.18,.24,.52,.58,.72,.46,.42,.62,1.15,2.4]
@@ -23,16 +24,17 @@ def paint(p):
     q=f&(s>11.93)&(s<13.70)&(z>2.06)&(z<3.34); p.seam(q&((s<11.97)|(s>13.66)|(z<2.10)|(z>3.30)),.5); p.c[q&(np.mod(z,.14)<.07)]*=.35
     q=(s>5.0)&(s<12.0)&(z>3.66)&(z<3.84); p.put(q,tuple(int(c*.72) for c in o["roof"])); p.put(q&(np.mod(z-3.66,.09)<.045)&(np.mod(s,1.0)<.90),(24,25,26))
     wf=(206,210,210); p.win(f,m,1.13,1.76,2.96,3.54,.07,frame=.035,fcol=(44,46,48),lit=False); p.win(f,m,1.92,2.44,2.96,3.54,.08,frame=.04,fcol=wf,lit=False); d=f&rr(m,z,1.84,2.54,1.72,3.58,.05); p.seam(d&~rr(m,z,1.87,2.51,1.75,3.55,.04),.5); [p.put(f&(np.abs(m-c)<.032)&(z>1.72)&(z<3.05),wf if "low" not in o else (52,128,196)) for c in (1.80,2.60)]
-    q=f&rr(s,z,7.9,8.7,2.16,2.36,.02); p.put(q,(184,34,38)); p.word(q,s,7.96,8.64,2.19,2.33,WHITE,size=.055,much=.4); q=f&rr(s,z,5.0,5.5,2.30,2.58,.03); p.put(q,(34,36,38)); p.word(q,s,5.05,5.45,2.36,2.52,WHITE,size=.06,much=.5); D_=np.hypot(s-3.2,z-2.9); p.put(f&(D_<.13),(206,60,54)); p.put(f&(D_<.08),(232,230,226))
+    q=f&rr(s,z,7.9,8.7,2.16,2.36,.02); p.put(q,(184,34,38)); [MK.fit(p,q&(p.y*h>0),u,z,a,a+.68,2.195,2.325,NO,WHITE) for h,a in ((1,L-8.64),(-1,7.96))]; q=f&rr(s,z,5.0,5.5,2.30,2.58,.03); p.put(q,(34,36,38)); [MK.fit(p,q&(p.y*h>0),u,z,a,a+.40,2.36,2.52,"KŽC",WHITE,bold=.01) for h,a in ((1,L-5.45),(-1,5.05))]; D_=np.hypot(s-3.2,z-2.9); p.put(f&(D_<.13),(206,60,54)); p.put(f&(D_<.08),(232,230,226))
     for e,m_,g,yy in ends(p,L,1.6,.22):
         h=(p.nx*e>.05)&(m_<1.35); w=h&(z>2.84)&(z<3.59)&(ay<1.34); p.put(w,o["low"] if 0 else o["body"]); i=w&(z>2.88)&(z<3.56)&(ay<1.28); p.put(i,(30,32,34),.3)
         for s_ in (-1,1): j=i&(yy*s_>.05)&(ay<1.23)&(z>2.92)&(z<3.52); p.glass(j,False,(62,74,82)); p.put(j&(z>3.32),(150,160,162),.3); p.put(j&(z<3.04),(44,50,56),.3); p.put(j&(np.abs(yy*s_-.30-(z-2.92)*.7)<.026)&(z<3.38),(12,12,14))
         c=o["mark"]; n=h&(z<2.6); R=np.hypot(yy,z-2.22); p.put(n&(R<.11),c); p.put(n&(np.abs(z-2.24-.12*np.abs(yy)/.4)<.035+.05*np.clip(1-ay/.5,0,1))&(ay<.48),c); p.put(n&(ay<.06)&(z>1.98)&(z<2.5),c)
     p.weather(3.6,dirt=.9)
+NO={"modrobila":"T478.2065","cervenosediva":"T478.1215","vinovosediva":"T478.1006","cervenozluta":"T478.1033"}.get(LIV,"T478")
 def frame(p):
-    z,f=p.z,p.flank; x=p.x; u=np.where(p.y>0,L-x,x); p.put(z>0,O["frame"]); lc=(196,200,200) if sum(O["frame"])<330 else (70,74,76); p.word(f,u,7.2,9.2,1.42,1.54,lc,size=.05,much=.5); [p.put(f&(np.abs(x-c)<.14)&(z>1.42)&(z<1.58),(28,30,32)) for c in (2.2,L-2.2)]
+    z,f=p.z,p.flank; x=p.x; u=np.where(p.y>0,L-x,x); p.put(z>0,O["frame"]); lc=(196,200,200) if sum(O["frame"])<330 else (70,74,76); MK.fit(p,f,u,z,7.2,9.2,1.42,1.53,"CZ-KŽC 92 54 2 7"+FAM[-2:],lc); [p.put(f&(np.abs(x-c)<.14)&(z>1.42)&(z<1.58),(28,30,32)) for c in (2.2,L-2.2)]
     for e,m_,g,yy in ends(p,L,1.1,.25):
-        ay=p.ay; q=g&rr(yy,z,-.40,.40,1.38,1.60,.02); p.put(q,(192,34,38)); p.word(q,yy,-.35,.35,1.41,1.57,WHITE,size=.055,much=.42); D_=np.hypot(ay-.74,z-1.49); p.put(g&(D_<.14),(170,174,174),.3); p.put(g&(D_<.11),(224,224,212),.1); light(p,e,g,D_,.11,off=(150,42,38) if e<0 else (206,206,196),key=True); p.k[g&(D_<.18)]=(0,0,1) if e>0 else (1,0,1); corner(p,e,1.49,y0=1.2,y1=1.5,L=L)
+        ay=p.ay; q=g&rr(yy,z,-.40,.40,1.38,1.60,.02); p.put(q,(192,34,38)); MK.fit(p,q,yy,z,-.35,.35,1.415,1.565,NO,WHITE,bold=.015); D_=np.hypot(ay-.74,z-1.49); p.put(g&(D_<.14),(170,174,174),.3); p.put(g&(D_<.11),(224,224,212),.1); light(p,e,g,D_,.11,off=(150,42,38) if e<0 else (206,206,196),key=True); p.k[g&(D_<.18)]=(0,0,1) if e>0 else (1,0,1); corner(p,e,1.49,y0=1.2,y1=1.5,L=L)
 def loco():
     O.clear(); O.update(LV[LIV]); rf=O["roof"]; dr=tuple(int(c*.72) for c in rf); un=O["under"]
     hull(SEC,lambda z:(L-end(z)[0],*end(z)[1:]),lambda z:end(z),paint,None,dx=.03)

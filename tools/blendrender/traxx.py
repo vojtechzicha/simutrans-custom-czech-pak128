@@ -5,6 +5,7 @@
 import sys,os,numpy as np
 sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
 from loco import *
+import marks as MK
 L=18.9; OP,NUM=FAM.split("/"); T3=NUM=="388_2"; O={}
 SEC=polysec([(1.45,1.38),(1.475,1.6),(1.49,2.2),(1.48,3.30),(1.435,3.46),(1.14,3.79),(1.0,3.84),(0,3.87)])
 PZ=[1.38,1.75,2.24,2.77,3.31,3.68,3.80,3.87]; PM=[.37,.41,.50,.69,.98,1.20,1.36,1.9] if not T3 else [.37,.44,.56,.78,1.08,1.30,1.46,2.0]; D0=(.24,4.2,.07) if not T3 else (.36,3.3,.14)
@@ -33,7 +34,7 @@ def paint(p):
         if LIV=="lineas" and e<0: p.put(fr&(np.abs(yy-.1+(z-2.0)*1.1)<.20),(222,228,234))
         lo=2.18 if not T3 else 2.28+.34*(ay/1.15)**2; mk=fr&(z>lo)&(z<3.90)&(ay<(1.25 if not T3 else 1.20)); p.put(mk,(24,26,29),.25)
         hw=1.14 if not T3 else 1.10; i=mk&(ay<hw)&(ay>.05)&(z>2.60+(0 if not T3 else .12))&(z<3.44); p.glass(i,False,(62,74,82)); p.put(i&(z>3.14),(154,162,162),.3); p.put(i&(z<2.84),(44,50,56),.3); [p.put(mk&(np.abs(yy-s*.12-(z-2.6)*s*.35)<.026)&(z<3.2)&(z>2.5),(12,12,14)) for s in (-1,1)]
-        zc=2.44; p.put(fr&(np.hypot(ay,z-zc)<.10),(226,228,220),.1); T3 and p.word(fr,yy,-.24,.24,3.58,3.70,(206,210,212),size=.05,much=.4)
+        zc=2.44; p.put(fr&(np.hypot(ay,z-zc)<.10),(226,228,220),.1); T3 and MK.fit(p,fr,yy,z,-.30,.30,3.57,3.70,"1388 219" if LIV=="zlutapool" else "388",(206,210,212)) if LIV=="zlutapool" else MK.fit(p,fr,yy,z,-.12,.12,3.57,3.70,"388",(206,210,212))
         if not T3:
             le=fr&(ay>.56)&(ay<1.12)&(z>1.46)&(z<1.78); p.put(le,(32,35,38),.18); p.put(le&(np.hypot(ay-.72,z-1.62)<.115),(176,182,182),.1); p.put(le&(np.hypot(ay-.97,z-1.62)<.10),(160,166,168),.1); light(p,e,fr,np.hypot(ay-.72,z-1.62),.11); corner(p,e,1.62,L=L)
         else:

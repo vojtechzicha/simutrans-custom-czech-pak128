@@ -4,7 +4,7 @@ A car has its cab at +x and is L long. `both(p, x, L)` gives each side as (q, u,
 left = True for the left side of the car (its cab at the left). at(L, a, b, left) turns a span given from the joint (x) into the u of that side."""
 import numpy as np
 from loco import letters,cdlogo,FONT
-ACC={"Č":"Cv","č":"cv","ě":"ev","š":"sv","ř":"rv","ž":"zv","ň":"nv","Š":"Sv","Ž":"Zv","Ř":"Rv","á":"a/","é":"e/","í":"i/","ý":"y/","ú":"u/","ó":"o/","ů":"uo","Á":"A/","É":"E/","Í":"I/","Ě":"Ev","Ú":"U/","Ň":"Nv","Ů":"Uo","Ó":"O/","Ý":"Y/","ő":"o/","ś":"s/","Ś":"S/","Ł":"L","ł":"l","ć":"c/","ń":"n/","ą":"a,","ö":"o:","ü":"u:","ä":"a:","Ö":"O:"}
+ACC={"Č":"Cv","č":"cv","ě":"ev","š":"sv","ř":"rv","ž":"zv","ň":"nv","Š":"Sv","Ž":"Zv","Ř":"Rv","á":"a/","é":"e/","í":"i/","ý":"y/","ú":"u/","ó":"o/","ů":"uo","Á":"A/","É":"E/","Í":"I/","Ě":"Ev","Ú":"U/","Ň":"Nv","Ů":"Uo","Ó":"O/","Ý":"Y/","ő":"o/","ś":"s/","Ś":"S/","Ł":"L-","ł":"l-","Ż":"Z.","ż":"z.","Ń":"N/","Ć":"C/","Ę":"E,","ę":"e,","Ą":"A,","ć":"c/","ń":"n/","ą":"a,","ö":"o:","ü":"u:","ä":"a:","Ö":"O:"}
 def text(p,q,u,z,u0,z0,h,s,col,width=None,wide=.5,slant=0,bold=0):
     """a word from u0 on, capitals h high, `width` metres long if given, with its accents; bold = metres it is thickened by"""
     n=len(s); wide=width/(n*1.2-.2)/h if width else wide; cell=h*wide*1.2; base="".join(ACC.get(c,c)[0] for c in s)
@@ -13,9 +13,21 @@ def text(p,q,u,z,u0,z0,h,s,col,width=None,wide=.5,slant=0,bold=0):
         for k,c in enumerate(s):
             if c in ACC:
                 m=ACC[c][1]; x=u-d-slant*(z-z0)-u0-k*cell-cell*.42; y=(z-z0)/h-(1.10 if c.isupper() else .88); w=cell*.30
-                g={"v":(np.abs(y-.02-np.abs(x)/w*.10)<.065)&(np.abs(x)<w),"/":(np.abs(x-y*w*2.2)<w*.5)&(np.abs(y)<.12),"o":(np.abs(x)<w*.6)&(np.abs(y)<.09),":":(np.abs(np.abs(x)-w*.7)<w*.35)&(np.abs(y)<.06),",":(np.abs(x-w)<w*.4)&(np.abs((z-z0)/h+.08)<.07)}[m]
+                g={"v":(np.abs(y-.02-np.abs(x)/w*.10)<.065)&(np.abs(x)<w),"/":(np.abs(x-y*w*2.2)<w*.5)&(np.abs(y)<.12),"o":(np.abs(x)<w*.6)&(np.abs(y)<.09),":":(np.abs(np.abs(x)-w*.7)<w*.35)&(np.abs(y)<.06),",":(np.abs(x-w)<w*.4)&(np.abs((z-z0)/h+.08)<.07),".":(np.abs(x)<w*.35)&(np.abs(y)<.07),"-":(np.abs((z-z0)/h-.5-(x+w*.9)/w*.10)<.055)&(np.abs(x+w*.9)<w)}[m]
                 p.put(q&g,col)
     return u0+n*cell
+def fit(p,q,u,z,a,b,z0,z1,s,col,slant=0,bold=0):
+    """a word set into the box a .. b, z0 .. z1"""
+    text(p,q,u,z,a,z0,z1-z0,s,col,width=b-a,slant=slant,bold=bold)
+def upright(p,q,u,z,uc,z0,z1,w,s,col):
+    """a word that runs up the side, its middle at uc, w = height of its letters"""
+    text(p,q,z,-(u-uc),z0,-w/2,w,s,col,width=z1-z0)
+def iccc(p,q,u,z,u0,z0,h,orange=(224,84,36),line=(70,80,100),name=None):
+    """PKP Intercity's logo: an orange iC, two C's in outline behind it, the name below"""
+    k=letters
+    for d in (1.30,1.78): k(p,q,u,z,u0+d*h,z0,h,"C",line,.62,.20)
+    for d in (0,.06*h): k(p,q,u-d,z,u0,z0,h,"iC",orange,.62,.20)
+    name and text(p,q,u,z,u0+.55*h,z0-.36*h,.21*h,"PKP INTERCITY",name,width=2.1*h,slant=.15)
 def both(p,x,L):
     for s in (1,-1): q=p.side(s); yield q,(np.where(p.sg>0,L-x,x)),s>0
 def at(L,a,b,left): return (L-b,L-a) if left else (a,b)

@@ -29,9 +29,10 @@ display:
   family_en: "ČKD T 238.0"
   family_cs: "ČKD T 238.0"
 
-# Sprites: a 3D model in the new style (January 2027). Measures off a square side photograph of
-# 704 011, 7.50 m. `<livery>@2x.png` is the same sheet at double size, shown when zoomed in.
-# Regenerate: `python tools/blendrender/sheet.py ceske-drahy/704`.
+# Sprites: a 3D model in the new style (January 2027). Solved on a square side photograph of a red-
+# cream one in Tábor, ends after 704 006 and 014; 7.50 m. `<livery>@2x.png` is the same sheet at
+# double size, shown when zoomed in. Regenerate: `python tools/blendrender/sheet.py ceske-
+# drahy/704`.
 
 vehicles:
   - id: "704"

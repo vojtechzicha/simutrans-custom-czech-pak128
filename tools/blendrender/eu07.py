@@ -3,6 +3,7 @@
 import sys,os,numpy as np
 sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
 from loco import *
+import marks as MK
 L=15.915; S_=(190,193,195); B_=(36,54,160); OR=(228,92,40); DK=(66,66,66)
 SEC=polysec([(1.45,1.20),(1.475,1.5),(1.48,3.30),(1.43,3.42),(1.22,3.62),(.8,3.79),(0,3.87)])
 PZ=[1.20,1.52,2.45,2.60,3.30,3.42,3.62,3.79,3.87]; PM=[.50,.50,.46,.50,.64,.60,.84,1.25,2.1]; D0=(.30,3.0,.15)
@@ -10,7 +11,7 @@ def nose(z): return float(np.interp(z,PZ,PM))
 def paint(p):
     x,z,f=p.x,p.z,p.flank; m=np.minimum(x,L-x); s=L-x; u=np.where(p.y>0,L-x,x); p.put(z>0,S_); p.put(f&(z>3.24),B_)
     c=L*.5-1.6; d=np.where(u<c,c-u-.4,u-c-3.3); q=f&(z>1.56)&(z<2.30); k=np.clip(d/2.2,0,1); p.put(q&(d>0)&(((np.mod(u,.20)-.10)**2+(np.mod(z,.20)-.10)**2<(.02+.15*k)**2)|(k>.95)),B_); p.put(q&(m<2.5),B_); p.put(f&(z>1.44)&(z<1.56),(226,222,204)); p.put(f&(z<1.44),(150,150,146))
-    e=letters(p,f,u,z,c-.2,1.62,.66,"iC",OR,.62,.12); E_=np.hypot((u-e-.30-.12*(z-1.95))/.30,(z-1.95)/.33); p.put(f&(E_<1)&(E_>.62)&~((u>e+.38)&(np.abs(z-1.95)<.12)),B_); p.word(f,u,c+1.4,c+3.1,1.66,1.88,(44,56,120),size=.08)
+    e=letters(p,f,u,z,c-.2,1.62,.66,"iC",OR,.62,.12); E_=np.hypot((u-e-.30-.12*(z-1.95))/.30,(z-1.95)/.33); p.put(f&(E_<1)&(E_>.62)&~((u>e+.38)&(np.abs(z-1.95)<.12)),B_); MK.fit(p,f,u,z,c+1.4,c+3.1,1.67,1.87,"PKP INTERCITY",(44,56,120),slant=.15,bold=.02)
     for zz in (1.86,2.16,2.46): p.seam(f&(np.abs(z-zz)<.015),.8)
     for a,b,lv in ((2.80,3.24,0),(3.74,5.12,1),(5.66,6.08,0),(6.78,8.10,1),(8.50,9.84,1),(10.50,10.92,0),(11.30,12.76,1)):
         if lv: q=f&(s>a)&(s<b)&(z>2.50)&(z<3.16); p.put(q,(52,52,52),.7); p.put(q&(np.mod(z,.115)<.045),(128,130,128))
@@ -22,7 +23,7 @@ def paint(p):
         for a,b in ((.07-.34,.27),): w=g&rr(yy,z,-.27,.27,2.64,3.26,.05); p.put(w,(40,44,70),.3); i=g&rr(yy,z,-.23,.23,2.68,3.22,.04); p.glass(i,False,(64,76,84)); p.put(i&(z>3.0),(150,160,160),.3)
         for s_ in (-1,1): w=h&rr(yy*s_,z,.36,1.27,2.64,3.24,.06); p.put(w,(40,44,70),.3); i=h&rr(yy*s_,z,.40,1.23,2.68,3.20,.05); p.glass(i,False,(64,76,84)); p.put(i&(z>2.98),(150,160,160),.3); p.put(i&(z<2.82),(44,50,56),.3); p.put(i&(np.abs(yy*s_-.62+(z-2.7)*.35)<.026),(12,12,14))
         for a,r_ in ((1.0,.25),): D=np.hypot(ay-a,z-1.78); q=h&(D<r_); p.put(q,(46,48,54),.4); p.put(h&(D<r_-.045),(206,206,196),.15); p.put(h&(np.hypot(ay-a+.09,z-1.78)<.085),(160,38,34),.1); p.put(h&(np.hypot(ay-a-.08,z-1.78)<.10),(226,228,218),.1)
-        a=1.08 if e_>0 else .91; light(p,e_,h,np.hypot(ay-a,z-1.78),.10,off=(206,208,200),key=False); p.k[h&(np.hypot(ay-a,z-1.78)<.17)]=(0,0,1) if e_>0 else (1,0,1); corner(p,e_,1.78,y0=1.25,y1=1.46,L=L); p.word(g,yy,-.32,.32,1.72,1.88,(222,224,222),size=.055,much=.42); letters(p,h,yy,z,.56,2.235,.15,"iC",OR,.62,.12)
+        a=1.08 if e_>0 else .91; light(p,e_,h,np.hypot(ay-a,z-1.78),.10,off=(206,208,200),key=False); p.k[h&(np.hypot(ay-a,z-1.78)<.17)]=(0,0,1) if e_>0 else (1,0,1); corner(p,e_,1.78,y0=1.25,y1=1.46,L=L); MK.fit(p,g,yy,z,-.36,.36,1.72,1.88,"EU07-331",(222,224,222),bold=.012); letters(p,h,yy,z,.56,2.235,.15,"iC",OR,.62,.12)
     p.weather(3.3,dirt=1.0)
 def loco():
     hull(SEC,lambda z:(L-nose(z)+.02,*D0),lambda z:(nose(z)-.02,*D0),paint,None,dx=.03); P_=(112,46,46)
