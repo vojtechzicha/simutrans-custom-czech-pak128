@@ -285,7 +285,7 @@ def paint(p,S,O):
         if S.get("word") and O["logo"]: wx=S.get("wordx",(9.6,12.0)) if side_a else S.get("wordxb",S.get("wordx",(9.6,12.0))); wx and p.word(q,u,*wx,1.28,1.60,O["logo"],size=.095,much=.40)
         if O.get("obb"): p.put(q&rr(u,z,11.7,12.7,1.42,1.78,.06),O["obb"])
         if O.get("rj"):
-            regiojet_word(p,q,u,z,18.9 if S.get("marks") else 19.4,1.32,.34,wide=.50); w={"business":(3.4,6.0),"relax":(3.4,5.0),"lowcost":(3.4,5.6),"kids":(3.4,4.8),"night":(3.4,5.4),"bistro":(3.4,5.2)}.get(S.get("word")); w and p.word(q,u,w[0],w[0]+(w[1]-w[0])*.8,1.16,1.34,(168,128,48),size=.07)
+            regiojet_word(p,q,u,z,18.9 if S.get("marks") else 19.4,1.32,.34,wide=.50); w={"business":(3.4,6.0),"relax":(3.4,5.0),"lowcost":(3.4,5.6),"kids":(3.4,4.8),"night":(3.4,5.4),"bistro":(3.4,5.2)}.get(S.get("word")); w and p.word(q,u,2.65,2.65+(w[1]-w[0])*.55,1.14,1.32,(72,62,38),size=.07,much=.6)
             for a,b in S.get("num",()): klass(p,q,u,(a+b)/2,1 if S.get("numcol")=="1" else 2,(196,202,204),(40,44,48),z1=2.98)
             for M in S.get("marks",()): p.put(q&rr(u,z,M[0],M[1],M[2],M[3],.03),t_(M[4]))
             S.get("bike") and [sign(p,q,u,z,c-.26,c+.26,"bike",1.50,(66,70,74)) for c in [(d[0]+d[1])/2 for d in dr][:1 if side_a else None][-1:]]

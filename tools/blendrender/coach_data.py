@@ -2149,3 +2149,7 @@ for _i, _T in COACH["kzc/y_vozy"].items():
     if _i == 3: _T["win"] = [_lav[0]] + [(round(2.99 + 2.17 * i, 2), round(4.32 + 2.17 * i, 2), "d") for i in range(9)] + [_lav[1]]
     MORE["kzc/y_vozy", _i] = dict(smooth=True, apron=False, texts=(), num=[2.80, 21.70], numb=[2.80, 21.70], numz=(2.56, 2.90), csd=12.32 if _i in (0, 3) else 11.23, top=[("bump", 1.78, 2.53, .16, .62), ("bump", 21.05, 21.85, .16, .62)])
 MORE["kzc/y_vozy", 1].update(num=[21.70], numb=[2.80]); MORE["kzc/y_vozy", 2].update(num=[21.70], numb=[2.80])
+# the sleeper: the corridor side solved on "ÖBB WLABmz 72-90 004", "Nightjet WLABmz 72-90 036-7" and, from its other end, "Schlafwagen D-ÖBB 61 80 72-90 040-9"; the compartment side checked on "OEBB WLABmz173-1 61 80 72-90 035-9"
+COACH["obb/nightjet"][1].update(win=[(2.40, 3.30, "t"), (4.08, 4.97, "t"), (5.35, 6.25, "t"), (6.95, 7.87, "t"), (8.25, 9.17, "t"), (10.42, 11.70, "t"), (12.10, 13.00, "t"), (14.28, 15.56, "t"), (15.98, 16.90, "t"), (18.20, 19.48, "t"), (19.90, 20.80, "t"), (21.65, 22.53, "t"), (23.23, 24.12, "d")],
+    winb=[(a, b, "t") for a, b, k in COACH["obb/nightjet"][1]["winb"]], doors=[(24.92, 25.96, "single", "plug")], win_z=(2.04, 3.06), roof_end_m=0.9)
+MORE["obb/nightjet", 1] = dict(smooth=True, apron=False, num=[], numb=[], wfr=(198, 203, 206), texts=[("schlafwagen", 4.1, 5.8), ("obb", 7.9, 8.9), ("nightjet", 14.2, 17.9), ("sleeping car", 20.8, 22.4)], textsb=[("schlafwagen", 3.0, 4.6), ("obb", 8.26, 9.15), ("beige", 12.8, 13.5), ("nightjet", 14.3, 18.0), ("sleeping car", 21.7, 23.2)])

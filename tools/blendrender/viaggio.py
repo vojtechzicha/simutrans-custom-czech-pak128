@@ -20,17 +20,17 @@ ECO=dict(doors=[(1.05,2.15)],bands=[(4.3,23.3,9)],disp=(3.3,3.75),logo=(23.5,),w
 CARS=dict(eco=ECO,
     end=dict(doors=[(1.05,2.15)],bands=[(4.3,18.2,7)],ones=[(19.9,21.4)],disp=(3.3,3.75),logo=(21.9,),words=[(4.6,2.2)],cdl=8.6,loco=True,bike=18.9),
     # ComfortJet: one window band, the name on the white of every car
-    c883=dict(doors=[(24.6,25.7)],bands=[(3.0,21.5,9)],cdl=19.2,cj=4.9,loco=True,bike=23.1),
-    c885=dict(doors=[(.7,1.8)],bands=[(3.2,23.4,10)],cdl=5.0,cj=19.4),
-    c881=dict(doors=[(.7,1.8)],bands=[(2.85,23.6,13)],cdl=5.0,cj=19.4,yellow=(1.9,25.9)),
+    c883=dict(doors=[(24.6,25.7)],bands=[(3.0,21.5,9)],cdl=19.2,cj=4.9,loco=True,bike=23.1,scr=True),
+    c885=dict(doors=[(.7,1.8)],bands=[(3.2,23.4,10)],cdl=5.0,cj=19.4,scr=True),
+    c881=dict(doors=[(.7,1.8)],bands=[(2.85,23.6,13)],cdl=5.0,cj=19.4,yellow=(1.9,25.9),scr=True),
     c884=dict(doors=[(5.4,6.5)],bands=[(7.6,24.0,8)],ones=[(1.3,2.6)],disp=(4.0,4.65),cdl=18.0,cj=2.2,wheel=8.55),
     c882=dict(doors=[(6.2,7.3)],bands=[(8.3,12.2,2),(13.0,24.2,5)],disp=(4.6,5.2),words=[(16.9,3.4)],cdl=2.0,cj=21.2),
     c880=dict(doors=[(6.37,7.45),(25.0,26.05)],bands=[(8.1,22.3,9)],disp=(4.8,5.45),cdl=19.9,cj=9.1,yellow=(7.6,24.9),cab=True),
     # InterJet: separate windows, one door a side, at the end towards the first class
-    i894=dict(doors=[(.7,1.85)],ones=[(2.68+2*i,4.18+2*i) for i in range(11)],disp=(24.65,24.95),cdl=5.6,yellow=(2.0,25.9),loco0=True),
-    i897=dict(doors=[(6.4,7.5)],ones=[(8.5,9.9)]+[(11.25+1.85*i,12.65+1.85*i) for i in range(7)],disp=(4.8,5.3),cdl=9.0),
-    i895=dict(doors=[(.7,1.85)],ones=[(4.0+1.95*i,5.5+1.95*i) for i in range(10)],disp=(2.6,3.0),cdl=6.0),
-    i896=dict(doors=[(.7,1.85)],ones=[(4.0+2*i,5.5+2*i) for i in range(9)],disp=(2.6,3.0),cdl=6.0,loco=True),
+    i894=dict(doors=[(.7,1.85)],ones=[(2.68+2*i,4.18+2*i) for i in range(11)],cdl=19.5,ij=2.75,scr=True,yellow=(2.0,25.9),loco0=True),
+    i897=dict(doors=[(6.4,7.5)],ones=[(8.5,9.9)]+[(11.25+1.85*i,12.65+1.85*i) for i in range(7)],disp=(4.8,5.3),cdl=9.0,ij=19.6),
+    i895=dict(doors=[(.7,1.85)],ones=[(4.0+1.95*i,5.5+1.95*i) for i in range(10)],cdl=19.5,ij=4.1,scr=True),
+    i896=dict(doors=[(.7,1.85)],ones=[(4.0+2*i,5.5+2*i) for i in range(9)],cdl=19.5,ij=4.1,scr=True,loco=True),
     bistro=dict(doors=[(6.2,7.4)],bands=[(8.4,12.3,2),(13.1,24.3,5)],disp=(4.6,5.2),logo=(3.9,),words=[(8.5,1.0),(16.9,3.4)],cdl=2.2,yellow=(7.6,12.4)),
     cabcar=dict(doors=[(6.42,7.57),(24.85,25.95)],bands=[(8.2,23.4,8)],disp=(4.88,5.50),logo=(4.35,),words=[(8.6,2.1),(22.5,1.2)],cdl=16.4,yellow=(7.7,24.7),cab=True),
     two=dict(doors=[(.75,1.85),(24.55,25.65)],bands=[(3.9,22.3,9)],disp=(3.0,3.45),logo=(22.4,),words=[(4.2,2.2)],cdl=8.6),
@@ -72,13 +72,19 @@ def paint(p,K,turn,lead):
         elif FAM.endswith("railjet"): z0=2.96 if cab else 2.98; cdlogo(p,f&same,u,z,a,z0,.24,(226,230,234)); cdlogo(p,f&~same,u,z,L-a-1.75,z0,.24,(226,230,234)); letters(p,f,u,z,at(a,1.75)+.42,z0,.24,"railjet",(226,230,234),.62,.12)
     if "cj" in K:                                                          # Comfort light blue, Jet dark and taller
         a=K["cj"]; letters(p,f,u,z,at(a,2.75),1.24,.36,"Comfort",(70,148,204),.60); letters(p,f,u,z,at(a,2.75)+1.82,1.24,.46,"Jet",N_,.58)
+    if "ij" in K: a=K["ij"]; letters(p,f,u,z,at(a,1.5),1.28,.36,"Inter",(36,108,186),.50); letters(p,f,u,z,at(a,1.5)+1.0,1.28,.44,"Jet",N_,.46)             # "L01 957 Bf Eger, Interjet-Wagenzug, Endwagen", "Rail Business Days 2022, Interjet 01"
+    if K.get("scr"): k=3.05 if K["doors"][0][0]<5 else L-3.05; p.put(f&rr(c,z,k-.13,k+.13,1.40,1.70,.02),(26,27,30),.2); p.put(f&rr(c,z,k-.10,k+.10,1.54,1.66,.01),(214,130,40))      # the display under the navy line, the brake handle below it
+    if not OBB:                                                            # the grille in the roof over the doors at the end ("ČD ComfortJet coach, Děčín hl.n")
+        for a,b in K["doors"]:
+            e_=min(a,L-b)
+            if e_<2 and not (cab and a<8): q=rb&(np.abs((c if a<L/2 else L-c)-2.15)<.78)&(ay>.66)&(ay<1.12); p.put(q,(150,160,180)); g=q&(np.abs((c if a<L/2 else L-c)-2.15)<.70)&(ay>.71)&(ay<1.07); p.put(g,(66,76,100)); p.c[g&(np.mod(c,.12)<.05)]*=.8
     if "wheel" in K: k=K["wheel"]; p.put(f&(np.abs(np.hypot(c-k,z-2.34)-.17)<.04),(228,232,234)); p.put(f&(np.hypot(c-k,z-2.78)<.07),(228,232,234)); p.put(f&(np.abs(c-k)<.04)&(z>2.34)&(z<2.72),(228,232,234))
     for a,w in K.get("words",()): p.word(f&(z>1.30)&(z<1.60),np.where(same,u,u-(L-2*a-w)),a,a+w,1.34,1.56,O["wd"],size=.085,much=.6)
     if not OBB: a=K["cdl"]; [cdlogo(p,f&(same==s),u,z,a if s else L-a-2.1,1.30,.34,N_) for s in (True,False)]; p.word(f,np.where(same,u,u-(L-2*a-2.1)),a+.65,a+2.1,1.36,1.58,S_,size=.075)
     if "bike" in K:                                                        # the white bicycle: wheels, frame, saddle, handlebar
         k,zc,WB=K["bike"],2.30,(228,232,234); [p.put(f&(np.abs(np.hypot(c-k-e*.40,z-zc)-.25)<.045),WB) for e in (-1,1)]
         for a,b,g,h in ((-.40,0,-.12,.40),(-.12,.40,.26,.40),(.26,.40,-.02,0),(-.02,0,-.40,0),(.40,0,.22,.56),(-.24,.48,0,.48),(.12,.58,.32,.58)): vx,vz=g-a,h-b; t=np.clip(((c-k-a)*vx+(z-zc-b)*vz)/(vx*vx+vz*vz),0,1); p.put(f&(np.hypot(c-k-a-t*vx,z-zc-b-t*vz)<.045),WB)
-    for a in ([2.9] if not cab else [])+[L-2.9]: p.put(f&rr(c,z,a-.11,a+.11,1.08,1.34,.02),(190,32,34))
+    for a in ([3.05] if not cab else [])+[L-3.05]: p.put(f&rr(c,z,a-.11,a+.11,1.08,1.34,.02),(190,32,34))
     p.weather(ed,dirt=.9,soot=[(L*.3,0,4,.9,.14)],ends=(1.2,L-1.2))
 def front(p,c,u,z,f,turn,ed,same):
     e=-1 if turn else 1; ay=p.ay; yy=p.y*e; m=c; hood=(118,18,28) if OBB else (50,70,126); rim=(210,212,214) if not OBB else (196,30,36); a=arch(z)
@@ -100,7 +106,7 @@ def car(K,turn):
         cab=K.get("cab"); x0,x1=WE,L-WE; E=(0.02,6,0); N=lambda z: (nose(z),.58,2.9,.13)
         fr=(lambda z:(L-N(z)[0],*N(z)[1:])) if cab and not turn else (lambda z:(x1-float(np.interp(z,[3.6,4.05],[0,.05])),.10,3.0,0)); re=(lambda z:N(z)) if cab and turn else (lambda z:(x0+float(np.interp(z,[3.6,4.05],[0,.05])),.10,3.0,0))
         hull(SEC,fr,re,lambda p:paint(p,K,turn,not turn),None); X=lambda c:(c if turn else L-c); bc=lambda a,b,*r,**k: box(min(X(a),X(b)),max(X(a),X(b)),*r,**k); sk=O["skirt"]; rf=O["roof"]; cbuf=K.get("loco")
-        skirts(L,3.7,sk); bc(1.3 if cab else .3,L-.3,-1.33,1.33,.86,.93,sk if not cab else O["low"],.8); [bc(a+.02,b-.02,s*1.39-.02,s*1.39+.02,.46,.94,O["door"] or O["low"],.4) for a,b in K["doors"] for s in (-1,1)]
+        skirts(L,3.7,sk); bc(1.3 if cab else .3,L-.3,-1.33,1.33,.86,.93,sk if not cab else O["low"],.8); [(bc(a+.02,b-.02,s*1.39-.02,s*1.39+.02,.72,.94,O["door"] or O["low"],.4),bc(a+.02,b-.02,s*1.38-.02,s*1.38+.02,.46,.72,sk,.5)) for a,b in K["doors"] for s in (-1,1)]
         for q in (.34,.66): bc(L*q-1.5,L*q+1.5,-.62,.62,4.03,4.09,tuple(int(v*.86) for v in rf),.6,.03)
         for Xb in (3.7,L-3.7): lbogie(Xb,2.5,d=.92,frame=(64,62,60),beam=(.44,.70),y=1.03,sand=False)
         for s in (-1,1): [box(Xb-.55,Xb+.55,s*1.30-.03,s*1.30+.03,.62,.93,sk,.6,.05) for Xb in (3.7,L-3.7)]
