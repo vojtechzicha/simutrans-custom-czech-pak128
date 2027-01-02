@@ -300,7 +300,7 @@ def paint(p,S,O):
             s=M[5].get("side") if len(M)>5 else None; yy=bool((q&(p.y>0)).any())
             if s=="a" and not yy or s=="b" and yy: continue
             M=M if s or yy else (L-M[1],L-M[0])+tuple(M[2:])
-            if M[2] in(2.2,2.25,2.5) and M[3]-M[2]>.55 and M[1]-M[0]<.45 and M[4] is not None: digit(p,q,u,z,(M[0]+M[1])/2,S.get("cls",2),t_(M[4]),2.10,2.84); continue
+            if M[2] in(2.2,2.25,2.5) and M[3]-M[2]>.55 and M[1]-M[0]<.45 and M[4] is not None: digit(p,q,u,z,(M[0]+M[1])/2,S.get("cls",2),t_(M[4]),*((2.56,3.08) if FAM.startswith("zssk") else (2.10,2.84))); continue
             if FAM.startswith("zssk"):                                     # the signs on the white: ZSSK's bird, bicycle, family, "1 plus", the display
                 c=(M[0]+M[1])/2; K=(40,42,46)
                 if M[4]==15229982: x_,y_=(u-c)/.30,(z-1.50)/.30; o=(206,74,48); p.put(q&(np.abs(np.hypot(x_,y_)-.80)<.20)&~((x_>.15)&(y_<-.1)),o); p.put(q&(np.hypot(x_+.35,y_-.55)<.32),o); p.word(q,u,c-.42,c+.42,1.10,1.20,o,size=.05,much=.5); continue
@@ -324,7 +324,7 @@ def paint(p,S,O):
         if O.get("obb"): p.put(q&rr(u,z,11.7,12.7,1.42,1.78,.06),O["obb"])
         if O.get("rj"):
             regiojet_word(p,q,u,z,18.9 if S.get("marks") else 19.4,1.32,.34,wide=.50); w={"business":(3.4,6.0),"relax":(3.4,5.0),"lowcost":(3.4,5.6),"kids":(3.4,4.8),"night":(3.4,5.4),"bistro":(3.4,5.2)}.get(S.get("word")); w and p.word(q,u,2.65,2.65+(w[1]-w[0])*.55,1.14,1.32,(72,62,38),size=.07,much=.6)
-            for a,b in S.get("num",()): klass(p,q,u,(a+b)/2,1 if S.get("numcol")=="1" else 2,(196,202,204),(40,44,48),z1=2.98)
+            for a,b in (S.get("num",()) if bool((q&(p.y>0)).any()) else S.get("numb",S.get("num",()))): klass(p,q,u,(a+b)/2,1 if S.get("numcol")=="1" else 2,(196,202,204),(40,44,48),z1=2.98)
             for M in S.get("marks",()): p.put(q&rr(u,z,M[0],M[1],M[2],M[3],.03),t_(M[4]))
             S.get("bike") and [sign(p,q,u,z,c-.26,c+.26,"bike",1.50,(66,70,74)) for c in [(d[0]+d[1])/2 for d in dr][:1 if side_a else None][-1:]]
     if S.get("roof") in("astra","euro"): p.put((z>ed+.02)&(np.abs(np.minimum(x,L-x)-.95)<.72),(168,172,174))

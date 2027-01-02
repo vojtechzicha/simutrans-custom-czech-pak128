@@ -274,7 +274,7 @@ RJ = {
         word="night"),
     "Bcmz5990": dict(   # Bc200 / B200: ex-DB Bvcmbz 249, wheelchair door inboard
         win=[(2.5, 2.9, "f"), (3.1, 3.7, "f")] + row(5.1, 10, 1.9, 1.0, "t") + [(23.9, 24.5, "f")],
-        num=[(1.9, 2.3), (23.3, 23.7)], door="fold", roof="ux", rc="light", skirt="dark",
+        num=[(1.9, 2.3), (23.3, 23.7)], numb=[(2.70, 3.10), (24.10, 24.50)], door="fold", roof="ux", rc="light", skirt="dark",
         word="night", wheelchair=True),
 }
 
@@ -2184,3 +2184,9 @@ MORE["european-sleeper/vozy", 5] = dict(smooth=True, apron=False)
 for _i, _T in COACH["die-landerbahn/alexvozy"].items():
     MORE["die-landerbahn/alexvozy", _i] = dict(smooth=True, ribs=RIBS, texts=(), num=[2.88, 23.52], numz=(2.52, 2.98))
 MORE["die-landerbahn/alexvozy", 1]["fst"] = (9.3, 14.9); MORE["die-landerbahn/alexvozy", 2]["fst"] = (2.7, 10.9)
+COACH["mav/ic"][0]["one"] = True
+PAINT["zssk/vozy_z", "cervenobilasiva"][2]["marks"] = [((m[0] - .35, m[1] - .35) if m[0] < 5 else (m[0] + .45, m[1] + .45)) + tuple(m[2:]) if m[2] == 2.5 else m for m in PAINT["zssk/vozy_z", "cervenobilasiva"][2]["marks"]]
+# the 2 of ZSSK's Y coaches stands in the gap between the windows: "Budapest-Nyugati SK-ZSSK Bpeer" shows both ends
+for _r, _m in {2: {2.9: 2.85, 21.7: 21.66}, 3: {2.9: 2.27, 21.7: 21.14}}.items():
+    PAINT["zssk/vozy_y", "cervenobilasiva"][_r]["marks"] = [((lambda c: (c - .15, c + .15))(_m[round((m[0] + m[1]) / 2, 2)]) + tuple(m[2:])) if m[2] == 2.5 and round((m[0] + m[1]) / 2, 2) in _m else m for m in PAINT["zssk/vozy_y", "cervenobilasiva"][_r]["marks"]]
+_p = PAINT["zssk/vozy_y", "cervenobilasiva"][3]; _p["marks"] = [n for m in _p["marks"] for n in ([tuple(m[:5]) + (dict(m[5] if len(m) > 5 else {}, side=e),) for e in "ab"] if m[2] == 2.5 else [m])]       # its windows stand the same way on either side as one looks at it
