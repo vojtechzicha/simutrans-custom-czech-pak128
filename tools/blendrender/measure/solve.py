@@ -14,8 +14,8 @@ def proj(cam,f,C,P):
 def look(x,y,z,tx,ty,tz):
     d=np.array([tx-x,ty-y,tz-z],float); return [x,y,z,-np.arctan2(d[0],d[1]),np.arctan2(d[2],np.hypot(d[0],d[1])),0.]
 def solve(obs,guess,photos,HW=1.275,fdev=.05,tie=(),verbose=0):
-    """side +1 = the left side of the vehicle (without doors) lies at y = -HW, the right one at y = +HW: with m growing to the rear this is a right-handed frame, z up"""
-    K=sorted(photos); nc=len(K); N=sorted({v for o in obs for v in (o[3],o[4],o[5]) if isinstance(v,str)}); ix={n:i for i,n in enumerate(N)}; base=7*nc; f0=np.array([photos[k][3] for k in K],float)
+    """fdev = how far the focal lengths may stray, one number or {photo: number}; side +1 = the left side of the vehicle (without doors) lies at y = -HW, the right one at y = +HW: with m growing to the rear this is a right-handed frame, z up"""
+    K=sorted(photos); nc=len(K); fd=np.array([fdev.get(k,.3) if isinstance(fdev,dict) else fdev for k in K],float); N=sorted({v for o in obs for v in (o[3],o[4],o[5]) if isinstance(v,str)}); ix={n:i for i,n in enumerate(N)}; base=7*nc; f0=np.array([photos[k][3] for k in K],float)
     ph=np.array([K.index(o[0]) for o in obs]); X=np.array([np.nan if o[1] is None else o[1] for o in obs],float); Y=np.array([np.nan if o[2] is None else o[2] for o in obs],float); S0=np.array([0. if isinstance(o[4],str) else -HW*o[4] if o[4] in(-1,1) else -o[4] for o in obs],float); si=np.array([ix[o[4]] if isinstance(o[4],str) else -1 for o in obs])
     mi=np.array([ix[o[3]] if isinstance(o[3],str) else -1 for o in obs]); zi=np.array([ix[o[5]] if isinstance(o[5],str) else -1 for o in obs]); m0=np.array([o[3] if isinstance(o[3],(int,float)) else 0. for o in obs]); z0=np.array([o[5] if isinstance(o[5],(int,float)) else 0. for o in obs])
     mf=np.array([o[3] is None for o in obs]); zf=np.array([o[5] is None for o in obs]); CX=np.array([photos[k][0]/2 for k in K]); CY=np.array([photos[k][1]/2 for k in K])
@@ -26,7 +26,7 @@ def solve(obs,guess,photos,HW=1.275,fdev=.05,tie=(),verbose=0):
             i=np.nonzero(ph==k)[0]; c=v[nc+6*k:nc+6+6*k]; R=rot(c[3:6]); F=v[k]*f0[k]; P=np.c_[m[i],S[i],z[i]]-c[:3]; ux,uy=(X[i]-CX[k])/F,-(Y[i]-CY[k])/F
             a=mf[i]; w=R[0]-ux[:,None]*R[1]; P[a,0]=-(w[a,1]*P[a,1]+w[a,2]*P[a,2])/w[a,0]; b=zf[i]; w=R[2]-uy[:,None]*R[1]; P[b,2]=-(w[b,0]*P[b,0]+w[b,1]*P[b,1])/w[b,2]
             q=P@R.T; r[i,0]=CX[k]+F*q[:,0]/q[:,1]-X[i]; r[i,1]=CY[k]-F*q[:,2]/q[:,1]-Y[i]; r[i[a],0]=0; r[i[b],1]=0
-        r=np.nan_to_num(r,nan=0.); return np.r_[r.ravel(),(v[:nc]-1)/fdev*3,[(n[ix[q[0]]]-q[1])*200 if len(q)==2 else (n[ix[q[0]]]+q[2]*n[ix[q[1]]])*100 for q in tie]]
+        r=np.nan_to_num(r,nan=0.); return np.r_[r.ravel(),(v[:nc]-1)/fd*3,[(n[ix[q[0]]]-q[1])*200 if len(q)==2 else (n[ix[q[0]]]+q[2]*n[ix[q[1]]])*100 for q in tie]]
     v=np.r_[np.ones(nc),np.concatenate([look(*photos[k][2]) for k in K]),[guess[n] if n in guess else G0(n) for n in N]]
     for k in range(nc):                                                   # every camera by itself on the guessed places, then everything together
         q=v.copy(); J=np.arange(nc+6*k,nc+6+6*k); sure=np.array([all(not isinstance(t,str) or t in guess for t in o[3:6]) for o in obs]); M=np.repeat((ph==k)&sure,2)
