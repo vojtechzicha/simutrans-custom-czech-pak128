@@ -91,7 +91,8 @@ def sign(p,q,u,z,a,b,k,zc=2.78,col=(214,218,221)):
     if k=="wheel": p.put(q&(np.abs(np.hypot(x-.02,y+.24)-.36)<.10)&((y<-.1)|(x<-.1)),col); p.put(q&(np.abs(x+.10)<.10)&(y>-.25)&(y<.40),col); p.put(q&(np.hypot(x+.10,y-.56)<.14),col); p.put(q&(np.abs(y+.22)<.09)&(x>-.1)&(x<.36),col)
     elif k=="bike": bicycle(p,q,x,y,col)
     elif k=="bed": p.put(q&(np.abs(y+.15)<.11)&(np.abs(x)<.66),col); p.put(q&(np.abs(x+.62)<.08)&(y>-.5)&(y<.45),col); p.put(q&(np.abs(x-.62)<.08)&(y>-.5)&(y<.05),col); p.put(q&(np.hypot(x+.32,y-.22)<.19),col)
-    elif k=="food": [p.put(q&(np.abs(x*.9-e*y*.9)<.11)&(np.abs(y)<.60),col) for e in (1,-1)]; p.put(q&(np.hypot(x+.46,y-.46)<.17),col)
+    elif k=="food":                                                         # knife and fork crossed, as on the WRmz 817
+        for e in (1,-1): t=(x*e+y)/1.414; n=(y-x*e)/1.414*e; p.put(q&(np.abs(n)<.085)&(np.abs(t)<.84),col); p.put(q&(t>.16)&(t<.84)&(np.abs(n)<(.15 if e<0 else .20))&((e<0)|(t<.40)|(np.abs(np.mod(n+.20,.133)-.066)<.040)),col)
     elif k=="case": p.put(q&(np.abs(x)<.56)&(y>-.56)&(y<.28),col); p.put(q&(np.abs(x)<.24)&(y>.28)&(y<.52)&~((np.abs(x)<.13)&(y<.41)),col)
     elif k=="seat": p.put(q&(np.hypot(x-.02,y-.58)<.16),col); p.put(q&(np.abs(x+.36-(y+.1)*-.25)<.09)&(y>-.45)&(y<.45),col); p.put(q&(np.abs(y+.38)<.09)&(x>-.34)&(x<.30),col); p.put(q&(np.abs(x-.02)<.17)&(y>-.28)&(y<.38),col); p.put(q&(np.abs(x-.32)<.08)&(y>-.66)&(y<-.28),col)
     elif k=="cup": p.put(q&(np.abs(x+.05)<.34)&(y>-.50)&(y<.04),col); p.put(q&(np.abs(np.hypot(x-.34,y+.20)-.15)<.06),col); p.put(q&(np.abs(y+.62)<.06)&(np.abs(x)<.56),col); p.put(q&(np.abs(x+.05-.09*np.sin(y*9))<.07)&(y>.16)&(y<.66),col)
@@ -103,11 +104,11 @@ def najbrt(p,S,f,u,m):
     else: p.put(z<1.96,NAVY)
     p.put(z<1.79,(206,210,213) if not bd else SKY); inv and p.put((z<1.96)&(z>1.79),SKY)
     n1 or p.put((z>3.20)&(z<3.34),(206,210,213))
-    return dict(roof=(104,104,98) if n1 else NAVY,edge=3.34 if not n1 else 3.26,door=TBLUE if not bd else TBLUE,skirt=(56,58,62) if S.get("skirt")!="grey" else (122,126,128),ends=S.get("endcol") or ((15,35,82) if inv else SKY),plain=n1,wall=(15,35,82) if inv else SKY,apron=(26,44,98) if FAM.endswith("uicz") and not n1 and S.get("skirt")!="grey" else None,logo=NAVY if not bd else (224,228,230),num=(224,228,230),wf={"w":(206,210,212),"k":(20,21,23),"b":(32,100,168)}.get(S.get("frame"),RUB),first=3.20)
+    return dict(roof=(104,104,98) if n1 else NAVY,edge=3.34 if not n1 else 3.26,door=TBLUE if not bd else TBLUE,skirt=(56,58,62) if S.get("skirt")!="grey" else (122,126,128),ends=S.get("endcol") or ((15,35,82) if inv else SKY),plain=n1,wall=(15,35,82) if inv else SKY,apron=(26,44,98) if (FAM.endswith("uicz") or S.get("skirt")=="navy") and not n1 and S.get("skirt")!="grey" else None,logo=NAVY if not bd else (224,228,230),num=(224,228,230),wf={"w":(206,210,212),"k":(20,21,23),"b":(32,100,168)}.get(S.get("frame"),RUB),first=3.20)
 def zelenobila(p,S,f,u,m):                                                 # ČD of the 1990s: green round the windows, pale below
     z=p.z; G=(34,92,66); p.put(z>0,G); p.put((z<1.90)&f,(206,208,196)); p.put((z<1.06)&f,G); return dict(roof=(122,124,118),edge=3.30,door=G,skirt=(50,52,52),ends=G,logo=(44,60,52),num=(222,224,214),wf=(156,162,160),first=3.14)
 def obb(p,S,f,u,m):                                                       # the coaches ČD took over in ÖBB colours ("Bmz 232 ČD 2019 00"): light above, grey below, a red line along the sole bar, red roof, the ČD logo in black
-    z=p.z; p.put(z>0,(204,202,197)); p.put(z<1.86,(146,154,159)); p.put(z<1.10,(184,34,42)); return dict(roof=(172,58,54),edge=3.44,door=(198,197,193),joint=(96,98,100),skirt=(66,69,73),ends=(128,130,130),logo=(30,32,36),num=(228,230,232),wf=(20,21,23),first=3.24)
+    z=p.z; p.put(z>0,(206,204,199)); p.put(z<1.86,(160,168,171)); p.put(z<1.10,(184,34,42)); return dict(roof=(172,58,54),edge=3.44,door=(198,197,193),joint=(96,98,100),skirt=(66,69,73),ends=(128,130,130),logo=(30,32,36),num=(228,230,232),wf=(20,21,23),first=3.24)
 def regiojet(p,S,f,u,m):
     z=p.z; Y=(238,170,24); B=(40,44,48); b0,b1=S.get("band",(1.95,3.10)); as_=S["roof"]=="astra"; e=3.66 if as_ else {"z":3.62,"db":3.40,"x":3.34}[S["prof"]]; p.put(z>0,Y); p.put((z>b0)&(z<b1),B); p.put(~f&(p.ay<1.17),B); p.put(~f&(z>b0)&(z<b1),B); p.put((z>e)&as_,(92,97,101)); p.seam((z>3.1)&(z<e)&as_&(np.mod(z,.13)<.02),.8)
     rf=dict(dark=(86,91,95),light=(160,166,169),red=(146,32,38))["red" if LIV=="zlutacervenastrecha" else S["rc"]]; rf=(68,76,86) if as_ else rf; return dict(roof=rf,edge=e,door=(160,166,170),skirt=(62,66,70) if S["skirt"]=="dark" else (134,140,143),ends=Y,keep=True,logo=None,num=(224,226,226),wf=(26,28,31),first=None,rj=True,frost=(132,142,148))
@@ -279,7 +280,7 @@ def paint(p,S,O):
         if S.get("grille"): a,b=S["grille"]; a,b=(a,b) if side_a else (L-b,L-a); g=q&(u>a+.07)&(u<b-.07)&(z>1.30)&(z<1.64); p.put(g,(92,94,94) if S.get("grillecol") is None else (212,150,22) if S["grillecol"]=="yellow" else (176,178,174) if S["grillecol"]=="light" else (148,140,124)); p.seam(g&(np.mod(u,.17)<.085),.72); p.seam(q&(u>a-.03)&(u<b+.03)&(z>1.20)&(z<1.74)&~(q&(u>a)&(u<b)&(z>1.23)&(z<1.71)),.82)
         if O["logo"]:
             lx=S.get("logo",(5.6,5.6)); lx=lx if isinstance(lx,tuple) else (lx,L-lx-2.1); lx=lx[0 if side_a else 1]
-            if lx is not None: cdlogo(p,q,u,z,lx,1.24,.38,O["logo"]); O.get("plain") or p.word(q,u,lx+.82,lx+2.15,1.34,1.56,O["logo"],size=.075,much=.38)
+            if lx is not None: cdlogo(p,q,u,z,lx,1.24,.38,O["logo"]); O.get("plain") or S.get("logoonly") or p.word(q,u,lx+.82,lx+2.15,1.34,1.56,O["logo"],size=.075,much=.38)
             p.word(q,u,13.0,16.4,1.04,1.13,(112,118,126) if O["logo"]==NAVY else (196,200,204),size=.05,much=.55)
         if S.get("word") and O["logo"]: wx=S.get("wordx",(9.6,12.0)) if side_a else S.get("wordxb",S.get("wordx",(9.6,12.0))); wx and p.word(q,u,*wx,1.28,1.60,O["logo"],size=.095,much=.40)
         if O.get("obb"): p.put(q&rr(u,z,11.7,12.7,1.42,1.78,.06),O["obb"])

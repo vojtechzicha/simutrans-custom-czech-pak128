@@ -13,7 +13,10 @@ COACH[family][row] and PAINT[family, livery][row]: the other operators. `win` an
   options) lettering and logos, read from the left on either side."""
 def row(start, n, pitch, w, kind="w"): return [(round(start + i * pitch, 2), round(start + i * pitch + w, 2), kind) for i in range(n)]
 E26 = [(0.55, 1.5), (24.9, 25.85)]
-ZW = [(1.76, 2.44, "f")] + row(3.00, 11, 1.93, 1.16) + [(23.96, 24.64, "f")]       # the 11 compartments of the ex-ÖBB Z coaches, measured on "Bmz 232 ČD 2019 00", "Bmz229Usti", "ČD Bmz 226 61 54 21-91 514-6"
+def clear(w):
+    """the lavatory windows of RegioJet: dark like the others, the upper sash opens ("RegioJet, vagon 01", "vagon 02", "vagon, profil")"""
+    return [(1.60, 2.42, "t")] + w[1:-1] + [(23.98, 24.80, "t")]
+ZW = [(1.80, 2.66, "t")] + row(3.12, 11, 1.889, 1.25) + [(23.74, 24.60, "t")]       # the 11 compartments of the ex-ÖBB Z coaches, solved on "Bmz 232 ČD 2019 00" and "Bmz229Usti" (both within 4 cm)
 Z9 = [(1.76, 2.44, "f")] + row(3.245, 9, 2.325, 1.31) + [(23.96, 24.64, "f")]       # 9 wide compartments: "RJ SBB Am 1", "RegioJet, vagon 02"
 Z64 = [(1.76, 2.44, "f")] + row(3.04, 6, 1.985, 1.15) + row(15.08, 4, 2.33, 1.30) + [(23.96, 24.64, "f")]       # 6 + 4 compartments, square from the side: "RegioJet, vagon, profil"
 #                    slanting photographs put everything some 0.2 m too far from the near end; the square one and the symmetry of the coaches correct that
@@ -72,39 +75,40 @@ CD = {
         doors=[(0.78, 1.75)], door="plug", inv=True, roofp="z", frame="w", apron=False, num=[], signs=[(13.05, 13.85, "bed", 2.66), (2.74, 3.02, "bed", 2.92)], signsb=[(22.36, 22.66, "bed", 2.92)],
         wordx=(3.55, 10.4), wordxb=None, word="sleeper", logo=(20.2, 7.2), wz=(2.00, 3.04), grille=(12.9, 13.7)),
     # --- ex-ÖBB UIC-Z 26.4 m (Eurofima / Z1 family); same body, the frames differ
-    "Bmz226": dict(L=26.4, win=ZW, doors=E26, roofp="z", num=[2.72, 23.71], numo=[4.55, 21.85], wz=(2.13, 3.09), grille=(13.8, 15.2),
-        door="plug", frame="w", ac=[(12.2, 14.2)]),
-    "Bmz232": dict(L=26.4, win=ZW, doors=E26, roofp="z", num=[2.72, 23.71], numo=[4.55, 21.85], wz=(2.13, 3.09), grille=(13.8, 15.2),
-        door="fold", frame="k", ac=[(12.2, 14.2)]),
-    "Bmz234": dict(L=26.4, win=[(1.76, 2.44, "f")] + [w[:2] + ("d",) for w in ZW[1:-1]] + [(23.96, 24.64, "f")], doors=E26, roofp="z", num=[2.72, 23.71], numo=[4.55, 21.85], wz=(2.05, 3.14),     # not air conditioned: the upper half of every window slides down, "CD Bmz 51 81 21-70 539-7 A-CD Brno hl n"
+    "Bmz226": dict(L=26.4, win=ZW, doors=E26, roofp="z", num=[2.89, 23.51], numo=[4.70, 21.70], wz=(2.10, 3.10), grille=(13.38, 14.86), logo=(4.4, 4.4),
+        door="plug", frame="w", ribs=RIBO),
+    "Bmz232": dict(L=26.4, win=ZW, doors=E26, roofp="z", num=[2.89, 23.51], numo=[4.70, 21.70], wz=(2.10, 3.10), grille=(13.38, 14.86), logo=(4.4, 4.4),
+        door="wing", frame="k", ribs=RIBO),
+    "Bmz234": dict(L=26.4, win=[ZW[0]] + [w[:2] + ("d",) for w in ZW[1:-1]] + [ZW[-1]], doors=E26, roofp="z", num=[2.89, 23.51], wz=(2.05, 3.14),     # not air conditioned: the upper half of every window slides down, "CD Bmz 51 81 21-70 539-7 A-CD Brno hl n"
         door="plug", frame="w", ribs=RIBO, logo=(3.2, 3.2)),
-    "Bmz235": dict(L=26.4, win=ZW, doors=E26, roofp="z", num=[2.72, 23.71], numo=[4.55, 21.85], wz=(2.13, 3.09), grille=(13.8, 15.2),
-        door="plug", frame="w", ac=[(12.2, 14.2)]),
-    "Bmz229": dict(L=26.4, win=ZW, doors=E26, roofp="z", num=[2.72, 23.71], numo=[4.55, 21.85], wz=(2.13, 3.09), grille=(13.8, 15.2),
-        door="plug", frame="b", ac=[(12.2, 14.2)], picto=[(10.0, 11.4, "kids")]),
-    "Bmz224": dict(L=26.4, win=ZW, doors=E26, roofp="z", num=[2.72, 23.71], numo=[4.55, 21.85], wz=(2.13, 3.09), grille=(13.8, 15.2),
-        door="plug", frame="b", ac=[(9.5, 11.5), (15.0, 17.0)], skirt="grey"),
+    "Bmz235": dict(L=26.4, win=ZW, doors=E26, roofp="z", num=[2.89, 23.51], numo=[4.70, 21.70], wz=(2.10, 3.10), grille=(13.38, 14.86), logo=(4.4, 4.4),
+        door="plug", frame="w", ribs=RIBO),
+    "Bmz229": dict(L=26.4, win=ZW, doors=E26, roofp="z", num=[2.89, 23.51], numo=[4.70, 21.70], wz=(2.10, 3.10), grille=(11.61, 13.03), logo=(4.4, 4.4),
+        door="plug", frame="b", ribs=RIBO, picto=[(10.56, 11.77, "kids")], skirt="navy"),
+    "Bmz224": dict(L=26.4, win=ZW, doors=E26, roofp="z", num=[2.89, 23.51], numo=[4.70, 21.70], wz=(2.10, 3.10), grille=(13.38, 14.86), logo=(4.4, 4.4),
+        door="plug", frame="b", ribs=RIBO, skirt="grey"),
     "Bdmz223": dict(    # Pars nova 2019: 10 compartments + bike area at one end
-        L=26.4, win=[(1.9, 2.6, "f")] + row(3.2, 10, 1.89, 1.1) + [(22.1, 24.5, "w")],
-        doors=E26, door="plug", roofp="z", frame="b", ac=[(9.5, 11.5)],
+        L=26.4, win=[(1.9, 2.6, "t")] + row(3.2, 10, 1.89, 1.1) + [(22.1, 24.5, "w")],
+        doors=E26, door="plug", roofp="z", frame="b", ribs=RIBO,
         signs=[(25.10, 25.65, "bike", 1.52)]),
     "Bdmpz227": dict(   # Pars nova 2015: open saloon, wide windows, bike area
-        L=26.4, win=[(1.9, 2.6, "f")] + row(3.3, 8, 2.3, 1.5) + [(22.0, 24.5, "w")],
-        doors=E26, door="plug", roofp="z", ac=[(9.5, 11.5), (15.0, 17.0)],
+        L=26.4, win=[(1.9, 2.6, "t")] + row(3.3, 8, 2.3, 1.5) + [(22.0, 24.5, "w")],
+        doors=E26, door="plug", roofp="z", ribs=RIBO,
         signs=[(25.10, 25.65, "bike", 1.52)]),
     "Bhmpz228": dict(   # Pars nova 2015: compartments + saloon, wide lift door
-        L=26.4, win=[(1.9, 2.6, "f")] + row(3.2, 6, 1.89, 1.1) + [(16.0, 17.5, "w"),
+        L=26.4, win=[(1.9, 2.6, "t")] + row(3.2, 6, 1.89, 1.1) + [(16.0, 17.5, "w"),
                                                               (20.4, 21.9, "w"), (22.4, 23.5, "w")],
         doors=[(0.5, 1.5), (14.3, 15.6), (24.9, 25.9)], door="plug", num=[2.90, 24.20], signs=[(14.58, 15.32, "wheel", 1.62)], roofp="z",
-        ac=[(9.5, 11.5), (17.5, 19.5)]),
-    "ABmz346": dict(    # 6 compartments of the 2nd and 4 wide ones of the 1st class , the body of RegioJet's AB000
-        L=26.4, win=Z64, doors=E26, door="fold", first=[(14.3, 24.9)], roofp="z", frame="b", ac=[(12.2, 14.2)], num=[2.74, 23.67], wz=(2.13, 3.09)),
+        ribs=RIBO),
+    "ABmz346": dict(    # 6 compartments of the 2nd and 4 wide ones of the 1st class, the body of RegioJet's AB000
+        L=26.4, win=clear(Z64), doors=E26, door="wing", first=[(14.3, 24.9)], roofp="z", frame="b", ribs=RIBO, num=[2.74, 23.67], wz=(2.10, 3.10), logo=(4.4, 4.4)),
     "Amz138": dict(     # SGP 1989-93: 9 compartments of the 1st class, the body of RegioJet's A000
-        L=26.4, win=Z9, doors=E26, door="plug", first="all", roofp="z", frame="k", ac=[(12.2, 14.2)], num=[2.82, 23.58], wz=(2.13, 3.09), grille=(13.8, 15.2)),
-    "WRmz817": dict(    # WRmz817-n2: restaurant, kitchen windows then 6 wide
-        L=26.9, win=row(2.4, 2, 1.3, 0.8, "f") + [(7.0, 7.8, "f")] + row(8.8, 6, 2.3, 1.6),
-        doors=[(0.5, 1.5), (25.2, 26.2)], door="plug", inv=True, roofp="z",
-        ac=[(3.0, 5.0), (15.0, 17.0)], num=[], signs=[(10.50, 11.00, "food")], wordx=(9.2, 17.2), logox=23.8, word="restaurant"),
+        L=26.4, win=clear(Z9), doors=E26, door="plug", first="all", roofp="z", frame="k", ribs=RIBO, num=[2.82, 23.58], wz=(2.10, 3.10), grille=(13.38, 14.86), logo=(4.4, 4.4)),
+    "WRmz817": dict(    # the dining side solved on ÖBB's sister "61 81 88-90 203-4 Bg1", the kitchen side with its big sign and the half door for deliveries on "WRmz817, 61 81 88-90 215-8"; one door a side
+        L=26.9, win=[(2.62, 3.48, "t")] + [(a, b, "t" if i in (0, 2, 3, 5) else k) for i, (a, b, k) in enumerate(row(4.17, 6, 1.905, 1.47))] + [(18.06, 19.51, "f"), (20.91, 22.44, "t"), (23.77, 25.17, "f")],
+        winb=[(1.25, 2.20, "t"), (3.30, 3.95, "f"), (6.93, 7.93, "t"), (9.00, 10.12, "t")] + [(a, b, "t" if i in (0, 2, 3, 5) else k) for i, (a, b, k) in enumerate(row(11.72, 6, 1.905, 1.47))],
+        doors=[(0.52, 1.50)], doorsb=[(25.40, 26.38)], door="plug", inv=True, roofp="z", wz=(2.10, 3.10),
+        ribs=RIBO, num=[], signsb=[(10.28, 11.58, "food", 2.60)], signs=[(16.0, 17.3, "food", 2.60)], logo=(6.4, 1.6), grille=(13.2, 14.35)),
     "Bcmz834": dict(    # couchette: twelve equal windows and one narrow folding door at each end, measured on "Vůz Bcmz" (side a; the other side not seen)
         L=26.4, win=row(2.08, 12, 1.909, 1.25),
         doors=[(0.55, 1.42), (24.98, 25.85)], door="fold", inv=True, roofp="z", frame="b", apron=False, ribs=RIBO, top=[("box", 1.9, 2.4, .22, .5), ("box", 5.6, 6.0, .18, .5)],
@@ -113,7 +117,7 @@ CD = {
     "Bbdgmee236": dict(  # 7 compartments, wheelchair lift, bicycles: both sides measured on "Kolín, vlak Jan Jesenius, vůz Bbdgmee" and the picture on cd.cz
         L=26.4, win=row(2.15, 7, 2.045, 1.23, "t") + [(20.05, 20.78, "w"), (21.58, 22.77, "w"), (23.32, 24.50, "w")],
         winb=[(2.14, 3.25, "w"), (3.86, 5.02, "w")] + row(10.75, 7, 2.045, 1.23, "t"),
-        doors=[(0.6, 1.6), (24.8, 25.8)], door="plug", frame="w", roofp="z", ac=[(1.2, 3.0), (23.4, 25.2)], num=[3.81, 23.05], numb=[3.55, 22.60],
+        doors=[(0.6, 1.6), (24.8, 25.8)], door="plug", frame="w", roofp="z", top=[("box", 22.2, 23.1, .40, 0), ("box", 24.6, 25.4, .40, 0)], logo=(4.2, 4.0), num=[3.81, 23.05], numb=[3.55, 22.60],
         liftdoor=(18.28, 19.60), signs=[(17.14, 17.96, "wheel")], wz=(2.16, 3.11)),
     "Bdmpee233": dict(   # open saloon, a narrow and ten wide windows, measured on "Czech Raildays 2013, Bdmpee233 ČD (02)": two units on the roof at the bicycle end
         L=26.4, win=[(3.66, 4.32, "w")] + [(a, b, "t" if i in (0, 5, 9) else k) for i, (a, b, k) in enumerate(row(5.08, 10, 1.965, 1.13))],
@@ -121,9 +125,9 @@ CD = {
     "ARmpee829": dict(   # 1st class and bistro, one door a side, measured on "ARmpee829 ČeBu 01-05": a cup on the blank wall, the yellow line over both halves, one unit on the roof at the end without a door
         L=26.4, win=[(1.75, 2.80, "t"), (3.44, 4.50, "w"), (5.14, 6.20, "w"), (6.83, 7.90, "t"), (8.56, 9.64, "w"), (13.75, 14.83, "t"), (20.70, 21.75, "w"), (22.58, 23.65, "t")],
         doors=[(24.9, 25.9)], door="plug", inv=True, first=[(1.47, 24.8)], roofp="z", frame="w", top=[("box", 0.9, 2.0, .42, 0)], num=[24.18], signs=[(11.21, 12.04, "cup")], wz=(2.16, 3.11), logo=(20.1, 4.3)),
-    "ARmpee832": dict(   # 1st class and bistro, measured on the operator's picture of the white one
-        L=26.4, win=[(2.24, 2.72, "t")] + row(3.61, 4, 2.13, 1.28) + row(12.58, 6, 1.87, 1.08) + [(23.98, 24.48, "w")],
-        doors=[(0.55, 1.6), (24.95, 25.85)], door="plug", inv=True, first=[(1.7, 11.9)], roofp="z", frame="w", ac=[(4.0, 6.0), (15.0, 17.0)], word="bistro", num=[3.17], wz=(2.16, 3.11)),
+    "ARmpee832": dict(   # 1st class and bistro, solved on the operator's picture of the white one: every other window opens, two kitchen windows are only half as high, no passengers' door at the bistro end
+        L=26.4, win=[(2.10, 2.66, "t")] + [(a, b, "t" if i == 1 else k) for i, (a, b, k) in enumerate(row(3.37, 4, 2.065, 1.34))] + [(a, b, ("t", "w", "t", "w", "h", "h")[i]) for i, (a, b, k) in enumerate(row(12.05, 6, 1.945, 1.20))] + [(24.05, 24.70, "t")],
+        doors=[(0.55, 1.6), (24.95, 25.85, "single", "plug", "wall")], door="plug", inv=True, first=[(1.65, 11.42)], roofp="z", frame="w", word="bistro", wordx=(5.84, 13.82), signs=[(5.10, 5.54, "cup", 1.44)], logo=(18.26, 7.5), logoonly=True, num=[2.96], wz=(2.16, 3.11)),
     "WLABmee823": dict(  # sleeper in the body of a Bmee 248, one door a side, measured on "Hlavak-vuz WLABmee" (b: ten compartments, washroom, guard at the far end); two units on the roof over the door; the corridor not seen, its windows after the article on the class
         L=26.4, win=[(1.72, 2.52, "t")] + [(round(3.23 + i * 1.945, 2), round(4.47 + i * 1.945, 2), "t" if i in (0, 9) else "w") for i in range(10)],
         winb=[(1.30, 2.40, "f")] + row(4.42, 10, 1.945, 1.24, "t") + [(23.72, 24.50, "t")],
@@ -211,10 +215,6 @@ CD = {
         picto=[(15.6, 17.0, "bike")]),
 }
 
-def clear(w):
-    """the lavatory windows of RegioJet: dark like the others, the upper sash opens ("RegioJet, vagon 01", "vagon 02", "vagon, profil")"""
-    return [(1.56, 2.42, "t")] + w[1:-1] + [(23.98, 24.84, "t")]
-
 RJ = {
     # --- ex-ÖBB / SBB Eurofima bodies (flat roof, yellow up over the curve)
     "Ampz1891": dict(   # A000: ex-ÖBB Amoz, 9 compartments (Business + Relax), measured on "RegioJet, vagon 02"
@@ -224,9 +224,9 @@ RJ = {
     "ABmz3090": dict(   # AB000: the same body, Standard ("relax" on the photograph)
         win=clear(Z64), num=[(2.74,) * 2, (23.67,) * 2], door="plug", roof="euro", rc="dark", skirt="dark", word="relax"),
     "Bmz2191": dict(    # Bk000: Eurofima 2nd class, 11 compartments (+ kids), the grid of ČD's ex-ÖBB coaches
-        win=clear(ZW), num=[(2.72,) * 2, (23.71,) * 2], door="plug", roof="euro", rc="dark", skirt="dark", word="kids"),
+        win=ZW, num=[(2.72,) * 2, (23.71,) * 2], door="plug", roof="euro", rc="dark", skirt="dark", word="kids"),
     "Bmz2190": dict(    # Bk100: ÖBB's own Z1 21-70.0, folding doors, LED display
-        win=clear(ZW), num=[(2.72,) * 2, (23.71,) * 2], door="fold", roof="euro", rc="dark", skirt="dark", doors=E26, word="kids",
+        win=ZW, num=[(2.72,) * 2, (23.71,) * 2], door="fold", roof="euro", rc="dark", skirt="dark", doors=E26, word="kids",
         marks=[(3.2, 4.0, 1.25, 1.65, 0x1A1C1E)]),
     "Amz1990": dict(    # Am000: ex-SBB Eurofima 1st class, R8 car 1, measured on "RJ SBB Am 1"
         win=clear(Z9), num=[(2.82,) * 2, (23.58,) * 2], numcol="1", door="plug", roof="euro", rc="dark", skirt="light", word=None,
