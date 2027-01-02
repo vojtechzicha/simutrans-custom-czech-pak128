@@ -289,7 +289,7 @@ def chrudimmd9(G): return P(late=lambda p,m,x,z,R,Lf:p.put(p.flank&(z>G.GT-.26)&
 def benesov(G): return P((248,190,20),roof=WH,low=[(.50,(34,60,140))],rear=(34,60,140),rbump=(34,60,140))
 def jhradec(G): return P((34,64,170),low=[(G.BZ-.02,(34,64,170))],sill=(246,214,30),extra=lambda p,m,x,z,R,Lf:p.put(p.flank&(z<G.BZ)&(z>.60)&(m>1.5)&(x>.5),t((246,214,30))),cantline=(246,214,30),rear=(34,64,170))
 def kromeriz(G): return P(low=[((.63 if G.kind=="man3" else .82),(206,30,36))],rbump=(206,30,36),led=GREEN_LED,**(dict(roof=(70,74,78),cantline=WH,cap=(20,22,25),pod=(60,64,68)) if getattr(G,"slash",False) else {}),extra=lambda p,m,x,z,R,Lf:p.put(p.flank&(np.abs(z-G.BZ)<.04),W_))
-def stib(G): C=(176,110,72); return P((146,152,160),roof=(150,156,164),low=[(.58,C)],chin=(146,152,160))
+def stib(G): C,S_=(200,86,40),(176,182,190); return P(S_,roof=(190,195,202),low=[(.535,C),(.625,S_),(.714,C)],chin=C,rbump=C)      # STIB of Brussels off the Volvo 7AJ 8231: silver over a copper foot with a silver line in it
 def litomysl(G): return P(low=[(.78,(200,34,40))])
 def icommodra(G): V=(92,86,190); return P(low=[(.72,V)],rear=V,rbump=V,extra=lambda p,m,x,z,R,Lf:p.put(p.flank&(z<G.BZ)&(z>.72)&(noise(m,z,.16,5)>.40+.5*(z-.72)),t(V)))
 def ricany(G): g=(96,196,56); return P(low=[(.72,g)],chin=g,rbump=g,rear=WH,fstripe=g,extra=lambda p,m,x,z,R,Lf:p.put(p.flank&(z<G.BZ-.03)&(z<.86+.16*np.sin(m*1.15+2.2)),t(g)))      # a green lower body with a waving upper edge
