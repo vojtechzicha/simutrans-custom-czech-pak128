@@ -9,9 +9,10 @@ OP,N=FAM.split("/"); T6=N=="t6a5"; ONE=T6 or OP=="dpo"; B=14.7 if T6 else 30.3; 
 SEC=polysec([(1.19,.33),(1.23,.70),(HW,1.0),(HW,1.60),(1.205,2.78),(1.20,2.90),(1.09,3.00),(.62,3.09),(0,3.12)])
 NZ=[.33,.62,.66,.84,.88,1.55,1.66,2.88,2.94,3.02,3.121]; NM=[.40,.30,.0,.0,.04,.05,.09,.24,.26,.46,1.3]
 nose=lambda z:(G0+float(pchip(NZ,NM,np.array([min(max(z,.33),3.12)]))[0]),.17,4.0,.03)
-def taper(m): mm=m-G0; return 1-.40*np.maximum(0,np.maximum(KINK-mm,mm-B+KINK))/HW                       # a flat front between two slanting walls, which begin where the first door ends: the face is 1.7 m wide
+def taper(m):
+    mm=m-G0; return 1-((.40*np.maximum(0,np.maximum(KINK-mm,mm-B+KINK))) if not T6 else .40*np.maximum(0,KINK-mm)+.22*np.maximum(0,mm-12.28))/HW                       # a flat front between two slanting walls, which begin where the first door ends: the face is 1.7 m wide
 W0,W1=1.70,2.79; BELT,LOW=1.57,.70; DIP=(12.45,17.85); mir=lambda l:[(B-b,B-a) for a,b in l][::-1]
-if T6: DR=[(1.17,2.42),(6.72,7.98),(12.28,13.53)]; DL=[]; PR=[(2.62,4.50),(4.68,6.54),(8.16,10.02),(10.20,12.08)]; PL=[(1.21,3.10),(3.33,5.18),(5.38,7.18),(7.37,9.12),(9.33,11.05),(11.27,12.95)]; PM=[]
+if T6: DR=[(1.17,2.50),(6.94,8.28),(12.32,13.62)]; DL=[]; PR=[(3.06,4.74),(4.92,6.60),(8.58,10.20),(10.40,12.02)]; PL=[(1.21,2.87),(3.08,4.83),(5.02,6.71),(6.89,8.52),(8.72,10.32),(10.54,12.12)]; PM=[]
 else:
     D=[(1.17,2.42),(7.05,8.46)]; DR=D+[(14.45,15.85)]+mir(D); DL=[] if ONE else DR; W=[(3.06,4.78),(4.93,6.64),(8.70,10.42)]; PM=[(12.48,14.14),(16.16,17.82)]; PR=W+mir(W); PL=PR if not ONE else [(1.21,2.38),(3.04,4.76),(4.91,6.63),(6.88,8.42),(8.66,10.40)]; PL=PL if not ONE else PL+mir(PL)
 def belt(m,hi=BELT,lo=1.13): return np.full_like(m,hi) if T6 else np.interp(m,[DIP[0],DIP[0]+.90,DIP[1]-.90,DIP[1]],[hi,lo,lo,hi])

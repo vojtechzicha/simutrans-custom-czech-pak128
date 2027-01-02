@@ -1,4 +1,5 @@
-"""ČKD Tatra T6A5: "Tatra T6A5 na Moraváku" (Brno 1201, left side), "Ostrava, Tatra T6A5 1111" (left side and face) and "Ostrava, Tatra T6A5 č. 1108" (face). 14.7 m long, 2.50 m wide, bogies 6.7 m apart; the ground is the foot of the front wheels; the scale is the openings of the skirt over the two bogies, 6.7 m apart and 4.0 m from the ends. The 16 mm lens of the picture of 1111 bends its edges, so the lengths are those of 1201."""
+"""ČKD Tatra T6A5: "Tatra T6A5 na Moraváku" (Brno 1201, left side), "Ostrava, Tatra T6A5 1111" (left side and face) and "Ostrava, Tatra T6A5 č. 1108" (face). 14.7 m long, 2.50 m wide, bogies 6.7 m apart; the ground is the foot of the front wheels; the scale is the openings of the skirt over the two bogies, 6.7 m apart and 4.0 m from the ends. The 16 mm lens of the picture of 1111 bends its edges, so the lengths are those of 1201.
+The nose stands at m = -.30 here, so .30 m must be added to every place. The rear door looks half as wide as the middle one: the wall behind it narrows by 13 degrees from 12.3 m on."""
 from cam import *
 C=Cam(14.7,1.25,.02); C.pic(1,"t61111.jpg",(1920,1169),(499,397,1.9539),(-3.,-7.,1.6,2.,0.,1.5),focal(16,23.5,5568,5423,1920)); C.pic(2,"t61108.jpg",(1920,1188),(0,0,1.0156),(-60.,1.,2.5,0.,0.,1.5),focal(140,23.5,5568,5337,1920))
 for k,Q,g in (("ws",[(1200,637),(1425,640),(1588,641),(1707,642),(1804,641)],1.68),("wt",[(1190,262),(1235,280),(1415,322),(1450,330),(1585,372),(1705,408),(1800,436)],2.8),("bl",[(830,667),(1200,662),(1588,658),(1860,655)],1.57),("ot",[(900,943),(1400,870),(1800,800)],.85),("ob",[(1245,955),(1480,900),(1785,825)],.66),("sk",[(945,1115),(1225,1057)],.35),("sk2",[(1490,975),(1780,895)],.35),("re",[(1200,225),(1600,345)],3.0)): C.edge(1,k,1,*Q,guess=g)
@@ -15,5 +16,10 @@ C.pair(1,cl=((108,705),(512,728),(.05,.85,1.42)))
 C.mid(1,lo=((290,790),(0.,1.2))); C.O.append((2,*C.xy(2,(1000,873)),"lo.m",0,"lo.z"))
 C.G["f0"]=3.05; C.G["f1"]=4.95; C.G["f2"]=3.05; C.G["f3"]=4.95
 for p,q,m in ((3,(1040,1195),"f2"),(3,(1235,1148),"f3"),(1,(1145,1165),"f0"),(1,(1375,1092),"f1")): C.O.append((p,*C.xy(p,q),m,.76,0.))
+# the door side: "Ostrava, Tatra T6A5 1130+1129"
+C.pic(4,"t61130.jpg",(1920,1051),(441,609,2.4164),(-4.,17.,1.7,6.,1.,1.5),focal(22.5,23.5,5568,4955,1920))
+for k,Q in dict(ws=[(1200,319),(1075,319),(820,320),(710,320)],wt=[(1220,112),(1075,124),(815,147),(710,158)],bl=[(1330,336),(1000,335),(650,333)],ot=[(1325,480),(995,463),(655,445)]).items(): C.edge(4,k,-1,*Q)
+for k,a,b,g in (("d1a",(1474,160),(1497,590),1.15),("d1b",(1335,163),(1338,575),2.4),("p1a",(1293,120),(1293,310),2.8),("p1b",(1152,125),(1153,310),4.5),("p2a",(1136,130),(1137,310),4.7),("p2b",(1008,135),(1009,310),6.5),("d2a",(986,185),(982,540),6.8),("d2b",(893,188),(888,535),8.1),("p3a",(870,150),(870,310),8.3),("p3b",(768,155),(768,310),10.),("p4a",(754,160),(755,310),10.2),("p4b",(662,165),(662,310),12.),("d3a",(648,205),(643,508),12.3),("d3b",(610,208),(602,500),13.5)): C.joint(4,k,-1,a,b,guess=g)
+for m,q in ((2.88,(1288,545)),(5.12,(1094,520)),(9.58,(793,500)),(11.82,(651,495))): C.O.append((4,*C.xy(4,q),m,-1,None))
 globals().update(C.out([])); SHIFT=.35
 if __name__=="__main__": C.run(end=(3,1,(1838,400),(1840,800)),rear_gap=(3,1,(1690,880),(1800,855)),louvre=(1,1,(893,815),(950,912),(1400,768),(1437,832)),red=(1,1,(612,830),(645,890)))

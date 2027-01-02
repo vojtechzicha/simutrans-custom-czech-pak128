@@ -62,7 +62,7 @@ def anitra(p,mm,lo):                                                       # Brn
     RD,WT=(196,28,36),(216,219,220); z=p.z; f=p.flank; ne=np.minimum(mm,B-mm); p.put(z>0,WT); p.put(z>3.00,(176,180,183)); h=np.where(lo,1.20,1.38); p.put(f&(z>2.74)&(z<3.02)&(ne>1.1),RD); p.put(f&(z>h)&(z<2.66)&(mm>lean(z)-.08),(28,30,33),.3); t=np.where(ne<2.4,.62+(h-.10-.62)*np.clip((ne-.5)/1.9,0,1)**.8,h-.10); p.put(f&(z<t)&(z>.60),RD)
     p.put((p.nx>.4)&(mm<1)&(z<.90)&(z>.78),RD); return dict(door=(70,74,78),band=1,bump=WT,led=AMB,bellow=(62,65,69))
 def pmdp(p,mm,lo):
-    YE,GB,WT=(232,190,20),(92,100,104),(226,227,222); z=p.z; f=p.flank; p.put(z>0,YE); ne=np.minimum(mm,B-mm); h=np.where(lo,1.20,1.48); p.put(f&(z>h)&(z<2.68)&(mm>1.84)&(mm<B-.5),GB); p.put((z>.60)&(z<.82),WT); return dict(door=YE,bump=WT,led=(190,206,84))
+    YE,GB,WT=(232,190,20),(92,100,104),(226,227,222); z=p.z; f=p.flank; p.put(z>0,YE); ne=np.minimum(mm,B-mm); h=1.18; p.put(f&(z>h)&(z<2.68)&(mm>1.84)&(mm<B-.5),GB); p.put((z>.60)&(z<.82),WT); return dict(door=YE,bump=WT,led=(190,206,84))
 def skoda(p,mm,lo):                                                        # the demonstrator: white, the hanging sections blue with a white wedge
     BU,WT=(24,92,168),(222,225,227); z=p.z; f=p.flank; p.put(z>0,WT)
     for a,b in zip(J[::2],J[1::2]): u=(mm-a) if True else 0; p.put(f&(mm>a)&(mm<b)&(z<2.95)&(z>.34),BU); p.put(f&(mm>b-3.4+2.4*np.clip((z-.34)/1.0,0,1)**1)&(mm<b)&(z<1.27),WT)
