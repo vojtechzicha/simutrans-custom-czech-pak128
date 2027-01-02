@@ -168,7 +168,7 @@ def idpk(p,x,mid,cars,A):                                           # Plzeňský
     if A: p.put(p.flank&(z>3.03)&(z<3.15)&(x>18.68)&(x<23.3),C["Y"])
     def face(p,n,yy,z):                                                     # the region's arcs and name under them, the number in dark figures
         for d,c in ((.00,(150,190,60)),(.035,(236,180,36)),(-.035,(226,232,234))): p.put(n&(np.abs(z-1.845+yy*yy*.55-d)<.017)&(np.abs(yy+d*2)<.30),c)
-        MK.text(p,n,-yy,z,-.36,1.66,.10,"PLZEŇSKÝ KRAJ",(14,28,84),width=.72); MK.text(p,n,-yy,z,-.34,2.02,.11,"650 202-5",(40,52,90),width=.60)
+        MK.text(p,n,yy,z,-.36,1.66,.10,"PLZEŇSKÝ KRAJ",(14,28,84),width=.72); MK.text(p,n,yy,z,-.34,2.02,.11,"650 202-5",(40,52,90),width=.60)
     o=dict(hood=PL_WHITE,panel=PL_BLUE,door=PL_DOOR,chin=SKIRT,light=.2); return dict(o,face=face) if NUM=="650_2" else o
 def person(p,q,u,a,hair,coat,h=1.0):
     """a drawn figure beside a door: head, hair, coat, 1.85 m from its waist up"""
@@ -209,7 +209,7 @@ def pidgrey(p,x,mid,cars,A):                                        # PID since 
                 for c,d_ in ((((3*l+r_)/4,1),((l+3*r_)/4,2)) if first and s>0 else (((3*l+r_)/4,2),((l+3*r_)/4,1)) if first else (((l+3*r_)/4 if s>0 else (3*l+r_)/4,2),)): MK.digit(p,q,u,z,c,d_,(232,234,236),2.52,2.94)
         mid or MK.greencross(p,x,L,23.75,1.72); signs(p,x,mid,cars,(70,110,200),.92,.22)
     S["after"]=after; p.put(z<.62,(70,71,73))
-    def face(p,n,yy,z): p.put(n&(yy>0),RED); cdlogo(p,n,-yy,z,-.44,1.68,.17,(236,238,240)); MK.text(p,n,-yy,z,.12,1.66,.20,"pid",R_,width=.34,bold=.02)
+    def face(p,n,yy,z): p.put(n&(yy>0),RED); cdlogo(p,n,yy,z,.16,1.68,.17,(236,238,240)); MK.text(p,n,yy,z,-.48,1.66,.20,"pid",R_,width=.34,bold=.02)
     return dict(hood=PID_GREY,cap=(112,114,116),panel=PID_GREY,door=(54,55,58),chin=(92,94,95),face=face,light=.24,roof=(70,72,74),box=(78,80,83),lid=(158,160,162),pid=True)
 GRAPE=[(dx,dz) for k,dz in enumerate((.09,.0,-.09)) for dx in ([-.09,0,.09],[-.045,.045],[0])[k]]
 def grape(p,q,u,z,a,b,col,k=1.): p.put(q&np.any([np.hypot(u-a-dx*k,z-b-dz*k)<.045*k for dx,dz in GRAPE],0),col)
@@ -236,8 +236,8 @@ def jmk(p,x,mid,cars,A):                                            # Jihomoravs
     S["after"]=after
     def hp(p,x): p.put((x>23.4)&(p.z<1.31)&(p.z>1.0),WHITE); p.put(p.flank&(x>24.3)&(x<hood(p.z)+.02)&(p.z<1.93)&(p.z>1.03),WHITE)
     def face(p,n,yy,z):
-        for k,(c,o) in enumerate((("j",(238,240,242)),("m",(226,40,62)),("k",(238,240,242)))): MK.text(p,n,-yy,z,-.27+.19*k,1.66,.24,c,o,width=.15,bold=.025)
-        MK.text(p,n,-yy,z,-.34,2.02,.12,"530 013-2" if NUM=="530" else "550 002-0",(232,234,236),width=.62)
+        for k,(c,o) in enumerate((("j",(238,240,242)),("m",(226,40,62)),("k",(238,240,242)))): MK.text(p,n,yy,z,-.27+.19*k,1.66,.24,c,o,width=.15,bold=.025)
+        MK.text(p,n,yy,z,-.34,2.02,.12,"530 013-2" if NUM=="530" else "550 002-0",(232,234,236),width=.62)
     return dict(hood=M,cap=(30,31,34),panel=(26,27,30),lamp=(26,27,30),door=M,chin=(34,35,37),hoodpaint=hp,face=face,roof=(104,107,110),box=(112,116,120),lid=(176,180,182),light=.0,frame=(18,19,22))
 WINE="Rulandské bílé" if NUM=="530" else "Pálava"
 def battery(p,x,mid,cars,A):                                        # the battery units: green by the cabs, navy by the joint, a chain of arcs between them
@@ -273,7 +273,7 @@ def dukgreen(p,x,mid,cars,A):                                       # DÚK: lime
     if A and not mid: p.thin(fl&(z>3.19)&(z<3.33)&(x>18.68)&(x<23.3),R_)
     def hp(p,x):
         z=p.z; fr=(x>23.3); w=e(z)+.25; s=pchip([1.95,2.3,2.8,3.3,3.7,3.96],[25.9,25.05,24.62,24.25,23.9,23.6],np.clip(z,1.95,3.96)); p.put(fr&(x>s)&(z>1.95),SIL); p.put(fr&(p.ay<w)&(p.nx>.10)&(z>1.44),R_)
-    def face(p,n,yy,z): dukmark(p,n,-yy,z,-.36,1.70,.20); p.put(n&(z<1.62),R_)
+    def face(p,n,yy,z): dukmark(p,n,yy,z,-.36,1.70,.20); p.put(n&(z<1.62),R_)
     return dict(hood=G,cap=(40,41,44),panel=(30,31,34),lamp=R_,door=SIL,chin=(66,68,70),hoodpaint=hp,face=face,roof=(94,97,100),box=(104,108,112),lid=(168,172,174),light=.0,frame=(18,19,22))
 LIVERIES=dict(najbrt1_2=najbrt12,najbrt2=najbrt2,pardubickykraj=pardubice,plzenskykraj=idpk,odis=odis,pidsedocervena=pidgrey,jihomoravskykraj=jmk,cdzelenomodrobila=battery,dukzelenozluta=dukgreen)
 O=dict(V); S=dict(A=True,mid=None)

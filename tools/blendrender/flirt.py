@@ -106,7 +106,7 @@ def paint(p):
         d=fr&rr(yy,z,-.66,.66,3.60,3.84,.03); p.put(d,(34,37,41),.3); p.put(d&(ay<.52)&(z>3.66)&(z<3.79)&(noise(yy,z,.06,3)>.45),(232,150,70)); p.put((z>3.90)&(x>17.9)&(ay<.34)&(x<18.75),(50,54,58),.2); p.put((z>3.90)&(np.hypot(yy,(x-18.5)*1.2)<.12),(232,232,224),.1)
         q=np.abs(yy/1.18)**2.6+np.abs((z-1.81)/.27)**2.2; q2=np.abs(yy/1.05)**2.6+np.abs((z-1.81)/.185)**2.2
         if V["ring"]: p.put(fr&(q<1),BK,.3); p.put(fr&(q<1)&(q2>1),V["ring"])
-        D=np.hypot(ay-.75,z-1.82); p.put(fr&(D<.115),(248,244,222) if not S["tail"] else (226,52,44),.08); p.k[fr&(D<.20)]=(0,0,1); p.k[(p.nx>.03)&(ay>1.18)&(np.abs(z-1.82)<.13)&(x>18.6)]=(0,0,.45); [MK.text(p,fr,-yy,z,-.44,1.74,.15,"LEO",W_,width=.34,slant=.25,bold=.02),MK.text(p,fr,-yy,z,-.06,1.74,.07,"EXPRESS",W_,width=.52,slant=.25)] if LIV=="cernozlata" else leo(p,fr,-yy,z,-.26,1.66,.17); p.seam(fr&(np.abs(z-1.46)<.016),.5)
+        D=np.hypot(ay-.75,z-1.82); p.put(fr&(D<.115),(248,244,222) if not S["tail"] else (226,52,44),.08); p.k[fr&(D<.20)]=(0,0,1); p.k[(p.nx>.03)&(ay>1.18)&(np.abs(z-1.82)<.13)&(x>18.6)]=(0,0,.45); [MK.text(p,fr,yy,z,-.44,1.74,.15,"LEO",W_,width=.34,slant=.25,bold=.02),MK.text(p,fr,yy,z,-.06,1.74,.07,"EXPRESS",W_,width=.52,slant=.25)] if LIV=="cernozlata" else leo(p,fr,yy,z,-.26,1.66,.17); p.seam(fr&(np.abs(z-1.46)<.016),.5)
         MK.greencross(p,x,L,L-2.55,1.30,.19)
     else:
         for w in MID[car]:

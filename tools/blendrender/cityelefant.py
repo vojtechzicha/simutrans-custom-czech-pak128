@@ -95,7 +95,7 @@ def pidgrey(p,x,car):                                               # PID since 
             if car=="071": continue
             MK.text(p,q,u,z,21.05 if not left else L-21.90,1.38,.46,"pid",R_,width=.85,bold=.05); k=23.98 if not left else L-24.62; MK.text(p,q,u,z,k,1.56,.13,"www.pid.cz",R_,width=.66); MK.text(p,q,u,z,k,1.40,.13,"www.cd.cz",R_,width=.62)
             cdword(p,q,u,22.0 if not left else 2.2,3.24,dk,.34,2.1)
-    def face(p,f,yy,z): p.put(f&(z>1.32)&(z<2.05)&(yy>.04)&(yy<.70),RED); cdlogo(p,f,-yy,z,-.56,1.54,.20,(238,240,242)); MK.text(p,f,-yy,z,.10,1.50,.30,"pid",R_,width=.46,bold=.03)
+    def face(p,f,yy,z): p.put(f&(z>1.32)&(z<2.05)&(yy>.04)&(yy<.70),RED); cdlogo(p,f,yy,z,.20,1.54,.20,(238,240,242)); MK.text(p,f,yy,z,-.58,1.50,.30,"pid",R_,width=.46,bold=.03)
     return dict(after=after,roof=(188,191,190),hood=PID_GREY,mask=(30,31,34),maskfoot=2.05,door=(50,51,54),chin=(84,86,88),face=face,light=.26)
 def najbrt1(p,x,car):                                               # 028-030, 061-075: white ends, the double-deck middle navy above, sky between the decks
     z=p.z; a,b=D1(car),D2(car); p.put(z>0,WHITE); m=(x>a-.95)&(x<b+.95); p.put((z>3.20)&m,NAVY); p.put((z>2.09)&(z<3.13),SKY); p.put((z>1.98)&(z<2.09),TBLUE); p.put(z<.91,(70,72,76)); p.put((z<.95)&m,TBLUE); w=(232,236,240)
