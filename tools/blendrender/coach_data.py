@@ -1,16 +1,18 @@
 """Coaches as tables: openings in metres, read off side drawings in scale (vagonWEB, kzc.cz) and photographs. coach.py draws them.
 
 CD (ČD) and RJ (RegioJet): one entry a type, `win` = (from, to, kind) from the front buffers, the same place on both sides.
-  kinds: w glass, f frosted (never lit), m with a bar in the middle, t opening upper part, p panorama, s silvery, v lit below and frosted above
-  door: plug | fold | dbl (two leaves); first = spans with the yellow line; inv = dark window band (restaurant, sleeper, couchette);
-  frame: w white, k black, b blue; roofp / roof: shape of the roof; ac = air conditioning on the roof; vents = ventilators;
+  kinds: w glass, f frosted (never lit), m with a bar in the middle, t opening upper part, d slides down by half, h half as high, p panorama, s silvery, v lit below and frosted above
+  door: plug | fold | wing (one narrow leaf above steps) | dbl (two leaves), a fifth value "wall" = in the colour of the body; first = spans with the yellow line; inv = dark window band (restaurant, sleeper, couchette);
+  frame: w white, k black, b blue; roofp / roof: shape of the roof; ribs = (from the ends, strength, number on either side), top = what stands on the roof
+  (louvre | hatch | fan | box | bump, from, to, half width, across); logo = (side a, side b), logoonly = without the name; apron, endcol, skirt;
   picto = signs on the window band; lift = number of the wide door
   measured on photographs (demo: solve the perspective from equal windows and the ends): num / numb = where the class numbers stand on side a / b, signs / signsb = framed
-  pictograms (from, to, wheel | bike | cup), liftdoor = the low door of the wheelchair lift, winb / doorsb = the other side from its left, wz = glass from .. to above the rail
+  pictograms (from, to, wheel | bike | cup | food | bed | case | seat, height), liftdoor = the low door of the wheelchair lift, winb / doorsb = the other side from its left, wz = glass from .. to above the rail
 COACH[family][row] and PAINT[family, livery][row]: the other operators. `win` and `doors` from the left as side a is seen (side a = the left side of
   the car, its front at the left), winb / doorsb = the other side from its left, if it differs. kinds as above and h high, x dark (staff).
   bands: (from, to, colour, options) up the wall, px = a thin line hanging from `to` (or standing on `from`), marks: (from, to, low, high, colour,
-  options) lettering and logos, read from the left on either side."""
+  options) lettering and logos, read from the left on either side. MORE[family, row] = what the photographs added in January 2027 (measure/COACHES.md): smooth = no
+  ventilators or boxes, ribs, top, apron, num / numb, texts (lettering of ÖBB), numz (height of the class), and what the livery's function in coach.py asks for."""
 def row(start, n, pitch, w, kind="w"): return [(round(start + i * pitch, 2), round(start + i * pitch + w, 2), kind) for i in range(n)]
 E26 = [(0.55, 1.5), (24.9, 25.85)]
 def clear(w):
