@@ -60,15 +60,16 @@ def names(p,x):
         f=lambda c: c if left else l-c                                                # c from the car's front
         if car=="E":
             d=f(11.19+.16) if left else f(10.12-.16)
-            if tail: cls(p,q,u,z,d,"2",5); LIV!="cernooranzova" and cls(p,q,u,z,f(16.80),"2",5)
+            if tail: cls(p,q,u,z,d,"2",5); LIV=="cernozlata" and cls(p,q,u,z,f(16.80),"2",5)
             elif left: cls(p,q,u,z,d,"1",4)
-            else: cls(p,q,u,z,d,"1+",1); cls(p,q,u,z,f(13.20) if LIV=="cernooranzova" else f(11.38),"1",2 if LIV=="cernooranzova" else 4); LIV!="cernooranzova" and (cls(p,q,u,z,f(16.80),"1",4),cls(p,q,u,z,f(5.66),"1+",1))
+            else: cls(p,q,u,z,d,"1+",1); cls(p,q,u,z,f(13.20) if LIV!="cernozlata" else f(11.38),"1",2 if LIV!="cernozlata" else 4); LIV=="cernozlata" and (cls(p,q,u,z,f(16.80),"1",4),cls(p,q,u,z,f(5.66),"1+",1))
         elif MDOOR[car]: a,b=MDOOR[car]; cls(p,q,u,z,f(b+.16) if left else f(a-.16),"2" if car=="4" else "1",4)
         if LIV=="cernozlata":
             if car=="E": a=5.05 if left else l-7.54; MK.text(p,q,u,z,a,1.21,.64,"LEO",W_,width=1.52,slant=.28,bold=.05); MK.text(p,q,u,z,a+1.68,1.21,.25,"EXPRESS",W_,width=2.35,slant=.28)
             if car!="3": a,b=(10.12,11.19) if car=="E" else MDOOR[car]; w=("ECONOMY","ECONOMY") if tail or car!="E" else ("BUSINESS","PREMIUM"); c=f(b) if left else f(a); c0=f(a) if left else f(b); MK.text(p,q,u,z,c0+.10,1.36,.11,w[1] if left else w[0],W_ if w[1]!="PREMIUM" or not left else GOLD,width=.80,slant=.2); MK.text(p,q,u,z,c+.38,1.36,.11,w[0] if left else w[1],W_ if w[1]!="PREMIUM" or left else GOLD,width=.80,slant=.2)
         elif LIV=="cerna":
-            if car=="E": leo(p,q,u,z,(4.40 if left else l-7.60),1.14,.80)
+            if car=="E": leo(p,q,u,z,(4.40 if left else l-7.60),1.14,.80); [eco(p,q,u,z,f(c) if left else f(d),3.01,w,n,k!=left) for c,d,w,n,k in ((7.66,9.05,"Economy" if tail else "Premium","222-237" if tail else "1-6",True),(11.62,13.05,"Economy" if tail else "Business","190-221" if tail else "7-25",False))]
+            elif MDOOR[car]: a,b=MDOOR[car]; eco(p,q,u,z,max(.3,(f(a) if left else f(b))-2.2),3.01,"Economy","60-80",False); eco(p,q,u,z,(f(b) if left else f(a))+.75,3.01,"Economy","26-59",True)
         else:
             if car=="E":
                 leo(p,q,u,z,3.44 if left else l-5.69,1.12,1.0); a=3.32 if left else l-5.78; MK.text(p,q,u,z,a,3.27,.10,"powered by",W_,width=.72); MK.text(p,q,u,z,a+.80,3.27,.19,"renfe",W_,width=.62,slant=.15)
@@ -114,7 +115,9 @@ def paint(p):
         names(p,x)
         if LIV=="cerna" and car=="3":
             for s in (1,-1):
-                u=(LM-x) if s>0 else x; q=p.side(s); o=np.zeros(x.shape,bool); o|=(np.abs(u-6.75)<.10)&(z>1.0)&(z<3.1); o|=(np.abs(np.hypot(u-7.9,(z-1.62)*1.15)-.62)<.10); o|=(np.abs(z-1.62)<.08)&(np.abs(u-7.9)<.6); o|=(np.abs(np.hypot(u-9.5,(z-1.62)*1.15)-.62)<.10); p.put(q&o,OR)
+                u=(LM-x) if s>0 else x; q=p.side(s); o=(np.abs(u-6.3)<.13)&(z>.85)&(z<3.45)                 # "Kolin Procession (50508446496)": as high as the car
+                for c in (7.75,9.95): o|=np.abs(np.hypot(u-c,z-1.78)-.90)<.13
+                o|=(np.abs(z-1.78)<.10)&(np.abs(u-7.75)<.85); o&=~((z<1.66)&(z>1.15)&(u>8.3)&(u<8.75)); p.put(q&o,OR)
     p.put(f&(x<14)&(z>.92)&(z<1.0)&(noise(x,z,.09,11)>.74),(130,132,136)); p.weather(3.95,light=0,dirt=.8)
 def cut(x,y,z):
     if S["car"]=="E": lo=np.interp(np.abs(x-16.0),[1.65,2.0],[.92,.53]); lo=np.where(x<1.9,np.interp(x,[1.45,1.85],[.98,.53]),lo)

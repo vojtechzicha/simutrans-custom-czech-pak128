@@ -6,6 +6,7 @@
 import sys,os,numpy as np
 sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
 from railcar import *
+import marks as MK
 
 L=27.65; LM=25.9; G=.20
 SEC=polysec([(1.14,.18),(1.22,.45),(1.30,.72),(1.36,1.0),(1.40,1.6),(1.38,2.2),(1.28,2.8),(1.15,3.24),(1.01,3.50),(.76,3.65),(.42,3.72),(0,3.74)])
@@ -28,11 +29,13 @@ def paint(p):
         q=p.side(s); W=wins
         if S["kind"]=="683": W=[w for w in wins if not (w[0]>12 and w[0]<20)] if s>0 else [w for w in wins if w[0]<17]                 # the bistro
         for c,w in W: p.win(q,x,c-w/2,c+w/2,2.08,2.72,.13,frame=0)
-        for c in (22.65,) if cab else (1.35,l-1.35):
+        for c in (22.65,) if cab else ():
             p.seam(q&((np.abs(x-c+.46)<.02)|(np.abs(x-c-.46)<.02)|((np.abs(x-c)<.46)&((np.abs(z-.98)<.02)|(np.abs(z-3.10)<.02))))&(z>.96)&(z<3.12),.45); [p.put(q&(np.abs(x-h)<.035)&(z>1.0)&(z<2.5),(150,154,158)) for h in (c-.56,c+.56)]
-            if not cab: p.win(q,x,c-.19,c+.19,2.02,2.72,.10,frame=0)
-        for c in np.arange(6.1,(20.0 if cab else l-6.0),.95): p.put(q&rr(x,z,c,c+.72,.38,.62,.03)&(np.mod(c*7,3)>.9),(12,84,104),.7)                  # grilles in the skirt
-        p.word(q,x,13.0,13.9,1.22,1.60,TQ,size=.12,much=.35) if cab else p.word(q,x,12.5,13.4,1.22,1.60,TQ,size=.12,much=.35); p.word(q,x,9.0,11.6,1.28,1.42,(70,140,160),size=.07)
+        for e in (0,) if cab else (0,l):                                          # the narrow door right at the joint, in the blue of the sill, its window in the dark band
+            d=np.abs(x-e); D=q&(d>.10)&(d<.86)&(z>.55)&(z<3.20); p.put(D&((z>2.86)|(z<1.16)),TQ); p.put(q&(d<.86)&(z>1.80)&(z<2.86),AN,.28); p.seam(q&((np.abs(d-.10)<.018)|(np.abs(d-.86)<.018))&(z>.55)&(z<3.20)|D&(z>3.17),.5); p.win(q,d,.30,.66,1.98,2.76,.06,frame=.03); p.put(q&(d<.10),(196,202,206))
+        for a,w,n in ((6.0,.62,4),(8.9,.62,2),(11.9,.58,4),(14.6,.9,1),(15.9,.9,1),(17.2,.9,1),(18.5,.55,1)):                                       # the grilles in the skirt: long ones of several panels, single ones, two dark slots between
+            for k in range(n): p.put(q&rr(x,z,a+k*w,a+k*w+w-.07,.33,.66,.02),(40,62,70),.7)
+        for a in (8.62,10.5): p.put(q&(np.abs(x-a-(z-.5)*.3)<.07)&(z>.33)&(z<.66),(18,22,24))
     p.seam(f&(np.abs(z-.72)<.014)&(x>5.4),.6)
     if cab:
         zl=np.interp(x,[20.2,23.43],[3.30,2.62]); r=(x>20.2)&(x<=23.5); p.put(r&(z>zl),AN); p.put(r&(z>zl-.30)&(z<=zl),TQ); p.put((z>3.40)&(x>18.0)&(x<=20.25)&(ay<(x-18.0)*.46),AN)
@@ -42,7 +45,16 @@ def paint(p):
         for s in (1,-1): q=p.side(s)&(x<26.6); p.glass(q&poly(x,z,[(26.05,2.44),(25.1,2.46),(23.98,2.64),(23.98,3.24),(24.62,3.26),(25.2,3.0)]),False,(30,36,44)); p.put(q&(np.abs(x-24.55)<.03)&(z>2.5)&(z<3.25),(50,54,60))
         fr=(p.nx>.10)&(x>24.2); hw=np.interp(z,[2.28,3.36],[1.10,.92]); g=fr&(z>2.28)&(z<3.36)&(ay<hw); p.put(g,(30,34,40),.2); i=fr&rr(yy,z,-.99,.99,2.40,3.27,.14)&(ay<hw-.08); p.glass(i,False,(70,84,96)); p.put(i&(z>2.86)&(z<3.20),(104,118,128),.3); [p.put(i&(np.abs(yy-s*(.62-(z-2.4)*.45))<.028)&(z<2.95),(16,17,19)) for s in (-1,1)]
         n=fr&(x>26.0); e=n&poly(ay,z,[(.56,1.72),(.66,1.62),(1.02,1.66),(1.16,1.80),(1.10,1.96),(.74,1.98)]); p.put(e,(40,44,50),.15); D=np.hypot(ay-.90,z-1.80); p.put(n&(D<.105),(248,244,222) if not S["tail"] else (226,52,44),.08); p.k[n&(D<.20)]=(0,0,1); p.k[(p.nx>.03)&(ay>1.16)&(np.abs(z-1.80)<.13)&(x>26.0)]=(0,0,.45)
-        p.put(n&rr(yy,z,-.17,.17,1.70,1.88,.06)&((ay>.10)|(z<1.75)|(z>1.83)),(22,140,166)); p.word(n,yy,-.40,.40,1.34,1.47,(22,140,166),size=.05,much=.4); p.seam(n&((np.abs(ay-.72)<.014)&(z<1.50)&(z>.80)|(np.abs(z-1.52)<.012)&(ay<.72)),.6); p.put(n&rr(yy,z,-.10,.10,.80,.98,.02),(24,26,30),.6); p.seam(f&(np.abs(x-25.9)<.018)&(z<2.0),.6)
+        MK.cdlogo(p,n,-yy,z,-.17,1.70,.19,(22,140,166)); MK.text(p,n,-yy,z,-.40,1.33,.15,"682 001" if S["tail"] else "681 001",(22,140,166),width=.78); p.seam(n&((np.abs(ay-.72)<.014)&(z<1.50)&(z>.80)|(np.abs(z-1.52)<.012)&(ay<.72)),.6); p.put(n&rr(yy,z,-.10,.10,.80,.98,.02),(24,26,30),.6); p.seam(f&(np.abs(x-25.9)<.018)&(z<2.0),.6)
+    for q,u,left in MK.both(p,x,l):                                              # ČD's sign with its words, the number, the class beside the door; 681 and 682 have sign and number the other way round
+        TL=(30,140,164); BN=(214,218,220)
+        def sign(a): MK.cdlogo(p,q,u,z,a,1.26,.38,TL)
+        def num(a,t): MK.text(p,q,u,z,a,1.40,.15,t,TL,width=2.2)
+        if cab and left: (sign(13.42),num(17.50,"CZ-ČD 93 54 6 682")) if S["tail"] else (num(14.85,"CZ-ČD 93 54 6 681"),sign(19.88))
+        elif cab: sign(15.48); MK.text(p,q,u,z,16.20,1.34,.22,"České dráhy",TL,width=1.5); p.word(q,u,16.20,17.05,1.20,1.26,TL,size=.04,much=.5); num(10.1,"CZ-ČD 93 54 6 68"+"12"[S["tail"]])
+        else: sign(6.6 if left else l-9.4); MK.text(p,q,u,z,7.35 if left else l-8.65,1.34,.22,"České dráhy",TL,width=1.5); num(10.2 if left else l-14.2,"CZ-ČD 93 54 6 0"+S["kind"][1:])
+        for c in ((1.45,) if cab else (1.45,l-1.45)):
+            a=l-c if left else c; MK.digit(p,q,u,z,a,1 if S["kind"]=="081" or cab and not S["tail"] else 2,BN,2.52,2.76); [p.put(q&(np.abs(u-a)<.055)&(np.abs(z-2.42+.11*k)<.04),(150,154,158)) for k in range(4)]
     p.weather(3.50,light=.10,ends=None,soot=[(12.5,0,4.5,.9,.16)],dirt=1)
 def cut(x,y,z):
     l=L if S["kind"]=="E" else LM; a,b=3.5,(22.4 if S["kind"]=="E" else l-3.5); lo=np.maximum.reduce([np.interp(np.abs(x-c),[1.75,2.05],[.74,.18]) for c in (a,b)]); lo=np.where(x<a,.74,lo); lo=np.where(x>b,np.interp(x,[24.0,24.5],[.74,.18]) if S["kind"]=="E" else .74,lo); return z<np.maximum(lo,np.where((x>5.5)&(x<(20.4 if S["kind"]=="E" else l-5.5)),.26,.0))
