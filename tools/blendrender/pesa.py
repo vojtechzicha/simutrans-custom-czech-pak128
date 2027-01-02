@@ -7,6 +7,7 @@
 import sys,os,numpy as np
 sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
 from railcar import *
+import marks as MK
 
 NUM=FAM.split("/")[1]; T={"654":"eu","655":"eu","666":"ir","667":"ir","21wea":"e2","22wed":"e2"}[NUM]; G=.34 if T=="e2" else .30
 CAR={"654":[25.85,25.85],"655":[25.8,23.9,25.8],"666":[26.5,26.0,26.0,26.5],"667":[26.5,26.0,26.5],"21wea":[22.0,16.5,22.0],"22wed":[22.0,16.45,16.45,22.0]}[NUM]
@@ -33,7 +34,9 @@ def fill(gaps):
 def layout(k):
     l=CAR[k]; cab=k in(0,len(CAR)-1)
     if NUM=="654" or (NUM=="655" and cab):
-        lo=[(8.05,9.4),(11.75,13.1),(13.4,14.2),(16.8,18.1),(18.5,19.8)]; return [(a,b,*HI) for a,b in ((5.45,6.1),(6.4,7.7),(20.2,21.6),(21.9,23.2),(23.6,25.0))]+[(a,b,*LO) for a,b in lo],[(9.65,11.4)]
+        lo=[(8.05,9.4),(11.75,13.1),(13.4,14.2),(16.8,18.1),(18.5,19.8)]; h=((5.45,6.1),(6.4,7.7),(20.2,21.6),(21.9,23.2),(23.6,25.0))
+        if NUM=="655" and k: lo=[(8.05,9.4),(11.7,13.1,-1),(13.45,14.85),(15.3,16.65),(17.0,18.45),(18.75,20.1)]; h=h[1:]             # 955, "655 podbaba1" and "podbaba2"
+        return [(w[0],w[1],*HI) for w in h]+[(w[0],w[1],*LO,*w[2:]) for w in lo],[(9.65,11.4)]
     if NUM=="655": return [(a,b,*HI) for a,b in ((1.0,2.2),(2.7,3.9),(4.4,5.6),(18.2,19.5),(19.9,21.2),(21.7,22.9))]+[(a,b,*LO) for a,b in ((6.0,7.4),(9.8,10.9),(11.4,12.5),(13.0,14.2),(16.5,17.9))],[(7.75,9.5),(14.5,16.2)]
     if T=="ir":
         h,w=(1.86,2.72),(1.28,2.16); d=(10.8,12.0) if cab else (l-7.6,l-6.4)
@@ -48,27 +51,49 @@ S=dict(k=0,cab=True,tail=False); O={}
 LIME=(112,186,34); ELY=(238,170,26); GR=(206,209,211); AZ=(22,112,184); IRY=(238,158,16); SILV2=(190,195,199)
 def text(p,m,a,b,z0,z1,col,size=.10,much=.40,sides=(1,-1)):
     for s in sides: q=p.side(s); u=(m-a) if (s>0)==S["cab"] or 0 else (b-m); p.put(q&(m>a)&(m<b)&(p.z>z0)&(p.z<z1)&(noise(u,p.z,size,9)>much),col)
-def rjlogo(p,m,a,b,z0,z1,c1=(200,34,36),c2=(30,60,140)):
-    """|| REGIOJET, read from the left on both sides; on its left side a cab car is seen with the cab at the left"""
-    for s in (1,-1):
-        q=p.side(s)&(m>a)&(m<b)&(p.z>z0)&(p.z<z1); u=((m-a) if (s>0)==S["cab"] or not S["cab"] and s<0 else (b-m))/(b-a); k=(u<.05)|((u>.08)&(u<.13))|((u>.18)&(noise(u*(b-a),p.z,.09,9)>.36)); p.put(q&k&(u<.66),c1); p.put(q&k&(u>=.66),c2)
+def sides(p,m):
+    """both sides as (points, u from the left end as it is seen, left side?, metres from the cab or the front -> u); m = metres from the cab"""
+    l=CAR[S["k"]]
+    for s in (1,-1): left=s>0; yield p.side(s),(m if left else l-m),left,(lambda a,b=0,left=left: a if left else l-a-b)
+def rj(p,m,a,w,z0,h,c1=(200,34,36),c2=(30,60,140),slant=0.):
+    """|| REGIOJET w metres long, a = its end nearer to the cab; the last three letters in c2"""
+    for q,u,left,f in sides(p,m):
+        o=f(a,w); z=p.z; t=w*.022; [p.put(q&(np.abs(u-o-k*w-slant*(z-z0))<t)&(z>z0)&(z<z0+h),c1) for k in (.025,.10)]; k=w*.84/9.4; MK.text(p,q,u,z,o+w*.16,z0,h,"REGIO",c1,width=k*5.8,slant=slant,bold=.03); MK.text(p,q,u,z,o+w*.16+k*6.0,z0,h,"JET",c2,width=k*3.4,slant=slant,bold=.03)
+def classes(p,m,a,b,col=(232,234,236),one=False,z0=2.72,z1=2.96):
+    """the figures on the two leaves of a door: 1 on the one towards the cab"""
+    for q,u,left,f in sides(p,m): MK.digit(p,q,u,p.z,f(a+(b-a)*.28),1 if one else 2,col,z0,z1); MK.digit(p,q,u,p.z,f(a+(b-a)*.72),2,col,z0,z1)
+def signs(p,m,a,b,col,z=(1.02,)):
+    for q,u,left,f in sides(p,m): [p.put(q&(np.hypot(u-f(a+(b-a)*k),p.z-c)<.075),col) for k in (.28,.72) for c in z]
 def quarter(m,z,c,r,zb,h): return (m<c)&(z>zb)&(((c-m)/r)**2+((z-zb)/h)**2<1)
 
 def dukgreen(p,x,m):                                                # 654: lime, a black band with yellow REGIOJET strips, the face framed in yellow
-    z=p.z; f=p.flank; cab=S["cab"]; p.put(z>0,LIME); p.put(z<.86,(66,69,72)); q=f&(z>1.30)&(z<2.92)&(m>4.35+(z-1.3)*.6); p.put(q,(30,32,35),.28)
-    for a,b in ((4.35,7.6),(20.2,25.6)): p.put(f&(z>1.28)&(z<1.78)&(m>a+(z-1.3)*.6*(a<6))&(m<b),ELY)
-    rjlogo(p,m,4.9,6.7,1.40,1.68); rjlogo(p,m,20.5,22.4,1.40,1.68)
-    return dict(door=(176,180,183),frame=ELY,panel=ELY,field=(24,26,29),lamp=(24,26,29),skirt=(64,67,71),roof=(78,82,86),box=(62,66,70),lid=(112,117,121),hood=LIME,sweep=SILV2,cabw=True)
+    z=p.z; f=p.flank; cab=S["cab"]; p.put(z>0,LIME); p.put(z<.86,(66,69,72)); q=f&(z>1.30)&(z<2.92)&(m>4.82+(z-1.28)*.33); p.put(q,(30,32,35),.28)
+    for a,b in ((4.82,7.6),(20.2,25.6)): p.put(f&(z>1.28)&(z<1.78)&(m>a+(z-1.28)*.33*(a<6))&(m<b),ELY)
+    def after():
+        rj(p,m,5.45,1.35,1.40,.26,(150,34,40),(60,40,84)); rj(p,m,22.0,1.35,1.40,.26,(150,34,40),(60,40,84)); classes(p,m,9.65,11.4,(60,64,68)); signs(p,m,9.65,11.4,(70,80,90),(1.05,))
+        for q,u,left,g in sides(p,m):                                                # the kraj's sign and words behind the face
+            a=g(2.75,.95); [p.put(q&(np.hypot(u-a-.14-dx,z-1.50-dz)<.085),c) for dx,dz,c in ((0,.12,(60,150,80)),(-.09,0,(50,120,190)),(.09,0,(230,170,40)),(0,-.12,(200,50,60)))]; [MK.text(p,q,u,z,a+.34,1.58-.13*k,.09,t,(232,238,226),width=w) for k,(t,w) in enumerate((("DOPRAVA",.46),("ÚSTECKÉHO",.58),("KRAJE",.34)))]
+            MK.text(p,q,u,z,g(3.60,.40),.98,.13,"pesa",(70,120,40),width=.40)
+    return dict(after=after,door=(176,180,183),frame=ELY,panel=ELY,field=(24,26,29),lamp=(24,26,29),skirt=(64,67,71),roof=(78,82,86),box=(62,66,70),lid=(112,117,121),hood=LIME,sweep=SILV2,cabw=True)
 def pid(p,x,m):                                                     # 655: PID grey, black glazing that steps down between the bogies, red by the doors
-    z=p.z; f=p.flank; cab=S["cab"]; K=(33,35,38); p.put(z>0,PID_GREY); p.put(z<.72,(66,69,72)); r=(11.5,16.4) if cab else (9.55,14.45); p.put(f&(m>r[0])&(m<r[1])&(z>.72),RED); p.put((m>r[0])&(m<r[1])&(z>3.2)&(z<3.74),RED)
-    hi=(m<9.6)|(m>20.1) if cab else (m<7.7)|(m>16.25); p.put(f&hi&(z>1.90)&(z<3.28),K,.25); p.put(f&~hi&(z>1.28)&(z<2.52),K,.25)
-    if cab: text(p,m,16.9,18.2,2.78,3.12,(206,50,50)); rjlogo(p,m,4.9,7.3,1.16,1.58,(34,36,40),(34,36,40))
-    if S["tail"]: p.put(f&(m>3.9)&(m<9.5)&(z>3.28)&(z<3.46),YEL)
-    return dict(door=(40,42,45),frame=PID_GREY,panel=PID_GREY,field=(24,26,29),lamp=(24,26,29),skirt=(64,67,71),roof=(120,124,127),box=(88,92,96),lid=(150,154,157),hood=PID_GREY,sweep=None,cabw=True,redface=True,light=.1)
+    z=p.z; f=p.flank; cab=S["cab"]; K=(33,35,38); p.put(z>0,PID_GREY); p.put(z<.72,(66,69,72)); r=(11.5,16.75) if cab else (9.55,14.45); p.put(f&(m>r[0])&(m<r[1])&(z>.72),RED); p.put((m>r[0])&(m<r[1])&(z>3.2)&(z<3.74),RED)
+    hi=(m<9.6)|(m>20.1) if cab else (m<7.7)|(m>16.25); arch=np.ones_like(hi) if not cab else (m>4.08)|(((4.08-m)/2.0)**2+((z-1.90)/1.38)**2<1)     # the band ends at the cab in a quarter of an ellipse
+    p.put(f&hi&arch&(z>1.90)&(z<3.28),K,.25); p.put(f&~hi&(z>1.28)&(z<2.52),K,.25); R_=(206,44,48); W=(226,228,230)
+    if cab: p.put(f&(m>5.8)&(m<9.6)&(z>3.30)&(z<3.44),YEL) if S["tail"] else None
+    def after():
+        for a,b in layout(S["k"])[1]:
+            classes(p,m,a,b,W,one=S["tail"]); signs(p,m,a,b,(150,154,158),(1.10,1.30,2.20))
+        if not cab: return
+        rj(p,m,4.85,1.68,1.38,.31,(34,36,40),(34,36,40))
+        for q,u,left,g in sides(p,m):
+            a=g(16.9,1.0); MK.text(p,q,u,z,a if left else a+.15,2.90,.42,"pid",R_,width=.80,bold=.05); c=g(18.6); p.put(q&(np.hypot(u-c,z-3.04)<.16),(30,44,70)); MK.text(p,q,u,z,c-.06,2.95,.18,"S",W,width=.12)
+            a=g(2.45,.92); MK.text(p,q,u,z,a+.22 if not left else a,1.50,.10,"www.pid.cz",R_,width=.72); MK.text(p,q,u,z,a,1.34,.10,"www.regiojet.cz",R_,width=.95); MK.text(p,q,u,z,g(3.62,.38),.98,.12,"pesa",(130,134,138),width=.38)
+            p.put(q&(np.abs(u-g(14.0))<.16)&(np.abs(z-2.72)<.12),(28,30,32))
+    return dict(after=after,door=(40,42,45),frame=PID_GREY,panel=PID_GREY,field=(24,26,29),lamp=(24,26,29),skirt=(64,67,71),roof=(120,124,127),box=(88,92,96),lid=(150,154,157),hood=PID_GREY,sweep=None,cabw=True,redface=True,light=.1,num="655 001" if not S["tail"] else "955 001")
 def rjyellow(p,x,m):                                                # 666, 667: RegioJet yellow, black band, silver edge along the screen
     z=p.z; f=p.flank; p.put(z>0,IRY); p.put(z<.62,(40,42,45)); p.put((z>3.60)&(m>(7.2 if S["cab"] else -1)),(78,82,86)); s=5.15+(z-1.7)*-.35 if S["cab"] else -9
     p.put(f&(z>1.70)&(z<3.02)&(m>s),(31,33,36),.28)
-    for a,b,z0,z1 in layout(S["k"])[0]:
+    for a,b,z0,z1,*_ in layout(S["k"])[0]:
         if z0<1.5: p.put(f&rr(m,z,a-.13,b+.13,z0-.12,1.8,.05),(31,33,36),.28)
     if S["cab"]: rjlogo(p,m,6.0,7.9,1.18,1.52); text(p,m,15.6,17.6,2.78,2.96,(222,224,226),.08) if not S["tail"] else None
     else: text(p,m,13.4,15.2,2.78,2.96,(222,224,226),.08)
@@ -94,7 +119,8 @@ def face_eu(p,x,m):
     z,ay,yy=p.z,p.ay,p.y; f=(p.nx>.06)&(m<4.2); hw=np.interp(z,[2.0,2.25,3.5,4.0,4.2],[.84,.94,.92,.80,.62]); fr=f&(ay<hw+.13)&(z>1.62); p.put(fr|((z>3.95)&(m<3.3)&(ay<hw+.13)),O["frame"])
     if O["sweep"]: e=pchip([2.3,2.8,3.3,3.8,4.28],[.9,1.35,2.1,3.3,6.0],np.clip(z,2.3,4.28)); p.put((m<e)&(z>2.45)&(ay>=hw+.13),O["sweep"])
     if O.get("redface"): p.put(fr&(yy>.06)&((z<2.06)|(ay>hw)),RED); p.put(f&(yy>hw)&(z>1.62)&(z<4.1)&(ay<hw+.16),RED)
-    g=f&(ay<hw)&(z>2.04)&(z<4.16); p.put(g,O["field"],.22); i=g&(ay<hw-.10)&(z>2.34)&(z<3.50); p.glass(i,False,(70,83,94)); p.put(i&(z>2.92)&(z<3.34),(124,134,140),.3); p.put(i&(np.abs(yy-.50+(z-2.3)*-.10)<.026)&(z<3.2),(14,14,16)); p.put(g&(z>3.58)&(z<3.74)&(ay<.52)&(noise(yy,z,.06,3)>.45),(226,140,60)); p.word(g,yy,-.34,.34,2.12,2.24,(226,228,230),size=.05,much=.4)
+    g=f&(ay<hw)&(z>2.04)&(z<4.16); p.put(g,O["field"],.22); i=g&(ay<hw-.10)&(z>2.34)&(z<3.50); p.glass(i,False,(70,83,94)); p.put(i&(z>2.92)&(z<3.34),(124,134,140),.3); p.put(i&(np.abs(yy-.50+(z-2.3)*-.10)<.026)&(z<3.2),(14,14,16)); p.put(g&(z>3.58)&(z<3.74)&(ay<.52)&(noise(yy,z,.06,3)>.45),(226,140,60)); MK.text(p,g,yy,z,-.36,2.11,.13,O.get("num","1 654 001"),(226,228,230),width=.72)
+    if O.get("redface"): MK.text(p,f,yy,z,-.44,1.74,.22,"pid",RED,width=.36,bold=.02); MK.text(p,f,yy,z,.12,1.72,.11,"REGIOJET",(240,240,242),width=.44)
     for c in (.74,): lamp(p,f,c,1.83,.085,OFF,OFF)
     b=f&(z>1.22)&(z<=1.62)&(ay<1.02); p.put(b,O["lamp"],.3); p.put(b&(ay>.44)&(ay<.98)&(z>1.29)&(z<1.56),(58,66,74),.15); D=np.hypot(ay-.76,z-1.43); p.put(b&(D<.115),W2 if S["tail"] else W1,.08); p.k[f&(D<.20)]=(0,0,1); p.k[(p.nx>.03)&(ay>1.14)&(np.abs(z-1.43)<.13)&(m<2.2)]=(0,0,.45); p.put(f&(ay<.54)&(z<=1.22)&(z>.6),(20,21,23),.7)
 def face_ir(p,x,m):
@@ -112,14 +138,15 @@ def paint(p):
     x=p.x; l=CAR[S["k"]]; m=l-x; z=p.z; f=p.flank; O.clear(); O.update(LIV_[LIV](p,x,m))
     if S["cab"]: {"eu":face_eu,"ir":face_ir,"e2":face_e2}[T](p,x,m)
     w,d=layout(S["k"])
-    for a,b,z0,z1 in w: p.win(f,m,a+.03,b-.03,z0,z1,.11,frame=.04,fcol=(24,26,29),vent=.28 if (T!="eu" and z1>2.3) else 0)
+    for a,b,z0,z1,*o in w: p.win(p.side(o[0]) if o else f,m,a+.03,b-.03,z0,z1,.11,frame=.04,fcol=(62,64,67) if T=="eu" else (24,26,29),vent=.28 if (T!="eu" and z1>2.3) else 0)
     for a,b in d:
         z1=2.94 if T!="ir" else 2.74; q=f&(m>a)&(m<b)&(z>.60)&(z<z1); c=(a+b)/2; p.put(q,O["door"],.35)
         for u,v in (((a+.15,c-.12),(c+.12,b-.15)) if T!="ir" else ((a+.28,b-.28),)): p.win(f,m,u,v,1.24,2.56,.10,frame=.035)
         p.seam(f&((np.abs(m-a)<.02)|(np.abs(m-b)<.02)|((np.abs(m-c)<.02)&(T!="ir"))|((np.abs(z-z1)<.02)&(m>a)&(m<b)))&(z>.6)&(z<z1+.02),.5)
     if S["cab"] and T=="eu":
-        q=f&quarter(m,z,4.62,1.72,2.02,1.30); p.put(q,(34,37,41),.2); p.put(f&quarter(m,z,4.50,1.48,2.12,1.10),(50,58,66),.1); p.put(f&(np.abs(m-3.95)<.03)&(z>2.1)&(z<3.2)&q,(34,37,41)); p.win(f,m,4.86,5.18,2.24,3.12,.06,frame=.04,lit=False)
-    if S["cab"]: p.seam(f&(np.abs(m-4.72)<.017)&(z>.6),.6) if T=="eu" else None
+        q=f&quarter(m,z,3.98,1.72,2.02,1.30); p.put(q,(34,37,41),.2); p.put(f&quarter(m,z,3.88,1.50,2.12,1.10),(50,58,66),.1); p.put(f&(np.abs(m-3.48-(z-2.1)*.12)<.045)&(z>2.1)&(z<3.1)&q,(150,156,160) if NUM=="655" else (34,37,41)); p.win(f,m,4.36,4.80,2.26,3.14,.06,frame=.045,lit=False,fcol=(62,64,67))   # the seam of the nose at 4.08 m: both photographs of the 955
+    if S["cab"]: p.seam(f&(np.abs(m-4.08)<.017)&(z>.6),.6) if T=="eu" else None
+    O.get("after") and O["after"]()
     p.put(f&(z>.98)&(z<1.06)&(noise(x,z,.09,11)>.76)&(m>5),(120,124,128)); roofz=3.42 if T=="eu" else 3.5
     if T=="eu": p.put((z>3.70)&(z<=3.82)&(m>6.0),O["roof"],.6)
     if T=="e2": p.put((z>3.95)&(p.ay<.9)&(m>4.6),O["roof"],.6)
