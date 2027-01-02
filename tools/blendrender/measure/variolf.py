@@ -1,5 +1,5 @@
 """Vario LF: "Ostrava (8522078608)" (1329, the left side and the face, 2592 px) and "Olomouc, Vario LF+O č. 108 and 107" (108, the door side and the face, 3840 px); 15.1 m long and 2.48 m wide are published, the body 3.058 m high.
-The scale along the car is loose here (it hangs on the guess d3b = 13.65): variolf23.py shows that every m must be taken 1.044 times."""
+The scale along the car is loose here and hangs on d3b = 14.21, the mirror image of the front door (see variolf23.py)."""
 from cam import *
 C=Cam(15.1,1.24); C.pic(1,"vlf1329.jpg",(2592,1944),(259,699,.8748),(-7.,-6.5,1.7,1.,0.,1.5),3000); C.pic(2,"vlfo.jpg",(3840,2400),(691,1296,.9407),(-9.,9.,1.7,2.,0.,1.5),4500)
 for k,Q in {"belt":[(620,547),(880,540),(1067,537),(1225,531),(1630,520),(1738,517)],"low":[(1268,600),(1370,598),(1518,590),(1600,588)],"wtop":[(620,203),(860,211),(1230,240),(1480,268)],"bar":[(620,312),(1230,333),(1500,347)],"sk":[(600,885),(860,850),(1150,815)],"skl":[(1212,823),(1600,770)],"ste":[(870,715),(1180,690),(1670,650)]}.items(): C.edge(1,k,1,*Q,guess=dict(belt=1.45,low=1.1,wtop=2.66,bar=2.2,sk=.4,skl=.3,ste=.8)[k])
@@ -13,9 +13,9 @@ C.mid(1,lo=((195,648),(0.,1.1)),nu=((198,697),(0.,.95))); C.O.append((2,*C.xy(2,
 C.rail(1,1,(0,1516,.9774),(0,384),(300,340),(600,293),(860,262)); C.rail(2,1,(1382,1872,1.3023),(1250,357),(1500,407),(1700,440),(1900,470)); C.rail(2,-1,(1382,1872,1.3023),(1050,404),(1290,447),(1500,482),(1750,537),(1900,564))
 # the ends narrow like those of every T3: half width 1.24 m between M0 metres from the front and the rear, the inner edges of the end doors, then TP metres less for every metre
 import os
-M0=(2.25,2.85); TP=float(os.environ.get("TP",".17")); SLANT=("a","d1a","d1b","d3a","d3b","end")
+M0=(2.35,2.35); TP=float(os.environ.get("TP",".17")); SLANT=("a","d1a","d1b","d3a","d3b","end")
 def width(m): return 1.24-TP*max(0.,M0[0]-m,M0[1]-15.1+m)
-D=C.out([("lo.m",.0),("d3b",13.65),("rf.z",3.05)]); GS=dict(a=1.35,d1a=1.45,d1b=2.8,d3a=12.3,d3b=13.65,end=14.8)
+D=C.out([("lo.m",.0),("d3b",14.21),("rf.z",3.05)]); GS=dict(a=1.35,d1a=1.45,d1b=2.8,d3a=12.8,d3b=14.21,end=14.2)
 def slanted(G): return [(*o[:4],(1 if o[4]>0 else -1)*width(G[o[3]]),o[5]) if isinstance(o[3],str) and o[3] in SLANT and o[4] in(-1,1) else o for o in C.O]
 def settle(n=5,G=None):
     G=dict(GS,**(G or {})); R=None

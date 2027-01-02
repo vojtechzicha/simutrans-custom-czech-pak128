@@ -15,7 +15,7 @@ def taper(m): mm=m-G0; return 1-TP*np.maximum(0,np.maximum(M0-mm,M1-B+mm))/1.25
 def nose(z): return (G0+float(pchip(NZ,NM,np.array([min(max(z,.33),3.05)]))[0]),*((.74,2.3,.06) if not ANG else (.46,3.0,.12)))
 def dip(mm,hi,lo,k=.55): return hi if DIP is None else np.interp(mm,[DIP[0]-.15,DIP[0]-.15+k,DIP[1]+.15-k,DIP[1]+.15],[hi,lo,lo,hi])       # a line that goes down with the floor
 W0,W1=1.72,2.53; BELT=1.63; LOW=.76                                         # windows, the belt under them, the line over the skirt
-DOORS=[(.78,2.14),(6.42,7.78),(11.22,12.60)]; RW=[(2.30,3.62),(3.74,5.06),(5.14,6.30),(7.94,9.28),(9.44,10.86)]
+DOORS=[(.80,2.14),(6.75,8.11),(11.50,12.86)]; RW=[(2.25,3.58),(3.71,5.06),(5.19,6.56),(8.30,9.66),(9.80,11.16)]       # from above: the posts of this side stand 1.49 m apart like those of the other
 LW=[(1.24,2.62),(2.78,4.12),(4.25,5.58),(5.73,7.05),(7.21,8.52),(8.69,10.0),(10.17,11.46),(11.66,12.74)]; LR=LL=[]; DIP=None; BOG=(3.8,10.2)
 if PLF:                                                                    # the low floor in the middle: 1.1 m longer, windows and door reaching down (a7 "Liberec tram 2022 7", a6 "Liberec tram 2022 3")
     DOORS=[(.78,2.14),(6.86,8.24),(12.32,13.70)]; RW=[(2.30,3.62),(3.74,5.06),(9.98,11.0),(11.12,12.16)]; LR=[(5.30,6.66),(8.42,9.76)]; LW=[(1.24,2.62),(2.78,4.10),(4.24,5.24),(9.86,11.1),(11.26,12.5),(12.66,13.84)]; LL=[(5.42,6.80),(6.92,8.18),(8.30,9.68)]; DIP=(5.0,10.1); BOG=(3.8,11.3)
