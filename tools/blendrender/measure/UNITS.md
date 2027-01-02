@@ -36,7 +36,7 @@ from Wikimedia Commons unless said; their names stand at the head of each script
 | metro 81-71M, M1 | displays, the winged M, the Emirates train's palms, tower, camel and jeep | the line along the Emirates train's roof can't be read |
 | Vectron 193, 384, 5370 | ZSSK's emblem and "DRŽÍME SLOVENSKO V POHYBE", "MORZE AŻ DO CZECH", the seven cities of 193 428, "We connect people and places", faces with name, logo, number | the small line of the Adriatic Express |
 | 242, 380 | see above; Najbrt 1.2 of the 242 (white up to the middle of the door), roof grilles of the 380 | 380.017 wears Kometa Brno, no sheet yet |
-| 162, 163, 362, 371, 361.1 | RegioJet's letters over the whole porthole side, a black ČD on the belt paints, "Pepin" | |
+| 162, 163, 362, 371, 361.1 | RegioJet's letters over the whole porthole side, a black ČD on the belt paints, "Pepin"; the 371.005 is raspberry red with the yellow line inside the cream (it was light red, the line above the cream) | |
 | 151, 111, 113, 210, Taurus, TRAXX, EP09, EU07, ER20, 749, 750, 751, 754 | lettering and plates; no belt across the cab of the 113.001 and the blue and red 210; ČD on the frame of 113.001 | |
 | 714 | everything: cab 4.30 to 6.95 m with slanted door corners, tall louvred leaves, lamps in boxes of their own, both faces of the Cyklohráček | |
 | 743.2, 704, 794, 799, 703, 740, 708, 730 | the whole body: each rebuilt on one or two photographs; the 799's roof is a visor longer at the top, the 730's cab stood 0.6 m too far forward and has an exhaust box on either side | 704 in Najbrt 1.2, 799 in Najbrt 2 (painted like the 704), the left side of the 730 |
