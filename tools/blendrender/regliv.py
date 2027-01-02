@@ -106,7 +106,7 @@ def cdbus(G):                                                                 # 
     def w(p,s,u,z,a,G): c=min(.30,.30*(G.BZ-.30),G.w/3.4); e=_loco_letters(p,s,u,z,a,G.BZ-.10-c,c,"CD",t((30,52,120)),.66); _loco_letters(p,s,u,z,e,G.BZ-.10-c,c,"BUS",t(RIB),.66)
     return dict(vydos(G),extra=and_(ribbon_(G),mark(w)(G,G.A0+1.0,G.A0+3.0)))
 # ---- Zlínský and Olomoucký kraj
-def idsjmkman(G): R_=(225,27,34); return P(roof=(224,226,226),low=[(.50+.28*(G.BZ>1.05),(154,152,148))],cant=R_,led=GREEN_LED,cap=(224,226,226),pod=(224,226,226))     # the MANs: light roof, red only along its edge
+def idsjmkman(G): R_=(225,27,34); return P(roof=(224,226,226),low=[(.50+.28*(G.BZ>1.05),(154,152,148))],cant=R_,cantline=R_,led=GREEN_LED,cap=(224,226,226),pod=(224,226,226),**(dict(ends=lambda p,m,x,z,G:p.put((m<.3)&(p.nx>.3)&(p.ay<.60)&(z>.505)&(z<.735),BLK_)) if G.kind=="man2" and G.BZ>1.3 else {}))      # the dark panel of 6J9 5212     # the MANs: light roof, red only along its edge
 def idzk(G):                                                                  # violet roof, combs of navy strokes at both ends of the lower body
     V=(176,132,222)
     def f(p,m,x,z,R,Lf): [p.put(p.flank&(z<G.BZ-.05)&(z>.42+.5*(d/2.4))&(d>.25)&(d<2.4)&(np.mod(d,.26)<.11),t((40,48,110))) for d in (x,np.abs(m-G.A0-2.1)+.25)]
@@ -191,8 +191,8 @@ def plzenskykraj(G):                                                          # 
             if A0>2: arc(p,s,m,z,(A0-1.75,.70),(A0-1.35,bf-.22),(A0-.45,bf-.02),K3)
             arc(p,s,m,z,(A0+(.40 if A0>2 else .75),bf+.05),(A0+1.20,bf-.26),(A0+1.95,.48),K3); A1-A0>4.6 and arc(p,s,m,z,(A1-1.15,float(level(G,np.array([A1-1.2]))[0])+.04),(A1-1.72,br-.45),(A1-1.90,.62),K3[::-1])
             arc(p,s,m,z,(Ar-1.20,h-.04),(Ar+.25,h+.28),(Ar+1.40,.50),K3[::-1]); B-Ar>2.9 and arc(p,s,m,z,(B-1.75,.74),(B-.95,.84),(B-.25,min(1.42,br-.05)),K3)
-    w=lambda p,s,u,z,a,G:p.word(s,u,a,a+1.05,G.BZ-.34,G.BZ-.20,t((226,234,244)),size=.07); H=G.BZ+(.16 if dy else .50); nose=lambda p,m,x:(p.ay<(.50 if dy else .80))&(m<(1.1 if dy else .9))&(p.z<1.46)
-    return P(low=[(G.BZ+.01,B_)],chin=WH,nose=WH,rear=B_,rbump=B_,extra=and_(f,mark(w)(G,A0+2.0,A0+3.1)),swap=[(lambda p,m,x:(x<.6)&(p.z>H),t(B_),t(WH)),(nose,t(WH),t(B_))]+([] if dy else [(lambda p,m,x:(p.ay<.80)&(m<.5)&(p.z<.8),t(WH),t(B_))]),
+    w=lambda p,s,u,z,a,G:p.word(s,u,a,a+1.05,G.BZ-.34,G.BZ-.20,t((226,234,244)),size=.07); H=G.BZ+(.16 if dy else .50); nose=lambda p,m,x:(p.ay<(.50 if dy else np.interp(p.z,[.486,.94],[.62,.84]) if G.kind=="man2" else .80))&(m<(1.1 if dy else .9))&(p.z<1.46)
+    return P(low=[(G.BZ+.01,B_)],chin=WH,nose=WH,rear=B_,rbump=B_,extra=and_(f,mark(w)(G,A0+2.0,A0+3.1)),swap=[(lambda p,m,x:(x<.6)&(p.z>H),t(B_),t(WH)),(nose,t(WH),t(B_))]+([] if dy else [(lambda p,m,x:(p.ay<(.62 if G.kind=="man2" else .80))&(m<.5)&(p.z<.8),t(WH),t(B_))]),
              ends=lambda p,m,x,z,G:p.word((x<.3)&~p.flank,-p.y,-.52,.52,H-.34,H-.20,t((226,234,244)),size=.07),late=lambda p,m,x,z,R,Lf:[p.put(R&(m>a+.07)&(m<b-.07)&(np.abs(m-(a+b)/2)>.03)&(z>zd)&(z<G.BZ-.04),t((214,196,44))) for a,b in D if a>A0+1.6])
 # ---- Moravskoslezský kraj
 RING=dict(red=((238,178,158),(204,40,52),(186,64,54)),green=((168,214,138),(74,164,70),(112,190,92)),kraj=((166,172,173),(204,40,52),(44,92,176)))      # outer, middle, inner band
