@@ -3,7 +3,7 @@ the sections of the sheet, each drawn at its true place. The doors are on the ri
 
 A spec is a dict: cuts = (0, joints .., length); sec = the cross section; front(z), rear(z) -> (m of the tip, depth of the rounding, exponent, bow), the
 rear measured from the rear end (None = like the front); paint(p, m, k) colours the points of section k; bogies = [(m, wheelbase, wheel)];
-roof(at) builds what stands on the roof of the section it is called for; cut(m, y, z) = where there is no skin; bellow = (half width, bottom, top); taper(m) = the width there as a part of the full one, for bodies that narrow towards their ends."""
+roof(at) builds what stands on the roof of the section it is called for; cut(m, y, z) = where there is no skin; bellow = (half width, bottom, top); gap = the half length of the bellows at a joint; taper(m) = the width there as a part of the full one, for bodies that narrow towards their ends."""
 from loco import *
 TWIRE=5.40                                                                 # where the head of a raised pantograph touches the tram wire of pak128.cs (checked in the game)
 AMB=(250,178,54); DK=(24,26,30); RUBB=(30,32,35)
@@ -44,7 +44,7 @@ def section(T,k):
         hull(T["sec"],fr,re,lambda p:T["paint"](p,b-p.x,k),cu and (lambda x,y,z:cu(b-x,y,z)),dx=.03,m=90,taper=T.get("taper") and (lambda x:T["taper"](b-x)))
         hw,z0,z1=T.get("bellow",(1.06,.42,3.0)); col=T.get("bellowcol",(38,40,43))
         for on,e,x in ((k>0,1,at(a)),(k<n-1,-1,0)):
-            if on: [box(min(x-e*.055*j,x-e*.055*(j+1)),max(x-e*.055*j,x-e*.055*(j+1)),-hw-.03*(j%2),hw+.03*(j%2),z0,z1+.03*(j%2),(34,36,39) if j==0 else col if j%2 else tuple(int(v*1.25) for v in col),.95) for j in range(5)]
+            if on: [box(min(x-e*.055*j,x-e*.055*(j+1)),max(x-e*.055*j,x-e*.055*(j+1)),-hw-.03*(j%2),hw+.03*(j%2),z0,z1+.03*(j%2),(34,36,39) if j==0 else col if j%2 else tuple(int(v*1.25) for v in col),.95) for j in range(max(5,int(round(g/.055))+1))]
         for m,wb,d in T.get("bogies",()):
             if min(abs(m-a),abs(m-b))<.10 and 0<m<L: tbogie(at(m),wb,d,half=-1 if abs(m-a)<.10 else 1)           # under a joint: each section has its own half
             elif a<=m<b: tbogie(at(m),wb,d)

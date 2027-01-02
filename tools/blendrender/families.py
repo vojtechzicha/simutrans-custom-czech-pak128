@@ -174,8 +174,8 @@ for _p,_l in (("dpo/kt8d5r_n1",_A),("dpmb/kt8d5n",("dpmbsedobilocervena",)),("dp
 for _p,_l in (("dpo/t6a5",("dpomodrozluta",)),("dpmb/t6a5",("dpmbsedobilocervena",))): _tram(_p,"kt8.py",(15.4,15.4),("both",)*2,none(*_l))
 _tram("dpmb/k3r_n","t3.py",(10.55,8.25,10.55),("both",)*3,none("dpmbsedobilocervena"),True)
 _T=(6.52,7.65,6.52)
-for _p,_l in (("dpo/ltm1008_astra",("dpomodrozluta",)),("dpo/t2001_trio",("dpomodrozluta",)),("dpmo/inekon_01_trio",(_O,)),("dpmb/03t_anitra",("dpmbbilocervena",)),("pmdp/03t_astra",("pmdpzlutoseda",))): _tram(_p,"astra.py",_T,("both",)*3,none(*_l),True)
-_tram("pmdp/05t_vektra","astra.py",(6.52,7.65,4.19,7.65,6.52),("both",)*5,none("skodabilomodra"),True)
+for _p,_l in (("dpo/ltm1008_astra",("dpomodrozluta",)),("dpo/t2001_trio",("dpomodrozluta",)),("dpmo/inekon_01_trio",(_O,)),("dpmb/03t_anitra",("dpmbbilocervena",)),("pmdp/03t_astra",("pmdpzlutoseda",))): _tram(_p,"astra.py",(6.615,7.5,6.615) if "trio" in _p else (6.85,7.5,6.34),("both",)*3,none(*_l),True)
+_tram("pmdp/05t_vektra","astra.py",(6.85,7.5,4.33,7.5,6.35),("both",)*5,none("skodabilomodra"),True)
 for _p,_m,_l in (("dpmb/13t",(6.5,6.8,4.25,6.8,6.5),("dpmbbilocervena",)),("dpp/14t",(6.5,6.8,4.25,6.8,6.5),("pidsedocervena","dppstribrnocervenocerna")),("dpp/15t",(11.25,9.5,11.25),("dppstribrnocervena",)),("dpp/15t4",(11.25,9.5,11.25),("dppbilocervena",)),
                     ("dpp/52t",(10.45,3.9,3.89,3.9,10.45),("pidsedocervena",)),("dpmb/45t",(11.05,9.5,11.05),("dpmbbilocervena",)),("pmdp/40t",(9.6,10.54,9.6),(_P,)),("dpo/39t_forcitysmart",(12.7,14.5),("dpotyrkysova",)),("dpo/tangonf2",(14.1,11.4),("dpotyrkysova",))):
     _tram(_p,"lowfloor.py",_m,("both",)*len(_m),none(*_l),True)

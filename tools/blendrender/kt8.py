@@ -88,5 +88,5 @@ def spec(down=False):
     class P_:
         z=ay=y=nx=np.zeros(1); flank=np.zeros(1,bool); side=lambda s,e:np.zeros(1,bool); put=word=glass=win=seam=lambda *a,**k:None
     o.update(LIV_[LIV](P_(),np.full(1,5.),np.full(1,1.)) or {})
-    return dict(cuts=CUTS,sec=SEC,front=nose,taper=taper,floor=(.34,.50,.80),paint=body(LIV_[LIV]),bogies=[(G0+b,1.9,.70) for b in BOG],roof=roof(o,down),below=below,cut=cut,bellow=(1.04,.62,2.98),bellowcol=(132,136,138))
+    return dict(cuts=CUTS,sec=SEC,front=nose,taper=taper,floor=(.34,.50,.80),paint=body(LIV_[LIV]),bogies=[(G0+b,1.9,.70) for b in BOG],roof=roof(o,down),below=below,cut=cut,gap=.44,bellow=(1.04,.62,2.98),bellowcol=(132,136,138))
 if __name__=="__main__": go(rows(spec())+(rows(spec(True)) if T6 else []))

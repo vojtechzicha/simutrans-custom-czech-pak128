@@ -112,7 +112,7 @@ def spec(turned=False):
     class P_:                                                              # asks the livery for its settings without a body
         z=ay=y=nx=np.zeros(1); flank=np.zeros(1,bool); side=lambda s,e:np.zeros(1,bool); put=word=glass=win=seam=lambda *a,**k:None
     o.update(lv(P_(),np.full(1,5.),np.full(1,1.)) or {})
-    return dict(cuts=CUTS,sec=SEC,front=nose,paint=body(lv,turned),bogies=[(G0+b,1.90,.66) for b in BOG],roof=roof(o),below=below,cut=cut,bellow=(1.10,.30,3.12),bellowcol=o["bellow"])
+    return dict(cuts=CUTS,sec=SEC,front=nose,paint=body(lv,turned),bogies=[(G0+b,1.90,.66) for b in BOG],roof=roof(o),below=below,cut=cut,gap=.37 if E2 else .31,bellow=(1.10,.30,3.12),bellowcol=o["bellow"])
 if __name__=="__main__":
     R_=rows(spec())
     if BACK: (mk,L,_),=rows(spec(True)); R_.append((mk,L,True))
