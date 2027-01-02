@@ -1,29 +1,29 @@
 # Pragoimex Vario on the frame of the T3: LF, LFR.E, LFR.S, LF plus, LF plus/o, LF2, LF2 plus, LF3, LF3/2 (the EVOs and the Plzeň LF2/2 IN are in evo.py).
 # Measured on photographs (measure/variolf.py, variolf23.py; Wikimedia Commons): "Ostrava (8522078608)" (1329), "Olomouc, Vario LF+O č. 108 and 107",
 # "Ostrava, Vario LF2R.S č. 1402", "Vario LF3.E 1602", "Ostrava, Vario LF3.E č. 1601"; faces after "Olomouc tram 2022 06", "Ostrava, Vario LF3-2.E č. 1653".
+# The scale along the car is set by the published bogie spacing of 7.5 m and the lengths of 22.6 and 30.1 m: then the car is the same seen from either end, within 5 cm.
 # Like every T3 the body narrows towards its ends from the inner edge of the end doors on (17 cm a metre), so the face is only some 1.8 m wide.
 import sys,os,numpy as np
 sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
 from tram import *
 OP,N=FAM.split("/"); G0=.50
 LF3=N.startswith("variolf3"); LF2=N.startswith(("variolf2","vario_lf2")); BACK=N.endswith("_o"); BOTH=N=="variolf3_s2"      # BACK: a pair coupled back to back, doors on both sides; BOTH: a cab at both ends
-B=30.1 if LF3 else 22.6 if LF2 else 15.1; J=(10.92,18.42) if LF3 else (10.92,) if LF2 else (); BOG=(3.42,10.92,18.42,25.92) if LF3 else (3.42,10.92,18.42) if LF2 else (3.42,10.92); CUTS=(0,*(G0+j for j in J),B+2*G0)
-ROOF=3.06; HW=1.24; M0,M1,TP=2.25,2.85,.17                                  # where the body begins to narrow before its front and its rear door, and how much a metre
-if BOTH: M1=M0
+B=30.1 if LF3 else 22.6 if LF2 else 15.1; J=(11.3,18.8) if LF3 else (11.3,) if LF2 else (); BOG=(3.8,11.3,18.8,26.3) if LF3 else (3.8,11.3,18.8) if LF2 else (3.8,11.3); CUTS=(0,*(G0+j for j in J),B+2*G0)
+ROOF=3.06; HW=1.24; M0,M1,TP=2.35,2.35,.17                                  # where the body begins to narrow before its front and its rear door, and how much a metre
 def half(mm): return HW-TP*np.maximum(0,np.maximum(M0-mm,M1-B+mm))         # the half width at mm metres from the front
 SEC=polysec([(HW-.05,.20),(HW-.005,.50),(HW,.90),(HW,2.36),(HW-.02,2.50),(HW-.08,2.68),(HW-.23,2.84),(HW-.48,2.96),(.45,ROOF-.02),(0,ROOF)])
 NZ=[.20,.32,.50,.68,.74,1.05,1.36,1.44,2.62,2.74,2.88,2.98,ROOF-.02,ROOF+.001]; NM=[.14,.05,.01,.0,.03,.01,.04,.06,.25,.30,.46,.72,1.1,1.7]
 def nose(z): return (G0+float(pchip(NZ,NM,np.array([min(max(z,.20),ROOF)]))[0]),.60,2.5,.05)
 BT=1.35; BL=1.055; W1=2.50                                                                                     # the line under the windows, the same over the low floor, their top
-D1,D2,DL_=(.84,2.20),(6.54,7.91),(B-2.84,B-1.47); MID=[(13.98,15.35),(21.66,23.03)] if LF3 else [(14.16,15.53)] if LF2 else []
-DR=[D1,D2,*MID,DL_]; X3,X4=B-6.15,B-5.79; DIPS=(5.13,5.46,X3,X4)                                                 # the floor is low between these, and the windows reach lower
-mir=lambda l:[(B-b,B-a) for a,b in l][::-1]
+mir=lambda l:[(B-b,B-a) for a,b in l][::-1]                                 # everything is the same seen from either end
+D1,D2,DL_=(.89,2.27),(6.85,8.25),(B-2.27,B-.89); MID=[(14.35,15.75),(21.85,23.25)] if LF3 else [(14.35,15.75)] if LF2 else []
+DR=[D1,D2,*MID,DL_]; DIPS=(5.36,5.70,B-5.70,B-5.36)                                                 # the floor is low between these, and the windows reach lower
 if BOTH: DR=[D1,D2,*MID]                                                                                         # no door beside the rear cab (1652)
 DL=mir(DR) if BOTH else list(DR) if BACK else []
-POST=[2.31,3.74,6.45,8.03,*((9.37,12.47,13.77,15.10) if LF2 else (9.37,13.0,14.3,15.6,19.97,21.27,22.60) if LF3 else ()),B-4.42,B-3.05]                                                   # the window posts of the side without doors
+POST=[2.41,3.90,6.72,*((8.36,9.78,12.82,14.24) if LF2 else (8.36,9.78,13.42,15.05,16.68,20.32,21.74) if LF3 else ()),B-6.72,B-3.90,B-2.41]                                                   # the window posts of the side without doors
 def panes(D):
     """the windows: between doors, joints, posts and the steps of the floor"""
-    ends=[.90,B-1.47+.07 if not BOTH else B-.90]; cut_=[x for a,b in D for x in (a-.04,b+.04)]+[x for j in J for x in (j-.44,j+.44)]+[DIPS[0]+.10,DIPS[3]-.10]; st=sorted(ends+cut_+[x for x in POST if not any(abs(x-y)<.34 for y in cut_)]); out=[]
+    ends=[.94,B-.94]; cut_=[x for a,b in D for x in (a-.04,b+.04)]+[x for j in J for x in (j-.44,j+.44)]+[DIPS[0]+.10,DIPS[3]-.10]; st=sorted(ends+cut_+[x for x in POST if not any(abs(x-y)<.34 for y in cut_)]); out=[]
     for a,b in zip(st,st[1:]):
         c=(a+b)/2
         if any(x<=c<=y for x,y in D) or any(abs(c-j)<.44 for j in J) or b-a<.45 or a<ends[0]-.01 or b>ends[1]+.01: continue
@@ -33,7 +33,7 @@ PR,PL=panes(DR),panes(DL)
 def dip(m,hi,lo): return np.interp(m,DIPS,[hi,lo,lo,hi])
 def skirt(m,hi,lo,k=.34):
     """the line over the skirt: high over the bogies, low between them"""
-    L=[(a+(1.46 if i==0 or a>=BOG[-2]+9 else 1.05),b-(1.30 if b==BOG[-1] else 1.05)) for i,(a,b) in enumerate(zip(BOG,BOG[1:]))]; return np.minimum.reduce([np.interp(m,[a-k/2,a+k/2,b-k/2,b+k/2],[hi,lo,lo,hi]) for a,b in L])
+    L=[(a+(1.28 if i==0 else 1.05),b-(1.28 if b==BOG[-1] else 1.05)) for i,(a,b) in enumerate(zip(BOG,BOG[1:]))]; return np.minimum.reduce([np.interp(m,[a-k/2,a+k/2,b-k/2,b+k/2],[hi,lo,lo,hi]) for a,b in L])
 def cut(m,y,z): q=np.minimum.reduce([np.abs(m-G0-b) for b in BOG]); return (z<.27)&(q<1.32)                      # only the lowest part of the wheels shows
 LN=dict(white=(214,217,219),black=(22,24,27))
 # ---------------------------------------------------------------- what a livery sets
@@ -57,7 +57,7 @@ def body(livery,turned):
     return paint
 def face(p,mm,o,e,turned):
     """a face: e = 1 at the front, -1 at the rear, which has the same shape"""
-    z,ay=p.z,p.ay; d=mm if e>0 else B-mm; yy=p.y*e; g=(p.nx*e>.35)&(d<.95); s=(d<1.1)|(p.nx*e>.2)&(d<1.2); G=(58,68,76); real=e>0 or BOTH; L1=.78 if e>0 or BOTH else 1.40
+    z,ay=p.z,p.ay; d=mm if e>0 else B-mm; yy=p.y*e; g=(p.nx*e>.35)&(d<.95); s=(d<1.1)|(p.nx*e>.2)&(d<1.2); G=(58,68,76); real=e>0 or BOTH; L1=.80
     q=s&(ay>.72)&(d<L1)&(z>BT+.02)&(z<W1); p.put(q,o["band"],.3); p.glass(s&(ay>.76)&(d<L1-.06)&(z>BT+.07)&(z<W1-.06),False,G)                                       # the window beside the driver
     o["post"] is not None and p.put(s&(ay>.63)&(ay<.74)&(z>BT)&(z<W1+.2)&(d<.6),o["post"])
     p.put(g&rr(yy,z,-.64,.64,1.37,2.74,.20),RUBB,.3); i=g&rr(yy,z,-.59,.59,1.42,2.69,.16); p.glass(i,False,G)
@@ -85,24 +85,24 @@ def unifik(p,mm,b):                                                        # Brn
 def pmdp(p,mm,b):                                                          # Plzeň, after 368
     YE,GY,WT=(232,178,18),(88,96,103),(222,224,222); z=p.z; ne=ends(mm); p.put(z>0,YE); p.put((z>2.70)&(mm>2.6+1.2*(z-2.7)),(206,209,206)); p.put((z>b-.13)&(z<=b)&(ne>.70),GY); p.put((z>W1-.01)&(z<2.56)&(ne>.70),GY)
     l=foot(mm,.70,.10); p.put((z>l)&(z<l+np.where(l<.3,.24,.17)),WT); f=ne<.80; p.put(f&(z>.10)&(z<1.1),YE); p.put(f&(z>.70)&(z<.87),WT); return dict(door=(98,106,112),mask=(28,30,33),led=(170,210,70),hood=(120,126,131),long=True)
-RIB=([.72,1.14,1.6,2.2,2.9,3.4,3.69,4.0,4.2,4.30],[.90,.58,.62,.75,.89,.95,.96,.90,.80,.70],[.05,.12,.31,.50,.65,.62,.47,.41,.50,.70])           # the wave on the driver's side of the Ostrava paint: m, its upper and its lower edge
+RIB=([.75,1.19,1.67,2.30,3.03,3.55,3.85,4.18,4.38,4.49],[.90,.58,.62,.75,.89,.95,.96,.90,.80,.70],[.05,.12,.31,.50,.65,.62,.47,.41,.50,.70])           # the wave on the driver's side of the Ostrava paint: m, its upper and its lower edge
 def hills(q):
     """the blue wave of the door side after 1652: hills before the first door, at every joint and at the rear, valleys at the doors"""
-    M,Z=[.3,2.2,3.0,3.7,4.64,5.67,6.3],[1.0,1.09,1.13,1.05,.76,.38,.20]; c=7.94
-    for j in J: M+=[j-2.87,j-1.77,j-1.19,j-.58,j,j+.57,j+1.06,j+1.78,j+2.34,j+3.05]; Z+=[.20,.45,.70,.93,.97,.94,.86,.62,.42,.20]; c=j+4.55
-    return np.interp(q,M+[B-7.16,B-6.16,B-5.1,B-4.38,B-3.4,B],Z+[.20,.43,.78,1.01,1.13,1.13])
+    M,Z=[.3,2.3,3.13,3.86,4.84,5.92,6.6],[1.0,1.09,1.13,1.05,.76,.38,.20]
+    for j in J: M+=[j-2.87,j-1.77,j-1.19,j-.58,j,j+.57,j+1.06,j+1.78,j+2.34,j+3.05]; Z+=[.20,.45,.70,.93,.97,.94,.86,.62,.42,.20]
+    return np.interp(q,M+[B-6.97,B-6.0,B-4.97,B-4.26,B-3.33,B],Z+[.20,.43,.78,1.01,1.13,1.13])
 def dpob(p,mm,b):                                                          # Ostrava before: blue and white with ochre round the doors; the door side after 1652, the driver's side after 1329
     BU,WT,OC=(40,104,190),(214,217,219),(226,156,32); z=p.z; ne=ends(mm); p.put(z>0,WT); p.put(z>W1+.02,BU)
     for s,D,q in ((p.side(-1),DR,mm),)+(((p.side(1),DL,B-mm),) if DL else ()):
         p.put(s&(z<hills(q)),BU); p.put(s&(z>BL)&(z<W1+.1)&(z>1.9)&(b<BT-.05),BU)
-        for a,c in (D[1:] if q is mm and (BOTH or not D[-1][1]>B-1.6) else D[1:-1] if q is mm else D[:-1]): x=(a+c)/2; p.put(s&(z<BL+.02)&(z>.42+.63*(np.abs(mm-x)/1.87)**2),OC)
-        a,c=.84,2.20; p.put(s&(q>a-.14)&(q<c+.14)&(z>.20)&(z<2.60),WT); p.put(s&(z>=W1)&(z<W1+.42*np.sqrt(np.clip(1-((q-1.75)/1.35)**2,0,1))),WT)          # a white frame round the first door, an arch over it
+        for a,c in (D[1:] if q is mm and (BOTH or not D[-1][1]>B-1.6) else D[1:-1] if q is mm else D[:-1]): x=(a+c)/2; p.put(s&(z<BL+.02)&(z>.42+.63*(np.abs(mm-x)/1.93)**2),OC)
+        a,c=D1; p.put(s&(q>a-.14)&(q<c+.14)&(z>.20)&(z<2.60),WT); p.put(s&(z>=W1)&(z<W1+.42*np.sqrt(np.clip(1-((q-1.83)/1.40)**2,0,1))),WT)          # a white frame round the first door, an arch over it
     if not DL:
-        s=p.side(1); u=(mm>.72)&(mm<4.30); p.put(s&u&(z<np.interp(mm,RIB[0],RIB[1]))&(z>np.interp(mm,RIB[0],RIB[2])),BU)                        # the wave
-        for x in ([(DIPS[1]+DIPS[2])/2] if not J else [7.9,B-6.9] if LF2 else [7.9,14.67,B-6.9]): p.put(s&(z<BL+.02)&(((mm-x)/1.80)**2+((z-BL-.02)/.66)**2<1),BU)              # a bowl under the low windows
-        e=mm-(B-15.1); h=np.interp(e,[8.8,9.3,9.8,10.6,11.4,12.1,13.,14.6],[.20,.47,.71,.88,.93,.86,.74,.60]); p.put(s&(e>8.8)&(z<h),BU)                  # the hill at the rear
-        g=np.interp(e,[10.4,11.,11.6,12.1,12.6,13.],[.48,.66,.77,.80,.74,.55]); p.put(s&(e>10.4)&(e<13.)&(np.abs(z-g)<.065),OC)
-    not J and p.put((z>W1+.02)&(mm>4.7+1.0*(z-2.5))&(mm<11.4-1.2*(z-2.5)),(206,210,212))                                                       # the roof is white in the middle
+        s=p.side(1); u=(mm>.75)&(mm<4.49); p.put(s&u&(z<np.interp(mm,RIB[0],RIB[1]))&(z>np.interp(mm,RIB[0],RIB[2])),BU)                        # the wave
+        for x in ([(DIPS[1]+DIPS[2])/2] if not J else [8.3,B-6.8] if LF2 else [8.3,15.05,B-6.8]): p.put(s&(z<BL+.02)&(((mm-x)/1.88)**2+((z-BL-.02)/.66)**2<1),BU)              # a bowl under the low windows
+        e=mm-(B-15.1); h=np.interp(e,[9.19,9.71,10.23,11.07,11.90,12.63,13.57,15.1],[.20,.47,.71,.88,.93,.86,.74,.60]); p.put(s&(e>9.19)&(z<h),BU)                  # the hill at the rear
+        g=np.interp(e,[10.86,11.48,12.11,12.63,13.15,13.57],[.48,.66,.77,.80,.74,.55]); p.put(s&(e>10.86)&(e<13.57)&(np.abs(z-g)<.065),OC)
+    not J and p.put((z>W1+.02)&(mm>4.9+1.0*(z-2.5))&(mm<11.9-1.2*(z-2.5)),(206,210,212))                                                       # the roof is white in the middle
     f=ne<.72; p.put(f&(z<BT)&(z>.70),WT); p.put(f&(z<.70),BU); p.put(f&(z>=BT-.02),BU); p.put(p.flank&(z<BT)&(ne>.72-.42*np.clip((1.0-z)/.3,0,1)**1.5)&(ne<(.95 if not DL else .72)),BU)
     return dict(door=OC,mask=BU,post=BU)
 def dpot(p,mm,b):                                                          # Ostrava now: turquoise with a white line under the windows, after 1402
@@ -118,10 +118,10 @@ def acpod(at,c,long):
     x0,x1=at(G0+2.0),at(G0+.55); trap(x0,x1,.58,ROOF-.06,ROOF+.22,c,.16,.16); [box(x0+.20+.17*i,x0+.30+.17*i,s*.50-.06,s*.50+.06,ROOF+.05,ROOF+.14,(30,32,34),.8) for i in range(6) for s in (-1,1)]
 def roof(o):
     def f(k,at,on):
-        q=ROOF-.05; bx=o["boxes"]; k==0 and pantograph(at(G0+3.55),1,ROOF-.02,TWIRE,col=o["pan"],w=.72,reach=1.35); k==0 and o["ac"] and acpod(at,o["ac"],o.get("long"))
-        if o.get("hood"): trap(at(G0+9.0),at(G0+5.4),.60,q,q+.27,o["hood"],.22,.30)                                                        # one long rounded hood
+        q=ROOF-.05; bx=o["boxes"]; k==0 and pantograph(at(G0+3.70),1,ROOF-.02,TWIRE,col=o["pan"],w=.72,reach=1.35); k==0 and o["ac"] and acpod(at,o["ac"],o.get("long"))
+        if o.get("hood"): trap(at(G0+9.4),at(G0+5.65),.60,q,q+.27,o["hood"],.22,.30)                                                        # one long rounded hood
         else:
-            L=[(4.85,6.1,.13),(6.15,7.2,.25),(7.3,7.9,.17),(8.0,9.2,.23)]+([(12.2,13.2,.24),(13.3,14.3,.22),(14.4,15.2,.20)] if LF2 else [(12.2,13.3,.24),(13.4,14.5,.22),(20.0,21.0,.24),(21.1,22.1,.22)] if LF3 else [])
+            L=[(5.05,6.4,.13),(6.45,7.5,.25),(7.6,8.2,.17),(8.35,9.6,.23)]+([(12.7,13.7,.24),(13.8,14.8,.22),(14.9,15.8,.20)] if LF2 else [(12.6,13.7,.24),(13.8,14.9,.22),(20.2,21.3,.24),(21.4,22.5,.22)] if LF3 else [])
             for i,(a,b,h) in enumerate(L):
                 if on(G0+(a+b)/2): trap(at(G0+b),at(G0+a),.62 if i%2 else .68,q,q+h,bx,.05,.05); [box(at(G0+b)+.12+.13*j,at(G0+b)+.17+.13*j,-.56,.56,q+h-.02,q+h+.012,tuple(int(v*.72) for v in bx),.8) for j in range(3)]
         k==0 and rod((at(G0+1.0),-.85,2.84),(at(G0+2.9),-.72,ROOF),.03,(60,62,64))

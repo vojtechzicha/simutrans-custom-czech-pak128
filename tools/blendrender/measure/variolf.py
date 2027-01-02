@@ -1,4 +1,5 @@
-"""Vario LF: "Ostrava (8522078608)" (1329, the left side and the face, 2592 px) and "Olomouc, Vario LF+O č. 108 and 107" (108, the door side and the face, 3840 px); 15.1 m long and 2.48 m wide are published, the body 3.058 m high."""
+"""Vario LF: "Ostrava (8522078608)" (1329, the left side and the face, 2592 px) and "Olomouc, Vario LF+O č. 108 and 107" (108, the door side and the face, 3840 px); 15.1 m long and 2.48 m wide are published, the body 3.058 m high.
+The scale along the car is loose here (it hangs on the guess d3b = 13.65): variolf23.py shows that every m must be taken 1.044 times."""
 from cam import *
 C=Cam(15.1,1.24); C.pic(1,"vlf1329.jpg",(2592,1944),(259,699,.8748),(-7.,-6.5,1.7,1.,0.,1.5),3000); C.pic(2,"vlfo.jpg",(3840,2400),(691,1296,.9407),(-9.,9.,1.7,2.,0.,1.5),4500)
 for k,Q in {"belt":[(620,547),(880,540),(1067,537),(1225,531),(1630,520),(1738,517)],"low":[(1268,600),(1370,598),(1518,590),(1600,588)],"wtop":[(620,203),(860,211),(1230,240),(1480,268)],"bar":[(620,312),(1230,333),(1500,347)],"sk":[(600,885),(860,850),(1150,815)],"skl":[(1212,823),(1600,770)],"ste":[(870,715),(1180,690),(1670,650)]}.items(): C.edge(1,k,1,*Q,guess=dict(belt=1.45,low=1.1,wtop=2.66,bar=2.2,sk=.4,skl=.3,ste=.8)[k])

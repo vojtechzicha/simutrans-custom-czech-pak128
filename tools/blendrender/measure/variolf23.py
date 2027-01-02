@@ -1,4 +1,5 @@
-"""Vario LF2 and LF3: "Ostrava, Vario LF2R.S č. 1402" (left side), "Vario LF3.E 1602" (left side), "Ostrava, Vario LF3.E č. 1601" (door side), each 3840 px. Front half and heights are those of the Vario LF (variolf.py); wanted are the joints, the doors and the rear. ONE=2 or 3 chooses the tram."""
+"""Vario LF2 and LF3: "Ostrava, Vario LF2R.S č. 1402" (left side), "Vario LF3.E 1602" (left side), "Ostrava, Vario LF3.E č. 1601" (door side), each 3840 px. Front half and heights are those of the Vario LF (variolf.py); wanted are the joints, the doors and the rear. ONE=2 or 3 chooses the tram.
+Result: with the front half as variolf.py gives it the middle module of the LF3 comes out at 7.16 m; it is 7.5 m long. Everything times 1.044 puts the joints at 11.3 and 18.8 m and makes the tram the same from either end."""
 from cam import *
 ONE=int(os.environ.get("ONE","2")); H=dict(belt=1.351,low=1.054,wtop=2.508,ste=.738,sk=.267,skl=.207,bar=2.128); A=(.80,-1.24+.17*(2.25-.80)); C=Cam(22.6 if ONE==2 else 30.1,1.24)
 def sides(p,side,E,J):
