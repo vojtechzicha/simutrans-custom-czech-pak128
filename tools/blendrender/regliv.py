@@ -57,7 +57,7 @@ def ptransport(G):                                                            # 
     def f(p,m,x,z,R,Lf): e=.50+.55*sm((m-.3)/(G.A0+1.6)); q=p.flank&(z<G.BZ-.1); p.put(q&(np.abs(z-e)<.10)&(m<G.A0+2.6),t(R_)); e2=.48+.45*sm((m-G.A0-2.2)/3.0); p.put(q&(np.abs(z-e2)<.07)&(m>G.A0+2.0)&(m<G.A0+5.4),t(R_)); p.put(p.flank&(np.abs(z-G.BZ+.16)<.035),t(R_))
     return dict(P((248,178,28),low=[(.52,R_)],pod=R_,chin=R_,extra=f),mirror=t((248,200,28)),swap=[(lambda p,m,x:(p.nx>.3)&(m<1.3)&(p.z<.76+.42*np.clip(p.ay/1.2,0,1)**2),t((248,178,28)),t(R_))])      # the red bumper climbs to the corners, yellow mirrors: "Vysočany, Poděbradská, U Elektry, autobus P-transport"
 def buslinezelena(G): return P((66,170,66),extra=mark(lambda p,s,u,z,a,G:p.put(s&(np.abs(z-.58-.42*sm((u-a)/2.8))<.05+.05*np.clip((u-a)/2.8,0,1))&(u>a)&(u<a+2.8),W_))(G,G.B-3.4,G.B-.6))
-def buslinezlutozelena(G): return P((196,206,40),extra=mark(lambda p,s,u,z,a,G:p.put(s&(np.abs(z-.58-.42*sm((u-a)/2.8))<.08)&(u>a)&(u<a+2.8),W_))(G,G.B-3.4,G.B-.6))
+def buslinezlutozelena(G): return P((198,212,42),extra=lambda p,m,x,z,R,Lf:p.put(p.flank&(z<level(G,m))&(np.abs(z-.60-(level(G,m)-.84)*sm((m-.5*G.B)/(.42*G.B)))<.075)&(m>.5*G.B)&(x>.3),t((84,134,40))))      # BusLine, once OverLine: a dark green stroke on lime, climbing over the rear half
 def arrivatyrkys(G):                                                          # turquoise, cream mask round the front corner, a thin yellow line at bumper height
     return P((66,172,178),nose=(240,232,206),extra=lambda p,m,x,z,R,Lf:(p.put(p.flank&(m<1.15)&(z<G.BZ),t((240,232,206))),p.put(p.flank&(np.abs(z-.58)<.045)&(m>1.15),t((244,200,40)))))
 def zdar(G):
@@ -75,7 +75,11 @@ def dvurkralove(G):                                                           # 
     return P(low=[(.62,g)],chin=g,rbump=g,extra=f)
 # ---- Jihomoravský kraj
 def idsjmk(G): return P(roof=(225,27,34),low=[(.50+.28*(G.BZ>1.05),(154,152,148))],led=GREEN_LED,cap=(225,27,34),pod=(232,234,234))
-def bds(G): N=(34,44,120); return P((250,172,40),extra=lambda p,m,x,z,R,Lf:p.put(p.flank&(z<G.BZ)&(np.abs(z-.50-.50*sm((m-G.A0-1)/(G.B-G.A0-2)))<.06+.14*np.clip((m-G.A0-1)/5,0,1))&(m>G.A0+1),t(N)))
+def bds(G):                                                                   # Břežanská dopravní společnost, 1BE 9994 (by the earlier drawing's notes): yellow, a blue ribbon with a white line that climbs over the rear axle and runs on to the tail, down across it, and once across the nose
+    N,Y=(44,58,156),(248,192,34); a=G.AX[-1][0]
+    def f(p,m,x,z,R,Lf):
+        k=sm((m-a+2.9)/2.5); b=level(G,m); c=.52+(b-.72)*k; w=.05+.11*k; q=p.flank&(z<b-.02)&(m>a-2.9)&(x>.12); p.put(q&(np.abs(z-c)<w),t(N)); p.put(q&(np.abs(z-c+.02)<.028)&(k>.3),W_)
+    return dict(P(Y,extra=f,rbump=N),swap=[(lambda p,m,x:(m<1.2)&(p.nx>.3)&(np.abs(p.z-1.0-.13*np.tanh(-p.y/.3))<.10),t(Y),t(N)),(lambda p,m,x:(x<.6)&(p.nx<-.3)&(p.z<1.95)&(p.z>.55)&(np.abs(-p.y+.65-1.68*(1.95-p.z))<.34),t(Y),t(N))])
 def dopaz(G):                                                                 # a belt of red and blue squares
     def f(p,m,x,z,R,Lf): q=p.flank&(z>.66)&(z<.98)&(m>.9)&(m<G.B-.5); i=np.floor(m/.26).astype(int); r=(z>.82).astype(int); p.put(q&((i+r)%2==0)&(np.floor(m/1.5)%2==0),t((206,40,44))); p.put(q&((i+r)%2==0)&(np.floor(m/1.5)%2==1),t((44,84,180)))
     return P(extra=f)
