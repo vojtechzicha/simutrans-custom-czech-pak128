@@ -17,7 +17,8 @@ def klass(p,q,u,c,d,col,back,z1=3.21):
     for k in (.56,.72): p.put(q&(np.abs(u-c)<.15)&(np.abs(u-c)>.02)&(np.abs(p.z-z1+k)<.055),m)
 def door(p,q,a,a0,a1,style,col,joint=(44,47,52),z0=.92,z1=3.16,win=(2.0,2.94),lit=True):
     """a door from a0 to a1 along a: plug and swing one leaf, fold two halves, dbl two leaves"""
-    d=q&(a>a0)&(a<a1)&(p.z>z0-.02)&(p.z<z1); p.put(d,col,.4); e=np.minimum(a-a0,a1-a); p.put(d&((e<.045)|(p.z>z1-.045)),joint); c=(a0+a1)/2; h=(a1-a0)/2
+    if style=="fold": p.put(q&(a>a0)&(a<a1)&(p.z<1.16),(30,31,33),.8); z0=1.16      # the steps begin under it
+    d=q&(a>a0)&(a<a1)&(p.z>z0-.02)&(p.z<z1); col is not None and p.put(d,col,.4); e=np.minimum(a-a0,a1-a); p.put(d&((e<.045)|(p.z>z1-.045)),joint); c=(a0+a1)/2; h=(a1-a0)/2
     if style=="dbl": p.put(d&(np.abs(a-c)<.03),joint); [p.win(q,a,x-h*.26,x+h*.26,*win,.12,frame=.035,fcol=RUB,lit=lit) for x in (c-h/2,c+h/2)]
     elif style=="fold": p.put(d&(np.abs(a-c)<.022),joint); [p.win(q,a,x-h*.25,x+h*.25,*win,.08,frame=.03,fcol=RUB,lit=lit) for x in (c-h/2,c+h/2)]
     else: p.win(q,a,c-h*.52,c+h*.52,win[0]-.1,win[1],.14,frame=.035,fcol=RUB,lit=lit)
@@ -79,13 +80,19 @@ def extras(S,a):
     """the numbers of the class, the framed signs and the lift door of one side, from its left as seen; None = the coach has not been measured for them"""
     L=S["L"]; k="" if a else "b"; num=(S.get("numo") if LIV=="obb" and S.get("numo") else S.get("num")) if S["kind"]=="cd" else None; n=None if num is None else list(num) if a else list(S.get("numb") or [round(L-c,2) for c in num])
     g=list(S.get("signs",())); g=g if a else list(S.get("signsb") or [(L-w[1],L-w[0],*w[2:]) for w in g]); l=S.get("liftdoor"); l=l and (l if a else (L-l[1],L-l[0])); return n,g,l
+def bicycle(p,q,x,y,col,t=.065):
+    """two wheels, the frame, saddle and handlebar; x, y = -1 .. 1 across the sign"""
+    seg=lambda a,b,c,d: p.put(q&(np.hypot(x-a-np.clip(((x-a)*(c-a)+(y-b)*(d-b))/((c-a)**2+(d-b)**2),0,1)*(c-a),y-b-np.clip(((x-a)*(c-a)+(y-b)*(d-b))/((c-a)**2+(d-b)**2),0,1)*(d-b))<t),col)
+    [p.put(q&(np.abs(np.hypot(x-e*.47,y+.22)-.27)<.06),col) for e in (-1,1)]; seg(-.47,-.22,-.18,.22); seg(-.18,.22,.30,.22); seg(-.10,-.22,.30,.22); seg(-.47,-.22,-.10,-.22); seg(.47,-.22,.24,.46); seg(.24,.46,.42,.50); seg(-.10,-.22,-.24,.40); seg(-.36,.42,-.12,.42)
 def sign(p,q,u,z,a,b,k,zc=2.78,col=(214,218,221)):
     """a pictogram in a white frame: wheel(chair), bike, cup"""
     c=(a+b)/2; w=(b-a)/2; x=(u-c)/w; y=(z-zc)/w; fr=q&(np.maximum(np.abs(x),np.abs(y))<1)&(np.maximum(np.abs(x),np.abs(y))>.84); p.put(fr,col)
     if k=="wheel": p.put(q&(np.abs(np.hypot(x-.02,y+.24)-.36)<.10)&((y<-.1)|(x<-.1)),col); p.put(q&(np.abs(x+.10)<.10)&(y>-.25)&(y<.40),col); p.put(q&(np.hypot(x+.10,y-.56)<.14),col); p.put(q&(np.abs(y+.22)<.09)&(x>-.1)&(x<.36),col)
-    elif k=="bike": [p.put(q&(np.abs(np.hypot(x-e*.42,y+.2)-.28)<.08),col) for e in (-1,1)]; p.put(q&(np.abs(y-.10)<.07)&(np.abs(x)<.34),col)
+    elif k=="bike": bicycle(p,q,x,y,col)
     elif k=="bed": p.put(q&(np.abs(y+.15)<.11)&(np.abs(x)<.66),col); p.put(q&(np.abs(x+.62)<.08)&(y>-.5)&(y<.45),col); p.put(q&(np.abs(x-.62)<.08)&(y>-.5)&(y<.05),col); p.put(q&(np.hypot(x+.32,y-.22)<.19),col)
     elif k=="food": [p.put(q&(np.abs(x*.9-e*y*.9)<.11)&(np.abs(y)<.60),col) for e in (1,-1)]; p.put(q&(np.hypot(x+.46,y-.46)<.17),col)
+    elif k=="case": p.put(q&(np.abs(x)<.56)&(y>-.56)&(y<.28),col); p.put(q&(np.abs(x)<.24)&(y>.28)&(y<.52)&~((np.abs(x)<.13)&(y<.41)),col)
+    elif k=="seat": p.put(q&(np.hypot(x-.02,y-.58)<.16),col); p.put(q&(np.abs(x+.36-(y+.1)*-.25)<.09)&(y>-.45)&(y<.45),col); p.put(q&(np.abs(y+.38)<.09)&(x>-.34)&(x<.30),col); p.put(q&(np.abs(x-.02)<.17)&(y>-.28)&(y<.38),col); p.put(q&(np.abs(x-.32)<.08)&(y>-.66)&(y<-.28),col)
     elif k=="cup": p.put(q&(np.abs(x+.05)<.34)&(y>-.50)&(y<.04),col); p.put(q&(np.abs(np.hypot(x-.34,y+.20)-.15)<.06),col); p.put(q&(np.abs(y+.62)<.06)&(np.abs(x)<.56),col); p.put(q&(np.abs(x+.05-.09*np.sin(y*9))<.07)&(y>.16)&(y<.66),col)
 # ---------------------------------------------------------------- the liveries: a function paints the walls and returns what the rest needs
 def najbrt(p,S,f,u,m):
@@ -158,10 +165,10 @@ LIVS=dict(sedooranzova=leo,dbic=dbic,nightjet2=nightjet2,csdzelena=csd,mavic=mav
 SYN=([.92,2.20,3.19,3.45,3.70,3.90,4.0,4.05],[.50,.53,1.03,1.16,1.36,1.62,1.84,2.10],.34,3.2,.10)
 def sysel(p,S,m,u,f,n1):
     e=-1 if S["turn"]=="rear" else 1; z,ay,yy=p.z,p.ay,p.y*e; s=(p.nx*e>.05)&(m<2.6); n=np.interp(z,SYN[0],SYN[1]); HD=(34,56,118)
-    p.put((m<2.30)&(z>1.0),SKY); n1 or p.put(f&(m>2.30)&(m<2.42)&(z<1.96),NAVY); p.put((m<2.34)&(z>3.24+np.clip(m-.6,0,2)*.18)&((ay<.92)|(m>1.05)),HD); p.put((m<2.3)&(z>3.24)&(ay>=.92)&(m<1.9),SKY)
-    for a,b in ((.82,1.25),(1.78,2.20)): c=f&rr(m,z,a,b,2.20,2.88,.06); p.put(c,(26,28,32),.25); p.glass(f&rr(m,z,a+.05,b-.05,2.26,2.82,.05),False,(64,76,86))
-    p.put(s&(z<2.18)&(p.nx*e>.35),(206,210,213)); p.put(s&(z<1.24),(226,178,34)); p.put(s&(z<1.15),(40,43,48)); hw=np.interp(z,[2.24,3.17],[1.24,1.12]); w=s&(z>2.24)&(z<3.17)&(ay<hw)&(m<1.5); p.put(w,(24,26,29),.2); i=w&(ay<hw-.07)&(z>2.30)&(z<3.11); p.glass(i,False,(66,78,88)); p.put(i&(z>2.90),(148,158,162),.3); [p.put(w&(np.abs(yy-k*.42-(z-2.3)*k*.25)<.022)&(z<2.95),(12,12,14)) for k in (-1,1)]
-    cdlogo(p,s&(p.nx*e>.5)&(z<2.18),yy,z,-.30,1.66,.34,NAVY); light(p,e,s&(z<2.2),np.hypot(ay-1.02,z-1.64),.14); p.put(s&(z<2.2)&(np.hypot(ay-.78,z-1.60)<.08),(150,30,34)); light(p,e,(m<2.2)&(z>3.3)&s,np.hypot(ay,z-3.62),.15,red=(176,182,186),key=False); corner(p,e,1.64,.95,1.43,.14,1.4,S["L"])
+    JT=1.46; p.put((m<JT)&(z>1.0),SKY); p.seam((np.abs(m-JT)<.018)&f&(z>.9)&(z<3.6),.45); p.put((m<JT+1.0)&(z>3.24+np.clip(m-.6,0,2)*.18)&((ay<.92)|(m>1.05))&(m<JT),HD); p.put((m<JT)&(z>3.24)&(ay>=.92),SKY)
+    c=f&rr(m,z,.72,1.28,2.16,2.94,.10); p.put(c,(26,28,32),.25); p.glass(f&rr(m,z,.77,1.23,2.21,2.89,.09),False,(64,76,86))
+    p.put(s&(z<2.18)&(p.nx*e>.35)&(ay<.98),(206,210,213)); p.put(s&(z<1.24),(226,178,34)); p.put(s&(z<1.15),(40,43,48)); hw=np.interp(z,[2.24,3.17],[1.24,1.12]); w=s&(z>2.24)&(z<3.17)&(ay<hw)&(m<1.5); p.put(w,(24,26,29),.2); i=w&(ay<hw-.07)&(z>2.30)&(z<3.11); p.glass(i,False,(66,78,88)); p.put(i&(z>2.90),(148,158,162),.3); [p.put(w&(np.abs(yy-k*.42-(z-2.3)*k*.25)<.022)&(z<2.95),(12,12,14)) for k in (-1,1)]
+    cdlogo(p,s&(p.nx*e>.5)&(z<2.18),yy,z,-.30,1.66,.34,NAVY); g=s&(z<2.25); [p.put(g&(np.hypot(ay-1.03,z-c)<.165),(24,26,29),.3) for c in (1.50,1.86)]; p.put(g&(np.hypot(ay-1.03,z-1.50)<.11),(150,34,34) if e<0 else (214,214,206),.2); light(p,e,g,np.hypot(ay-1.03,z-1.86),.12); light(p,e,(m<2.2)&(z>3.3)&s,np.hypot(ay,z-3.62),.15,red=(176,182,186),key=False); corner(p,e,1.86,.95,1.43,.14,1.4,S["L"])
 # ---------------------------------------------------------------- the body
 def infirst(S,m):
     f=S.get("first")
@@ -179,7 +186,7 @@ def paint(p,S,O):
         win=sorted(win)
         for d in dr:
             st=d[3] if len(d)>3 else S.get("door","plug"); k=d[2] if len(d)>2 else None; lift=S.get("lift") is not None and S["doors"].index(S["doors"][S["lift"]])==dr.index(d) if S["kind"]=="cd" else False
-            door(p,q,u,d[0],d[1],"dbl" if k=="double" or st=="dbl" else st,O["door"],O.get("joint",(44,47,52)),z1=min(3.16,ed-.06)); O.get("rj") and p.put(q&(u>d[0]+.05)&(u<d[1]-.05)&(z>1.12)&(z<1.90),(238,170,24)); O.get("bars") and [p.put(q&(np.abs(u-c)<.05)&(z>.95)&(z<3.1),(212,214,218)) for c in (d[0]+.10,d[1]-.10)]; lift and p.put(q&rr(u,z,(d[0]+d[1])/2-.2,(d[0]+d[1])/2+.2,1.35,1.75,.04),(28,84,168))
+            door(p,q,u,d[0],d[1],"dbl" if k=="double" or st=="dbl" else st,None if len(d)>4 else O["door"],O.get("joint",(44,47,52)),z1=min(3.16,ed-.06)); O.get("rj") and p.put(q&(u>d[0]+.05)&(u<d[1]-.05)&(z>1.12)&(z<1.90),(238,170,24)); O.get("bars") and [p.put(q&(np.abs(u-c)<.05)&(z>.95)&(z<3.1),(212,214,218)) for c in (d[0]+.10,d[1]-.10)]; lift and p.put(q&rr(u,z,(d[0]+d[1])/2-.2,(d[0]+d[1])/2+.2,1.35,1.75,.04),(28,84,168))
         # numerals of the class beside the outer windows, signs on the window band
         side_a=bool((q&(p.y>0)).any()); ns,sg,ld=extras(S,side_a if S.get("turn")!="rear" else not side_a)
         if ld: a,b=ld; p.put(q&(u>a)&(u<b)&(z>1.45)&(z<3.10),O["door"],.35); p.seam(q&(u>a-.03)&(u<b+.03)&(z>1.42)&(z<3.13)&~((u>a)&(u<b)&(z>1.45)&(z<3.10)),.55); p.win(q,u,(a+b)/2-.27,(a+b)/2+.27,2.18,2.90,.07,frame=.035,fcol=(26,28,32),lit=True)
@@ -250,7 +257,11 @@ def coach(S,extra=None):
         box(W_+.1,L-W_-.1,-1.33,1.33,.84,.925,O["skirt"],.8)
         for q,(win,dr) in zip((1,-1),sides(S)):                             # the doors reach below the floor, with their steps
             for D in dr:
-                a,b=(L-D[1],L-D[0]) if q>0 else D[:2]; st=D[3] if len(D)>3 else S.get("door","plug"); zf=S.get("doorfoot",.58 if st=="plug" else .80)
+                a,b=(L-D[1],L-D[0]) if q>0 else D[:2]
+                if len(D)>4: [box(a+.05,b-.05,q*1.34-.08,q*1.34+.08,z,z+.05,(176,150,56),.7) for z in (.42,.70)]; continue
+                st=D[3] if len(D)>3 else S.get("door","plug"); zf=S.get("doorfoot",.58 if st=="plug" else .80)
+                st=="fold" and [box(a+.05,b-.05,q*(1.27-.05*k)-.12,q*(1.27-.05*k)+.12,z,z+.045,(70,70,66),.7) or box(a+.05,b-.05,q*(1.39-.05*k)-.012,q*(1.39-.05*k)+.012,z,z+.05,(206,172,52),.6) for k,z in enumerate((.90,.62,.36))]
+                if st=="fold": continue
                 box(a+.03,b-.03,q*1.385-.02,q*1.385+.02,zf,.93,O["door"],.5); [box(a+.05,b-.05,q*1.30-.10,q*1.30+.10,z,z+.05,(78,78,76),.7) for z in ((.34,) if zf<.7 else (.34,.58))]; zf<.7 and [box(u0,u1,q*1.37-.02,q*1.37+.02,.60,.92,(66,68,70),.7) for u0,u1 in ((a-.30,a),(b,b+.30))]; box(a+.06,b-.06,q*1.30-.11,q*1.30+.115,zf-.045,zf,(206,172,52),.6)
         for e in (1,-1):
             at=lambda a:(L-a if e>0 else a); bx=lambda a,b,*r,**k: box(min(at(a),at(b)),max(at(a),at(b)),*r,**k)

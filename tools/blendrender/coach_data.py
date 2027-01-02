@@ -22,6 +22,15 @@ E24 = [(0.5, 1.4), (23.1, 24.0)]
 RIBS = (1.75, .74, 7)                    # the roofs by SGP and Siemens: ribs from 1.75 m off the ends, seven on either side
 RIBO = (2.4, .80, 4)                     # the older Eurofima roofs of ÖBB: fewer and finer
 E24P = [(0.5, 1.5), (23.0, 24.0)]
+RIBT = (.55, .62, 8)                     # the deep ribs of the Bp 282 and the Bdt 280, from end to end
+E24F = [(0.55, 1.42), (23.08, 23.95)]    # the folding doors of the Y coaches: they end above the steps
+CAPS = [("bump", 1.9, 2.2, .16, .62), ("bump", 2.25, 2.55, .16, .62), ("bump", 21.95, 22.25, .16, .62), ("bump", 22.3, 22.6, .16, .62)]      # a small vent on the shoulder of the roof over either washroom
+CAP4 = [(k, a, b, .15, y) for a, b in ((.95, 1.55), (1.85, 2.45), (22.05, 22.65), (22.95, 23.55)) for k, y in (("box", -.38), ("box", .38))]   # four vents over either vestibule of the Bdt
+def HON(a, b, c): return [(u, v, k) for (u, v), k in zip(((0.84, 1.96), (2.37, 3.49), (3.90, 5.02), (5.72, 6.18)), a)] + [(round(8.66 + i * 1.57, 2), round(8.66 + i * 1.57 + 1.13, 2), k) for i, k in enumerate(b)] + [(round(26.4 - v, 2), round(26.4 - u, 2), k) for (u, v), k in zip(((0.84, 1.96), (2.37, 3.49), (3.90, 5.02), (5.72, 6.18)), c)]
+HON_ = dict(doors=[(6.50, 8.30), (18.10, 19.90)], door="dbl", doorfoot=.60, roofp="x", frame="w", top=[("bump", 19.3, 19.6, .16, .55), ("bump", 19.65, 19.95, .16, .55)], num=[5.38, 21.02], wz=(2.06, 2.99), grille=(11.0, 12.4), logo=(1.9, 1.9))
+SYW = [(round(9.80 + 1.781 * i, 2), round(11.13 + 1.781 * i, 2), "t" if i == 1 else "w") for i in range(7)]
+SYS_ = dict(doors=[(8.0, 9.4)], door="dbl", doorfoot=.60, roofp="y", frame="w", top=[("louvre", 2.5, 4.7, .62, 0), ("box", 6.0, 6.6, .16, .36), ("box", 6.9, 7.5, .16, -.36), ("box", 21.9, 22.5, .16, .36), ("box", 22.7, 23.3, .16, -.36)],
+            signs=[(8.17, 8.52, "bike", 1.62)], signsb=[(15.95, 16.30, "bike", 1.62)], num=[], logo=(4.0, 2.5), wz=(2.13, 3.06))
 ROWS = {'ceske-drahy/coach_uicz': ['Ampz143', 'Ampz146', 'Bmz241', 'Bmz245', 'WRmz815', 'WLABmz826'],
  'ceske-drahy/coach_uicy': ['Aee140', 'Apee139', 'Bee238', 'Bpee237'],
  'ceske-drahy/coach_obb': ['Bmz226', 'Bmz232', 'Bmz234', 'Bmz235', 'Bmz229', 'Bmz224', 'Bdmz223', 'Bdmpz227', 'Bhmpz228', 'ABmz346', 'Amz138',
@@ -105,12 +114,12 @@ CD = {
         winb=[(2.14, 3.25, "w"), (3.86, 5.02, "w")] + row(10.75, 7, 2.045, 1.23, "t"),
         doors=[(0.6, 1.6), (24.8, 25.8)], door="plug", frame="w", roofp="z", ac=[(1.2, 3.0), (23.4, 25.2)], num=[3.81, 23.05], numb=[3.55, 22.60],
         liftdoor=(18.28, 19.60), signs=[(17.14, 17.96, "wheel")], wz=(2.16, 3.11)),
-    "Bdmpee233": dict(   # open saloon, a narrow and ten wide windows, measured on "Czech Raildays 2013, Bdmpee233 ČD (02)"
-        L=26.4, win=[(3.66, 4.32, "w")] + row(5.08, 10, 1.965, 1.13),
-        doors=[(0.55, 1.5), (24.9, 25.85)], door="plug", frame="w", roofp="z", ac=[(1.0, 2.8), (5.2, 7.0)], num=[2.60, 24.35], wz=(2.16, 3.11)),
-    "ARmpee829": dict(   # 1st class and bistro, measured on "ARmpee829 ČeBu 01-05": a cup on the blank wall, the yellow line over both halves
+    "Bdmpee233": dict(   # open saloon, a narrow and ten wide windows, measured on "Czech Raildays 2013, Bdmpee233 ČD (02)": two units on the roof at the bicycle end
+        L=26.4, win=[(3.66, 4.32, "w")] + [(a, b, "t" if i in (0, 5, 9) else k) for i, (a, b, k) in enumerate(row(5.08, 10, 1.965, 1.13))],
+        doors=[(0.55, 1.5), (24.9, 25.85)], door="plug", frame="w", roofp="z", top=[("box", 0.85, 1.95, .42, 0), ("box", 2.75, 3.75, .42, 0)], num=[2.60, 24.35], wz=(2.16, 3.11), logo=(22.3, 2.9), grille=(15.3, 16.1)),
+    "ARmpee829": dict(   # 1st class and bistro, one door a side, measured on "ARmpee829 ČeBu 01-05": a cup on the blank wall, the yellow line over both halves, one unit on the roof at the end without a door
         L=26.4, win=[(1.75, 2.80, "t"), (3.44, 4.50, "w"), (5.14, 6.20, "w"), (6.83, 7.90, "t"), (8.56, 9.64, "w"), (13.75, 14.83, "t"), (20.70, 21.75, "w"), (22.58, 23.65, "t")],
-        doors=[(24.9, 25.9)], door="plug", inv=True, first=[(1.47, 24.8)], roofp="z", frame="w", ac=[(3.0, 4.2), (17.5, 18.6)], num=[24.18], signs=[(11.21, 12.04, "cup")], wz=(2.16, 3.11)),
+        doors=[(24.9, 25.9)], door="plug", inv=True, first=[(1.47, 24.8)], roofp="z", frame="w", top=[("box", 0.9, 2.0, .42, 0)], num=[24.18], signs=[(11.21, 12.04, "cup")], wz=(2.16, 3.11), logo=(20.1, 4.3)),
     "ARmpee832": dict(   # 1st class and bistro, measured on the operator's picture of the white one
         L=26.4, win=[(2.24, 2.72, "t")] + row(3.61, 4, 2.13, 1.28) + row(12.58, 6, 1.87, 1.08) + [(23.98, 24.48, "w")],
         doors=[(0.55, 1.6), (24.95, 25.85)], door="plug", inv=True, first=[(1.7, 11.9)], roofp="z", frame="w", ac=[(4.0, 6.0), (15.0, 17.0)], word="bistro", num=[3.17], wz=(2.16, 3.11)),
@@ -120,76 +129,66 @@ CD = {
         doors=[(0.55, 1.55)], door="plug", inv=True, roofp="z", frame="w", top=[("box", 1.15, 1.85, .42, 0), ("box", 2.55, 3.25, .42, 0)], num=[], signs=[(2.72, 3.02, "bed", 2.92)], signsb=[(23.30, 23.60, "bed", 2.92)],
         wordx=(3.6, 10.6), wordxb=(13.0, 20.0), word="sleeper", logo=(20.2, 5.0), wz=(2.10, 3.14)),
     # --- honecker UIC-X 26.4 m (Bautzen 1989-90), doors at 1/4 and 3/4
-    "Bdmtee281": dict(   # two bicycle areas
-        L=26.4, win=[(0.84, 1.96, "t"), (2.37, 3.49, "t"), (3.90, 5.02, "t"), (5.72, 6.18, "t")] + [(round(8.66 + i * 1.57, 2), round(8.66 + i * 1.57 + 1.13, 2), k) for i, k in enumerate("tttttt")] + mir(26.4, [(0.84, 1.96, "t"), (2.37, 3.49, "t"), (3.90, 5.02, "t"), (5.72, 6.18, "t")]),
-        doors=[(6.50, 8.30), (18.10, 19.90)], door="dbl", roofp="x", frame="w", vents=True, num=[5.38, 21.02], wz=(2.06, 2.99)),
+    "Bdmtee281": dict(   # two bicycle areas; every window split at half height
+        L=26.4, win=HON("dddd", "dddddd", "dddd"), **HON_),
     "Bdmtee275": dict(   # one end compartment for the guard, measured on "Masarykovo nádraží, vůz Bdmtee" and "… (01)"
-        L=26.4, win=[(0.84, 1.96, "t"), (2.37, 3.49, "w"), (3.90, 5.02, "t"), (5.72, 6.18, "t")] + [(round(8.66 + i * 1.57, 2), round(8.66 + i * 1.57 + 1.13, 2), k) for i, k in enumerate("tttwtt")] + mir(26.4, [(0.84, 1.96, "t"), (2.37, 3.49, "w"), (3.90, 5.02, "t"), (5.72, 6.18, "t")]),
-        doors=[(6.50, 8.30), (18.10, 19.90)], door="dbl", roofp="x", frame="w", vents=True, num=[5.38, 21.02], wz=(2.06, 2.99)),
-    "Bdmtee267": dict(   # rebuilt by DPOV in 2019: fixed windows
-        L=26.4, win=[(0.84, 1.96, "w"), (2.37, 3.49, "w"), (3.90, 5.02, "w"), (5.72, 6.18, "w")] + [(round(8.66 + i * 1.57, 2), round(8.66 + i * 1.57 + 1.13, 2), k) for i, k in enumerate("wwwwww")] + mir(26.4, [(0.84, 1.96, "w"), (2.37, 3.49, "w"), (3.90, 5.02, "w"), (5.72, 6.18, "w")]),
-        doors=[(6.50, 8.30), (18.10, 19.90)], door="dbl", roofp="x", frame="w", vents=True, num=[5.38, 21.02], wz=(2.06, 2.99)),
-    "Bdmtee263": dict(   # the 281 with a new interior
-        L=26.4, win=[(0.84, 1.96, "t"), (2.37, 3.49, "t"), (3.90, 5.02, "t"), (5.72, 6.18, "t")] + [(round(8.66 + i * 1.57, 2), round(8.66 + i * 1.57 + 1.13, 2), k) for i, k in enumerate("tttttt")] + mir(26.4, [(0.84, 1.96, "t"), (2.37, 3.49, "t"), (3.90, 5.02, "t"), (5.72, 6.18, "t")]),
-        doors=[(6.50, 8.30), (18.10, 19.90)], door="dbl", roofp="x", frame="w", vents=True, num=[5.38, 21.02], wz=(2.06, 2.99)),
-    **{k: dict(          # new interior like the 263, every second window or so fixed, no AC; 265 and 266 are the same outside
-        L=26.4, win=[(0.84, 1.96, "t"), (2.37, 3.49, "w"), (3.90, 5.02, "t"), (5.72, 6.18, "t")] + [(round(8.66 + i * 1.57, 2), round(8.66 + i * 1.57 + 1.13, 2), k) for i, k in enumerate("tttwtt")] + mir(26.4, [(0.84, 1.96, "t"), (2.37, 3.49, "w"), (3.90, 5.02, "t"), (5.72, 6.18, "t")]),
-        doors=[(6.50, 8.30), (18.10, 19.90)], door="dbl", roofp="x", frame="w", vents=True, num=[5.38, 21.02], wz=(2.06, 2.99)) for k in ("Bdmtee265", "Bdmtee266")},
+        L=26.4, win=HON("dwdd", "dddwdd", "dwdd"), **HON_),
+    "Bdmtee267": dict(   # rebuilt by DPOV in 2019: fixed windows; the body measured on "Bdmtee267 20-82 002-7 (ex Bdmtee275 22-44 128-5)", stripped for the rebuilding
+        L=26.4, win=HON("wwww", "wwwwww", "wwww"), **HON_),
+    "Bdmtee263": dict(   # the 281 with a new interior, "Bdmtee263 Brno hlavní nádraží"
+        L=26.4, win=HON("dwdd", "dwddwd", "dwdd"), **HON_),
+    **{k: dict(L=26.4, win=HON("dwdd", "dddwdd", "dwdd"), **HON_) for k in ("Bdmtee265", "Bdmtee266")},          # a new interior like the 263; the two are the same outside
     # --- ex-Hungarian UIC-Y 24.5 m (Dunakeszi rebuilds), AC
     "Aee140": dict(      # 9 compartments of the 1st class, measured on "Praha hl. n., vůz Aee" and "Praha hlavní nádraží, vlak (01)"
         L=24.5, win=[(1.65, 2.37, "t")] + row(3.13, 9, 2.135, 1.16, "t") + [(22.13, 22.85, "t")],
-        doors=E24P, door="plug", first="all", roofp="y", frame="w", ac=[(0.7, 1.3), (2.0, 2.6)], num=[2.76, 21.74], wz=(2.08, 3.02)),
-    "Apee139": dict(     # open 1st class, ten opening windows, the number on the wall of the toilet end; measured on "ČD Apee 139 61 54 10-70 009-5"
-        L=24.5, win=row(1.71, 10, 2.005, 1.15, "t"), doors=[(0.55, 1.5), (22.9, 23.9)], door="plug", first="all", roofp="y", frame="w", ac=[(22.5, 23.4)], num=[21.26], wz=(2.08, 3.02), grille=(10.8, 11.7)),
-    "Bee238": dict(      # 10 compartments, measured on the operator's picture of the 013
-        L=24.5, win=[(1.83, 2.58, "t")] + row(3.22, 10, 1.98, 1.16, "t"), doors=[(0.55, 1.5), (23.0, 23.95)], door="plug", roofp="y", frame="w", ac=[(0.6, 1.5), (2.0, 2.8)], num=[2.89], wz=(2.08, 3.02)),
+        doors=E24P, door="plug", first="all", roofp="y", frame="w", top=[("box", 0.7, 1.6, .40, 0)], num=[2.76, 21.74], wz=(2.08, 3.02), logo=(4.4, 4.4)),
+    "Apee139": dict(     # open 1st class, ten opening windows, the number on the wall of the toilet end and a louvre on the roof above it; measured on "ČD Apee 139 61 54 10-70 009-5"
+        L=24.5, win=row(1.71, 10, 2.005, 1.15, "t"), doors=[(0.55, 1.5), (22.9, 23.9)], door="plug", first="all", roofp="y", frame="w", top=[("louvre", 22.3, 23.4, .48, 0)], num=[21.26], wz=(2.08, 3.02), grille=(10.8, 11.7), grillecol="light", logo=(2.9, 2.9)),
+    "Bee238": dict(      # 10 compartments, measured on the operator's picture of the 013, whose roof is grey still
+        L=24.5, win=[(1.83, 2.58, "t")] + row(3.22, 10, 1.98, 1.16, "t"), doors=[(0.55, 1.5), (23.0, 23.95)], door="plug", roofp="y", frame="w", top=[("box", 1.6, 2.3, .22, 0)], num=[2.89], wz=(2.08, 3.02), logo=(6.3, 6.3)),
     "Bpee237": dict(     # open saloon in the body of the Apee 139, as "Bpee237Usti" shows
-        L=24.5, win=row(1.71, 10, 2.005, 1.15, "t"), doors=[(0.55, 1.5), (22.9, 23.9)], door="plug", roofp="y", frame="w", ac=[(22.5, 23.4)], num=[21.26], wz=(2.08, 3.02), grille=(10.7, 11.6)),
+        L=24.5, win=row(1.71, 10, 2.005, 1.15, "t"), doors=[(0.55, 1.5), (22.9, 23.9)], door="plug", roofp="y", frame="k", top=[("louvre", 22.3, 23.4, .48, 0)], num=[21.26], wz=(2.08, 3.02), grille=(10.7, 11.6), grillecol="light", logo=(2.9, 2.9)),
     # --- Bautzen Y/B 70 UIC-Y 24.5 m
     "Aee145": dict(      # 9 compartments of the 1st class, measured on "Brno (091)"
-        L=24.5, win=[(1.60, 2.34, "t")] + row(2.99, 9, 2.17, 1.18, "t") + [(22.16, 22.90, "t")], doors=[(0.6, 1.5), (23.0, 23.9)], door="fold", first="all", roofp="y", frame="w", ac=[(1.9, 2.6)], num=[2.67, 21.85], wz=(2.08, 3.02)),
-    "AB349": dict(       # 4 compartments of the 1st and 5 of the 2nd class in the body of the Aee 145; no photograph of its own seen
-        L=24.5, win=[(1.60, 2.34, "t")] + row(2.99, 9, 2.17, 1.18, "t") + [(22.16, 22.90, "t")], doors=[(0.6, 1.5), (23.0, 23.9)], door="fold", first=[(13.4, 23.0)], roofp="y", frame="w", vents=True, num=[2.67, 21.85], wz=(2.08, 3.02)),
-    "Bee272": dict(      # 22 seats in a saloon and 6 compartments, measured on "Bee272AUsti" and "Bee272BUsti"
-        L=24.5, win=[(1.90, 2.73, "t")] + row(3.31, 10, 1.99, 1.24, "t"), doors=[(0.6, 1.55), (22.95, 23.9)], door="fold", roofp="y", frame="w", ac=[(1.75, 2.45)], num=[3.03], wz=(2.08, 3.02), grille=(11.3, 12.5)),
-    "Bee273": dict(      # the twin of the 272 with other compartments; no photograph of its own seen
-        L=24.5, win=[(1.90, 2.73, "t")] + row(3.31, 10, 1.99, 1.24, "t"), doors=[(0.6, 1.55), (22.95, 23.9)], door="fold", roofp="y", frame="w", ac=[(1.75, 2.45)], num=[3.03], wz=(2.08, 3.02), grille=(11.3, 12.5)),
-    "Bd264": dict(       # Bd264-n2: compartments + bike room at one end (no AC)
-        L=24.5, win=[(1.9, 2.5, "f")] + row(3.2, 9, 1.87, 1.3, "t") + [(20.3, 21.2, "w"), (21.9, 22.7, "w")],
-        doors=E24, door="fold", roofp="y", vents=True, signs=[(23.25, 23.80, "bike", 1.52)]),
-    "BDs449": dict(      # BDs-n2: 5 compartments + luggage room with double door
-        L=24.5, win=[(1.9, 2.5, "f")] + row(3.2, 5, 1.9, 1.3, "t") + [(12.9, 13.7, "w"),
-                                                                  (18.8, 20.2, "w"), (21.9, 22.5, "f")],
-        doors=[(0.5, 1.4), (15.2, 17.3), (23.1, 24.0)], door="fold", roofp="y", vents=True,
-        signs=[(23.25, 23.80, "bike", 1.52)]),
+        L=24.5, win=[(1.60, 2.34, "t")] + row(2.99, 9, 2.17, 1.18, "t") + [(22.16, 22.90, "t")], doors=E24F, door="fold", first="all", roofp="y", frame="w", top=CAPS, num=[2.67, 21.85], wz=(2.08, 3.02), logo=(4.5, 4.5)),
+    "AB349": dict(       # 4 compartments of the 2nd and 5 of the 1st class, measured on "ČD Class AB coach 1": windows that open to half height
+        L=24.5, win=[(1.58, 2.42, "d")] + row(2.97, 9, 2.152, 1.32, "d") + [(22.08, 22.92, "d")], doors=E24F, door="fold", first=[(13.25, 23.1)], roofp="y", frame="w", top=CAPS, num=[2.74, 21.76], wz=(2.04, 3.12), logo=(4.4, 4.4)),
+    "Bee272": dict(      # 22 seats in a saloon and 6 compartments, measured on "Bee272AUsti" and "Bee272BUsti": a small window at either end
+        L=24.5, win=[(1.66, 2.46, "t")] + row(3.02, 10, 1.915, 1.22, "t") + [(22.04, 22.84, "t")], doors=E24F, door="fold", roofp="y", frame="w", top=CAPS, num=[2.77, 21.73], wz=(2.05, 3.06), grille=(11.0, 12.2), logo=(4.1, 4.1)),
+    "Bee273": dict(      # the twin of the 272 with other compartments, measured on "Vrsovice-vuz Beer", where it wears its first paint
+        L=24.5, win=[(1.66, 2.46, "t")] + row(3.02, 10, 1.915, 1.22, "t") + [(22.04, 22.84, "t")], doors=E24F, door="fold", roofp="y", frame="k", top=CAPS, num=[2.77, 21.73], wz=(2.05, 3.06), logo=(4.1, 4.1)),
+    "Bd264": dict(       # a B 256 whose washroom and last compartment became a room for bicycles: the windows of the AB 349, half of them opening; no photograph of its own seen
+        L=24.5, win=[(1.58, 2.42, "d")] + row(2.97, 10, 1.93, 1.24, "d") + [(22.08, 22.92, "f")],
+        doors=E24F, door="fold", roofp="y", frame="w", top=CAPS, num=[2.74], wz=(2.04, 3.12), logo=(4.4, 4.4), signs=[(23.25, 23.80, "bike", 1.52)]),
+    "BDs449": dict(      # luggage room with a double door and the signs of what may travel there, five compartments; measured on "Praha-Radotín, vůz BDs" (side a; the other side drawn as its mirror)
+        L=24.5, win=[(1.57, 2.39, "d"), (3.20, 3.75, "w"), (10.07, 10.96, "d")] + row(12.34, 5, 1.99, 1.37, "d") + [(22.07, 22.95, "d")],
+        doors=[(0.55, 1.42, "single", "fold"), (6.51, 8.33, "double", "dbl", "wall"), (23.08, 23.95, "single", "fold")], door="fold", doorfoot=.95, roofp="y", frame="w", top=CAPS, num=[21.87], wz=(2.04, 3.12), logo=(4.2, 18.2),
+        signs=[(4.35, 5.12, "bike", 2.56), (5.28, 6.05, "case", 2.56), (11.22, 11.99, "seat", 2.56)], grille=(11.72, 12.34)),
     # --- Vagónka Studénka UIC-Y 24.5 m
-    "Bdpee231": dict(    # open saloon and the bicycle end: the two sides differ, measured on "2018-02-09 (144) Frankenfels - Südböhmen" (a) and the operator's picture (b)
+    "Bdpee231": dict(    # open saloon and the bicycle end: the two sides differ, measured on "2018-02-09 (144) Frankenfels - Südböhmen" (a) and the operator's picture (b); deep ribs along the whole roof
         L=24.5, win=[(a, b, "t" if i in (1, 5, 9) else k) for i, (a, b, k) in enumerate(row(1.97, 10, 1.81, 1.22))] + [(20.10, 20.61, "w")],
         winb=[(1.79, 2.25, "w")] + [(a, b, "t" if i in (1, 5, 9) else k) for i, (a, b, k) in enumerate(row(2.97, 10, 1.833, 1.22))] + [(21.39, 22.00, "w")],
-        doors=[(0.55, 1.5), (23.0, 23.95)], door="plug", roofp="y", frame="w", ac=[(0.9, 1.9), (22.9, 24.0)], num=[21.83], numb=[2.61], signs=[(23.20, 23.75, "bike", 1.52)], signsb=[(0.75, 1.30, "bike", 1.52)],
-        wz=(2.13, 3.06), grille=(12.0, 12.6)),
+        doors=[(0.55, 1.5), (23.0, 23.95)], door="plug", roofp="y", frame="w", ribs=RIBT, top=[("box", 0.8, 1.9, .40, 0), ("box", 22.6, 23.8, .40, 0), ("bump", 3.6, 3.9, .17, .35), ("bump", 4.3, 4.6, .17, .35), ("bump", 5.0, 5.3, .17, .35)], num=[21.83], numb=[2.61], signs=[(23.20, 23.75, "bike", 1.52)], signsb=[(0.75, 1.30, "bike", 1.52)],
+        wz=(2.13, 3.06), grille=(10.8, 11.4), grillecol="light", logo=(3.6, 6.9)),
     "ABpee347": dict(    # two open saloons, the yellow line over the 1st class half, measured on "Czech Raildays 2015, ABpee347 ČD (04)"
         L=24.5, win=[(1.74, 2.13, "w")] + row(2.87, 5, 1.71, 1.12) + [(11.68, 12.60, "w")] + row(13.29, 5, 1.785, 1.12),
-        doors=[(0.55, 1.45), (23.1, 24.0)], door="plug", first=[(11.6, 22.95)], roofp="y", frame="k", ac=[(0.5, 1.3), (22.0, 23.1)], num=[2.50, 21.80], wz=(2.13, 3.06), grille=(11.7, 12.5)),
-    "Bdtee276": dict(    # Bdtee276: open saloon, 12 narrow windows, sliding plug doors
-        L=24.5, win=[(2.0, 2.5, "f")] + row(3.1, 11, 1.7, 1.3) + [(21.9, 22.6, "f")],
-        doors=E24P, door="plug", roofp="y", ac=[(10.0, 12.0)], signs=[(0.72, 1.27, "bike", 1.52)]),
-    "Bdt279": dict(      # Bdt279: open saloon, 12 drop-light windows, no AC
-        L=24.5, win=[(1.9, 2.6, "f")] + row(3.1, 11, 1.7, 1.3, "t") + [(22.0, 22.5, "f")],
-        doors=E24, door="fold", roofp="y", vents=True, signs=[(23.25, 23.80, "bike", 1.52)]),
-    "Bdt280": dict(      # Bdt-n2: the same body, without the bike pictogram
-        L=24.5, win=[(1.9, 2.6, "f")] + row(3.1, 11, 1.7, 1.3, "t") + [(22.0, 22.5, "f")],
-        doors=E24, door="fold", roofp="y", vents=True),
+        doors=[(0.55, 1.45), (23.1, 24.0)], door="plug", first=[(11.6, 22.95)], roofp="y", frame="k", top=[("box", 0.55, 1.25, .40, 0), ("box", 21.9, 23.1, .40, 0)], num=[2.50, 21.80], wz=(2.13, 3.06), grille=(11.55, 12.35), grillecol="light", logo=(4.0, 4.0)),
+    "Bdtee276": dict(    # the Bdt 279 with new plug doors, "Sp 1401 přijíždí na Ramzovou" shows its windows and grille
+        L=24.5, win=[(1.53, 2.11, "f")] + row(2.68, 11, 1.781, 1.33, "d") + [(22.39, 22.97, "f")],
+        doors=E24P, door="plug", roofp="y", frame="w", top=CAP4, num=[2.40, 22.10], wz=(2.04, 3.12), grille=(12.0, 12.6), grillecol="light", logo=(4.0, 4.0), signs=[(0.72, 1.27, "bike", 1.52)]),
+    "Bdt279": dict(      # two saloons of 6 and 5 bays, windows that open to half height; the body of the 280 with a smooth roof
+        L=24.5, win=[(1.53, 2.11, "f")] + row(2.68, 11, 1.781, 1.33, "d") + [(22.39, 22.97, "f")],
+        doors=E24F, door="fold", roofp="y", frame="w", top=CAP4, num=[2.40, 22.10], wz=(2.04, 3.12), logo=(4.0, 4.0), signs=[(23.25, 23.80, "bike", 1.52)]),
+    "Bdt280": dict(      # measured on "14-06-04-olomouc-RalfR-43": deep ribs along the whole roof
+        L=24.5, win=[(1.53, 2.11, "f")] + row(2.68, 11, 1.781, 1.33, "d") + [(22.39, 22.97, "f")],
+        doors=E24F, door="fold", roofp="y", frame="w", ribs=RIBT, top=CAP4, num=[2.40, 22.10], wz=(2.04, 3.12), logo=(4.0, 4.0)),
     # --- driving trailers (sysel): openings listed with the cab at 0 m
-    "Bfhpvee295": dict(  # Bfhpvee295-n2: cab, bike/PRM area, double door, saloon
-        L=24.5, cab="sysel", win=[(0.9, 1.4, "w"), (1.8, 2.2, "w"), (4.1, 5.2, "w")] + row(9.5, 7, 1.8, 1.1)
-        + [(22.0, 22.5, "f")],
-        doors=[(7.1, 8.8), (23.0, 24.0)], door="dbl", roofp="y", ac=[(12.0, 14.0)],
-        signs=[(7.20, 7.75, "bike", 1.52)]),
-    "ABfhpvee395": dict(  # ABfhpvee395-n2-a / -a: the same body, 1st class at the far end
-        L=24.5, cab="sysel", win=[(0.9, 1.4, "w"), (1.8, 2.2, "w"), (4.1, 5.2, "w")] + row(9.5, 7, 1.8, 1.1)
-        + [(22.0, 22.5, "f")],
-        doors=[(7.1, 8.8), (23.0, 24.0)], door="dbl", first=[(14.7, 22.9)], roofp="y", ac=[(12.0, 14.0)]),
+    "Bfhpvee295": dict(  # the Sysel, a Bdt 279 with a cab: its openings still sit on the old grid of 1.78 m, the double door in place of the fourth window; the two sides differ. Measured on ČD's two pictures and "Brno, Královo Pole, železniční stanice, vůz 80-30 002 (02)"
+        L=24.5, cab="sysel", win=[(1.82, 2.41, "w"), (4.46, 5.79, "w")] + SYW + [(22.39, 22.97, "f")], winb=mir(24.5, [(1.82, 2.41, "w"), (4.46, 5.79, "w"), (6.24, 7.57, "t")] + SYW + [(22.39, 22.97, "f")]),
+        **SYS_),
+    "ABfhpvee395": dict(  # the same body, 1st class at the far end
+        L=24.5, cab="sysel", win=[(1.82, 2.41, "w"), (4.46, 5.79, "w")] + SYW + [(22.39, 22.97, "f")], winb=mir(24.5, [(1.82, 2.41, "w"), (4.46, 5.79, "w"), (6.24, 7.57, "t")] + SYW + [(22.39, 22.97, "f")]),
+        first=[(14.9, 22.2)], **SYS_),
     # --- double-deck (dd): Görlitz DDm and Škoda 13Ev, 26.8 m; openings per deck
     "Bdmteeo294": dict(  # Bmto-n2 / Bdmteeo294: Görlitz, bike area in one end
         L=26.8, dd="gorlitz", up=row(8.5, 6, 1.7, 1.3), low=row(8.5, 6, 1.7, 1.3),
