@@ -4,7 +4,7 @@ A car has its cab at +x and is L long. `both(p, x, L)` gives each side as (q, u,
 left = True for the left side of the car (its cab at the left). at(L, a, b, left) turns a span given from the joint (x) into the u of that side."""
 import numpy as np
 from loco import letters,cdlogo,FONT
-ACC={"Č":"Cv","č":"cv","ě":"ev","š":"sv","ř":"rv","ž":"zv","ň":"nv","Š":"Sv","Ž":"Zv","Ř":"Rv","á":"a/","é":"e/","í":"i/","ý":"y/","ú":"u/","ó":"o/","ů":"uo","Á":"A/","É":"E/","Í":"I/","Ě":"Ev","Ú":"U/","Ň":"Nv","Ů":"Uo","Ó":"O/","Ý":"Y/","ő":"o/","ś":"s/","ą":"a,","ö":"o:","ü":"u:","ä":"a:","Ö":"O:"}
+ACC={"Č":"Cv","č":"cv","ě":"ev","š":"sv","ř":"rv","ž":"zv","ň":"nv","Š":"Sv","Ž":"Zv","Ř":"Rv","á":"a/","é":"e/","í":"i/","ý":"y/","ú":"u/","ó":"o/","ů":"uo","Á":"A/","É":"E/","Í":"I/","Ě":"Ev","Ú":"U/","Ň":"Nv","Ů":"Uo","Ó":"O/","Ý":"Y/","ő":"o/","ś":"s/","Ś":"S/","Ł":"L","ł":"l","ć":"c/","ń":"n/","ą":"a,","ö":"o:","ü":"u:","ä":"a:","Ö":"O:"}
 def text(p,q,u,z,u0,z0,h,s,col,width=None,wide=.5,slant=0,bold=0):
     """a word from u0 on, capitals h high, `width` metres long if given, with its accents; bold = metres it is thickened by"""
     n=len(s); wide=width/(n*1.2-.2)/h if width else wide; cell=h*wide*1.2; base="".join(ACC.get(c,c)[0] for c in s)

@@ -6,6 +6,8 @@
 import sys,os,numpy as np
 sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
 from railcar import *
+import marks as MK
+from loco import cdlogo
 
 L=13.97; MID=L/2; H=6.45                                            # H = nose to middle
 NZ=[.60,.88,1.86,1.93,2.92,2.97,3.20,3.34,3.41,3.44,3.45]; NB=[.03,0,0,.03,.14,.04,.05,.07,.09,.12,.17]
@@ -26,34 +28,40 @@ def both(p,f):
 def body(p,up,lo,line=None,split=SPLIT,lw=.10):
     p.put(p.z<5,up); p.put(p.z<split,lo)
     if line: p.put((p.z<split)&(p.z>split-lw),line)
-def cd_logo(p,col,x=-1.9): both(p,lambda q,v:(p.put(q&rr(v,p.z,x-.34,x+.10,1.22,1.52,.08),col),p.word(q,v,x+.2,x+1.6,1.24,1.46,col)))
-def plate(p): both(p,lambda q,v:p.put(q&rr(v,p.z,-.55,.05,1.24,1.44,.02),(170,26,30)))
+# the words measured on "811 444 Stachovice (cropped)", "Jindřichův Hradec, nádraží, 809.179", "810 543 Trutnov", "GW816 004 Vimperk", "Hvozdnický expres - 810.623-9", "2025 Hvozdnicky Express"
+def cd_logo(p,col,x=-2.94,word=True,h=.33,z0=1.24):
+    both(p,lambda q,v:(cdlogo(p,q,v,p.z,x,z0,h,col),word and (MK.text(p,q,v,p.z,x+1.75*h+.07,z0+.06,h*.72,"České dráhy",col,width=1.32,bold=.012),p.word(q,v,x+1.75*h+.08,x+1.75*h+.85,z0-.05,z0+.01,col,size=.04,much=.5))))
+def gwt(p,q,v,a,z0,w,col):
+    """GWTRAIN, a seventh as high as long"""
+    h=w/7; MK.text(p,q,v,p.z,a,z0,h*.86,"GW",col,width=w*.27,slant=.2,bold=.05*w/3); MK.text(p,q,v,p.z,a+w*.30,z0,h,"TRAIN",col,width=w*.66,slant=.2,bold=.05*w/3)
+def plate(p,x=-.30,z0=1.05,t="809 179-5"): both(p,lambda q,v:(p.put(q&rr(v,p.z,x-.35,x+.35,z0,z0+.17,.02),(170,26,30)),MK.text(p,q,v,p.z,x-.30,z0+.04,.09,t,(226,214,196),width=.60)))
 def najbrt1(p,d): body(p,SKY,WHITE,NAVY); cd_logo(p,NAVY); plate(p); return dict(door=TBLUE,house=WHITE,logo=NAVY)            # 810 578, 810 493
 def najbrt2(p,d): body(p,SKY,WHITE,NAVY); p.put(p.z>2.95,WHITE); cd_logo(p,NAVY); plate(p); return dict(roof=NAVY,plough=NAVY,skirt=NAVY,door=TBLUE,house=WHITE,light=0,logo=NAVY)
 def msk(p,d):                                                       # 811 444: Najbrt 2 with the rings of the kraj
     o=najbrt2(p,d)
+    GY_,RE,BL=(176,182,186),(196,34,40),(30,64,140)
     def rings(q,v):
-        for k,x in enumerate((-4.1,-3.7,-3.3,-.3,.1,.5,2.4,2.8,3.2,3.9,4.25)): p.put(q&(np.abs(np.hypot(v-x,p.z-1.36)-.11)<.035),[(176,182,186),(196,34,40),(30,64,140)][k%5%3])
-        p.put(q&(np.hypot(v-1.25,p.z-1.36)<.20),(196,34,40)); p.put(q&(np.hypot(v-1.35,p.z-1.42)<.15),(30,64,140)); p.word(q,v,1.5,2.2,1.28,1.44,(150,156,160))
+        for x,c in ((-4.38,GY_),(-4.14,GY_),(-3.86,GY_),(-3.62,GY_),(-.78,GY_),(-.54,GY_),(-.26,RE),(-.02,RE),(1.62,BL),(1.86,BL),(2.14,RE),(2.38,RE),(2.95,GY_),(3.19,GY_),(3.47,GY_),(3.71,GY_)): p.put(q&(np.abs(np.hypot(v-x,p.z-1.38)-.10)<.032),c)
+        p.put(q&(np.hypot(v-.72,p.z-1.36)<.17),RE); p.put(q&(np.hypot(v-.80,p.z-1.42)<.12),BL); p.word(q,v,.98,1.42,1.28,1.44,(150,156,160),size=.05)
     both(p,rings); return {**o,"ac":NAVY}
 def cream(p,d,band=CREAM,doors=False):                              # Náchod, Zlín: cherry red, one band under the windows and round the faces
-    p.put(p.z<5,CHERRY); b=(p.z<SPLIT-.02)&(p.z>1.14); p.put(b&(doors|(d<DOOR[0])|(d>DOOR[1])),band); cd_logo(p,(70,20,24)); return dict(roof=(150,152,149),door=CHERRY if not doors else None,plough=CHERRY,skirt=CHERRY,house=band,frame=(132,120,116),light=.16,logo=(60,24,24))
+    p.put(p.z<5,CHERRY); b=(p.z<SPLIT-.02)&(p.z>1.14); p.put(b&(doors|(d<DOOR[0])|(d>DOOR[1])),band); cd_logo(p,(50,22,24),-3.42,False,.40,1.30); plate(p); return dict(roof=(150,152,149),door=CHERRY if not doors else None,plough=CHERRY,skirt=CHERRY,house=band,frame=(132,120,116),light=.16,logo=(60,24,24))
 def unifik(p,d): return cream(p,d,(226,160,26),True)                # trainphotosczech 2021, 810 675: yellow right across the doors
 def ods(p,d):                                                       # 810.565 Náchod, 810 667: pale grey, blue trapezium round the windows, yellow faces running to a point under the cab window
     z=p.z; p.put(z<5,ODS_G); p.put(p.flank&(z<2.97)&(z>SPLIT)&(d<5.75-.55*(2.97-z)*0-.5*(z-SPLIT)*0),ODS_B); p.put(p.flank&(z<2.97)&(z>1.0)&(d<DOOR[1]+.02)&(d>DOOR[0]-.02-.55*(z-1.0)*(z<SPLIT))&(d>DOOR[0]-.02),ODS_B); p.put(p.flank&(z<1.22)&(d<DOOR[1]+.02),ODS_G)
-    f=~p.flank; p.put(f&(z<1.90)&(z>1.10),ODS_Y); p.put(p.flank&(d>5.78)&(z<1.90+(d-5.78)*1.9)&(z>1.10)&(z<2.9),ODS_Y); p.put(z<.98,ODS_B); cd_logo(p,ODS_B,-.4); return dict(roof=(150,153,154),visor=ODS_G,plough=ODS_B,skirt=ODS_B,door=ODS_B,house=ODS_Y,light=.16,logo=ODS_B)
+    f=~p.flank; p.put(f&(z<1.90)&(z>1.10),ODS_Y); p.put(p.flank&(d>5.78)&(z<1.90+(d-5.78)*1.9)&(z>1.10)&(z<2.9),ODS_Y); p.put(z<.98,ODS_B); cd_logo(p,ODS_B,-.35,False,.36,1.28); return dict(roof=(150,153,154),visor=ODS_G,plough=ODS_B,skirt=ODS_B,door=ODS_B,house=ODS_Y,light=.16,logo=ODS_B)
 def half(p,d,lo=CHERRY): body(p,CREAM,lo); return dict(roof=(104,106,103),visor=CREAM,plough=lo,skirt=lo,house=lo,frame=(96,92,86),light=.04)
-def polomaceny(p,d): o=half(p,d,(150,20,26)); both(p,lambda q,v:p.word(q,v,-.5,.5,1.30,1.46,SIGNAL)); return o                       # M 152 0002
+def polomaceny(p,d): o=half(p,d,(150,20,26)); both(p,lambda q,v:MK.text(p,q,v,p.z,-.55,1.30,.17,"M 152.0",SIGNAL,width=1.05,bold=.012)); return o                       # M 152 0002
 def kzc(p,d): return {**polomaceny(p,d),"visor":(84,86,80),"emblem":SIGNAL}
 def kzc_grey(p,d): return {**polomaceny(p,d),"plough":(112,114,114),"skirt":(112,114,114),"emblem":SIGNAL}
 def kzc_line(p,d): o=polomaceny(p,d); p.put((p.z>1.40)&(p.z<1.70)&((~p.flank)|(d>DOOR[1])),SIGNAL); return {**o,"house":SIGNAL}
-def rcas(p,d): o=half(p,d,(140,20,26)); both(p,lambda q,v:p.word(q,v,-4.3,-3.5,1.26,1.56,WHITE,size=.15,much=.35)); return {**o,"emblem":WHITE}          # Opava východ, Hvozdnický expres
-def gepard(p,d): o=half(p,d,(140,20,26)); both(p,lambda q,v:(p.word(q,v,-4.3,-3.2,1.42,1.60,WHITE,size=.10),p.word(q,v,-4.3,-3.2,1.20,1.38,SIGNAL,size=.10))); return {**o,"emblem":WHITE,"emblem2":SIGNAL}
+def rcas(p,d): o=half(p,d,(140,20,26)); both(p,lambda q,v:(MK.text(p,q,v,p.z,-3.9,1.34,.28,"R|C",WHITE,width=.62,slant=.2,bold=.04),MK.text(p,q,v,p.z,3.3,1.34,.28,"R|C",WHITE,width=.62,slant=.2,bold=.04))); plate(p,-.9,1.20,"810 623-6"); return {**o,"emblem":WHITE,"word":(("R|C",-.17,1.44,.19,.40,WHITE),)}          # Opava východ, Hvozdnický expres
+def gepard(p,d): o=half(p,d,(140,20,26)); both(p,lambda q,v:p.put(q&rr(v,p.z,-1.6,-1.1,1.30,1.60,.02),(226,226,222))); plate(p,-.1,1.20,"810 405-1"); return {**o,"word":(("gepard",-.30,1.44,.17,.60,WHITE),("express",-.30,1.22,.17,.60,SIGNAL),("M 152 0405",-1.22,1.20,.11,.62,(226,214,196)))}
 def znojmo(p,d):                                                    # 810.433, lokomotivy.net 14 March 2000: cream above, orange red below, chequered towards the cabs, striped plough
     z=p.z; body(p,CREAM,ZN_R); p.put(p.flank&(z>2.88),ZN_R); q=(z<1.80)&(z>1.32); ch=q&((~p.flank)&(p.ay>.35)|(d>1.9)); u=np.where(p.flank,d,p.ay); p.put(ch&((np.floor(u/.19)+np.floor(z/.16))%2==0),CREAM); both(p,lambda s,v:p.put(s&(np.abs(v)<.3)&(z>1.0)&(z<1.18),(230,214,170)))
     return dict(roof=(170,172,170),visor=ZN_R,plough=ZN_R,skirt=ZN_R,lip=ZN_R,house=None,stripes=CREAM,light=.16,logo=(40,26,24))
 def visnova(p,d):                                                   # 810 233: cherry red all over, yellow rectangles between the lamps
-    p.put(p.z<5,CHERRY); p.put((~p.flank)&(p.z>1.30)&(p.z<1.78)&(p.ay<1.25),SIGNAL); cd_logo(p,(226,214,186)); return dict(roof=(140,142,139),door=CHERRY,plough=CHERRY,skirt=CHERRY,house=SIGNAL,frame=(132,120,116),light=.12,logo=(60,24,24))
+    p.put(p.z<5,CHERRY); p.put((~p.flank)&(p.z>1.30)&(p.z<1.78)&(p.ay<1.25),SIGNAL); cd_logo(p,(226,214,186),-3.42,False,.40,1.30); return dict(roof=(140,142,139),door=CHERRY,plough=CHERRY,skirt=CHERRY,house=SIGNAL,frame=(132,120,116),light=.12,logo=(60,24,24))
 def campaign(p,d):                                                  # 810 674 in 2009: orange with yellow flowers, the plough red
     z=p.z; p.put(z<5,ORG); rng=np.random.default_rng(5)
     def flowers(q,v):
@@ -68,12 +76,17 @@ def pardubicky(p,d):                                                # 810 245 Ú
     return dict(roof=NAVY,plough=NAVY,skirt=NAVY,door=PK_DOOR,house=WHITE,light=0,logo=NAVY)
 def pid(p,d): z=p.z; p.put(z<5,PIDB); p.put(z<1.76,(206,210,212)); p.put(z<1.02,PIDR); cd_logo(p,PIDB); return dict(roof=PIDB,plough=PIDR,skirt=PIDR,door=PIDR,house=(206,210,212),light=0,logo=PIDB)
 def gwtr(p,d):                                                      # 810 492, 810 543 Trutnov, 816 004: green cabs with a lime edge, orange between them, big white lettering
-    z=p.z; p.put(z<5,GWO); w=d>4.55+.40*(z-1.0); p.put(w&(z>1.24),GWL); p.put((d>4.80+.40*(z-1.0))&(z>1.42),GWG); p.put(~p.flank&(z>1.42),GWG); p.put(p.flank&(d>DOOR[0])&(d<DOOR[1])&(z<1.42)&(z>1.24),GWL); both(p,lambda q,v:p.word(q,v,-2.4,2.3,1.10,1.72,(226,230,228),size=.24,much=.36))
-    return dict(roof=(142,146,144),visor=GWG,plough=GWO,skirt=GWO,door="as",house=GWG,lip=GWO,emblem=(226,230,228),light=.12,ac=(150,160,150),box=(196,198,196))
-def gwyellow(p,d): p.put(p.z<5,GWY); p.put(p.flank&(p.z>1.88)&(p.z<2.87)&(d<4.56),(26,26,28)); p.put(p.z<.98,(40,40,42)); both(p,lambda q,v:p.word(q,v,-2.0,2.0,1.16,1.62,(28,28,30),size=.2,much=.40)); return dict(roof=(134,136,134),visor=(28,28,30),plough=GWY,skirt=(44,44,46),house=GWY,emblem=(28,28,30),frame=(40,40,42),light=.1)
+    z=p.z; p.put(z<5,GWO); w=d>4.62-1.0*(z-1.25); p.put(w&(z>1.24),GWL); p.put((d>4.86-1.0*(z-1.25))&(z>1.42),GWG); p.put(~p.flank&(z>1.42),GWG); both(p,lambda q,v:gwt(p,q,v,-2.95,1.03,5.75,(226,230,228)))
+    return dict(roof=(142,146,144),visor=GWG,plough=GWO,skirt=GWO,door="as",house=GWG,lip=GWO,word=(("GWTRAIN",-.60,1.44,.20,1.20,(226,230,228)),),light=.12,ac=(150,160,150),box=(196,198,196))
+def gwyellow(p,d): p.put(p.z<5,GWY); p.put(p.flank&(p.z>1.88)&(p.z<2.87)&(d<4.56),(26,26,28)); p.put(p.z<.98,(40,40,42)); both(p,lambda q,v:gwt(p,q,v,-2.0,1.14,4.0,(28,28,30))); return dict(roof=(134,136,134),visor=(28,28,30),plough=GWY,skirt=(44,44,46),house=GWY,word=(("GWTRAIN",-.60,1.44,.20,1.20,(28,28,30)),),frame=(40,40,42),light=.1)
 def blonski(p,d): z=p.z; body(p,CRIM,(200,202,200)); p.put(z<1.02,(118,122,124)); return dict(roof=(146,148,147),plough=(118,122,124),skirt=(118,122,124),house=(200,202,200),frame=(120,108,110),lip=(190,160,60),light=.16)
 def azd(p,d):                                                       # 810 435 Lovosice 2019, 810 141 Bříza 2023
-    z=p.z; body(p,AZY,AZB); f=~p.flank; p.put(f&(z>2.97),AZB); p.put(f&(p.ay>.55)&(p.ay<1.5)&(np.abs(np.mod(z-1.30,.17)-.08)<.035)&(z<1.80)&(z>1.24),AZY); both(p,lambda q,v:p.word(q,v,-2.6,2.6,1.28,1.50,(226,230,234)))
+    z=p.z; body(p,AZY,AZB); f=~p.flank; p.put(f&(z>2.97),AZB); p.put(f&(p.ay>.55)&(p.ay<1.5)&(np.abs(np.mod(z-1.30,.17)-.08)<.035)&(z<1.80)&(z>1.24),AZY); W_=(226,230,234)
+    def words(q,v):                                                 # "05.07.19 Lovosice 810435", "Dětenice"
+        MK.text(p,q,v,z,-2.9,1.34,.17,"AŽD - BEZPEČNĚ K CÍLI",W_,width=2.55,bold=.012); MK.text(p,q,v,z,.95,1.30,.30,"Švestková dráha",W_,width=2.3,slant=.2); p.put(q&rr(v,z,-.2,.5,1.34,1.50,.02),(30,40,140))
+        for a in (-5.95,5.95): p.put(q&(np.abs(v-a)<.28)&(np.abs(np.mod(z-1.30,.17)-.08)<.035)&(z<1.80)&(z>1.24),AZY)
+        for c in (-5.2,5.2): e=q&(np.abs(v-c)<.15)&(np.abs(z-1.62)<.17); p.put(e&~((np.abs(v-c)<.125)&(np.abs(z-1.62)<.145)),W_); MK.digit(p,q,v,z,c,2,W_,1.52,1.73)
+    both(p,words)
     return dict(roof=(118,120,120),visor=AZB,plough=AZB,skirt=AZB,door=AZB,house=AZB,frame=(100,98,80),stripes=AZY,emblem=AZY,light=.06)
 def mandarinka(p,d):                                                # RCAS 811 020, Litvínov and Moldava: orange, a white band with a V on the faces, grey foot
     z=p.z; O_=(214,84,16); p.put(z<5,O_); W=(208,210,206); hi=np.where(d>DOOR[0],1.58,1.40); p.put(p.flank&(z<hi)&(z>hi-.26),W); p.put(p.flank&(z<1.02),(150,154,154)); f=~p.flank; v=1.66-.55*np.clip((.62-p.ay)/.62,0,1); p.put(f&(z<v)&(z>v-.24),W); p.put(f&(z<1.0),(150,154,154))
@@ -102,7 +115,8 @@ def paint(p):
         p.win(q,d,4.98,5.41,1.97,2.76,.11,frame=.035,fcol=BLACK,lit=not trailer); p.win(q,d,5.92,6.25,1.97,2.80,.05,frame=.04,fcol=BLACK,lit=False)
         for a in DOOR: p.seam(q&(np.abs(d-a)<.022)&(z<2.95),.4)
         p.put(q&(np.abs(d-5.76)<.022)&(z>1.0)&(z<1.9),(196,198,198),.3); p.put(q&(np.abs(d-4.90)<.05)&(z>1.10)&(z<1.50),(190,194,196) if O["door"] in (TBLUE,CHERRY,AZB) else (60,62,66))
-        if LIV.startswith("najbrt"): p.put(q&rr(d,z,5.06,5.34,1.48,1.74,.02)&(np.abs(d-5.2)<.10),(214,218,222))
+        if FAM.startswith("ceske") and LIV in("najbrt1","najbrt2","cervenokremova","cervenozluta","visnova"):                     # the 2 in its frame, signs under it
+            for c in (MID-5.2,-MID+5.2) if 0 else (-5.2,5.2): v=p.seen+(MID if s==1 else -MID); e=q&(np.abs(v-c)<.15)&(np.abs(z-1.62)<.17); p.put(e&~((np.abs(v-c)<.125)&(np.abs(z-1.62)<.145)),(214,218,222)); MK.digit(p,q,v,z,c,2,(214,218,222),1.52,1.73); [p.put(q&(np.abs(v-c-x)<.055)&(np.abs(z-h)<.05),(190,196,204)) for x in (-.075,.075) for h in (1.36,1.22)]
         p.put(q&(z>.92)&(z<1.0)&(d<4.6)&(noise(d,z,.10,11)>.66),(120,122,126) if O["skirt"]!=NAVY else (60,70,100))
     p.seam(flank&(np.abs(z-3.0)<.02),.55)
     # the face
@@ -116,10 +130,11 @@ def paint(p):
     for end,key in ((p.nx>.1,(0,0,1)),(p.nx<-.1,(1,0,1))):
         if trailer and key[0]==0: continue
         p.k[end&(ay>1.22)&(np.abs(z-1.55)<.13)]=np.array(key)*.55; p.k[end&(np.abs(p.nx)>.30)&(D<.17)]=key
-    if O.get("logo"): p.put(f&rr(yy,z,-.24,.24,1.40,1.66,.08)&(noise(p.y,z,.085,5)>.30),O["logo"])
-    if O.get("emblem"): p.put(f&rr(yy,z,-.42,.42,1.38,1.64,.06)&(noise(p.y,z,.11,7)>.36),O["emblem"])
+    if O.get("logo"): cdlogo(p,f,yy,z,-.24,1.42,.27,O["logo"])
+    for t,a,z0,h,w_,c in O.get("word") or (): MK.text(p,f,yy,z,a,z0,h,t,c,width=w_,slant=.15 if t in("R|C","GWTRAIN") else 0,bold=.02)
+    if O.get("emblem") and not O.get("word"): p.put(f&rr(yy,z,-.42,.42,1.38,1.64,.06)&(noise(p.y,z,.11,7)>.36),O["emblem"])
     if O.get("emblem2"): p.put(f&rr(yy,z,-.42,.42,1.20,1.36,.06)&(noise(p.y,z,.09,8)>.40),O["emblem2"])
-    p.put(f&(yy<-.62)&(yy>-1.18)&(z>1.16)&(z<1.28)&(noise(p.y,z,.06,6)>.42),(44,48,60) if sum(O["plough"])<200 and O["house"] in (WHITE,ODS_Y) else (196,186,160)); p.put(f&(z<.95),O["plough"])
+    LIV!="polomacenygepard" and MK.text(p,f,yy,z,-1.20,1.17,.11,{"809":"809 179-5","811":"811 444-9"}.get(FAM.split("/")[1],"810 578-5"),(44,48,60) if sum(O["plough"])<200 and O["house"] in (WHITE,ODS_Y) else (214,204,180),width=.60); p.put(f&(z<.95),O["plough"])
     # ribs along the roof
     rib=z>3.06; p.c[rib&(np.abs(np.mod(p.y+.13,.26)-.13)<.028)]*=.72
     p.weather(3.02,light=O["light"],soot=[(MID-1.9,-.2,1.5,.6,.45),(MID+4.2,.3,1.0,.5,.25)],ends=(MID-H+.5,MID+H-.5))
