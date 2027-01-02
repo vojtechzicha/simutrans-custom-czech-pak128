@@ -53,6 +53,9 @@ FONT={a[0]:np.array([[int(a[1+2*i:3+2*i],16)>>r&1 for i in range(5)] for r in ra
 def letters(p,q,u,z,u0,z0,h,text,col,wide=.62,slant=0,gap=1):
     """text in capitals h high on the points q, its left end at u0 (u = metres from the left as the side is seen), wide = width of a letter / height"""
     M=np.concatenate([np.c_[FONT.get(c,np.zeros((7,5),bool)),np.zeros((7,gap),bool)] for c in text],1); w=h*wide/5; i=np.floor((u-u0-slant*(z-z0))/w).astype(int); j=np.floor((z0+h-z)/(h/7)).astype(int); ok=q&(i>=0)&(i<M.shape[1])&(j>=0)&(j<7); o=np.zeros(ok.shape,bool); o[ok]=M[j[ok],i[ok]]; p.put(o,col); return u0+M.shape[1]*w
+def cityshuttle_word(p,q,u,z,a,z0,k=1.,col=(226,228,228)):
+    """ÖBB's CityShuttle, bold, leaning, "Shuttle" hanging a little lower; 3.35 m long and .84 m high at k = 1 ("2018-01-04 (307) ÖBB 50 81 21-73 071-9")"""
+    for d,e in ((0,0),(.045,0),(.09,0),(.045,.035)): letters(p,q,u-d*k,z-e*k,a,z0+.14*k,.66*k,"City",col,.40,.20); letters(p,q,u-d*k,z-e*k,a+1.24*k,z0,.66*k,"Shuttle",col,.345,.20)
 def regiojet_word(p,q,u,z,u0,z0,h,c1=(196,34,40),c2=(28,64,150),wide=.66):
     """|| REGIOJET, red and blue, leaning"""
     for k in (0,.42): p.put(q&(np.abs(u-u0-(k+.12)*h-.22*(z-z0))<.10*h)&(z>z0)&(z<z0+h),c1)

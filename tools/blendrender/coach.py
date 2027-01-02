@@ -210,13 +210,13 @@ def pkp(p,S,f,u,m):
     if FAM.endswith("nocni"):                                              # night cars: ultramarine, a white belt with the orange line in its lower part
         U=(60,64,168); p.put(z>0,U); p.put(f&(z>1.06)&(z<1.87)&(e>.85),(208,214,228)); p.put(f&(z>1.20)&(z<1.34)&(e>.85)&gap,(228,92,44)); iclogo(p,f,u,z,a)
         [p.word(f,u,k,k+1.0,3.27,3.37,(214,218,232),size=.045,much=.55) for k in np.arange(2.7,L-3.5,3.4)]
-        return dict(roof=(146,146,138),edge=3.42,door=(204,209,222),skirt=(132,148,154),apron=(132,148,154) if S["prof"]=="z" else None,ends=U,wall=U,low=(204,209,222),logo=None,num=None,wf=(66,68,76),frost=(140,146,158),first=None)
+        return dict(roof=(146,146,138),edge=3.42,door=(204,209,222),skirt=(132,148,154),apron=(132,148,154),letterbox=(70,74,84),ends=U,wall=U,low=(204,209,222),logo=None,num=None,wf=(66,68,76),frost=(140,146,158),first=None)
     old=S["row"]==5; G=(190,196,214) if old else (204,208,213); p.put(z>0,G); top=next(b[2] for b in T["bands"] if len(b)>3 and b[3].get("px")==1 and not b[3].get("below"))
     band=next((b[3]["x"] for b in T["bands"] if len(b)>3 and b[3].get("px")==3),None); p.thin(f&(z>3.09)&(z<3.20)&(u>1.56)&(u<L-1.56),t_(top,1.05))
     if band: p.put(f&rr(u,z,band[0]-.02,band[1]+.02,1.88,3.06,.24),(38,38,43))
     p.put(f&(z>1.07)&(z<1.78)&(e>1.5),(224,226,230)); p.put(f&(z>1.20)&(z<1.33)&(e>1.5)&gap,(48,54,140)); iclogo(p,f,u,z,a)
     if S.get("cls",0)==0: p.word(f,u,3.4,L-3.6,3.11,3.18,(236,228,226),size=.05,much=.60)
-    return dict(roof=(150,154,152) if old else (172,177,180),edge=3.24,door=(50,58,148),skirt=(118,134,138) if old else (146,151,154),apron=(122,138,142) if old else (152,157,160),low=G,ends=(160,164,170),wall=G,logo=None,num=(44,72,160),big=True,wf=(38,38,43),frost=(112,118,128),first=None)
+    return dict(roof=(150,154,152) if old else (172,177,180),edge=3.24,door=(50,58,148),skirt=(118,134,138) if old else (146,151,154),apron=(122,138,142) if old else (152,157,160),letterbox=(196,128,48),low=G,ends=(160,164,170),wall=G,logo=None,num=(44,72,160),big=True,wf=(38,38,43),frost=(112,118,128),first=None)
 def zssk(p,S,f,u,m):
     T=CD_.PAINT[FAM,LIV][S["row"]]; z=p.z; R=(178,32,36); W=(216,217,213); p.put(z>0,W); p.put(z>1.74,R); p.put(z<1.10,(150,150,146)); first=next((b[3]["x"] for b in T["bands"] if b[2]==0xf2cf0a),None)
     if first: a,b=first; w=np.where(p.y>0,u,S["L"]-u); S["first"]="all"; S["fx"]=(a,b); p.thin(f&(z>3.20)&(z<3.35)&(w>a)&(w<b),YELL)
@@ -248,7 +248,7 @@ def paint(p,S,O):
         win=sorted(win)
         for d in dr:
             st=d[3] if len(d)>3 else S.get("door","plug"); k=d[2] if len(d)>2 else None; lift=S.get("lift") is not None and S["doors"].index(S["doors"][S["lift"]])==dr.index(d) if S["kind"]=="cd" else False
-            door(p,q,u,d[0],d[1],"dbl" if k=="double" or st=="dbl" else st,None if len(d)>4 else O["door"],O.get("joint",(44,47,52)),z1=min(3.16,ed-.06)); O.get("rj") and p.put(q&(u>d[0]+.05)&(u<d[1]-.05)&(z>1.12)&(z<1.90),(238,170,24)); "dframe" in O and p.put(q&(u>d[0]-O["dframe"][1])&(u<d[1]+O["dframe"][1])&(z<min(3.16,ed-.06)+O["dframe"][1])&~((u>d[0]-.02)&(u<d[1]+.02)&(z<min(3.16,ed-.06)+.02)),O["dframe"][0]); "low" in O and [p.put(q&(u>d[0]+.04)&(u<d[1]-.04)&(z>b[0])&(z<b[1])&~rr(u,z,(d[0]+d[1])/2-.27,(d[0]+d[1])/2+.27,1.98,2.96,.1),t_(b[2])) for b in O.get("overdoor",())]; O.get("bars") and [p.put(q&(np.abs(u-c)<.05)&(z>.95)&(z<3.1),(212,214,218)) for c in (d[0]+.10,d[1]-.10)]; lift and p.put(q&rr(u,z,(d[0]+d[1])/2-.2,(d[0]+d[1])/2+.2,1.35,1.75,.04),(28,84,168))
+            door(p,q,u,d[0],d[1],"dbl" if k=="double" or st=="dbl" else st,None if len(d)>4 else O["door"],O.get("joint",(44,47,52)),z1=min(3.16,ed-.06)); O.get("rj") and p.put(q&(u>d[0]+.05)&(u<d[1]-.05)&(z>1.12)&(z<1.90),(238,170,24)); "dframe" in O and p.put(q&(u>d[0]-O["dframe"][1])&(u<d[1]+O["dframe"][1])&(z<min(3.16,ed-.06)+O["dframe"][1])&~((u>d[0]-.02)&(u<d[1]+.02)&(z<min(3.16,ed-.06)+.02)),O["dframe"][0]); "letterbox" in O and (p.put(q&rr(u,z,(d[0]+d[1])/2-.30,(d[0]+d[1])/2+.30,1.40,1.74,.03),(30,30,34)),p.put(q&rr(u,z,(d[0]+d[1])/2-.24,(d[0]+d[1])/2+.24,1.50,1.66,.02),O["letterbox"])); "low" in O and [p.put(q&(u>d[0]+.04)&(u<d[1]-.04)&(z>b[0])&(z<b[1])&~rr(u,z,(d[0]+d[1])/2-.27,(d[0]+d[1])/2+.27,1.98,2.96,.1),t_(b[2])) for b in O.get("overdoor",())]; O.get("bars") and [p.put(q&(np.abs(u-c)<.05)&(z>.95)&(z<3.1),(212,214,218)) for c in (d[0]+.10,d[1]-.10)]; lift and p.put(q&rr(u,z,(d[0]+d[1])/2-.2,(d[0]+d[1])/2+.2,1.35,1.75,.04),(28,84,168))
         # numerals of the class beside the outer windows, signs on the window band
         side_a=bool((q&(p.y>0)).any()); ns,sg,ld=extras(S,side_a if S.get("turn")!="rear" else not side_a)
         if ld: a,b=ld; p.put(q&(u>a)&(u<b)&(z>1.45)&(z<3.10),O["door"],.35); p.seam(q&(u>a-.03)&(u<b+.03)&(z>1.42)&(z<3.13)&~((u>a)&(u<b)&(z>1.45)&(z<3.10)),.55); p.win(q,u,(a+b)/2-.27,(a+b)/2+.27,2.18,2.90,.07,frame=.035,fcol=(26,28,32),lit=True)

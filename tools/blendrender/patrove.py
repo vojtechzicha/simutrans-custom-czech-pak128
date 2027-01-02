@@ -8,7 +8,6 @@ sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
 from loco import *
 from coach import door,RUB,klass,bicycle
 from taurus import obb
-from cityshuttle import script
 WE=.25; row=lambda a,n,d,w: [(round(a+i*d,2),round(a+i*d+w,2)) for i in range(n)]
 GOR=dict(L=26.8,up=row(8.38,6,1.698,1.28),low=row(8.49,6,1.698,1.24),mid=[(2.20,3.43),(23.19,24.44),(25.01,25.75)],doors=[(6.57,8.13),(18.67,20.23)],kind="gor",span=(5.0,21.9),bog=(3.45,23.35),num=(5.6,21.07),logo=3.93,grille=(.85,1.75))      # "Kolín, patrový vůz Bdmteeo", lit at night
 EV=dict(L=26.8,up=row(8.35,6,1.80,1.50),low=[(8.60,9.70),(10.05,11.50),(11.90,13.30),(13.70,15.05),(15.50,16.85),(17.25,18.40)],mid=[(2.35,3.50),(3.95,5.05),(21.85,22.95),(23.35,24.45),(24.85,25.95)],doors=[(6.40,7.95),(18.95,20.55)],kind="ev",span=(5.2,22.1),bog=(3.45,23.35),
@@ -61,11 +60,17 @@ def paint(p,S,turn):
                 c=S["logo"]; cdlogo(p,g,u,z,c if left else L-c-.6,1.22,.38,NAVY); a,b=S["grille"]; a,b=(a,b) if left else (L-b,L-a); q=g&(u>a)&(u<b)&(z>1.02)&(z<1.56); p.put(q,(70,70,68)); p.seam(q&(np.mod(z,.12)<.05),.7)
     elif LIV=="cityjet": letters(p,f&(z<3.06),u,z,10.3,2.44,.56,"cityjet",(146,150,154),.66,.12); obb(p,f&same,u,z,3.3 if not cab else 4.9,2.78,.28,(200,30,34)); obb(p,f&~same,u,z,L-4.3 if not cab else L-5.9,2.78,.28,(200,30,34))
     else:
-        for s in (True,False): script(p,f&(same==s)&(u>1.2),u,z,1.9 if not(cab and s) else 2.55,1.34 if not(cab and s) else 1.34,.82)
-        q=f&(u>15.4)&(u<17.9) if not cab else f&same&(u>15.4)&(u<17.9)
+        for s in (True,False): cityshuttle_word(p,f&(same==s)&(u>1.2),u,z,1.85 if not(cab and s) else 2.55,1.04,.82)
+        for c in (9.77,17.0): k=c+(.33 if cab else 0); p.put(f&(np.abs(m-k)<.09)&(z>1.04)&(z<1.78),(44,52,132))          # the blue strips of the 2nd class
+        red=u<11.7+3.6*np.clip((z-.5)/3.6,0,1)
+        for c in ([] if cab else [2.2])+[L-2.2]: g=f&(np.abs(m-c)<.50)&(z>3.40)&(z<3.84); p.put(g,np.where(red[g][:,None],(146,24,32),(150,154,158)) if False else (150,154,158)); p.put(g&red,(146,24,32)); p.seam(g&(np.mod(z,.11)<.045),.72)
+        for c in (4.0,L-4.0): p.put((z>4.20)&(np.abs(m-c)<.55)&(ay>.42)&(ay<1.0),(112,116,120))
+        if not cab:                                                         # the other side: the tall louvre of the machine room and its window ("2018-03-01 (420) ÖBB 50 81 26-33 229-7")
+            g=f&~same&rr(u,z,.78,1.62,1.02,2.62,.04); p.put(g,(176,26,34)); p.seam(g&(np.mod(z,.26)<.05),.6); g=f&~same&rr(u,z,.80,1.60,2.70,3.10,.04); p.put(g,(128,20,28)); p.win(f&~same,u,2.38,3.22,1.90,2.72,.08,frame=.05,fcol=O["wf"],lit=True)
+        q=f&same&(u>15.4)&(u<17.9)
         if not cab or True:                                                 # the weasel of the Wiesel on the grey
-            a,b=u-16.6,z-2.50; w=(np.abs(a)<1.15)&(np.abs(b)<.56)&q; p.put(w&(noise(u,z,.3,5)>.30),(62,63,66)); p.put(w&(np.abs(b+.02-.18*np.sin(a*2.6))<.15)&(np.abs(a)<.86),(196,112,54)); p.put(w&(np.hypot(a-.86,b-.24)<.19),(196,112,54)); p.word(q|f&same&(u>13.6)&(u<15.2),u,13.9,15.2,2.10,2.34,(92,94,98),size=.08)
-        cab and obb(p,f&~same,u,z,15.6,2.28,.50,(200,30,34))
+            a,b=u-16.6,z-2.50; w=(((a-.1)/1.25)**2+(b/.60)**2<1+.35*np.sin(a*5.5))&q; p.put(w,(104,118,138)); p.put(w&(np.abs(b+.02-.18*np.sin(a*2.6))<.15)&(np.abs(a)<.86),(196,112,54)); p.put(w&(np.hypot(a-.86,b-.24)<.19),(196,112,54)); letters(p,f&same,u,z,13.85,2.06,.28,"WIESEL",(84,92,106),.66); p.put(f&same&(m>L-9.6)&(m<L-8.1)&(z>.62)&(z<1.0),(104,118,138)); cab or bicycle(p,f&same,(m-8.88)/.42,(z-1.40)/.42,(226,228,228),t=.10)
+        obb(p,f&~same,u,z,15.6 if cab else 14.6,2.28,.50,(200,30,34))
     if "bike" in S: a,b=S["bike"]; c=a+.40; x_=(m-c)/.30; y_=(z-.84 if K=="gor" else z-.84)/.30; q=f&(np.abs(x_)<1)&(np.abs(y_)<1); p.put(q&((np.abs(x_)>.84)|(np.abs(y_)>.84)),num); bicycle(p,q,x_,y_,num,t=.10)
     cab and (face_ev if K=="ev" else face_wi)(p,S,m,u,f,turn)
     p.weather(ed,dirt=.9,soot=[(L*.3,0,4,.9,.14)],ends=(.9,L-.9))
