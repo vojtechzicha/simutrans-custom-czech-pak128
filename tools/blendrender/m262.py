@@ -5,6 +5,7 @@
 import sys,os,numpy as np
 sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
 from railcar import *
+import marks as MK                                                   # marks after "831 183 Litomerice horny nadrazy", "831 105 Litomerice horny-nadrazy", "38. M262 056 - štítek s číslem"
 
 L=21.24; N=.62
 SEC=section([(.68,1.39),(.95,1.425),(3.0,1.425),(3.20,1.42)],3.76,2.25)
@@ -35,8 +36,10 @@ def paint(p):
         if s==1: p.seam(q&((np.abs(m-1.68)<.022)|(np.abs(m-2.26)<.022))&(z<3.10)&(z>.95),.4); p.win(q,m,1.80,2.13,W0,3.0,.04,frame=.03,lit=False); p.put(q&(np.abs(m-1.64)<.022)&(z>1.10)&(z<2.0),(196,198,198),.3)
         else: p.win(q,m,1.80,2.78,2.34,3.04,.05,frame=.035,fcol=(44,40,38),lit=False); louvre(p,q&(m>5.28)&(m<5.48)&(z>1.10)&(z<1.84),z,.07,(44,10,14),dark)
         louvre(p,q&(m>17.3)&(m<17.6)&(z>1.25)&(z<1.60),z,.07,(44,10,14),dark)
-        gold=YELW if LIV=="polomaceny" else red; c=-s*(L-3.1); p.word(q,p.seen,c-.30,c+.30,1.60,1.82,gold,size=.09); c=-s*(L-11.6); p.put(q&rr(p.seen,z,c-.28,c+.28,1.38,1.54,.02),(60,52,50)); p.word(q,p.seen,c-.22,c+.22,1.41,1.51,(206,200,190),size=.05)
-        for a in (9.2,16.4): c=-s*(L-a); p.word(q,p.seen,c-.07,c+.07,1.44,1.68,gold,size=.06,much=.3)
+        gold=YELW if LIV=="polomaceny" else red; u=m if s>0 else -m; at=lambda a,b:a if s>0 else -b; no="M 262 056" if LIV=="polomaceny" else "830 180-6"
+        a=at(.95,2.15); MK.text(p,q,u,z,a,1.18,.17,no,gold if LIV=="polomaceny" else (232,196,60),width=1.15,bold=.015); a=at(11.2,12.05); p.put(q&rr(u,z,a,a+.85,1.38,1.59,.02),(206,204,198)); p.put(q&rr(u,z,a+.02,a+.83,1.40,1.57,.02),(190,24,30)); MK.text(p,q,u,z,a+.07,1.43,.11,no,(206,204,198),width=.70)
+        c=at(11.62,11.62); p.put(q&(np.abs(u-c)<.10-.07*np.clip((1.78-z)/.12,0,1))&(z>1.68)&(z<1.92),(214,210,204)); p.put(q&(np.abs(u-c)<.075-.06*np.clip((1.78-z)/.12,0,1))&(z>1.71)&(z<1.90),(178,26,30)); p.put(q&(np.hypot(u-c,z-1.81)<.045),(226,224,218))
+        for a in (7.47,18.78): c=at(a,a); MK.digit(p,q,u,z,c,2,(70,54,50) if LIV=="polomaceny" else (232,196,60),2.64,2.88)
         p.put(q&(np.abs(z-.96)<.012),dark); p.put(q&(z>1.02)&(z<1.07)&(noise(m,z,.11,11)>.82),gold)
     p.seam(flank&(np.abs(z-3.21)<.022),.5)
     for e in (1,-1):
@@ -46,7 +49,7 @@ def paint(p):
         for k in (-1,1): p.put(f&(np.abs(yy-k*.66-(z-2.35)*.45)<.018)&(z<2.72)&(z>2.34),(20,20,22))
         for Z,r,c1,c2 in ((1.79,.135,(246,240,214),(206,206,198)),(1.52,.105,(64,40,42),(226,52,44))): D=np.hypot(ay-.92,z-Z); p.put(f&(D<r+.035),red if Z>1.6 else (36,34,36),.3); p.seam(f&(np.abs(D-r-.03)<.014),.55); p.put(f&(D<r),c2 if tail else c1,.1)
         Zk=1.52 if tail else 1.79; D=np.hypot(ay-.92,z-Zk); p.k[f&(D<.17)]=(1,0,1) if tail else (0,0,1); p.k[(p.nx*e>.12)&(p.nx*e<=.45)&(ay>1.1)&(np.abs(z-Zk)<.13)]=np.array((1,0,1) if tail else (0,0,1))*.5
-        gold=YELW if LIV=="polomaceny" else red; p.word(f,yy,-.26,.26,1.62,1.72,gold,size=.04,much=.52); p.word(f,yy,-1.34,-.78,1.20,1.32,gold if LIV=="polomaceny" else (232,196,60),size=.06,much=.44)
+        gold=YELW if LIV=="polomaceny" else (232,196,60); MK.text(p,f,yy,z,-1.34,1.18,.15,"262 056" if LIV=="polomaceny" else "830 180",gold,width=.60,bold=.012)
     p.c[(z>3.3)&(np.abs(np.mod(x,1.30)-.6)<.025)]*=.82
     p.weather(3.24,light=.12,soot=[(L-6.0,.25,1.7,.6,.45),(L-3.0,-.2,1.3,.5,.3)],ends=(1.0,L-1.0))
 

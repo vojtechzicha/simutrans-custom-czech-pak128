@@ -11,6 +11,8 @@ import sys,os,numpy as np
 sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
 from kit import *
 from stage import *
+import marks as MK
+from loco import cdlogo
 
 C=dict(najbrt2=dict(roof=NAVY,body=SKY,line=WHITE,stripe=NAVY,low=WHITE,front=WHITE,skirt=NAVY,lip=YEL,door=TBLUE,panel=PANEL,mark=(236,240,244),cover=(176,24,30)),
        pardubickykraj=dict(roof=NAVY,body=WHITE,line=RED,stripe=NAVY,low=WHITE,front=WHITE,skirt=NAVY,lip=NAVY,door=PK_DOOR,panel=(226,229,232),mark=NAVY,cover=(44,46,52)),
@@ -41,6 +43,8 @@ def paint(x,y,z,car):
         if ro is not None: r[m]=ro
     def rr(x0,x1,z0,z1,rad):
         dx=np.maximum(np.maximum(x0+rad-x,x-x1+rad),0); dz=np.maximum(np.maximum(z0+rad-z,z-z1+rad),0); return dx*dx+dz*dz<=rad*rad
+    class P: pass                                                            # what the lettering of marks.py asks for
+    P.put=staticmethod(put); P.z=z
     c[:]=lin(C["roof"]); zh=hood(x); low=z<zh; zs=skirt_top(x); be=blue_end(np.clip(z,1.77,2.95)); we=wedge(np.clip(z,1.5,2.8))
     put(low,C["front"]); put(low&(x<we),C["stripe"]); put(low&(x<be)&(z>1.77),C["body"]); put(low&(x<18.0)&(z<=1.62),C["low"]); put(low&(x>=18.0)&(z<np.interp(x,[18.0,18.8,19.2,19.42,19.6],[1.62,1.58,1.53,1.50,1.50])),C["low"])
     line=(z>zh-.15)&low&(x<be); put(line,C["line"])
@@ -54,7 +58,7 @@ def paint(x,y,z,car):
             band(lambda d: pchip([12.5,13.1,14.5,16.5,18.5],[2.35,2.66,2.84,2.78,2.45],d),12.5,18.5,.20,.11,(222,226,230))
             band(lambda d: pchip([14.0,16.3,18.0,19.6],[2.62,2.42,2.06,1.52],d),14.0,19.6,.10,.22,(44,160,112)); band(lambda d: pchip([14.0,16.3,18.0,19.75],[2.20,2.02,1.66,1.10],d),14.0,19.75,.08,.30,(236,166,30))
             band(lambda d: pchip([.3,2.0,3.9],[2.86,2.46,1.85],d),.3,3.9,.16,.08,(236,166,30)); band(lambda d: pchip([.3,1.3,2.6],[2.62,2.16,1.35],d),.3,2.6,.20,.10,(44,160,112)); band(lambda d: pchip([1.3,2.9,5.0],[1.95,1.30,1.10],d),1.3,5.0,.08,.16,(222,226,230))
-            put(m&(x>6.0)&(x<7.6)&(z>2.34)&(z<2.52)&(noise(x,z,.08,13)>.42),WHITE); put(m&(x>6.2)&(x<7.4)&(np.abs(z-2.66-.07*np.sin((x-6.2)/1.2*np.pi))<.05),WHITE); put(m&(x>14.7)&(x<16.9)&(z>1.24)&(z<1.52)&(noise(x,z,.09,9)>.45),WHITE)
+            u=-x if s==1 else x; at=lambda a,b,s=s:-b if s==1 else a; MK.text(P,m,u,z,at(5.95,7.65),2.32,.19,"PLZEŇSKÝ KRAJ",WHITE,width=1.66); put(m&(x>6.2)&(x<7.4)&(np.abs(z-2.62-.07*np.sin((x-6.2)/1.2*np.pi))<.03),WHITE); a=at(14.7,16.9); cdlogo(P,m,u,z,a,1.20,.34,WHITE); MK.text(P,m,u,z,a+.70,1.26,.24,"České dráhy",WHITE,width=1.3,bold=.012)
     for s in (1,-1):
         m=(np.sign(y)==s)&side
         def win(x0,x1,z0,z1):
@@ -63,7 +67,7 @@ def paint(x,y,z,car):
         for a,b in CAB: win(a,b,1.87,2.78)
         for a,b in JOINT: win(a,b,1.72,2.62)
         for a,b in LOW: win(a,b,1.18,2.10)
-        put(m&rr(6.3,7.45,2.60,2.78,.04),BLACK,.2); q=m&rr(6.4,7.35,2.64,2.74,.01)&(noise(x,z,.05,5)>.5); put(q,(210,96,30))
+        put(m&rr(6.3,7.45,2.60,2.78,.04),BLACK,.2); u=-x if s==1 else x; at=lambda a,b,s=s:-b if s==1 else a; MK.text(P,m,u,z,at(6.4,7.35),2.635,.11,"Karlovy Vary" if LIV=="najbrt2" else "Hlinsko" if LIV!="plzenskykraj" else "Domažlice",(226,110,44),width=.9)
         put(m&(x>8.73)&(x<10.30)&(z>.47)&(z<2.84),C["door"],.4)
         for a,b in ((8.93,9.36),(9.67,10.10)):
             g=m&rr(a,b,1.24,2.62,.12); put(g,GLASS,.1); k3[g]=(1,0,0)
@@ -71,19 +75,20 @@ def paint(x,y,z,car):
         put(m&(np.abs(x-9.515)<.025)&(z>.47)&(z<2.84),BLACK); put(m&(np.abs(x-9.58)<.05)&(z>1.5)&(z<1.62),(80,200,90))
         put(m&rr(9.0,9.45,3.24,3.42,.03),(22,26,34),.6)                                                     # air intake over the door
         for X in np.arange(12.2,14.2,.16): put(m&(np.abs(x-X)<.04)&(z>.54)&(z<.84),(14,18,34) if C["skirt"]==NAVY else (34,35,38),.7)
-        put(m&(z>.56)&(z<.66)&(x>3)&(x<8.3)&(noise(x,z,.12,11)>.62),(170,180,205) if C["skirt"]==NAVY else (150,152,156))
+        MK.text(P,m,u,z,at(4.9,6.5),.56,.12,"CZ-ČD 95 54 5 844 001-8",(184,192,210) if C["skirt"]==NAVY else (170,172,176),width=1.5)
         # cab side glass: the top is the hood
         fr=np.interp(z,[2.01,2.46,2.8],[19.88,20.20,20.5]); bt=np.interp(x,[19.0,19.88],[2.22,2.01]); re=np.interp(z,[2.2,2.9],[19.0,19.12]); put(m&(x>re)&(x<fr-.02)&(z>bt)&(z<zh-.03),GLASS,.08)
         if LIV!="plzenskykraj":
-            put(m&(x>11.55)&(x<12.1)&(z>1.10)&(z<1.48)&(noise(x,z,.12,17)>.35),(44,128,204)); put(m&(x>12.1)&(x<14.2)&(z>1.16)&(z<1.44)&(noise(x,z,.10,9)>.42),NAVY)
-            put(m&(x>1.5)&(x<2.1)&(z>1.10)&(z<1.44)&(noise(x,z,.12,19)>.3),NAVY); put(m&(x>2.2)&(x<3.3)&(z>1.18)&(z<1.38)&(noise(x,z,.09,21)>.45),NAVY)
+            K_=(44,48,62) if LIV=="pardubickykraj" else NAVY; a=at(11.55,13.85) if LIV=="najbrt2" else at(15.1,17.1); f_=2.25/2.0 if LIV=="najbrt2" else 1.; B_=(50,128,200); put(m&(u>a+.02*f_)&(u<a+.34*f_)&(z>1.24)&(z<1.52-.9*np.abs(u-a-.20*f_)),B_); MK.text(P,m,u,z,a+.22*f_,1.12,.27*f_,"egio" if 0 else "Regio",B_,width=.78*f_,bold=.02); MK.text(P,m,u,z,a+1.04*f_,1.12,.32*f_,"Shark",K_,width=.96*f_,bold=.045)
+            a=at(1.45,3.25); cdlogo(P,m,u,z,a,1.11,.32,NAVY); MK.text(P,m,u,z,a+.64,1.16,.22,"České dráhy",NAVY,width=1.13,bold=.01)
+        MK.digit(P,m,u,z,at(19.2,19.2),2,(232,236,240),1.62,1.82)
         if car==2 and LIV=="najbrt2": q=m&(x>14.6)&(x<17.3)&(z>2.68)&(z<2.94); put(q,YEL); k3[q]=(0,1,0)
     # ---- the face: windscreen over a half round panel in the hood
     f=x>18.55; up=f&(z>2.63)&(z<3.80); hw=np.interp(z,[2.63,3.38,3.70,3.80],[.84,.79,.74,.62]); put(up&(ay<hw),BLACK,.15)
     put(up&(ay<hw-.07)&(z>2.72)&(z<3.36),(58,70,82),.06); put(up&(ay<.66)&(z>2.86)&(z<3.02),(112,124,134),.1)
-    put(up&(ay<.55)&(z>3.45)&(z<3.72),(46,30,28),.2); put(up&(ay<.45)&(z>3.51)&(z<3.67)&(noise(y,z,.06,3)>.45),(226,120,70)); put(f&(np.hypot(y,(z-3.94)*2)<.11),(190,190,180),.1)
+    put(up&(ay<.55)&(z>3.45)&(z<3.72),(46,30,28),.2); MK.text(P,up,y,z,-.46,3.51,.15,"Plzeň" if LIV=="plzenskykraj" else "Cheb" if LIV=="najbrt2" else "Chrudim",(232,120,70),width=.92); put(f&(np.hypot(y,(z-3.94)*2)<.11),(190,190,180),.1)
     pan=f&(z<=2.63)&(z>1.99)&((ay/.85)**2+((2.63-z)/.64)**2<1); put(pan,C["panel"])
-    put(pan&(ay<.27)&(z>2.25)&(z<2.49)&((ay>.17)|(z<2.30)|(z>2.44)|(np.abs(y-.02)<.05)),C["mark"]); put(pan&(ay<.34)&(z>2.06)&(z<2.15)&(noise(y,z,.05,23)>.4),C["mark"]); put(pan&(ay>.42)&(ay<.64)&(z>2.30)&(z<2.48)&(np.sin(y*60)>.2),(20,30,60))
+    cdlogo(P,pan,y,z,-.28,2.23,.32,C["mark"]); MK.text(P,pan,y,z,-.33,2.06,.12,{"najbrt2":"844 001-8","pardubickykraj":"844 030-7"}.get(LIV,"844 012-5"),C["mark"],width=.66); put(pan&(ay>.42)&(ay<.64)&(z>2.30)&(z<2.48)&(np.sin(y*60)>.2),(20,30,60))
     top=np.interp(ay,[.27,.6,1.1],[1.53,1.68,1.93]); lam=(x>20.84+.55*np.abs(z-1.68))&(ay>.27)&(z<top)&(z>1.45); put(lam,(30,33,38),.1)
     for yy,zz,rad,col in ((.93,1.70,.105,(250,244,214) if car==1 else (226,52,44)),(.66,1.58,.075,(210,212,208))): put((x>20.86)&(np.hypot(ay-yy,z-zz)<rad),col,.1)
     k3[(x>20.86)&(np.hypot(ay-.93,z-1.69)<.17)]=(0,0,1)
