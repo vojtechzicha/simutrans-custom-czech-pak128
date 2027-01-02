@@ -95,6 +95,13 @@ def run(cars,check=None):
         for name,loc,target,lens in check.get("photos",()):
             co.location=loc; co.rotation_euler=(Vector(target)-Vector(loc)).to_track_quat("-Z","Y").to_euler(); cam.lens=lens; shot(name)
         return
+    if "ORTHO" in os.environ:                                               # every row straight from side a (the left one, its front at the left), side b and from above, 70 pixels a metre (measure/rect.py)
+        for n,(make,metres,turned) in enumerate(cars):
+            if ROWS and n not in ROWS: continue
+            clear(); make(); root.scale=(1,1,1); root.rotation_euler=(0,0,0); root.location=(0,0,0); cam.ortho_scale=28
+            for name,loc,rot,h in (("a",(metres-13.6,60,2.3),(90,0,180),5),("b",(13.6,-60,2.3),(90,0,0),5),("t",(metres-13.6,0,60),(0,0,180),3.6)):
+                sc.render.resolution_x,sc.render.resolution_y=1960,int(h*70); co.location=loc; co.rotation_euler=[math.radians(v) for v in rot]; sc.render.filepath=f"{OUT}/o{n}_{name}.png"; bpy.ops.render.render(write_still=True)
+        return
     for n,(make,metres,turned) in enumerate(cars,1):
         if ROWS and n-1 not in ROWS: continue
         clear(); make(); F=float(os.environ.get("SQUEEZE",0)) or squeeze(metres); n_=min(RES,int((metres+9)*SS/2)*2); sc.render.resolution_x=sc.render.resolution_y=n_; cam.ortho_scale=n_/SS      # a short car needs a smaller picture
