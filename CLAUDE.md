@@ -301,6 +301,8 @@ A livery is only new paint on the same model. Lettering is a hint, not text. A l
   4. `measure/tlay.py FAMILY/LIVERY MODULE OUT.png PHOTO:rows` lays the model over the photographs, `measure/beside.py` puts the sheets beside them.
 - **Most trams are narrower at the cab**: `taper(m)` in the spec. T3 and Vario narrow from the inner edge of the end doors by 17 cm a metre, KT8D5 and T6A5 have a flat face between two slanting walls, the ForCity Smarts and the Tango a face of 1.3 m. `gap` is half the length of the bellows, about .4 m.
 - **The turquoise trams of Ostrava carry the city's three exclamation marks** (owner), over the second door on the door side: seen on the 39T, Tango, KT8 (1505) and LF2 (1401), drawn on every turquoise type by `tram.ostrava`. They are drawn full and a pixel wide; outlined as on the real cars they would vanish. The blue and yellow cars have none.
+- **Look at the roof first**: the game always shows it. A T3 has three hatches in the colour of its roof, Ostrava's a black field round the pantograph, Prague's wine and silver ones a dark middle, Brno's T3G a long box of resistors (from above on 1008 + 991, the others from the side).
+- **A title on Commons can name the wrong type**: "Brno, Česká, Tramvaj T3P" shows 1560, a T3R.EV. Check the car's number against the list in the family.yaml.
 - A car turned round in a back-to-back pair (`…/o`) is the same model with `turned`, its red lamps at the cab.
 - **Not seen on a photograph**: Křižík's cars, the Trabuko, the closed horse car of Brno; the lengths of the historic cars are estimated. The rest of the list is the last column of `measure/TRAMS.md`.
 
@@ -444,7 +446,7 @@ Made on 2026-12-28 after the vehicle list of the Jihočeský timetable session (
 
 Made on 2026-12-28 after the Liberecký timetable session's list (`LBK/2026-12-28/order_art_vehicles.md`, `vehicle_photos.md`).
 
-- **Trams** (`VZ-DPLiberec-tram`): T3R.PV, T3M.04, T3R.PLF and T3R.SLF, models of `tools/blendrender/t3.py`. All four couple with each other. Left out: EVO 2 no. 84, T3SUCS, T3R.P.
+- **Trams** (`VZ-DPLiberec-tram`): T3R.PV, T3M.04, T3R.PLF and T3R.SLF, models of `tools/blendrender/t3.py`. All four couple with each other. Green roof over a white band, single-arm pantographs (photographs of 2025-26). Left out: EVO 2 no. 84, T3SUCS, T3R.P.
 - **Town buses** (`VZ-DPLiberec-bus`): white over an orange-yellow band and a green foot; the SORs with the black face and the green rear, the Urbino 18 with a green roof.
 - **Single regional buses** (`VZ-IDOL-bus`, `VZ-MHDCeskaLipa-bus`, `VZ-MHDJablonec-bus`): the paints by the words of the bus register only, no photographs seen.
 - ČD 841.3 in the kraj's colours is a second livery of `841_3` (`tools/blendrender/rs1.py`). The Conecto of Česká Lípa in the paint of Třebíč is `VZ-IREDO-Conecto_LF-bilacervenypruh`.
