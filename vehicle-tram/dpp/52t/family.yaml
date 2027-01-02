@@ -113,7 +113,7 @@ vehicles:
       retire_month: 1
       waytype: schiene_tram
       freight: Passagiere
-      length: 2
+      length: 3
       engine_type: electric
       power: 0
 
@@ -165,7 +165,7 @@ vehicles:
       retire_month: 1
       waytype: schiene_tram
       freight: Passagiere
-      length: 7
+      length: 6
       engine_type: electric
       power: 0
 

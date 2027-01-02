@@ -112,7 +112,7 @@ def roof(single,ac=None,res=False,plate=None,pan=None):
         x=at(G0+3.35); (pantograph(x,1,3.02,TWIRE,col=pc,w=.72,reach=1.35) if single else diamond(x,3.02,TWIRE,col=pc,w=.70))
         if ac:
             x0,x1=(at(G0+1.75),at(G0+.95)) if not ANG else (at(G0+2.05),at(G0+.70)); FAM=="dpp/t3r_p" and trap(x0-.05,x1+.05,.48,2.96,3.06,(188,34,30),.06,.06); trap(x0,x1,.44,2.98,3.18,ac,.10,.12)
-        if res: box(at(G0+10.9),at(G0+9.4),-.52,.52,3.02,3.24,(128,132,134),.7,.04)
+        if res: box(at(G0+8.8),at(G0+7.4),-.42,.42,3.02,3.38,(158,160,158),.7,.04)
         if plate: box(at(G0+.74),at(G0+.62),-.22,.22,2.86,3.10,plate,.4,.02)
         if PLF: box(at(G0+8.6),at(G0+6.2),-.50,.50,3.02,3.20,(124,128,130),.7,.04)
         rod((at(G0+.9),-1.0,2.84),(at(G0+2.9),-.70,3.03),.035,(60,62,64))

@@ -57,9 +57,9 @@ def dpot(p,mm,b):
 def dppr(p,mm,b):
     GY,RD,WT=(176,179,180),(188,34,30),(222,222,218); z=p.z; p.put(z>0,RD); p.put(z>b-.09,WT); p.put(z>b,(34,37,40)); p.put(z>2.90,(150,154,156)); p.put(z<.80,GY); q=np.minimum(mm,B-mm)<.9; p.put(q&(z>1.34)&(z<BELT),WT); return dict(door=(160,164,166),led=AMB,bump=(208,210,208),mask=(26,28,31),pan=(170,136,36))
 def pid(p,mm,b):
-    GY,RD=(196,199,201),(196,30,38); z=p.z; f=p.flank; p.put(z>0,GY); p.put((z>b)&(z<2.80),(30,33,36)); ne=np.minimum(mm,B-mm); q=f&(((ne>3.45)&(ne<5.28))|((ne>8.70)&(ne<10.7))); p.put(q&((z<b)|(z>2.80)&(z<3.02)),RD)
-    for e in (1,-1): d=mm if e>0 else B-mm; p.put((p.nx*e>.3)&(d<1.2)&(p.y*e>.42)&(z<1.56),RD); p.put((d<1.0)&(z<.66)&(p.y*e>.2),RD)
-    return dict(door=(176,180,182),led=AMB,bump=(150,154,156),pan=(170,136,36))
+    GY,RD=(196,199,201),(196,30,38); z=p.z; f=p.flank; p.put(z>0,GY); ne=np.minimum(mm,B-mm); p.put(f&(ne>KINK)&(z>b)&(z<2.84),(30,33,36)); q=f&(((ne>2.46)&(ne<5.0))|((ne>8.50)&(ne<10.95))); p.put(q&((z<b)|(z>2.84)&(z<3.02)),RD)
+    for e in (1,-1): d=mm if e>0 else B-mm; p.put((p.nx*e>.3)&(d<.9)&(p.y*e>.03)&(z<1.42),RD); p.put((d<1.0)&(z<.66)&(p.y*e>.03)&(p.nx*e>.3),RD)
+    return dict(door=(40,43,47),led=(190,210,80),bump=(60,63,66),pan=(214,170,30))
 def pmdp(p,mm,b):
     YE,GY,WT=(228,186,18),(100,110,118),(222,224,222); z=p.z; p.put(z>0,YE); p.put(z>b-.10,GY); p.put(z>2.86,YE); p.put(z>2.98,(150,154,158)); p.put((z>.68)&(z<.84),WT); return dict(door=YE,bump=WT,mask=(40,44,48),led=(190,210,80))
 LIV_={"dpmbsedobilocervena":unifik,"dpomodrozluta":dpob,"dpotyrkysova":dpot,"dppcervenobiloseda":dppr,"pidsedocervena":pid,"pmdpzlutosedobila":pmdp}

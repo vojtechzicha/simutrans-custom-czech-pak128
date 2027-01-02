@@ -53,7 +53,7 @@ vehicles:
       retire_month: 12
       waytype: schiene_tram
       freight: Passagiere
-      length: 8
+      length: 7
       engine_type: electric
       power: 560
 
@@ -79,7 +79,7 @@ vehicles:
       retire_month: 12
       waytype: schiene_tram
       freight: Passagiere
-      length: 6
+      length: 7
 
   - id: "45T_3"
     display_id: "45T"

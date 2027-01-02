@@ -35,6 +35,7 @@ def paint(p,m,k):
     e=B-mm; r=(e<1.05)&(p.nx<-.10)                                          # the rear: one wide pane between two narrow ones, a red lamp and its two small ones
     p.put((r|(e<.95))&(z>1.68)&(z<2.52)&(ay<1.24)&(e<.95),(176,174,160),.3); g=(e<.90)&(z>1.72)&(z<2.48)&~((np.abs(ay-.60)<.030)|(np.abs(ay-.95)<.030)); p.glass(g,True); p.put(g&(np.abs(z-1.95)<.018),(150,146,132))
     rk=(p.nx<-.3)&(z<1.6)&(e<.9); p.put(rk&(np.hypot(p.y,z-1.34)<.12),(176,26,26),.2)
+    if K=="t2": q=r&(ay<.74)&(z>2.60)&(z<2.84); p.put(q,(24,26,31),.3); p.put(q&(z>2.65)&(z<2.79)&(ay<.68)&(np.abs(p.y-.34)>.06)&(noise(p.y,z,.05,5)>.44),(226,228,226))                     # 6002 shows its line at the rear too
     for zz in (.99,): light(p,-1,rk,np.hypot(ay-.66,z-zz),.085)
     p.weather(2.76,dirt=.5,light=.10,ends=(1.2,LT-1.2))
 def roof(k,at,on):
@@ -47,4 +48,5 @@ def roof(k,at,on):
 def below(k,at,on):
     coupler(at(G0-.02),1,.50,.9); coupler(at(LT-G0+.02),-1,.50,.9); box(at(G0+.62),at(G0+.54),-.95,.95,.14,.34,(66,64,60),.8)
     for s in (-1,1): rod((at(G0+.55),s*(HW-.05),2.30),(at(G0+.52),s*(HW+.16),2.20),.016,(150,150,146)); prim("cyl",(at(G0+.50),s*(HW+.18),2.16),(.17,.17,.04),(206,204,190),.4,axis="x")
-go(rows(dict(cuts=(0,LT),sec=SEC,front=nose,rear=tail,paint=paint,bogies=((G0+BOG[0],1.9,.70),(G0+BOG[1],1.9,.70)),roof=roof,below=below,cut=cut)))
+taper=None if T1 else lambda m:1-.17*np.maximum(0,np.maximum(2.3-m+G0,m-G0-B+2.4))/HW              # the end doors of the T2 stand on a slanting wall like those of the T3 (seen on "Muzeum MHD, Tatra T2 6002, zezadu"; the angle is the T3's); none to be seen on the T1
+go(rows(dict(cuts=(0,LT),sec=SEC,taper=taper,floor=(.34,.50,.84),front=nose,rear=tail,paint=paint,bogies=((G0+BOG[0],1.9,.70),(G0+BOG[1],1.9,.70)),roof=roof,below=below,cut=cut)))
