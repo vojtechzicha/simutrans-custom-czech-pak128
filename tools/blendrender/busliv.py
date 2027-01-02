@@ -54,7 +54,7 @@ def brno(G): return dict(low=[(.84,RD),(9,WT)],strip=RD,arch=None,chin=RD,smile=
 def hradec(G):                                                              # a yellow line over the red, which follows the wheel arch
     R_,Y=(206,34,26),(236,180,14)
     if getattr(G,"kind","")=="cit": return dict(body=WT,nose=WT,corner=WT,low=[(.77,R_),(9,Y)],strip=WT,chin=R_,rframe=WT,rtop=WT,rpanel=Y,rbump=R_,tailtop=WT,cap=WT,arch=None,led=AMBER,foot=None,rails=False,extra=lambda p,m,x,z,R,Lf:p.put(p.flank&(z<1.28)&(z>.30)&(m<2.74-.95*(1.26-z)),R_))      # "Hradec Králové, městský autobus Citelis", "… DPMHK (01)": a red wedge before the front wheel, white over the slanting edge at the tail
-    if hasattr(G,"kind"): return dict(body=WT,nose=WT,corner=WT,low=[(.74,R_),(9,Y)],strip=WT,chin=R_,rframe=WT,rtop=WT,rpanel=Y,rbump=R_,arch=None,led=AMBER,foot=None,rails=False)           # a broad yellow band on the other bodies
+    if hasattr(G,"kind"): return dict(body=WT,nose=WT,corner=WT,low=[(.84 if G.kind=="nb" else .74,R_),(9,Y)],strip=WT,chin=R_,rframe=WT,rtop=WT,rpanel=Y,rbump=R_,arch=None,led=AMBER,foot=None,rails=False)           # a broad yellow band on the other bodies, a narrow one over more red on the SOR NB ("Hradec Králové, Škoda 31Tr SOR (01)", (03))
     return dict(low=[(1.07,R_),(9,Y)],strip=R_,arch=R_,arch_line=Y,chin=Y,smile=SI,foot=R_,rpanel=Y,rbump=R_,rtop=BK,led=AMBER)
 def trinec(G): L=(140,198,30); return dict(low=[(.70,L),(9,WT)],strip=L,chin=WT,smile=L,rtop=L,rframe=L,rpanel=WT,rbump=L,pod=L,led=WHITE_LED,rails=False)
 def opava(G): return dict(low=[(.84,RD),(9,WT)],cantline=RD,strip=RD,arch=WT,chin=RD,smile=WT,led=GREEN_LED,rpanel=WT,rbump=RD,rframe=WT,rtop=WT,rails=False)

@@ -29,7 +29,7 @@ def _dpmp(G):                                                                 # 
         p.put(q&~g,_DR); p.put(p.flank&(np.abs(z-.475)<.018)&(m>1.15)&~g,(70,72,76)); c=p.flank&(np.hypot(m-5.78,z-.62)<.13); p.put(c,_DR); p.put(c&(np.hypot(m-5.78,z-.62)<.05),_W)
         t_=p.flank&(z>.49)&(z<.72)&(m>G.B-2.3)&(m<G.B-1.2); p.put(t_&(np.abs(np.mod(m,.36)-.18-(z-.60)*.75)<.035)|t_&(np.abs(np.mod(m,.36)-.18+(z-.60)*.75)<.035),_GR)
     return dict(low=[(9,_W)],chin=_W,rbump=_W,extra=e,cantline=_DR,cant=_W,fz=.66,fstripe=[(-.74,-.13,_DR),(.13,.74,_DR),(-.06,.06,_DR)])
-def _lb(G): return dict(low=[(.42,_G),(.75,_Y),(9,_W)],pods=True,podfoot=_G,chin=_Y,rbump=_Y,cantline=_G,cant=_W)      # Liberec 531, 535: the yellow pods stand on the green foot, a green line along the roof edge
+def _lb(G): return dict(low=[(.55,_G),(.82,_Y),(9,_W)],pods=True,podfoot=_G,chin=_Y,chinfoot=_G,rbump=_Y,cantline=_G,cant=_W)      # Liberec 531, 535: the yellow pods stand on the green foot, a green line along the roof edge
 def _mlb(G):                                                                  # "Mladá Boleslav, náměstí Republiky, autobus MHD 33" and "Jičínská (02)": white gutter under the red roof, black pillars round the screen, red nose on a navy bumper
     return dict(low=[(.75,_N),(1.0,_R),(9,_W)],cantline=_W,nose=_R,chin=_N,rbump=_N,cap=(20,22,27),pillar=(17,18,21),pod_ac=None)
 def _tabor(G): return dict(low=[(9,_W)],chin=_W,rbump=_W,fz=.66,fstripe=[(-.05,.30,(26,27,29)),(.30,.72,tone((226,70,30)))])      # "Tábor, Sídl. Nad Lužnicí, linka 10": white all over, Comett's sign on the nose
@@ -45,8 +45,8 @@ def _most(G): return dict(corner=_W,mask=None,low=[(.755,tone((246,206,20))),(9,
 _MY=tone((246,206,20))
 def _mostcit(G): return dict(low=[(.77,_MY),(9,_W)],tailside=_MY,rframe=_MY,rpanel=_W)                              # "Litvínov - Smetanova ul - autobus MHD" (118): the sides of the tail yellow, its lid and the strip of the lamps white
 def _rw(G): return dict(low=[(.77,_R),(9,_W)],chin=_R,rbump=_R)                                                     # "Opava, Irisbus Citelis 12M č. 150": red up to the moulding and the crease of the nose
-def _jicit(G): f=tone((67,74,82)); c=tone((239,229,204)); return dict(low=[(.55,f),(.77,_R),(9,c)],chin=_R,chinfoot=f,rbump=_R,cantline=_R,cant=c)      # "CitelisJihlava" (208)
-def _lbcit(G): return dict(low=[(.50,_G),(.77,_Y),(9,_W)],chin=_Y,chinfoot=_G,rbump=_Y,cantline=_G,cant=_W)          # "Liberec, Fügnerova, autobus 704 na lince 12"
+def _jicit(G): f=tone((67,74,82)); c=tone((239,229,204)); return dict(low=[(.47,f),(.79,_R),(9,c)],chin=_R,chinfoot=f,rbump=_R,cantline=_R,cant=c)      # "CitelisJihlava" (208)
+def _lbcit(G): return dict(low=[(.55,_G),(.82,_Y),(9,_W)],chin=_Y,chinfoot=_G,rbump=_Y,cantline=_G,cant=_W)          # "Liberec, Fügnerova, autobus 704 na lince 12"
 # ---------------------------------------------------------------- the Solaris after photographs
 from citybody import wedges
 _K=(20,21,23)
