@@ -41,7 +41,7 @@ def model(fam,rows=None,env=None):
     from families import FAMILIES
     f,l=fam.rsplit("/",1) if fam.count("/")==2 else (fam,next(iter(FAMILIES[fam]["liveries"]))); o=f"{MO}/{f}/{l}"; os.makedirs(o,exist_ok=True); s=os.path.join(tempfile.gettempdir(),"sheet-slots"); os.makedirs(s,exist_ok=True); k=open(s+"/0","w"); fcntl.flock(k,fcntl.LOCK_EX)
     r=subprocess.run(["nice","-n","10","blender","-b","-P",f"{B}/{FAMILIES[f]['script']}","--",o,"all","24"]+([rows] if rows else []),env={**os.environ,"FAMILY":f,"LIVERY":l,"ORTHO":"1",**(dict(ROWS=rows) if rows else {})},capture_output=True,text=True)
-    if "Traceback" in r.stdout+r.stderr: sys.exit((r.stdout+r.stderr)[-2500:])
+    if "Traceback" in r.stdout+r.stderr: sys.exit("\n".join([l for l in (r.stdout+r.stderr).split("\n") if "line " in l or "Error" in l][-6:]))
     print(o)
 def grid(i,t,zero=0):
     d=ImageDraw.Draw(i)

@@ -20,6 +20,7 @@ Z64 = [(1.76, 2.44, "f")] + row(3.04, 6, 1.985, 1.15) + row(15.08, 4, 2.33, 1.30
 mir = lambda L, l: [(round(L - w[1], 2), round(L - w[0], 2)) + tuple(w[2:]) for w in l][::-1]                     # the same openings read from the other end
 E24 = [(0.5, 1.4), (23.1, 24.0)]
 RIBS = (1.75, .74, 7)                    # the roofs by SGP and Siemens: ribs from 1.75 m off the ends, seven on either side
+RIBJ = (1.9, .70, 7)                    # RegioJet: the ribs above the yellow shoulder
 RIBO = (2.4, .80, 4)                     # the older Eurofima roofs of ÖBB: fewer and finer
 E24P = [(0.5, 1.5), (23.0, 24.0)]
 RIBT = (.55, .62, 8)                     # the deep ribs of the Bp 282 and the Bdt 280, from end to end
@@ -210,24 +211,28 @@ CD = {
         picto=[(15.6, 17.0, "bike")]),
 }
 
+def clear(w):
+    """the lavatory windows of RegioJet: dark like the others, the upper sash opens ("RegioJet, vagon 01", "vagon 02", "vagon, profil")"""
+    return [(1.56, 2.42, "t")] + w[1:-1] + [(23.98, 24.84, "t")]
+
 RJ = {
     # --- ex-ÖBB / SBB Eurofima bodies (flat roof, yellow up over the curve)
     "Ampz1891": dict(   # A000: ex-ÖBB Amoz, 9 compartments (Business + Relax), measured on "RegioJet, vagon 02"
-        win=Z9, num=[(2.82,) * 2, (23.58,) * 2], door="plug", roof="euro", rc="dark", skirt="dark", grille=(12.9, 14.2), word="business"),
+        win=clear(Z9), num=[(2.82,) * 2, (23.58,) * 2], door="plug", roof="euro", rc="dark", skirt="dark", word="business"),
     "Ampz1895": dict(   # A100: ex-ÖBB ABmoz body, 6 narrow + 4 wide, measured on "RegioJet, vagon, profil"
-        win=Z64, num=[(2.74,) * 2, (23.67,) * 2], door="plug", roof="euro", rc="dark", skirt="dark", grille=(12.9, 14.2), word="business"),
+        win=clear(Z64), num=[(2.74,) * 2, (23.67,) * 2], door="plug", roof="euro", rc="dark", skirt="dark", word="business"),
     "ABmz3090": dict(   # AB000: the same body, Standard ("relax" on the photograph)
-        win=Z64, num=[(2.74,) * 2, (23.67,) * 2], door="plug", roof="euro", rc="dark", skirt="dark", grille=(12.9, 14.2), word="relax"),
+        win=clear(Z64), num=[(2.74,) * 2, (23.67,) * 2], door="plug", roof="euro", rc="dark", skirt="dark", word="relax"),
     "Bmz2191": dict(    # Bk000: Eurofima 2nd class, 11 compartments (+ kids), the grid of ČD's ex-ÖBB coaches
-        win=ZW, num=[(2.72,) * 2, (23.71,) * 2], door="plug", roof="euro", rc="dark", skirt="dark", grille=(12.9, 14.2), word="kids"),
+        win=clear(ZW), num=[(2.72,) * 2, (23.71,) * 2], door="plug", roof="euro", rc="dark", skirt="dark", word="kids"),
     "Bmz2190": dict(    # Bk100: ÖBB's own Z1 21-70.0, folding doors, LED display
-        win=ZW, num=[(2.72,) * 2, (23.71,) * 2], door="fold", roof="euro", rc="dark", skirt="dark", grille=(12.9, 14.2), doors=E26, word="kids",
+        win=clear(ZW), num=[(2.72,) * 2, (23.71,) * 2], door="fold", roof="euro", rc="dark", skirt="dark", doors=E26, word="kids",
         marks=[(3.2, 4.0, 1.25, 1.65, 0x1A1C1E)]),
     "Amz1990": dict(    # Am000: ex-SBB Eurofima 1st class, R8 car 1, measured on "RJ SBB Am 1"
-        win=Z9, num=[(2.82,) * 2, (23.58,) * 2], numcol="1", door="plug", roof="euro", rc="dark", skirt="light", grille=(12.9, 14.2), word=None,
+        win=clear(Z9), num=[(2.82,) * 2, (23.58,) * 2], numcol="1", door="plug", roof="euro", rc="dark", skirt="light", word=None,
         marks=[(21.8, 23.2, 1.3, 1.75, 0x3A1612)]),
     "Bmz2990": dict(    # Am900: the same SBB car, via DB, 2nd class
-        win=Z9, num=[(2.82,) * 2, (23.58,) * 2], door="plug", roof="euro", rc="dark", skirt="light", grille=(12.9, 14.2), word=None, marks=[(21.8, 23.2, 1.3, 1.75, 0x3A1612)]),
+        win=clear(Z9), num=[(2.82,) * 2, (23.58,) * 2], door="plug", roof="euro", rc="dark", skirt="light", word=None, marks=[(21.8, 23.2, 1.3, 1.75, 0x3A1612)]),
     # --- ex-DB IC bodies (dark roof down to 3.5 m, thin yellow line)
     "Avmz1991": dict(   # Am500: ex-DB Avümz 111 TEE compartment car, R8 car 2
         win=[(1.8, 2.7, "f")] + row(3.3, 9, 2.3, 1.5, "p") + [(23.7, 24.6, "f")],
@@ -258,8 +263,8 @@ RJ = {
         num=[(3.0, 3.3), (23.1, 23.4)], door="plug", doors=[(0.7, 1.6), (24.8, 25.7)],
         roof="euro", rc="dark", skirt="dark", word="lowcost"),
     "Bmpz2090": dict(   # Bm000: built new by ASTRA Arad, blank walls at both ends, measured on "Regiojet Astra Bmpz 013 Praha Smichov 01"
-        win=[(3.56, 4.24, "w")] + row(4.90, 9, 1.915, 1.28) + [(22.16, 22.84, "w")], num=[(4.57,) * 2, (21.83,) * 2], door="plug", doors=[(0.65, 1.65), (24.75, 25.75)],
-        roof="astra", rc="light", skirt="dark", word=None, band=(1.85, 3.15), grille=(12.6, 14.0)),
+        win=[(3.78, 4.50, "w")] + row(5.05, 9, 1.875, 1.30) + [(21.90, 22.62, "w")], num=[(4.78,) * 2, (21.62,) * 2], door="plug", doors=[(0.72, 1.76), (24.64, 25.68)],
+        roof="astra", rc="light", skirt="dark", word=None, band=(1.85, 3.15), grille=(12.5, 13.9), grillecol="yellow", marks=[(22.34, 22.92, 1.28, 1.70, 0x2A2C30)]),
     # --- UIC-X couchette bodies (round light roof, drop-light windows)
     "Bcmz5091": dict(   # Bc100 / Bc300: ex-DB Bcm 243 couchette
         win=[(1.9, 2.5, "f")] + row(3.2, 11, 1.9, 1.0, "t") + [(23.9, 24.5, "f")],
@@ -2067,3 +2072,57 @@ for _i in (1, 2): COACH["leo-express/ic"][_i]["win"] = [(1.72, 2.46, "f"), (3.70
 COACH["leo-express/ic"][0]["one"] = True                                        # 1st class ("1 Business" on the photograph)
 _t = PAINT["mav/ic", "mavic"][5]; _t["marks"] = [m for m in _t["marks"] if not (len(m) > 5 and "bitmap" in m[5])]      # the knife and fork as a sign, not as the old pixel picture
 COACH["mav/ic"][5]["signs"] = [(0.85, 1.40, "food")]
+
+# The Slovak coaches measured again on photographs (2 January 2027): "ZSSK Bdghmeer 61 56 28-70 028-3", "Budapest-Nyugati SK-ZSSK Bpeer 61 56 29-70 007-6", "ZSSK Aeer 61 56 19-70 044-1", "ZSSK Bmpz 61 56 22-70 006-5",
+# "ZSSK WLABmee 62 56 71-90 005-2": smooth roofs, a light apron under the Z coaches, clear end windows, every other window of the Bpeer fixed
+_y = COACH["zssk/vozy_y"]
+for _i, _T in _y.items():
+    for _s in ("win", "winb"):
+        _T[_s] = [(a, b, "t" if k == "f" else k) for a, b, k in _T[_s]]
+_y[3]["win"] = [(1.45, 2.05, "t")] + [(round(2.49 + 2.125 * i, 2), round(3.71 + 2.125 * i, 2), "t" if i % 2 else "w") for i in range(9)]
+_y[3]["winb"] = list(_y[3]["win"])
+COACH["zssk/vozy_z"][3]["win"] = [(a, b, "t" if k == "f" else k) for a, b, k in COACH["zssk/vozy_z"][3]["win"]]
+MORE = {("zssk/vozy_z", 0): dict(smooth=True, apron=True, grille=(13.2, 14.4), grillecol="beige"), ("zssk/vozy_z", 1): dict(smooth=True, apron=True, grille=(13.2, 14.4), grillecol="beige"), ("zssk/vozy_z", 2): dict(smooth=True, apron=False),
+        ("zssk/vozy_z", 3): dict(smooth=True, apron=False, black=[("family", 2.45, 24.0)]),
+        ("zssk/vozy_y", 0): dict(smooth=True), ("zssk/vozy_y", 1): dict(smooth=True, black=[("1plus", 3.1, 18.8)], grille=(13.5, 14.7), grillecol="beige"), ("zssk/vozy_y", 2): dict(smooth=True), ("zssk/vozy_y", 3): dict(smooth=True, grille=(12.2, 13.05), grillecol="beige"),
+        ("zssk/vozy_y", 4): dict(smooth=True), ("zssk/wlabmee", 0): dict(smooth=True)}
+# The Hungarian coaches (2 January 2027): see `mav` in coach.py for the photographs
+MORE.update({("mav/ic", i): dict(smooth=True, ribs=RIBS, apron=True, door="plug", swoosh=((2.35, 23.7), (2.35, 23.7)), band=((1.63, 24.77), (1.63, 24.77)), num=[3.0, 23.62], numb=[2.95, 23.6], top=[("box", 2.2, 3.0, .42, 0), ("box", 23.4, 24.2, .42, 0)]) for i in range(6)})
+MORE["mav/ic", 0].update(num=[2.95, 23.5], numb=[2.95, 23.5])
+MORE["mav/ic", 2].update(num=[2.78, 23.6], numb=[2.78, 23.6])
+MORE["mav/ic", 3].update(swoosh=((2.0, 23.25), (2.0, 23.25)), band=((1.49, 24.6), (1.49, 24.6)), num=[3.35, 22.6], numb=[3.95, 23.05])
+MORE["mav/ic", 4].update(swoosh=((7.5, 23.25), (2.0, 18.6)), band=((7.5, 24.6), (1.49, 18.9)), num=[9.65, 22.3], numb=[4.15, 16.75])
+MORE["mav/ic", 5].update(swoosh=((2.35, 20.7), (5.75, 23.7)), band=((1.63, 20.9), (5.5, 24.77)), num=(), numb=())
+MORE.update({("mav/nocni", i): dict(smooth=True, ribs=RIBS, apron=True, door="plug", swoosh=((5.3, 23.7), (2.35, 21.1)), band=((5.0, 24.77), (1.63, 21.4)), num=[2.95, 23.55], numb=[2.85, 23.45], top=[("box", 2.2, 3.0, .42, 0), ("box", 23.4, 24.2, .42, 0)]) for i in range(3)})
+MORE["mav/nocni", 0].update(says="Hálókocsi", num=[8.95, 21.9], numb=[4.6, 20.4], bed={0: [(1.75, "double")], 1: [(22.0, "double")], "w": 1.95}, top=())
+MORE["mav/nocni", 1].update(says="Fekvőhelyes kocsi", num=[2.85, 23.55], numb=[2.85, 23.55], bed={0: [(1.75, "single")], 1: [(22.5, "single")], "w": 1.75})
+MORE["mav/nocni", 2].update(says="Fekvőhelyes kocsi", bed={0: [(1.95, "single")], 1: [(22.4, "single")], "w": 1.75})
+for _f in ("mav/ic", "mav/nocni"):
+    for _T in COACH[_f].values():
+        for _s in ("win", "winb"):
+            if _s in _T: _T[_s] = [(a, b, "t" if k == "f" else k) for a, b, k in _T[_s]]
+_T = COACH["mav/ic"][3]
+_T["win"] = [(2.38, 3.03, "t")] + [(round(3.68 + 2.115 * i, 2), round(5.11 + 2.115 * i, 2), "w") for i in range(10)]
+_T["winb"] = [(round(2.24 + 2.115 * i, 2), round(3.67 + 2.115 * i, 2), "w") for i in range(10)] + [(23.37, 24.02, "t")]
+for _f in ("mav/ic", "mav/nocni"):
+    for _T in COACH[_f].values():
+        for _s in ("doors", "doorsb"):
+            if _s in _T: _T[_s] = [tuple(d[:3]) + ("plug",) for d in _T[_s]]
+for _T in (COACH["mav/ic"][1], COACH["mav/nocni"][2]):
+    _T["win"] = [(1.87, 2.72, "t")] + [(round(3.27 + 1.91 * i, 2), round(4.47 + 1.91 * i, 2), "t") for i in range(11)] + [(24.1, 24.75, "t")]
+    _T.pop("winb", None)
+MORE["mav/ic", 1].update(num=[2.98, 23.83], numb=[2.98, 23.83]); MORE["mav/nocni", 2].update(num=[2.98, 23.83], numb=[2.98, 23.83])
+# ÖBB (2 January 2027): see `njet` and `obbic` in coach.py for the photographs. Every coach has plug doors, a ribbed roof without ventilators and its class between the first two and the last two windows
+_bmz = [(1.79, 2.69, "w")] + [(round(3.10 + 1.91 * i, 2), round(4.35 + 1.91 * i, 2), "w") for i in range(11)] + [(23.86, 24.71, "w")]
+_bmp = [(1.78, 2.68, "w")] + [(round(3.21 + 2.322 * i, 2), round(4.69 + 2.322 * i, 2), "w") for i in range(9)] + [(23.74, 24.61, "w")]
+_plug = [(0.45, 1.56, "single", "plug"), (24.84, 25.95, "single", "plug")]
+for _f, _i, _w in (("obb/ic", 0, _bmp), ("obb/ic", 1, _bmz), ("obb/nightjet", 0, _bmz), ("obb/nightjet", 3, _bmz)):
+    COACH[_f][_i].update(win=_w, doors=_plug); COACH[_f][_i].pop("winb", None); COACH[_f][_i].pop("doorsb", None)
+_z = dict(smooth=True, ribs=RIBS, apron=True)
+MORE["obb/ic", 0] = dict(_z, num=[5.11, 21.34], texts=[("obb", 8.2, 9.1), ("grille", 1.78, 2.72), ("grille", 23.72, 24.62), ("blue", 4.86, 5.36), ("blue", 21.1, 21.6)])
+MORE["obb/ic", 1] = dict(_z, num=[4.70, 21.90], texts=[("obb", 9.2, 10.2), ("grille", 23.8, 24.7), ("blue", 4.45, 4.95), ("blue", 21.65, 22.15)], textsb=[("obb", 8.83, 9.78), ("grille", 23.67, 24.63), ("blue", 4.3, 4.8), ("blue", 21.45, 21.95)])
+MORE["obb/nightjet", 3] = dict(_z, num=[4.70, 21.90], texts=[("sitzwagen", 5.05, 6.46), ("obb", 9.21, 10.19), ("hatch", 12.18, 13.68), ("nightjet", 14.78, 18.33), ("seat car", 20.3, 21.4)], textsb=[("sitzwagen", 4.85, 6.2), ("obb", 8.83, 9.78), ("nightjet", 14.32, 17.73), ("seat car", 20.3, 21.4), ("grille", 23.67, 24.63), ("hatch", 1.7, 2.55)])
+MORE["obb/nightjet", 0] = dict(_z, num=[4.70, 21.90], texts=[("liegewagen", 3.1, 4.6), ("obb", 7.06, 7.99), ("nightjet", 16.2, 19.6), ("couchette", 22.5, 23.8)])
+MORE["obb/nightjet", 2] = dict(smooth=True, apron=False, num=[4.9, 22.1], numb=[4.3, 21.5], wfr=(198, 203, 206), texts=[("liegewagen", 3.2, 4.6), ("obb", 8.1, 9.0), ("nightjet", 14.2, 17.9), ("couchette", 21.9, 23.2)], textsb=[("liegewagen", 2.82, 4.2), ("obb", 8.54, 9.47), ("beige", 12.22, 13.29), ("nightjet", 14.63, 18.33), ("couchette", 21.88, 23.19), ("wheel", 23.25, 23.65)])
+COACH["obb/nightjet"][2]["winb"] = [(1.6, 2.38, "t")] + [(round(2.83 + 1.912 * i, 2), round(4.06 + 1.912 * i, 2), "t" if i in (1, 5, 8, 10) else "w") for i in range(11)] + [(23.74, 24.64, "w")]
+COACH["obb/nightjet"][2]["win"] = [(a, b, "w" if k == "f" else k) for a, b, k in COACH["obb/nightjet"][2]["win"]]

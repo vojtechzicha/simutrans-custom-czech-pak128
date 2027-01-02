@@ -53,10 +53,10 @@ FONT={a[0]:np.array([[int(a[1+2*i:3+2*i],16)>>r&1 for i in range(5)] for r in ra
 def letters(p,q,u,z,u0,z0,h,text,col,wide=.62,slant=0,gap=1):
     """text in capitals h high on the points q, its left end at u0 (u = metres from the left as the side is seen), wide = width of a letter / height"""
     M=np.concatenate([np.c_[FONT.get(c,np.zeros((7,5),bool)),np.zeros((7,gap),bool)] for c in text],1); w=h*wide/5; i=np.floor((u-u0-slant*(z-z0))/w).astype(int); j=np.floor((z0+h-z)/(h/7)).astype(int); ok=q&(i>=0)&(i<M.shape[1])&(j>=0)&(j<7); o=np.zeros(ok.shape,bool); o[ok]=M[j[ok],i[ok]]; p.put(o,col); return u0+M.shape[1]*w
-def regiojet_word(p,q,u,z,u0,z0,h,c1=(196,34,40),c2=(28,64,150)):
+def regiojet_word(p,q,u,z,u0,z0,h,c1=(196,34,40),c2=(28,64,150),wide=.66):
     """|| REGIOJET, red and blue, leaning"""
     for k in (0,.42): p.put(q&(np.abs(u-u0-(k+.12)*h-.22*(z-z0))<.10*h)&(z>z0)&(z<z0+h),c1)
-    e=letters(p,q,u,z,u0+1.05*h,z0,h,"REGIO",c1,.66,.22); return letters(p,q,u,z,e,z0,h,"JET",c2,.66,.22)
+    e=letters(p,q,u,z,u0+1.05*h,z0,h,"REGIO",c1,wide,.22); return letters(p,q,u,z,e,z0,h,"JET",c2,wide,.22)
 def cdlogo(p,q,u,z,u0,z0,h,col):
     """ČD in its rounded frame, h high, its left end at u0"""
     a=(u-u0)/h; b=(z-z0)/h; fr=rr(a,b,0,1.75,0,1,.3)&~rr(a,b,.15,1.60,.15,.85,.18); C=(np.hypot(a-.55,b-.5)<.27)&~((np.hypot(a-.55,b-.5)<.13)|(a>.62)&(np.abs(b-.5)<.12)); D=(a>.85)&(a<1.38)&(b>.23)&(b<.77)&~((a>.99)&(a<1.24)&(b>.36)&(b<.64)); p.put(q&(fr|C|D),col)
