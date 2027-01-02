@@ -54,7 +54,7 @@ TYPES["tl"]=make(H=3.78,bz=1.96,rake=.88,bow=(.50,2.6,.18),rnd=.06,f=dict(lo=(1.
 TYPES["fut"]=make(H=3.70,bz=1.90,rake=.80,bow=(.50,2.6,.18),f=dict(lo=(1.04,1.18),w=1.18,disp=.50,dz=.20,e=4,bar=(.78,.05,.50,(120,125,129)),badge=("dot",.94),lamp=(.62,1.23,.62,.84,.36,(186,191,195),True)),b=dict(win=(.96,.14,1.00,.2),lamp=V(.82,1.56),bump=.66,plate=.96))
 TYPES["bl"]=make(H=3.70,bz=1.94,rake=.80,bow=(.52,2.6,.18),f=dict(lo=(1.08,1.24),w=1.18,disp=.50,dz=.20,e=4,bar=(.80,.05,.60,(60,64,68)),badge=("dot",.96),lamp=(.62,1.23,.64,.86,.30,SI,True)),b=dict(win=(.94,.14,1.00,.25),lamp=("r",1.00,1.20,.86,1.56),bump=.66,plate=.96))
 # ---- midibuses: Isuzu NovoCiti and Citibus, BMC, Temsa MD9, VDL MidCity, Solaris Alpino, Rošero First, Dekstra and Stratos
-TYPES["novo"]=make(H=2.90,bz=1.16,gt=2.62,rake=.34,f=dict(lo=(1.06,1.12),w=1.12,disp=.80,bar=(.84,.05,.44,(70,74,79)),badge=("dot",.98),lamp=(.64,1.15,.60,.84,.16,SI,True)),b=dict(win=(.98,.10,.90),lamp=("r",.94,1.14,.74,1.36),bump=.56,plate=.80),narrow=.94,wd=.84)
+TYPES["cbus"]=make(H=2.90,bz=1.16,gt=2.62,rake=.34,f=dict(lo=(1.06,1.12),w=1.12,disp=.80,bar=(.84,.05,.44,(70,74,79)),badge=("dot",.98),lamp=(.64,1.15,.60,.84,.16,SI,True)),b=dict(win=(.98,.10,.90),lamp=("r",.94,1.14,.74,1.36),bump=.56,plate=.80),narrow=.94,wd=.84)
 TYPES["bmc"]=make(H=2.96,bz=1.14,gt=2.68,rake=.38,f=dict(lo=(1.04,1.10),w=1.14,disp=.84,mask=(.82,.72),badge=("dot",.90),lamp=(.64,1.20,.62,.82,.22,(60,64,69),True)),b=dict(black=1.10,win=(1.02,.10,.86),lamp=V(.78,1.42),bump=.56,plate=.84),narrow=0.97,wd=0.9)
 TYPES["md9"]=make(H=3.10,bz=1.34,gt=2.80,rake=.46,f=dict(lo=(1.06,1.14),w=1.14,disp=.80,mask=(.82,.70),badge=("text",.90),lamp=(.62,1.20,.62,.82,.26,(70,74,79),True)),b=dict(win=(1.00,.10,.92),lamp=V(.78,1.42),bump=.56,plate=.84),narrow=0.95,wd=0.88)
 # ---- minibuses on a van: a bonnet, the cab, the built or the factory body
@@ -73,6 +73,6 @@ TYPES["neoc"]=dict(TYPES["bmc"],F=dict(TYPES["bmc"]["F"],mask=(.58,.94),bar=(.96
 # door mirrors of a van's cab, beside the front edge of its door (on the big buses they hang before the screen)
 def door(w,at=1.45,z=1.42): return lambda c:ears(c,out=w+.15,fwd=-at,z=(z,z+.52),arm=(at+.10,w-.10,z+.30),size=(.16,.22))
 for k_,w_,a_,z_ in (("spr",1.00,1.90,1.36),("sprb",1.00,1.90,1.36),("vw",.95,1.72,1.08)): TYPES[k_]["mir"]=door(w_,a_,z_)
-for k_,w_ in (("novo",1.18),("neoc",1.20),("bmc",1.20),("md9",1.20)):                     # narrow midibuses: the arms stay at their wall
+for k_,w_ in (("cbus",1.18),("neoc",1.20),("bmc",1.20),("md9",1.20)):                     # narrow midibuses: the arms stay at their wall
     if TYPES[k_].get("narrow",1)<1: TYPES[k_]["mir"]=(lambda w:lambda c:ears(c,out=w+.13,fwd=.05,z=(1.86,2.42),arm=(.55,w-.06,2.62),size=(.16,.24)))(w_)
 for k_ in ("vw",): TYPES[k_]["sdisp"]=False                                 # a plain minibus: no route displays

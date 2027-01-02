@@ -44,7 +44,7 @@ def reds(G):
 def pida(G):                                                                # PID since 2021: grey, the red columns, one half of the nose and of the rear red, black up to the roof
     g_=(200,203,205); sp=reds(G)
     return dict(body=g_,nose=g_,mask=None,corner=g_,low=[(9,g_)],roof=(206,209,210),arch=None if getattr(G,"kind","") in("dek","ros") else RD,**({} if getattr(G,"WR",None) else dict(cant=(26,27,29),top=2.68)),strip=(204,207,209),chin=g_,smile=(176,180,183),extra=columns(G,sp,RD),rpanel=g_,rbump=g_,half=RD,foot=None,rails=not G.EL,
-                pod=lambda m:RD if any(a<m<b for a,b in sp) else (206,209,210))
+                **(dict(pod_ac=(206,209,210)) if getattr(G,"kind","") in("icn","icn25","man3","novo","mil") else {}),pod=lambda m:RD if any(a<m<b for a,b in sp) else (206,209,210))
 def pidb(G):                                                                # the tricolour: blue roof, white band, red below
     BL,W=(28,70,140),(216,218,220); uw=getattr(G,"kind","") in("uw","man2"); U=dict(pillar=BL) if uw else {}      # "4SJ 9579 (1)": the whole bumper of the Urbanway is red, its pillars are blue
     return dict(U,body=W,nose=W,corner=W,cant=BL,low=[(lowz(G),RD),(9,W)],roof=BL,cap=BL,strip=(204,207,209),arch=W,chin=RD if getattr(G,"WR",None) else W,smile=SI,rtop=BL,rframe=BL,rpanel=W,rbump=RD,foot=RD)

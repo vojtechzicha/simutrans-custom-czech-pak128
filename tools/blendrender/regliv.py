@@ -197,7 +197,7 @@ def plzenskykraj(G):                                                          # 
 # ---- Moravskoslezský kraj
 RING=dict(red=((238,178,158),(204,40,52),(186,64,54)),green=((168,214,138),(74,164,70),(112,190,92)),kraj=((166,172,173),(204,40,52),(44,92,176)))      # outer, middle, inner band
 def ring(G,c):                                                                # the kraj's ring behind the rear axle: an outer and two inner bands cut into segments, open at the lower front ("Dolní Lomná, autobus", 84-1012; on the Crossway 51-1006)
-    C=RING[c]; sor=getattr(G,"kind","")=="cn"; a1=G.AX[1][0]; r0,z0,R=(a1+.57,1.40,.84) if sor else (G.AX[-1][0]+.85,1.45,1.0) if getattr(G,"kind","")=="sc" else (a1+1.05,1.18,.78)      # the Scania off 42-0008
+    C=RING[c]; sor=getattr(G,"kind","")=="cn"; a1=G.AX[1][0]; r0,z0,R=(a1+.57,1.40,.84) if sor else (G.AX[-1][0]+.85,1.45,1.0) if getattr(G,"kind","")=="sc" else (G.AX[-1][0]+.80,1.48,.95) if getattr(G,"kind","") in("icn","icn25") else (a1+1.05,1.18,.78)      # the Scania off 42-0008
     def l(p,m,x,z,R_,Lf):
         v=p.z-z0; d=np.hypot(m-r0,v)/R; an=np.degrees(np.arctan2(v,m-r0))%360; q=p.flank&~((an>184)&(an<258))&(np.abs(np.mod(an+15,30)-15)*d*R>.9)
         [p.put(q&(d>e)&(d<f),t(k),.25) for (e,f),k in zip(((.58,1.0),(.41,.57),(.24,.40)),C)]
@@ -395,5 +395,6 @@ def paint_of(fam,liv,G):
     f=FAMLIV.get(f"{fam}/{liv}") or FAMLIV.get(f"{fam.split('/')[0]}/{liv}") or TOWN.get(liv) if liv in("pidsedocervena","pidcervenomodrobila","borszlutomodra") else FAMLIV.get(f"{fam}/{liv}") or FAMLIV.get(f"{fam.split('/')[0]}/{liv}") or REG.get(liv) or TOWN[liv]
     o=f(G)
     if fam.startswith("odis/") or liv=="3csadbilozelena": o["led"]=GREEN_LED if fam.startswith("mhd-frydek-mistek/") and "crossway" in fam else WHITE_LED                  # every photograph of a bus of the kraj (42-1003, 51-1006, 51-1108, 22-1035, 43-1106, 82-1001, 42-0008, 52-0004) shows a white display
+    if f"{fam}/{liv}"=="odis/sor_icng_12/transdev": o.update(roof=t((66,70,74)),cant=t((66,70,74)),cap=(28,30,33),rtop=t((66,70,74)),pod=t(WH),chin=BLK_)      # 64-1101
     if getattr(G,"kind","")=="sc" and fam.startswith("duk/"): o["panel"]=BLK_; o["led"]=WHITE_LED                     # 528, 555: black between the lamps
     return o
