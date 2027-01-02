@@ -85,6 +85,11 @@ def bicycle(p,q,x,y,col,t=.065):
     """two wheels, the frame, saddle and handlebar; x, y = -1 .. 1 across the sign"""
     seg=lambda a,b,c,d: p.put(q&(np.hypot(x-a-np.clip(((x-a)*(c-a)+(y-b)*(d-b))/((c-a)**2+(d-b)**2),0,1)*(c-a),y-b-np.clip(((x-a)*(c-a)+(y-b)*(d-b))/((c-a)**2+(d-b)**2),0,1)*(d-b))<t),col)
     [p.put(q&(np.abs(np.hypot(x-e*.47,y+.22)-.27)<.06),col) for e in (-1,1)]; seg(-.47,-.22,-.18,.22); seg(-.18,.22,.30,.22); seg(-.10,-.22,.30,.22); seg(-.47,-.22,-.10,-.22); seg(.47,-.22,.24,.46); seg(.24,.46,.42,.50); seg(-.10,-.22,-.24,.40); seg(-.36,.42,-.12,.42)
+def poly(p,q,u,z,pts,col):
+    """a figure given by its corners (metres along the side, height)"""
+    w=q&(u>min(a for a,_ in pts))&(u<max(a for a,_ in pts)); U,Z=u[w],z[w]; N=np.zeros(len(U),bool)
+    for (x0,y0),(x1,y1) in zip(pts,pts[1:]+pts[:1]): N^=((y0>Z)!=(y1>Z))&(U<(x1-x0)*(Z-y0)/(y1-y0+1e-9)+x0)
+    o=np.zeros(w.shape,bool); o[w]=N; p.put(o,col)
 def sign(p,q,u,z,a,b,k,zc=2.78,col=(214,218,221)):
     """a pictogram in a white frame: wheel(chair), bike, cup"""
     c=(a+b)/2; w=(b-a)/2; x=(u-c)/w; y=(z-zc)/w; fr=q&(np.maximum(np.abs(x),np.abs(y))<1)&(np.maximum(np.abs(x),np.abs(y))>.84); p.put(fr,col)
@@ -95,6 +100,7 @@ def sign(p,q,u,z,a,b,k,zc=2.78,col=(214,218,221)):
         for e in (1,-1): t=(x*e+y)/1.414; n=(y-x*e)/1.414*e; p.put(q&(np.abs(n)<.085)&(np.abs(t)<.84),col); p.put(q&(t>.16)&(t<.84)&(np.abs(n)<(.15 if e<0 else .20))&((e<0)|(t<.40)|(np.abs(np.mod(n+.20,.133)-.066)<.040)),col)
     elif k=="case": p.put(q&(np.abs(x)<.56)&(y>-.56)&(y<.28),col); p.put(q&(np.abs(x)<.24)&(y>.28)&(y<.52)&~((np.abs(x)<.13)&(y<.41)),col)
     elif k=="seat": p.put(q&(np.hypot(x-.02,y-.58)<.16),col); p.put(q&(np.abs(x+.36-(y+.1)*-.25)<.09)&(y>-.45)&(y<.45),col); p.put(q&(np.abs(y+.38)<.09)&(x>-.34)&(x<.30),col); p.put(q&(np.abs(x-.02)<.17)&(y>-.28)&(y<.38),col); p.put(q&(np.abs(x-.32)<.08)&(y>-.66)&(y<-.28),col)
+    elif k=="pram": p.put(q&(np.hypot(x-.02,y-.02)<.50)&(y>.02)&~((x>.05)&(y>.10)),col); p.put(q&(np.abs(x-.02)<.50)&(np.abs(y+.06)<.14),col); p.put(q&(np.abs(y-.34-(x+.50)*-.5)<.07)&(x<-.34)&(x>-.72),col); [p.put(q&(np.abs(np.hypot(x-c_,y+.50)-.16)<.07),col) for c_ in (-.28,.34)]
     elif k=="cup": p.put(q&(np.abs(x+.05)<.34)&(y>-.50)&(y<.04),col); p.put(q&(np.abs(np.hypot(x-.34,y+.20)-.15)<.06),col); p.put(q&(np.abs(y+.62)<.06)&(np.abs(x)<.56),col); p.put(q&(np.abs(x+.05-.09*np.sin(y*9))<.07)&(y>.16)&(y<.66),col)
 # ---------------------------------------------------------------- the liveries: a function paints the walls and returns what the rest needs
 def najbrt(p,S,f,u,m):
@@ -104,7 +110,7 @@ def najbrt(p,S,f,u,m):
     else: p.put(z<1.96,NAVY)
     p.put(z<1.79,(206,210,213) if not bd else SKY); inv and p.put((z<1.96)&(z>1.79),SKY)
     n1 or p.put((z>3.20)&(z<3.34),(206,210,213))
-    return dict(roof=(104,104,98) if n1 else NAVY,edge=3.34 if not n1 else 3.26,door=TBLUE if not bd else TBLUE,skirt=(56,58,62) if S.get("skirt")!="grey" else (122,126,128),ends=S.get("endcol") or ((15,35,82) if inv else SKY),plain=n1,wall=(15,35,82) if inv else SKY,apron=(26,44,98) if (FAM.endswith("uicz") or S.get("skirt")=="navy") and not n1 and S.get("skirt")!="grey" else None,logo=NAVY if not bd else (224,228,230),num=(224,228,230),wf={"w":(206,210,212),"k":(20,21,23),"b":(32,100,168)}.get(S.get("frame"),RUB),first=3.20)
+    return dict(roof=(104,104,98) if n1 else NAVY,edge=3.34 if not n1 else 3.26,door=TBLUE if not bd else TBLUE,skirt=(56,58,62) if S.get("skirt")!="grey" else (122,126,128),ends=S.get("endcol") or ((15,35,82) if inv else SKY),plain=n1,wall=(15,35,82) if inv else SKY,apron=S["apcol"] if S.get("apcol") else (26,44,98) if (FAM.endswith("uicz") or S.get("skirt")=="navy") and not n1 and S.get("skirt")!="grey" else None,logo=NAVY if not bd else (224,228,230),num=(224,228,230),wf={"w":(206,210,212),"k":(20,21,23),"b":(32,100,168)}.get(S.get("frame"),RUB),first=3.20)
 def zelenobila(p,S,f,u,m):                                                 # ČD of the 1990s: green round the windows, pale below
     z=p.z; G=(34,92,66); p.put(z>0,G); p.put((z<1.90)&f,(206,208,196)); p.put((z<1.06)&f,G); return dict(roof=(122,124,118),edge=3.30,door=G,skirt=(50,52,52),ends=G,logo=(44,60,52),num=(222,224,214),wf=(156,162,160),first=3.14)
 def obb(p,S,f,u,m):                                                       # the coaches ČD took over in ÖBB colours ("Bmz 232 ČD 2019 00"): light above, grey below, a red line along the sole bar, red roof, the ČD logo in black
@@ -218,16 +224,32 @@ def table(p,S,f,u,m):
     return dict(roof=g("roof",(120,124,126)),edge=min(S.get("eaves_m",3.40),3.42),door=g("door",t_(T["body"])),skirt=g("under",(50,52,55)),apron=(146,149,152) if FAM=="obb/nightjet" else None,ends=g("ends",t_(T["body"])),logo=None,num=None,wf=g("window_frame",RUB),frost=g("frost",FROST),first=None,marks=T.get("marks",()),joint=g("door_frame",(44,47,52)),overdoor=[b for b in T.get("bands",()) if not(len(b)>3 and b[3].get("over") is False)])
 def _side(T,key,a):                                                        # the bands of one side out of the old pixel rows
     return [(b[3].get("x"),b[2]) for b in T["bands"] if len(b)>3 and b[3].get("below")==key and "px" in b[3] and b[3].get("side","a")==a]
+FORK=[(.20,1.61),(.52,1.61),(1.03,2.49),(1.12,2.54),(1.47,3.08),(1.40,3.15),(1.33,3.12),(1.10,2.69),(1.03,2.68),(1.29,3.10),(1.23,3.16),(1.16,3.12),(.93,2.69),(.86,2.68),(1.11,3.11),(1.04,3.16),(.97,3.12),(.64,2.56),(.67,2.46)]
+KNIFE=[(.84,1.63),(.98,1.60),(1.13,1.65),(1.27,1.88),(1.46,2.16),(2.05,3.13),(1.82,3.13),(1.58,3.01),(1.43,2.84),(1.20,2.43),(1.28,2.36),(.92,1.79)]
+MUG=[(22.50,1.90),(23.13,1.91),(23.02,1.52),(22.92,1.36),(22.79,1.25),(22.27,1.24),(22.24,1.33)]
+def dining(p,q,u,z,n,e,r):
+    """MÁV's restaurant car, read off "61 55 88-71 004-1 WRRmz" in Keszthely and "001-7" (bahnbilder.de 1416057, 1380044): a big fork and knife at one end, a cup at the other; the same figures on the other side, which was not seen"""
+    W=(214,217,214); B=(34,74,140); d=24.15 if n else 0; c=-18.76 if n else 0; at=(lambda a,b:(26.4-b,26.4-a)) if n else (lambda a,b:(a,b)); g=q&rr(u,z,.90+d,1.46+d,1.16,2.24,.02); p.seam(g,.82); poly(p,q,u,z,[(a+d,b) for a,b in FORK],W); poly(p,q,u,z,[(a+d,b) for a,b in KNIFE],W); p.put(q&(np.abs(u-1.18-d)<.035)&(z>1.08)&(z<2.35),(222,142,44))
+    poly(p,q,u,z,[(a+c,b) for a,b in MUG],W); p.put(q&(np.abs(np.hypot((u-23.04-c)/.17,(z-1.67)/.25)-.84)<.18)&(u>22.98+c),W); poly(p,q,u,z,[(21.93+c,1.18),(23.14+c,1.18),(23.06+c,1.05),(21.97+c,1.05)],W)
+    for a,b in (at(3.52,3.83),at(22.77,23.06)):                            # the boards with small signs
+        i=q&rr(u,z,a,b,2.10,2.92,.05); p.put(i,(206,210,212)); i=q&rr(u,z,a+.035,b-.035,2.135,2.885,.03); p.put(i,(30,34,44) if a>3.3 and a<4 else B); m=(a+b)/2; p.put(i&(np.abs(np.abs(u-m)-.045)<.02)&(z>2.58)&(z<2.84),W); [p.put(i&(np.abs(np.abs(u-m)-.07)<.045)&(np.abs(z-k)<.045),(160,166,176)) for k in (2.28,2.44)]
+    letters(p,q,u,z,e+(7.9 if n else 5.02),1.52,.24,"Etkezokocsi",B,.62,.30); [p.word(q,u,e+a,e+b,3.12,3.21,B,size=.05,much=.5) for a,b in ((6.1,7.4),(8.1,9.1),(10.0,11.8),(12.5,14.2))]; letters(p,q,u,z,r-1.28,1.20,.30,"U",(26,92,160),.66); letters(p,q,u,z,r-1.03,1.20,.30,"E",(40,150,186),.66)
+def bigbike(p,q,u,z,a):
+    """the bicycle on MÁV's Bbdpmz, over wall and window, its frame a green tick ("61 55 84-91 400-1", mavcsoport.hu gallery)"""
+    d=0 if a else 18.98; W=(216,220,220); seg=lambda c,x0,y0,x1,y1,t,k: p.put(q&(np.hypot(u-d-x0-c*(x1-x0),z-y0-c*(y1-y0))<t),k)
+    line=lambda x0,y0,x1,y1,t,k: seg(np.clip(((u-d-x0)*(x1-x0)+(z-y0)*(y1-y0))/((x1-x0)**2+(y1-y0)**2),0,1),x0,y0,x1,y1,t,k)
+    for c in (2.79,4.55): p.put(q&(np.abs(np.hypot(u-d-c,z-1.79)-.55)<.062),W); p.put(q&(np.hypot(u-d-c,z-1.79)<.10),W)
+    line(2.79,1.79,3.05,2.24,.045,W); line(4.55,1.79,4.28,2.20,.045,W); line(4.55,1.79,4.15,1.68,.045,W); line(3.14,2.55,4.06,2.56,.055,W); line(3.14,2.55,3.24,2.97,.05,W); line(3.24,2.98,3.44,2.99,.05,W); line(4.06,2.56,4.12,2.72,.05,W); line(3.84,2.75,4.17,2.78,.065,W); line(3.50,2.08,3.71,1.69,.075,(34,176,66)); line(3.71,1.69,4.00,2.24,.06,(34,176,66)); line(4.00,2.24,4.26,2.43,.045,(34,176,66))
 def mav(p,S,f,u,m):
     """MÁV IC, measured on "H-START Bmz 61 55 21-91 001-3", "WLABmz 71-91 104-4 Split", "Bcmz 50-91 100-7" and "Budapest-Déli Bpmz 20-91 412-3": blue ends that run up over the roof, a swoosh
     that is cut off on the left and rounded on the right, seen so on either side. `swoosh` = where the blue ends stop at the foot of the windows, (side a), (side b)"""
     z=p.z; B,Q,W,K=(26,72,146),(48,166,202),(206,209,206),(30,34,44); p.put(z>0,B); ic=S["wz"][1]<2.9; top=2.83 if ic else 3.12; night=FAM.endswith("nocni")
     for n,q in enumerate((f&(p.y>0),f&(p.y<0))):
-        e,r=S["swoosh"][n]; E=lambda o,zz,uu: o+np.interp(z,zz,uu)
-        l1=E(e,[.92,1.95,2.83,3.13,3.4],[-.55,0,.50,.66,.92]); l2=E(e,[1.17,1.95,2.83,3.13,3.25,3.31],[1.32,1.78,2.35,2.6,2.85,3.3]); l3=E(e,[1.33,1.95,2.83,3.13,3.25],[2.45,2.82,3.32,3.6,4.15]); l4=E(e,[1.51,1.95,2.83,3.13,3.19],[4.15,4.37,4.88,5.1,5.5])
+        e,r=S["swoosh"][n]; dn=S.get("dining"); st=S.get("stretch",1.); E=lambda o,zz,uu: o+np.interp(z,zz,uu)
+        l1=E(e,[.92,1.95,2.83,3.13,3.4],[-.55,0,.50,.66,.92]); l2=E(e,[1.17,1.95,2.83,3.13,3.25,3.31],st*np.array([1.32,1.78,2.35,2.6,2.85,3.3])); l3=E(e,[1.33,1.95,2.83,3.13,3.25],st*np.array([2.45,2.82,3.32,3.6,4.15])); l4=E(e,[1.51,1.95,2.83,3.13,3.19],st*np.array([4.15,4.37,4.88,5.1,5.5]))
         r1=E(r,[.92,1.95,2.83,3.13,3.4],[-.6,0,.53,.72,.95]); r2=E(r,[1.10,1.21,1.39,1.68,1.95,2.83,3.13,3.31],[-3.27,-2.71,-2.32,-2.02,-1.9,-1.37,-1.2,-1.0]); r3=E(r,[1.28,1.35,1.51,1.72,1.95,2.83,3.25],[-3.88,-3.52,-3.21,-2.96,-2.78,-2.25,-1.95]); r4=E(r,[1.47,1.54,1.72,1.95,2.83,3.19],[-4.84,-4.59,-4.36,-4.22,-3.89,-3.75])
         p.put(q&(z<3.44)&(u>l1)&(u<r1),W); p.put(q&(z>1.10)&(z<3.31)&(u>l2)&(u<r2),B); p.put(q&(z>1.28)&(z<3.25)&(u>l3)&(u<r3),Q); p.put(q&(z>1.47)&(z<3.19)&(u>l4)&(u<r4),W)
-        a,b=S["band"][n]; p.put(q&(z>1.93)&(z<top)&(u>(np.maximum(a,l1) if e>4 else a))&(u<(np.minimum(b,r1) if r<22 else b)),K)
+        a,b=S["band"][n]; p.put(q&(z>1.93)&(z<top)&(u>(l1 if dn else np.maximum(a,l1) if e>4 and not S.get("full") else a))&(u<(r1 if dn else np.minimum(b,r1) if r<22 and not S.get("full") else b)),K); dn and dining(p,q,u,z,n,e,r)
         if S.get("says"): p.word(q,u,e+4.75,e+4.75+len(S["says"])*.17,1.55,1.80,(52,58,74),size=.06,much=.5)
         c=e+(.62 if ic else .5); g=(222,190,44); p.put(q&(np.abs(np.hypot(u-c,z-1.30)-.13)<.045),g); p.put(q&(np.abs(z-1.30)<.035)&(u>c-.30)&(u<c+.18),g); p.word(q,u,c+.24,c+1.15,1.20,1.42,(28,44,104),size=.07,much=.62)
         for x,k in zip(S["num"] if n==0 else S.get("numb") or S["num"],(0,1)): klass(p,q,u,x,S.get("cls",2),(226,228,228),K,z1=min(3.02,S["wz"][1]+.02))
@@ -236,7 +258,7 @@ def mav(p,S,f,u,m):
             if k=="double": p.put(q&(v>0)&(v<w)&(z>1.42)&(z<1.85),W); p.put(q&(np.abs(z-1.60)<.03)&(v>.62)&(v<w-.14),B); p.put(q&(np.abs(v-.52)<.05)&(z>1.56)&(z<1.79),B); p.put(q&((np.abs(v-.10)<.11)|(np.abs(v-w+.10)<.11))&(z>1.0)&(z<1.85),W)
             else: p.put(q&(v>0)&(v<w)&(z>1.40)&(z<1.62),W); p.put(q&((np.abs(v-.10)<.11)|(np.abs(v-w+.10)<.11))&(z>1.0)&(z<1.62),W); p.put(q&(v>w-.62)&(v<w-.02)&(z>1.67)&(z<1.90),W)
     rn=(z>3.3)&((u<2.9+(z-3.4)*.3)|(S["L"]-u<1.95-(z-3.4)*.3))              # the roof ends are blue, the edge slanting the way the bands do
-    return dict(roof=(138,144,150),edge=3.44,door=Q,skirt=(66,72,80),apron=(74,80,88),ends=B,wall=B,logo=None,num=(),numb=(),wf=K,frost=(112,122,134),first=None,marks=(),ends_over=B,keep=True,roofend=(rn,B),low=B)
+    return dict(roof=(138,144,150),edge=3.44,door=Q,skirt=(66,72,80),apron=(74,80,88),ends=B,wall=B,logo=None,num=(),numb=(),wf=K,frost=(112,122,134),first=None,marks=(),ends_over=B,keep=True,roofend=(rn,B),low=B,late=bigbike if S.get("bigbike") else None)
 def iclogo(p,q,u,z,a,z0=1.12,h=.56,out=(104,116,150)):
     """PKP Intercity's logo: a leaning orange iC, two more C in outline, the name beside it; a = its left end, 2.6 m long"""
     o=(226,84,34); v=u-a-(z-z0)*.28; y=(z-z0)/h; p.put(q&(v>.02)&(v<.17)&(z>z0)&(z<z0+h*.74),o); p.put(q&(v>.05)&(v<.19)&(z>z0+h*.84)&(z<z0+h),o)
@@ -307,6 +329,7 @@ def paint(p,S,O):
                 for e,skin,shirt in ((-1,(96,150,206),(196,60,60)),(1,(222,170,130),(150,176,60))): x0=c+e*.95; p.put(q&rr(u,z,x0-.34,x0+.34,1.40,2.24,.12),(140,76,160)); p.put(q&rr(u,z,x0-e*.10-.24,x0-e*.10+.24,1.52,1.96,.10),shirt); p.put(q&(np.hypot(u-x0+e*.10,z-2.12)<.22),skin)
                 p.put(q&(np.hypot(u-c,z-1.52)<.24),(232,234,236))
             else: p.put(q&rr(u,z,c-.2,c+.2,2.2,2.6,.04),(28,84,168))
+        O.get("late") and O["late"](p,q,u,z,side_a)
         for M in O.get("marks",()):
             s=M[5].get("side") if len(M)>5 else None; yy=bool((q&(p.y>0)).any())
             if s=="a" and not yy or s=="b" and yy: continue
@@ -326,7 +349,8 @@ def paint(p,S,O):
             if k=="family":
                 for d_,h_ in ((-.20,.62),(.20,.58),(0,.36)): w_=q&(np.abs(u-c-d_)<.075+.05*(z<1.14+h_*.55)*(d_>0)); p.put(w_&(z>1.14)&(z<1.14+h_*.78),K); p.put(q&(np.hypot(u-c-d_,z-1.14-h_*.90)<.062),K)
             elif k=="1plus": R_=(178,36,40); p.put(q&(u-c-(z-1.1)*.22>0)&(u-c-(z-1.1)*.22<.62)&(z>1.12)&(z<1.68),R_); digit(p,q,u-(z-1.1)*.22,z,c+.33,1,(222,224,222),1.18,1.62); letters(p,q,u-(z-1.1)*.18,z,c+.78,1.22,.36,"plus",R_,.34,.09)
-        if S.get("grille"): a,b=S["grille"]; a,b=(a,b) if side_a else (L-b,L-a); g=q&(u>a+.07)&(u<b-.07)&(z>1.30)&(z<1.64); p.put(g,(92,94,94) if S.get("grillecol") is None else (212,150,22) if S["grillecol"]=="yellow" else (176,178,174) if S["grillecol"]=="light" else (148,140,124)); p.seam(g&(np.mod(u,.17)<.085),.72); p.seam(q&(u>a-.03)&(u<b+.03)&(z>1.20)&(z<1.74)&~(q&(u>a)&(u<b)&(z>1.23)&(z<1.71)),.82)
+        if S.get("louv"): a,b=S["louv"]; a,b=(a,b) if side_a else (L-b,L-a); g=q&(u>a)&(u<b)&(z>1.0)&(z<1.60); p.put(g,(170,172,168)); p.seam(g&(np.mod(z,.10)<.045),.6)
+        if S.get("grille"): a,b=S["grille"]; a,b=(a,b) if side_a else (L-b,L-a); g=q&(u>a+.07)&(u<b-.07)&(z>1.30)&(z<1.64); p.put(g,(92,94,94) if S.get("grillecol") is None else (212,150,22) if S["grillecol"]=="yellow" else (176,178,174) if S["grillecol"]=="light" else (38,46,62) if S["grillecol"]=="dark" else (148,140,124)); p.seam(g&(np.mod(u,.17)<.085),.72); p.seam(q&(u>a-.03)&(u<b+.03)&(z>1.20)&(z<1.74)&~(q&(u>a)&(u<b)&(z>1.23)&(z<1.71)),.82)
         if O["logo"]:
             lx=S.get("logo",(5.6,5.6)); lx=lx if isinstance(lx,tuple) else (lx,L-lx-2.1); lx=lx[0 if side_a else 1]
             if lx is not None: cdlogo(p,q,u,z,lx,1.24,.38,O["logo"]); O.get("plain") or S.get("logoonly") or p.word(q,u,lx+.82,lx+2.15,1.34,1.56,O["logo"],size=.075,much=.38)
@@ -390,6 +414,7 @@ def coach(S,extra=None):
             elif k=="hatch": box(xa,xb,y-w,y+w,3.96,4.06,dk,.5,.02)
             elif k=="fan": fan((xa+xb)/2,y,4.06,min(xb-xa,2*w),gr)
             elif k=="box": trap(xa,xb,w,3.94,4.20,tuple(int(c*.90) for c in rf),.20,.18)
+            elif k=="vent": box(xa,xb,y-w,y+w,3.85,4.10,dk,.5,.02)
             elif k=="bump": prim("cyl",((xa+xb)/2,y,4.06),(2*w,2*w,.12),dk,.5)
         for a,b in (S.get("ac") or ()) if S["kind"]!="cd" else ():
             e=1.95 if S["prof"] in "xy" else .6; w=b-a; a=min(max(a,e),L-e-w); b=a+w; xa,xb=L-b,L-a; trap(xa-.25,xb+.25,.78,3.98,4.16,dk,.3,.30,gr); [fan(xa+(xb-xa)*k,0,4.17,.62,gr) for k in (.28,.72)]

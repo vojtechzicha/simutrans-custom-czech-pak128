@@ -89,19 +89,15 @@ CD = {
         door="plug", frame="b", ribs=RIBO, picto=[(10.56, 11.77, "kids")], skirt="navy"),
     "Bmz224": dict(L=26.4, win=ZW, doors=E26, roofp="z", num=[2.89, 23.51], numo=[4.70, 21.70], wz=(2.10, 3.10), grille=(13.38, 14.86), logo=(4.4, 4.4),
         door="plug", frame="b", ribs=RIBO, skirt="grey"),
-    "Bdmz223": dict(    # Pars nova 2019: 10 compartments + bike area at one end
-        L=26.4, win=[(1.9, 2.6, "t")] + row(3.2, 10, 1.89, 1.1) + [(22.1, 24.5, "w")],
-        doors=E26, door="plug", roofp="z", frame="b", ribs=RIBO,
-        signs=[(25.10, 25.65, "bike", 1.52)]),
-    "Bdmpz227": dict(   # Pars nova 2015: open saloon, wide windows, bike area
-        L=26.4, win=[(1.9, 2.6, "t")] + row(3.3, 8, 2.3, 1.5) + [(22.0, 24.5, "w")],
-        doors=E26, door="plug", roofp="z", ribs=RIBO,
-        signs=[(25.10, 25.65, "bike", 1.52)]),
-    "Bhmpz228": dict(   # Pars nova 2015: compartments + saloon, wide lift door
-        L=26.4, win=[(1.9, 2.6, "t")] + row(3.2, 6, 1.89, 1.1) + [(16.0, 17.5, "w"),
-                                                              (20.4, 21.9, "w"), (22.4, 23.5, "w")],
-        doors=[(0.5, 1.5), (14.3, 15.6), (24.9, 25.9)], door="plug", num=[2.90, 24.20], signs=[(14.58, 15.32, "wheel", 1.62)], roofp="z",
-        ribs=RIBO),
+    "Bdmz223": dict(    # Pars nova 2019, compartments and a room for bicycles: no photograph; drawn on the measured body like the Bdmpz 227, which has kept all its windows
+        L=26.4, win=ZW, doors=E26, door="plug", roofp="z", frame="b", ribs=RIBO, wz=(2.10, 3.10), num=[2.89, 21.69], grille=(11.61, 13.0), logo=(4.49, 4.49),
+        apcol=(66, 78, 98), signs=[(0.68, 0.98, "pram", 1.12), (1.02, 1.32, "bike", 1.12)]),
+    "Bdmpz227": dict(   # measured on "CZ-ČD 61 54 20-91 054-4 der Gattung Bdmz 227" (hellertal.startbilder.de 797264): all 11 windows, fixed; the second figure stands before the last window
+        L=26.4, win=ZW, doors=E26, door="plug", roofp="z", frame="w", ribs=RIBO, wz=(2.10, 3.10), num=[2.89, 21.69], grille=(11.61, 13.0), logo=(4.49, 4.49),
+        apcol=(66, 78, 98), signs=[(0.68, 0.98, "pram", 1.12), (1.02, 1.32, "bike", 1.12)]),
+    "Bhmpz228": dict(   # measured on "CZ-ČD 61 54 20-91 013-0 der Gattung Bhmpz 228" (hellertal.startbilder.de 797263): blank walls round the big lavatory and at the far end, no door in the middle; the other side not seen
+        L=26.4, win=[(1.80, 2.66, "t"), (5.01, 6.26, "w"), (6.90, 8.15, "t")] + row(8.79, 7, 1.889, 1.25) + [(22.0, 22.75, "t")], doors=E26, door="plug", roofp="z", frame="w", ribs=RIBO,
+        wz=(2.10, 3.10), num=[3.86, 23.55], grille=(11.58, 13.0), logo=(5.40, 4.49), apcol=(66, 78, 98), picto=[(10.70, 11.94, "kids")], signs=[(0.68, 0.98, "wheel", 1.12), (1.02, 1.32, "pram", 1.12)]),
     "ABmz346": dict(    # 6 compartments of the 2nd and 4 wide ones of the 1st class, the body of RegioJet's AB000
         L=26.4, win=clear(Z64), doors=E26, door="wing", first=[(14.3, 24.9)], roofp="z", frame="b", ribs=RIBO, num=[2.74, 23.67], wz=(2.10, 3.10), logo=(4.4, 4.4)),
     "Amz138": dict(     # SGP 1989-93: 9 compartments of the 1st class, the body of RegioJet's A000
@@ -164,9 +160,10 @@ CD = {
         L=24.5, win=[(1.66, 2.46, "t")] + row(3.02, 10, 1.915, 1.22, "t") + [(22.04, 22.84, "t")], doors=E24F, door="fold", roofp="y", frame="w", top=CAPS, num=[2.77, 21.73], wz=(2.05, 3.06), grille=(11.0, 12.2), logo=(4.1, 4.1)),
     "Bee273": dict(      # the twin of the 272 with other compartments, measured on "Vrsovice-vuz Beer", where it wears its first paint
         L=24.5, win=[(1.66, 2.46, "t")] + row(3.02, 10, 1.915, 1.22, "t") + [(22.04, 22.84, "t")], doors=E24F, door="fold", roofp="y", frame="k", top=CAPS, num=[2.77, 21.73], wz=(2.05, 3.06), logo=(4.1, 4.1)),
-    "Bd264": dict(       # a B 256 whose washroom and last compartment became a room for bicycles: the windows of the AB 349, half of them opening; no photograph of its own seen
-        L=24.5, win=[(1.58, 2.42, "d")] + row(2.97, 10, 1.93, 1.24, "d") + [(22.08, 22.92, "f")],
-        doors=E24F, door="fold", roofp="y", frame="w", top=CAPS, num=[2.74], wz=(2.04, 3.12), logo=(4.4, 4.4), signs=[(23.25, 23.80, "bike", 1.52)]),
+    "Bd264": dict(       # measured on "CZ-ČD 50 54 29-41 497-0 der Gattung Bd 264" (hellertal.startbilder.de 799464), square from the side: ten wide windows, all opening, five ventilators on the shoulder of the roof, the bicycle on the wall
+        L=24.5, win=[(1.65, 2.47, "d")] + row(2.97, 10, 1.93, 1.24, "d") + [(22.10, 22.96, "d")],
+        doors=E24F, door="fold", roofp="y", frame="w", top=[("vent", a, a + 0.76, 0.12, 0.72) for a in (3.73, 7.56, 11.36, 15.11, 18.93)], num=[2.74, 21.89], wz=(2.04, 3.12), logo=(4.33, 4.4), louv=(12.05, 12.59),
+        signs=[(1.86, 2.19, "bike", 1.48, (84, 92, 112))]),
     "BDs449": dict(      # luggage room with a double door and the signs of what may travel there, five compartments; measured on "Praha-Radotín, vůz BDs" (side a; the other side drawn as its mirror)
         L=24.5, win=[(1.57, 2.39, "d"), (3.20, 3.75, "w"), (10.07, 10.96, "d")] + row(12.34, 5, 1.99, 1.37, "d") + [(22.07, 22.95, "d")],
         doors=[(0.55, 1.42, "single", "fold"), (6.51, 8.33, "double", "dbl", "wall"), (23.08, 23.95, "single", "fold")], door="fold", doorfoot=.95, roofp="y", frame="w", top=CAPS, num=[21.87], wz=(2.04, 3.12), logo=(4.2, 18.2),
@@ -2193,3 +2190,9 @@ _p = PAINT["zssk/vozy_y", "cervenobilasiva"][3]; _p["marks"] = [n for m in _p["m
 # the couchette's other side, the compartments: every window slides, the lavatories' are milky ("56 80 50-71 118-9", bahnbilder.de 1444474)
 _cob = [(1.80, 2.60, "e")] + [(round(3.08 + 1.893 * i, 2), round(4.24 + 1.893 * i, 2), "d") for i in range(11)] + [(23.80, 24.60, "e")]
 for _T in [_es[i] for i in (0, 1, 2, 3)] + [COACH["leo-express/bvcmz"][0]]: _T["winb"] = _cob
+# MÁV's restaurant car, solved on two photographs from either end ("61 55 88-71 004-1 WRRmz", "001-7"): `dining` in coach.py
+COACH["mav/ic"][5].update(signs=[], win=[(2.02, 3.39, "t"), (3.93, 5.30, "w"), (5.84, 7.21, "w"), (7.75, 9.10, "w"), (9.64, 10.97, "t"), (12.04, 13.38, "w"), (15.93, 17.14, "t"), (19.94, 21.13, "w"), (21.58, 22.70, "w"), (23.17, 24.27, "t")])
+MORE["mav/ic", 5].update(dining=True, stretch=1.13, swoosh=((2.73, 21.06), (5.34, 23.67)), grille=(13.50, 14.82), grillecol="dark", top=[("bump", 12.7, 13.3, 0.16, 0), ("bump", 17.0, 17.3, 0.12, 0), ("bump", 18.8, 19.1, 0.12, 0), ("bump", 21.0, 21.4, 0.14, 0), ("bump", 23.0, 23.4, 0.14, 0)])
+# MÁV's Bbdpmz, solved on the photograph of 61 55 84-91 400-1 in MÁV's own gallery: one window in the room for bicycles, eight behind the door; `bigbike` in coach.py
+COACH["mav/ic"][4].update(doors=[(6.0, 7.1, "single", "plug"), (24.8, 25.9, "single", "plug")], win=[(2.03, 3.37, "w")] + [(round(7.81 + 2.098 * i, 2), round(9.15 + 2.098 * i, 2), "w") for i in range(8)])
+MORE["mav/ic", 4].update(bigbike=True, full=True, stretch=1.08, swoosh=((7.88, 23.46), (2.0, 18.52)), band=((7.17, 24.55), (1.85, 19.23)), num=[9.53, 22.17], numb=[4.23, 16.87], top=[])
