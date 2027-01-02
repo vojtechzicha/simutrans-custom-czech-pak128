@@ -50,8 +50,8 @@ def transdev(G):                                                              # 
     def g(p,s,u,z,a,G): p.word(s,u,a,a+.85,1.13,1.28,c,size=.09)
     return P(extra=and_(mark(f)(G,a0,a0+w*k),mark(g)(G,1.62,2.47) if G.A0>2.2 else (lambda *q:None)))
 def cds(G):                                                                   # all over yellow, CDS in red, NÁCHOD in black
-    def f(p,s,u,z,a,G): (letters(p,s,u,z,a,.98,.38,"CDS",(204,30,30),.96),letters(p,s,u,z,a+1.52,1.00,.32,"NACHOD",(30,60,160),.66)) if G.kind=="ros" else (letters(p,s,u,z,a,.46,G.BZ-.58,"CDS",(204,30,30),.84),G.w>2.5 and p.word(s,u,a+1.65,a+2.9,.56,.84,(30,31,33),size=.10))
-    return P((252,200,8),extra=(lambda p,m,x,z,R,Lf:(f(p,Lf,m,z,2.95,G),f(p,R,-m,z,-6.02,G))) if G.kind=="ros" else mark(f)(G,mid(G),mid(G)+2.9))      # the Rošero: 4H4 3234 at Náchod
+    def f(p,s,u,z,a,G): (letters(p,s,u,z,a,.98,.38,"CDS",(204,30,30),.96),letters(p,s,u,z,a+1.52,1.00,.32,"NACHOD",(30,60,160),.66)) if G.kind=="ros" else (letters(p,s,u,z,a,.91,.26,"CDS",(204,30,30),1.02),letters(p,s,u,z,a+1.10,.91,.24,"NACHOD",(30,60,160),.72)) if G.kind=="spr" else (letters(p,s,u,z,a,.46,G.BZ-.58,"CDS",(204,30,30),.84),G.w>2.5 and p.word(s,u,a+1.65,a+2.9,.56,.84,(30,31,33),size=.10))
+    return P((252,200,8),extra=(lambda p,m,x,z,R,Lf:(f(p,Lf,m,z,2.95,G),f(p,R,-m,z,-6.02,G))) if G.kind=="ros" else (lambda p,m,x,z,R,Lf:(f(p,Lf,m,z,2.60,G),f(p,R,-m,z,-5.40,G))) if G.kind=="spr" else mark(f)(G,mid(G),mid(G)+2.9))      # the Rošero: 4H4 3234 at Náchod
 def ptransport(G):                                                            # golden yellow, red skirt, a red sweep over the front half, pinstripes, red unit
     R_=(206,30,28)
     def f(p,m,x,z,R,Lf): e=.50+.55*sm((m-.3)/(G.A0+1.6)); q=p.flank&(z<G.BZ-.1); p.put(q&(np.abs(z-e)<.10)&(m<G.A0+2.6),t(R_)); e2=.48+.45*sm((m-G.A0-2.2)/3.0); p.put(q&(np.abs(z-e2)<.07)&(m>G.A0+2.0)&(m<G.A0+5.4),t(R_)); p.put(p.flank&(np.abs(z-G.BZ+.16)<.035),t(R_))

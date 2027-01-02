@@ -283,4 +283,16 @@ def icn(fam,L,n,gas):
 # ---------------------------------------------------------------- Isuzu NovoCiti Life: the drawing in Isuzu's sheet, 222.6 px a metre (measure/novociti.py)
 def novo(fam,L,n,gas):
     return dict(B=7.863,J=(),AX=(1.94,6.199),DR=((.34,1.23),(4.505,5.63)),R=_P(1.27,2.84,4.46)+_P(5.70,6.80),L=_P(.50,1.27,2.66,4.35,5.90,7.05),SR=_P(2.84,4.46)+_P(5.70,6.80),SL=_P(2.66,4.35),slide=(1.90,2.28),leaf=2,band=(-1,.33),parts=((4.66,7.13,.80,.22,"ac"),),GR=(6.93,7.60,.38,1.19),VL=(7.10,7.70,.38,1.15),bz=([0,.38,1.24,1.93,2.07,2.68,5.92,6.90,20],[1.07,1.07,1.22,1.335,1.325,1.065,1.065,1.348,1.348]),bzR=([0,1.23,1.93,2.66,5.72,6.62,20],[1.235,1.235,1.335,1.065,1.065,1.348,1.348]),extra=dict(narrow=.949))
-MEASURED={"icn":icn,"icn25":icn,"novo":novo,"man3":man18,"mil":man_ile,"man2":man21,"sc":citywide,"ros":rosero,"dek":dekstra,"se4":setra,"se5":setra}
+# ---------------------------------------------------------------- Mercedes-Benz Sprinter (measure/sprinter.py, sprinter907.py): 1.004 / 1.026 + 4.325 + 2.016 m, the Tourer 6.967 m. Doors: the folding one of 1153 behind the front wheel, the Mercus with its double door in the rear overhang, CDS's van with one at either end. The 7.7 m of the KHMC conversions stand in the register, their rear overhang takes the rest
+def sprinter(fam,L,n,gas):
+    f=fam.split("/")[1]
+    if not f.startswith(("sprinter","mercus")): return None
+    new=f not in("sprinter_519","sprinter_519_khmc_city","sprinter_city_35"); fo=1.026 if new else 1.004; a=fo+4.325; B_=7.7 if "khmc" in f else 6.967 if "tourer" in f else 7.367 if new else 7.345; e=B_-.40; lit=f!="sprinter_tourer"
+    L_=_P(2.55,4.0,5.45,e); van=f in("sprinter_519","sprinter_tourer")
+    if f=="sprinter_519": D=((1.87,2.72),(6.0,6.85)); R=_P(2.78,4.40,5.95)
+    elif "tourer" in f: D=((2.52,3.62),); R=_P(3.68,5.25,e)
+    elif "mercus" in f: D=((1.87,2.72),(5.80,6.92)); R=_P(2.78,4.25,5.75)
+    else: D=((1.87,3.22),); R=_P(3.28,4.40,5.60,e)
+    lo=1.385 if van else 1.25
+    return dict(B=B_,J=(),AX=(fo,a),DR=D,R=R,L=L_,SR=(),SL=(),leaf=2,band=(2.45,.36),parts=() if "tourer" in f else ((3.1,4.3,.50,.10,"ac"),),bz=([0,20],[lo,lo]),bzR=([0,20],[lo,lo]),type="spr9" if new else "spr6",extra=dict(city=not van,van=True,disp=0 if "tourer" in f else .46 if van else .60,reds=[(3.24,4.55)],sdisp=(R[0][0],R[0][0]+1.1) if not van else False))
+MEASURED={"spr":sprinter,"icn":icn,"icn25":icn,"novo":novo,"man3":man18,"mil":man_ile,"man2":man21,"sc":citywide,"ros":rosero,"dek":dekstra,"se4":setra,"se5":setra}
