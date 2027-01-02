@@ -49,8 +49,9 @@ def face(p,mm,o,e):
 # ---------------------------------------------------------------- the liveries
 def unifik(p,mm,b):
     DG,RD,WT=(66,74,76),(192,30,34),(214,216,217); z=p.z; p.put(z>0,RD); p.put(z>b-.13,WT); p.put(z>b,DG); p.put(z>2.86,(196,200,202)); p.put(z>2.97,(164,169,172)); p.put(z<.78,WT); return dict(door=(150,156,159),frame=(40,44,46),led=AMB if OP=="dpmb" else S["led"],ac=(216,210,190) if T6 else S["ac"],bump=(150,154,156),pan=(74,78,82) if T6 else S["pan"])
-def dpob(p,mm,b):
-    BL,OC,WT=(38,104,166),(226,146,30),(214,216,214); z=p.z; p.put(z>0,WT); p.put(z>b+.02,BL); p.put(z>2.97,(60,96,138)); l=.66; p.put(z<l,BL); p.put((z>=l)&(z<l+.14),OC); q=(mm<KINK)&(z<1.60)&(z>1.60-.15*np.clip((KINK-mm)/.9,0,1)); p.put(q,BL); p.word(p.nx>.5,p.y,-.24,.24,1.18,1.38,(30,70,130),size=.07); return dict(door=OC,over=OC,bump=OC,frame=(26,30,34),box=(54,58,62))
+def dpob(p,mm,b):                                                          # the KT8 after 1500 with its ochre line and door heads, the T6A5 after 1108, 1111 and 1130 without them
+    BL,OC,WT=(38,104,166) if not T6 else (30,100,178),(226,146,30),(214,216,214); z=p.z; p.put(z>0,WT); p.put(z>b+.02,BL); p.put(z>2.97,(60,96,138)); l=.66 if not T6 else .90; p.put(z<l,BL); T6 or p.put((z>=l)&(z<l+.14),OC); q=(mm<KINK)&(z<1.60)&(z>1.60-.15*np.clip((KINK-mm)/.9,0,1)); p.put(q,BL); p.word(p.nx>.5,p.y,-.24,.24,1.18,1.38,(30,70,130),size=.07)
+    return dict(door=OC,over=None if T6 else OC,bump=BL if T6 else OC,frame=(26,30,34),box=(54,58,62))
 def dpot(p,mm,b):
     TQ,TR,WT=(0,166,206),(56,182,216),(222,228,230); z=p.z; p.put(z>0,TQ); p.put(z>2.97,TR); l=b-.14*np.clip((KINK-np.minimum(mm,B-mm))/.95,0,1); p.put((z>l-.10)&(z<=l),WT); p.word(p.nx>.5,p.y,-.22,.22,1.22,1.38,WT,size=.07); p.word(p.flank,np.where(p.y>0,mm,B-mm),3.0,3.4,1.16,1.40,(22,50,80),size=.06); return dict(door=(44,48,52),bump=TQ,box=(40,150,180),marks=True,pan=(198,160,34))
 def dppr(p,mm,b):
