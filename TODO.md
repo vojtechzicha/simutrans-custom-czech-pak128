@@ -27,8 +27,8 @@ the owner's. Later the other vehicles, stations and buildings follow.
 - [ ] Platforms for the longer trains, in the owner's save: 101 metro and 14 railway platforms done, 31 metro platforms and many at railway stations can only
   grow with new track. The owner rebuilds Vyškov, Hradec Králové hl. n., Staré Město and Masarykovo nádraží.
 - [x] Every bus and trolleybus, city, regional and coaches, 649 families (1 January 2027, the owner: "Finish all buses").
-- [ ] Buses, photographs wanted (drawn after data sheets, older drawings or words): the faces of Beulas Aura, Temsa MD9 LE, BMC Procity 10.6, VDL MidCity,
-  Solaris Alpino and Cytios; the rears of the Irisbus Crossway and the SOR EBN; the NSG of Chomutov, the NS of Karviná and Krnov.
+- [ ] Buses, photographs wanted: the last column of `tools/blendrender/measure/BUSES.md` (the Jetliner C, the tails of the Futura, Interlink, Tourliner and
+  Ekova, Ostrava's own 21Tr), and the NSG of Chomutov, the NS of Karviná and Krnov.
 - [x] The two cars of the Petřín funicular (1 January 2027): no rail vehicle is left in the old style.
 - [ ] Trams, better sources wanted: photographs of Křižík's cars and the Trabuko, lengths of the historic cars, a side view of
   the 15T, 45T and 52T, the door side of a turquoise Vario LF and LF3 (do they carry the "!!!" too?).

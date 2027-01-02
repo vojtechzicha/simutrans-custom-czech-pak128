@@ -304,25 +304,32 @@ A livery is only new paint on the same model. Lettering is a hint, not text. A l
 
 | File | What it holds |
 | --- | --- |
-| `citybody.py` | the body out of its measures: window panes, doors, roof units, the hump of the SOR (`hump`), a window line that rises or drops (`bz`), grilles; `convert` turns a palette into paint |
-| `busface.py` | faces and tails of their own, `TYPES`: SOR NB, EBN, NC, CN / BN / C, ICN, Urbanway, Citelis, Streetway, Temsa, Solaris III and IV, Crossway 2013 and 2024, Irisbus, Setra LE |
-| `busmakes.py` | every other make as one row: a parametric face (`gen`) with its screen, mask, grille, lamps and rear; also midibuses and vans (`narrow`, `wd`, `deep`) |
-| `buses.py` + `bus_data.py` | city bodies: `VAR` the measures, `PAL` palettes, `USE` family/livery -> face, variants, palette (`None` = a function in `busliv.py`, `"reg"` = one in `regliv.py`); `buslogo.py` the decorations |
+| `bodies.py` | the measures of every body, a table or a function a type: length, axles, doors, window panes of either side, belt line, grilles, roof units. `MEASURED` maps the face to its function |
+| `busface.py` | `TYPES`: cross section, nose, tail, glazing heights and the painted face and rear of every make |
+| `citybody.py` | `convert` and `body` turn measures and palette into the model: panes, doors, coach doors (`cdoor`), the hump of the SOR (`hump`), a rising window line (`bz`), what only one body has (`shape`) |
+| `buses.py` + `bus_data.py` | city buses and trolleybuses: `VAR` the variants with their trolley poles, `PAL` palettes, `USE` family/livery -> face, variants, palette (`None` = a function in `busliv.py`, `"reg"` = one in `regliv.py`); `buslogo.py` the decorations |
 | `regio.py` + `reg_data.py`, `reg_hand.py` | regional buses, coaches, midibuses: one tuple a vehicle (face, length, axles, doors, roof unit, high floor) |
 | `busliv.py`, `regliv.py` | the paints, one function a livery: it gets the body `G` and returns only what differs from `S` |
 | `sor_ns.py` | the SOR NS and the trolleybuses on its body |
+| `measure/` | how every body was measured; `BUSES.md` lists all 55 with their sources and with what was not seen |
 
-- **Every body is measured and laid over photographs before it ships** (owner, 1 January 2027: "If there exists a photo you match it"). `measure/`: read points off two to six pictures on a pixel grid, `solve.py` finds all cameras and places at once (2-8 cm), `bodies.py` holds the result (panes, doors, belt line, grilles), `lay.py` renders the model from the photographs' own cameras and draws its edges on them. The list of what is done is `measure/BUSES.md`. Never carry a rule from one length to another: the Crossway LE LINE 12M has a belt that climbs before the rear axle, the 10,8M a straight one 27 cm higher, and their second doors are 1.3 m apart. The old tables had doors up to a metre off.
-- **A new bus** is a line in `USE`, `reg_hand.py` or, for a new make, a row in `busmakes.py`; a new livery is a function in `regliv.py`. `families.py` picks both up by itself. Look at photographs of the side, the face and the rear first, and name them.
+- **Every body is measured and laid over photographs before it ships** (owner, 1 January 2027: "when we started, you compared grids on 847 to be sure of every detail, every writing, every mark. Suddenly not? … If there exists a photo you match it"). No body may come from a table of the old drawings, and no rule may be carried from one length to another: the Crossway LE LINE 12M has a belt that climbs before the rear axle, the 10,8M a straight one 27 cm higher, and their second doors are 1.3 m apart.
+- **How a body is measured**:
+  1. The maker's drawing or data sheet gives length, overhangs and wheelbase. The head of `measure/buslist.py` says where they are.
+  2. Read points off two to six photographs on a pixel grid: wheels, window posts, door edges, belt and skirt, lamps, plate. A module in `measure/` holds them (`cam.py`; `cytios.py` is a short example). `solve.py` finds all cameras and all places at once, good to 2-8 cm. Two photographs of two different cars are solved together only if the cars are the same.
+  3. Free axles can hide a wrong scale. Test the wheelbases the maker had; the plate (0.52 m) and the width of the tail tell which is right.
+  4. The result goes into `bodies.py` and `busface.py`. `measure/lay.py FAMILY/LIVERY MODULE OUT.png` renders the model from the photographs' cameras and draws its edges on them. Look at it, not only at the numbers.
+  5. Compare the livery with a photograph of the same town too, colour by colour, writing by writing.
+  6. Name in STATE of `buslist.py` what no photograph showed, and tell the owner.
+- **A new bus** is a line in `USE` or `reg_hand.py` plus, for a new body, its function and its type; a new livery is a function in `regliv.py`. `families.py` picks both up by itself.
 - 12 m = 8, 18.75 m = 7 + 5, an NB 18 = 8 + 4 (`joints`). The lane is where the vehicles of pak128.cs drive.
-- **Trolley poles** are drawn onto the finished picture by `sheet.py` (`poles()`, `WIRES`): the wires of pak128.cs lie up to 4 px apart in the eight directions and a pole must touch its wire in each. `polecol` gives their colours.
-- **What makes a type** (found by measuring photographs, the old drawings had these wrong): the Crossway LE's glazing starts at 1.15 m and climbs to 1.40 m behind the middle door, the high-floor LINE's at 1.62 m with a black wedge at the front corner; the whole upper body of a SOR CN / BN steps up 0.2 m over the bay of the middle door; the Setra's glazing ends in a quarter curve; the Solaris III's windscreen dips to the kerb side.
+- **Trolley poles** are drawn onto the finished picture by `sheet.py` (`poles()`, `WIRES`): the wires of pak128.cs lie up to 4 px apart in the eight directions and a pole must touch its wire in each. Their feet (`poles` in `VAR`, metres from the front) were measured: on the 31Tr and 25Tr they stand right behind the bellows, on the 24 m car on the last section.
 - **A mark that tells a town apart must be seen** (owner on Chomutov and Karviná: "the blue is hardly visible"): a band of the lower body at least 0.3 m high, better 0.45, a word or sign drawn larger than it is, letters about 0.45 m wide. On the door side a mark fits between the front wheel and the next door (`mark` in `regliv.py`). Look at every livery at normal zoom too.
-- **At most three sheets at once** on the graphics card; `sheet.py` keeps to it over all runs (`slot`). With six, views came out damaged and everything took longer.
-- **The turquoise buses and trolleybuses of Ostrava carry the city's "!!!" too** (owner, twice): over the second door, the dots on the roof edge, the strokes up the roof cover (`excl` in the palette). Seen on the Urbino IV 12 and 18, the 26Tr and the 36Tr; the Ekova Electron, the double-decker and the blue and yellow cars have none.
+- **One sheet at a time** on the graphics card (the default of `sheet.py`, over all runs on the machine: `slot`), so the Mac stays usable; run long lists with `nice`. With six at once views came out damaged.
+- **The turquoise buses and trolleybuses of Ostrava carry the city's "!!!" too** (owner, twice): over the second door, the dots on the roof edge, the strokes up the roof cover (`excl` in the palette). Seen on the Urbino III and IV, the 26Tr, 27Tr and 36Tr; the Ekova Electron has none on a photograph, the double-decker a skyline, the blue and yellow cars have none.
 - **One livery name can hide several paints**: RETROBUS had five, IDS JMK is red-roofed on a Crossway and only red-edged on a MAN. Look into the history for the class a sheet was drawn by. After redrawing, compare the share of every colour on the old and the new sheet of each livery; that found thirty wrong paints on 1 January 2027 that looked fine by themselves.
 - Prague's red columns cross long roof covers as bands; other covers take one colour.
-- **Not seen on a photograph**: the faces of Beulas, Temsa MD9 LE, BMC Procity 10.6, VDL MidCity, Alpino, Cytios and the vans follow their makers' look and the old tables; the rears of Irisbus, EBN and most makes of `busmakes.py`; see also the head of `sor_ns.py`.
+- **Still without a photograph**: the last column of `measure/BUSES.md`, for example the Jetliner C, the tails of several coaches and the off side of the Arway; for the SOR NS the head of `sor_ns.py`.
 
 #### Before it ships
 

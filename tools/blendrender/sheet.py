@@ -144,7 +144,7 @@ def build(name,liv,tmp):
     return [Image.fromarray(s,"RGBA") for s in sheets]
 
 @contextlib.contextmanager
-def slot(n=int(os.environ.get("SHEET_SLOTS","3"))):
+def slot(n=int(os.environ.get("SHEET_SLOTS","1"))):
     """one of n places at the graphics card, shared by every run on this machine: more sheets at once come out damaged and take longer"""
     d=Path(tempfile.gettempdir())/"sheet-slots"; d.mkdir(exist_ok=True); F=[open(d/str(i),"w") for i in range(n)]
     try:

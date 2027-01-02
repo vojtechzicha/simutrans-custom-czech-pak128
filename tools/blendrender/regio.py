@@ -1,7 +1,7 @@
 # The regional buses and coaches: one script, the measures of every family in reg_data.py, the faces in busface.py, the paints in regliv.py.
 import sys,os,numpy as np
 sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
-from busmakes import *
+from busface import *
 from reg_data import REG_USE
 from reg_hand import REG_HAND
 ALL={**REG_USE,**REG_HAND}
@@ -17,9 +17,6 @@ def one(q):
     if hf: T.update(T.get("high",{})); z1=T.get("hi",1.47); bz=([0,.28,2.25],[1.10,1.14,z1]) if fc in("cw","cw24") else ([0,9],[z1,z1])
     else: lo,z1=T["BZ"],T.get("hi",1.41); bz=([0,.30,.95,1.75,x0,max(x0+.5,r0-.25)],[lo-.17,lo-.16,lo-.10,lo,lo,z1]) if fc in("cw","cw24","irb") else T["bzf"](x0,r0,B) if "bzf" in T else ([0,9],[lo,lo])
     if fc=="cn": bz=([0,.18,1.75,2.0],[1.36,1.40,1.67,1.70]); z1=1.70; T["old"]=hf; d=[q for q in DR if 2.5<q[1]<r0]; flat=hf or FAM=="mhd-havirov/sor_bng_10_5"; T["hump"]=None if flat or not d else (d[-1][0]-.15,d[-1][1]+.05,.20)
-    elif fc in("icn","icn25"): bz=([0,.25,1.75],[1.06,1.10,1.30]); z1=1.30
-    if fc not in("cw","cw24","irb","cn","icn","icn25","se4","se5"): bz=None; z1=T["BZ"]                # the makes of busmakes.py: one straight edge
-    if fc in("lc","lr","gt","gt5","to","ev","iz","iz8","tl","fut","bl","mb","il"): bz=([0,.35,1.85,2.45],[1.20,1.26,1.26+.45*(z1-1.26),z1]); T["drv"]=(.72,1.95,1.50)      # coaches: the driver's window drops below the passengers' line
     q_=(crossway(FAM,B,len(DR),gas) if fc in("cw","cw24") and not hf else None) or BODIES.get(("cw" if fc=="cw24" else fc,B,len(DR),"gas" if gas else "",("pro" if "crossway_pro" in FAM else "high") if hf else ""))                      # measured on photographs
     if fc=="cn": q_=(sorc(FAM,gas,(AC or (0,0))) if hf else sorcn(FAM,len(DR),gas,(*(AC or (0,0)),.95 if gas else .80,.50 if gas else .17))); bare=not AC
     if fc=="cn": z1=1.715 if hf else 1.47

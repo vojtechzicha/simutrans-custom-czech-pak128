@@ -3,7 +3,7 @@ import sys,os,numpy as np
 sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
 from busface import *
 import busliv, buslogo, regliv
-from busmakes import TYPES
+from busface import TYPES
 from bus_data import PAL,VAR,USE,EXTRA
 from bodies import city
 def main():
