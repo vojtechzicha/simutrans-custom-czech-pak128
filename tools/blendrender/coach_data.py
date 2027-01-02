@@ -2126,12 +2126,13 @@ MORE["obb/nightjet", 0] = dict(_z, num=[4.70, 21.90], texts=[("liegewagen", 3.1,
 MORE["obb/nightjet", 2] = dict(smooth=True, apron=False, num=[4.9, 22.1], numb=[4.3, 21.5], wfr=(198, 203, 206), texts=[("liegewagen", 3.2, 4.6), ("obb", 8.1, 9.0), ("nightjet", 14.2, 17.9), ("couchette", 21.9, 23.2)], textsb=[("liegewagen", 2.82, 4.2), ("obb", 8.54, 9.47), ("beige", 12.22, 13.29), ("nightjet", 14.63, 18.33), ("couchette", 21.88, 23.19), ("wheel", 23.25, 23.65)])
 COACH["obb/nightjet"][2]["winb"] = [(1.6, 2.38, "t")] + [(round(2.83 + 1.912 * i, 2), round(4.06 + 1.912 * i, 2), "t" if i in (1, 5, 8, 10) else "w") for i in range(11)] + [(23.74, 24.64, "w")]
 COACH["obb/nightjet"][2]["win"] = [(a, b, "w" if k == "f" else k) for a, b, k in COACH["obb/nightjet"][2]["win"]]
-# Leo Express (2 January 2027): `leo` and `rdc` in coach.py name the photographs; the couchette has ten wide windows between two narrower ones, not eleven
+# Leo Express (2 January 2027): `leo` and `rdc` in coach.py name the photographs
 _d = [(0.50, 1.56, "single", "plug"), (24.84, 25.90, "single", "plug")]
 COACH["leo-express/ic"][0].update(doors=_d, win_z=(2.05, 3.05), win=[(1.84, 2.70, "w")] + [(round(3.17 + 2.317 * i, 2), round(4.69 + 2.317 * i, 2), "w") for i in range(9)] + [(23.70, 24.56, "w")])
 _bp = [(1.80, 2.67, "w"), (3.58, 4.42, "w")] + [(round(4.86 + 1.90 * i, 2), round(6.34 + 1.90 * i, 2), "w") for i in range(9)] + [(21.98, 22.82, "w"), (23.73, 24.60, "w")]
 for _i in (1, 2): COACH["leo-express/ic"][_i].update(doors=_d, win_z=(2.05, 3.05), win=_bp)
-COACH["leo-express/bvcmz"][0].update(doors=[(0.50, 1.50, "single", "fold"), (24.84, 25.86, "single", "fold")], win_z=(2.05, 3.05), roof_end_m=0.9, win=[(1.80, 2.90, "w")] + [(round(3.58 + 2.0 * i, 2), round(4.82 + 2.0 * i, 2), "d" if i in (0, 4, 9) else "w") for i in range(10)] + [(23.50, 24.60, "w")])
+_cou = [(1.80, 2.60, "w")] + [(round(3.08 + 1.893 * i, 2), round(4.24 + 1.893 * i, 2), "d" if i in (0, 5, 10) else "w") for i in range(11)] + [(23.80, 24.60, "w")]       # DB's couchette 248: solved on three photographs, two of Euro-Express' and one of RDC's, within 8 cm
+COACH["leo-express/bvcmz"][0].update(doors=[(0.50, 1.47, "single", "fold"), (24.93, 25.90, "single", "fold")], win_z=(2.05, 3.05), roof_end_m=0.9, win=_cou)
 _z = dict(smooth=True, ribs=RIBS, apron=True)
 MORE["leo-express/ic", 0] = dict(_z, num=[2.93, 23.47], texts=(), leogear=[("grille", (11.4, 12.8)), ("screen", (22.25, 23.05))])
 MORE["leo-express/ic", 1] = dict(_z, num=[3.12, 23.28], texts=(), leo=3.0, leogear=[("screen", (22.95, 23.67))])
@@ -2167,3 +2168,17 @@ for _i, _T in COACH["pkp-intercity/nocni"].items():
 COACH["pkp-intercity/nocni"][2].update(win=[(1.74, 2.60, "t")] + [(round(3.18 + 1.72 * i, 2), round(4.27 + 1.72 * i, 2), "t") for i in range(10)] + [(22.31, 23.15, "t")], doors=[(23.36, 24.24, "single", "plug")])
 MORE["pkp-intercity/nocni", 2].update(iclogo=6.24, top=[("box", 3.7, 4.1, .22, -.5), ("box", 4.5, 4.9, .22, -.5), ("bump", 1.78, 2.17, .16, .62), ("bump", 20.9, 21.7, .16, .62)])
 MORE["pkp-intercity/vozy", 5]["iclogo"] = 6.76
+# European Sleeper and alex (2 January 2027)
+_es = COACH["european-sleeper/vozy"]
+for _i in (0, 1, 2, 3):
+    _es[_i].update(win=_cou, winb=_cou, win_z=(2.05, 3.05), roof_end_m=0.9, doors=[(0.55, 1.45, "single", "fold" if _i == 1 else "wing"), (24.95, 25.85, "single", "fold" if _i == 1 else "wing")])
+    MORE["european-sleeper/vozy", _i] = dict(smooth=True, apron=False, www=(4.4, 18.6) if _i == 2 else ())
+_es[2]["win"] = _es[2]["winb"] = [(1.75, 2.50, "d")] + [(round(3.08 + 1.893 * i, 2), round(4.24 + 1.893 * i, 2), "d") for i in range(11)] + [(23.90, 24.65, "d")]
+_es[4].update(win_z=(2.03, 3.03), win=[(a, b, "t") for a, b, k in _es[4]["win"]], winb=[(a, b, "t") for a, b, k in _es[4]["winb"]], roof_end_m=0.9, doors=[(24.90, 25.90, "single", "plug")])
+MORE["european-sleeper/vozy", 4] = dict(smooth=True, apron=False, sleeper=True)
+# the steel sleeper: the corridor side has eleven windows, the first one wider; the narrow staggered ones belong to the other side
+_es[5].update(win_z=(2.02, 3.02), winb=[(1.95, 3.05, "w")] + [(round(4.10 + 2.03 * i, 2), round(5.10 + 2.03 * i, 2), "w") for i in range(9)] + [(22.2, 22.9, "w")], doors=[(22.55, 23.40, "single", "wing")])
+MORE["european-sleeper/vozy", 5] = dict(smooth=True, apron=False)
+for _i, _T in COACH["die-landerbahn/alexvozy"].items():
+    MORE["die-landerbahn/alexvozy", _i] = dict(smooth=True, ribs=RIBS, texts=(), num=[2.88, 23.52], numz=(2.52, 2.98))
+MORE["die-landerbahn/alexvozy", 1]["fst"] = (9.3, 14.9); MORE["die-landerbahn/alexvozy", 2]["fst"] = (2.7, 10.9)

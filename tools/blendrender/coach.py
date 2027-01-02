@@ -154,11 +154,39 @@ def obbic(p,S,f,u,m):
             elif t=="blue": p.put(q&(u>a)&(u<b)&(z>1.99)&(z<2.11),(44,44,120))
     return dict(roof=(184,62,58),edge=3.42,door=(198,200,199),joint=(50,53,57),skirt=(66,69,73),apron=(92,97,100),ends=(104,108,112),wall=(198,200,199),logo=None,num=(232,234,234),big=True,wf=(26,27,30),frost=(108,120,124),first=3.24,foot_=(104,108,112),overdoor=[(1.90,3.2,0x8E9396),(.94,1.13,0xB82A2C)],low=(150,154,156))
 def rdc(p,S,f,u,m):
-    """RDC's blue couchettes, measured on "20260724 Leo Express Liegewagen Bvcmz 248.5 LE 235": white round the doors, white lettering"""
-    z=p.z; B=(34,80,186); W=(216,220,224); p.put(z>0,B)
-    for a in (6.1,14.17): letters(p,f,u,z,a,1.34,.30,"RDC",W,.72,0,1); p.word(f,u,a+.95,a+2.6,1.38,1.54,W,size=.055,much=.52)
-    p.put(f&(np.abs(z-1.40)<.035)&(u>21.2)&(u<21.45),W); letters(p,f,u,z,21.5,1.34,.24,"Liegewagen",W,.56,0,1); g=f&rr(u,z,11.4,12.5,1.24,1.52,.08); p.put(g,(40,44,58)); p.seam(g&(np.mod(u,.12)<.05),.6)
-    return dict(roof=(146,147,141),edge=3.42,door=B,joint=W,dframe=(W,.17),skirt=(52,54,58),low=B,ends=(30,64,150),wall=B,logo=None,num=None,wf=(84,88,96),first=None)
+    """RDC's blue couchettes, measured on "20260724 Leo Express Liegewagen Bvcmz 248.5 LE 235" (white round the doors) and, for European Sleeper, on "20260407 Frankreich Paris Nord European Sleeper … 61805071109-1" """
+    z=p.z; es=FAM.startswith("european"); B=(34,80,186) if not es else (28,76,150); W=(216,220,224); p.put(z>0,B); L=S["L"]
+    for a in (7.4,15.16) if not es else (9.6,): letters(p,f,u,z,a,1.34,.30,"RDC",W,.72,0,1); p.word(f,u,a+.95,a+2.5,1.38,1.54,W,size=.055,much=.52)
+    k=21.5 if S.get("sleeper") is None else 20.6; p.put(f&(np.abs(z-1.40)<.035)&(u>k-.3)&(u<k-.05),W); letters(p,f,u,z,k,1.34,.24,"Liegewagen" if S.get("sleeper") is None else "Schlafwagen",W,.56,0,1); g=f&rr(u,z,12.7,13.7,1.24,1.52,.08); p.put(g,(40,44,58)); p.seam(g&(np.mod(u,.12)<.05),.6)
+    o=dict(roof=(146,147,141) if not es else (164,162,152),edge=3.42,door=B,joint=W if not es else (20,46,92),skirt=(52,54,58),low=B,ends=(30,64,150) if not es else (22,58,118),wall=B,logo=None,num=None,wf=(84,88,96) if not es else (168,170,166),first=None)
+    return o if es else dict(o,dframe=(W,.17))
+def euroex(p,S,f,u,m):
+    """Euro-Express, wine red with cream lines that run on over the doors; measured on "European Sleeper w Euro Express Bvcmz 248.3 118-9" and "232-1", "Rotterdam CS 2025 06" """
+    z=p.z; R=(138,30,68); C=(226,218,196); p.put(z>0,R); B=((3.33,3.45),(1.79,1.93),(1.71,1.745),(1.31,1.345),(1.01,1.27))
+    for a,b in B: p.put(f&(z>a)&(z<b),C)
+    if S.get("www"):                                                       # the name between the lines
+        for a in S["www"]: letters(p,f,u,z,a+.46,1.33,.36,"Euro-Express",C,.50,.14); letters(p,f,u,z,a,1.36,.14,"www",C,.62,.14)
+    return dict(roof=(128,34,68),edge=3.46,door=R,joint=(70,20,38),skirt=(58,56,56),low=R,ends=(118,26,60),wall=R,logo=None,num=None,wf=(104,24,52),frost=(150,140,146),first=None,overdoor=[(a,b,0xE2DAC4) for a,b in B[1:]])
+def euronew(p,S,f,u,m):
+    """Euro-Express since 2025 ("56 80 50-71 118-9 in ES 452", bahnbilder 1444474): magenta, a cream swoosh that touches a crescent moon, paler above it, stars"""
+    z=p.z; R=(162,32,98); C=(232,224,206); P=(190,92,140); p.put(z>0,R); up=1.80+.0650*np.clip(u-10.6,0,20)**1.25; dn=3.42-.345*np.clip(u-5.4,0,9)
+    p.put(f&(u>10.6)&(z>up)&(z<3.40),P); p.put(f&(u>10.3)&(u<24.4)&(np.abs(z-up)<.10+.004*(u-10)),C); p.put(f&(u>5.4)&(u<9.75)&(np.abs(z-dn)<.10),C)
+    o=np.hypot(u-10.05,z-2.58); i=np.hypot(u-10.42,z-2.66); p.put(f&(o<.84)&(i>.70),C)
+    for a,b,k in ((7.6,3.18,.10),(8.5,2.55,.08),(21.9,2.0,.10),(19.0,1.35,.09),(23.6,1.55,.08),(3.4,2.9,.08)): p.put(f&((np.abs(u-a)+np.abs(z-b)*.45<k*1.3)|(np.abs(z-b)+np.abs(u-a)*.45<k*1.3)),C)
+    letters(p,f,u,z,3.3,1.24,.28,"COUCHETTE",C,.66); letters(p,f,u,z,12.6,1.22,.30,"www.Euro-Express.eu",C,.56,.10)
+    n=S["row"]==1; return dict(roof=(168,170,172) if n else (150,34,92),edge=3.44,door=R,joint=(84,20,52),skirt=(58,56,56),low=R,ends=(140,28,86),wall=R,logo=None,num=None,wf=(150,152,156) if n else (122,26,74),frost=(160,140,152),first=None)
+def alex(p,S,f,u,m):
+    """alex: the grey Z1 coaches ("Alex in Feldmoching - 2025-12 - p01") and the blue ABvmz ("… p04", "Alex nach Prag auf Bahnstrecke Schwandorf-Furth i W"): an orange line, a pale lower body, three strokes and the name"""
+    z=p.z; b=S["row"]==2; U=(34,126,150) if b else (116,119,122); W=(214,214,208); O_=(240,158,42); D=(46,58,74); p.put(z>0,U); p.put(f&(z<1.86),W); p.put(f&(z>1.78)&(z<1.93),O_); p.put(f&(z<1.02),U if b else (84,87,90)); p.put(f&(z>3.30),(206,209,210))
+    for a in S.get("alex",(5.2,)):
+        for k in (0,.13,.26): p.put(f&(np.abs(z-1.28-k)<.035)&(u>a)&(u<a+.34-k*.25),D if k else U if b else D)
+        [letters(p,f,u-d,z,a+.46,1.22,.50,"alex",D,.52) for d in (0,.05)]
+    if "fst" in S: a,b_=S["fst"]; p.thin(f&(z>3.16)&(z<3.29)&(m>a)&(m<b_),YELL)
+    return dict(roof=(176,180,182),edge=3.44,door=U,joint=(40,44,50),skirt=(70,73,76),apron=(40,110,130) if b else (84,87,90),low=U,ends=(168,172,174) if not b else U,wall=U,logo=None,num=(226,228,228),wf=(176,178,178),frost=(150,160,164),first=None,overdoor=[(1.78,1.93,0xF09E2A)])
+def steel(p,S,f,u,m):
+    """the type P sleeper of Budd's stainless steel, measured on "20240722 … Schlafwagen 61 81 70 70 004-0 WLABee D-TRAIN 2": smooth round the windows, ribbed below, a yellow line, blue frames round the doors"""
+    z=p.z; p.put(z>0,(186,188,186)); p.put(f&(z>3.28)&(z<3.36),(222,186,50)); q=f&(z<1.94)&(z>1.02); p.put(q,(178,180,178)); p.seam(q&(np.mod(z,.115)<.045),.66); p.put(f&(z<1.02),(38,46,78))
+    return dict(roof=(112,106,96),edge=3.36,door=(206,206,200),joint=(36,50,110),dframe=((36,50,110),.09),skirt=(44,45,48),low=(150,152,150),ends=(150,150,146),wall=(186,188,186),logo=None,num=None,wf=(44,46,50),frost=(160,166,168),first=None)
 def csd(p,S,f,u,m):
     """ČSD green, black sole bar with yellow lettering, aluminium window frames; measured on "RD 250817 stanice Mšeno, vůz KŽC 20-41 322" and "82-40 334" """
     z=p.z; G=(58,86,62); Y=(216,188,58); p.put(z>0,G); p.put(z<1.12,(34,36,35)); k=S.get("stripe"); L=S["L"]
@@ -222,7 +250,7 @@ def zssk(p,S,f,u,m):
     if first: a,b=first; w=np.where(p.y>0,u,S["L"]-u); S["first"]="all"; S["fx"]=(a,b); p.thin(f&(z>3.20)&(z<3.35)&(w>a)&(w<b),YELL)
     
     return dict(roof=t_(T["roof"],.86),edge=3.42,door=R,foot_=(150,156,160),wall=R,apron=(158,160,158),skirt=(44,45,47),ends=W,logo=None,num=None,wf=(204,207,209),frost=(164,170,174),first=None,marks=T["marks"],foot=(150,150,146),keep=True)
-LIVS=dict(nightjet=njet,obbsedocervena=obbic,sedooranzova=leo,dbic=dbic,nightjet2=nightjet2,csdzelena=csd,mavic=mav,intercity=pkp,modrobila=pkp,cervenobilasiva=zssk,najbrt1=najbrt,najbrt2=najbrt,najbrtbd1=najbrt,najbrtbd2=najbrt,najbrtwrbila=najbrt,zelenobila=zelenobila,obb=obb,zluta=regiojet,zlutacervenastrecha=regiojet)
+LIVS=dict(vinovokremova=euroex,euroexpressmesic=euronew,rdcmodra=rdc,alex=alex,nerezova=steel,nightjet=njet,obbsedocervena=obbic,sedooranzova=leo,dbic=dbic,nightjet2=nightjet2,csdzelena=csd,mavic=mav,intercity=pkp,modrobila=pkp,cervenobilasiva=zssk,najbrt1=najbrt,najbrt2=najbrt,najbrtbd1=najbrt,najbrtbd2=najbrt,najbrtwrbila=najbrt,zelenobila=zelenobila,obb=obb,zluta=regiojet,zlutacervenastrecha=regiojet)
 # ---------------------------------------------------------------- the cab of the "sysel" (295, 395): upright face, big windscreen raked a little, rounded hood
 SYN=([.92,2.20,3.19,3.45,3.70,3.90,4.0,4.05],[.50,.53,1.03,1.16,1.36,1.62,1.84,2.10],.34,3.2,.10)
 def sysel(p,S,m,u,f,n1):
@@ -240,7 +268,7 @@ def infirst(S,m):
     for a,b in f: o|=(m>a)&(m<b)
     return o
 def paint(p,S,O):
-    x,z,f=p.x,p.z,p.flank; L=S["L"]; u=np.where(p.y>0,L-x,x); m=(L-x) if S.get("turn")!="rear" else x; lv=rdc if FAM=="leo-express/bvcmz" else LIVS.get(LIV,table); O.clear(); O.update(lv(p,S,f,u,m)); ed=O["edge"]
+    x,z,f=p.x,p.z,p.flank; L=S["L"]; u=np.where(p.y>0,L-x,x); m=(L-x) if S.get("turn")!="rear" else x; lv=LIVS.get(LIV,table); O.clear(); O.update(lv(p,S,f,u,m)); ed=O["edge"]
     O.get("keep") or p.put(~f&(z<ed+.1),O["ends"]); p.put(z>ed,O["roof"]); "roofend" in O and p.put(O["roofend"][0]&(z>ed-.02),O["roofend"][1]); p.seam(np.abs(z-ed)<.016,.62); S.get("cab") and sysel(p,S,m,u,f,LIV=="najbrt1"); wf=O["wf"]; fr=O.get("frost",FROST); fw=.05 if wf==RUB or S["kind"]=="tab" else .075
     if O["first"]: q=f&infirst(S,m)&(z>O["first"])&(z<O["first"]+.15)&(x>W_+.3)&(x<L-W_-.3); p.thin(q,YELL)
     O.get("line") and p.thin(f&(z>3.13)&(z<3.28)&(x>1.55)&(x<L-1.55),YELL)
