@@ -537,3 +537,51 @@ TYPES["van_iv6"]=dict(TYPES["spr6"],ROOF=2.88,SEC=[(1.20,.32),(1.255,.45),(1.275
 TYPES["van_iv0"]=dict(TYPES["van_iv6"],ROOF=2.75,SEC=[(1.20,.32),(1.255,.45),(1.275,.72),(1.275,1.35),(1.235,2.15),(1.15,2.50),(1.06,2.67),(.85,2.73),(.50,2.745)],nose=[(a*(2.75/2.88) if a>2.1 else a,b) for a,b in _VN],GT=2.20,W=(1.40,2.15),EDGE=2.23,style="iv0")
 TYPES["van_iv14"]=dict(TYPES["van_iv6"],nose=[(.28,.10),(.45,.0),(.80,.03),(.98,.11),(1.15,.17),(1.33,.33),(1.43,.55),(1.50,.78),(1.80,1.06),(2.07,1.30),(2.25,1.46),(2.50,1.75),(2.70,2.10),(2.82,2.50),(2.88,3.0)],style="iv14")
 TYPES["van_rm"]=dict(TYPES["van_iv6"],ROOF=2.50,SEC=[(1.20,.32),(1.255,.45),(1.275,.70),(1.275,1.30),(1.22,1.95),(1.12,2.25),(1.02,2.41),(.82,2.475),(.50,2.495)],nose=[(.28,.10),(.42,.02),(.62,.0),(.88,.03),(1.02,.12),(1.16,.30),(1.28,.52),(1.40,.80),(1.50,1.02),(1.80,1.34),(2.02,1.57),(2.18,1.76),(2.33,2.02),(2.44,2.40),(2.50,3.0)],tail=[(.28,.06),(.42,.0),(.62,.0),(.66,.05),(1.35,.07),(2.0,.13),(2.33,.22),(2.44,.32),(2.50,.55)],BZ=1.33,GT=2.04,W=(1.39,1.99),EDGE=2.06,door=("plug",.34,2.05),narrow=.812,wd=.68,style="rm")
+# ---------------------------------------------------------------- Mercedes-Benz city buses (measure/conecto.py, conecto_lf1.py, citaro_c2.py): star() is the emblem, y to the left
+def star(p,q,y,z,zc,r,ring=(196,201,205)):
+    d=np.hypot(y,z-zc); p.put(q&(d<r*1.12),(34,37,41),.3); p.put(q&((np.abs(d-r*.92)<r*.13)|(d<r)&((np.abs(y)<r*.13)&(z>zc)|(np.abs(np.abs(y)-(zc-z)*1.65)<r*.22)&(z<zc))),ring,.15)
+def _screen(p,m,z,y,ay,g,o,G,foot,w,top,d):
+    """black screen over its curved foot with the display, half of the nose red for Prague"""
+    f=(m<.44)|(m<.66)&~p.flank; p.put(f&(z<top+.02),o["nose"]); scr=f&(z>foot)&(z<top)&(ay<w); p.put(scr,BLK,.3); p.glass(scr&(z>foot+.14)&(z<d[1]-.06)&(ay<w-.06)&(p.nx>.15),False,(30,36,42)); dots(p,g,y,z,-d[0],d[0],d[1],d[2],o["led"],seed=3); p.put((m<1.0)&(z>top),o["cap"])
+    low=f&(z<foot); o["half"] and p.put(low&(y>.03)&(y<.92),o["half"]); return f,low
+def con(p,m,z,y,ay,g,o,G):
+    """a broad panel that narrows downwards with the star, three round lamps one over the other at the corners"""
+    f,low=_screen(p,m,z,y,ay,g,o,G,np.interp(ay,[0,.46,.91,1.22,1.30],[1.113,1.113,1.0,1.17,1.21]),9,2.75,(.90,2.44,2.70)); e=np.interp(z,[.607,.984],[.70,.96]); q=low&(z>.607)&(z<.984)&(ay<e); o.get("panel") and p.put(q,o["panel"]); p.seam(low&(ay<e+.02)&(z>.59)&(z<1.0)&~((ay<e-.02)&(z>.627)&(z<.964)),.55); p.seam(low&(ay<e-.10)&(z>.68)&(z<.91)&~((ay<e-.125)&(z>.70)&(z<.89)),.75)
+    b=low&(z<.545); p.put(b,o["chin"]); o["half"] and p.put(b&(y>.03)&(y<.92),o["half"]); p.seam(low&(np.abs(z-.55)<.011),.6); stripe(p,q,y,o) if o.get("panel") is None and not o["half"] else None
+    star(p,low,y,z,.79,.125); P_=(m<.66)&(z<1.0)
+    for a,c,r,k in ((1.105,.912,.050,(226,138,40)),(1.064,.805,.066,(226,230,233)),(1.015,.679,.066,(206,211,215)),(.997,.432,.046,(206,211,215)),(.885,.430,.046,(206,211,215))): p.put(P_&(np.hypot(ay-a,z-c)<r+.016),(44,47,51),.3); p.put(P_&(np.hypot(ay-a,z-c)<r),k,.1)
+    light(p,1,P_,np.hypot(ay-1.04,z-.76),.07); tcorner(p,1,1,m,.78,.84,1.28,.12,near=.5); plate(p,g,ay,z,.44,.255,.06); p.put(g&(np.abs(np.abs(y-.1)-.35-(z-1.13)*.5)<.02)&(z<1.30)&(z>1.10),(12,12,13))
+def con1(p,m,z,y,ay,g,o,G):
+    """slanting silver lamps with three round lights between the panel with the star and the corner, body-coloured pillars"""
+    f,low=_screen(p,m,z,y,ay,g,o,G,np.interp(ay,[0,.83,.95,1.3],[.935,.945,1.10,1.10]),.955,2.68,(.91,2.33,2.60)); p.put((m<.5)&(ay>1.13)&(z>.97)&(z<2.70),BLK,.3); b=(m<.66)&(z<np.interp(ay,[0,.57,1.25],[.50,.545,.593])); p.put(b,o["chin"]); o["half"] and p.put(b&(y>.03)&(y<.92),o["half"]); stripe(p,low&(np.abs(z-.78)<.05)&(ay<.6),y,o); p.seam(low&(np.abs(ay-np.interp(z,[.55,.93],[.57,.80]))<.011),.6)
+    star(p,low,y,z,.655,.11); lm=(m<.60)&poly(ay,z,[(1.15,.66),(.695,.72),(.57,.55),(1.10,.55)]); p.put(lm,(150,156,161),.25)
+    for a in (.73,.86,1.0): p.put(lm&(np.hypot(ay-a,z-.62)<.05),(232,236,238),.1)
+    light(p,1,lm,np.hypot((ay-.88)*.8,z-.62),.07); tcorner(p,1,1,m,.62,.84,1.24,.11,near=.5); p.put((m<.5)&(np.hypot(ay-.705,z-.49)<.045),(206,211,215)); plate(p,g,ay,z,.41,.235,.055)
+def cio(p,m,z,y,ay,g,o,G):
+    """the Citaro before 2006: a dark grille between flat lamps, a bright strip under them"""
+    f,low=_screen(p,m,z,y,ay,g,o,G,np.interp(ay,[0,.92,1.02,1.3],[.952,.965,1.07,1.10]),1.105,2.78,(.72,2.45,2.68)); p.put((m<.5)&(ay>1.175)&(z>.97)&(z<2.78),BLK,.3); p.put(low&(z<.50),o["chin"]); stripe(p,low&(np.abs(z-.86)<.05),y,o); gr=low&(z>.52)&(z<.785)&(ay<np.interp(z,[.52,.785],[.50,.66])); p.put(gr,(30,33,37),.4); p.put(gr&(np.mod(z,.07)<.018),(74,79,85)); star(p,low,y,z,.64,.115)
+    lm=(m<.62)&poly(ay,z,[(1.27,.725),(.90,.72),(.67,.55),(1.25,.54)]); p.put(lm,(150,157,163),.15); p.put(lm&(np.hypot(ay-.95,z-.63)<.055),(232,236,238),.1); light(p,1,lm,np.hypot((ay-.98)*.8,z-.63),.07); tcorner(p,1,1,m,.63,.84,1.26,.11,near=.5); p.put((m<.5)&(np.abs(ay-.95)<.10)&(np.abs(z-.42)<.035),(206,211,215)); plate(p,g,ay,z,.42,.275,.055)
+def c2(p,m,z,y,ay,g,o,G):
+    """the Citaro C2: a screen with two dips, a thin bright crescent over the star, drop-shaped lamps"""
+    f,low=_screen(p,m,z,y,ay,g,o,G,np.interp(ay,[0,.63,.80,1.11,1.3],[1.03,1.03,.97,1.05,1.08]),1.12,2.86,(.98,2.41,2.70)); p.put((m<.5)&(ay>1.185)&(z>1.04)&(z<2.78),BLK,.3); p.put(low&(z<.40),o["chin"]); o["half"] and p.put(low&(z<.40)&(y>.03)&(y<.92),o["half"]); stripe(p,low&(np.abs(z-.90)<.05)&(ay<.9),y,o); r=(ay/.64)**2
+    p.put(low&(ay<.64)&(z>.757)&(z<.80-.035*r),(176,182,187),.2); p.seam(low&(ay<.74)&(np.abs(z-.535-.13*(ay/.70)**2)<.011),.6); p.seam(low&(ay>.60)&(ay<1.05)&(np.abs(z-.80-(ay-.62)*.17)<.011),.7); star(p,low,y,z,.655,.095)
+    lm=(m<.66)&poly(ay,z,[(1.26,.70),(1.20,.775),(1.0,.78),(.85,.735),(.735,.60),(.73,.527),(.95,.535),(1.12,.60)]); p.put(lm,(146,153,159),.15); [p.put(lm&(np.hypot(ay-a,z-.655)<r_),(232,236,238),.1) for a,r_ in ((1.03,.078),(.89,.042))]; light(p,1,lm,np.hypot((ay-1.0)*.8,z-.655),.075); tcorner(p,1,1,m,.67,.84,1.28,.11,near=.52); p.put((m<.5)&(np.hypot((ay-.86)*.7,z-.467)<.045),(40,43,47)); plate(p,g,ay,z,.435,.26,.055); p.put(g&(np.abs(np.abs(y-.1)-.35-(z-1.05)*.5)<.02)&(z<1.22)&(z>1.02),(12,12,13))
+def mb_back(w,lo,top,lamps,pl,cut):
+    """a tail of Mercedes: w = half widths of the dark window (z, y), lo = its foot, lamps = a painter, pl = the plate's height, cut = the joint over the bumper"""
+    def f(p,x,z,u,ay,g,o,G):
+        q=x<.24; p.put(q,o["rpanel"]); up=o["rframe"] if sum(o["rframe"])>150 else o["rpanel"]; p.put(q&(z>lo),up); p.put((x<.45)&(z>top),o["rtop"] if sum(o["rtop"])>150 else o["roof"]); b=(x<.35)&(z>lo-(.06*(np.abs(ay-.69)<.12) if G.kind=="c2" else 0))&(z<top)&(ay<np.interp(z,*w)); p.put(b,BLK,.35); p.glass(b&(z>lo+.16)&(z<2.38)&(ay<np.interp(z,*w)-.07),True); dots(p,g,u,z,-.24,.24,2.48,2.70,o["led"],seed=8); star(p,b,u,z,lo+.11,.055)
+        o["half"] and p.put(q&(u<.0)&(u>-.90)&(z<lo),o["half"]); p.seam(q&(np.abs(ay-1.085)<.010)&(z>cut)&(z<lo),.7); c=cut+.10*np.clip((ay-.5)/.55,0,1)*(G.kind!="con"); p.put(q&(z<c),o["rbump"]); p.seam(q&(np.abs(z-c)<.011),.55); G.kind=="c2" and p.put(q&(z<.42),(44,47,51),.6); lamps(p,x,z,ay); plate(p,g,ay,z,pl,.27,.055)
+    return f
+def _round3(p,x,z,ay):
+    q=x<.34
+    for c,k in ((1.23,(196,36,38)),(1.065,(214,132,44)),(.90,(206,208,210))): p.put(q&(np.hypot(ay-1.165,z-c)<.082),(70,20,24)); p.put(q&(np.hypot(ay-1.165,z-c)<.064),k,.15)
+    p.put(q&(np.hypot(ay-1.01,z-.578)<.045),(176,32,36)); light(p,-1,q&(ay>1.0),np.hypot(ay-1.165,z-1.23),.07,red=(228,44,38)); tcorner(p,-1,-1,x,1.20,.95,1.28,.13,near=.45)
+def _block(z0,z1,ws):
+    def f(p,x,z,ay):
+        q=(x<.32)&(z>z0)&(z<z1)&(ay>1.085); p.put(q,(172,30,36),.2); [p.put(q&(np.abs(z-c)<h)&(ay>1.11)&(ay<1.25),k,.2) for c,h,k in ws]; light(p,-1,q,np.hypot((ay-1.17)*.8,z-z1+.14),.07,red=(228,44,38)); tcorner(p,-1,-1,x,(z0+z1)/2,.95,1.28,.15,near=.45)
+    return f
+_MB=dict(TYPES["uw"],ROOF=2.85,SEC=[(1.20,.28),(1.255,.42),(1.275,.72),(1.275,2.40),(1.26,2.68),(1.21,2.78),(1.08,2.83),(.85,2.845)],nose=[(.28,.05),(.42,.0),(.62,.0),(.98,.03),(1.12,.06),(1.7,.13),(2.3,.20),(2.70,.25),(2.79,.36),(2.85,.70)],bow=(.34,3.2,.09),tail=[(.28,.05),(.43,.0),(.80,.0),(1.30,.01),(1.75,.03),(2.4,.07),(2.70,.11),(2.79,.19),(2.84,.36),(2.85,.60)],round=(.18,4.,.04),BZ=1.27,GT=2.74,W=(1.33,2.36),EDGE=2.75,drv=None,door=("plug",.28,2.33),rub=None,crease=None,hatch=(),hop=0,mir=man_ears)
+TYPES["con"]=dict(_MB,ROOF=2.86,GT=2.76,EDGE=2.77,face=con,back=mb_back(([1.775,1.815,2.745],[.90,.975,1.128]),1.775,2.80,_round3,.61,.70),mir=lambda c:sc_ears(c,(2.02,2.52),(1.74,2.22)))
+TYPES["con1"]=dict(_MB,BZ=1.24,GT=2.70,EDGE=2.71,W=(1.30,2.32),face=con1,back=mb_back(([1.606,1.78,2.35,2.80],[.72,.935,1.05,1.05]),1.606,2.78,_round3,.66,.74),mir=lambda c:sc_ears(c,(2.02,2.52),(1.80,2.28)),bow=(.36,3.0,.12))
+TYPES["cio"]=dict(_MB,BZ=1.25,GT=2.70,EDGE=2.71,W=(1.31,2.32),nose=[(.28,.05),(.50,.0),(.95,.01),(1.24,.06),(1.83,.14),(2.31,.20),(2.66,.19),(2.78,.27),(2.85,.55)],face=cio,back=mb_back(([1.606,1.78,2.35,2.80],[.72,.935,1.05,1.05]),1.606,2.78,_block(.875,1.45,((1.28,.035,(206,208,210)),(1.17,.035,(214,132,44)),(1.07,.035,(206,208,210)))),.66,.74))
+TYPES["c2"]=dict(_MB,ROOF=2.89,SEC=[(1.20,.285),(1.255,.42),(1.275,.72),(1.275,2.40),(1.26,2.70),(1.21,2.81),(1.08,2.87),(.85,2.885)],nose=[(.285,.08),(.44,.03),(.91,.0),(1.14,.05),(1.5,.10),(2.08,.17),(2.5,.22),(2.78,.23),(2.86,.33),(2.89,.60)],BZ=1.145,GT=2.73,W=(1.34,2.38),EDGE=2.74,door=("plug",.29,2.33),face=c2,back=mb_back(([1.80,1.83,2.60,2.9],[.93,.957,1.09,1.09]),1.80,2.86,_block(.855,1.56,((1.38,.04,(206,208,210)),(1.25,.04,(214,132,44)),(1.07,.05,(206,208,210)))),.675,.755))

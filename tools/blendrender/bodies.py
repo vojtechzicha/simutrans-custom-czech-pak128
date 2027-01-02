@@ -298,4 +298,24 @@ def sprinter(fam,L,n,gas):
     else: D=((1.87,3.22),); R=_P(3.28,4.40,5.60,e)
     lo=1.385 if van else 1.25
     return dict(B=B_,J=(),AX=(fo,a),DR=D,R=R,L=L_,SR=(),SL=(),leaf=2,band=(2.45,.36),parts=() if "tourer" in f else ((3.1,4.3,.50,.10,"ac"),),bz=([0,20],[lo,lo]),bzR=([0,20],[lo,lo]),type="spr9" if new else "spr6",extra=dict(city=not van,van=True,disp=0 if "tourer" in f else .46 if van else .60,reds=[(3.24,4.55)],sdisp=(R[0][0],R[0][0]+1.1) if not van else False))
-MEASURED={"spr":sprinter,"icn":icn,"icn25":icn,"novo":novo,"man3":man18,"mil":man_ile,"man2":man21,"sc":citywide,"ros":rosero,"dek":dekstra,"se4":setra,"se5":setra}
+# ---------------------------------------------------------------- Mercedes-Benz: Conecto LF II off the maker's facts sheet (measure/conecto.py), Conecto LF and Citaro O 530 off the sheet of the Citaro (151.75 px a metre; measure/conecto_lf1.py), Citaro C2 off the sheets of 2019 (measure/citaro_c2.py)
+def conecto(fam,L,n,gas):
+    if fam.split("/")[1]=="conecto_lf" and not fam.startswith("idsjmk/"):
+        R=_P(1.95,3.68,5.61)+_P(7.07,7.93,9.66)+_P(11.11,11.93); L_=_P(.50,1.90,3.68,5.63,7.35,9.10,10.30)
+        return dict(B=12.134,J=(),AX=(2.818,8.718),DR=((.48,1.90),(5.65,7.03),(9.69,11.07)),R=R,L=L_,SR=(R[0],R[3]),SL=L_[1:3],slide=(2.10,2.36),leaf=2,band=(-1,.17),parts=((2.2,5.25,.85,.20,"ac"),(10.9,11.4,.30,.09,"fair")),VL=((10.35,11.60,1.62,2.55),),bz=([0,.45,1.5,10.9,11.95,20],[1.20,1.22,1.27,1.27,1.42,1.42]),type="con")
+    R=_P(1.83,3.575,5.47)+_P(6.94,7.66,9.37); L_=_P(.30,1.66,3.51,5.45,7.45,9.10,10.35); k="con1" if "conecto" in fam else "cio"
+    return dict(B=11.95,J=(),AX=(2.705,8.55),DR=((.43,1.81),(5.51,6.90),(9.41,10.81)),R=R,L=L_,SR=R[3:4],SL=L_[1:4],slide=(2.08,2.32),leaf=2,band=(-1,.28),parts=((11.0,11.5,.30,.12,"fair"),),GR=(10.97,11.58,.42,1.70),VL=((10.45,11.35,1.33,2.55),),bz=([0,.50,.82,20],[.96,.97,1.24,1.24]),bzR=([0,20],[1.25,1.25]),type=k)
+def _wave(ax,w,lo,hi,end,B):
+    """the belt of the Citaro C2: it rises over every wheel, drops towards the front door and climbs to the tail"""
+    M,Z=[0,.95*ax[0]-.72],[1.02,1.02]; M[1]=ax[0]-.80
+    for i,a in enumerate(ax): M+=[a-.52,a+.05,a+.38,a+.64,a+.78]; Z+=[1.20 if i==0 else lo+.02,hi,hi-.02,(lo+hi)/2+.01,lo]
+    for i in range(2,len(ax)+1): pass
+    M+=[B-w,B-.32,B+1]; Z+=[lo,end,end]; return M,Z
+def citaro_c2(fam,L,n,gas):
+    if "_k" in fam:
+        B_,ax=10.633,(2.805,7.203); D=((.525,1.90),(4.90,6.27),(8.115,9.475)); R=_P(1.93,3.66,4.87)+_P(6.34,8.06)+_P(9.58,10.27); L_=_P(.45,1.60,3.66,5.20,6.95,8.70,10.20); top=((1.94,4.70,.85,.20,"ac"),(8.73,10.45,1.05,.13,"fair")); gr=None
+    else:
+        B_,ax=12.17,(2.805,8.84); D=((.50,1.44),(5.63,7.03)); R=_P(1.48,3.66,5.60)+_P(7.07,8.09,9.65,10.66,11.84); L_=_P(.45,1.60,3.66,5.60,7.10,8.60,10.20,11.75); top=((2.1,5.2,.85,.20,"ac"),(5.85,12.0,1.12,.31,"fair")); gr=(10.78,11.66,.38,1.22)
+    return dict(B=B_,J=(),AX=ax,DR=D,R=R,L=L_,SR=R[3:4] if "_k" in fam else R[4:5],SL=(L_[1],L_[3]),slide=(1.95,2.28),leaf=2,band=(-1,.30),parts=top,GR=gr,bz=_wave(ax,2.0 if "_k" not in fam else 1.1,1.145,1.27,1.365,B_),type="c2")
+CITY["c218"]=dict(B=18.125,J=(10.53,),gap=.82,AX=(2.805,8.695,14.685),DR=((.48,1.42),(6.38,7.80),(12.37,13.81)),R=_P(1.46,3.63,5.18,6.35)+_P(7.83,9.66)+_P(11.38,12.34)+_P(13.84,15.57,17.09,17.85),L=_P(.45,1.60,3.63,5.18,6.80,8.20,9.66)+_P(11.38,13.0,14.6,16.2,17.80),SR=(_P(13.84,15.57)),SL=_P(1.60,3.63)+_P(13.0,14.6),slide=(1.95,2.28),leaf=2,band=(-1,.30),parts=((6.6,9.41,.85,.22,"ac"),(12.65,15.46,.85,.22,"ac"),(16.3,17.95,1.05,.16,"fair")),bz=_wave((2.805,8.695,14.685),2.45,1.15,1.28,1.36,18.125))
+MEASURED={"cio":conecto,"c2":citaro_c2,"spr":sprinter,"icn":icn,"icn25":icn,"novo":novo,"man3":man18,"mil":man_ile,"man2":man21,"sc":citywide,"ros":rosero,"dek":dekstra,"se4":setra,"se5":setra}
