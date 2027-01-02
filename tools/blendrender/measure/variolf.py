@@ -12,9 +12,9 @@ C.mid(1,lo=((195,648),(0.,1.1)),nu=((198,697),(0.,.95))); C.O.append((2,*C.xy(2,
 C.rail(1,1,(0,1516,.9774),(0,384),(300,340),(600,293),(860,262)); C.rail(2,1,(1382,1872,1.3023),(1250,357),(1500,407),(1700,440),(1900,470)); C.rail(2,-1,(1382,1872,1.3023),(1050,404),(1290,447),(1500,482),(1750,537),(1900,564))
 # the ends narrow like those of every T3: half width 1.24 m between M0 metres from the front and the rear, the inner edges of the end doors, then TP metres less for every metre
 import os
-M0=(2.25,2.85); TP=float(os.environ.get("TP",".12")); SLANT=("a","d1a","d1b","d3a","d3b","end")
+M0=(2.25,2.85); TP=float(os.environ.get("TP",".17")); SLANT=("a","d1a","d1b","d3a","d3b","end")
 def width(m): return 1.24-TP*max(0.,M0[0]-m,M0[1]-15.1+m)
-D=C.out([("lo.m",.0),("d3b",13.65)]); GS=dict(a=1.35,d1a=1.45,d1b=2.8,d3a=12.3,d3b=13.65,end=14.8)
+D=C.out([("lo.m",.0),("d3b",13.65),("rf.z",3.05)]); GS=dict(a=1.35,d1a=1.45,d1b=2.8,d3a=12.3,d3b=13.65,end=14.8)
 def slanted(G): return [(*o[:4],(1 if o[4]>0 else -1)*width(G[o[3]]),o[5]) if isinstance(o[3],str) and o[3] in SLANT and o[4] in(-1,1) else o for o in C.O]
 def settle(n=5,G=None):
     G=dict(GS,**(G or {})); R=None
@@ -23,3 +23,4 @@ def settle(n=5,G=None):
 globals().update(D); SHIFT=.50
 if __name__=="__main__":
     R,G=settle(); C.G.update(R[2]); C.O[:]=slanted(G); print("M0",M0,"TP",TP,{k:round(float(v),2) for k,v in G.items()}); report(C.O,R[0],R[2],R[3],R[4]); print({k:v.round(2).tolist() for k,v in R[1].items()})
+    for n,(p,side,*Q) in dict(bump=(2,-.95,(1335,675),(1335,703)),wave=(1,1,(700,777),(1060,640),(1130,700),(1085,787),(970,733),(630,870),(740,890),(1440,745),(1268,605),(1600,600),(1590,770),(1670,655),(1840,610),(1720,695)),roofw=(1,1,(1000,140),(1170,235)),pan=(1,0,(640,75),(870,60)),box=(1,.6,(1050,115),(1200,110),(1310,120),(1380,150),(1390,140),(1495,145)),ac=(1,0,(255,60),(490,60),(370,35)),navy=(2,-1,(1170,690),(1000,670),(965,715),(885,705)),window=(1,1,(620,500),(860,500),(885,500),(1060,500),(1070,500),(1220,500),(1235,560),(1360,560),(1370,560),(1500,560),(1518,560),(1620,500),(1630,500),(1735,500)),hood2=(2,-1,(1190,235),(1100,240))).items(): print(n,[onplane(R[1][p],R[0][p],(C.PH[p][0]/2,C.PH[p][1]/2),*C.xy(p,q),HW=C.HW,side=side) for q in Q])

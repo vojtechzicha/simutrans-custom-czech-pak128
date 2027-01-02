@@ -2,7 +2,7 @@
 import importlib,json,os,subprocess,sys,tempfile,numpy as np,fcntl
 from PIL import Image,ImageFilter
 H=os.path.dirname(os.path.abspath(__file__)); B=os.path.dirname(H); sys.path[:0]=[H,B]; from solve import solve; from families import FAMILIES
-fam,mod,out,*A=sys.argv[1:]; M=importlib.import_module(mod); F,c,d=solve(M.O,M.GUESS,M.PH,tie=M.TIE,HW=M.HW)[:3]; k,l=fam.rsplit("/",1); E=np.cumsum([0,*FAMILIES[k]["metres"]]); SH=getattr(M,"SHIFT",0.); S=[(int(a.split(":")[0]),[int(x) for x in a.split(":")[1].split(",")] if ":" in a else [0]) for a in A] or [(p,[0]) for p in sorted(M.PH)]
+fam,mod,out,*A=sys.argv[1:]; M=importlib.import_module(mod); F,c,d=(M.settle()[0] if hasattr(M,"settle") else solve(M.O,M.GUESS,M.PH,tie=M.TIE,HW=M.HW))[:3]; k,l=fam.rsplit("/",1); E=np.cumsum([0,*FAMILIES[k]["metres"]]); SH=getattr(M,"SHIFT",0.); S=[(int(a.split(":")[0]),[int(x) for x in a.split(":")[1].split(",")] if ":" in a else [0]) for a in A] or [(p,[0]) for p in sorted(M.PH)]
 with tempfile.TemporaryDirectory() as t:
     json.dump({f"p{p}_{r}":[r,float(E[r+1]),[float(v)+(SH if i==0 else 0) for i,v in enumerate(c[p])],float(F[p]),*M.PH[p][:2]] for p,R in S for r in R},open(t+"/c.json","w"))
     D=os.path.join(tempfile.gettempdir(),"sheet-slots"); os.makedirs(D,exist_ok=True); lock=open(D+"/0","w"); fcntl.flock(lock,fcntl.LOCK_EX)      # one job at a time on the graphics card

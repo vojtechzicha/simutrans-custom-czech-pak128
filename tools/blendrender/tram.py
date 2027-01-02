@@ -3,7 +3,7 @@ the sections of the sheet, each drawn at its true place. The doors are on the ri
 
 A spec is a dict: cuts = (0, joints .., length); sec = the cross section; front(z), rear(z) -> (m of the tip, depth of the rounding, exponent, bow), the
 rear measured from the rear end (None = like the front); paint(p, m, k) colours the points of section k; bogies = [(m, wheelbase, wheel)];
-roof(at) builds what stands on the roof of the section it is called for; cut(m, y, z) = where there is no skin; bellow = (half width, bottom, top)."""
+roof(at) builds what stands on the roof of the section it is called for; cut(m, y, z) = where there is no skin; bellow = (half width, bottom, top); taper(m) = the width there as a part of the full one, for bodies that narrow towards their ends."""
 from loco import *
 TWIRE=5.40                                                                 # where the head of a raised pantograph touches the tram wire of pak128.cs (checked in the game)
 AMB=(250,178,54); DK=(24,26,30); RUBB=(30,32,35)
@@ -41,7 +41,7 @@ def section(T,k):
     c=T["cuts"]; n=len(c)-1; a,b=c[k],c[k+1]; at=lambda m:b-m; g=T.get("gap",.20); F=T["front"]; R_=T.get("rear") or F; L=c[-1]
     def make():
         fr=(lambda z:(at(0)-F(z)[0],*F(z)[1:])) if k==0 else (lambda z:(at(a)-g,.05,6,0)); re=(lambda z:R_(z)) if k==n-1 else (lambda z:(g,.05,6,0)); cu=T.get("cut")
-        hull(T["sec"],fr,re,lambda p:T["paint"](p,b-p.x,k),cu and (lambda x,y,z:cu(b-x,y,z)),dx=.03,m=90)
+        hull(T["sec"],fr,re,lambda p:T["paint"](p,b-p.x,k),cu and (lambda x,y,z:cu(b-x,y,z)),dx=.03,m=90,taper=T.get("taper") and (lambda x:T["taper"](b-x)))
         hw,z0,z1=T.get("bellow",(1.06,.42,3.0)); col=T.get("bellowcol",(38,40,43))
         for on,e,x in ((k>0,1,at(a)),(k<n-1,-1,0)):
             if on: [box(min(x-e*.055*j,x-e*.055*(j+1)),max(x-e*.055*j,x-e*.055*(j+1)),-hw-.03*(j%2),hw+.03*(j%2),z0,z1+.03*(j%2),(34,36,39) if j==0 else col if j%2 else tuple(int(v*1.25) for v in col),.95) for j in range(5)]
