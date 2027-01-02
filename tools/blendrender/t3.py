@@ -10,12 +10,12 @@ SEC=polysec([(1.20,.33),(1.235,.70),(1.25,1.0),(1.25,1.65),(1.205,2.50),(1.16,2.
 NZ=[.33,.60,.74,.84,1.60,1.72,2.50,2.64,2.84,2.98,3.05]; NM=[.55,.14,.02,.06,.08,.12,.47,.52,.66,1.0,1.7]
 ANG=FAM in("dpmb/t3r","dpmb/k3r_n")                                                     # the angular face of the Brno T3R
 if ANG: NZ=[.33,.60,.74,.90,1.55,1.66,2.50,2.62,2.82,2.98,3.05]; NM=[.40,.10,.02,.04,.08,.12,.40,.44,.56,.92,1.6]
-M0,M1,TP=2.2,2.8,.17                                                          # the body narrows from the inner edge of the end doors to its ends, 17 cm a metre: seen from above on 1008 + 991, measured on the Vario (measure/variolf.py)
+M0,M1,TP=2.2,2.5,.17                                                          # the body narrows from the inner edge of the end doors to its ends, 17 cm a metre: seen from above on 1008 + 991, measured in measure/tatra3.py
 def taper(m): mm=m-G0; return 1-TP*np.maximum(0,np.maximum(M0-mm,M1-B+mm))/1.25
-def nose(z): return (G0+float(pchip(NZ,NM,np.array([min(max(z,.33),3.05)]))[0]),*((.74,2.3,.06) if not ANG else (.46,3.0,.12)))
+def nose(z): return (G0+float(pchip(NZ,NM,np.array([min(max(z,.33),3.05)]))[0]),*((.56,3.0,.04) if not ANG else (.46,3.0,.12)))
 def dip(mm,hi,lo,k=.55): return hi if DIP is None else np.interp(mm,[DIP[0]-.15,DIP[0]-.15+k,DIP[1]+.15-k,DIP[1]+.15],[hi,lo,lo,hi])       # a line that goes down with the floor
-W0,W1=1.72,2.53; BELT=1.63; LOW=.76                                         # windows, the belt under them, the line over the skirt
-DOORS=[(.80,2.14),(6.75,8.11),(11.50,12.86)]; RW=[(2.25,3.58),(3.71,5.06),(5.19,6.56),(8.30,9.66),(9.80,11.16)]       # from above: the posts of this side stand 1.49 m apart like those of the other
+W0,W1=1.73,2.54; BELT=1.65; LOW=.735                                         # windows, the belt under them, the line over the skirt
+DOORS=[(.76,2.14),(6.80,8.17),(11.50,12.86)]; RW=[(2.25,3.59),(3.73,5.05),(5.20,6.64),(8.34,9.75),(9.91,11.32)]
 LW=[(1.24,2.62),(2.78,4.12),(4.25,5.58),(5.73,7.05),(7.21,8.52),(8.69,10.0),(10.17,11.46),(11.66,12.74)]; LR=LL=[]; DIP=None; BOG=(3.8,10.2)
 if PLF:                                                                    # the low floor in the middle: 1.1 m longer, windows and door reaching down (a7 "Liberec tram 2022 7", a6 "Liberec tram 2022 3")
     DOORS=[(.78,2.14),(6.86,8.24),(12.32,13.70)]; RW=[(2.30,3.62),(3.74,5.06),(9.98,11.0),(11.12,12.16)]; LR=[(5.30,6.66),(8.42,9.76)]; LW=[(1.24,2.62),(2.78,4.10),(4.24,5.24),(9.86,11.1),(11.26,12.5),(12.66,13.84)]; LL=[(5.42,6.80),(6.92,8.18),(8.30,9.68)]; DIP=(5.0,10.1); BOG=(3.8,11.3)
@@ -44,16 +44,17 @@ def ends(p,mm,o):
     """the wrapped windscreen, the display over it, lamps and bumper; the rear is the same face with one pane and red lamps"""
     z,ay=p.z,p.ay; bp=o.get("bumper")
     for e in (1,-1):
-        d=mm if e>0 else B-mm; s=(d<1.10)&(p.nx*e>.02)|(d<.95); yy=p.y*e; n=np.interp(z,NZ,NM); v=d; w=rr(v,z,-9,.98,1.68,2.51,.20)&(d<1.2); p.put(w,RUBB); i=rr(v,z,-9,.92,1.74,2.45,.16)&(d<1.2)&~((d>.48)&(d<.54)&(ay>.66)); p.glass(i,False,(62,72,80)); p.put(i&(z>2.24)&(ay<1.0),(138,148,152),.3); p.put(i&(z<1.86)&(ay<.85),(40,46,52),.3)
+        d=mm if e>0 else B-mm; s=(d<1.10)&(p.nx*e>.02)|(d<.95); yy=p.y*e; n=np.interp(z,NZ,NM); v=d; w=rr(v,z,-9,.98,1.68,2.51,.20)&(d<1.2); p.put(w,RUBB); i=rr(v,z,-9,.92,1.74,2.45,.16)&(d<1.2)&~((d>.48)&(d<.54)&(ay>.90)); p.glass(i,False,(62,72,80)); p.put(i&(z>2.24)&(ay<1.0),(138,148,152),.3); p.put(i&(z<1.86)&(ay<.85),(40,46,52),.3)
+        p.put(w&(d<.75)&(np.abs(ay-.695)<.024)&(z>1.70)&(z<2.54),RUBB)                     # the two posts of the windscreen
         if e>0: [p.put(i&(np.abs(yy-k*.22-(z-1.75)*k*.42)<.020)&(z<2.20),(12,12,14)) for k in (-1,1)]
-        g=(p.nx*e>.5); dz=(2.60,2.80)
+        g=(p.nx*e>.5); dz=(2.64,2.84)
         if o["led"] and not FAM.endswith("dvc"): q=g&(d<1.2)&(ay<(.62 if e>0 else .30))&(z>dz[0])&(z<dz[1]); p.put(q,(20,21,23),.25); led(p,q,yy,z,(-.60 if e>0 else -.28),(.60 if e>0 else .28),dz[0]-.03,dz[1]+.03,bg=(20,21,23),col=o.get("ledcol",(214,206,92)))
-        if bp is not None: p.put((d<1.15)&(z>.72)&(z<.86),bp,.4)
+        if bp is not None: p.put((d<1.15)&(z>.74)&(z<.87),bp,.4)
         p.put((p.nx*e>.15)&(d<1.3)&(ay<.84)&(z<.70),(30,31,33),.8)
-        zl=1.06; lk=(p.nx*e>.3)&(z<1.4)&(d<.8)
-        p.put(lk&(np.hypot(ay-.64,z-zl)<.135),(150,154,156),.3)
-        if e>0: light(p,1,lk,np.hypot(ay-.64,z-zl),.10); p.put(lk&(np.hypot((ay-.98)*1.3,z-zl)<.075),(222,120,40),.2); tcorner(p,1,1,d+G0,zl)
-        else: p.put(lk&(np.hypot(ay-.64,z-zl)<.135),(70,24,26)); light(p,-1,lk,np.hypot(ay-.64,z-zl),.11); tcorner(p,-1,-1,d+G0,zl)
+        zl=1.10; lk=(p.nx*e>.3)&(z<1.4)&(d<.8)
+        p.put(lk&(np.hypot(ay-.545,z-zl)<.135),(150,154,156),.3)
+        if e>0: light(p,1,lk,np.hypot(ay-.545,z-zl),.10); p.put(lk&(np.hypot((ay-.90)*1.3,z-zl)<.075),(222,120,40),.2); tcorner(p,1,1,d+G0,zl)
+        else: p.put(lk&(np.hypot(ay-.545,z-zl)<.135),(70,24,26)); light(p,-1,lk,np.hypot(ay-.545,z-zl),.11); tcorner(p,-1,-1,d+G0,zl)
         fn=o.get("face"); fn and fn(p,g&(d<1.0),yy,z,e)
 def ends_ang(p,mm,o):
     """the angular masks of Brno's T3R and K3R-N: a raked windscreen in a red frame, rectangular lamps, a dark cab window behind"""
@@ -116,5 +117,5 @@ def below(k,at,on):
 def spec():
     op,n=FAM.split("/"); lv=LIV_[LIV]; W_=(206,210,212); single=n in("t3","t3r","t3r_ev","t3r_slf","k3r_n") or (op,n) in(("dpmb","t3r_pv"),("pmdp","t3r_plf"))
     ac={("dpo","t3"):W_,("dpmo","tatra_t3rp"):(120,126,132),("dpp","t3r_p"):W_,("dpmb","t3r_pv"):W_,("dpmb","t3r_ev"):W_,("dpmb","t3r"):W_,("dpmb","k3r_n"):W_,("dplj","t3r_plf"):W_,("dplj","t3r_slf"):W_,("dplj","t3r_pv"):W_,("pmdp","t3r_plf"):W_}.get((op,n))
-    return dict(cuts=(0,*(G0+j for j in J),LT),sec=SEC,front=nose,paint=body(lv),bogies=[(G0+b,1.9,.70) for b in BOG],roof=roof(single,ac,n=="t3m2_dvc",(44,74,140) if n=="t3m2_dvc" else None),below=below,cut=lambda m,y,z: arch(m-G0,z)|(z<.72)&(np.abs(y)<.84)&((m-G0<1.2)|(m-G0>B-1.2)))
+    return dict(cuts=(0,*(G0+j for j in J),LT),sec=SEC,front=nose,taper=taper,floor=(.34,.50,.84),paint=body(lv),bogies=[(G0+b,1.9,.70) for b in BOG],roof=roof(single,ac,n=="t3m2_dvc",(44,74,140) if n=="t3m2_dvc" else None),below=below,cut=lambda m,y,z: arch(m-G0,z)|(z<.72)&(np.abs(y)<.84)&((m-G0<1.2)|(m-G0>B-1.2)))
 if __name__=="__main__": go(rows(spec()))
