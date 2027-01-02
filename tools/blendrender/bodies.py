@@ -286,7 +286,10 @@ def novo(fam,L,n,gas):
 # ---------------------------------------------------------------- Mercedes-Benz Sprinter (measure/sprinter.py, sprinter907.py): 1.004 / 1.026 + 4.325 + 2.016 m, the Tourer 6.967 m. Doors: the folding one of 1153 behind the front wheel, the Mercus with its double door in the rear overhang, CDS's van with one at either end. The 7.7 m of the KHMC conversions stand in the register, their rear overhang takes the rest
 def sprinter(fam,L,n,gas):
     f=fam.split("/")[1]
-    if not f.startswith(("sprinter","mercus")): return None
+    if f.startswith("feniksbus"): return {**dekstra("iredo/dekstra_le_37",8.48,2,False),"B":8.0,"AX":(.995,5.745),"DR":((1.70,2.55),(6.55,7.35)),"R":_P(2.61,4.56,6.49),"L":_P(2.25,3.98,5.62,7.5),"band":(-1,.44),"type":"dek"}      # the Daily cab and a bus body of 8.0 m; no photograph seen, windows and tail as the Dekstra
+    if not f.startswith(("sprinter","mercus")):                              # measure/daily_van.py: .996 + 3.950 + 2.066 m; the long one 7.540 m; the Master III L3 off "Renault Master III, Atemco" (L2, square to the camera): .842 + 4.332 + 1.024
+        st={"daily_70c21_erduman":"iv14","iveco_daily_50c13":"iv0","iveco_daily_50c15":"iv6","renault_master":"rm"}[f]; fo,w,B_=dict(iv14=(1.048,4.10,7.54),iv0=(.996,3.95,7.012),iv6=(.996,3.95,7.012),rm=(.842,4.332,6.198))[st]; e=B_-.36; lo=1.33 if st=="rm" else 1.345; D=((2.28,3.70),) if st=="rm" else ((2.27,3.12),) if st=="iv0" else ((2.27,3.55),) if st=="iv14" else ((2.27,3.38),)
+        return dict(B=B_,J=(),AX=(fo,fo+w),DR=D,R=_P(D[0][1]+.06,(D[0][1]+e)/2,e),L=_P(2.36,3.75,5.10,e),SR=(),SL=(),leaf=2,band=(2.27,.33),parts=((3.2,4.6,.50,.12,"ac"),) if st=="iv14" else (),bz=([0,20],[lo,lo]),bzR=([0,20],[lo,lo]),type="van_"+st,extra=dict(slide_door=st in("iv6","rm"),disp=.5 if st=="iv14" else 0,sdisp=(3.65,4.75) if st=="iv14" else False,style=st))
     new=f not in("sprinter_519","sprinter_519_khmc_city","sprinter_city_35"); fo=1.026 if new else 1.004; a=fo+4.325; B_=7.7 if "khmc" in f else 6.967 if "tourer" in f else 7.367 if new else 7.345; e=B_-.40; lit=f!="sprinter_tourer"
     L_=_P(2.55,4.0,5.45,e); van=f in("sprinter_519","sprinter_tourer")
     if f=="sprinter_519": D=((1.87,2.72),(6.0,6.85)); R=_P(2.78,4.40,5.95)
