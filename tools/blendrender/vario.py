@@ -82,8 +82,8 @@ def most(p,mm,b):                                                          # aft
     return dict(door=RD,mask=(28,30,33),led=(240,190,40),hood=(74,77,81),long=True)
 def unifik(p,mm,b):                                                        # Brno's "unifik"
     DG,RD,WT=(66,74,76),(192,30,34),(214,216,217); z=p.z; ne=ends(mm); p.put(z>0,RD); p.put(z>2.56,(178,184,187)); p.put((z>b)&(z<2.58),DG); p.put((z>b-.10)&(z<=b),WT); p.put(z<foot(mm,.60,.42),WT); p.put((ne<.85)&(z>.95)&(z<BT),WT); p.put((ne<1.1)&(z<.56),WT); return dict(band=DG,leaf="fold",door=(72,79,82),mask=(206,209,210),led=AMB)
-def pmdp(p,mm,b):                                                          # Plzeň, after 368
-    YE,GY,WT=(232,178,18),(88,96,103),(222,224,222); z=p.z; ne=ends(mm); p.put(z>0,YE); p.put((z>2.70)&(mm>2.6+1.2*(z-2.7)),(206,209,206)); p.put((z>b-.13)&(z<=b)&(ne>.70),GY); p.put((z>W1-.01)&(z<2.56)&(ne>.70),GY)
+def pmdp(p,mm,b):                                                          # Plzeň, after 368; its roof is yellow, the sky only shines on it there
+    YE,GY,WT=(232,178,18),(88,96,103),(222,224,222); z=p.z; ne=ends(mm); p.put(z>0,YE); p.put((z>b-.13)&(z<=b)&(ne>.70),GY); p.put((z>W1-.01)&(z<2.56)&(ne>.70),GY)
     l=foot(mm,.70,.10); p.put((z>l)&(z<l+np.where(l<.3,.24,.17)),WT); f=ne<.80; p.put(f&(z>.10)&(z<1.1),YE); p.put(f&(z>.70)&(z<.87),WT); return dict(door=(98,106,112),mask=(28,30,33),led=(170,210,70),hood=(120,126,131),long=True)
 RIB=([.75,1.19,1.67,2.30,3.03,3.55,3.85,4.18,4.38,4.49],[.90,.58,.62,.75,.89,.95,.96,.90,.80,.70],[.05,.12,.31,.50,.65,.62,.47,.41,.50,.70])           # the wave on the driver's side of the Ostrava paint: m, its upper and its lower edge
 def hills(q):
