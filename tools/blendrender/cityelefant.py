@@ -8,6 +8,8 @@
 import sys,os,numpy as np
 sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
 from railcar import *
+import marks as MK
+from loco import cdlogo
 
 L=26.4; G=.27
 SEC=polysec([(1.35,.47),(1.41,.95),(1.41,3.08),(1.39,3.20),(1.33,3.60),(1.19,4.06),(1.04,4.30),(.76,4.50),(.42,4.60),(0,4.635)])
@@ -34,36 +36,80 @@ O=dict(V); S=dict(car="471",tail=False)
 def words(p,x0,x1,z0,z1,col,size=.11,much=.42,sides=(1,-1)):
     for s in sides: p.word(p.side(s),p.x,x0,x1,z0,z1,col,size=size,much=much)
 def stripes(p,col,skirt): z=p.z; p.put((z>3.11)&(z<3.20),col); p.put((z>2.01)&(z<2.09),col); p.put((z>.91)&(z<1.05),col); p.put(z<.91,skirt)
+# ---- marks. u = metres from the left end as the side is seen; measured on "Czech Raildays 2012, ČD 471, 471 076-5 (01)" and "(03)", "471 083 CZ-CD Jistebnik", "20240204 České dráhy 471049",
+# "ČD CityElefant EMU in Prague", "471 081 CZ-CD Ostrava hlavni nadrazi" and, square on, the 071 of "Pardubice, hlavní nádraží, jednotka 471.038 (01)"
+def sides_(p,x): yield from MK.both(p,x,L)
+def cename(p,q,u,a,z0,col,h=.30,width=2.2):
+    """"CityElefant", a trunk over the C, its left end at a"""
+    z=p.z; p.put(q&(np.abs(np.hypot(u-a+.02,z-z0-h*1.15)-h*.42)<.035)&((u<a+.02)|(z>z0+h*1.3)),col); MK.text(p,q,u,z,a+.02,z0,h,"City",col,width=width*.33); MK.text(p,q,u,z,a+width*.36,z0,h,"Elefant",col,width=width*.63,bold=.035)
+def ssign(p,q,u,a,z0,r=.24):
+    """the S of the city railways: a dark disc, lighter on one side"""
+    z=p.z; d=np.hypot(u-a,z-z0); p.put(q&(d<r),(22,48,104)); p.put(q&(d<r)&(u>a+(z-z0)*.3),(70,140,196)); MK.text(p,q,u,z,a-r*.42,z0-r*.62,r*1.25,"S",(238,241,244),width=r*.84,bold=.03)
+def display(p,q,u,a,b,z0,z1): p.put(q&(u>a)&(u<b)&(p.z>z0)&(p.z<z1),(20,22,20)); p.word(q,u,a+.08,b-.08,z0+.05,z1-.05,(216,190,70),size=.05,much=.55)
+def overdoors(p,x,car,col,back,lo=2.70,hi=3.00,first=True):
+    """the class and small signs above every door, a wheelchair at the foot of the leaves"""
+    for q,u,left in sides_(p,x):
+        for c in (D1(car),D2(car)):
+            a=(L-c if left else c)-.62; z=p.z; m=tuple(int(.6*i+.4*j) for i,j in zip(col,back)); ks=(1,2) if car=="471" and first else (2,)
+            for k,d in enumerate(ks): MK.digit(p,q,u,z,a+.14+.30*k,d,col,lo,hi)
+            b=a+.30*len(ks)+.12; [p.put(q&(np.abs(u-b-.09-.18*i)<.065)&(np.abs(z-hi+.07+.16*j)<.055),m) for i in range(4 if len(ks)<2 else 3) for j in range(2)]
+            f=q&(np.abs(u-a-1.06)<.12)&(np.abs(z-.84)<.14); p.put(f&~((np.abs(u-a-1.06)<.08)&(np.abs(z-.84)<.10)),m); p.put(q&(np.hypot(u-a-1.06,z-.84)<.055),m)
+def cdword(p,q,u,a,z0,col,h=.34,width=2.0,small=True):
+    cdlogo(p,q,u,p.z,a,z0,h,col); MK.text(p,q,u,p.z,a+1.75*h+.06,z0+h*.14,h*.76,"České dráhy",col,width=width-1.75*h-.06); small and p.word(q,u,a+1.75*h+.06,a+1.75*h+.9,z0-.10,z0-.02,col,size=.04,much=.5)
+def najmarks(p,x,car,w):
+    def f():
+        overdoors(p,x,car,w,TBLUE)
+        for q,u,left in sides_(p,x):
+            if car=="071": cename(p,q,u,1.75,3.50,w); cdword(p,q,u,4.05 if not left else 20.3,1.32,NAVY); continue
+            if left: cdword(p,q,u,3.27,1.24,NAVY,.36,2.0); cename(p,q,u,21.1,3.48,w); ssign(p,q,u,23.1,1.45); p.put(q&(np.abs(u-24.6)<.62)&(np.abs(p.z-1.46)<.20),(236,238,240)); p.word(q,u,24.05,25.15,1.32,1.60,(90,96,130),size=.06,much=.5)
+            else: car=="471" and cename(p,q,u,21.1,3.46,w); ssign(p,q,u,21.45 if car=="471" else 21.0,1.45,.28); cdword(p,q,u,2.3,1.32,NAVY)
+    return f
 def near(x,car): return np.minimum(np.abs(x),np.abs(L-x)) if car=="071" else x
 def cervena(p,x,car):                                               # the CityElefant scheme of 2006: red between blue, swept to a point at the cab
     z=p.z; p.put(z>0,LG); p.put((z>3.20)&(z<4.08),CB); p.put((z>2.09)&(z<3.11),CR); p.put((z>1.05)&(z<2.01),CB); stripes(p,LG,DG)
     if car!="071":
         up=(z>3.15)&(z<4.14); lo=(z>.99)&(z<2.05); A=pchip([3.15,3.30,3.55,3.85,4.05,4.14],[25.0,24.75,24.1,23.1,21.6,20.4],np.clip(z,3.15,4.14)); B=pchip([3.15,3.30,3.55,3.85,4.05,4.14],[24.3,23.9,23.2,22.0,20.8,19.9],np.clip(z,3.15,4.14))
         p.put(up&(x>B-.26),LG); p.put(up&(x>B)&(x<A),CR); A=pchip([.99,1.08,1.25,1.50,1.80,2.05],[18.6,20.2,22.0,23.6,24.5,25.0],np.clip(z,.99,2.05)); B=pchip([.99,1.08,1.25,1.50,1.80,2.05],[17.9,18.9,20.5,22.1,23.4,24.3],np.clip(z,.99,2.05))
-        p.put(lo&(x>B-.26),LG); p.put(lo&(x>B)&(x<A),CR); p.put((z>2.05)&(z<3.15)&(x>25.28-.5*np.abs(z-2.6)**2),LG); words(p,19.6,22.0,1.38,1.82,(238,240,242),.13) if car=="971" else words(p,19.2,21.6,1.38,1.82,(238,240,242),.13)
-    words(p,12.3,13.5,2.72,2.92,(40,46,40),.05,.1); return {}
-def pidgrey(p,x,car):                                               # PID since 2021: grey with black glazing, red by the doors next to the cab and the joints
-    z=p.z; X=near(x,car); a,b=D1(car),D2(car); K=(36,37,40); p.put(z>0,PID_GREY); mid=(x>a)&(x<b); W=(1.95,1.2)
-    p.put((z>3.22)&(z<4.08)&(x>a-.9)&(x<(b+.9 if car!="471" else b+.2)),K,.25); p.put((z>2.09)&(z<3.11)&~mid&(x<25.35 if car!="071" else True),K,.25); p.put((z>1.07)&(z<2.05)&mid,K,.25)
-    for c,d in ((a-3.0,a-.8),(b+.8,b+3.1)): p.put((x>c)&(x<d)&(z<2.09),RED); p.put((x>c+(.3 if c>12 else 0))&(x<d+.35*(c>12))&(z>3.14)&(z<4.12)&((x<a-.9)|(x>(b+.9 if car!="471" else b+.2))),RED)
-    if car=="471": p.thin((z>3.11)&(z<3.23)&(x>a+.9)&(x<b-.6),YEL)
-    if car!="071": words(p,21.5,22.8,1.34,1.80,(214,60,58),.15); words(p,22.4,24.9,3.45,3.80,(70,74,80),.12)
-    def face(p,f,yy,z): p.put(f&(z>1.32)&(z<2.05)&(yy>.04)&(yy<.70),RED); p.word(f&(z<2.0),-yy,-.02,.50,1.46,1.82,(0,0,0) if 0 else (214,60,58),size=.09,much=.40) if 0 else None; p.put(f&(yy<-.06)&(yy>-.56)&(z>1.50)&(z<1.80)&(noise(yy,z,.09,7)>.45),RED); p.put(f&rr(yy,z,.22,.54,1.55,1.73,.05)&((np.abs(yy-.38)>.09)|(z<1.60)|(z>1.68)),(238,240,242))
-    return dict(roof=(188,191,190),hood=PID_GREY,mask=(30,31,34),maskfoot=2.05,door=(50,51,54),chin=(84,86,88),face=face,light=.26)
+        p.put(lo&(x>B-.26),LG); p.put(lo&(x>B)&(x<A),CR); p.put((z>2.05)&(z<3.15)&(x>25.28-.5*np.abs(z-2.6)**2),LG)
+    if car=="471": p.thin((z>3.11)&(z<3.23)&(x>8.3)&(x<15.55),YEL)
+    def after():
+        w=(238,240,242)
+        for q,u,left in sides_(p,x):
+            if car=="071": cdlogo(p,q,u,z,10.35,2.66,.34,w); display(p,q,u,11.8,13.05,2.70,2.94); ssign(p,q,u,14.1,2.81,.20); [MK.digit(p,q,u,z,c,2,(30,62,110),1.42,1.74) for c in (9.805,16.735)]; continue
+            f=lambda c: L-c if left else c
+            ssign(p,q,u,f(14.92),2.81,.20); display(p,q,u,f(13.35)-.55,f(13.35)+.55,2.70,2.94); cdlogo(p,q,u,z,f(4.05 if car=="471" else 5.75)-.30,2.50,.34,w); cename(p,q,u,19.2 if not left else L-21.5,1.50,w,.34,2.2)
+        for c in (D1(car),D2(car)): p.put(p.flank&(np.abs(x-c-.40)<.09)&(np.abs(z-2.02)<.10),(226,228,230))
+    return dict(after=after)
+def pidgrey(p,x,car):                                               # PID since 2021, measured on "ČD CityElefant EMU in Prague" (471.060): grey, black high windows and bands, red 3.1 m wide behind the doors, leaning back over the roof
+    z=p.z; X=near(x,car); a,b=D1(car),D2(car); K=(36,37,40); p.put(z>0,PID_GREY); mid=(x>a)&(x<b); R_=(206,40,44); t=np.clip(z-3.12,0,1.2)
+    p.put((z>3.22)&(z<4.08)&(x>a-.84-t)&(x<b+.84+t),K,.25); p.put((z>2.09)&(z<3.11)&((x<a-.84)|(x>b+.84))&(x<25.35 if car!="071" else True),K,.25); p.put((z>1.02)&(z<2.08)&(x>a+.95)&(x<b-.95),K,.25)
+    for e,c in ((-1,a),(1,b)): m=(x-c)*e; p.put((m>.84)&(m<3.90)&(z<2.09),RED); p.put((m>.84+t)&(m<3.90+t)&(z>3.11)&(z<4.14),RED)
+    if car=="471": p.put(p.flank&(z>3.00)&(z<3.12)&(x>8.9)&(x<15.5),YEL)
+    def after():
+        dk=(44,46,50)
+        for q,u,left in sides_(p,x):
+            f=lambda c: L-c if left else c
+            for c in (a,b): MK.digit(p,q,u,z,f(c)-.30 if car=="471" else f(c),2,dk,2.64,2.98); car=="471" and MK.digit(p,q,u,z,f(c)+.10,1,dk,2.64,2.98)
+            c=f(12.3 if car=="471" else 13.2); ssign(p,q,u,c-.2,2.79,.15); display(p,q,u,c+.2,c+1.3,2.67,2.92)
+            for c in (a,b): [p.put(q&(np.abs(u-f(c)-d)<.10)&(np.abs(z-.88)<.10),(70,110,200)) for d in (-.30,.46)]
+            if car=="071": continue
+            MK.text(p,q,u,z,21.05 if not left else L-21.90,1.38,.46,"pid",R_,width=.85,bold=.05); k=23.98 if not left else L-24.62; MK.text(p,q,u,z,k,1.56,.13,"www.pid.cz",R_,width=.66); MK.text(p,q,u,z,k,1.40,.13,"www.cd.cz",R_,width=.62)
+            cdword(p,q,u,22.0 if not left else 2.2,3.24,dk,.34,2.1)
+    def face(p,f,yy,z): p.put(f&(z>1.32)&(z<2.05)&(yy>.04)&(yy<.70),RED); cdlogo(p,f,-yy,z,-.56,1.54,.20,(238,240,242)); MK.text(p,f,-yy,z,.10,1.50,.30,"pid",R_,width=.46,bold=.03)
+    return dict(after=after,roof=(188,191,190),hood=PID_GREY,mask=(30,31,34),maskfoot=2.05,door=(50,51,54),chin=(84,86,88),face=face,light=.26)
 def najbrt1(p,x,car):                                               # 028-030, 061-075: white ends, the double-deck middle navy above, sky between the decks
     z=p.z; a,b=D1(car),D2(car); p.put(z>0,WHITE); m=(x>a-.95)&(x<b+.95); p.put((z>3.20)&m,NAVY); p.put((z>2.09)&(z<3.13),SKY); p.put((z>1.98)&(z<2.09),TBLUE); p.put(z<.91,(70,72,76)); p.put((z<.95)&m,TBLUE); w=(232,236,240)
     for c in (a,b): p.put((np.abs(x-c)<.95)&(z<3.13)&(z>.47),TBLUE)
-    if car!="071": p.put((z>1.98)&(z<3.13)&(x>23.0),TBLUE); words(p,20.0,21.2,1.30,1.70,(40,120,190),.16); words(p,21.6,24.0,3.55,3.85,(44,80,140),.11)
+    if car!="071": p.put((z>1.98)&(z<3.13)&(x>23.0),TBLUE)
     if car=="471": p.thin((z>3.11)&(z<3.23)&(x>a+.9)&(x<b-.6),YEL)
-    words(p,11.6,14.4,2.60,2.84,w,.09); return dict(roof=NAVY,rooflight=(WHITE,a-.95,b+.95),hood=WHITE,mask=PANEL,door=TBLUE,chin=(62,65,70),light=.22)
+    return dict(after=najmarks(p,x,car,w),roof=NAVY,rooflight=(WHITE,a-.95,b+.95),hood=WHITE,mask=PANEL,door=TBLUE,chin=(62,65,70),light=.22)
 def najbrt2(p,x,car):
     z=p.z; p.put(z>0,NAVY); p.put((z>2.09)&(z<3.11),SKY); p.put((z>1.05)&(z<1.98),WHITE); p.put((z>1.98)&(z<2.09),TBLUE); p.put((z>3.11)&(z<3.22),WHITE); p.put(z<1.05,TBLUE); a,b=D1(car),D2(car)
     for c in (a,b): p.put((np.abs(x-c)<.82)&(z<3.11)&(z>.47),TBLUE)
-    if car!="071": p.put((x>25.25)&(z<1.98)&(z>.9),WHITE); words(p,20.0,21.2,1.30,1.70,(40,120,190),.16); words(p,21.6,24.0,3.50,3.82,(232,236,240),.11)
+    if car!="071": p.put((x>25.25)&(z<1.98)&(z>.9),WHITE)
     if car=="471": p.thin((z>2.97)&(z<3.10)&(x>a+.9)&(x<b-.9),YEL)
-    for c in ((4.9,2.6) if car!="071" else (4.9,L-4.9)): words(p,c-1.1,c+1.1,1.36,1.62,NAVY,.10)
     def hood(p,x): z=p.z; h=x>25.2; p.put(h&(z>2.0)&(z<3.11),SKY); p.put(h&(z>3.11)&(z<3.27),WHITE); p.put(h&(z<=2.0),WHITE)
-    return dict(roof=NAVY,hood=NAVY,mask=PANEL,door=TBLUE,chin=(24,40,92),hoodpaint=hood,light=0,lidc=(40,58,108),gang=(70,76,90))
+    return dict(after=najmarks(p,x,car,(232,236,240)),roof=NAVY,hood=NAVY,mask=PANEL,door=TBLUE,chin=(24,40,92),hoodpaint=hood,light=0,lidc=(40,58,108),gang=(70,76,90))
 def odis(p,x,car):                                                  # 471.025 in 2026: red all over, white doors, pale drawings
     z=p.z; p.put(z>0,ODR); w=(238,226,224)
     if car!="071": words(p,20.9,22.7,1.25,1.95,w,.17); words(p,22.0,24.6,3.50,3.85,w,.10); words(p,17.9,19.6,3.45,3.80,w,.10)
@@ -71,12 +117,23 @@ def odis(p,x,car):                                                  # 471.025 in
     words(p,1.0,2.0,3.40,3.85,w,.15); words(p,4.2,5.6,1.20,1.80,(226,160,156),.14); q=p.flank&(np.abs(z-2.74-.16*np.sin(x*.9))<.022)&(np.mod(x,.34)<.2); p.put(q,(226,160,156)); return dict(roof=(178,40,42),hood=ODR,door=(216,220,222),chin=(66,68,72),light=.06,gang=(90,60,60))
 def rop(p,x,car):                                                   # 471.081 "Karviná", 2012-14: yellow doors, big numbers, the cab navy behind a white and sky sweep
     z=p.z; a,b=D1(car),D2(car); UP=(64,104,156); p.put(z>0,(50,84,136)); p.put((z>3.20)&(z<4.12),UP); p.put((z>2.09)&(z<3.11),SKY); p.put((z>1.98)&(z<2.09),TBLUE); p.put((z>1.05)&(z<1.98),WHITE); p.put((z>3.11)&(z<3.20),WHITE); p.put(z<1.0,NAVY)
-    for c0 in (1.2,a+1.2,b-4.4,b+1.1): p.put(p.flank&(x>c0)&(x<c0+3.2)&(z>2.30)&(z<3.55)&(noise(x*1.4,z*.55,.32,15)>.60),(214,222,232)); p.put(p.flank&(x>c0)&(x<c0+2.6)&(z>1.2)&(z<1.75)&(noise(x*1.5,z*.6,.26,16)>.60),(70,150,210)); p.put(p.flank&(x>c0)&(x<c0+2.2)&(z>.58)&(z<.88)&(noise(x*1.5,z*.6,.2,17)>.52),(90,166,220))
-    words(p,a+1.2,b-1.2,2.18,2.56,GOLD,.16,.55)
+    NO="19 355 395"; LB=(104,176,224); WH=(222,230,238)
+    for q,u,left in sides_(p,x):                                           # the number of the programme, everywhere and in every size
+        f=lambda c,w: L-c-w if left else c
+        for c,w,z0,h,col,bold in ((1.75,5.3,1.75,1.25,WH,.09),(8.9 if car!="071" else 8.3,6.0,2.52,.50,WH,.07),(12.9 if car!="071" else 13.6,2.7,2.20,.38,GOLD,.05),(1.9,4.2,3.42,.42,LB,.05),(16.7,2.8,3.42,.36,LB,.05),(5.3 if car!="071" else 20.4,2.0,1.36,.34,LB,.04),(9.1,1.95,.62,.26,LB,.03),(20.9 if car=="071" else 13.2,1.95,.62,.26,LB,.03)): MK.text(p,q,u,z,f(c,w),z0,h,NO,col,width=w,bold=bold)
     for c in (a,b): p.put((np.abs(x-c)<.82)&(z<3.11)&(z>.47),GOLD)
     if car!="071":
-        e=pchip([.47,1.05,1.9,2.8,3.6,4.3,4.64],[25.5,24.7,23.2,22.2,21.6,21.1,20.9],np.clip(z,.47,4.635)); p.put(x>e-.55,SKY); p.put(x>e-.38,(222,226,232)); p.put(x>e,ROPN); words(p,e.mean()*0+22.5,24.6,3.50,3.84,(228,232,238),.11)
-    return dict(roof=(50,80,128),hood=ROPN,mask=PANEL,door=(232,178,30),chin=(24,34,86),light=0,lidc=(70,92,130),gang=(80,84,92),roofkeep=True)
+        e=pchip([.47,1.0,1.5,2.08,3.02,4.1,4.64],[25.7,24.9,23.1,21.7,20.45,19.95,19.7],np.clip(z,.47,4.635)); p.put(x>e-.55,SKY); p.put(x>e-.38,(222,226,232)); p.put(x>e,ROPN)
+    def after():
+        w=(232,236,240); overdoors(p,x,car,(40,48,90),GOLD)
+        for q,u,left in sides_(p,x):
+            f=lambda c: L-c if left else c
+            if car!="071":
+                cename(p,q,u,22.5 if not left else L-24.7,3.50,w); ssign(p,q,u,f(21.04),1.42,.20); MK.text(p,q,u,z,20.88 if not left else L-22.47,2.38,.28,"KARVINÁ",GOLD,width=1.55,bold=.04)
+                for k in range(12): t=k*np.pi/6; p.put(q&(np.hypot(u-f(20.15)-.98*np.sin(t),z-2.70-.56*np.cos(t))<.075),(226,178,50))
+            else: cename(p,q,u,1.75,3.86,w,.20,1.5)
+            cdword(p,q,u,3.36 if not left else L-6.4,1.28,NAVY,.30,1.9)
+    return dict(after=after,roof=(50,80,128),hood=ROPN,mask=PANEL,door=(232,178,30),chin=(24,34,86),light=0,lidc=(70,92,130),gang=(80,84,92),roofkeep=True)
 def ring(p,x,cx,cz,r0,r1,lim=None):
     d=np.hypot(x-cx,p.z-cz); q=(d>r0)&(d<r1)&p.flank
     return q if lim is None else q&(x>lim[0])&(x<lim[1])
@@ -84,11 +141,15 @@ def pid20(p,x,car):                                                 # 471.011 in
     z=p.z; a,b=D1(car),D2(car); p.put(z>0,WHITE); R_=(200,30,38); m=(x<13.9) if car!="071" else ((x<8.6)|(x>17.8)); X=x if car!="071" else np.minimum(x,L-x)
     edge=19.1-np.sqrt(np.clip(4.62**2-(z+.2)**2,0,99)) if car!="071" else (8.4 if 1 else 0); q=(X<edge); p.put(q&(z>2.32)&(z<3.20),PB); p.put(q&(z<1.66),R_)
     if car!="071":
-        p.put(ring(p,x,19.45,-2.27,4.35,5.0,(13.5,22.95))&(z<2.75)&(z>.45),R_); p.put(ring(p,x,19.1,-.2,3.72,4.42,(13.5,21.5))&(z>.45),PB); p.put((x>23.6)&(z>2.14)&(z<3.16),PB); words(p,21.2,22.4,1.25,1.85,(206,60,70),.14); words(p,22.9,23.8,1.5,1.86,(60,96,150),.1)
+        p.put(ring(p,x,19.45,-2.27,4.35,5.0,(13.5,22.95))&(z<2.75)&(z>.45),R_); p.put(ring(p,x,19.1,-.2,3.72,4.42,(13.5,21.5))&(z>.45),PB); p.put((x>23.6)&(z>2.14)&(z<3.16),PB); pass
     else: p.put(ring(p,x,11.6,.1,2.3,2.95,(8.4,14.6))&(z>.9),PB); p.put(ring(p,x,14.4,-.6,2.9,3.6,(9.5,18.2))&(z>.9),R_)
     if car=="471": p.thin((z>3.16)&(z<3.28)&(x>a-.8)&(x<b-1.2),YEL)
+    def after():                                                            # the words before the joints ("Praha-Hostivař, City Elefant 20 let PID")
+        for q,u,left in sides_(p,x):
+            for c in ((2.1,) if car!="071" else (2.1,L-6.9)): MK.text(p,q,u,z,L-c-4.8 if left else c,1.76,.24,"20 LET PRAŽSKÉ INTEGROVANÉ DOPRAVY",PB,width=4.8,slant=.25)
+            if car!="071": cdlogo(p,q,u,z,23.0 if not left else L-23.7,1.52,.34,(60,96,150))
     def hood(p,x): h=x>25.1; z=p.z; p.put(h&(z>2.05)&(z<3.20),PB); p.put(h&(z<=2.05),R_)
-    return dict(roof=(112,115,119),hood=WHITE,door=(214,218,222),chin=(62,65,70),hoodpaint=hood,light=0,lamprow=3)
+    return dict(after=after,roof=(112,115,119),hood=WHITE,door=(214,218,222),chin=(62,65,70),hoodpaint=hood,light=0,lamprow=3)
 def pid25(p,x,car):                                                 # 471.018 in 2017: blue above, white, red along the bottom, grey round the doors
     z=p.z; a,b=D1(car),D2(car); R_=(204,28,34); p.put(z>0,WHITE); p.put(z>3.14,PB); p.put(z<1.52,R_)
     for c,q in ((a,-1),(b,1)): d=(x-c)*q; p.put((d>-.95-.28*(z-2))&(d<1.0-.1*(z-2)),(118,122,126))
@@ -123,10 +184,10 @@ def paint(p):
     x,z,ay,yy=p.x,p.z,p.ay,p.y; car=S["car"]; p.put(z>0,WHITE); O.clear(); O.update(V); O.update(LIVERIES[LIV](p,x,car)); R_=O["roof"]
     if not O.get("roofkeep") or 1: p.put(z>4.14,R_)
     if "rooflight" in O: c,a,b=O["rooflight"]; p.put((z>4.14)&((x<a)|(x>b)),c)
-    if car=="071": openings(p,x,car); p.weather(4.1,light=O["light"],dirt=1); return
+    if car=="071": openings(p,x,car); O.get("after") and O["after"](); p.weather(4.1,light=O["light"],dirt=1); return
     seam=25.30; h=(x>seam-.35*np.clip(z-3.2,0,2))&(x>23.5); p.put(h|((z>4.0)&(x>24.3)),O["hood"])
     if O.get("hoodpaint"): O["hoodpaint"](p,x)
-    openings(p,x,car); p.seam(p.flank&(np.abs(x-seam)<.018)&(z<3.15),.55)
+    openings(p,x,car); O.get("after") and O["after"](); p.seam(p.flank&(np.abs(x-seam)<.018)&(z<3.15),.55)
     f=(p.nx>.16)&(x>23.9)
     if OLDF:
         hw=np.interp(z,[2.1,3.15],[.96,.88]); w=f&(z>2.08)&(z<3.16)&(ay<hw); p.put(w,(22,24,27),.3); g=w&rr(yy,z,-.88,.88,2.16,3.08,.10); p.put(g,(66,80,88),.06); p.put(g&(z>2.62)&(z<2.96),(178,182,178),.2); p.put(g&(z<2.36)&(ay<.66),(34,38,36),.2); p.put(g&(z<2.33)&(z>2.20)&(ay<.52)&(noise(yy,z,.06,3)>.44),(170,206,70))
