@@ -18,7 +18,7 @@ BT=1.35; BL=1.055; W1=2.50                                                      
 D1,D2,DL_=(.84,2.20),(6.54,7.91),(B-2.84,B-1.47); MID=[(13.98,15.35),(21.66,23.03)] if LF3 else [(14.16,15.53)] if LF2 else []
 DR=[D1,D2,*MID,DL_]; X3,X4=B-6.15,B-5.79; DIPS=(5.13,5.46,X3,X4)                                                 # the floor is low between these, and the windows reach lower
 mir=lambda l:[(B-b,B-a) for a,b in l][::-1]
-if BOTH: DR=[D1,D2,MID[0],*mir([D1,D2])[:1],*mir([D1])]; DIPS=(5.13,5.46,B-5.46,B-5.13)
+if BOTH: DR=[D1,D2,*MID]                                                                                         # no door beside the rear cab (1652)
 DL=mir(DR) if BOTH else list(DR) if BACK else []
 POST=[2.31,3.74,6.45,8.03,*((9.37,12.47,13.77,15.10) if LF2 else (9.37,13.0,14.3,15.6,19.97,21.27,22.60) if LF3 else ()),B-4.42,B-3.05]                                                   # the window posts of the side without doors
 def panes(D):
@@ -86,17 +86,24 @@ def pmdp(p,mm,b):                                                          # Plz
     YE,GY,WT=(232,178,18),(88,96,103),(222,224,222); z=p.z; ne=ends(mm); p.put(z>0,YE); p.put((z>2.70)&(mm>2.6+1.2*(z-2.7)),(206,209,206)); p.put((z>b-.13)&(z<=b)&(ne>.70),GY); p.put((z>W1-.01)&(z<2.56)&(ne>.70),GY)
     l=foot(mm,.70,.10); p.put((z>l)&(z<l+np.where(l<.3,.24,.17)),WT); f=ne<.80; p.put(f&(z>.10)&(z<1.1),YE); p.put(f&(z>.70)&(z<.87),WT); return dict(door=(98,106,112),mask=(28,30,33),led=(170,210,70),hood=(120,126,131),long=True)
 RIB=([.72,1.14,1.6,2.2,2.9,3.4,3.69,4.0,4.2,4.30],[.90,.58,.62,.75,.89,.95,.96,.90,.80,.70],[.05,.12,.31,.50,.65,.62,.47,.41,.50,.70])           # the wave on the driver's side of the Ostrava paint: m, its upper and its lower edge
-def dpob(p,mm,b):                                                          # Ostrava before: blue and white with ochre half discs at the doors; the driver's side after 1329
-    BU,WT,OC,LB=(40,104,190),(214,217,219),(222,150,34),(108,148,206); z=p.z; ne=ends(mm); p.put(z>0,WT); p.put(z>W1+.02,BU)
-    for s,D in ((p.side(-1),DR),)+(((p.side(1),DL),) if DL else ()):
-        for a,c in D[1:-1]: x=(a+c)/2; r=np.hypot(mm-x,z-BT); p.put(s&(z<BT)&(r<1.30)&(z>.20),OC); p.put(s&(z<BT)&(r>1.30)&(r<1.52),WT); p.put(s&(z<1.05)&(r>=1.46)&(r<2.05),LB)
+def hills(q):
+    """the blue wave of the door side after 1652: hills before the first door, at every joint and at the rear, valleys at the doors"""
+    M,Z=[.3,2.2,3.0,3.7,4.64,5.67,6.3],[1.0,1.09,1.13,1.05,.76,.38,.20]; c=7.94
+    for j in J: M+=[j-2.87,j-1.77,j-1.19,j-.58,j,j+.57,j+1.06,j+1.78,j+2.34,j+3.05]; Z+=[.20,.45,.70,.93,.97,.94,.86,.62,.42,.20]; c=j+4.55
+    return np.interp(q,M+[B-7.16,B-6.16,B-5.1,B-4.38,B-3.4,B],Z+[.20,.43,.78,1.01,1.13,1.13])
+def dpob(p,mm,b):                                                          # Ostrava before: blue and white with ochre round the doors; the door side after 1652, the driver's side after 1329
+    BU,WT,OC=(40,104,190),(214,217,219),(226,156,32); z=p.z; ne=ends(mm); p.put(z>0,WT); p.put(z>W1+.02,BU)
+    for s,D,q in ((p.side(-1),DR,mm),)+(((p.side(1),DL,B-mm),) if DL else ()):
+        p.put(s&(z<hills(q)),BU); p.put(s&(z>BL)&(z<W1+.1)&(z>1.9)&(b<BT-.05),BU)
+        for a,c in (D[1:] if q is mm and (BOTH or not D[-1][1]>B-1.6) else D[1:-1] if q is mm else D[:-1]): x=(a+c)/2; p.put(s&(z<BL+.02)&(z>.42+.63*(np.abs(mm-x)/1.87)**2),OC)
+        a,c=.84,2.20; p.put(s&(q>a-.14)&(q<c+.14)&(z>.20)&(z<2.60),WT); p.put(s&(z>=W1)&(z<W1+.42*np.sqrt(np.clip(1-((q-1.75)/1.35)**2,0,1))),WT)          # a white frame round the first door, an arch over it
     if not DL:
         s=p.side(1); u=(mm>.72)&(mm<4.30); p.put(s&u&(z<np.interp(mm,RIB[0],RIB[1]))&(z>np.interp(mm,RIB[0],RIB[2])),BU)                        # the wave
         for x in ([(DIPS[1]+DIPS[2])/2] if not J else [7.9,B-6.9] if LF2 else [7.9,14.67,B-6.9]): p.put(s&(z<BL+.02)&(((mm-x)/1.80)**2+((z-BL-.02)/.66)**2<1),BU)              # a bowl under the low windows
         e=mm-(B-15.1); h=np.interp(e,[8.8,9.3,9.8,10.6,11.4,12.1,13.,14.6],[.20,.47,.71,.88,.93,.86,.74,.60]); p.put(s&(e>8.8)&(z<h),BU)                  # the hill at the rear
         g=np.interp(e,[10.4,11.,11.6,12.1,12.6,13.],[.48,.66,.77,.80,.74,.55]); p.put(s&(e>10.4)&(e<13.)&(np.abs(z-g)<.065),OC)
     not J and p.put((z>W1+.02)&(mm>4.7+1.0*(z-2.5))&(mm<11.4-1.2*(z-2.5)),(206,210,212))                                                       # the roof is white in the middle
-    f=ne<.72; p.put(f&(z<BT)&(z>.70),WT); p.put(f&(z<.70),BU); p.put(f&(z>=BT-.02),BU); q=p.flank&(ne<.95)&(ne>.30)&(z<BT); p.put(q&(ne>.33+.45*np.clip((z-.70)/.6,0,1)**2*0)&(ne>.72-.42*np.clip((1.0-z)/.3,0,1)**1.5)&(ne<.95),BU)
+    f=ne<.72; p.put(f&(z<BT)&(z>.70),WT); p.put(f&(z<.70),BU); p.put(f&(z>=BT-.02),BU); p.put(p.flank&(z<BT)&(ne>.72-.42*np.clip((1.0-z)/.3,0,1)**1.5)&(ne<(.95 if not DL else .72)),BU)
     return dict(door=OC,mask=BU,post=BU)
 def dpot(p,mm,b):                                                          # Ostrava now: turquoise with a white line under the windows, after 1402
     TQ,TR,WT=(0,166,206),(56,182,216),(222,228,230); z=p.z; p.put(z>0,TQ); p.put(z>2.60,TR); p.put((z>b-.085)&(z<=b),WT)

@@ -10,7 +10,9 @@ SEC=polysec([(1.20,.33),(1.235,.70),(1.25,1.0),(1.25,1.65),(1.205,2.50),(1.16,2.
 NZ=[.33,.60,.74,.84,1.60,1.72,2.50,2.64,2.84,2.98,3.05]; NM=[.55,.14,.02,.06,.08,.12,.47,.52,.66,1.0,1.7]
 ANG=FAM in("dpmb/t3r","dpmb/k3r_n")                                                     # the angular face of the Brno T3R
 if ANG: NZ=[.33,.60,.74,.90,1.55,1.66,2.50,2.62,2.82,2.98,3.05]; NM=[.40,.10,.02,.04,.08,.12,.40,.44,.56,.92,1.6]
-def nose(z): return (G0+float(pchip(NZ,NM,np.array([min(max(z,.33),3.05)]))[0]),*((1.02,2.25,.08) if not ANG else (.62,3.4,.16)))
+M0,M1,TP=2.2,2.8,.17                                                          # the body narrows from the inner edge of the end doors to its ends, 17 cm a metre: seen from above on 1008 + 991, measured on the Vario (measure/variolf.py)
+def taper(m): mm=m-G0; return 1-TP*np.maximum(0,np.maximum(M0-mm,M1-B+mm))/1.25
+def nose(z): return (G0+float(pchip(NZ,NM,np.array([min(max(z,.33),3.05)]))[0]),*((.74,2.3,.06) if not ANG else (.46,3.0,.12)))
 def dip(mm,hi,lo,k=.55): return hi if DIP is None else np.interp(mm,[DIP[0]-.15,DIP[0]-.15+k,DIP[1]+.15-k,DIP[1]+.15],[hi,lo,lo,hi])       # a line that goes down with the floor
 W0,W1=1.72,2.53; BELT=1.63; LOW=.76                                         # windows, the belt under them, the line over the skirt
 DOORS=[(.78,2.14),(6.42,7.78),(11.22,12.60)]; RW=[(2.30,3.62),(3.74,5.06),(5.14,6.30),(7.94,9.28),(9.44,10.86)]
@@ -42,7 +44,7 @@ def ends(p,mm,o):
     """the wrapped windscreen, the display over it, lamps and bumper; the rear is the same face with one pane and red lamps"""
     z,ay=p.z,p.ay; bp=o.get("bumper")
     for e in (1,-1):
-        d=mm if e>0 else B-mm; s=(d<1.10)&(p.nx*e>.02)|(d<.95); yy=p.y*e; n=np.interp(z,NZ,NM); v=np.where(ay>1.0,d,0); w=rr(v,z,-9,.98,1.68,2.51,.20)&(d<1.2); p.put(w,RUBB); i=rr(v,z,-9,.92,1.74,2.45,.16)&(d<1.2)&~((d>.48)&(d<.54)&(ay>.9)); p.glass(i,False,(62,72,80)); p.put(i&(z>2.24)&(ay<1.0),(138,148,152),.3); p.put(i&(z<1.86)&(ay<.85),(40,46,52),.3)
+        d=mm if e>0 else B-mm; s=(d<1.10)&(p.nx*e>.02)|(d<.95); yy=p.y*e; n=np.interp(z,NZ,NM); v=d; w=rr(v,z,-9,.98,1.68,2.51,.20)&(d<1.2); p.put(w,RUBB); i=rr(v,z,-9,.92,1.74,2.45,.16)&(d<1.2)&~((d>.48)&(d<.54)&(ay>.66)); p.glass(i,False,(62,72,80)); p.put(i&(z>2.24)&(ay<1.0),(138,148,152),.3); p.put(i&(z<1.86)&(ay<.85),(40,46,52),.3)
         if e>0: [p.put(i&(np.abs(yy-k*.22-(z-1.75)*k*.42)<.020)&(z<2.20),(12,12,14)) for k in (-1,1)]
         g=(p.nx*e>.5); dz=(2.60,2.80)
         if o["led"] and not FAM.endswith("dvc"): q=g&(d<1.2)&(ay<(.62 if e>0 else .30))&(z>dz[0])&(z<dz[1]); p.put(q,(20,21,23),.25); led(p,q,yy,z,(-.60 if e>0 else -.28),(.60 if e>0 else .28),dz[0]-.03,dz[1]+.03,bg=(20,21,23),col=o.get("ledcol",(214,206,92)))
