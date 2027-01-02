@@ -226,6 +226,7 @@ REG_USE={
  'mhd-bruntal/sor_cng_12/bruntalbila':(('cn', 12.3, (2.55, 9.15), ((0.3, 1.25), (5.95, 7.15)), (0.9, 6.3), 0.28, True, False),),
  'mhd-cesky-tesin/crossway_le_city_10_8m/ceskytesinbilozluta':(('cw', 10.8, (2.6, 7.7), ((0.32, 1.32), (4.4, 5.6), (8.65, 9.85)), (2.3, 5.4), 0.24, False, False),),
  'mhd-frydek-mistek/crossway_le_city_12m/3csadbilozelena':(('cw', 12.0, (2.65, 8.73), ((0.32, 1.32), (5.1, 6.3), (9.8, 11.0)), (2.4, 5.9), 0.24, False, False),),
+ 'mhd-frydek-mistek/crossway_le_city_12m/3csadzelena':(('cw', 12.0, (2.65, 8.73), ((0.32, 1.32), (5.1, 6.3), (9.8, 11.0)), (2.4, 5.9), 0.24, False, False),),
  'mhd-frydek-mistek/sor_bng_12/3csadbilozelena':(('cn', 11.79, (2.58, 9.04), ((0.4, 1.35), (6.55, 7.85), (9.8, 10.9)), (0.9, 7.0), 0.28, True, False),),
  'mhd-havirov/sor_bng_10_5/havirovmodra':(('cn', 10.6, (2.55, 7.85), ((0.3, 1.25), (5.05, 6.25)), (0.9, 6.4), 0.28, True, False),),
  'mhd-havirov/sor_cng_10_5/havirovmodra':(('cn', 10.6, (2.55, 7.85), ((0.3, 1.25), (5.05, 6.25)), (0.9, 5.4), 0.28, True, False),),
