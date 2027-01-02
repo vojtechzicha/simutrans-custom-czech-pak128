@@ -239,7 +239,7 @@ RJ = {
         num=[(2.8, 3.2), (23.2, 23.6)], door="fold", roof="db", rc="dark", skirt="dark",
         word=None, marks=[(21.7, 22.6, 1.3, 1.7, 0x2A0E0C)]),
     "Avmmz1991": dict(  # Ak100: ex-DB Avmmz 106.1 (Eurofima, IC-mod)
-        win=[(1.76, 2.44, "f")] + row(3.245, 9, 2.325, 1.31, "p") + [(23.96, 24.64, "f")],       # the same body as Leo Express' Avmmz 106.1 on its photograph
+        win=[(1.84, 2.70, "w")] + row(3.17, 9, 2.317, 1.52, "w") + [(23.70, 24.56, "w")],       # the same body as Leo Express' Avmmz 106.1 on its photograph
         num=[(2.82,) * 2, (23.58,) * 2], door="plug", roof="db", rc="dark", skirt="dark",
         word=None, marks=[(21.7, 22.6, 1.3, 1.7, 0x16181A)]),
     "Bmpz2890": dict(   # Bm100 / Ap100: ex-DB Apmz 121/125, 16 narrow windows
@@ -251,11 +251,11 @@ RJ = {
         num=[(2.8, 3.2), (23.2, 23.6)], door="plug", roof="db", rc="dark", skirt="dark",
         word="relax", marks=[(21.8, 22.6, 1.3, 1.7, 0x2A0E0C)]),
     "Bpmz2091": dict(   # Bp200 / Bp500: ex-DB Bpmz 291/294 open 2nd class
-        win=[(1.7, 2.4, "f"), (3.7, 4.4, "w")] + row(4.9, 9, 1.9, 1.3, "w") + [(22.1, 22.8, "w"), (24.0, 24.7, "f")],
+        win=[(1.80, 2.67, "w"), (3.58, 4.42, "w")] + row(4.86, 9, 1.90, 1.48, "w") + [(21.98, 22.82, "w"), (23.73, 24.60, "w")],
         num=[(3.05,) * 2, (23.35,) * 2], door="plug", roof="db", rc="dark", skirt="dark",
         word="lowcost", marks=[(21.4, 22.3, 1.3, 1.7, 0x2A0E0C)]),
     "Bpmbz2991": dict(  # Bp100: wheelchair version, blue pictogram on a door leaf
-        win=[(1.7, 2.4, "f"), (3.7, 4.4, "w")] + row(4.9, 9, 1.9, 1.3, "w") + [(22.1, 22.8, "w"), (24.0, 24.7, "f")],
+        win=[(1.80, 2.67, "w"), (3.58, 4.42, "w")] + row(4.86, 9, 1.90, 1.48, "w") + [(21.98, 22.82, "w"), (23.73, 24.60, "w")],
         num=[(3.05,) * 2, (23.35,) * 2], door="plug", roof="db", rc="dark", skirt="dark",
         word="lowcost", wheelchair=True, marks=[(21.4, 22.3, 1.3, 1.7, 0x2A0E0C)]),
     "Bmpz2073": dict(   # Bp000: ex-SBB 1980 Schlieren open car, silvery glass
@@ -2126,3 +2126,26 @@ MORE["obb/nightjet", 0] = dict(_z, num=[4.70, 21.90], texts=[("liegewagen", 3.1,
 MORE["obb/nightjet", 2] = dict(smooth=True, apron=False, num=[4.9, 22.1], numb=[4.3, 21.5], wfr=(198, 203, 206), texts=[("liegewagen", 3.2, 4.6), ("obb", 8.1, 9.0), ("nightjet", 14.2, 17.9), ("couchette", 21.9, 23.2)], textsb=[("liegewagen", 2.82, 4.2), ("obb", 8.54, 9.47), ("beige", 12.22, 13.29), ("nightjet", 14.63, 18.33), ("couchette", 21.88, 23.19), ("wheel", 23.25, 23.65)])
 COACH["obb/nightjet"][2]["winb"] = [(1.6, 2.38, "t")] + [(round(2.83 + 1.912 * i, 2), round(4.06 + 1.912 * i, 2), "t" if i in (1, 5, 8, 10) else "w") for i in range(11)] + [(23.74, 24.64, "w")]
 COACH["obb/nightjet"][2]["win"] = [(a, b, "w" if k == "f" else k) for a, b, k in COACH["obb/nightjet"][2]["win"]]
+# Leo Express (2 January 2027): `leo` and `rdc` in coach.py name the photographs; the couchette has ten wide windows between two narrower ones, not eleven
+_d = [(0.50, 1.56, "single", "plug"), (24.84, 25.90, "single", "plug")]
+COACH["leo-express/ic"][0].update(doors=_d, win_z=(2.05, 3.05), win=[(1.84, 2.70, "w")] + [(round(3.17 + 2.317 * i, 2), round(4.69 + 2.317 * i, 2), "w") for i in range(9)] + [(23.70, 24.56, "w")])
+_bp = [(1.80, 2.67, "w"), (3.58, 4.42, "w")] + [(round(4.86 + 1.90 * i, 2), round(6.34 + 1.90 * i, 2), "w") for i in range(9)] + [(21.98, 22.82, "w"), (23.73, 24.60, "w")]
+for _i in (1, 2): COACH["leo-express/ic"][_i].update(doors=_d, win_z=(2.05, 3.05), win=_bp)
+COACH["leo-express/bvcmz"][0].update(doors=[(0.50, 1.50, "single", "fold"), (24.84, 25.86, "single", "fold")], win_z=(2.05, 3.05), roof_end_m=0.9, win=[(1.80, 2.90, "w")] + [(round(3.58 + 2.0 * i, 2), round(4.82 + 2.0 * i, 2), "d" if i in (0, 4, 9) else "w") for i in range(10)] + [(23.50, 24.60, "w")])
+_z = dict(smooth=True, ribs=RIBS, apron=True)
+MORE["leo-express/ic", 0] = dict(_z, num=[2.93, 23.47], texts=(), leogear=[("grille", (11.4, 12.8)), ("screen", (22.25, 23.05))])
+MORE["leo-express/ic", 1] = dict(_z, num=[3.12, 23.28], texts=(), leo=3.0, leogear=[("screen", (22.95, 23.67))])
+MORE["leo-express/ic", 2] = dict(_z, num=[3.12, 23.28], texts=(), leo=3.0, leogear=[("screen", (22.95, 23.67)), ("wheel", 21.76)])
+MORE["leo-express/bvcmz", 0] = dict(smooth=True, apron=False)
+COACH["leo-express/bvcmz"][0]["winb"] = list(COACH["leo-express/bvcmz"][0]["win"])
+# the ČSD coaches of KŽC (2 January 2027): the grid of ČD's Bee 272 is confirmed on both photographs, the windows slide down by half, narrow swing doors over yellow steps
+_m = lambda w, L=24.5: sorted((round(L - b, 2), round(L - a, 2), k) for a, b, k in w)
+_dy = [(0.50, 1.44, "single", "wing"), (23.06, 24.00, "single", "wing")]; _lav = [(1.66, 2.60, "d"), (21.90, 22.84, "d")]; _big = [(round(2.99 + 1.912 * i, 2), round(4.32 + 1.912 * i, 2), "d") for i in range(10)]
+_bds = [_lav[0]] + _big[:5] + [(13.18, 14.04, "d"), (20.35, 21.30, "m"), _lav[1]]
+for _i, _T in COACH["kzc/y_vozy"].items():
+    _T["win_z"] = (2.02, 3.10); _T["doors"] = list(_dy)
+    if _i == 0: _T["win"] = [_lav[0]] + _big + [_lav[1]]
+    if _i in (1, 2): _T.update(win=_m(_bds), winb=_bds, doors=_dy + [(6.89, 8.79, "double", "dbl")], doorsb=_dy + [(15.71, 17.61, "double", "dbl")])
+    if _i == 3: _T["win"] = [_lav[0]] + [(round(2.99 + 2.17 * i, 2), round(4.32 + 2.17 * i, 2), "d") for i in range(9)] + [_lav[1]]
+    MORE["kzc/y_vozy", _i] = dict(smooth=True, apron=False, texts=(), num=[2.80, 21.70], numb=[2.80, 21.70], numz=(2.56, 2.90), csd=12.32 if _i in (0, 3) else 11.23, top=[("bump", 1.78, 2.53, .16, .62), ("bump", 21.05, 21.85, .16, .62)])
+MORE["kzc/y_vozy", 1].update(num=[21.70], numb=[2.80]); MORE["kzc/y_vozy", 2].update(num=[21.70], numb=[2.80])

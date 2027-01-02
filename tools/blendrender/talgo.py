@@ -6,35 +6,54 @@ sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
 from loco import *
 W_=(222,223,220); RF=(160,165,168); SH=(140,145,149); OG=(224,100,22); TX=(50,53,56); SK=(40,43,46); GN=(70,160,60)
 KIND=["TG6","TA6","TC6","TB6","TB6R","TB6Z"]; ML=dict(TG6=12.2,TB6Z=12.4); NEXT=dict(TG6=True,TB6Z=False)
-WIN4=[(1.31,1.85),(2.13,2.66),(2.94,3.42),(3.70,4.23)]; WIN6=[(1.15,1.55),(1.73,2.15),(2.50,2.91),(3.25,3.66),(4.01,4.43),(4.76,5.17)]; WZ=[(1.74,2.44),(2.64,3.33),(3.53,4.18)]
 SEC=section([(.44,1.40),(.86,1.455),(2.60,1.47),(2.92,1.43)],3.365,2.6)
-def leo(p,q,u,z,u0,z0,h):
-    """three orange dots, the slash under them, "leo" over "express"; h = the height of it all"""
-    for a,b in ((.07,.88),(.28,.74),(.49,.60)): p.put(q&(np.hypot(u-u0-a*h,z-z0-b*h)<h*.083),OG)
-    a=(u-u0)/h; b=(z-z0)/h; p.put(q&(np.abs(b-.10-a*.62)<.085)&(a>.0)&(a<.56),OG); letters(p,q,u,z,u0+h*.72,z0+h*.50,h*.46,"leo",TX,.62); letters(p,q,u,z,u0+h*.72,z0,h*.42,"express",TX,.60)
+def bold(p,q,u,z,a,b,z0,h,t,col,fat=.045):
+    """lettering as heavy as Leo Express writes it, from a to b"""
+    for d,e in ((0,0),(fat,0),(0,fat),(fat,fat)): letters(p,q,u-d,z-e,a,z0,h,t,col,(b-a)/len(t)*5/6/h)
+def leo(p,q,u,z,u0,z0,k):
+    """three orange dots, the slash under them, "leo" over "express"; k = size, 1 on the generator car ("Talgo VI Bratislava-Petržalka 1")"""
+    for a,b in ((.13,1.40),(.48,1.19),(.81,.99)): p.put(q&(np.hypot(u-u0-a*k,z-z0-b*k)<k*.135),OG)
+    a=(u-u0)/k; b=(z-z0)/k; t=np.clip(((a-.11)*.80+(b-.09)*.45)/(.80**2+.45**2),0,1); p.put(q&(np.hypot(a-.11-t*.80,b-.09-t*.45)<.105),OG); f=.05*k; bold(p,q,u,z,u0+1.30*k,u0+2.72*k,z0+.84*k,.80*k,"leo",TX,f); bold(p,q,u,z,u0+1.27*k,u0+4.66*k,z0+.05*k,.76*k,"express",TX,f)
+def louvre_(p,g,z): p.put(g,(196,198,196)); p.put(g&(np.mod(z,.115)<.05),(96,100,104))
 def paint(p,k,L):
-    x,z,f=p.x,p.z,p.flank; m=L-x; c=m/L*6; u=np.where(p.y>0,m,x); left=p.y>0; ay=p.ay; p.put(z>0,W_); p.put(z<.86,SK); p.put(z>2.96,RF); p.put((z>2.86)&(z<2.98),SH); K6=L/6; at=lambda a,b: np.where(left,a,L-b)
-    p.put(~f,(34,35,38)); q=f&(z>.9)
+    x,z,f=p.x,p.z,p.flank; m=L-x; u=np.where(p.y>0,m,x); left=p.y>0; ay=p.ay; p.put(z>0,W_); p.put(z<.97,SK); p.put(z>3.10,RF); p.seam(np.abs(z-3.10)<.014,.7)
+    p.put(~f,(34,35,38)); q=f&(z>.97)
     if k in("TA6","TB6","TC6","TB6R","TB6Z"):
-        W=WIN6 if k=="TB6R" else WZ if k=="TB6Z" else WIN4; p.seam(f&(np.abs(z-1.42)<.012),.8)
-        for a,b in W: p.win(f,m,a*K6,b*K6,1.52,2.46,.12,frame=.05,fcol=(30,32,35),lit=True)
-        d={"TA6":(4.66,5.22),"TB6":(4.66,5.22),"TB6Z":(.72,1.26)}.get(k)
-        if d: a,b=d[0]*K6,d[1]*K6; p.put(f&(m>a)&(m<b)&(z<2.86)&(z>.46),OG,.4); e=np.minimum(m-a,b-m); p.put(f&(e>-.03)&(e<.04)&(z<2.86),(96,46,20)); g=(a+b)/2; p.win(f,m,g-.26,g+.26,1.55,2.5,.16,frame=.04,fcol=(34,35,37),lit=True)
-        if k=="TB6": leo(p,q,u,z,at(.35,2.05),1.28,.56)
-        if k=="TC6": letters(p,q,u,z,at(9.85,12.0),1.86,.44,"BISTRO",OG,.62)
-        if k=="TB6R":                                                       # the network map over the windows, as read
-            r=u/K6; li=lambda a,b,za,zb: p.put(q&(r>a)&(r<b)&(np.abs(z-(za+(zb-za)*(r-a)/(b-a)))<.085),OG,.4); li(.64,3.64,2.0,2.0); li(3.60,3.86,2.0,2.58); li(3.60,3.86,2.0,1.40); li(3.84,5.2,2.58,2.58); li(3.84,5.45,1.40,1.40); [p.put(q&(np.hypot((r-s)*K6,z-w)<.11),(84,88,100)) for s,w in ((.66,2.0),(1.41,2.0),(2.16,2.0),(2.91,2.0),(3.60,2.0),(4.4,2.58),(5.18,2.58),(4.5,1.40),(5.43,1.40))]; [p.word(q&(r>.3),r*K6,s*K6-.55,s*K6+.55,2.66,2.84,c,size=.07) for s,c in ((.66,TX),(1.41,TX),(2.16,OG),(2.91,TX),(4.1,TX),(5.3,TX))]; [p.word(q,r*K6,s*K6-.5,s*K6+.5,1.08,1.24,c,size=.065) for s,c in ((2.9,TX),(3.6,OG),(4.5,TX),(5.3,TX))]
-        if k=="TB6Z": [[p.put(q&left&(m>4.78*K6)&(m<5.22*K6)&(z>a)&(z<b),(176,181,184)),p.put(q&left&(m>4.78*K6)&(m<5.22*K6)&(z>a)&(z<b)&(np.mod(z,.11)<.045),(118,123,127))] for a,b in ((1.2,2.02),(2.14,2.9))]
-    else:
-        leo(p,q&left,u,z,.95,.98,1.66); leo(p,q&~left,u,z,L-5.62,.98,1.62); p.put(q&(c>5.05)&(c<5.86)&(rr(m,z,5.08*K6,5.84*K6,1.30,1.90,.28)),GN); p.word(q,m,5.2*K6,5.75*K6,1.5,1.7,(226,234,224),size=.05)
-        for a,b,z0,z1,y_ in ((.60,.92,2.28,2.9,0),(2.85,3.47,2.25,2.9,0),(3.63,3.93,2.25,2.9,0),(2.45,2.80,2.36,2.9,1),(3.02,3.57,2.25,2.9,1),(3.78,4.22,2.02,2.9,1)): g=q&(left==bool(y_))&(m>a*K6)&(m<b*K6)&(z>z0)&(z<z1); p.put(g,(172,177,180)); p.put(g&(np.mod(z,.11)<.045),(112,117,121))
-        d=q&rr(m,z,4.47*K6,4.92*K6,1.0,2.84,.05); p.seam(d&~rr(m,z,4.50*K6,4.89*K6,1.04,2.80,.04),.55)
+        d=m if k=="TB6Z" else x                                            # metres from the end with the door
+        W=[] if k=="TB6R" else [(2.75+2.0*i,4.30+2.0*i) for i in range(3 if k=="TB6Z" else 4)]
+        for a,b in W: p.win(f,d,a,b,1.78,2.48,.12,frame=.04,fcol=(44,46,48),lit=True)
+        if k=="TB6R":
+            for a in (1.87,3.49,5.16,6.77,8.43,9.73): p.win(f,x,a,a+.87,1.75,2.47,.10,frame=.04,fcol=(44,46,48),lit=True)
+        if k in("TA6","TB6","TB6Z"):
+            g=f&rr(d,z,.63,1.77,.60,2.90,.16); p.put(f&rr(d,z,.59,1.81,.56,2.94,.18),(150,92,58)); p.put(g,OG,.4); p.win(f,d,.86,1.50,1.95,2.45,.14,frame=.035,fcol=(38,36,36),lit=True); p.put(g&(np.abs(d-1.60)<.05)&(np.abs(z-1.72)<.12),(214,214,210))
+            p.win(f,d,.22,.58,1.80,2.36,.15,frame=.05,fcol=(26,27,30),lit=True)
+            for h in (f&left,f&~left): v=u[h&(np.abs(d-.42)<.12)]; len(v) and letters(p,h,u,z,v.mean()-.11,2.56,.34,"1" if k=="TA6" else "2",(146,148,150),.60)
+            for h in (f&left,f&~left): v=u[h&(np.abs(d-3.35)<.5)]; len(v) and (p.word(h,u,v.mean()-.60,v.mean()+.05,2.66,2.80,TX,size=.05,much=.5),p.word(h,u,v.mean()+.10,v.mean()+.60,2.66,2.80,OG,size=.05,much=.5))
+        if k in("TA6","TB6"): p.win(f,d,11.10,11.58,1.98,2.36,.08,frame=.04,fcol=(60,62,64),lit=False)
+        if k=="TB6": leo(p,q&~left,u,z,10.30,1.12,.46); leo(p,q&left,u,z,.50,1.12,.46)
+        if k=="TC6": bold(p,q&~left,u,z,10.75,12.6,1.88,.44,"BISTRO",OG,.03); bold(p,q&left,u,z,.5,2.35,1.88,.44,"BISTRO",OG,.03)
+        if k=="TB6R":                                                       # the network map, measured on "Talgo VI Bratislava-Petržalka 3"
+            K_=(56,62,74); li=lambda a,b,za,zb: p.put(q&(u>a)&(u<b)&(np.abs(z-(za+(zb-za)*(u-a)/(b-a)))<.062*(1.4 if za!=zb else 1)),OG,.4); li(1.56,7.9,2.09,2.09); li(7.9,8.42,2.09,2.71); li(7.9,8.42,2.09,1.54); li(8.4,9.5,2.71,2.71); li(8.4,9.51,1.54,1.54); p.put(q&(np.abs(u-6.39)<.062)&(z>1.52)&(z<2.09),OG)
+            [p.put(q&(np.hypot(u-a,z-1.54)<.045),OG) for a in np.arange(9.7,10.8,.185)]; [p.put(q&(np.hypot(u-a,z-1.52)<.045),OG) for a in (6.58,6.70,6.82)]; [p.put(q&(np.hypot(u-4.78,z-b)<.045),OG) for b in (2.24,2.37,2.50)]
+            [p.put(q&(np.hypot(u-a,z-b)<.105),c) for a,b,c in ((1.56,2.09,K_),(3.11,2.09,K_),(4.78,2.09,K_),(6.39,2.09,K_),(7.9,2.09,K_),(8.4,2.71,K_),(9.5,2.71,K_),(8.4,1.54,K_),(9.51,1.54,K_),(10.95,1.54,K_),(6.39,1.52,K_),(7.04,1.52,OG),(4.78,2.69,OG))]
+            for a,b,c,h,o in ((1.43,2.17,2.60,.14,0),(2.73,3.48,2.60,.21,0),(4.92,5.49,2.60,.14,1),(6.12,6.65,2.60,.14,0),(7.38,7.99,2.60,.14,0),(8.24,8.82,2.88,.14,0),(9.68,11.04,2.61,.21,0),(5.17,6.47,1.13,.22,0),(6.94,7.86,1.13,.14,1),(8.26,8.67,1.14,.14,0),(9.24,9.77,1.14,.14,0),(10.18,11.07,1.14,.14,0)): p.word(q,u,a,b,c,c+h,OG if o else TX,size=.05 if h<.2 else .07,much=.56)
+        if k=="TB6Z": [louvre_(p,q&left&(x>1.24)&(x<2.18)&(z>a)&(z<b),z) for a,b in ((1.25,2.05),(2.15,2.95))]
+    else:                                                                  # the generator car, its right side measured on "Talgo VI Bratislava-Petržalka 1", the other by the drawing
+        for h,U in ((q&~left,u),(q&left,L-u)):                              # U = metres from the joint
+            for a,b,c,e in (((4.22,4.85,2.29,2.92),(5.20,6.56,2.29,2.92),(7.14,8.02,1.75,2.92),(10.31,10.93,2.30,2.93)) if h is not None and not (h&left).any() else ((3.3,4.1,2.02,2.9),(4.45,5.6,2.25,2.9),(6.0,6.7,2.36,2.9))): louvre_(p,h&(U>a)&(U<b)&(z>c)&(z<e),z)
+            p.seam(h&rr(U,z,2.18,3.06,1.31,2.96,.06)&~rr(U,z,2.21,3.03,1.34,2.93,.05),.6)
+        p.seam(q&~left&rr(u,z,5.16,6.62,1.27,3.0,.06)&~rr(u,z,5.19,6.59,1.30,2.97,.05),.6)
+        leo(p,q&~left,u,z,6.75,1.32,1.0); leo(p,q&left,u,z,.92,1.32,1.0)
+        g=q&(z>1.32)&(z<1.97)&np.where(left,rr(u,z,L-1.89,L+1,1.32,1.97,.30),rr(u,z,-1,1.89,1.32,1.97,.30)); p.put(g,GN)
+        for h,a in ((q&~left,.24),(q&left,L-1.35)): p.word(h,u,a,a+1.05,1.66,1.80,(232,240,230),size=.05,much=.5); p.word(h,u,a,a+1.10,1.42,1.60,(232,240,230),size=.06,much=.58)
+        for h,a in ((q&~left,1.56),(q&left,L-.28)): p.put(h&(np.abs(np.hypot(u-a,z-1.64)-.11)<.035),(232,240,230))
     e={"TG6":1,"TB6Z":-1}.get(k)
-    if e:                                                                  # the free end: an orange frame round a white face with the gangway door
-        s=p.nx*e>.05; mm=(L-x) if e>0 else x; yy=p.y*e; near=mm<1.5; p.put(near&((mm<.62)|s),W_); r=near&(((mm<.95)&(ay>1.16))|s&(z>2.66)|(z>2.90)&(mm<.95)); p.put(r&(z>.86),OG); p.put(near&s&(z<.90),SK); g=s&(p.nx*e>.6)
-        p.put(g&rr(yy,z,-.40,.40,.95,2.62,.06),(128,134,139),.5); p.put(g&rr(yy,z,-.24,.24,1.72,2.48,.06),(36,40,44),.2); [p.put(g&rr(yy,z,a-.20,a+.20,1.66,2.46,.06),(40,48,54),.2) for a in (-.72,.72)]
-        light(p,e,s&(z<1.5),np.hypot(ay-.84,z-1.18),.13); corner(p,e,1.18,.98,1.5,.13,1.0,L)
-    p.weather(2.96,dirt=.7,light=.1,soot=[],ends=(.5,L-.5))
+    if e:                                                                  # the free end, "Talgo VI Bratislava-Petržalka 4": an orange frame, white face, grey door, two windows, twin lamps
+        s=p.nx*e>.05; mm=(L-x) if e>0 else x; yy=p.y*e; near=mm<1.5; p.put(near&((mm<.62)|s),W_); p.put(near&(((mm<.66)&(ay>1.20))|s&((z>3.02)|(ay>1.26)|(z<1.35))|(z>2.95)&(mm<.66)),OG); g=s&(p.nx*e>.6)
+        p.put(g&rr(yy,z,-.42,.42,1.05,3.02,.05),(136,142,150),.5); p.put(g&rr(yy,z,-.15,.15,1.95,2.72,.10),(40,44,48),.2); [p.put(g&rr(yy,z,a-.37,a+.37,2.17,2.90,.08),(44,46,50),.2) for a in (-.84,.84)]
+        letters(p,g,-yy,z,-1.12,1.86,.20,"le.cz",OG,.8); p.put(g&(np.abs(-yy-.83)<.36)&(z>1.86)&(z<2.08),GN); p.put(g&rr(ay,z,.62,1.04,1.60,1.80,.10),(196,190,188))
+        light(p,e,s&(z<1.9),np.hypot(ay-.74,z-1.70),.10); corner(p,e,1.70,.98,1.9,.13,1.5,L)
+    p.weather(3.10,dirt=.7,light=.1,soot=[],ends=(.5,L-.5))
 def car(k):
     L=ML.get(k,13.1)
     def make():

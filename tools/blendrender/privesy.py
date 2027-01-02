@@ -1,6 +1,7 @@
 # The old railcar trailers: KŽC Bix 020 and bar car RBix (18.5 m), KŽC Bmx 050 and Amx (24.72 m), MBM Blm 5-2243 (12.2 m). Openings off the side drawings
-# on kzc.cz (72.3 px/m) and vlaky.net; shape, ends, roof and steps after "Olomouc, hlavní nádraží, 020.222", "020.260" and "050.113", "Bmx Olomouc 3" and
-# "Slezský železniční spolek, výletní vlak, Orlová, vůz řady 050" (Wikimedia Commons). Bmx: ten equal windows between the doors, spread evenly.
+# on kzc.cz (72.3 px/m) and vlaky.net; shape, ends, roof and steps after "Olomouc, hlavní nádraží, 020.222", "020.260" and "050.113", "Rudná u Prahy, Bix 035",
+# "Slezský železniční spolek, výletní vlak, Orlová, vůz řady 050" (Wikimedia Commons). Bmx measured anew on 2 January 2027 on "Bmx 765 KŽC Olomouc
+# 2019-03-26 01" and "05": ten windows 1.89 m apart, the doors nearer to the ends than the drawing had them, wine red, skirts pulled down at the ends.
 # m = metres from the front, u = metres from the left end as the side is seen.
 import sys,os,numpy as np
 sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
@@ -9,18 +10,19 @@ from coach import door,running,digit
 CR,RD,RF=(218,211,178),(168,32,40),(150,151,148); DKR=(64,26,28); ALU=(160,163,160); YE=(222,180,36); PX=1338/18.5
 _w=lambda l: [(a/PX,b/PX) for a,b in l]
 BIX=dict(L=18.5,z0=.72,top=3.80,wall=3.34,hw=1.45,N=.40,rnd=(.95,3.0,.10),roof=([3.34,3.50,3.66,3.76,3.80],[0,.06,.40,.95,1.7]),win=_w([(107,141),(173,240),(279,346),(470,537),(579,646),(691,758),(800,867),(991,1058),(1097,1164),(1196,1230)]),doors=_w([(383,445),(895,957)]),wz=(2.09,2.96),bog=2.97)
-BMX=dict(L=24.72,z0=.80,top=4.00,wall=3.26,hw=1.45,N=.50,rnd=(1.0,2.9,.10),roof=([3.26,3.46,3.70,3.88,3.97,4.00],[0,.05,.34,.90,1.5,2.2]),win=[(1.38,2.16)]+[(4.28+i*1.665,5.46+i*1.665) for i in range(10)]+[(22.56,23.34)],doors=[(2.55,3.45),(21.27,22.17)],wz=(2.06,2.94),bog=3.9)
+BMX=dict(L=24.72,z0=.80,top=4.00,wall=3.26,hw=1.45,N=.50,rnd=(1.0,2.9,.10),roof=([3.26,3.46,3.70,3.88,3.97,4.00],[0,.05,.34,.90,1.5,2.2]),win=[(.79,1.61)]+[(3.18+i*1.89,4.54+i*1.89) for i in range(10)]+[(23.11,23.93)],doors=[(1.76,2.70),(22.02,22.96)],wz=(2.12,3.14),bog=3.91)
 KIND={"kzc/bix":["bix","rbix"],"kzc/bmx":["bmx"],"mbm-rail/blm":["blm"]}[FAM]
 def old(p,K,k):
-    L=K["L"]; x,z,f,ay=p.x,p.z,p.flank,p.ay; m=L-x; mm=np.minimum(x,m); w=K["wall"]; p.put(z>0,CR); p.put(z<1.87,RD); p.put(z>w+.02,RF); big=k=="bmx"
+    L=K["L"]; x,z,f,ay=p.x,p.z,p.flank,p.ay; m=L-x; mm=np.minimum(x,m); w=K["wall"]; p.put(z>0,CR); p.put(z<1.87,RD); p.put(z>w+.02,RF); big=k=="bmx"; RW=(140,28,46); YL=(216,184,72); big and (p.put(z<=w+.02,(212,208,190)),p.put(z<2.05,RW),p.put(z>w+.02,(126,127,129)))
     if k=="rbix": p.put((z>w-.20)&(z<=w+.02),RD)
-    if big: p.put((z>w-.14)&(z<=w+.02),RD); p.put((z>1.06)&(z<1.15)&(z<1.8),CR)
+    if big: p.put((z>w-.02)&(z<=w+.06),RW); p.thin((z>1.11)&(z<1.17),(212,208,190))
     for s,left in ((f&(p.y>0),True),(f&(p.y<0),False)):
         u=m if left else x; fl=lambda l:[w_ if left else (L-w_[1],L-w_[0]) for w_ in l]; z0,z1=K["wz"]
-        for a,b in K["win"]: p.win(s,m,a+.02,b-.02,z0,z1,.10,frame=.045,fcol=ALU if big else (70,62,52),lit=True); p.put(s&(m>a+.06)&(m<b-.06)&(np.abs(z-z1+.28)<.022),ALU)
+        for a,b in K["win"]: p.win(s,m,a+.02,b-.02,z0,z1,.10,frame=.045,fcol=(62,60,58) if big else (70,62,52),lit=True); p.put(s&(m>a+.06)&(m<b-.06)&(np.abs(z-z1+(.42 if big else .28))<.022),ALU)
         for a,b in K["doors"]: d=s&(m>a)&(m<b)&(z<3.12); p.seam(d&((np.minimum(m-a,b-m)<.04)|(z>3.08)),.45); big or p.put(s&(m>a+.04)&(m<b-.04)&(z>1.87)&(z<3.08),CR); p.win(s,m,(a+b)/2-.24,(a+b)/2+.24,z0,z1,.06,frame=.035,fcol=ALU,lit=True); p.put(d&(z<1.02)&(z>.9),YE)
-        if big: a,b=K["doors"][0]; digit(p,s,u,z,(b+.34 if left else L-b-.34),2,(150,40,44),2.2,2.72)
-        if k=="rbix": letters(p,s,u,z,7.7,2.98,.20,"BAROVY VUZ",(206,150,28),.72)
+        if big:
+            [digit(p,s,u,z,c,2,(70,30,36),2.46,2.78) for c in (2.88,L-2.88)]; c=12.36; letters(p,s,u,z,c-.26,1.70,.20,"CSD",YL,.72); p.put(s&(np.abs(u-c+.18)<.05)&(np.abs(z-1.945)<.025),YL); p.word(s,u,c-.64,c+.64,1.44,1.57,YL,size=.05,much=.62); p.word(s,u,c-.14,c+.14,1.24,1.36,YL,size=.05,much=.62); [p.word(s,u,a,b,.92,1.02,YL,size=.045,much=.5) for a,b in ((3.3,5.3),(9.4,15.6))]; continue
+        if k=="rbix": letters(p,s,u,z,7.9,w-.17,.15,"BAROVY VUZ",(228,172,70),.80)
         p.word(s,u,L/2-2.6,L/2+1.4,1.36,1.46,(214,196,150),size=.05,much=.55)
     for e in (1,-1):                                                        # the rounded ends: a door in the middle, big panes round the corners
         mk=m if e>0 else x; yy=p.y*e; g=(p.nx*e>.05)&(mk<2.2); near=mk<1.6; z0,z1=K["wz"]; fl=(p.nx*e>.55)
@@ -38,8 +40,11 @@ def trailer(k):
         for s in (-1,1):
             for a,b in K["doors"]: A,B=L-b,L-a; box(A+.04,B-.04,s*1.30-.10,s*1.30+.13,.62,.80,(40,40,41),.8); [box(A+.03,B-.03,s*1.34-.12,s*1.34+.12,z,z+.05,YE,.7) for z in (.36,.64)]
         for e in (1,-1): at=lambda a:(L-a if e>0 else a); buffers(at(0),e,z=1.02,y=.875,rect=False,col=(52,50,50),reach=K["N"]+.1); hook(at(.06),e,1.0); hoses(at(.25),e)
-        for c in np.arange(2.9,L-2.4,1.9 if k!="bmx" else 2.6): prim("cyl",(c,0,K["top"]+.05),(.30,.30,.16),(128,129,126),.6); prim("cyl",(c,0,K["top"]+.14),(.40,.40,.04),(112,113,110),.6)
-        if k=="bmx": [trap(c-.8,c+.8,.5,K["top"]-.08,K["top"]+.10,(128,129,126),.2,.15,(70,71,70)) for c in (4.2,L-4.2)]
+        for c in np.arange(2.9,L-2.4,1.9) if k!="bmx" else (3.42,L-1.50): prim("cyl",(c,0,K["top"]+.05),(.30,.30,.16),(128,129,126),.6); prim("cyl",(c,0,K["top"]+.14),(.40,.40,.04),(112,113,110),.6)
+        if k=="bmx":
+            [trap(c-.28,c+.28,.30,K["top"]-.06,K["top"]+.10,(112,113,112),.12,.10,(84,85,84)) for c in (8.9,17.05)]
+            for e in (1,-1): c=L-2.3 if e>0 else 2.3; q_=e*1.02; [box(c-.66,c+.66,q_-.26,q_+.26,3.66,3.74,(118,119,118),.7),box(c-.60,c+.60,q_-.20,q_+.20,3.74,3.77,(46,46,47),.8)]           # the louvre on the shoulder of the roof, one a side
+            for e in (1,-1): a,b=(L-1.70,L-.62) if e>0 else (.62,1.70); box(a,b,-1.36,1.36,.44,.84,(112,22,37),.5,.10)
         running(L,K["bog"],(50,51,52),True,seed=len(k)+4,wb=2.3 if k!="bmx" else 2.5)
     return make,L
 # ---------------------------------------------------------------- the Blm: eight-cornered, the doors in the walls that run in to the ends
