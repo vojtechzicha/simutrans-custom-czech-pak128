@@ -61,7 +61,11 @@ def buslinezlutozelena(G): return P((196,206,40),extra=mark(lambda p,s,u,z,a,G:p
 def arrivatyrkys(G):                                                          # turquoise, cream mask round the front corner, a thin yellow line at bumper height
     return P((66,172,178),nose=(240,232,206),extra=lambda p,m,x,z,R,Lf:(p.put(p.flank&(m<1.15)&(z<G.BZ),t((240,232,206))),p.put(p.flank&(np.abs(z-.58)<.045)&(m>1.15),t((244,200,40)))))
 def zdar(G):
-    B_=(36,84,170); return P(rear=B_,rbump=WH,sill=(206,30,34),extra=lambda p,m,x,z,R,Lf:p.put(p.flank&(z<G.BZ)&(x<1.9-1.4*np.clip((G.BZ-z)/(G.BZ-.3),0,1)),t(B_)))
+    B_,R_=(36,84,170),(206,30,34)                                              # "Autobus na Palackého třídě": a red band under the windows, three blue strokes leaning to the tail, a red and blue flash on the nose
+    def f(p,m,x,z,R,Lf):
+        b=level(G,m); q=p.flank&(z<b-.02); p.put(q&(z>b-.25)&(m>1.5)&(x>.25),t(R_)); d=x-.10-1.25*np.clip((z-.35)/(G.BZ-.35),0,1); p.put(q&(z<b-.25)&(d<.55)&((d<.16)|((d>.24)&(d<.38))|(d>.46)),t(B_))
+    n=lambda a,b:lambda p,m,x:(m<1.2)&(p.nx>.3)&(np.abs(p.z-(.88 if G.kind=="cn" else 1.04))<.10)&(p.y>a)&(p.y<b)
+    return dict(P(rear=B_,rbump=WH,extra=f),swap=[(n(-.10,.62),t(WH),t(R_)),(n(.70,.98),t(WH),t(B_))])
 def dvurkralove(G):                                                           # green waist band and skirt, between them the town's photographs as fields of colour: lions, the arcaded square, glass baubles
     g=(66,166,56)
     def f(p,m,x,z,R,Lf):
@@ -124,7 +128,11 @@ def tqm(G):                                                                   # 
     def l(p,s,u,z,a,G): h=min(.34,G.BZ-.74); letters(p,s,u,z,a,G.BZ-.12-h,h,"TQM",t((40,52,150)) and (40,52,150),.80,0)
     return P((246,202,12),led=WHITE_LED,extra=and_(f,lambda p,m,x,z,R,Lf:(l(p,Lf,m,z,G.A0+.52,G),l(p,R,-m,z,-(G.A0+1.55),G))))      # "Opava, Janská, SOR C 10,5 společnosti TQM (01)": the name over the foot of the stripes
 def rvs(G): return P((244,230,160),roof=(246,234,176),low=[(.80,(48,132,220))],chin=(244,230,160),rbump=(244,230,160))
-def krodos(G): return P(extra=lambda p,m,x,z,R,Lf:p.put(p.flank&(z>.72)&(z<G.BZ-.04),t((74,156,230))),rear=(74,156,230),rbump=WH)
+def krodos(G):                                                                # "Zlín, Malenovice, ZPS, autobus Krodos Bus": a blue band under the windows, round the tail too, white over and under it; the name in navy and white behind the front wheel
+    def f(p,m,x,z,R,Lf):
+        p.put(p.flank&(z>.72)&(z<level(G,m)-.04),t((74,156,230))); h=min(.36,G.BZ-.86)
+        for s,u,a in both(R,Lf,m,G.A0+.55,G.A0+2.35,G): letters(p,s,u,z,a,.80,h,"KRODOS",(24,40,92),.70,0)
+    return dict(P(extra=f,rear=(74,156,230),rbump=WH,rframe=WH,rtop=WH),swap=[(lambda p,m,x:(x<.7)&(p.z>1.74),t((74,156,230)),t(WH))])
 def zgroup(G):                                                                # "Kroměříž, Crossway (2 generace)" (7Z7 0104, places off measure/crossway_2024.py): a navy hill and a green one before it behind the front wheel; over the rear axle a tall thin green ring from the skirt to the roof, navy above, green below, a white tree, a navy hill down to the corner
     V,N=(38,140,66),(44,50,100); a0,a1=G.A0,G.AX[1][0]; c=a1+1.45; top=getattr(G,"GT",2.85)
     def l(p,m,x,z,R,Lf):
@@ -240,7 +248,7 @@ def veolia(G): z=getattr(G,"rub",None) or 1.06; return P((214,28,34),roof=(224,3
 def arrivacity(G): return P((206,34,42),extra=mark(lambda p,s,u,z,a,G:p.word(s,u,a,a+1.5,.66,.96,W_,size=.10))(G,mid(G),mid(G)+1.5))
 def stenbus(G): return P((66,178,186),low=[(.72,(246,200,20))],sill=(246,200,20))
 def krnovbila(G): return P(low=[(.62,(44,92,180))],sill=(206,40,44))
-def cartour(G): return P(roof=WH,low=[(9,(198,200,202))],nose=WH,rear=WH,rbump=(198,200,202),extra=lambda p,m,x,z,R,Lf:p.put(p.flank&(z>G.BZ-.72)&(z<G.BZ+.01),t((184,48,44))))        # a red-orange band under the windows over a silver-grey lower body
+def cartour(G): return P(roof=WH,low=[(9,(198,200,202))],nose=WH,rear=WH,rbump=(198,200,202),extra=lambda p,m,x,z,R,Lf:p.put(p.flank&(z>G.BZ-.72)&(z<G.BZ+.01),t((204,76,44))))        # a red-orange band under the windows over a silver-grey lower body
 def bruntal(G): return P(extra=mark(lambda p,s,u,z,a,G:([p.put(s&(u>a)&(u<a+1.5)&(np.abs(z-.98+.11*i-.05*np.sin((u-a)*4))<.045),c) for i,c in enumerate(((30,140,140),(80,170,70),(110,180,226)))],p.word(s,u,a,a+1.5,.46,.64,(34,46,104),size=.09)))(G,mid(G),mid(G)+1.5),late=ring(G,"green"))
 def havirov(G): return P((36,126,206),roof=(66,150,222),led=GREEN_LED)
 def njred(G): return P((214,30,38),chin=(214,30,38))
