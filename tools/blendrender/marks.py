@@ -25,7 +25,7 @@ def cdname(p,x,L,a,b,z0,col,h=.36,cap=.26,lx=None):
         c,d=at(L,a,b,left); z=p.z; w=1.75*h; cdlogo(p,q,u,z,c,z0,h,col); text(p,q,u,z,c+w+.10,z0+(h-cap)*.45,cap,"České dráhy",col,width=d-c-w-.10)
 def digit(p,q,u,z,c,d,col,z0=2.14,z1=2.80):
     """the class: 1 or 2, drawn in strokes"""
-    h=z1-z0; w=h*.30; t=.055
+    h=z1-z0; w=h*.30; t=min(.055,h*.13)
     if d==1: p.put(q&(np.abs(u-c-.03)<t)&(z>z0)&(z<z1),col); p.put(q&(np.abs((z1-z)-(c-u)*1.1-.02)<t*1.2)&(u<c+.02)&(u>c-w),col)
     else: k=z1-w; p.put(q&(np.abs(np.hypot(u-c,z-k)-w+.03)<t)&((z>k)|(u>c)&(z>k-w*.7)),col); p.put(q&(np.abs((u-c+w*.9)-(z-z0)*(w*1.55/(h-w)))<t*1.25)&(z>z0)&(z<k-w*.4),col); p.put(q&(np.abs(u-c)<w)&(z>z0)&(z<z0+2*t),col)
 def klass(p,q,u,c,d,col,back,z1=3.06,rows=3,h=.42):
