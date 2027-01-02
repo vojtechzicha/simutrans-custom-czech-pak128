@@ -30,8 +30,6 @@ def make(base="uw",H=2.95,bz=1.20,gt=None,f=None,b=None,rake=.34,bow=(.34,3.2,.1
         mir=lambda c,z=E:ears(c,out=1.41,fwd=.05,z=(z-.98,z-.38),arm=(.55,1.16,z-.10),size=(.18,.26))); d.update(k); return d
 V=lambda z0=.80,z1=1.50:("v",1.06,1.24,z0,z1)
 # ---- MAN: the city buses of 2018 ("MAN NL 280 Lion's City 12C EfficientHybrid", "Man Lion's City 12C RTCA"), the ones before ("Horní Počernice, autobus 354", "Depo Hostivař, autobus ČSAD Benešov"), Lion's Intercity, Regio ("BL LK MAN 780"), Coach
-TYPES["lr"]=make(H=3.38,bz=1.66,rake=.66,bow=(.46,2.7,.16),f=dict(lo=(1.16,1.24),w=1.16,disp=.60,dz=.22,e=5,bar=(.80,.06,.56,(44,47,51)),badge=("text",1.00),lamp=(.70,1.20,.66,.90,.14,SI,False)),b=dict(win=(1.00,.12,.92),lamp=("r",1.00,1.20,.84,1.50),bump=.66,plate=1.10,grille=(-.6,.6,1.3,1.6)))
-TYPES["lc"]=make(H=3.72,bz=1.86,rake=.80,bow=(.52,2.6,.18),f=dict(lo=(1.10,1.24),w=1.18,disp=.42,dz=.20,e=4,bar=(.78,.055,.66,DK),badge=("text",.98),lamp=(.60,1.24,.66,.86,.24,(70,74,79),True)),b=dict(win=(.96,.14,.98,.2),lamp=V(.84,1.52),bump=.66,plate=.96))
 # ---- Mercedes: Citaro O 530 and Conecto ("Autobus 1071 Veolia", "13-07-28-Ústí-32", "Brno, Autotec 2008, Mercedes-Benz Conecto"), Citaro C2, Intouro / Integro, Tourismo
 # ---- Scania Citywide and Interlink
 TYPES["il"]=make(H=3.40,bz=1.70,rake=.50,f=dict(lo=(1.06,1.14),w=1.17,disp=.70,mask=(.72,.66),badge=("dot",.88),lamp=(.70,1.22,.62,.90,.10,(60,64,68),True)),b=dict(win=(1.02,.10,.92),lamp=("r",1.02,1.20,.84,1.50),bump=.62,plate=1.00))
