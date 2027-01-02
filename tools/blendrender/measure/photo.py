@@ -24,4 +24,4 @@ def fetch(names,width=2560,out=None):
 if __name__=="__main__":
     if sys.argv[1]=="--list":
         for c in sys.argv[2:]: f,s=category(c); print(f"== {c}: {len(f)}"); [print("  ",x) for x in f]; s and print("   subcategories:",", ".join(s)); time.sleep(.5)
-    else: print("\n".join(fetch(dict(a.split("=",1) for a in sys.argv[1:])).values()))
+    else: [print(*fetch(dict([a.split("=",1)])).values(),flush=True) for a in sys.argv[1:]]
