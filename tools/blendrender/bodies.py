@@ -239,4 +239,18 @@ def dekstra(fam,L,n,gas):
     st="stratos" in fam; w=4.35 if st else 4.75; d=w-4.75; a=.995+w; B_=7.765 if st else 8.48
     D=((1.70,2.63),(a+.78,a+2.02)); R=_P(2.69,4.56+d/2,a+.74); L_=_P(2.25,3.98+d/3,5.62+d*.7,7.28+d,a+2.34); G_=((3.1,5.4,.80,.18,"fair"),) if gas and fam.startswith("odis") else ((3.6,5.0,.55,.10,"ac"),)
     return dict(B=B_,J=(),AX=(.995,a),DR=D,R=R,L=L_,SR=(),SL=(),leaf=2,band=(-1,B_-a-2.36),parts=G_,bz=([0,1.10,1.60,2.2],[1.24,1.24,1.36,1.41]),type="str" if st else "dek",extra=dict(reds=[(2.55,4.26)]))
-MEASURED={"sc":citywide,"ros":rosero,"dek":dekstra}
+# ---------------------------------------------------------------- Setra MultiClass: every length off Setra's own drawings (measure/setra400.py, setra500.py)
+_SE={"415_le":(12.33,2.69,9.03),"416_le":(13.04,2.71,9.75),"418_le":(14.64,2.71,9.745,11.35),"415_h":(12.20,2.80,8.93),"417_ul":(14.05,2.80,9.14,10.75),"419_ul":(14.98,3.15,10.08,11.67),"510_le":(10.51,2.71,7.21),"515_le":(12.21,2.71,8.91),"516_le":(12.92,2.71,9.62),"518_le":(14.52,2.71,9.62,11.22)}
+def setra(fam,L,n,gas):
+    k=next(k for k in _SE if "s_"+k in fam); B_,*ax=_SE[k]; a,z=ax[1],ax[-1]; plz=fam.startswith("idpk/")
+    if k[0]=="5":                                                           # the 500 LE: double doors, a pillar in the colour of the body between the low and the high windows
+        d=(a-2.91,a-1.53); e=(B_-.33,); n_=1 if B_<11 else 2 if B_<13 else 3; R=_P(*([2.10,3.37] if B_>11 else [2.10]),*posts(3.40 if B_>11 else 2.12,d[0]-.02,1.75)[1:])+_P(*[a-1.13+i*(B_-a-.80)/2 if len(ax)<3 else a-1.13+i*(B_-a+.80)/3 for i in range(3 if len(ax)<3 else 4)]); g=a-1.15
+        L_=_P(.50,1.26,3.15,min(4.95,a-3.0),a-1.62)+_P(a-1.16,a-.69,*([a+.66] if len(ax)<3 else [a+.95,a+2.4]),B_-.28); hy="hybrid" in fam
+        return dict(B=B_,J=(),AX=tuple(ax),DR=((.435,1.815),d),R=R,L=L_,SR=(R[-1],),SL=(L_[1],),slide=(2.10,2.62),bar=True,leaf=2,band=(-1,-.2),parts=((4.8,8.3,.80,.14,"ac"),)+(((z+.2,z+2.0,.85,.26,"fair"),) if hy else ((B_-1.3,B_-.9,.25,.09,"fair"),)),GR=(B_-1.44,B_-.34,.46,1.38),VL=((z+1.21,z+1.59,.64,1.05),(z+1.86,z+2.25,.64,1.05),(z+2.47,z+2.95,1.26,1.53)),bz=([0,a-1.59,a-1.58,B_],[1.29,1.29,1.73,1.73]),bzR=([0,a-1.50,a-1.49,B_],[1.29,1.29,1.73,1.73]),type="se5",extra=dict(pill=((a-1.53,a-1.15),(a-1.59,a-1.19))))
+    if "_le" in k:                                                          # the 400 LE: single wide doors, the black field sweeps up behind the second one
+        d=(a-2.70,a-1.56); R=_P(1.88,3.34,4.98,d[0]-.04)+(_P(d[1]+.04,9.70+(a-9.03),B_-.45) if len(ax)<3 else _P(d[1]+.04,10.41,12.0,B_-.36)); L_=_P(.50,1.33,3.35,5.03,6.75+(a-9.03),d[1]+.3)+_P(d[1]+.34,a+.70,*([a+2.0] if len(ax)>2 else []),B_-.42); s=B_-12.33
+        sw=([0,a-2.96,a-1.98,B_],[1.24,1.24,1.82,1.84]) if plz else ([0,9.42+s*.6,10.1+s*.75,10.76+s*.9,11.25+s,11.74+s,B_],[1.24,1.24,1.33,1.50,1.66,1.84,1.84])      # the kraj's paint covers the sweep: a slanting step (8P2 9547)
+        return dict(B=B_,J=(),AX=tuple(ax),DR=((.45,1.61),d),R=R,L=L_,SR=(R[-1],),SL=(L_[1],),slide=(2.45,2.70),leaf=1,band=(-1,.40),parts=((a-2.6,a-.2,.85,.16,"ac"),(B_-1.6,B_-1.2,.25,.09,"fair")),GR=(B_-1.43,B_-.35,.45,1.12),VL=(B_-.89,B_-.40,1.42,1.72),bz=sw,bzR=sw,type="se4")
+    m={"415_h":(6.18,7.51),"417_ul":(6.38,7.765),"419_ul":(7.31,8.67)}[k]; f=ax[0]-2.80; w=(B_-.34-m[1]); R=_P(1.48+f*.4,3.47+f,5.24+f,m[0]-.04)+_P(*[m[1]+.04+(w-.04)*i/(2 if len(ax)<3 else 3) for i in range(3 if len(ax)<3 else 4)]); L_=_P(.50,1.45)+_P(*posts(1.55,B_-.34,1.75))
+    return dict(B=B_,J=(),AX=tuple(ax),DR=((.44,1.32),m),R=R,L=L_,SR=(R[-1],),SL=L_[1::3],slide=(2.45,2.70),leaf=2,band=(-1,.33),parts=((m[0]-1.2,m[0]+1.3,.85,.15,"ac"),(B_-1.0,B_-.7,.25,.09,"fair")),GR=(B_-1.38,B_-.32,.45,1.38),VL=(B_-.89,B_-.40,1.42,1.72),bz=([0,.50,.95,1.42,1.60,B_],[1.19,1.19,1.35,1.60,1.77,1.77]),type="se4")
+MEASURED={"sc":citywide,"ros":rosero,"dek":dekstra,"se4":setra,"se5":setra}

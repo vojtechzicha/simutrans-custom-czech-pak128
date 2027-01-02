@@ -187,9 +187,10 @@ def plzenskykraj(G):                                                          # 
     def f(p,m,x,z,R,Lf):
         b=level(G,m); p.put((p.flank|(m<1.0))&(p.ay>1.0)&(z<b+.01)&(m>.5)&(x>.25),t(B_)); q=p.flank&(z<b-.02)&(z>.30); bf=float(level(G,np.array([A0+1.2]))[0]); br=float(level(G,np.array([Ar]))[0])
         for s in (Lf,R):
-            s=s&q; A0>2 and (arc(p,s,m,z,(A0-1.75,.60),(A0-1.25,bf-.10),(A0-.25,bf-.06),K3) if s is not R and not any(a<1 for a,_ in G.DR if False) else None)
-            arc(p,s,m,z,(A0+.75,bf+.05),(A0+1.30,bf-.28),(A0+1.85,.38),K3); Ar-A0>4.6 and arc(p,s,m,z,(Ar-1.15,br+.05),(Ar-1.85,br-.25),(Ar-2.15,.38),K3[::-1]); arc(p,s,m,z,(Ar-1.05,br-.22),(Ar+.75,br+.02),(Ar+1.55,.52),K3[::-1])
-            B-Ar>2.9 and arc(p,s,m,z,(B-1.05,.50),(B-.45,.62),(B-.02,1.02),K3)
+            s=s&q; A1=G.AX[1][0]; h=min(br-.34,1.50)                          # the places off 8P2 9547 (measure/setra400.py)
+            if A0>2: arc(p,s,m,z,(A0-1.75,.70),(A0-1.35,bf-.22),(A0-.45,bf-.02),K3)
+            arc(p,s,m,z,(A0+(.40 if A0>2 else .75),bf+.05),(A0+1.20,bf-.26),(A0+1.95,.48),K3); A1-A0>4.6 and arc(p,s,m,z,(A1-1.15,float(level(G,np.array([A1-1.2]))[0])+.04),(A1-1.72,br-.45),(A1-1.90,.62),K3[::-1])
+            arc(p,s,m,z,(Ar-1.20,h-.04),(Ar+.25,h+.28),(Ar+1.40,.50),K3[::-1]); B-Ar>2.9 and arc(p,s,m,z,(B-1.75,.74),(B-.95,.84),(B-.25,min(1.42,br-.05)),K3)
     w=lambda p,s,u,z,a,G:p.word(s,u,a,a+1.05,G.BZ-.34,G.BZ-.20,t((226,234,244)),size=.07); H=G.BZ+(.16 if dy else .50); nose=lambda p,m,x:(p.ay<(.50 if dy else .80))&(m<(1.1 if dy else .9))&(p.z<1.46)
     return P(low=[(G.BZ+.01,B_)],chin=WH,nose=WH,rear=B_,rbump=B_,extra=and_(f,mark(w)(G,A0+2.0,A0+3.1)),swap=[(lambda p,m,x:(x<.6)&(p.z>H),t(B_),t(WH)),(nose,t(WH),t(B_))]+([] if dy else [(lambda p,m,x:(p.ay<.80)&(m<.5)&(p.z<.8),t(WH),t(B_))]),
              ends=lambda p,m,x,z,G:p.word((x<.3)&~p.flank,-p.y,-.52,.52,H-.34,H-.20,t((226,234,244)),size=.07),late=lambda p,m,x,z,R,Lf:[p.put(R&(m>a+.07)&(m<b-.07)&(np.abs(m-(a+b)/2)>.03)&(z>zd)&(z<G.BZ-.04),t((214,196,44))) for a,b in D if a>A0+1.6])

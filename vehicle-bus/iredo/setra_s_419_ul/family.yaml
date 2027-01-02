@@ -38,7 +38,7 @@ vehicles:
       retire_month: 12
       waytype: road
       freight: Passagiere
-      length: 9
+      length: 10
       engine_type: diesel
       power: 315
       gear: 54
