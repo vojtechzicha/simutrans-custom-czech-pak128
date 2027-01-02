@@ -27,7 +27,7 @@ display:
 #
 # Sprites: a 3D model in the new style (January 2027). The low-floor trams of Škoda and Stadler
 # are one model (`lowfloor.py`), in the scale of the trains: 1 m is as long on a tram as on the ČD
-# 847. The joints hang over the two middle bogies; their places (10.95 and 20.45 m) are estimated
+# 847. The joints hang over the two middle bogies; their places (11.0 and 20.4 m) are measured
 # from photographs. `<livery>@2x.png` is the same sheet at double size, shown when zoomed in.
 # Regenerate: `python tools/blendrender/sheet.py dpp/15t4`.
 

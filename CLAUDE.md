@@ -275,7 +275,8 @@ A livery is only new paint on the same model. Lettering is a hint, not text. A l
 | **Trams**: `t3.py` | every Tatra T3 and its rebuilds (T3R, T3R.P, T3R.PV, T3R.EV, T3G, T3P, T3M), the low-floor T3R.PLF and T3R.SLF, K3R-N |
 | `t1.py` | T1, T2, T2R |
 | `kt8.py` | KT8D5N, KT8D5R.N1 / .N2 / .N2P, T6A5 |
-| `vario.py` | Vario LF, LFR, LF plus, LF plus/o, LF2, LF2 plus, LF3, LF3/2, LF2/2 IN, EVO1, EVO1/o, EVO2 |
+| `vario.py` | Vario LF, LFR, LF plus, LF plus/o, LF2, LF2 plus, LF3, LF3/2 |
+| `evo.py` | EVO1, EVO1/o, EVO2, Vario LF2/2 IN |
 | `astra.py` | LTM 10.08, 03T Astra and Anitra, T2001 and 01 Trio, 05T Vektra |
 | `lowfloor.py` | 13T, 14T, 15T, 39T, 40T, 45T, 52T, Tango NF2 |
 | `funicular.py` | the cars of the Petřín funicular, 1985 and 2026 (`vehicle-rail/dpp/`): level on slopes, as the game draws every vehicle, and `battery` vehicles, so their track needs no catenary |
@@ -293,10 +294,15 @@ A livery is only new paint on the same model. Lettering is a hint, not text. A l
 - The spec holds the joints (`cuts`), the cross section, `front` and `rear`, `paint(p, m, k)`, the bogies and what stands on the roof; `go(rows(spec))` runs it. In `families.py` a tram has `mode="tram"` (`_tram`), and `joints=True` if it has joints; every section gets a row of its own.
 - A livery is a function that paints the walls and returns what differs: doors, mask, lamps, pantograph, display. The doors are on the right side, `p.side(-1)`.
 - A bogie under a joint is drawn by halves, one in each section; a lamp seen round the corner needs `tcorner`, because `corner` counts from the end of the section.
-- A photograph at an angle gives the whole side when three points on it are known (ends, joints): m = (p u + q) / (r u + 1). Published bogie distances fix the joints: 7.5 m on the Varios and the KT8D5.
+- **Every tram was measured again on 2 January 2027** (owner: "have you put the same level of detail to trams? if not, could you check?"), like the buses. `measure/TRAMS.md` lists every type with its photographs, what had been wrong and what was not seen. A new tram is measured the same way:
+  1. `measure/photo.py KEY="Commons file name"` fetches photographs into `$PHOTOS`, `thumbs.py` shows a category, `grid.py` enlarges a cut with a pixel grid.
+  2. A module with `cam.py` holds the readings. Give it the lens from the camera data (`focal`) and the ground (`Cam.rail`, the feet of the wheels or the foot of the skirt). On a curve every section gets a camera of its own.
+  3. The length never comes from one slanting picture: take a wheelbase, a published bogie spacing or the symmetry of the tram (`line.py`, `symline.py`).
+  4. `measure/tlay.py FAMILY/LIVERY MODULE OUT.png PHOTO:rows` lays the model over the photographs, `measure/beside.py` puts the sheets beside them.
+- **Most trams are narrower at the cab**: `taper(m)` in the spec. T3 and Vario narrow from the inner edge of the end doors by 17 cm a metre, KT8D5 and T6A5 have a flat face between two slanting walls, the ForCity Smarts and the Tango a face of 1.3 m. `gap` is half the length of the bellows, about .4 m.
 - **The turquoise trams of Ostrava carry the city's three exclamation marks** (owner), over the second door on the door side: seen on the 39T, Tango, KT8 (1505) and LF2 (1401), drawn on every turquoise type by `tram.ostrava`. They are drawn full and a pixel wide; outlined as on the real cars they would vanish. The blue and yellow cars have none.
 - A car turned round in a back-to-back pair (`…/o`) is the same model with `turned`, its red lamps at the cab.
-- **Not seen on a photograph**: Křižík's cars and the Trabuko (they follow the earlier drawings), the lengths of the historic cars, the joints of the 15T and 45T and the doors of the 52T (estimated), the exclamation marks on the single Vario and the LF3.
+- **Not seen on a photograph**: Křižík's cars, the Trabuko, the closed horse car of Brno; the lengths of the historic cars are estimated. The rest of the list is the last column of `measure/TRAMS.md`.
 
 **An open hull shows its inside**: a cross section must end at the middle of the roof (`(0, z)`), or the lamps of the far end shine through.
 

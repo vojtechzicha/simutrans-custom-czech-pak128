@@ -16,7 +16,7 @@ display:
 #
 # Sprites: a 3D model in the new style (January 2027). All trams of Pragoimex are one model
 # (`vario.py`), in the scale of the trains: 1 m is as long on a tram as on the ČD 847. The body is
-# 15.1 m long on bogies 7.5 m apart; doors and windows are solved by perspective on photographs.
+# 15.1 m long on bogies 7.5 m apart; doors and windows are measured on photographs (`measure/TRAMS.md`).
 # `<livery>@2x.png` is the same sheet at double size, shown when zoomed in. Regenerate: `python
 # tools/blendrender/sheet.py dpmo/variolf_plus_o`.
 

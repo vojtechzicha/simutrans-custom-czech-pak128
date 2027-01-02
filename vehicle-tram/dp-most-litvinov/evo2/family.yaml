@@ -29,9 +29,9 @@ display:
 # +EVO2+EVO2b — so EVO2.prev allows another EVO2b and EVO2b.next allows another
 # EVO2.
 #
-# Sprites: a 3D model in the new style (January 2027). All trams of Pragoimex are one model
-# (`vario.py`), in the scale of the trains: 1 m is as long on a tram as on the ČD 847. The front
-# section is the longer one (11.7 of 21.65 m); doors and windows are solved by perspective on
+# Sprites: a 3D model in the new style (January 2027). The EVOs and the Vario LF2/2 IN are one model
+# (`evo.py`), in the scale of the trains: 1 m is as long on a tram as on the ČD 847. The front
+# section is the longer one (12.2 of 21.65 m); doors and windows are measured on
 # photographs. `<livery>@2x.png` is the same sheet at double size, shown when zoomed in.
 # Regenerate: `python tools/blendrender/sheet.py dp-most-litvinov/evo2`.
 

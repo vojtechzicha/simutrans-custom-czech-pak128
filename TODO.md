@@ -22,7 +22,7 @@ the owner's. Later the other vehicles, stations and buildings follow.
 - [x] Every diesel unit and railcar of every operator, 46 families (1 January 2027; table in `CLAUDE.md`).
 - [x] Every electric and battery unit, 29 families, and the Prague metro (1 January 2027).
 - [x] Every locomotive, 44 families, and every coach and control car, 38 families (1 January 2027).
-- [x] Every tram, 68 families (1 January 2027).
+- [x] Every tram, 68 families (1 January 2027); all measured again on photographs on 2 January 2027, `tools/blendrender/measure/TRAMS.md`.
 - [x] Everything above drawn again a third larger, 470 sheets (1 January 2027, the owner: "committing to larger scale").
 - [ ] Platforms for the longer trains, in the owner's save: 101 metro and 14 railway platforms done, 31 metro platforms and many at railway stations can only
   grow with new track. The owner rebuilds Vyškov, Hradec Králové hl. n., Staré Město and Masarykovo nádraží.

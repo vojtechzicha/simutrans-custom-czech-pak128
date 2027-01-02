@@ -26,9 +26,9 @@ display:
 # per passenger, running / fixed cost per passenger as the PMDP EVO2), split evenly; weight
 # and power per section.
 #
-# Sprites: a 3D model in the new style (January 2027). All trams of Pragoimex are one model
-# (`vario.py`), in the scale of the trains: 1 m is as long on a tram as on the ČD 847. Two
-# sections of 11.3 m, the joint over the middle bogie; doors and windows are solved by perspective
+# Sprites: a 3D model in the new style (January 2027). The EVOs and the Vario LF2/2 IN are one model
+# (`evo.py`), in the scale of the trains: 1 m is as long on a tram as on the ČD 847. Two
+# sections of 11.3 m, the joint over the middle bogie; doors and windows are measured
 # on photographs. `<livery>@2x.png` is the same sheet at double size, shown when zoomed in.
 # Regenerate: `python tools/blendrender/sheet.py pmdp/variolf2_2in`.
 
