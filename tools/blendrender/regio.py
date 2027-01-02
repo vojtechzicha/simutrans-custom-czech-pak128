@@ -10,7 +10,7 @@ from bodies import BODIES,VARIANT,sorcn,sorc,irisle,irisline,crossway,MEASURED,c
 def measured(fc,V,hf):
     """a body with a table of its own in bodies.py and a face in busface.py: the same way as buses.py"""
     T=dict(TYPES[V.pop("type",fc)]); V=city({k:v for k,v in V.items() if v is not None},{}); V["AX"]=[(m,"s" if i==0 else "t") for i,m in enumerate(V["AX"])]; G=body({**T,**V,"kind":fc,"HF":hf})
-    o={**S,**dict(body=None,nose=None,mask=None,corner=None,band=None,fstripe=None,chin2=None,pod_ac=None),**regliv.paint_of(FAM,LIV,G)}; o["nose"]=o["nose"] or o["body"]; return rows(spec(G,o))
+    o={**S,**dict(body=None,nose=None,mask=None,corner=None,band=None,fstripe=None,chin2=None,pod_ac=None),**regliv.paint_of(FAM,LIV,G)}; o["nose"]=o["nose"] or o["body"]; o["mirror"]=o["body"] if getattr(G,"mirbody",False) and o["mirror"]==S["mirror"] else o["mirror"]; return rows(spec(G,o))
 def one(q):
     if MEASURED.get(q[0]) and (V:=MEASURED[q[0]](FAM,q[1],len(q[3]),q[6])): return measured(q[0],V,q[7])
     fc,B,AX,DR,AC,h,gas,hf=q; hf=hf or (fc=="irb" and "/irisbus_crossway_1" in "/"+FAM.split("/")[1]); T=dict(TYPES[fc if fc in TYPES else "cw"]); r0=AX[1]; md=[b for a,b in DR if 2.5<b<r0]; x0=(max(md) if md else r0-2.0)+.12

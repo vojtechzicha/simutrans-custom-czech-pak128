@@ -57,7 +57,8 @@ def sides(p,m,x,z,o,G):
     top=o["roof"]; WD_=getattr(G,"wd",WD); RG=rings(G.AX,m,z,WD_)*(WD/WD_)                 # small wheels: the same rings round a smaller circle
     if getattr(G,"bzR",None): BZ=np.where(y<0,np.interp(m,*G.bzR),BZ)            # the door side has a belt of its own
     p.put(z>-9,top,.35); bands(p,z<BZ+.01,z,o["low"]); p.put((z>=BZ)&(z<G.EDGE)&(ay>1.0),o["cant"] or top); side=fl|(m<1.0)|(x<.6)
-    if G.style=="band": a0,b0=(G.band or (-1,99)); p.put(fl&(z>BZ)&(z<GT)&(m>a0)&(m<G.B-b0 if b0<90 else True),BLK,.42)
+    if G.style=="band": a0,b0=(G.band or (-1,99)); e_=getattr(G,"rend",None); p.put(fl&(z>BZ)&(z<GT)&(m>a0)&(m<G.B-b0 if b0<90 else True)&((x>np.interp(z,*e_)) if e_ else True),BLK,.42)      # rend = a slanting or curved rear end of the black band
+    getattr(G,"shape",None) and G.shape(p,m,x,z,fl,o,G)                          # what the body itself adds: swooshes, trims, the decks of a double-decker
     o["cantline"] and p.put((ay>1.0)&(z>GT)&(z<GT+.12),o["cantline"]); o["sill"] and p.put(fl&(z>BZ-.11)&(z<BZ+.05),o["sill"])
     fm=getattr(G,"film",None)                                                # the black film of the CN 12,3: under the raised windows, so that the belt looks straight, and up the edge of the roof
     if fm: fm!="roof" and p.put(fl&(p.z>1.47)&(p.z<1.72)&(m>G.hump[0]-.1)&(x>G.band[1]),BLK,.42); p.put((ay>1.02)&(z>G.GT-.02)&(z<2.49-.14*np.clip((m-G.hump[0])/(G.hump[1]-G.hump[0]),0,1))&(m<G.hump[1])&(m>.9),BLK,.35)

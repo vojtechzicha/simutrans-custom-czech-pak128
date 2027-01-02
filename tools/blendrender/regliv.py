@@ -328,8 +328,22 @@ def fashion(G):                                                               # 
 def cernametal(G): return P((52,54,58))
 def fialova(G): return P((124,70,178))
 def vinova(G): return P((126,28,44))
-def zlutostribrna(G): return P((246,190,30),extra=lambda p,m,x,z,R,Lf:(p.put(p.flank&(z<1.0)&(m>G.A0+.8)&(x>3.2)&(noise(np.floor(m/.9)*.9,0*z,.9,3)>.4),t((176,180,186))),p.word(Lf,m,G.A0+.9,G.A0+3.2,1.16,1.42,(196,34,40),size=.12),p.word(R,-m,-G.A0-3.2,-G.A0-.9,1.16,1.42,(196,34,40),size=.12)))
-def rjzluta(G): return P((246,190,30),extra=lambda p,m,x,z,R,Lf:(p.word(Lf,m,G.A0+.9,G.A0+3.2,1.06,1.36,(196,34,40),size=.12),p.word(R,-m,-G.A0-3.2,-G.A0-.9,1.06,1.36,(196,34,40),size=.12)))
+def zlutostribrna(G):                                                          # RegioJet's yellow with silver locker doors between the axles (the register's words, no photograph seen)
+    v=rjzluta(G); a,b=G.AX[0][0]+.72,G.AX[1][0]-.72; return dict(v,extra=lambda p,m,x,z,R,Lf:p.put(p.flank&(m>a)&(m<b)&(z<1.60)&(z>.45)&~(R&(m>G.DR[1][0]-.05)&(m<G.DR[1][1]+.05)),t((186,190,194))))
+def studentagency(G):
+    """the Irizar PB of Student Agency (182): the firm's name between bars in dark red over the rear axles, a grey line along the side"""
+    Y=(250,190,16); w=.245; K=t((146,34,40)); L=w*14.6
+    def word(p,m,x,z,R,Lf):
+        for s,u,a in ((Lf,m,G.B-5.9),(R,-m,-(G.B-2.3))):
+            for d in (0,7.55,14.5): p.put(s&(u>a+d*w)&(u<a+d*w+.07)&(z>1.84)&(z<2.30),K)
+            letters(p,s,u,z,a+.55*w,1.88,.38,"STUDENT",K,w/(1.2*.38)); letters(p,s,u,z,a+8.2*w,1.88,.38,"AGENCY",K,w/(1.2*.38))
+    return P(Y,late=word,mirror=t(Y),line=t((150,150,140)))
+def rjzluta(G):
+    """RegioJet's orange-yellow off 326 (9AY 5821), 269 and 286: two red bars, REGIO in red and JET in blue, behind the windows of the double-decker, over the rear axles of the Irizars; yellow mirrors and wheel covers"""
+    Y=(252,180,24); dt=G.kind=="dt"; x0,x1,z0,h=(.55,3.35,2.30,.44) if dt else (3.75,6.95,1.36,.36); w=(x1-x0-.40)/8.
+    def word(p,m,x,z,R,Lf):
+        for s,u,a in ((Lf,m,G.B-x1),(R,-m,-(G.B-x0))): [p.put(s&(u>a+i*.17)&(u<a+i*.17+.09)&(z>z0)&(z<z0+h),t((206,44,48))) for i in (0,1)]; letters(p,s,u,z,a+.42,z0,h,"REGIO",t((206,44,48)),w/(1.2*h)); letters(p,s,u,z,a+.42+5*w,z0,h,"JET",t((52,66,142)),w/(1.2*h))
+    return P(Y,late=word,mirror=t(Y),rim=t(Y),trimline=t((136,140,146)),wing=False,cap=(26,28,31) if dt else None) if dt else P(Y,late=word,mirror=t(Y))
 def expressvys(G): return P(extra=mark(lambda p,s,u,z,a,G:(p.put(s&(np.hypot(u-a-.3,z-1.06)<.20),(96,170,70)),p.word(s,u,a+.7,a+2.4,.92,1.20,(70,76,82),size=.10)))(G,mid(G),mid(G)+2.4))
 def modrametal(G): return P((44,84,156))
 def dpoold(G):                                                                # "Czech Raildays 2012, SOR EBN 10,5 (02)": the orange line under the moulding falls before the front wheel to the nose; the red motto on the white edge of the roof
@@ -392,7 +406,7 @@ def dpkv(G):                                                                  # 
     return P(low=[(z1,B_)],chin=B_,rbump=B_,undercrease=True,extra=f,ends=e)
 def dpmb(G): return P(low=[(.74,(216,36,28))],chin=(216,36,28),rbump=(216,36,28),led=GREEN_LED,extra=lambda p,m,x,z,R,Lf:G.HF is False and G.kind=="cw" and p.put(p.flank&(np.abs(z-G.BZ-.06)<.05)&(m>max(b for a,b in G.DR if b<G.AX[1][0])),RD))
 def dpmp(G): R_=(210,30,43); return P(chin=(216,216,216),fstripe=R_,extra=lambda p,m,x,z,R,Lf:(p.put(p.flank&(z>.66)&(z<.90),t(R_)),p.put(p.flank&(z>G.GT)&(z<G.EDGE),t(R_))),cant=R_)
-FAMLIV={"odis/magelys_pro_12_2m/bila":lambda G:P(),"odis/lions_coach_l/bila":lambda G:P(),"mhd-pribram/conecto_lf/pribramcervenocerna":pribramcon,"mhd-pribram/crossway_le_city_12m/pribramcervenocerna":pribramcw,**{f"idsjmk/{k}/borszlutomodra":borstown for k in ("citywide_lf_12m_cng","citywide_ii_lf_11_5m_cng")},**{f"idsjmk/{k}/borszlutomodra":borsjmk for k in ("crossway_le_line_12m","crossway_line_12m","interlink_ld_14_7m")},"idol/zelena":lambda G:P((60,176,60)),"idsok/irizar_i6s_15_4m/arrivamodra":arrivacoach,"idzk/crossway_le_line_13m/zelena":zelzgroup,"mhd-cesky-tesin/scania_citywide_lf_10_9m/ceskytesinbilozluta":tesinsc,"dpp/36tr/fialova":fialova,"idsok/beulas_aura/retrobuszluta":retroblue,"idsok/magelys_pro_12_8m/retrobuszluta":retroblack,"idsok/irisbus_crossway_le_12m/retrobuszluta":retrole,
+FAMLIV={"regiojet/irizar_pb/zluta":studentagency,"regiojet/irizar_i8/zlutostribrna":zlutostribrna,"odis/magelys_pro_12_2m/bila":lambda G:P(),"odis/lions_coach_l/bila":lambda G:P(),"mhd-pribram/conecto_lf/pribramcervenocerna":pribramcon,"mhd-pribram/crossway_le_city_12m/pribramcervenocerna":pribramcw,**{f"idsjmk/{k}/borszlutomodra":borstown for k in ("citywide_lf_12m_cng","citywide_ii_lf_11_5m_cng")},**{f"idsjmk/{k}/borszlutomodra":borsjmk for k in ("crossway_le_line_12m","crossway_line_12m","interlink_ld_14_7m")},"idol/zelena":lambda G:P((60,176,60)),"idsok/irizar_i6s_15_4m/arrivamodra":arrivacoach,"idzk/crossway_le_line_13m/zelena":zelzgroup,"mhd-cesky-tesin/scania_citywide_lf_10_9m/ceskytesinbilozluta":tesinsc,"dpp/36tr/fialova":fialova,"idsok/beulas_aura/retrobuszluta":retroblue,"idsok/magelys_pro_12_8m/retrobuszluta":retroblack,"idsok/irisbus_crossway_le_12m/retrobuszluta":retrole,
   "odis/sor_cn_12/borszlutomodra":bors,"iredo/sor_cn_12/bors":bors,"praha/sor_bn_10_5/bila":whitebelt,"idzk/sor_cn_12/zelena":dukz,"mhd-znojmo/sor_bng_10_5/znojmocervena":znojmosor,"mhd-znojmo/sor_bn_9_5/znojmocervena":znojmosor,
   **{f"{k}/idsjmk":idsjmkman for k in ("brno/lions_city_nl283","idsjmk/lions_city_le_el293","idsjmk/lions_intercity_le_12","idsjmk/lions_intercity_le_12_hybrid")},"dpkv/dpkvbilomodra":dpkv,"dpo/21tr/dpomodrozluta":dpo21,"dpo/scaniaunviurbisdd/dpotyrkysova":urbis,"dpmp/citybus_12m/dpmpbilocervena":lambda G:dict(dpmp(G),chin=(24,25,27)),"regiojet/zluta":rjzluta,"dpmb/dpmbbilocervena":dpmb,"dpmp/dpmpbilocervena":dpmp,"dpmp/bila":bila,"odis/3csadbilozelena":csad3zel,"odis/bila":odisbila,"odis/transdev":transdevruh,"dpp/crossway_le_city_12m/dppcervenobila":lambda G:dppx(G,(38,87,173)),"dpp/dppcervenobila":dppx}
 def paint_of(fam,liv,G):
