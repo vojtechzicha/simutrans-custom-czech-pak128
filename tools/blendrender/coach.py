@@ -28,15 +28,15 @@ def window(p,q,a,w,z,frame=.05,fcol=RUB,frost=FROST,bar=None):
     a0,a1,k=w[:3]; z0,z1=(w[3],w[4]) if len(w)>4 and w[3] is not None else z
     if k=="h": z0=max(z0,z1-.55)
     if k in("f","v") and len(w)<5: z0=z0+(.12 if k=="f" else 0)
-    p.win(q,a,a0+.03,a1-.03,z0,z1,.09,frame=frame,fcol=fcol,lit=k not in "fx"); i=q&rr(a,p.z,a0+.03,a1-.03,z0,z1,.09)
-    if k=="f": p.put(i,frost,.3)
+    p.win(q,a,a0+.03,a1-.03,z0,z1,.09,frame=frame,fcol=fcol,lit=k not in "fex"); i=q&rr(a,p.z,a0+.03,a1-.03,z0,z1,.09)
+    if k in "fe": p.put(i,frost,.3)
     if k=="v": p.put(i&(p.z>z0+.5),frost,.3)
     if k=="x": p.put(i,(58,64,70),.2)
     b=bar or fcol
     if k=="m": p.put(i&(np.abs(a-(a0+a1)/2)<.05),b)
     if k=="t": p.put(i&(np.abs(p.z-(z1-.30))<.032),ALU if sum(fcol)>150 or fcol==RUB else (74,80,92),.4)
     if k=="p": p.put(i&(np.abs(a-(a1-.44))<.035),b)
-    if k=="d": p.put(i&(np.abs(p.z-(z0+z1)/2)<.040),ALU,.4)                # the upper half slides down
+    if k in "de": p.put(i&(np.abs(p.z-(z0+z1)/2)<.040),ALU if k=="d" else fcol,.4)                # the upper half slides down
 def digit(p,q,u,z,c,d,col,z0=2.14,z1=2.80):
     """the class: 1 or 2, drawn in strokes"""
     h=z1-z0; w=h*.30; t=.055
@@ -167,18 +167,29 @@ def euroex(p,S,f,u,m):
     if S.get("www"):                                                       # the name between the lines
         for a in S["www"]: letters(p,f,u,z,a+.46,1.33,.36,"Euro-Express",C,.50,.14); letters(p,f,u,z,a,1.36,.14,"www",C,.62,.14)
     return dict(roof=(128,34,68),edge=3.46,door=R,joint=(70,20,38),skirt=(58,56,56),low=R,ends=(118,26,60),wall=R,logo=None,num=None,wf=(104,24,52),frost=(150,140,146),first=None,overdoor=[(a,b,0xE2DAC4) for a,b in B[1:]])
+SWOOSH=((2.1,3.50,.03),(3.0,3.06,.07),(4.3,2.64,.09),(4.9,2.48,.10),(6.3,2.16,.10),(8.1,2.04,.14),(9.3,2.03,.15),(10.6,2.12,.15),(11.9,2.31,.15),(12.9,2.49,.15),(13.8,2.69,.15),(14.5,2.85,.15),(15.2,3.13,.16),(16.1,3.31,.17),(16.9,3.41,.17),(17.5,3.34,.17),(17.78,3.05,.17),(17.69,2.68,.17),(17.48,2.20,.17),(17.47,1.88,.17),(17.95,1.66,.16),(18.6,1.74,.15),(19.5,1.98,.13),(20.1,2.20,.11),(21.3,2.58,.09),(22.0,2.82,.08),(22.7,3.08,.06),(23.8,3.50,.03))       # Euro-Express' ribbon: metres from the left, height, width
 def euronew(p,S,f,u,m):
-    """Euro-Express since 2025 ("56 80 50-71 118-9 in ES 452", bahnbilder 1444474): magenta, a cream swoosh that touches a crescent moon, paler above it, stars"""
-    z=p.z; R=(162,32,98); C=(232,224,206); P=(190,92,140); p.put(z>0,R); up=1.80+.0650*np.clip(u-10.6,0,20)**1.25; dn=3.42-.345*np.clip(u-5.4,0,9)
-    p.put(f&(u>10.6)&(z>up)&(z<3.40),P); p.put(f&(u>10.3)&(u<24.4)&(np.abs(z-up)<.10+.004*(u-10)),C); p.put(f&(u>5.4)&(u<9.75)&(np.abs(z-dn)<.10),C)
-    o=np.hypot(u-10.05,z-2.58); i=np.hypot(u-10.42,z-2.66); p.put(f&(o<.84)&(i>.70),C)
-    for a,b,k in ((7.6,3.18,.10),(8.5,2.55,.08),(21.9,2.0,.10),(19.0,1.35,.09),(23.6,1.55,.08),(3.4,2.9,.08)): p.put(f&((np.abs(u-a)+np.abs(z-b)*.45<k*1.3)|(np.abs(z-b)+np.abs(u-a)*.45<k*1.3)),C)
-    letters(p,f,u,z,3.3,1.24,.28,"COUCHETTE",C,.66); letters(p,f,u,z,12.6,1.22,.30,"www.Euro-Express.eu",C,.56,.10)
-    n=S["row"]==1; return dict(roof=(168,170,172) if n else (150,34,92),edge=3.44,door=R,joint=(84,20,52),skirt=(58,56,56),low=R,ends=(140,28,86),wall=R,logo=None,num=None,wf=(150,152,156) if n else (122,26,74),frost=(160,140,152),first=None)
+    """Euro-Express' new paint, read off the photograph of 56 80 50-71 118-9 (bahnbilder.de 1444474, 24 April 2026): a cream ribbon behind the windows that rolls over once, a crescent, stars, paler skies above it"""
+    z=p.z; R=np.array((184,28,100.)); C=(238,228,182); p.put(z>0,tuple(R)); K=np.array(SWOOSH); t=np.arange(len(K)); T=np.linspace(0,len(K)-1,240); K=np.c_[[np.interp(T,t,np.convolve(np.r_[2*k[0]-k[1],k,2*k[-1]-k[-2]],(.12,.76,.12),"valid")) for k in K.T]].T
+    w=f&(z>.95)&(z<3.52); U,Z=u[w],z[w]; D=np.full(len(U),9.); N=np.zeros(len(U),bool); best=np.zeros(len(U))
+    def on(k): o=np.zeros(w.shape,bool); o[w]=k; return o
+    for a,b in zip(K[:-1],K[1:]):
+        d=b-a; q=np.clip(((U-a[0])*d[0]+(Z-a[1])*d[1])/(d[0]**2+d[1]**2),0,1); e=np.hypot(U-a[0]-q*d[0],Z-a[1]-q*d[1]); k=e<D; D[k]=e[k]; best[k]=a[2]+q[k]*d[2]
+    n=int(np.argmax(np.where((K[:,0]>16)&(K[:,0]<17.6),K[:,1],0))); P=np.r_[K[n:,:2],[[23.8,3.6],[16.9,3.6]]]     # the pale sky: right of the roll, above the ribbon
+    for (x0,y0),(x1,y1) in zip(P,np.roll(P,-1,0)): N^=((y0>Z)!=(y1>Z))&(U<(x1-x0)*(Z-y0)/(y1-y0+1e-9)+x0)
+    pale=np.array((232,178,198.)); g=np.where(N,1-np.clip((U-18.4)/5.2,0,1)*.85,0); up=Z>np.interp(U,K[:n,0],K[:n,1]); g=np.where(~N&up&(U>11)&(U<17.3),np.clip(1-D/.75,0,1)*np.clip((U-11)/3,0,1)*.75,g); g=np.where(~N&~up&(U<13),.55*np.clip(1-np.hypot((U-8.6)/3.6,(Z-1.55)/.95),0,1),g)
+    c=R+(pale-R)*g[:,None]; c=np.round(c/6)*6
+    for v in np.unique(c,axis=0): p.put(on((c==v).all(1)),tuple(v))
+    p.put(on(D<best/2),C); o=np.hypot(u-7.04,z-2.37); i=np.hypot(u-7.54,z-2.53); p.put(f&(o<.83)&(i>.812),C)
+    for a,b,k in ((8.37,3.20,.13),(8.60,2.85,.19),(8.55,2.42,.10),(8.27,2.27,.09),(4.65,2.45,.12),(10.3,2.55,.11),(12.3,2.90,.16),(13.95,2.50,.12),(14.25,2.18,.08),(15.7,2.55,.17),(16.15,2.0,.14),(20.25,2.0,.12),(20.9,1.90,.08),(21.3,1.68,.22)):
+        h=np.arctan2(u-a,z-b); p.put(f&(np.hypot(u-a,z-b)<k*(.42+.58*np.abs(((h*5/(2*np.pi))%1)-.5)*2)**1.0),C)
+    for d in (0,.035): letters(p,f,u-d,z,1.74,1.30,.42,"COUCHETTE",C,.55); letters(p,f,u-d,z,9.9,1.33,.40,"www.Euro-Express.eu",C,.52)
+    for d in (0,.03): letters(p,f,-z-d,u,-3.08,23.36,.22,"COUCHETTE",C,.66)                                                                                # the name once more, standing, beside the last window
+    p.put(f&(z<1.0),(176,24,60)); n=S["row"]==1; return dict(roof=(168,170,172) if n else (134,46,86),edge=3.50,door=tuple(R),joint=(84,20,52),skirt=(58,56,56),low=(176,24,60),ends=(158,26,88),wall=tuple(R),logo=None,num=None,wf=(150,152,156) if n else (134,18,58),frost=(160,176,172),first=None)
 def alex(p,S,f,u,m):
-    """alex: the grey Z1 coaches ("Alex in Feldmoching - 2025-12 - p01") and the blue ABvmz ("… p04", "Alex nach Prag auf Bahnstrecke Schwandorf-Furth i W"): an orange line, a pale lower body, three strokes and the name"""
-    z=p.z; b=S["row"]==2; U=(34,126,150) if b else (116,119,122); W=(214,214,208); O_=(240,158,42); D=(46,58,74); p.put(z>0,U); p.put(f&(z<1.86),W); p.put(f&(z>1.78)&(z<1.93),O_); p.put(f&(z<1.02),U if b else (84,87,90)); p.put(f&(z>3.30),(206,209,210))
-    for a in S.get("alex",(5.2,)):
+    """alex: the grey Z1 coaches ("Alex in Feldmoching - 2025-12 - p01") and the blue ABvmz ("Praha hlavní nádraží, Alex (01)", "Alex in Feldmoching - 2025-12 - p04"): an orange line, a pale lower body, three strokes and the name"""
+    z=p.z; b=S["row"]==2; U=(28,116,150) if b else (116,119,122); W=(214,214,208); O_=(240,158,42); D=(46,58,74); p.put(z>0,U); p.put(f&(z<1.86),W); p.put(f&(z>1.78)&(z<1.93),O_); p.put(f&(z<1.02),U if b else (84,87,90)); p.put(f&(z>3.30),(206,209,210))
+    for a in S.get("alex",(4.75,)):
         for k in (0,.13,.26): p.put(f&(np.abs(z-1.28-k)<.035)&(u>a)&(u<a+.34-k*.25),D if k else U if b else D)
         [letters(p,f,u-d,z,a+.46,1.22,.50,"alex",D,.52) for d in (0,.05)]
     if "fst" in S: a,b_=S["fst"]; p.thin(f&(z>3.16)&(z<3.29)&(m>a)&(m<b_),YELL)

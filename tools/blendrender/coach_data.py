@@ -1,7 +1,7 @@
 """Coaches as tables: openings in metres, read off side drawings in scale (vagonWEB, kzc.cz) and photographs. coach.py draws them.
 
 CD (ČD) and RJ (RegioJet): one entry a type, `win` = (from, to, kind) from the front buffers, the same place on both sides.
-  kinds: w glass, f frosted (never lit), m with a bar in the middle, t opening upper part, d slides down by half, h half as high, p panorama, s silvery, v lit below and frosted above
+  kinds: w glass, f frosted (never lit), e the same with a bar in the middle, m with a bar in the middle, t opening upper part, d slides down by half, h half as high, p panorama, s silvery, v lit below and frosted above
   door: plug | fold | wing (one narrow leaf above steps) | dbl (two leaves), a fifth value "wall" = in the colour of the body; first = spans with the yellow line; inv = dark window band (restaurant, sleeper, couchette);
   frame: w white, k black, b blue; roofp / roof: shape of the roof; ribs = (from the ends, strength, number on either side), top = what stands on the roof
   (louvre | hatch | fan | box | bump, from, to, half width, across); logo = (side a, side b), logoonly = without the name; apron, endcol, skirt;
@@ -2190,3 +2190,6 @@ PAINT["zssk/vozy_z", "cervenobilasiva"][2]["marks"] = [((m[0] - .35, m[1] - .35)
 for _r, _m in {2: {2.9: 2.85, 21.7: 21.66}, 3: {2.9: 2.27, 21.7: 21.14}}.items():
     PAINT["zssk/vozy_y", "cervenobilasiva"][_r]["marks"] = [((lambda c: (c - .15, c + .15))(_m[round((m[0] + m[1]) / 2, 2)]) + tuple(m[2:])) if m[2] == 2.5 and round((m[0] + m[1]) / 2, 2) in _m else m for m in PAINT["zssk/vozy_y", "cervenobilasiva"][_r]["marks"]]
 _p = PAINT["zssk/vozy_y", "cervenobilasiva"][3]; _p["marks"] = [n for m in _p["marks"] for n in ([tuple(m[:5]) + (dict(m[5] if len(m) > 5 else {}, side=e),) for e in "ab"] if m[2] == 2.5 else [m])]       # its windows stand the same way on either side as one looks at it
+# the couchette's other side, the compartments: every window slides, the lavatories' are milky ("56 80 50-71 118-9", bahnbilder.de 1444474)
+_cob = [(1.80, 2.60, "e")] + [(round(3.08 + 1.893 * i, 2), round(4.24 + 1.893 * i, 2), "d") for i in range(11)] + [(23.80, 24.60, "e")]
+for _T in [_es[i] for i in (0, 1, 2, 3)] + [COACH["leo-express/bvcmz"][0]]: _T["winb"] = _cob
