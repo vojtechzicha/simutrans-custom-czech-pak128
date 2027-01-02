@@ -33,21 +33,16 @@ V=lambda z0=.80,z1=1.50:("v",1.06,1.24,z0,z1)
 # ---- Mercedes: Citaro O 530 and Conecto ("Autobus 1071 Veolia", "13-07-28-Ústí-32", "Brno, Autotec 2008, Mercedes-Benz Conecto"), Citaro C2, Intouro / Integro, Tourismo
 # ---- Scania Citywide and Interlink
 # ---- Iveco coaches: Evadys, Evadys H, Magelys PRO, Arway; Karosa Axer and Recreo; Otokar Vectio
-TYPES["vec"]=make(H=3.04,bz=1.10,gt=2.84,rake=.44,f=dict(lo=(1.04,1.12),w=1.16,mask=(.80,.70),badge=("text",.90),lamp=(.64,1.22,.64,.82,.26,(70,74,79),True)),b=dict(win=(1.02,.10,.90),lamp=V(.80,1.40),bump=.58,plate=.86))
 # ---- coaches: Setra GT-HD and HD, the double-decker S 531 DT, Irizar, Neoplan, VDL Futura, Beulas
 # ---- midibuses: Isuzu NovoCiti and Citibus, BMC, Temsa MD9, VDL MidCity, Solaris Alpino, Rošero First, Dekstra and Stratos
 TYPES["bmc"]=make(H=2.96,bz=1.14,gt=2.68,rake=.38,f=dict(lo=(1.04,1.10),w=1.14,disp=.84,mask=(.82,.72),badge=("dot",.90),lamp=(.64,1.20,.62,.82,.22,(60,64,69),True)),b=dict(black=1.10,win=(1.02,.10,.86),lamp=V(.78,1.42),bump=.56,plate=.84),narrow=0.97,wd=0.9)
 # ---- minibuses on a van: a bonnet, the cab, the built or the factory body
 _van=dict(deep=2.5,lo=(1.30,1.34),w=.92,disp=.44,dz=.16,e=5,bar=(.86,.12,.46,(36,39,43)),badge=("star",.90),lamp=(.60,.92,.74,1.00,.12,SI,True),plate=.50,chin=.64)
-TYPES["cyt"]=make(H=2.92,bz=1.30,gt=2.58,rake=.62,bow=(.50,2.6,.16),rnd=.10,f=dict(lo=(1.32,1.38),w=.98,deep=1.75,disp=.62,dz=.20,e=4,bar=(.84,.09,.52,(40,43,47)),badge=("text",.86),lamp=(.62,1.06,.72,1.00,.10,SI,False),plate=.50,chin=.60),b=dict(win=(.92,.14,.96,.2),lamp=("r",.94,1.12,.72,1.36),bump=.56,plate=.80),end=(.50,.50),nose=[(.30,.10),(.50,.02),(.92,.02),(1.12,.22),(1.28,.62),(2.22,1.16),(2.58,1.36),(2.80,1.72),(2.93,2.30)],drv=(1.38,2.02,1.26),narrow=0.9,wd=0.78)
 TYPES["spr"]=make(H=2.80,bz=1.26,gt=2.36,rake=1.30,bow=(.34,3.0,.12),rnd=.12,f=_van,b=dict(win=(.78,.16,.90),lamp=("v",.88,1.00,.84,1.50),bump=.56,plate=1.00),end=(.34,.34),nose=[(.30,.10),(.50,.02),(.90,.0),(1.10,.10),(1.20,.55),(1.32,.95),(2.20,1.62),(2.52,1.92),(2.70,2.30),(2.81,2.9)],drv=(1.75,2.55,1.24),van=True,narrow=0.8,wd=0.7)
 TYPES["sprb"]=dict(TYPES["spr"],nose=[(.30,.10),(.50,.02),(.90,.0),(1.10,.10),(1.20,.50),(1.32,.85),(2.05,1.40),(2.20,1.20),(2.70,1.30),(2.81,1.6)])
-TYPES["vw"]=make(H=1.96,bz=1.10,gt=1.66,rake=1.10,bow=(.30,3.0,.10),rnd=.14,f=dict(_van,lo=(1.12,1.16),w=.84,disp=0,lamp=(.56,.88,.66,.84,.10,SI,True),bar=(.74,.06,.40,(36,39,43)),badge=("dot",.80)),b=dict(win=(.74,.12,.62),lamp=("v",.80,.92,.80,1.34),bump=.50,plate=.80),end=(.30,.30),nose=[(.30,.10),(.46,.02),(.72,.0),(.92,.12),(1.04,.58),(1.12,.94),(1.62,1.46),(1.80,1.86),(1.97,2.7)],drv=(1.75,2.40,1.08),van=True,narrow=0.75,wd=0.66)
 # ---- single types: Bozankaya SNG 12T of Prague, Ekova Electron 12 and Unvi Urbis DD of Ostrava, Volvo 7900, Škoda 21Tr (their family.yaml names what the photographs show)
-TYPES["tr21"]=make(H=2.94,bz=1.30,gt=2.60,rake=.22,bow=(.24,3.8,.08),rnd=.06,f=dict(lo=(1.14,1.16),w=1.18,top=.10,disp=.80,badge=("dot",.96),lamp=(.74,1.12,.66,.82,0,SI,False),plate=.48),b=dict(win=(1.06,.14,.92),lamp=("r",1.02,1.20,.78,1.40),bump=.58,plate=.86))
 # door mirrors of a van's cab, beside the front edge of its door (on the big buses they hang before the screen)
 def door(w,at=1.45,z=1.42): return lambda c:ears(c,out=w+.15,fwd=-at,z=(z,z+.52),arm=(at+.10,w-.10,z+.30),size=(.16,.22))
-for k_,w_,a_,z_ in (("spr",1.00,1.90,1.36),("sprb",1.00,1.90,1.36),("vw",.95,1.72,1.08)): TYPES[k_]["mir"]=door(w_,a_,z_)
+for k_,w_,a_,z_ in (("spr",1.00,1.90,1.36),("sprb",1.00,1.90,1.36)): TYPES[k_]["mir"]=door(w_,a_,z_)
 for k_,w_ in (("cbus",1.18),("neoc",1.20),("bmc",1.20),("md9",1.20)):                     # narrow midibuses: the arms stay at their wall
     if TYPES[k_].get("narrow",1)<1: TYPES[k_]["mir"]=(lambda w:lambda c:ears(c,out=w+.13,fwd=.05,z=(1.86,2.42),arm=(.55,w-.06,2.62),size=(.16,.24)))(w_)
-for k_ in ("vw",): TYPES[k_]["sdisp"]=False                                 # a plain minibus: no route displays
