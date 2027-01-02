@@ -22,6 +22,16 @@ def prodoor(p,s,m,a,b,z,d0,d1,G):
     if a<1: p.put(q&(z>level(G,m)),BLK,.35); p.glass(q&(m>a+.07)&(m<b-.08)&(z>level(G,m)+.09)&(z<d1-.08),True); p.put(s&rr(m,z,a+.20,b-.11,.48,1.10,.16),BLK,.35); p.glass(s&rr(m,z,a+.26,b-.17,.54,1.04,.13),True)
     else: p.put(q&(z>.56),BLK,.35); p.glass(q&(m>a+.08)&(m<b-.08)&(z>.66)&(z<d1-.08),True)
     p.seam(s&(m>a-.02)&(m<b+.02)&(z>d0)&(z<d1+.02)&~((m>a+.015)&(m<b-.015)&(z<d1-.01)),.35)
+def coachdoor(p,s,m,a,b,z,d0,d1,G,n):
+    """the doors of a coach: a panel in the colour of the body under the glass. G.cdoor = (front, other), each dict(foot=([0, 1], [z at its front edge, z at its rear edge]) or None for a door without glass, low=(z0, z1, margin, round) of a second pane, top, round)"""
+    k=G.cdoor[0 if a<1 else 1]; d1=k.get("top") or d1; q=s&(m>a)&(m<b)&(z>d0)&(z<d1)
+    if k.get("foot"):
+        fz=np.interp((m-a)/(b-a),*k["foot"]); p.put(q&(z>fz),BLK,.35)
+        for i in range(n): x0,x1=a+(b-a)*i/n,a+(b-a)*(i+1)/n; p.glass(q&(m>x0+.06)&(m<x1-.06)&(z>fz+.07)&(z<d1-.08),True)
+    if k.get("low"):
+        z0,z1,e,r=k["low"]; w=s&(rr(m,z,a+e,b-e,z0,z1,r) if r else (m>a+e)&(m<b-e)&(z>z0)&(z<z1)); p.put(w,BLK,.35)
+        for i in range(n): x0,x1=a+(b-a)*i/n,a+(b-a)*(i+1)/n; p.glass(w&(m>max(x0+.05,a+e+.05))&(m<min(x1-.05,b-e-.05))&(z>z0+.05)&(z<z1-.05),True)
+    p.put(s&(z>d0)&(z<d1+.02)&((np.abs(m-a)<.022)|(np.abs(m-b)<.022)|((n==2)&(np.abs(m-(a+b)/2)<.022))|(np.abs(z-d1)<.018)&(m>a)&(m<b)),(26,28,31))
 def cndoor(p,s,m,a,b,z,G,n,full):
     """the doors of the low-entry SOR (measure/sor_cn.py): the front one has a panel in the colour of the body under its slanting glass and a dark pane below the moulding, the others are glass down to the moulding at 0.94 m and painted below, or glass all the way on Prague's"""
     up=.25 if G.HF else 0; mo=.99 if G.HF else .937; q=s&(m>a)&(m<b)&(z>.27)&(z<2.33+up); c=(a+b)/2
@@ -80,6 +90,7 @@ def sides(p,m,x,z,o,G):
         for a,b in D:
             n_=getattr(G,"leaves",{}).get(a) or (2 if b-a>.90 else 1)
             if getattr(G,"pro",False): prodoor(p,s,m,a,b,z,d0,d1,G); continue
+            if getattr(G,"cdoor",None): coachdoor(p,s,m,a,b,z,d0,d1,G,n_); continue
             if getattr(G,"cnd",None): cndoor(p,s,m,a,b,z,G,n_,a>1 and G.cnd=="full"); continue
             if kind=="plug": plugdoor(p,s,m,a,b,d0,d1,o["door"],rim=.075,bot=.16,n=n_)
             else: leafdoor(p,s,m,a,b,d0,d1,o["door"],n=n_*(2 if kind=="fold" else 1),glass=(.20,None),joint=(24,26,29))
