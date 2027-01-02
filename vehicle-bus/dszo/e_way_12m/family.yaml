@@ -16,8 +16,8 @@ display:
 # Iveco E-Way 12M battery-electric of Dopravní společnost Zlín-Otrokovice: 7 cars (912-918, autumn
 # 2026) on lines 32 and 33 (photo of 913-917 on dszo.cz, press release of 8 October 2026: yellow
 # nose over the blue bumper, the yellow battery fairing along the whole roof). The capacity is that
-# of the DSZO Urbanway 12M, the other figures as the Kladno SOR NS 12 electric. No photo of the side
-# doors or the rear seen: they are the Urbanway's.
+# of the DSZO Urbanway 12M, the other figures as the Kladno SOR NS 12 electric. The body is
+# measured on E-Ways of other towns (tools/blendrender/measure/eway.py).
 
 vehicles:
   - id: "E_Way_12M"

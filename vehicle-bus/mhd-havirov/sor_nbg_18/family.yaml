@@ -15,8 +15,7 @@ display:
 
 # SOR NBG 18 (CNG), articulated, pusher. Havířov MHD: 40-0103 (2020), blue since 5/2023. Fixed
 # consist: front section A + powered rear section B. City blue with the white logo and the yellow
-# "město pro život" script, CNG fairings on both sections. Sections 8 + 6 carunits as the DPMHK NB
-# 18.
+# "město pro život" script, CNG fairings on both sections.
 
 vehicles:
   - id: "SOR_NBG_18-A"

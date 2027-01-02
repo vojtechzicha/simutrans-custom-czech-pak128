@@ -15,12 +15,11 @@ display:
   family_cs: "SOR NB 18"
 
 # SOR NB 18 City, 10 units + 1 arriving (189-199, ex-DP Praha, built 2009-11, transferred 7/2024 -
-# 9/2026). Two-section fixed consist: front section A (driver's cab, 3 doors) + powered rear section
-# B (pusher, Iveco Cursor F2B 243 kW, 2 doors); both halves required. Data: 18.75 m, ~150 passengers
-# split 90/60, 243 kW, 80 km/h, ~15 t. Second livery: car 189 (ex-DPP 6668, built 2011, in Most
-# since 12 Sep 2026) still in the DPP city red-white, with the two white roof A/C units flanking the
-# bellows as on 6668 (photo 2026) and the Prague amber displays. Sections 8 + 6 carunits as the
-# DPMHK NB 18 (joint at the real 12.3 m).
+# 9/2026). Two-section fixed consist: front section A (driver's cab, 3 doors) + powered rear
+# section B (pusher, Iveco Cursor F2B 243 kW, 2 doors); both halves required. Data: 18.75 m, ~150
+# passengers split 90/60, 243 kW, 80 km/h, ~15 t. Second livery: car 189 (ex-DPP 6668, built 2011,
+# in Most since 12 Sep 2026) still in the DPP city red-white, with the two white roof A/C units
+# flanking the bellows as on 6668 (photo 2026) and the Prague amber displays.
 
 vehicles:
   - id: "SOR_NB_18-A"

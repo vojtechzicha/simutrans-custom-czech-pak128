@@ -22,13 +22,12 @@ display:
 # #353, #360): all-black front (both decks' glazing + black mask, yellow bumper, "SETRA" band
 # between the headlights, destination display between the decks), full-length black upper-deck
 # window band under a silver roof-edge trim, yellow arrow panel between the decks over the front
-# half (slanted front end, pointed rear end, white pictograms), lower-deck glazing on the front half
-# ending in a diagonal sweep up to the upper band, grey "SETRA" line under the glazing and along the
-# sweep, big red "|| REGIO" + blue "JET" between the decks on the rear half, yellow wheel covers,
-# yellow rear skibox with its own tail lights. The right (door) side is not photographed; it mirrors
-# the left side with the glazed front door and a glazed middle door ahead of the drive axle.
-# Geometry perspective-corrected from the #340 left profile: front axle 2.69 m, drive 9.52, tag
-# 10.87, skibox 0.62 m deep. Length 10 carunits (14.6 m with the skibox at 1.5 m per carunit).
+# half (slanted front end, pointed rear end, white pictograms), lower-deck glazing on the front
+# half ending in a diagonal sweep up to the upper band, grey "SETRA" line under the glazing and
+# along the sweep, big red "|| REGIO" + blue "JET" between the decks on the rear half, yellow wheel
+# covers, yellow rear skibox with its own tail lights. The right (door) side is not photographed;
+# it mirrors the left side with the glazed front door and a glazed middle door ahead of the drive
+# axle.
 
 vehicles:
   - id: "Setra_S531DT"

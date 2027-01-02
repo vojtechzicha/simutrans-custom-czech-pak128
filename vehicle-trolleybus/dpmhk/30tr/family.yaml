@@ -18,12 +18,12 @@ display:
 # 63 standing, 160 kW Škoda 4ML 3444 K/4, 65 km/h, ~10.8 t; 23 was withdrawn 1/2026. - 30Tr with
 # traction battery 29-38 (2018; 38 is the ex-Škoda demonstrator): ~10 km off the wire, 27 + 70
 # passengers. - 30TrDG 17-18 (2012): auxiliary diesel generator set for off-wire running, ~12.8 t,
-# 28 + 38 passengers. 4 doors (the last one behind the rear axle). Livery: DPMHK classic red-yellow-
-# white (since 1995): white roof and front mask, black window band, 2 px yellow band over the red
-# lower body, red bumper; on the left front corner a white panel, then a swept-back yellow and red
-# diagonal; rear: black window, white louvre panel, yellow engine lid, red bumper. Cars in full-body
-# adverts are not modelled. The battery and DG cars run as engine_type battery / diesel so they are
-# not tied to the wire.
+# 28 + 38 passengers. 4 doors (the last one behind the rear axle). Livery: DPMHK classic
+# red-yellow- white (since 1995): white roof and front mask, black window band, yellow band over
+# the red lower body, red bumper; on the left front corner a white panel, then a swept-back yellow
+# and red diagonal; rear: black window, white louvre panel, yellow engine lid, red bumper. Cars in
+# full-body adverts are not modelled. The battery and DG cars run as engine_type battery / diesel
+# so they are not tied to the wire.
 
 vehicles:
   - id: "30Tr"

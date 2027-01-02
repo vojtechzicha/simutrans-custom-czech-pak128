@@ -1,60 +1,140 @@
-# Buses and trolleybuses: what is matched against photographs
+# Buses and trolleybuses: what every body was measured on
 
-Written by `tools/blendrender/measure/buslist.py`. A body is done when it was measured on photographs of both sides, front and rear and the model laid over them. "none" = looked for, no photograph found.
+Written by `tools/blendrender/measure/buslist.py`. Every body stands on the maker's drawing or on photographs of Wikimedia Commons, solved for with `solve.py`; the heads of the scripts name them. The last column is what was looked for and not found, or is assumed.
 
-| Body | variants | liveries | right side | left side | front | rear | measured | laid over | paints | rendered |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| SOR NB 12 / 18, NBG, 30Tr, 31Tr, TNB | 11 | 33 | 1326 (Veolia), Prague 6704 | Brno 7013, Litvínov 198, Plzeň 577 | Prague 3685 | Kielce, Brno 7113 | NB 12 and NB 18 in every door layout | 1326, 7013, 3685 | Brno, Prague, PID, Plzeň, Most after photographs |  |
-| SOR NS 12 / 18, NSG, ENS, 32Tr, 33Tr, TNS | 13 | 58 |  |  |  |  |  |  |  |  |
-| SOR NC 18 | 1 | 1 |  |  |  |  |  |  |  |  |
-| SOR EBN 8 / 9,5 / 10,5 / 11 | 4 | 15 |  |  |  |  |  |  |  |  |
-| SOR CN, CNG, BN, BNG, C, CG | 17 | 92 | Paczków (pure side view), 1TU 7044, Transdev 82-1001, Veolia 1076 | Paczków, Vyškov, Transdev 84-1012, Hranice 4981 | Paczków, 1TU 7044 | BN 9.5 Kielce, Dolní Lomná, Vyškov | 8,5 / 9,5 / 10,5 / 12 / 12,3 m, CNG, doors of the BN | Paczków twice, Vyškov, 1TU 7044 | Transdev, 3ČSAD, ODIS ring, Prague after photographs |  |
-| SOR ICN, ICNG | 5 | 14 |  |  |  |  |  |  |  |  |
-| SOR ICNG of 2025 | 2 | 2 |  |  |  |  |  |  |  |  |
-| Iveco Crossway LE LINE / LE CITY, LINE, PRO (2013) | 13 | 125 | Zlín 907, Všechovice 6, TouGo 1301 and 1281, Dolný Kubín, PRO Dolný Kubín | Semily 374, Všechovice 3, TouGo 1301, Albertville, ČD Bus 1BS 6098 | Všechovice 4, 5, Zlín 907, ČD Bus | Všechovice 1, 2, Dolný Kubín, Rumburk 105 | every length of LE LINE, LE CITY, LINE, PRO; axles off Iveco's sheets DTCLE…, DTCR… | all | PID grey-red (Mladá Boleslav 8207), 3ČSAD; the others open | old white ones only |
-| Iveco Crossway with the face of 2024 | 5 | 9 |  |  |  |  |  |  |  |  |
-| Irisbus Crossway, Crossway LE | 7 | 26 |  |  |  |  |  |  |  |  |
-| Iveco Urbanway, E-Way, 35Tr | 13 | 54 | sheets DTUR092020, Zlín 680, Prague 5515 | Zlín 677 | sheet, Zlín 680, Prague 5515 | sheet, Prague 5518 | 10,5 / 12 / 18 m, diesel, CNG, hybrid | Zlín 677, 680 | Brno, Opava, Pardubice, Zlín, Kladno, PID, Mladá Boleslav, Liberec, Valašské Meziříčí, Tábor after photographs; the others by the old palettes at the right height |  |
-| Irisbus Citelis, Citybus, 24Tr, 25Tr | 6 | 21 |  |  |  |  |  |  |  |  |
-| Iveco Streetway | 4 | 9 |  |  |  |  |  |  |  |  |
-| Solaris Urbino III, Trollino, 26Tr, 27Tr, 28Tr, Alpino | 20 | 49 |  |  |  |  |  |  |  |  |
-| Solaris Urbino IV, 26Tr, 27Tr, 24 m, Perun | 8 | 25 |  |  |  |  |  |  |  |  |
-| Temsa Avenue, 36Tr, E'City | 2 | 5 |  |  |  |  |  |  |  |  |
-| Setra S 4xx LE, S 417 / 419 UL, S 415 H | 6 | 17 |  |  |  |  |  |  |  |  |
-| Setra S 5xx LE | 3 | 10 |  |  |  |  |  |  |  |  |
-| Setra GT-HD | 2 | 2 |  |  |  |  |  |  |  |  |
-| Setra ComfortClass 500 HD | 3 | 6 |  |  |  |  |  |  |  |  |
-| Setra S 431 / 531 DT | 1 | 5 |  |  |  |  |  |  |  |  |
-| MAN Lion's City 2018 (12C, 12E, 10E, 18C) | 3 | 13 |  |  |  |  |  |  |  |  |
-| MAN Lion's City A21 / A23, EL 293, NL 273, G, L, Ü | 7 | 11 |  |  |  |  |  |  |  |  |
-| MAN Lion's Intercity LE | 3 | 8 |  |  |  |  |  |  |  |  |
-| MAN Lion's Regio | 2 | 2 |  |  |  |  |  |  |  |  |
-| MAN Lion's Coach | 2 | 6 |  |  |  |  |  |  |  |  |
-| Mercedes-Benz Citaro O 530, Conecto | 2 | 8 |  |  |  |  |  |  |  |  |
-| Mercedes-Benz Citaro C2 | 3 | 4 |  |  |  |  |  |  |  |  |
-| Mercedes-Benz Intouro, Integro | 2 | 4 |  |  |  |  |  |  |  |  |
-| Mercedes-Benz Tourismo | 4 | 6 |  |  |  |  |  |  |  |  |
-| Scania Citywide LF / LE / Suburban | 12 | 24 |  |  |  |  |  |  |  |  |
-| Scania Interlink | 1 | 1 |  |  |  |  |  |  |  |  |
-| Iveco / Irisbus Evadys, Magelys | 6 | 9 |  |  |  |  |  |  |  |  |
-| Irisbus Arway | 1 | 1 |  |  |  |  |  |  |  |  |
-| Karosa Axer, Recreo | 1 | 3 |  |  |  |  |  |  |  |  |
-| Irizar i4, i6S | 2 | 3 |  |  |  |  |  |  |  |  |
-| Irizar i8, PB | 2 | 3 |  |  |  |  |  |  |  |  |
-| Neoplan Tourliner, Jetliner | 2 | 3 |  |  |  |  |  |  |  |  |
-| VDL Futura | 1 | 2 |  |  |  |  |  |  |  |  |
-| Beulas Aura | 1 | 1 |  |  |  |  |  |  |  |  |
-| Otokar Vectio U LE | 1 | 1 |  |  |  |  |  |  |  |  |
-| Isuzu NovoCiti Life, Citibus | 2 | 15 |  |  |  |  |  |  |  |  |
-| BMC Neocity | 2 | 3 |  |  |  |  |  |  |  |  |
-| BMC Procity, VDL MidCity | 3 | 4 |  |  |  |  |  |  |  |  |
-| Temsa MD9 LE | 1 | 2 |  |  |  |  |  |  |  |  |
-| Rošero First, Cytios | 4 | 22 |  |  |  |  |  |  |  |  |
-| Dekstra LE 37 / LF 38, Stratos | 4 | 23 |  |  |  |  |  |  |  |  |
-| Mercedes-Benz Sprinter, Iveco Daily, Renault Master | 5 | 15 |  |  |  |  |  |  |  |  |
-| Peugeot Expert | 1 | 1 |  |  |  |  |  |  |  |  |
-| Volvo 7900 | 1 | 1 |  |  |  |  |  |  |  |  |
-| Ekova Electron 12 | 1 | 1 |  |  |  |  |  |  |  |  |
-| Unvi Urbis 2.5 DD | 1 | 1 |  |  |  |  |  |  |  |  |
-| Bozankaya SNG 12T | 1 | 1 |  |  |  |  |  |  |  |  |
-| Škoda 21Tr | 1 | 1 |  |  |  |  |  |  |  |  |
+| Body | Variants | Liveries | Scripts in `measure/` | Not seen or assumed |
+| --- | --- | --- | --- | --- |
+| SOR NB 12 / 18, NBG, 30Tr, 31Tr, TNB | 11 | 35 | `sor_nb.py` |  |
+| SOR NS 12 / 18, NSG, ENS, 32Tr, 33Tr, TNS | 13 | 58 |  | the head of `sor_ns.py` names the photographs and what was not seen |
+| SOR NC 18 | 1 | 1 | `sor_nc18.py` | window posts after the NB 18 |
+| SOR EBN 8 / 9,5 / 10,5 / 11 | 3 | 14 | `sor_ebn.py` | the door side of the EBN 8 and 11 |
+| SOR CN, CNG, BN, BNG, C, CG | 18 | 93 | `sor_cn.py`, `sor_c.py` |  |
+| SOR ICN, ICNG | 5 | 14 | `sor_icn.py` | the 12,3: half a metre longer behind the door, as with the CN |
+| SOR ICNG of 2025 | 2 | 2 | `sor_icn.py` | the face of 2025 |
+| Iveco Crossway LE LINE / LE CITY, LINE, PRO (2013) | 13 | 126 | `crossway_le_line.py`, `crossway_le_line_12s.py`, `crossway_le_line_13.py`, `crossway_le_line_108.py`, `crossway_le_line_145.py`, `crossway_le_city_12.py`, `crossway_line_13.py` |  |
+| Iveco Crossway with the face of 2024 | 5 | 9 | `crossway_2024.py` |  |
+| Irisbus Crossway, Crossway LE | 7 | 26 | `irisbus_le.py`, `irisbus_line.py` |  |
+| Iveco Urbanway, E-Way, 35Tr | 13 | 54 | `urbanway.py`, `eway.py` |  |
+| Irisbus Citelis, Citybus, 24Tr, 25Tr | 6 | 21 | `citelis.py` |  |
+| Iveco Streetway | 4 | 9 | `streetway.py` |  |
+| Solaris Urbino III, Trollino, 26Tr, 27Tr, 28Tr, Alpino | 20 | 47 | `solaris3.py` | the doors of the Urbino 15 LE |
+| Solaris Urbino IV, 26Tr, 27Tr, 24 m, Perun | 9 | 27 | `solaris3.py` | the fourth generation off Solaris' own sheets |
+| Temsa Avenue, 36Tr, E'City | 2 | 5 | `skoda_36tr.py` |  |
+| Setra S 4xx LE, S 417 / 419 UL, S 415 H | 6 | 17 | `setra400.py` |  |
+| Setra S 5xx LE | 3 | 10 | `setra500.py` |  |
+| Setra GT-HD | 2 | 2 | `setra_cc400.py` | the S 416's posts, in the rhythm of the S 415 |
+| Setra ComfortClass 500 HD | 3 | 6 | `setra_cc500.py` |  |
+| Setra S 431 / 531 DT | 1 | 5 | `setra_dt.py`, `setra_dt4.py` | the tail of the S 431 DT |
+| MAN Lion's City 2018 (12C, 12E, 10E, 18C) | 3 | 13 | `man_12c.py` |  |
+| MAN Lion's City A21 / A23, EL 293, NL 273, G, L, Ü | 7 | 11 | `man_a21.py` |  |
+| MAN Lion's Intercity LE | 3 | 8 | `man_ile.py` | the doors of the 13 and 14 m ones |
+| MAN Lion's Regio | 2 | 2 |  | off the line drawings in MAN's brochure of 2015 |
+| MAN Lion's Coach | 2 | 6 |  | off the line drawings in MAN's brochure of 2015 |
+| Mercedes-Benz Citaro O 530, Conecto | 2 | 8 | `conecto.py`, `conecto_lf1.py` | the tail of the Conecto LF of 2007 |
+| Mercedes-Benz Citaro C2 | 3 | 4 | `citaro_c2.py` |  |
+| Mercedes-Benz Intouro, Integro | 2 | 4 | `intouro2.py`, `intouro2_tail.py`, `intouro3.py`, `integro.py` | the tails of the Intouro since 2020 (the Tourismo's) and of the Integro |
+| Mercedes-Benz Tourismo | 4 | 6 | `tourismo2.py`, `tourismo3.py` | the tail of the Tourismo of 2006-2017 |
+| Scania Citywide LF / LE / Suburban | 12 | 24 | `citywide.py`, `citywide2.py` | the doors of the 12,6 and 13,7 m ones |
+| Scania Interlink | 1 | 1 | `interlink.py` | the tail; the 14,7 m car is the 12,2 m one made longer |
+| Iveco / Irisbus Evadys, Magelys | 6 | 9 | `evadys.py`, `evadys_tail.py`, `evadys25.py`, `magelys.py` |  |
+| Irisbus Arway | 1 | 1 | `arway.py` | the off side |
+| Karosa Axer, Recreo | 1 | 3 | `axer.py`, `recreo.py` | the 12,8 m Axer: .765 m longer before the rear axle |
+| Irizar i4, i6S | 2 | 3 | `irizar_i4.py`, `irizar_i4b.py`, `irizar_i6s.py` | the axles of the 15,4 m i6S |
+| Irizar i8, PB | 2 | 3 | `irizar_i8.py`, `irizar_pb.py` | the tail of the i8 (the PB's) |
+| Neoplan Tourliner, Jetliner | 2 | 3 | `tourliner.py` | the Jetliner C: no photograph, the Tourliner's face on a lower body; the Tourliner's tail is that of the series before |
+| VDL Futura | 1 | 2 | `futura.py` | the tail, after the side elevation |
+| Beulas Aura | 1 | 1 | `beulas.py` | length and axles |
+| Otokar Vectio U LE | 1 | 1 | `vectio.py` |  |
+| Isuzu NovoCiti Life | 1 | 14 | `novociti.py` | cars of the facelift wear the older face |
+| Isuzu Citibus | 1 | 1 |  | off the drawings in Isuzu's catalogue and two photographs |
+| BMC Neocity and Procity, VDL MidCity, Solaris Alpino | 5 | 7 | `bmc.py`, `alpino.py` | the tail of the Neocity (the Procity's); the MidCity is the Sprinter |
+| Temsa MD9 LE | 1 | 2 | `md9.py` |  |
+| Rošero First | 3 | 21 | `rosero.py` |  |
+| Vehixel Cytios 4 | 1 | 1 | `cytios.py` |  |
+| Dekstra LE 37 / LF 38, Stratos | 4 | 23 | `dekstra.py`, `dekstra_lf.py` |  |
+| Mercedes-Benz Sprinter, Iveco Daily, Renault Master | 5 | 15 | `sprinter.py`, `sprinter907.py`, `daily_van.py` | the lengths of the KHMC conversions; the Feniksbus |
+| Peugeot Expert | 1 | 1 | `expert.py` |  |
+| Volvo 7900 | 1 | 1 | `volvo7900.py` |  |
+| Ekova Electron 12 | 1 | 1 | `ekova.py` | the tail |
+| Unvi Urbis 2.5 DD | 1 | 1 | `urbis.py` | the tail and the door side; the axles |
+| Bozankaya SNG 12T | 1 | 1 | `bozankaya.py` | the tail and the doors |
+| Škoda 21Tr | 1 | 1 | `t21.py` | Ostrava's own cars |
+
+## Sources
+
+- `sor_nb.py`: SOR NB 12 / NB 18: axles, doors, bellows off SOR's own seating plans (NB_12-18_CZ_LoRes.pdf: 12.180 m, axles 2.485 / 8.685; 18.750 m, 2.45 / 8.65 / 15.22, bellows 10.27-11.95); windows, belt, face and rear off "SOR NB 12 číslo 1326, Modrá škola (01)" (door side, four doors), "Brno, SOR NBG12 č. 7013" (off side, gas roof), "SOR NB 12 in Kielce - rear", "DOD garáže Vršovice 2015, autobus SOR NB 12" (3685, face). 1920 px.
+- `sor_nc18.py`: SOR NC 18 on the chassis of the NB 18 (measure/sor_nb.py; 6.180 and 6.570 m between the axles by Prague's specification of the NB 18): nose "SOR NC 18" (StiBus, 1920 px), tail "Smíchovské nádraží, NAD za vlak, SOR NC 18 na lince S1, zezadu" (4E0 6074, 1920 px).
+- `sor_ebn.py`: SOR EBN 8 / 9,5 / 11: SOR's sheet EBN_8-95-11 (8.00 / 3.95, 9.79 / 5.74, 11.10 / 6.32 m, front overhang 2.35, width 2.525), off side "SOR EBN 8 na AN v Písku" (EBN 8), door side and face "SOR EBN 11 (403)", face and off side "SOR EBN 11 TransExpo 2016 (01) Travelarz", tail "Hranice, zastávka Masarykovo nám." (EBN 9,5).
+- `sor_cn.py`: SOR CN / CNG / BN / BNG: lengths, axles and doors off SOR's sheets (front overhang 2.34 m; 8.40 / 3.60, 9.60 / 4.45, 10.75 / 5.60, 11.79 / 6.18, 12.29 / 6.68 m); windows, belts, face and rear off "SOR CN 10,5 w Paczkowie pod remizą bok" (pure side view) and "… pod dworcem", "Vyškov, SOR CN 9,5", "Původní předváděcí SOR CNG 10,5 hned po předání nové RZ" (1920 px).
+- `sor_c.py`: SOR C (high floor): door side and old face "Srní, SOR C 10,5 (1)", off side and face of 2009 "Lukovany, SOR C 12 RZ 8B1 2606 (01)", off side and tail "(02)" (1600 / 1920 px). SOR's sheet: 9.63 / 4.45, 10.78 / 5.60, 11.82 / 6.18 m; the front overhang is that of the CN (2.34 m).
+- `sor_icn.py`: SOR ICN: SOR's sheet gives 9.550 on 4.300 and 11.000 on 5.750 m, 2.525 wide, 3.120 high, doors .8 and 1.2 m. Door side and tail "Zličín, SOR ICN 9,5" (2087 of Prague), nose and door side "SOR ICN 10,5, Letohrad 01 03" (7H9 3081 of BusLine), off side and nose "SOR ICNG 12, Libchavy 02" (12.33 m). FA = the front overhang, comes out free.
+- `crossway_le_line.py`: Iveco Crossway LE LINE 12M, ARRIVA 2TF 5303, off the photographs "Iveco Crossway LE Line 12M, Arriva autobusy, Všechovice, fotka 1" to 6 of Wikimedia Commons (1920 px wide).
+- `crossway_le_line_12s.py`: Iveco Crossway LE LINE 12M with the straight belt (the common one): door side and face "Iveco Crossway LE LINE 12M 907 Dopravní společnost Zlín-otrokovice", off side and face "Semily, autobus náhradní dopravy (01)" (1920 px). Heights and face as crossway_le_line.py.
+- `crossway_le_line_13.py`: Iveco Crossway LE LINE 13M: door side and off side of TouGo 1301, "Iveco Crossway LE n°1301 (vue latérale)" and "(vue avant gauche) - TouGo (Voglans)" (1920 px); the Czech one "Rumburk, Komenského, autobus DÚK" has the same straight belt. Heights and face as crossway_le_line.py.
+- `crossway_le_line_108.py`: Iveco Crossway LE LINE 10,8M: off side "Iveco Crossway LE Line 10,8M in Dolný Kubín, Slovakia 03", door side and face "Chlumec nad Cidlinou, Kozelkova, zastávka Sokolovna 2 (04)" (full size). Heights and the face are those of the 12 m bus (crossway_le_line.py), so the lengths come from them.
+- `crossway_le_line_145.py`: Iveco Crossway LE LINE 14,5M: off side and face "Přerov, IVECO Crossway LE Line 14.5M č. 6Z2 3297 in Olomouc", door side in Prague's livery "Mladá Boleslav, náměstí Republiky, autobus (02)" (full size, a cut-out). Heights and face as crossway_le_line.py.
+- `crossway_le_city_12.py`: Iveco Crossway LE CITY 12M: off side (NP, long roof) "Orlová, autobus na z. Samoobsluha (1)", door side with three doors and tail "Přerov, zastávka nem. Meopta" (full size). Heights and tail as crossway_le_line.py.
+- `crossway_line_13.py`: Iveco Crossway LINE (high floor), 12M and 13M: off side of the 12M "Iveco Crossway (vue latérale) - Transports Région Arlysère (Gare routière, Albertville)", door side of the 13M "Iveco Crossway n°1281 - TouGo (Voglans)", off side and face "ČD Bus" (all 1920 px); the doors of the 12M off "Iveco Crossway Line 12M bus in Dolný Kubín, Slovakia", the coach doors of the PRO off "Iveco Crossway PRO 12M" (both FinePix S200EXR). The heights of the face are free: the bumper is deeper than on the LE.
+- `crossway_2024.py`: Iveco Crossway LE with the face of 2024: "Iveco Crossway HYB, Busworld Europe 2023, Brussels (P1140188)" (door side), "Kroměříž, Crossway (2 generace)" (off side), "Vyškov, Iveco Crossway LE (2 generace)" (front) (1920 px). The body behind the face is that of 2013; 2.725 / 8.755 m. The show bus may be the 13M: tied to 9.67 m the belt came out at 1.52 instead of 1.47 m, so the heights of the face are taken from the 12 m solution, times 1.012 (its belt 1.453).
+- `irisbus_le.py`: Irisbus Crossway LE 12M: Irisbus's sheet IRIUS110705008 (11.995 m, 2.673 / 6.030 / 3.292; the 12.8M 6.795 m), off side and face "Jíloviště, Pražská, Crossway 1151, zepředu", off side and tail "… zezadu", door side "Miroslav, Kašenec, Irisbus Crossway LE 12 M RZ 6B9 6624 (2017-08-05; 01)" (1920 px).
+- `irisbus_line.py`: Irisbus Crossway, high floor: off side and face of the 12M "Kuřim, autobusový terminál, Irisbus Crossway 12M (4B5 3307)", door side of the 12,8M with two double doors "Nádraží Veleslavín, Crossway Exprescar" (1920 px). Irisbus's sheet IRIUS110705208 (10,6M: 10.655 m = 2.063 + 5.300 + 3.292); the 12,8M is 12.760 m with a wheelbase of 6.965, so the front overhang of the long ones is 2.503 m; 12M with 6.200 m.
+- `urbanway.py`: Iveco Urbanway 12M / 18M: the door side off the drawings of Iveco's sheets DTUR092020 (drawing.py), off side, face and rear off "Iveco Urbanway 12M ve Zlíně (04)" and "(02)", "Iveco Urbanway 18M Hybrid bus, back side, Praha" and "Iveco Urbanway 18M Hybrid bus, Praha" (1920 px).
+- `eway.py`: Iveco E-Way 12m: Iveco's sheet DTHQEWAY12102019 (12.060 m, 2.715 / 6.120 / 3.225, width 2.550; doors, panes, face and tail off its drawings). Checked on the face and off side of "Steiermarkbahn Iveco E-Way beim Bahnhof Gleisdorf" and the tail and door side of "DSZO E-Way" (912 of Zlín) (1920 px).
+- `citelis.py`: Irisbus Citelis 12M: Irisbus's sheet IRUS11011008 (11.990 x 2.500 x 2.979 m, 2.710 / 6.120 / 3.160), door side "Hradec Králové, městský autobus Citelis", face "Předváděcí Citelis 12M", tail with the off side "Praha, DOD 2006 Hostivař, Irisbus Citelis (předváděcí), zadní čelo", tail with the door side "Zadní partie původem plzeňského vozu".
+- `streetway.py`: Iveco Streetway 12M / 18,75M: axles, doors, panes and roof off the drawings in Iveco's brochure "Streetway" (p. 9: 2.70 / 5.90 / 3.40; 2.68 / 5.90 / 6.76 / 3.41 m), the off side off its p. 11; the face here, off "Předváděcí vůz Iveco Streetway 12M v Pardubicich" (1920 px).
+- `solaris3.py`: Solaris Urbino / Trollino of series III and the Škoda 26Tr on it: doors, panes, face and heights off the drawings in Solaris's catalogue "Trollino" of 2014 (12 m: 2.70 / 5.90 / 3.40; 15 m: 2.70 / 6.80 / 1.69 / 3.40; 18 m: 2.70 / 5.13 / 6.77 / 3.40) and "Urbino electric" of 2014 (8,9 LE: 2.08 / 4.38 / 2.49); off side and tail off "Czech Raildays 2013, Škoda 26Tr Solaris, DPO, 3721" (01), (03), (05) (1920 px).
+- `skoda_36tr.py`: Škoda 36Tr / E'City 36BB (Temsa Avenue Electron): Škoda's sheet "ECITY 36BB Produktový list" (12.020 m, overhangs 2.757 / 3.533, 3.30 m high), off side "Praha, Palmovka, trolejbus Škoda 36Tr (5)", tail "(7)", door side and face "(1)" (1920 px, Canon 600D with 20, 27, 32 mm).
+- `setra400.py`: Setra MultiClass 400 LE business (S 415 12.330, S 416 13.040, S 418 14.640 m), H and UL: every length along the side and every height off the vector drawings in Setra's brochure "MultiClass" (pages 26-27, Lectura), 142.3 px a metre; the faces across off "Erdmann's Reisedienst - Setra S 415 LE business", "Setra S 418 LE IAA 2016 (1) Travelarz", the tail off "Kralovice, Svatopluka Čecha, zastávka Kralovice 6, autobus" (S 418 8P2 9547) (1920 px).
+- `setra500.py`: Setra MultiClass 500 LE (S 510 10.510, S 515 12.210, S 516 12.920, S 518 14.520 m; overhangs 2.710 and 3.300): everything along the side and the heights off the drawings in Setra's "Technical data and equipment", 147.1 px a metre; across off "Setra S 515 LE, Busworld Europe 2023, Brussels (P1140118)" (tail, off side) and "Setra S 515 LE, Brussels (20251002-P1051716)" (nose) (1920 px).
+- `setra_cc400.py`: Setra S 415 GT-HD (ComfortClass 400): Setra's sheet of October 2003 gives 2.820 + 6.080 + 3.300 = 12.200 m, 3.62 high, and a side elevation (126.3 px a metre on the cut); the S 416 GT-HD/2 is .82 m longer between the axles. Tail and nose "Aix-les-Bains … Francony - Setra S 415 GT-HD (vue arrière droit / vue avant droit)" (1920 px).
+- `setra_cc500.py`: Setra ComfortClass 500 HD: Setra's facts sheet (2.890 + 6.090 / 6.910 [+ 1.350] + 3.315 / 2.785 m, 3.77 high) has true side views, 111.1 px a metre: posts at 1.40, 3.56, 5.14, 6.72, 8.31, 9.65 m. Nose "Setra S 515 HD (vue avant) - Borini (Aix-les-Bains)", tail "Annecy … Borini - Setra S 515 HD (vue arrière gauche)" (1920 px).
+- `setra_dt.py`: Setra S 531 DT: Setra's facts sheet (2.705 + 6.700 + 1.350 + 3.245 m, 4.00 high) has a true side view, 115.2 px a metre. Tail "Setra S 531 DT, Busworld Europe 2023, Brussels (P1140135)", nose "Goteborg autobus Setra S 531 DT" (1920 px).
+- `setra_dt4.py`: Setra S 431 DT: Setra's sheet of June 2003 gives 2.620 + 6.700 + 1.350 + 3.220 = 13.890 m, 4.00 high, with a side elevation (110.4 px a metre on the cut); nose "BN83TAB(2014.03.14.2), Setra S431DT" (1600 px).
+- `man_12c.py`: MAN Lion's City of 2018 (12C, 12E 12.185 m = 2.775 + 6.005 + 3.405; 10E 10.575, 18C 18.060 m; 2.55 wide): door side and nose "MAN NL 280 Lion's City 12C EfficientHybrid" (9152 of Arriva City), off side and nose "2026-05-23 MAN Lion's City E auf Bahnhofsvorplatz Karlsruhe", door side and tail "MAN Lion's City Libertas Dubrovnik" (1920 px).
+- `man_a21.py`: MAN Lion's City of 2004-2019 (A21 and its sisters): lengths, axles, doors, panes, covers and heights off the drawings in MAN's brochure "Lion's City" 2017 (page 13; 147.8 px a metre): 11.980 (12 m), 14.705 (L), 17.980 (G), 11.857 m (LE). Across off "Praha, Háje, autobus MAN dopravce ČSAD Polkost (01)" (1611, a G), tail off "Třebíč-Podklášteří, Račerovická, autobus MAN Lion's City", the LE off "MAN EL 293 Lion´s City LE, Brno, terminál Nemocnice Bohunice" (6J9 5212) (1920 px).
+- `man_ile.py`: MAN Lion's Intercity LE 12 (12.280 m = 2.775 + 6.105 + 3.400 m; LE 13, LE 14; 2.55 wide): off side and nose "(20260422 175706124) Magdeburg Wednesday afternoon" (BK-BB 722) (1920 px).
+- `conecto.py`: Mercedes-Benz Conecto (LF II, since 2014): the maker's facts sheet gives 12.134 m = 2.818 + 5.900 + 3.416, 2.550 wide, its side picture doors and panes. Nose and door side "Kolín, Rorejcova, autobus MHD" (5SA 4784), tail and door side "Příbram, zastávka Dolejší Obora, autobus MHD" (4SV 3591), nose and off side "Příbram, Čs. armády, městský autobus (2023)" (4SV 3588) (1920 px).
+- `conecto_lf1.py`: Mercedes-Benz Conecto LF of 2007-2014 on the axles of the Citaro (11.950 m = 2.705 + 5.845 + 3.400, 2.55 wide): nose and off side "DOD PROBO BUS 2014, autobus Mercedes-Benz Conecto" (1SP 7500) (1920 px).
+- `citaro_c2.py`: Mercedes-Benz Citaro C2: lengths, axles, doors, panes, belt and both ends off the drawings in the maker's sheets of 2019 (K 10.633 = 2.805 + 4.398 + 3.430, 171.4 px a metre; LE Ü 12.170, 148.6; GÜ 18.125, 100.9; front and rear 585 px a metre). Checked on "Skalka, Citaro na lince 138" (1920 px), 12.135 m = 2.805 + 5.900 + 3.430.
+- `intouro2.py`: Mercedes-Benz Intouro of 2006-2020: 12.14 m = 2.76 + 6.08 + 3.30 like the Tourismo and the Setra S 415 of its years; nose and door side "Wolin - Mercedes-Benz Intouro - WGM-2021F - 15.05.2026 14-38-52" (1920 px), the driver's side seen on 6012 of Padova.
+- `intouro2_tail.py`: The tail of the Intouro of 2006-2020: "Mercedes-Benz Intouro livrée IDFM.2" (EW-757-RN, 1920 px).
+- `intouro3.py`: Mercedes-Benz Intouro since 2020: facts sheet (2.800 + 6.080 / 6.990 / 7.180 + 1.600 + 3.300 m, 3.365 high, 2.534 wide) with true side views, 109.3 px a metre. Nose: the cover of the same sheet (1680 px).
+- `integro.py`: Mercedes-Benz Integro II L of 2016: "Mercedes-Benz Integro L 2.0 Euro6 von Postbus 01" (BD 14224, 1920 px); 2.76 + 7.11 + 1.35 + 2.77 = 13.99 m like the Tourismo 17 RHD of its years: left free, the axles kept that proportion.
+- `tourismo2.py`: Mercedes-Benz Tourismo of 2006-2017: "HELLÖ Mercedes-Benz Tourismo 17 RHD 07" (BD 1007, 1920 px), 13.99 m by Mercedes' leaflets; left free the axles came out as those of the Setra S 417 GT-HD, .06 m nearer to the front: 2.76 + 7.11 + 1.35 + 2.77, and the 15 RHD 2.76 + 6.08 + 3.30 = 12.14 m; the square nose "… 17 RHD 02" read directly, 394 px a metre.
+- `tourismo3.py`: Mercedes-Benz Tourismo since 2017: facts sheet (2.890 + 6.090 / 6.910 [+ 1.350] + 3.315 / 2.785 m, 3.68 high) with true side views, 99.2 and 102.2 px a metre; their heights are 5 % low (floor 1.37 + 2.01 m of headroom need a roof at 3.45, drawn at 3.29), checked here with the belt left free. Nose "Mercedes-Benz Tourismo E 15 RHD en Norrköping", tail "Bordeaux … Mercedes-Benz Tourismo (vue arrière)" (1920 px).
+- `citywide.py`: Scania Citywide of the first generation: doors and axles off the seating plans of Scania's sheets (LE 12.005 m, LE 14.595 m = 2.63 / 7.09 / 1.50, LF 11.985 m, LF 10.885 m = 2.63 / 4.90; 2.55 m wide); door side and face "Scania Citywide LF 12 CNG ve Frýdku-Místku" (691), off side and face "Karviná, Scania Citywide LE č. 42-0008 in Ostrava" (the 15M of 14.9 m), tail "Unhošť, nám., zastávka (02)" (8939) (1920 px).
+- `citywide2.py`: Scania Citywide of the second generation (2019 on): face and off side "Oberger Scania Citywide", tail and off side "Heckansicht Citywide LF" (the same bus, WB 347 HA), door side and face "Scania Citywide II LF 12M CNG in Karlovy Vary" (461, 12.1 m) (1920 px). Width 2.55, overhangs 2.780 and 3.415 off Scania's technical specification (a 12.1 m bus has its axles at 2.78 and 8.685, an 11.5 m one at 2.78 and 8.085); lenses off the EXIF data. OB = the length of the Austrian bus: 12.1 fits.
+- `interlink.py`: Scania Interlink LD: nose and door side "Scania Interlink" (ZSF 210), nose and off side "Sallanches … Scania Interlink LD CNG n°221" (1920 px both); overhangs 2.78 and 3.43 m and 3.40 high by Scania's Italian sheets (12.24 m car).
+- `evadys.py`: Irisbus Evadys H (11.995 and 12.793 m = 2.535 + 6.200 / 6.965 + 3.293; 2.55 wide): heights, doors and panes off the drawings in Irisbus' sheet of 2010 (139.9 px a metre), nose and off side "Irisbus Evadys H 12,8" (9C3 6312 of StiBus). Iveco Evadys of 2016: "Charvonnex … Iveco Evadys n°1913", its rear axle a2 comes out free (1920 px).
+- `evadys_tail.py`: Iveco Evadys of 2016 on the Crossway 13M's chassis (2.605 / 9.67, 12.962 m): tail and off side "Maubeuge … Iveco Evadys n°39 (vue arrière gauche)" (1920 px).
+- `evadys25.py`: Iveco Evadys of 2025: nose off "Busworld Europe 2025, Brussels (20251003-P1051901)" (1920 px); the body as the one of 2016 (measure/evadys.py).
+- `magelys.py`: Irisbus / Iveco Magelys Pro: the maker's sheets give 12.200 and 12.765 m = 2.619 + 6.321 / 6.886 + 3.260, 2.55 wide, 3.62 high with the unit; doors, belt and heights off the drawings (137.3 px a metre). Nose "Irisbus Magelys Pro (vue avant) - Pullman Savoyard (Lavours)", tail "Irisbus Magelys Pro (vue arrière) - LysExpress (Annecy)" (1920 px). W1, W2 = the wheelbases tried.
+- `arway.py`: Irisbus Arway 12M: Irisbus' sheet of 2005 gives 11.991 m = 2.498 + 6.200 + 3.293, 2.500 wide, 3.454 high with the air conditioning. Nose and door side "Most, 1. nám., Arway, Kavka" (6U4 4846), tail and door side "IrisbusArwayb" (3C3 7535 of ČSAD Jihotrans) (1920 px). The tail is the Evadys H's too.
+- `axer.py`: Karosa / Irisbus Axer 12M: Irisbus' sheet of 2003 gives 11.990 m = 2.355 + 6.270 + 3.365, 2.500 wide, 3.165 high; doors, panes, heights and both ends off its drawing (155.8 px a metre on the cut). Nose and door side "Deauville … Irisbus Axer n°4528" (4407) (1920 px).
+- `recreo.py`: Karosa C 955 Récréo on the chassis of the Axer (2.355 / 8.625 m, 11.990 m, measure/axer.py): door side and nose "Karosa Recreo Autobusová doprava StiBus" (5C4 8399, 1014 px), off side and tail "Praha, Na Knížecí, Karosa C 955, PROBO BUS" (1S2 7307, 1920 px).
+- `irizar_i4.py`: Irizar i4: Irizar's technical catalogue of 2017 has side and front as vector drawings (front 360 px a metre on the cut, 14 m version) and the overhangs, 2.690 + 6.820 + 3.410 = 12.920 m. Nose, tail and the square side "Porte-de-Savoie°Les Marches … Autocars Blanc - Irizar i4 (vue avant droit / arrière droit / latérale droit)" (1920 px).
+- `irizar_i4b.py`: Irizar i4 14M with the nose of 2017: "Irizar i4 14m GNV - BreizhGo 03 / 04" (GH-316-LE, 1920 px); axles free.
+- `irizar_i6s.py`: Irizar i6S: "Deauville … EMI - Irizar i6s (vue avant / vue arrière)" (1920 px), a two-axle car; axles and length free.
+- `irizar_i8.py`: Irizar i8 of RegioJet, 14.98 m: nose and door side "RegioJet Irizar i8" (269, 1BJ 9269, 1920 px), axles free; the off side is nearly square on "Bus of RegioJet in Budapest" (286). Tail: "Most, 1. nám., Irizar, Student Agency, zezadu" is the Irizar PB (182, 8B7 2182).
+- `irizar_pb.py`: The tail of the Irizar PB of RegioJet (182, 8B7 2182): "Most, 1. nám., Irizar, Student Agency, zezadu" (1920 px); 15.0 m, the axles of the i8.
+- `tourliner.py`: Neoplan Tourliner of 2018: nose and door side "Neoplan Tourliner (PNG-042)" (1920 px), driver's side of the three-axle one "NEOPLAN TOURLINER (PZW-164) az 1094-es vonalon" (1080 px). Wheelbases of the brochure of 2018: 6.060 m, L 6.600 + 1.470, 13.913 m, front overhang 2.755; 3.87 high.
+- `futura.py`: VDL Futura FHD2-129: VDL's brochure gives 2.705 + 6.830 + 3.340 = 12.875 m, 3.70 high, and side elevations (64.5 px a metre on the cut); nose "Starshipper VDL Futura - Lyon Part-Dieu" (EA-004-SF, 1920 px).
+- `beulas.py`: Beulas Aura on Scania of Student Agency (70, 4B2 5370): "Most, 1. nám., Beulas Aura, Student Agency" (1920 px), the three-axle one; the axles of a 15 m Scania, assumed.
+- `vectio.py`: Otokar Vectio U LE: Otokar's sheet of 2019 gives 2.116 + 4.271 + 2.878 = 9.265 m; nose and door side "Otokar Vectio U LE" (ES-643-PQ, 800 px), tail and door side "Otokar-vectio-u-le-orelle" (DM-605-RP, 1920 px). 2.41 wide, 3.155 high with the unit.
+- `novociti.py`: Isuzu NovoCiti Life: the drawing in Isuzu's sheet (7.863 m = 1.940 + 4.259 + 1.664; 222.6 px a metre on the cut), face and off side checked on "Kolín, Polepská, autobus Isuzu" (5SC 0874, the face before 2022) (1920 px).
+- `bmc.py`: BMC Procity 10.6 (2.840 + 4.470 + 3.280 m, 2.55 wide) and Neocity (2.040 + 4.535 + 2.525 or 1.925 m, 2.45 wide): measures and side drawings off the sheets of Troiani; the noses off the makers' pictures on the same sheets (1654 px on the cut). One face for both.
+- `alpino.py`: Solaris Alpino 8.6 of Olomouc (551): "DPMO Alpino" (1920 px); 8.6 x 2.4 m, the wheelbase scaled to that length; the face is the Urbino III's.
+- `md9.py`: Temsa MD9 LE / Škoda D'City 9 LE: 2.056 + 4.600 + 2.840 = 9.496 m, 2.40 wide, 3.132 high (Temsa's brochure); doors, panes and nose off the blue demonstrator on "Brno, Stránice, nám. Míru, Škoda D'City 9 LE č. 2726 (2021-10-12; 01 / 03)" (1920 px).
+- `rosero.py`: Rošero First FCLLI on the Iveco Daily: imhd.sk gives 8.040 (8.099) m, wheelbase 4.750, width 2.350, tyres 225/75 R 16; front overhang of the Daily .995. Door side "Pouw Vervoer Keolis Syntus Rošero First 1806 23-03-2023" (one double door), "Stráž nad Nežárkou, nám. Emy Destinnové, Rošero First FCLLI (2021-07-07; 01)" (a single door and a double one behind the rear axle), tail and door side "Náchod, autobusové nádraží, autobus" (CDS), face "QBuzz streekBuzz Rošero First 6608 01-05-2022" (1920 px).
+- `cytios.py`: Vehixel Cytios 4 on the Iveco Daily: off side and tail "Cordon … Skibus Cordon - Borini - Vehixel Cytios 4 (vue arrière gauche)", nose and door side "Attignat … Trouillet - Vehixel Cytios 4 (vue avant droit)" (1920 px both). Front overhang .995 m as on every Daily, wheelbase 4.750 m: of the three the Daily had, the only one that gives plate and tail their true widths.
+- `dekstra.py`: Dekstra (Stratos) LE 37 and LF 38 on the Iveco Daily: lengths, overhangs, axles and widths off the table in cs.wikipedia "SKD Stratos" (LE 37: 7.765 = .995 + 4.350 + 2.420, 2.340 wide; LF 38: 7.560 = .995 + 4.350 + 2.215, 2.150 wide) and busportal.cz (the long LE 37: 8.480 on 4.750 m); door side "Rokycany, Jiráskova, autobus (01)", off side "Žebice, autobus v zastávce (01)", face "Žebice, zastávka s autobusem" (1214; both of the long version: only with it roof, belt and window heights agree with the Rošero on the same Daily, whose wheelbase is known). Tyres 225/75 R 16. WB = wheelbase tried.
+- `dekstra_lf.py`: Dekstra LF 38: 7.560 = .995 + 4.350 + 2.215 m, 2.150 wide (cs.wikipedia "SKD Stratos"); off side and face "Brno, Stránice, nám. Míru, Dekstra LF 38 č. 7519 (2021-10-12; 01)" (Canon EOS 1100D at 55 mm: 4755 px at 1920 wide).
+- `sprinter.py`: Mercedes-Benz Sprinter 519 of 2006 (7.345 m = 1.004 + 4.325 + 2.016, 1.993 wide, tyres .70 m): off side and tail "Hronov, Čapkova, minibus CDS" (4H3 2012), nose "Hronov, Čapkova, minibus CDS (01)" (the same bus), door side and nose of the City body "Mercedes-Benz Sprinter 1153, Martin Uher" (1920 px).
+- `sprinter907.py`: Mercedes-Benz Sprinter of 2018 (907), extra long: 7.367 m = 1.026 + 4.325 + 2.016, 2.020 wide, tyres .70 m. Nose and off side "E-Mercus, Busworld Europe 2025, Brussels (20251002-P1051651)" and "Mercedes-Benz Sprinter City 35 GR-225-QX" (1920 px).
+- `daily_van.py`: Iveco Daily of 2006 as a high van (.996 + 3.950 + 2.066 = 7.012 m, 1.996 wide, tyres .69 m): door side "Most, 1. nám., Iveco Daily, DALE (01)" (1920 px). The bus is square to the camera, nose and tail come from the other vans.
+- `expert.py`: Peugeot Expert of 2007-2016, the 5.13 m one (1TX 6965 is of 2012): nose and door side "2012 Peugeot Expert facelift" (1850 px), tail and door side "2011 Peugeot Expert Professional HDi 2.0 Rear" (1920 px). Wheelbase 3.122 and width 1.895 m as published for it, overhangs free.
+- `volvo7900.py`: Volvo 7900: the sides of Volvo's own sheet (7900 CNG, 132.2 px a metre on the cut: 12.0 m, axles 2.685 and 8.585); nose and hybrid roof "Volvo 7900 Hybrid der Stadtwerke Baden-Baden (2024)" (1920 px).
+- `ekova.py`: Ekova Electron 12 of Ostrava (5005) and its trolleybus (9507): "Ekova Electron (cropped)", "Ekova Electron 12T Praha" (1920 px both); 11.98 m by the operator's data, the axles of the earlier table, 2.70 and 8.60.
+- `urbis.py`: Scania / UNVI Urbis 2.5 DD CNG of Ostrava: "Ostrava, UNVI Urbis DD CNG on DOD" (7992, 1280 px); 12.3 x 2.55 x 4.0 m by the operator's data, the axles of the earlier table (the small picture can't tell).
+- `bozankaya.py`: Bozankaya SNG 12T of Prague: nose off 527 on "Praha Bozankaya trolleybus 527 next to SOR NB 12 bus 3711 (2026)" (1920 px).
+- `t21.py`: Škoda 21Tr of Brno: nose and off side "Brno, Barvičova, zastávka Soukopova, Škoda 21Tr č. 3045" and "… č. 3023 (2013-04-27; 01)", tail "… smyčka, Škoda 21Tr č. 3045 (01)" (1920 px); 11.76 m long by the earlier table, the wheelbase of 6.13 m came out of the three pictures.

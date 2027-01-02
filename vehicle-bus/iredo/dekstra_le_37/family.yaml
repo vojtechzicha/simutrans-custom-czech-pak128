@@ -14,7 +14,7 @@ display:
   family_cs: "Dekstra LE 37 / SKD Stratos LE 37"
 
 # KHK 2026: Transdev Čechy 14 (white + red figure), BusLine KHK 5 (white), KAD 1, P-transport 1
-# (yellow-red). The front door stays double (1 px wider than the real single door).
+# (yellow-red).
 
 vehicles:
   - id: "Dekstra_LE_37"

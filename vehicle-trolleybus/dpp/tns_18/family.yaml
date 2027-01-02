@@ -19,12 +19,11 @@ display:
 # 6.75 m wheelbases), 4 double doors (front, mid front section, behind the joint, behind the rear
 # axle), 146 total (DPP), 65 km/h. Empty weight is not published (DPP's 29 t is the gross weight);
 # ~20 t estimated, split 11 + 9 t. Livery: PID grey-red: light-grey body, black window band, black
-# upper front and roof cap with the silver SOR "wing" trim, grey lower front mask with the red block
-# on the vehicle's left, black bumper; red side panels behind door 1 over the front axle and behind
-# door 2, both continued as red bands over the front section's roof fairing; red panel round the
-# rear-axle arch (no roof band on the rear section, photos); grey lower rear with the red block,
-# black rear window area; grey bellows; poles on the front of the rear section. Sections 8 + 6
-# carunits as the DPMHK NS 18 (joint at the real 11.1 m).
+# upper front and roof cap with the silver SOR "wing" trim, grey lower front mask with the red
+# block on the vehicle's left, black bumper; red side panels behind door 1 over the front axle and
+# behind door 2, both continued as red bands over the front section's roof fairing; red panel round
+# the rear-axle arch (no roof band on the rear section, photos); grey lower rear with the red
+# block, black rear window area; grey bellows; poles on the front of the rear section.
 
 vehicles:
   - id: "TNS_18-A"

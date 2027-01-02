@@ -16,13 +16,12 @@ display:
 
 # SOR NBG 18 (CNG), 5 units on Kladno MHD: 44-47 (2018, this livery) and 50 (ex-demonstrator 2014,
 # plain white - not modelled). Two-section fixed consist: front section A + powered rear section B
-# (pusher, Iveco Cursor 8 CNG 213 kW); both halves required. Doors 2-0-2-2-0 (front door, one before
-# the joint, one behind it). "Městská doprava Kladno" scheme: white roof with an A/C unit behind the
-# front, a raised CNG tank fairing over the rear half of the front section and an A/C unit on the
-# rear section; black window band, bold red lower band, white skirt; amber destination displays.
-# Sections 8 + 6 carunits as the DPMHK NB 18 (joint at the real 12.3 m). CNG: engine_type diesel
-# (upstream convention), no smoke. Data: 18.75 m, ~150 passengers split 90/60, 213 kW, 80 km/h, ~17
-# t.
+# (pusher, Iveco Cursor 8 CNG 213 kW); both halves required. Doors 2-0-2-2-0 (front door, one
+# before the joint, one behind it). "Městská doprava Kladno" scheme: white roof with an A/C unit
+# behind the front, a raised CNG tank fairing over the rear half of the front section and an A/C
+# unit on the rear section; black window band, bold red lower band, white skirt; amber destination
+# displays. CNG: engine_type diesel (upstream convention), no smoke. Data: 18.75 m, ~150 passengers
+# split 90/60, 213 kW, 80 km/h, ~17 t.
 
 vehicles:
   - id: "SOR_NBG_18-A"
