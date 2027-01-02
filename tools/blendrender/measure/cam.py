@@ -22,6 +22,9 @@ class Cam:
         for k,(q,(m,z)) in K.items(): s.G.update({k+".m":m,k+".z":z}); s.O.append((p,*s.xy(p,q),k+".m",0,k+".z"))
     def spot(s,p,side,**K):
         for k,(q,(m,z)) in K.items(): s.G.update({k+".m":m,k+".z":z}); s.O.append((p,*s.xy(p,q),k+".m",side,k+".z"))
+    def rail(s,p,side,cut,*Q,gauge=1.435):
+        """the track it stands on, read on a cut of its own (x0, y0, scale): the ground and the scale across it"""
+        for i,(x,y) in enumerate(Q): n=f"rail{p}{'LR'[side<0]}{i}.m"; s.G[n]=-1.; s.O.append((p,cut[0]+x/cut[2],cut[1]+y/cut[2],n,side*gauge/2,0.))
     def out(s,ties=()): s.tie=list(ties)+s.tie; return dict(O=s.O,GUESS=s.G,PH=s.PH,FILES=s.F,CUTS=[float(v) for v in os.environ.get("CUT",str(s.B)).split(",")],SHIFT=0.,HW=s.HW,TIE=s.tie)
     def run(s,**planes):
         R=solve(s.O,s.G,s.PH,HW=s.HW,tie=s.tie,verbose=1,fdev=.3); report(s.O,R[0],R[2],R[3],R[4]); print({k:v.round(2).tolist() for k,v in R[1].items()})
