@@ -11,7 +11,7 @@ NZ=[.33,.62,.66,.84,.88,1.55,1.66,2.88,2.94,3.02,3.121]; NM=[.40,.30,.0,.0,.04,.
 nose=lambda z:(G0+float(pchip(NZ,NM,np.array([min(max(z,.33),3.12)]))[0]),.17,4.0,.03)
 def taper(m): mm=m-G0; return 1-.40*np.maximum(0,np.maximum(KINK-mm,mm-B+KINK))/HW                       # a flat front between two slanting walls, which begin where the first door ends: the face is 1.7 m wide
 W0,W1=1.70,2.79; BELT,LOW=1.57,.70; DIP=(12.45,17.85); mir=lambda l:[(B-b,B-a) for a,b in l][::-1]
-if T6: DR=[(1.78,3.08),(6.70,8.00),(11.72,13.02)]; DL=[]; PR=[(3.25,4.90),(5.05,6.55),(8.15,9.80),(9.95,11.57)]; PL=[(1.85,3.45),(3.60,5.15),(5.30,6.85),(7.00,8.55),(8.70,10.25),(10.40,11.95),(12.10,13.20)]; PM=[]
+if T6: DR=[(1.17,2.42),(6.72,7.98),(12.28,13.53)]; DL=[]; PR=[(2.62,4.50),(4.68,6.54),(8.16,10.02),(10.20,12.08)]; PL=[(1.21,3.10),(3.33,5.18),(5.38,7.18),(7.37,9.12),(9.33,11.05),(11.27,12.95)]; PM=[]
 else:
     D=[(1.17,2.42),(7.05,8.46)]; DR=D+[(14.45,15.85)]+mir(D); DL=[] if ONE else DR; W=[(3.06,4.78),(4.93,6.64),(8.70,10.42)]; PM=[(12.48,14.14),(16.16,17.82)]; PR=W+mir(W); PL=PR if not ONE else [(1.21,2.38),(3.04,4.76),(4.91,6.63),(6.88,8.42),(8.66,10.40)]; PL=PL if not ONE else PL+mir(PL)
 def belt(m,hi=BELT,lo=1.13): return np.full_like(m,hi) if T6 else np.interp(m,[DIP[0],DIP[0]+.90,DIP[1]-.90,DIP[1]],[hi,lo,lo,hi])
