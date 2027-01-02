@@ -22,7 +22,7 @@ GUESS={"wFL.y":1.2,"wBL.y":1.2,"st.m":.02,"st.z":.92,"v0.m":.05,"v0.z":1.1,"v1.m
 for k,(m,z) in dict(s1=(.4,1.2),s2=(1.3,1.65),s3=(1.9,1.95),s4=(2.7,2.09),g1=(LN-2.6,1.3),g2=(LN-1.7,.45),g3=(LN-1.6,1.3),g4=(LN-.5,.45)).items(): GUESS.update({k+".m":m,k+".z":z})
 for k,(m,y,z) in dict(la=(.35,1.15,.82),lb=(.15,.95,.72),lc=(.25,1.1,.5),ch=(.15,.95,1.1),ct=(.3,1.1,.95),ov=(.08,.65,1.0),pt=(.01,.26,.62),pb=(.01,.26,.5),bo=(.4,1.2,.34),gl=(.35,1.15,1.6),Tk1=(LN-.05,1.15,1.15),Tk2=(LN-.05,1.15,1.0),Tk3=(LN-.05,1.15,.85),Tk4=(LN-.02,1.0,.68),Tjo=(LN-.05,1.15,1.45),Tw1=(LN-.25,1.1,3.1),Tw2=(LN-.08,.7,2.6),Tnm=(LN-.02,1.0,2.0),Tq1=(LN,.26,1.0),Tq2=(LN,.26,.88),Tbb=(LN-.05,1.1,.42)).items(): GUESS.update({k+".m":m,k+"L.y":y,k+"R.y":-y,k+".z":z})
 PH={1:(1920,1440,(-6.5,-5.5,1.6,.95,0.,1.5),1900),2:(1920,1440,(19.,-7.5,1.6,11.6,0.,1.5),1900)}
-PIC="/private/tmp/claude-501/s/041360261984/scratchpad/ph/big/"; FILES={1:glob.glob(PIC+"*Magelys_Pro__vue_avant*Pullman*")[0],2:glob.glob(PIC+"*Magelys_Pro__vue_arri*LysExpress*")[0]}; CUTS,SHIFT=[float(v) for v in os.environ.get("CUT","12.765").split(",")],0.
+PIC=__import__("os").environ.get("PHOTOS","photos")+"/"; FILES={1:glob.glob(PIC+"*Magelys_Pro__vue_avant*Pullman*")[0],2:glob.glob(PIC+"*Magelys_Pro__vue_arri*LysExpress*")[0]}; CUTS,SHIFT=[float(v) for v in os.environ.get("CUT","12.765").split(",")],0.
 NM={n for o in O for n in o if isinstance(n,str)}; TIE=[("pt.m",.01),("Tq1.m",LN-.01),("boL.y",1.20),("TbbL.y",1.12),("wFL.y",1.2),("wBL.y",1.2)]+[(n,n[:-3]+"R.y",1) for n in sorted(NM) if n.endswith("L.y") and n[:-3]+"R.y" in NM]
 if __name__=="__main__":
     R=solve(O,GUESS,PH,HW=HW,tie=TIE,verbose=1,fdev=.3); report(O,R[0],R[2],R[3],R[4]); F,c,d=R[:3]; print({k:v.round(2).tolist() for k,v in c.items()})

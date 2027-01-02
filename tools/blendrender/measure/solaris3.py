@@ -19,7 +19,7 @@ for p,Q in {5:dict(pt=((485,688),(40,685)),ot=((485,912),(42,845)),ob_=((485,998
 GUESS={"wFL.y":1.2,"wFR.y":-1.2,"wBL.y":1.2,"wBR.y":-1.2,**{"or":.84,"ob":.74},**dict(wa=.25,L1=.9,L2=2.,L3=3.,L4=4.,L5=4.4,L6=6.3,L7=7.8,L8=10.,Lr=11.3,Le=11.3,Lc=11.8,Re=11.5,Rc=11.9)}
 for k,(m,y,z) in dict(pt=(11.95,1.15,1.35),ot=(11.95,1.18,.85),ob_=(11.95,1.18,.65),bb=(11.95,1.18,.4),l1=(11.95,1.1,.75),l2=(11.97,.95,.75),l3=(11.97,.85,.75),l4=(11.97,.75,.75),bo=(.25,1.2,.33),la=(.3,1.25,.8),li=(.05,.66,.72),lb=(.05,.66,.6),wt=(.5,1.1,2.8)).items(): GUESS.update({k+".m":m,k+"L.y":y,k+"R.y":-y,k+".z":z})
 PH={1:(1920,1440,(-3.2,-3.2,1.6,2.,0.,1.5),1600),3:(1920,1440,(15.,-4.5,1.6,8.5,0.,1.5),1600),5:(1920,1440,(15.,3.5,1.6,9.5,0.,1.5),1600)}
-import glob; PIC="/private/tmp/claude-501/s/041360261984/scratchpad/ph/big/"; FILES={k:glob.glob(PIC+f"*3721__0{k}*")[0] for k in (1,3,5)}; CUTS,SHIFT=[12.0],0.
+import glob; PIC=__import__("os").environ.get("PHOTOS","photos")+"/"; FILES={k:glob.glob(PIC+f"*3721__0{k}*")[0] for k in (1,3,5)}; CUTS,SHIFT=[12.0],0.
 NM={n for o in O for n in o if isinstance(n,str)}; TIE=[t for t in [("wFL.y","wFR.y",1),("wBL.y","wBR.y",1)]+[(n,n[:-3]+"R.y",1) for n in sorted(NM) if n.endswith("L.y") and n[0]!="w" or n in("wbL.y","wtL.y")] if t[0] in NM and t[1] in NM]
 if __name__=="__main__":
     R=solve(O,GUESS,PH,HW=HW,tie=TIE,verbose=1,fdev=.25); report(O,R[0],R[2],R[3],R[4]); F,c,d=R[:3]; print({k:v.round(2).tolist() for k,v in c.items()})

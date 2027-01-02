@@ -17,7 +17,7 @@ edge(2,"beltR",-1,(60,367),(260,369),(440,373),(700,377),(890,381),(1010,384),(1
 FACE(2,wr=(1580,455),wl=(1910,450),i1=(1762,600),i2=(1838,590),p1=(1770,628),p2=(1833,622),p3=(1833,650),p4=(1770,656),gr=(1677,577),gl=(1880,562),r1=(1690,592),r2=(1632,588),r3=(1632,625),r4=(1688,627),fr=(1655,648))
 GUESS=dict(a1=9.6,a2=11.,beltL=1.47,beltR=1.47,L1=1.9,L2=3.4,L3=4.5,L4=6.,L5=7.6,L6=9.1,L7=10.6,L8=12.2,L9=13.7,Lr=14.3,Rr=14.3,R1=13.5,R2=12.,R3=11.2,R4=9.1,D2b=8.1,D2m=7.5,D2a=6.8,R5=6.,R6=4.6,R7=3.5,D1b=1.35,D1a=.45)
 PH={1:(5568,3484,(-8.,-7.,1.8,4.,0.,1.5),6831),2:(1571,797,(1.,10.,1.7,6.,0.,1.5),1797)}
-PIC="/private/tmp/claude-501/s/041360261984/scratchpad/ph/full/"; FILES={1:PIC+"Přerov__IVECO_Crossway_LE_Line_14_5M_č__6Z2_3297_in_Olomouc_jpg.jpg",2:PIC+"Mladá_Boleslav__náměstí_Republiky__autobus__02__jpg.jpg"}; CUTS,SHIFT=[14.495],0.
+PIC=__import__("os").environ.get("PHOTOS","photos")+"/"; FILES={1:PIC+"Přerov__IVECO_Crossway_LE_Line_14_5M_č__6Z2_3297_in_Olomouc_jpg.jpg",2:PIC+"Mladá_Boleslav__náměstí_Republiky__autobus__02__jpg.jpg"}; CUTS,SHIFT=[14.495],0.
 TIE=[("a0",2.725),("a1",9.67),("a2",11.20)]
 if __name__=="__main__":
     R=solve(O,GUESS,PH,tie=TIE,verbose=1,fdev=.15); report(O,R[0],R[2],R[3],R[4]); F,c,d=R[:3]; print({k:v.round(2).tolist() for k,v in c.items()})

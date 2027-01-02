@@ -16,7 +16,7 @@ for p,Q in {1:dict(l1=((168,532),(695,560)),l2=((173,565),(683,595)),fg=((163,63
 GUESS={"wFL.y":1.2,"wBL.y":1.2,"wBR.y":-1.2,**dict(bz=1.2,gt=2.24,cr=.76,sk=.30)}
 for k,(m,y,z) in dict(l1=(.25,.97,.95),l2=(.22,.95,.8),fg=(.25,1.,.5),pt=(.02,.26,.5),pb=(.02,.26,.38),bo=(.35,1.2,.33),r1=(12.,.98,1.13),r2=(12.,.98,.93),rt=(11.95,.97,2.40),wb=(11.95,.68,2.02),rr=(12.05,1.05,.45)).items(): GUESS.update({k+".m":m,k+"L.y":y,k+"R.y":-y,k+".z":z})
 PH={1:(1920,1440,(-17.,-9.,1.6,2.5,0.,1.5),3000),4:(1920,1440,(15.5,2.5,1.6,11.5,0.,1.5),1553)}
-import glob; PIC="/private/tmp/claude-501/s/041360261984/scratchpad/ph/big/"; FILES={1:glob.glob(PIC+"*beim_Bahnhof_Gleisdorf*")[0],4:glob.glob(PIC+"DSZO_E_Way*")[0]}; CUTS,SHIFT=[12.06],0.
+import glob; PIC=__import__("os").environ.get("PHOTOS","photos")+"/"; FILES={1:glob.glob(PIC+"*beim_Bahnhof_Gleisdorf*")[0],4:glob.glob(PIC+"DSZO_E_Way*")[0]}; CUTS,SHIFT=[12.06],0.
 NM={n for o in O for n in o if isinstance(n,str)}; TIE=[("pt.m",.03),("boL.y",1.20),("l1L.y",.98),("r1L.y",.98),("wbL.y",.68),("r1.m",12.02)]+[(n,n[:-3]+"R.y",1) for n in sorted(NM) if n.endswith("L.y") and n[0]!="w" and n[:-3]+"R.y" in NM ]
 if __name__=="__main__":
     R=solve(O,GUESS,PH,HW=HW,tie=TIE,verbose=1,fdev=.3); report(O,R[0],R[2],R[3],R[4]); F,c,d=R[:3]; print({k:v.round(2).tolist() for k,v in c.items()})

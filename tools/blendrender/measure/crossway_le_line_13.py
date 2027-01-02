@@ -16,7 +16,7 @@ edge(2,"beltL",1,(945,421),(1046,419),(1140,417),(1830,408)); edge(2,TOP,1,(520,
 FACE(2,wl=(510,480),wr=(22,480),i1=(162,640),i2=(282,643),p1=(170,670),p2=(271,669),p3=(271,690),p4=(170,692),gr=(70,612),gl=(388,612),l1=(388,627),l2=(463,622),l3=(460,660),l4=(385,655),fl=(432,681),fr=(38,684))
 GUESS=dict(a1=9.8,beltL=1.47,beltR=1.47,L1=1.9,L2=3.5,L3=4.5,L4=6.,L5=7.6,L6=9.1,L7=10.7,Lr=13.,Rr=13.,R1=11.8,R2=10.7,R3=9.1,D2b=8.2,D2m=7.5,D2a=6.8,R4=5.9,R5=4.4,R6=3.5,R7=1.9,D1b=1.35,D1a=.45)
 PH={1:(1920,1440,(7.,11.,1.6,6.8,0.,1.5),1960),2:(1920,1440,(-9.,-11.,1.7,4.5,0.,1.5),6440)}
-PIC="/private/tmp/claude-501/s/041360261984/scratchpad/ph/big/"; FILES={1:PIC+"Iveco_Crossway_LE_n_1301__vue_latérale____TouGo__Voglans__jpg.jpg",2:PIC+"Iveco_Crossway_LE_n_1301__vue_avant_gauche____TouGo__Voglans__jpg.jpg"}; CUTS,SHIFT=[12.965],0.
+PIC=__import__("os").environ.get("PHOTOS","photos")+"/"; FILES={1:PIC+"Iveco_Crossway_LE_n_1301__vue_latérale____TouGo__Voglans__jpg.jpg",2:PIC+"Iveco_Crossway_LE_n_1301__vue_avant_gauche____TouGo__Voglans__jpg.jpg"}; CUTS,SHIFT=[12.965],0.
 TIE=[("a0",2.725),("a1",9.67)]
 if __name__=="__main__":
     R=solve(O,GUESS,PH,tie=TIE,verbose=1,fdev=.1); report(O,R[0],R[2],R[3],R[4]); F,c,d=R[:3]; print({k:v.round(2).tolist() for k,v in c.items()})

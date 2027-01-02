@@ -11,7 +11,7 @@ for n,a,b in (("gE",(1732,150),(1735,465)),("j1",(1022,115),(1028,900)),("j2",(1
 for k,(R,L) in dict(l2=((75,655),(497,652)),g1=((88,630),(465,620)),pt=((163,830),(317,832)),pb=((162,875),(315,880)),fg=((45,790),(560,792)),bo=((45,870),(660,885)),w1=((275,100),(840,95)),w0=((160,487),(690,470)),h2=((110,540),(520,535))).items(): pair(k,R,L)
 GUESS={"wFL.y":1.02,"wBL.y":1.0,**dict(bz=1.45,bl=1.0,gt=2.5,mo=.85,sk=.3,gE=7.2,j1=2.3,j2=4.3,k0=3.0,p2=6.1)}
 for k,(m,y,z) in dict(l2=(.15,.70,.98),g1=(.10,.60,1.0),pt=(.02,.26,.5),pb=(.02,.26,.38),fg=(.25,.85,.55),bo=(.3,.95,.3),w1=(1.8,.9,2.5),w0=(1.0,.92,1.45),h2=(.2,.7,1.25)).items(): GUESS.update({k+".m":m,k+"L.y":y,k+"R.y":-y,k+".z":z})
-PH={1:(1920,1280,(-9.,-6.,1.6,.95,0.,1.5),4755)}; FILES={1:glob.glob("/private/tmp/claude-501/s/041360261984/scratchpad/ph/big/*Dekstra_LF_38*")[0]}; CUTS,SHIFT=[7.56],0.
+PH={1:(1920,1280,(-9.,-6.,1.6,.95,0.,1.5),4755)}; FILES={1:glob.glob(__import__("os").environ.get("PHOTOS","photos")+"/*Dekstra_LF_38*")[0]}; CUTS,SHIFT=[7.56],0.
 NM={n for o in O for n in o if isinstance(n,str)}; TIE=[("pt.m",.02),("wFL.y",1.02),("wBL.y",1.0),("w0L.y",.93),("w1L.y",.90)]+[(n,n[:-3]+"R.y",1) for n in sorted(NM) if n.endswith("L.y") and n[:-3]+"R.y" in NM]
 if __name__=="__main__":
     R=solve(O,GUESS,PH,HW=HW,tie=TIE,verbose=1,fdev=.05); report(O,R[0],R[2],R[3],R[4]); F,c,d=R[:3]; print({k:v.round(2).tolist() for k,v in c.items()})

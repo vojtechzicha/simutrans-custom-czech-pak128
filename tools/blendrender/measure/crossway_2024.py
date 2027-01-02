@@ -17,7 +17,7 @@ for k,R,L in (("bc",(245,990),(1378,992)),("bk",(570,1055),(1090,1055)),("lo",(2
 GUESS={"wFL.y":1.2,"wFR.y":-1.2,"wBL.y":1.2,"wBR.y":-1.2,**dict(D1a=.45,D1b=1.38,R1=1.95,R2=3.5,R3=5.,D2a=5.86,D2b=7.19,R6=9.55,J1=1.9,J3=5.,J4=6.5,bz=1.47)}
 for k,(m,y,z) in dict(bc=(.4,1.25,1.05),bk=(.08,.62,.9),gb=(.35,1.2,1.3),lo=(.3,1.2,.75),li=(.1,.68,.6),lb=(.12,.64,.42),tt=(.08,.66,.58),tu=(.08,.66,.52),pt=(.02,.26,.5),pb=(.02,.26,.37),bo=(.35,1.2,.33),st=(.45,1.15,2.95),gl=(.25,1.2,1.3),dt=(.35,.85,2.75),db=(.3,.85,2.5),Ro=(.6,1.05,3.05)).items(): GUESS.update({k+".m":m,k+"L.y":y,k+"R.y":-y,k+".z":z})
 PH={1:(1920,1280,(-3.,12.,1.6,4.5,0.,1.4),2560),2:(1920,1440,(-5.,-5.5,1.6,2.5,0.,1.4),1553),3:(1920,1440,(-7.5,1.,1.6,0.,0.,1.5),1553)}
-PIC="/private/tmp/claude-501/s/041360261984/scratchpad/ph/big/"; import glob; FILES={1:glob.glob(PIC+"*P1140188*")[0],2:PIC+"Kroměříž__Crossway__2_generace__jpg.jpg",3:PIC+"Vyškov__Iveco_Crossway_LE__2_generace__jpg.jpg"}; CUTS,SHIFT=[12.05],0.
+PIC=__import__("os").environ.get("PHOTOS","photos")+"/"; import glob; FILES={1:glob.glob(PIC+"*P1140188*")[0],2:PIC+"Kroměříž__Crossway__2_generace__jpg.jpg",3:PIC+"Vyškov__Iveco_Crossway_LE__2_generace__jpg.jpg"}; CUTS,SHIFT=[12.05],0.
 NM={n for o in O for n in o if isinstance(n,str)}; TIE=[("wFL.y","wFR.y",1),("wBL.y","wBR.y",1)]+[(n,n[:-3]+"R.y",1) for n in sorted(NM) if n.endswith("L.y") and n[:-3]+"R.y" in NM and n[0]!="w"]
 if __name__=="__main__":
     R=solve(O,GUESS,PH,HW=HW,tie=TIE,verbose=1,fdev=.06); report(O,R[0],R[2],R[3],R[4]); F,c,d=R[:3]; print({k:v.round(2).tolist() for k,v in c.items()})

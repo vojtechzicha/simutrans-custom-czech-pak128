@@ -12,7 +12,7 @@ for k,(R,L) in dict(l1=((1160,1003),(1790,935)),l2=((1241,1022),(1755,963)),l3=(
 O.append((1,*G(1530,828),"st.m",0,"st.z"))
 GUESS={"wFR.y":-1.17,"wBR.y":-1.17,"st.m":.03,"st.z":1.0,**dict(bz=1.7,gt=2.85,mo=1.15,sk=.37,dA=.35,dB=1.35,dC=5.8,dD=7.1)}
 for k,(m,y,z) in dict(l1=(.3,1.05,.72),l2=(.15,.85,.70),l3=(.3,1.0,.5),l4=(.15,.85,.5),g1=(.05,.55,.80),g2=(.05,.45,.68),pt=(.01,.26,.65),pb=(.01,.26,.53),sc=(.2,1.24,1.5),jo=(.2,1.24,.9),bo=(.25,1.15,.35),tb=(.3,1.05,3.0)).items(): GUESS.update({k+".m":m,k+"L.y":y,k+"R.y":-y,k+".z":z})
-PH={1:(1920,1280,(-4.,2.6,1.6,2.0,0.,1.5),1700)}; FILES={1:glob.glob("/private/tmp/claude-501/s/041360261984/scratchpad/ph/big/Deauville*4528*")[0]}; CUTS,SHIFT=[11.99],0.
+PH={1:(1920,1280,(-4.,2.6,1.6,2.0,0.,1.5),1700)}; FILES={1:glob.glob(__import__("os").environ.get("PHOTOS","photos")+"/Deauville*4528*")[0]}; CUTS,SHIFT=[11.99],0.
 NM={n for o in O for n in o if isinstance(n,str)}; TIE=[("bz",1.785),("mo",1.146),("sk",.385),("pt.m",.01),("boL.y",1.18),("scL.y",1.24),("joL.y",1.24),("wFR.y",-1.17),("wBR.y",-1.17)]+[(n,n[:-3]+"R.y",1) for n in sorted(NM) if n.endswith("L.y") and n[:-3]+"R.y" in NM]
 if __name__=="__main__":
     R=solve(O,GUESS,PH,HW=HW,tie=TIE,verbose=1,fdev=.3); report(O,R[0],R[2],R[3],R[4]); F,c,d=R[:3]; print({k:v.round(2).tolist() for k,v in c.items()})

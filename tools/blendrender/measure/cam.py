@@ -4,7 +4,7 @@ C=Cam(length, half width); C.pic(p, "glob of the photograph", (width, height), (
 wheel / edge / joint (known or free places on a side, 1 = driver's, -1 = doors), pair(p, name=(right, left, (m, y, z) guessed)), mid(p, name=(point, (m, z))), spot(p, side, name=(point, (m, z))). globals().update(C.out()) gives what solve.py and lay.py want; C.run() prints the places."""
 import glob,os
 from solve import solve,report,onplane
-PIC="/private/tmp/claude-501/s/041360261984/scratchpad/ph/big/"
+PIC=__import__("os").environ.get("PHOTOS","photos")+"/"
 class Cam:
     def __init__(s,B,hw=1.275): s.B,s.HW,s.O,s.G,s.PH,s.F,s.cut,s.tie=B,hw,[],{},{},{},{},[]
     def pic(s,p,pat,size,cut,cam,f): s.F[p]=sorted(glob.glob(PIC+pat))[0]; s.PH[p]=(*size,cam,f); s.cut[p]=cut

@@ -17,7 +17,7 @@ for (m,y,z),q in (((.12,1.29,1.25),(1803,735)),((.12,-1.29,1.25),(1048,745)),((0
 GUESS=dict(beltL=1.45,beltR=1.45,a1=7.75,L1=1.95,L2=3.5,L3=5.1,L4=6.6,L5=8.2,L6=9.8,Lr=10.6,Rr=10.6,R1=9.8,R2=8.4,D2b=7.,D2a=5.7,R3=5.,R4=2.,D1b=1.33,D1a=.4)
 PH={1:(4000,3000,(8.,-12.,1.7,5.5,0.,1.5),4518),2:(3648,2736,(-4.5,6.,1.7,3.5,0.,1.5),2529)}
 CUTS,SHIFT=[10.845],0.
-TIE=[("a0",2.725),("a1",7.55)]; PIC="/private/tmp/claude-501/s/041360261984/scratchpad/ph/full/"; FILES={1:PIC+"Iveco_Crossway_LE_Line_10_8M_in_Dolný_Kubín__Slovakia_03_jpg.jpg",2:PIC+"Chlumec_nad_Cidlinou__Kozelkova__zastávka_Sokolovna_2__04__jpg.jpg"}
+TIE=[("a0",2.725),("a1",7.55)]; PIC=__import__("os").environ.get("PHOTOS","photos")+"/"; FILES={1:PIC+"Iveco_Crossway_LE_Line_10_8M_in_Dolný_Kubín__Slovakia_03_jpg.jpg",2:PIC+"Chlumec_nad_Cidlinou__Kozelkova__zastávka_Sokolovna_2__04__jpg.jpg"}
 if __name__=="__main__":
     R=solve(O,GUESS,PH,tie=TIE,verbose=1); report(O,R[0],R[2],R[3],R[4]); F,c,d=R[:3]; print({k:v.round(2).tolist() for k,v in c.items()})
     S=lambda p,side,Q:[onplane(c[p],F[p],(PH[p][0]/2,PH[p][1]/2),*G_[p](*q),side=side) for q in Q]

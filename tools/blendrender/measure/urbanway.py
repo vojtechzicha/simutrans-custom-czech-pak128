@@ -26,7 +26,7 @@ for k,(a,b) in T.items(): O.append((3,*G_[3](*a),k+".m",k+"L.y",k+".z")); O.appe
 GUESS=dict(F0=.4,L1=1.9,L2=3.5,L3=5.,L4=6.6,L5=8.1,L6=9.6,L7=11.1,Lr=11.9,mg=.0,zg=1.0,mf=.1,ml=.25,mk=.05,Rs=17.7,**{k+".m":17.9 for k in T})
 GUESS.update({k+"L.y":y for k,y in dict(stT=1.2,stM=1.2,win=1.,lT=1.2,lB=.95,pl=.26,plb=.26,hatch=1.1,hb=.7,bum=.95).items()}); GUESS.update({k+"R.y":-GUESS[k+"L.y"] for k in T}); GUESS.update({k+".z":z for k,z in dict(stT=2.85,stM=1.3,win=2.75,lT=1.2,lB=.65,pl=.75,plb=.65,hatch=2.1,hb=2.,bum=.5).items()})
 PH={1:(1920,1440,(-7.,-7.5,1.6,4.5,0.,1.5),2052),2:(1920,1175,(-4.5,5.5,1.7,3.,0.,1.4),1456),3:(1920,1517,(21.,2.5,1.7,17.9,0.,1.6),1301),4:(1920,1394,(-3.2,3.,1.7,.8,0.,1.4),1261)}
-PIC="/private/tmp/claude-501/s/041360261984/scratchpad/ph/big/"; FILES={1:PIC+"Iveco_Urbanway_12M_ve_Zlíně__04__jpg.jpg",2:PIC+"Iveco_Urbanway_12M_ve_Zlíně__02__jpg.jpg",3:PIC+"Iveco_Urbanway_18M_Hybrid_bus__back_side__Praha_jpg.jpg",4:PIC+"Iveco_Urbanway_18M_Hybrid_bus__Praha_jpg.jpg"}; CUTS,SHIFT=[float(__import__('os').environ.get('CUT','12.0'))],0.
+PIC=__import__("os").environ.get("PHOTOS","photos")+"/"; FILES={1:PIC+"Iveco_Urbanway_12M_ve_Zlíně__04__jpg.jpg",2:PIC+"Iveco_Urbanway_12M_ve_Zlíně__02__jpg.jpg",3:PIC+"Iveco_Urbanway_18M_Hybrid_bus__back_side__Praha_jpg.jpg",4:PIC+"Iveco_Urbanway_18M_Hybrid_bus__Praha_jpg.jpg"}; CUTS,SHIFT=[float(__import__('os').environ.get('CUT','12.0'))],0.
 TIE=[(k+"L.y",k+"R.y",1) for k in T]
 def cams(S=(),say=0):
     F,c,d={},{},{}

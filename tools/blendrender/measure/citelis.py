@@ -20,7 +20,7 @@ for p,Q in {2:dict(st=((222,30),(620,50)),wb=((192,360),(635,362)),la=((195,378)
 GUESS={"wFL.y":1.2,"wFR.y":-1.2,"wBL.y":1.2,"wBR.y":-1.2,**dict(D1a=.47,D1b=1.9,R1a=2.1,R1b=3.45,R2b=4.85,D2a=5.08,D2b=6.55,R3a=6.75,R3b=8.05,R4b=9.4,D3a=9.68,D3b=11.13,Lr=11.1,bz=1.33,mo=.86,sk=.36,top=2.75,gt=2.2)}
 for k,(m,y,z) in dict(st=(.5,1.05,2.8),wb=(.2,1.2,1.1),la=(.25,1.2,1.05),li=(.08,.7,.7),pt=(.02,.3,.58),pb=(.02,.3,.47),fo=(.15,1.,.5),bo=(.3,1.2,.33),cr=(.05,.7,.76),tt=(11.7,.95,2.85),tb=(11.9,1.05,2.05),l1=(11.95,1.1,.78),l2=(11.97,.85,.78),l3=(11.97,.6,.78),rf=(11.97,1.05,.5),bt=(11.97,1.05,.68),qt=(11.97,.26,.84),qb=(11.97,.26,.72),bb=(11.95,1.1,.35),ld=(11.93,1.,1.05),le=(11.8,1.2,2.)).items(): GUESS.update({k+".m":m,k+"L.y":y,k+"R.y":-y,k+".z":z})
 PH={1:(1920,1280,(6.,13.5,1.5,6.,0.,1.5),1866),2:(883,550,(-4.,4.,1.7,0.,0.,1.5),800),3:(1920,1280,(15.,-4.,1.6,8.6,0.,1.4),1866),4:(1920,1280,(18.,2.5,1.6,7.6,0.,1.4),2200)}
-PIC="/private/tmp/claude-501/s/041360261984/scratchpad/ph/big/"; import glob; FILES={k:glob.glob(PIC+g)[0] for k,g in {1:"Hradec_Král*Citelis*",2:"Předváděcí_Citelis*",3:"Praha__DOD*zadní_čelo*",4:"Zadní_partie*"}.items()}; CUTS,SHIFT=[11.99],0.
+PIC=__import__("os").environ.get("PHOTOS","photos")+"/"; import glob; FILES={k:glob.glob(PIC+g)[0] for k,g in {1:"Hradec_Král*Citelis*",2:"Předváděcí_Citelis*",3:"Praha__DOD*zadní_čelo*",4:"Zadní_partie*"}.items()}; CUTS,SHIFT=[11.99],0.
 NM={n for o in O for n in o if isinstance(n,str)}; TIE=[("wFL.y","wFR.y",1),("wBL.y","wBR.y",1)]+[(n,n[:-3]+"R.y",1) for n in sorted(NM) if n.endswith("L.y") and n[:-3]+"R.y" in NM and n[0]!="w"]
 TIE=[t for t in TIE if all(not isinstance(x,str) or x in NM for x in t[:2])]
 if __name__=="__main__":

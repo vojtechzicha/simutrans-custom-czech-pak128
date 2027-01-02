@@ -11,7 +11,7 @@ for n,a,b in (("dA",(1065,160),(1065,770)),("dB",(768,150),(762,400)),("p1",(410
 mid("n1",1800,690); mid("n2",1795,620); mid("n3",1740,500); mid("n4",1575,440); mid("n5",1390,262); mid("n6",1010,55); mid("t1",25,360); mid("t2",80,150); mid("t3",20,690)
 GUESS={"wFR.y":-.93,"wBR.y":-.95,**dict(bz=1.40,gt=2.25,mo=.80,sk=.45,rs=2.6,dA=2.5,dB=3.7,p1=5.0,p2=5.5,pE=6.8,cA=1.2)}
 for k,(m,z) in dict(n1=(.0,.6),n2=(.03,.85),n3=(.2,1.2),n4=(.85,1.45),n5=(1.6,2.1),n6=(3.,2.75),t1=(6.95,1.8),t2=(6.8,2.6),t3=(7.0,.6)).items(): GUESS.update({k+".m":m,k+".z":z})
-PH={1:(1920,1482,(2.8,7.,1.6,3.2,0.,1.5),1900)}; FILES={1:glob.glob("/private/tmp/claude-501/s/041360261984/scratchpad/ph/big/Most__1__nám___Iveco_Daily*01*")[0]}; CUTS,SHIFT=[7.012],0.
+PH={1:(1920,1482,(2.8,7.,1.6,3.2,0.,1.5),1900)}; FILES={1:glob.glob(__import__("os").environ.get("PHOTOS","photos")+"/Most__1__nám___Iveco_Daily*01*")[0]}; CUTS,SHIFT=[7.012],0.
 TIE=[("wFR.y",-.94),("wBR.y",-.96),("n1.m",.0),("t3.m",7.0)]
 if __name__=="__main__":
     R=solve(O,GUESS,PH,HW=HW,tie=TIE,verbose=1,fdev=.3); report(O,R[0],R[2],R[3],R[4]); F,c,d=R[:3]; print({k:v.round(2).tolist() for k,v in c.items()})

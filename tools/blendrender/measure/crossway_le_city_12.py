@@ -21,7 +21,7 @@ edge(3,"beltR",-1,(60,515),(160,521),(235,524)); edge(3,"belt0",-1,(440,596),(56
 for (m,y,z),q in (((.12,1.29,1.25),(1842,655)),((.12,-1.29,1.25),(1268,676)),((0.,-.31,.605),(1580,892)),((0.,.31,.605),(1715,868)),((0.,-.27,.48),(1592,935)),((0.,.27,.48),(1705,915)),((.01,-.855,.725),(1452,862)),((.01,.855,.725),(1806,822)),((.1,-1.18,.665),(1340,885)),((.1,-1.16,.51),(1347,945)),((.01,-.84,.675),(1452,888)),((.05,-1.055,.435),(1385,973))): O.append((3,*G_[3](*q),m,y,z))
 GUESS=dict(E3b=11.3,E3m=10.9,E3a=10.5,E2b=7.3,E2m=6.6,E2a=5.9,R4=3.5,E1b=1.9,E1m=1.2,E1a=.5,a1=8.92,beltL=1.45,beltR=1.46,belt0=1.2,L1=1.95,L2=3.5,L3=5.1,L4=6.6,L5=8.2,L6=9.8,L7=11.3,Lr=12.,Rr=12.,D3b=11.2,D3a=9.8,R2=8.2,D2b=7.3,D2a=5.9,R3=5.1,D1b=1.35)
 PH={1:(5472,3648,(7.,-13.,1.6,6.5,0.,1.5),3648),2:(4590,3376,(16.,6.,1.7,10.,0.,1.4),3160),3:(1024,695,(-4.5,6.,1.7,4.,0.,1.5),772)}
-PIC="/private/tmp/claude-501/s/041360261984/scratchpad/ph/full/"; FILES={1:PIC+"Orlová__autobus_na_z__Samoobsluha__1__jpg.jpg",2:PIC+"Přerov__zastávka_nem__Meopta_jpg.jpg",3:PIC.replace("full","big")+"Iveco_Crossway_LE_City_jpg.jpg"}; CUTS,SHIFT=[12.05],0.
+PIC=__import__("os").environ.get("PHOTOS","photos")+"/"; FILES={1:PIC+"Orlová__autobus_na_z__Samoobsluha__1__jpg.jpg",2:PIC+"Přerov__zastávka_nem__Meopta_jpg.jpg",3:PIC.replace("full","big")+"Iveco_Crossway_LE_City_jpg.jpg"}; CUTS,SHIFT=[12.05],0.
 TIE=[("a0",2.725),("a1",8.755)]
 if __name__=="__main__":
     R=solve(O,GUESS,PH,tie=TIE,verbose=1); report(O,R[0],R[2],R[3],R[4]); F,c,d=R[:3]; print({k:v.round(2).tolist() for k,v in c.items()})

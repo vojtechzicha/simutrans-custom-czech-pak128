@@ -15,7 +15,7 @@ O.append((1,*G(231,741),"st.m",0,"st.z"))
 GUESS={"wFL.y":1.2,"wBL.y":1.2,"st.m":.02,"st.z":.75,**dict(bz=1.25,gt=2.72,sk=.28,q0=.35,q1=1.8,q2=3.6,q3=5.5,q4=7.6)}
 for k,(m,z) in dict(s1=(.3,1.1),s2=(.35,.9),s3=(.8,.9),s4=(1.2,1.25)).items(): GUESS.update({k+".m":m,k+".z":z})
 for k,(m,y,z) in dict(lo=(.35,1.2,.78),li=(.08,.7,.60),lt=(.1,.85,.82),fo=(.15,.85,.50),pt=(.01,.26,.55),pb=(.01,.26,.44),sf=(.12,.9,1.02),sc=(.2,1.1,1.15),tb=(.4,1.1,2.8),bu=(.35,1.25,.60),bo=(.35,1.2,.3),dt=(.35,1.0,2.7),db=(.3,1.0,2.4)).items(): GUESS.update({k+".m":m,k+"L.y":y,k+"R.y":-y,k+".z":z})
-PH={1:(1920,1440,(-4.6,-5.2,1.6,.75,0.,1.5),1900)}; FILES={1:glob.glob("/private/tmp/claude-501/s/041360261984/scratchpad/ph/big/DOD_PROBO*Conecto*")[0]}; CUTS,SHIFT=[11.95],0.
+PH={1:(1920,1440,(-4.6,-5.2,1.6,.75,0.,1.5),1900)}; FILES={1:glob.glob(__import__("os").environ.get("PHOTOS","photos")+"/DOD_PROBO*Conecto*")[0]}; CUTS,SHIFT=[11.95],0.
 NM={n for o in O for n in o if isinstance(n,str)}; TIE=[("pt.m",.01),("boL.y",1.20),("wFL.y",1.2),("wBL.y",1.2),("buL.y",1.25),("li.m",.08),("lt.m",.15)]+[(n,n[:-3]+"R.y",1) for n in sorted(NM) if n.endswith("L.y") and n[:-3]+"R.y" in NM]
 if __name__=="__main__":
     R=solve(O,GUESS,PH,HW=HW,tie=TIE,verbose=1,fdev=.3); report(O,R[0],R[2],R[3],R[4]); F,c,d=R[:3]; print({k:v.round(2).tolist() for k,v in c.items()})

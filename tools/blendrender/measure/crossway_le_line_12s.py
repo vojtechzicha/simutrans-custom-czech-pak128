@@ -17,7 +17,7 @@ edge(2,"beltL",1,(800,458),(1052,453),(1266,449),(1450,446),(1607,443),(1747,442
 FACE(2,wl=(446,537),wr=(42,537),i1=(130,702),i2=(225,705),p1=(143,735),p2=(217,740),p3=(217,770),p4=(146,765),gr=(65,670),gl=(312,682),l1=(315,698),l2=(387,697),l3=(385,742),l4=(315,740),fl=(362,767))
 GUESS=dict(a1=8.92,beltL=1.47,beltR=1.47,L1=1.9,L2=3.5,L3=5.05,L4=6.6,L5=8.2,L6=9.75,L7=11.3,Lr=12.,Rr=12.,R1=9.8,R2=8.2,D2b=7.3,D2m=6.6,D2a=5.95,R3=5.1,R4=3.5,D1b=1.8,D1m=1.1,D1a=.45)
 PH={1:(1920,1080,(-4.,6.,1.7,3.5,0.,1.5),1500),2:(1920,1440,(-5.,-6.,1.7,3.5,0.,1.5),2130)}
-PIC="/private/tmp/claude-501/s/041360261984/scratchpad/ph/big/"; FILES={1:PIC+"Iveco_Crossway_LE_LINE_12M_907_Dopravní_společnost_Zlín_otrokovice_jpg.jpg",2:PIC+"Semily__autobus_náhradní_dopravy__01__jpg.jpg"}; CUTS,SHIFT=[12.05],0.
+PIC=__import__("os").environ.get("PHOTOS","photos")+"/"; FILES={1:PIC+"Iveco_Crossway_LE_LINE_12M_907_Dopravní_společnost_Zlín_otrokovice_jpg.jpg",2:PIC+"Semily__autobus_náhradní_dopravy__01__jpg.jpg"}; CUTS,SHIFT=[12.05],0.
 TIE=[("a0",2.725),("a1",8.755)]
 if __name__=="__main__":
     R=solve(O,GUESS,PH,tie=TIE,verbose=1,fdev=.15); report(O,R[0],R[2],R[3],R[4]); F,c,d=R[:3]; print({k:v.round(2).tolist() for k,v in c.items()})

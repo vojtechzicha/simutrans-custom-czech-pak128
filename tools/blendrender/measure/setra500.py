@@ -15,7 +15,7 @@ for p,Q in {1:dict(v1=((1775,188),(970,98)),v2=((1770,650),(970,640)),n1=((1775,
 GUESS={"wFL.y":1.22,"wBL.y":1.22,**dict(p0=7.3,p1=7.7,p2=9.5,g1=10.2,g2=11.0)}
 for k,(m,y,z) in dict(bk=(.06,1.22,1.29),tb=(.25,1.2,2.88),d1=(.15,1.2,1.12),d2=(.04,.75,.92),g1=(.03,.72,1.0),g2=(.05,.80,.9),g3=(.03,.66,.72),i1=(.03,.70,.88),l1=(.18,1.18,.98),l2=(.05,.72,.72),l3=(.15,1.1,.80),pt=(.02,.26,.60),pb=(.02,.26,.48),fg=(.12,1.05,.50),bo=(.25,1.20,.34),dt=(.2,.95,2.80),db=(.18,.95,2.60),Rv1=(11.95,1.1,2.9),Rv2=(12.15,1.15,1.73),Rn1=(12.15,1.05,1.40),Rn2=(12.18,1.0,.62),Rq3=(12.2,.26,.72),Rq4=(12.2,.26,.60),Rrb=(12.15,1.15,.40),Rrt=(11.9,1.15,3.1)).items(): GUESS.update({k+".m":m,k+"L.y":y,k+"R.y":-y,k+".z":z})
 PH={1:(1920,1440,(16.,-3.2,1.6,8.8,0.,1.5),1300),2:(1920,1440,(-5.,-.9,1.7,.2,0.,1.5),2000)}
-PIC="/private/tmp/claude-501/s/041360261984/scratchpad/ph/big/"; FILES={1:glob.glob(PIC+"*P1140118*")[0],2:glob.glob(PIC+"*P1051716*")[0]}; CUTS,SHIFT=[float(os.environ.get("CUT","12.21"))],0.
+PIC=__import__("os").environ.get("PHOTOS","photos")+"/"; FILES={1:glob.glob(PIC+"*P1140118*")[0],2:glob.glob(PIC+"*P1051716*")[0]}; CUTS,SHIFT=[float(os.environ.get("CUT","12.21"))],0.
 NM={n for o in O for n in o if isinstance(n,str)}; TIE=[("pt.m",.02),("Rq3.m",12.19),("boL.y",1.22),("RrbL.y",1.22),("bk.z",1.30),("Rv2.z",1.73)]+[(n,n[:-3]+"R.y",1) for n in sorted(NM) if n.endswith("L.y") and n[:-3]+"R.y" in NM and n[0]!="w"]
 if __name__=="__main__":
     R=solve(O,GUESS,PH,HW=HW,tie=TIE,verbose=1,fdev=.3); report(O,R[0],R[2],R[3],R[4]); F,c,d=R[:3]; print({k:v.round(2).tolist() for k,v in c.items()})

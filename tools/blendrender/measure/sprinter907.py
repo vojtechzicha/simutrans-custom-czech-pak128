@@ -17,7 +17,7 @@ for p,Q in {1:dict(l1=(None,(662,643)),l2=(None,(385,757)),g1=((48,662),(390,690
 GUESS={"wFL.y":.95,"wBL.y":.97,"h0.y":.83,"h1.y":.76,**dict(bz=1.40,bz2=1.25,sk=.33,sk2=.30,gt=2.35,gt2=2.30,p0=2.5,c1=2.45)}; GUESS.update({"h0.m":.95,"h0.z":1.45,"h1.m":1.6,"h1.z":2.1})
 for k,(m,y,z) in dict(l1=(.60,.92,1.16),l2=(.10,.50,.90),g1=(.10,.50,1.08),g2=(.05,.33,.72),pt=(.01,.26,.50),pb=(.01,.26,.39),fo=(.15,.72,.55),w0=(.95,.83,1.45),w1=(1.62,.75,2.12),i1=(.03,.40,.66),i2=(.03,.28,.55),bo=(.30,.92,.30),d1=(1.75,.62,2.65),d2=(1.55,.66,2.35)).items(): GUESS.update({k+".m":m,k+"L.y":y,k+"R.y":-y,k+".z":z})
 PH={1:(1920,1440,(-3.2,-3.3,1.6,.85,0.,1.5),1700),2:(1920,1080,(-2.8,-2.6,1.6,.85,0.,1.5),1500)}
-PIC="/private/tmp/claude-501/s/041360261984/scratchpad/ph/big/"; FILES={1:glob.glob(PIC+"E_Mercus*")[0],2:glob.glob(PIC+"Mercedes_Benz_Sprinter_City_35_GR*")[0]}; CUTS,SHIFT=[float(os.environ.get("CUT","7.367"))],0.
+PIC=__import__("os").environ.get("PHOTOS","photos")+"/"; FILES={1:glob.glob(PIC+"E_Mercus*")[0],2:glob.glob(PIC+"Mercedes_Benz_Sprinter_City_35_GR*")[0]}; CUTS,SHIFT=[float(os.environ.get("CUT","7.367"))],0.
 NM={n for o in O for n in o if isinstance(n,str)}; TIE=[("wFL.y",.95),("wBL.y",.97),("pt.m",.01),("l1L.y",.93),("w0L.y",.83)]+[(n,n[:-3]+"R.y",1) for n in sorted(NM) if n.endswith("L.y") and n[:-3]+"R.y" in NM]
 if __name__=="__main__":
     O[:]=[o for o in O if o]; R=solve(O,GUESS,PH,HW=HW,tie=TIE,verbose=1,fdev=.3); report(O,R[0],R[2],R[3],R[4]); F,c,d=R[:3]; print({k:v.round(2).tolist() for k,v in c.items()})

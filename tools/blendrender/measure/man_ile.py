@@ -13,7 +13,7 @@ for k,(R,L) in dict(bk=((188,655),(675,675)),cb=((205,697),(492,733)),gg=((190,7
 GUESS={"wFL.y":1.2,"wBL.y":1.2,**dict(bz=1.45,gt=2.9,sk=.30,c0=.35,q1=2.0,q2=3.6,q3=4.9,q4=6.2,q5=7.7,q6=8.5,q7=10.)}
 for k,(m,z) in dict(s1=(.35,1.0),s2=(2.0,1.1),s3=(2.3,1.4),s4=(2.1,1.1)).items(): GUESS.update({k+".m":m,k+".z":z})
 for k,(m,y,z) in dict(bk=(.15,1.0,1.12),cb=(.05,.75,1.02),gg=(.04,.78,.90),gb=(.02,.62,.62),l1=(.35,1.25,.98),l3=(.3,1.1,.66),l2=(.06,.62,.60),pt=(.01,.26,.60),pb=(.01,.26,.48),fg=(.25,1.05,.45),bo=(.35,1.2,.32),tb=(.5,1.15,2.8),c1=(.35,1.25,.9)).items(): GUESS.update({k+".m":m,k+"L.y":y,k+"R.y":-y,k+".z":z})
-PH={1:(1920,1440,(-3.7,-3.6,1.6,.72,0.,1.5),1350)}; FILES={1:glob.glob("/private/tmp/claude-501/s/041360261984/scratchpad/ph/big/*Magdeburg*")[0]}; CUTS,SHIFT=[float(os.environ.get("CUT","12.28"))],0.
+PH={1:(1920,1440,(-3.7,-3.6,1.6,.72,0.,1.5),1350)}; FILES={1:glob.glob(__import__("os").environ.get("PHOTOS","photos")+"/*Magdeburg*")[0]}; CUTS,SHIFT=[float(os.environ.get("CUT","12.28"))],0.
 NM={n for o in O for n in o if isinstance(n,str)}; TIE=[("pt.m",.01),("boL.y",1.20),("l1L.y",1.26),("l3L.y",1.10),("fg.m",.2)]+[(n,n[:-3]+"R.y",1) for n in sorted(NM) if n.endswith("L.y") and n[:-3]+"R.y" in NM]
 if __name__=="__main__":
     R=solve(O,GUESS,PH,HW=HW,tie=TIE,verbose=1,fdev=.2); report(O,R[0],R[2],R[3],R[4]); F,c,d=R[:3]; print({k:v.round(2).tolist() for k,v in c.items()})

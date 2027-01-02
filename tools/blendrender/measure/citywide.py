@@ -20,7 +20,7 @@ for p,Q in {1:dict(l1=((1468,655),None),l2=((1548,658),None),pt=((1663,715),(173
 GUESS={"wFL.y":1.2,"wFR.y":-1.2,"wBL.y":1.2,"wBR.y":-1.2,**dict(a2=10.,a3=11.5,bz=1.2,bf=1.0,mo=.72,sk=.3,gt=2.6,j1=2.0,j2=6.3,j3=8.7,j4=12.3,jE=14.5)}
 for k,(m,y,z) in dict(l1=(.35,1.15,.72),l2=(.15,.95,.70),pt=(.02,.26,.5),pb=(.02,.26,.38),fg=(.25,1.1,.45),bo=(.45,1.25,.28),dt=(.5,1.05,2.75),sb=(.35,1.2,1.2),rl=(.6,1.0,2.85),vb=(.05,.62,.9),t1=(14.75,1.15,1.1),t2=(14.8,1.13,.93),t3=(14.82,1.1,.76),rt=(14.7,1.0,2.6),qt=(14.9,.26,.95),qb=(14.9,.26,.83),wb=(14.85,.62,1.95),bt=(14.9,.93,.55),be=(14.85,1.25,.3)).items(): GUESS.update({k+".m":m,k+"L.y":y,k+"R.y":-y,k+".z":z})
 PH={1:(1920,864,(-9.,11.,1.6,4.,0.,1.5),2600),2:(1920,1136,(-27.,-16.,1.6,4.,0.,1.5),3900),3:(1920,1440,(25.,-3.5,1.6,14.,0.,1.5),1500)}
-import glob; PIC="/private/tmp/claude-501/s/041360261984/scratchpad/ph/big/"; FILES={1:glob.glob(PIC+"*LF_12_CNG_ve_Fr*")[0],2:glob.glob(PIC+"*Scania_Citywide_LE_č__42*")[0],3:glob.glob(PIC+"*Unhošť__nám*02*")[0]}; import os; CUTS,SHIFT=[float(os.environ.get("CUT","14.9"))],0.
+import glob; PIC=__import__("os").environ.get("PHOTOS","photos")+"/"; FILES={1:glob.glob(PIC+"*LF_12_CNG_ve_Fr*")[0],2:glob.glob(PIC+"*Scania_Citywide_LE_č__42*")[0],3:glob.glob(PIC+"*Unhošť__nám*02*")[0]}; import os; CUTS,SHIFT=[float(os.environ.get("CUT","14.9"))],0.
 NM={n for o in O for n in o if isinstance(n,str)}; TIE=[("pt.m",.03),("qt.m",14.90),("boL.y",1.24),("beL.y",1.25)]+[(n,n[:-3]+"R.y",1) for n in sorted(NM) if n.endswith("L.y") and n[:-3]+"R.y" in NM]
 if __name__=="__main__":
     R=solve(O,GUESS,PH,HW=HW,tie=TIE,verbose=1,fdev=.3); report(O,R[0],R[2],R[3],R[4]); F,c,d=R[:3]; print({k:v.round(2).tolist() for k,v in c.items()})

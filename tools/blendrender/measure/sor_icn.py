@@ -25,7 +25,7 @@ for k,(m,z) in dict(s1=(9.1,2.65),s2=(8.95,1.8),s3=(8.6,1.35),g1=(8.9,1.2),g2=(8
 for k,(m,y,z) in dict(si=(.4,1.2,1.15),n1=(.4,1.2,1.08),bu=(.1,.6,.62),pt=(.02,.26,.55),pb=(.02,.26,.44),lo=(.25,1.1,.85),li=(.15,.95,.75),fg=(.25,1.05,.42),bo=(.4,1.2,.32),tb=(.6,1.1,2.85),bk=(.35,1.2,1.35),pod=(.1,.65,.75)).items(): GUESS.update({k+".m":m,k+"L.y":y,k+"R.y":-y,k+".z":z})
 GUESS.update({"v0.m":.02,"v0.z":.85,"v1.m":.03,"v1.z":1.0,"v2.m":.0,"v2.z":.60})
 PH={1:(1761,751,(4.,12.,1.6,3.1,0.,1.5),2000),2:(1920,1280,(-5.5,5.5,1.6,2.45,0.,1.5),1400),3:(1920,1281,(-8.,-6.5,1.7,.95,0.,1.5),2200)}
-PIC="/private/tmp/claude-501/s/041360261984/scratchpad/ph/big/"; FILES={1:glob.glob(PIC+"Zličín__SOR_ICN*")[0],2:glob.glob(PIC+"SOR_ICN_10_5__Letohrad_01_03*")[0],3:glob.glob(PIC+"SOR_ICNG_12__Libchavy_02*")[0]}; CUTS,SHIFT=[float(v) for v in os.environ.get("CUT","11.0").split(",")],0.
+PIC=__import__("os").environ.get("PHOTOS","photos")+"/"; FILES={1:glob.glob(PIC+"Zličín__SOR_ICN*")[0],2:glob.glob(PIC+"SOR_ICN_10_5__Letohrad_01_03*")[0],3:glob.glob(PIC+"SOR_ICNG_12__Libchavy_02*")[0]}; CUTS,SHIFT=[float(v) for v in os.environ.get("CUT","11.0").split(",")],0.
 NM={n for o in O for n in o if isinstance(n,str)}; TIE=[("pt.m",.02),("v2.m",.0),("boL.y",1.18),("siL.y",1.24)]+[(n,n[:-3]+"R.y",1) for n in sorted(NM) if n.endswith("L.y") and n[:-3]+"R.y" in NM]
 if __name__=="__main__":
     R=solve(O,GUESS,PH,HW=HW,tie=TIE,verbose=1,fdev=.3); report(O,R[0],R[2],R[3],R[4]); F,c,d=R[:3]; print({k:v.round(2).tolist() for k,v in c.items()})

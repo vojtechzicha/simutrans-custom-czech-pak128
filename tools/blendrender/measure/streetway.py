@@ -13,7 +13,7 @@ for k,(R,L) in dict(wb=((990,828),(1830,810)),wm=((1200,848),(1600,830)),la=((10
 GUESS={"wFR.y":-1.2,"wBR.y":-1.2}
 for k,(m,y,z) in dict(wb=(.3,1.24,1.0),wm=(.05,.6,.95),la=(.3,1.22,.85),li=(.05,.6,.55),lt=(.05,.6,.63),l1=(.12,.95,.66),l2=(.08,.8,.62),pt=(.0,.26,.5),pb=(.0,.26,.38),fg=(.15,.98,.43),bo=(.08,.8,.33),dt=(.3,1.1,2.85),db=(.3,1.1,2.4),di=(.25,.8,2.8)).items(): GUESS.update({k+".m":m,k+"L.y":y,k+"R.y":-y,k+".z":z})
 PH={1:(1920,1215,(-4.5,4.2,1.6,-2.3,0.,1.5),1600)}
-import glob; PIC="/private/tmp/claude-501/s/041360261984/scratchpad/ph/big/"; FILES={1:glob.glob(PIC+"*Streetway_12M_v_Pardub*")[0]}; CUTS,SHIFT=[12.0],0.
+import glob; PIC=__import__("os").environ.get("PHOTOS","photos")+"/"; FILES={1:glob.glob(PIC+"*Streetway_12M_v_Pardub*")[0]}; CUTS,SHIFT=[12.0],0.
 NM={n for o in O for n in o if isinstance(n,str)}; TIE=[(n,n[:-3]+"R.y",1) for n in sorted(NM) if n.endswith("L.y") and n!="diL.y"]
 if __name__=="__main__":
     R=solve(O,GUESS,PH,HW=HW,tie=TIE,verbose=1,fdev=.3); report(O,R[0],R[2],R[3],R[4]); F,c,d=R[:3]; print({k:v.round(2).tolist() for k,v in c.items()})
